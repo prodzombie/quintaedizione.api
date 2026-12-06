@@ -1,35 +1,28 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test binary, built with `go test -c`
-*.test
-
-# Code coverage profiles and other test artifacts
-*.out
-coverage.*
-*.coverprofile
-profile.cov
-bench*.txt
-
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
+# segreti e impostazioni locali (il .env ha password del DB, JWT, chiave Anthropic, credenziali dello Studio)
 .env
-
-# Editor/IDE
-# .idea/
-# .vscode/
-bin/
+.env.*
+!.env.example
 .claude/
+
+# lo Studio ha il suo repository
+/apps/
+
+# backup e dati personali
+*.dump
+/backup/
+backup-*.json
+/schede/
+bash.exe.stackdump
+
+# PDF di terzi e appunti personali
+/Druid-CircleOfTheBlade_Guide_to_Mythozoology_playtest.pdf
+/Ryoko_s_Guide_to_the_Yokai_Realms_*.pdf
+/assets/scheda_personaggio/dnd_5e_2024/456029-*.pdf
+/note*.txt
+/note preprocessing srd.docx
+
+# file generati
+/bin/
+*.exe
+coverage.out
+__pycache__/

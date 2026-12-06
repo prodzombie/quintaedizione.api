@@ -1,0 +1,815 @@
+package transports
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+	"net/url"
+	"sort"
+	"strings"
+
+	"github.com/gorilla/mux"
+	"quintaedizione.api/internal/classi"
+	"quintaedizione.api/internal/deck"
+	"quintaedizione.api/internal/mostri"
+	"quintaedizione.api/internal/oggetti"
+	"quintaedizione.api/internal/webauth"
+	webauthtransports "quintaedizione.api/internal/webauth/transports"
+)
+
+// Creazione guidata dei contenuti (/app/crea/<modulo>): una procedura a
+// passi che compila un documento nello schema dello swagger del suo tipo e
+// lo salva nell'archivio dei contenuti (/rest/contenuti).
+//
+// I campi di ogni passo li genera il motore dei moduli (modulo_schema.go)
+// dallo schema; qui si decide solo quali proprietà stanno in quale passo.
+// L'ultimo passo, uguale per tutti, controlla il documento contro lo schema
+// e lo salva.
+//
+// Niente stato sul server: il documento intero viaggia nel campo nascosto
+// "doc", e ogni richiesta vi riporta i campi del passo a schermo.
+
+type passoCreazione struct {
+	Titolo    string
+	Aiuto     string
+	Proprieta []string
+}
+
+type moduloCreazione struct {
+	// Chiave: il segmento dell'indirizzo, /app/crea/<Chiave>
+	Chiave string
+	// Tipo di contenuto dell'archivio e schema dei suoi dati
+	Tipo, Schema string
+	Titolo       string
+	Introduzione string
+	Passi        []passoCreazione
+	// NomeDa: la proprietà del documento che dà il nome al contenuto
+	NomeDa string
+	// Catalogo: indirizzo REST da cui copiare una voce dell'SRD ("" se non si può)
+	Catalogo string
+	// CatalogoDi: l'indirizzo REST di una voce, quando non è Catalogo + id
+	// ("" se l'id non è del catalogo); nil per gli altri moduli
+	CatalogoDi func(h *HTTPHandler, id string) string
+	// SoloCatalogo: proprietà che una voce del catalogo ha e un contenuto no
+	SoloCatalogo []string
+	// Blocchi: se una proprietà del documento ammette un solo blocco, scelto
+	// dal valore di un'altra (nil se il modulo non ne ha)
+	Blocchi *blocchiPerValore
+}
+
+// blocchiPerValore lega le chiavi di un oggetto del documento al valore di
+// una proprietà: delle chiavi elencate il modulo propone la sola che
+// corrisponde al valore, e toglie le altre.
+type blocchiPerValore struct {
+	// Contenitore: la proprietà del documento che contiene i blocchi, e il suo schema
+	Contenitore, Schema string
+	// Da: la proprietà del documento che decide il blocco
+	Da string
+	// Chiavi: valore di Da → chiave del blocco
+	Chiavi map[string]string
+}
+
+// nascoste elenca per il motore i blocchi che non corrispondono al valore
+// attuale; nessuno se il valore non è tra quelli previsti.
+func (b *blocchiPerValore) nascoste(doc map[string]interface{}) map[string]bool {
+	if b == nil {
+		return nil
+	}
+	valore, _ := doc[b.Da].(string)
+	attesa, ok := b.Chiavi[valore]
+	if !ok {
+		return nil
+	}
+	out := map[string]bool{}
+	for _, chiave := range b.Chiavi {
+		if chiave != attesa {
+			out[b.Schema+"."+chiave] = true
+		}
+	}
+	return out
+}
+
+// togliEstranei toglie dal documento i blocchi che non corrispondono al
+// valore attuale e ne restituisce le chiavi, in ordine.
+func (b *blocchiPerValore) togliEstranei(doc map[string]interface{}) []string {
+	if b == nil {
+		return nil
+	}
+	valore, _ := doc[b.Da].(string)
+	attesa, ok := b.Chiavi[valore]
+	contenitore, _ := doc[b.Contenitore].(map[string]interface{})
+	if !ok || contenitore == nil {
+		return nil
+	}
+	var tolte []string
+	for _, chiave := range b.Chiavi {
+		if _, presente := contenitore[chiave]; presente && chiave != attesa {
+			delete(contenitore, chiave)
+			tolte = append(tolte, chiave)
+		}
+	}
+	sort.Strings(tolte)
+	return tolte
+}
+
+var moduliCreazione = []moduloCreazione{
+	{
+		Chiave: "incantesimo", Tipo: deck.TipoIncantesimo, Schema: "DatiIncantesimo",
+		Titolo:       "Crea un incantesimo",
+		Introduzione: "Un incantesimo tuo, nello stesso schema di quelli del catalogo: lo puoi mettere nei mazzi e, se un amministratore lo approva, renderlo pubblico.",
+		NomeDa:       "nome", Catalogo: "/rest/incantesimi/", SoloCatalogo: []string{"id", "documentazione-di-riferimento"},
+		Passi: []passoCreazione{
+			{Titolo: "Dati di base", Proprieta: []string{"nome", "livello", "scuola-di-magia", "classi", "tempo-di-lancio", "gittata",
+				"area", "tipo-area", "bersaglio", "componenti", "componenti-materiali", "durata", "durata-dettaglio",
+				"concentrazione", "rituale", "sempre-preparato"}},
+			{Titolo: "Testo", Aiuto: "La sintesi serve solo se la descrizione non entra in una carta (circa 1.300 caratteri).",
+				Proprieta: []string{"descrizione", "effetti-avanzati", "sintesi", "tabella"}},
+			{Titolo: "Effetti", Aiuto: "Facoltativi: la forma strutturata di ciò che la descrizione dice a parole (danni, tiri salvezza, condizioni, modificatori). Un blocco per ogni livello di slot o di personaggio a cui l'effetto cambia.",
+				Proprieta: []string{"effetto-incantesimo"}},
+		},
+	},
+	{
+		Chiave: "oggetto", Tipo: oggetti.TipoContenuto, Schema: "DatiOggetto",
+		Titolo:       "Crea un oggetto",
+		Introduzione: "Un oggetto tuo, comune o magico, nello stesso schema di quelli del catalogo.",
+		NomeDa:       "nome", Catalogo: "/rest/oggetti/", SoloCatalogo: []string{"id", "documentazione-di-riferimento"},
+		Passi: []passoCreazione{
+			{Titolo: "Dati di base", Proprieta: []string{"nome", "tipo-oggetto", "quantità", "rarità", "descrizione"}},
+			{Titolo: "Proprietà del tipo", Aiuto: "Il blocco è quello del tipo scelto al primo passo: un'arma ha il blocco Arma, un'armatura il blocco Armatura, e così via. Se cambi tipo, il blocco compilato per il tipo di prima viene tolto. Per un oggetto magico che non ha statistiche proprie il passo si può lasciare vuoto.",
+				Proprieta: []string{"proprieta"}},
+			{Titolo: "Magia", Aiuto: "Solo per gli oggetti magici: sintonia, cariche ed effetti. Ogni effetto è un effetto strutturato, un incantesimo che l'oggetto permette di lanciare, oppure una cura.",
+				Proprieta: []string{"proprietà-magiche"}},
+			{Titolo: "Tabella", Aiuto: "Facoltativa: una tabella dell'oggetto (tiri di dado, incantesimi per carica, varianti). Le celle di ogni riga si scrivono come JSON, per chiave di colonna.",
+				Proprieta: []string{"tabella"}},
+		},
+		Blocchi: &blocchiPerValore{Contenitore: "proprieta", Schema: "ProprietaOggetto", Da: "tipo-oggetto", Chiavi: oggetti.ChiaviProprieta()},
+	},
+	{
+		Chiave: "mostro", Tipo: mostri.TipoContenuto, Schema: "DatiMostro",
+		Titolo:       "Crea un mostro",
+		Introduzione: "Un mostro tuo, nello stesso schema di quelli del catalogo: con i suoi punti esperienza lo puoi mettere a budget negli incontri.",
+		NomeDa:       "nome", Catalogo: "/rest/mostri/", SoloCatalogo: []string{"id", "documentazione-di-riferimento"},
+		Passi: []passoCreazione{
+			{Titolo: "Dati di base", Aiuto: "I punti esperienza servono per mettere il mostro a budget in un incontro: un valore base e, se cambia, uno \"nella tana\".",
+				Proprieta: []string{"nome", "taglia", "dettaglio-taglia", "tipo-creatura", "sotto-tipo", "allineamento", "grado-sfida", "punti-esperienza", "bonus-competenza", "descrizione"}},
+			{Titolo: "Statistiche", Proprieta: []string{"classe-armatura", "classe-armatura-formula", "modificatore-iniziativa", "punti-ferita", "punti-ferita-formula", "velocità", "caratteristiche", "abilità"}},
+			{Titolo: "Difese e sensi", Proprieta: []string{"resistenze", "immunità", "vulnerabilità", "sensi", "linguaggi"}},
+			{Titolo: "Tratti e risorse", Aiuto: "Le risorse sono gli usi limitati (ricarica 5-6, 3 al giorno): un attacco o un'azione le consuma indicandone il nome in \"Consumo di una risorsa\".",
+				Proprieta: []string{"tratti", "risorse"}},
+			{Titolo: "Attacchi e azioni", Aiuto: "Il multiattacco è un'azione che elenca gli attacchi per nome.",
+				Proprieta: []string{"attacchi", "azioni", "azioni-leggendarie"}},
+			{Titolo: "Incantesimi ed equipaggiamento", Proprieta: []string{"incantesimi", "cure", "equipaggiamento"}},
+		},
+	},
+	{
+		Chiave: "sottoclasse", Tipo: classi.TipoContenutoSottoclasse, Schema: "DatiSottoClasse",
+		Titolo:       "Crea una sottoclasse",
+		Introduzione: "Una sottoclasse tua per una classe del catalogo o per una classe creata da te, nello stesso schema di quelle del catalogo: i privilegi che dà, livello per livello.",
+		NomeDa:       "nome", Catalogo: "/rest/classi/", SoloCatalogo: []string{"id", "documentazione-di-riferimento"},
+		// una sottoclasse del catalogo si legge sotto la sua classe
+		CatalogoDi: func(h *HTTPHandler, id string) string {
+			classe, ok := h.opzioniPerDeck().classeDiOgni[id]
+			if !ok {
+				return ""
+			}
+			return "/rest/classi/" + url.PathEscape(classe) + "/sotto-classi/" + url.PathEscape(id)
+		},
+		Passi: []passoCreazione{
+			{Titolo: "Dati di base", Proprieta: []string{"nome", "id-classe-associata", "descrizione"}},
+			{Titolo: "Privilegi per livello", Aiuto: "Un blocco per ogni livello di classe a cui la sottoclasse dà qualcosa (nel catalogo, di solito 3, 6, 10 e 14). In ogni blocco i privilegi, con i loro effetti strutturati se servono, e gli incantesimi sempre preparati. Ogni livello compare una volta sola.",
+				Proprieta: []string{"proprietà-di-sottoclasse"}},
+		},
+	},
+	{
+		Chiave: "classe", Tipo: classi.TipoContenutoClasse, Schema: "DatiClasse",
+		Titolo:       "Crea una classe",
+		Introduzione: "Una classe tua, nello stesso schema di quelle del catalogo: dado vita, competenze, equipaggiamento di partenza e ciò che dà a ogni livello. Le sue sottoclassi si creano a parte, indicandola come classe.",
+		NomeDa:       "nome", Catalogo: "/rest/classi/", SoloCatalogo: []string{"id", "documentazione-di-riferimento", "elenco-sottoclassi"},
+		Passi: []passoCreazione{
+			{Titolo: "Dati di base", Proprieta: []string{"nome", "descrizione", "dado-vita", "caratteristiche-primarie"}},
+			{Titolo: "Competenze", Aiuto: "Armi, armature e strumenti si scrivono a parole, come nel catalogo; tiri salvezza e abilità si scelgono dagli elenchi. \"Come seconda classe\" dice ciò che la classe dà a chi la prende dopo la prima: senza, non dà competenze.",
+				Proprieta: []string{"competenze", "multiclasse"}},
+			{Titolo: "Equipaggiamento di partenza", Aiuto: "Le alternative tra cui il giocatore sceglie (A, B, C): ognuna ha gli oggetti (per id, con la quantità) e il borsellino con le monete; un'opzione di sole monete lascia vuoti gli oggetti. È la stessa forma dei background.",
+				Proprieta: []string{"equipaggiamento-di-partenza"}},
+			{Titolo: "Livelli", Aiuto: "Un blocco per ogni livello di classe, di solito venti: bonus di competenza, privilegi, risorse (una riga per livello, con il valore che hanno a quel livello) e, per chi lancia incantesimi, slot e incantesimi preparati. Ogni livello compare una volta sola.",
+				Proprieta: []string{"proprietà-di-classe"}},
+			{Titolo: "Incantesimi", Aiuto: "Solo per una classe che lancia incantesimi: la caratteristica con cui li lancia, come i suoi livelli contano per gli slot di un multiclasse (completa, metà, patto) e la sua lista. La lista è quella di una o più classi del catalogo più gli incantesimi che aggiungi, del catalogo o tuoi: si cercano per nome.",
+				Proprieta: []string{"caratteristica-da-incantatore", "progressione-incantesimi", "lista-incantesimi"}},
+			{Titolo: "Opzioni", Aiuto: "Facoltative: elenchi di opzioni tra cui il personaggio sceglie, come la Metamagia dello stregone o le Suppliche occulte del warlock. Per ogni gruppo: da quale privilegio viene, quante opzioni spettano in tutto a partire da un livello della classe, e le opzioni. Il livello minimo e le opzioni richieste (per nome) sono la parte del prerequisito che la scheda controlla.",
+				Proprieta: []string{"opzioni-di-classe"}},
+		},
+	},
+}
+
+const titoloPassoFinale = "Controllo e salvataggio"
+
+func trovaModuloCreazione(chiave string) *moduloCreazione {
+	for i := range moduliCreazione {
+		if moduliCreazione[i].Chiave == chiave {
+			return &moduliCreazione[i]
+		}
+	}
+	return nil
+}
+
+func (mod *moduloCreazione) titoliPassi() []string {
+	titoli := make([]string, 0, len(mod.Passi)+1)
+	for _, p := range mod.Passi {
+		titoli = append(titoli, p.Titolo)
+	}
+	return append(titoli, titoloPassoFinale)
+}
+
+func (mod *moduloCreazione) archivio() archivioUI {
+	base := "/app/crea/" + mod.Chiave
+	return archivioUI{Tipo: mod.Tipo, Titolo: "I miei contenuti di questo tipo", TitoloPubblici: "Pubblici, di altri utenti",
+		Vuoto: "Nessun contenuto salvato.", Base: base, Bersaglio: "archivio-creazione", Apri: base + "?id="}
+}
+
+// opzioniClassi elenca le classi del catalogo, per nome.
+func (h *HTTPHandler) opzioniClassi() []opzione {
+	nomi := h.opzioniPerDeck().NomiClassi
+	out := make([]opzione, 0, len(nomi))
+	for id, nome := range nomi {
+		out = append(out, opzione{Valore: id, Label: nome})
+	}
+	sort.Slice(out, func(a, b int) bool { return out[a].Label < out[b].Label })
+	return out
+}
+
+// catalogoRiferimento descrive un catalogo a cui i moduli rimandano per id.
+type catalogoRiferimento struct {
+	// Tabella: la tabella del database con id e nome delle voci
+	Tabella string
+	// Elenco: l'indirizzo REST che cerca per nome ("" per i cataloghi brevi,
+	// che si scelgono da un elenco)
+	Elenco string
+	// TipoContenuto: il tipo dei contenuti degli utenti dello stesso genere
+	// ("" se non ce ne sono)
+	TipoContenuto string
+	// Vuoto: il messaggio se la ricerca non trova nulla
+	Vuoto string
+}
+
+var cataloghiRiferimento = map[string]catalogoRiferimento{
+	"incantesimo": {Tabella: "incantesimi", Elenco: "/rest/incantesimi", TipoContenuto: deck.TipoIncantesimo, Vuoto: "Nessun incantesimo con questo nome."},
+	"oggetto":     {Tabella: "oggetti", Elenco: "/rest/oggetti", TipoContenuto: oggetti.TipoContenuto, Vuoto: "Nessun oggetto con questo nome."},
+	"mostro":      {Tabella: "mostri", Elenco: "/rest/mostri", TipoContenuto: mostri.TipoContenuto, Vuoto: "Nessun mostro con questo nome."},
+	"condizione":  {Tabella: "condizioni"},
+	"maestria":    {Tabella: "maestrie"},
+	"talento":     {Tabella: "talenti"},
+	"specie":      {Tabella: "specie"},
+	"sottoclasse": {Tabella: "sottoclassi"},
+	"background":  {Tabella: "background"},
+	"classe":      {Tabella: "classi", Elenco: "/rest/classi", TipoContenuto: classi.TipoContenutoClasse, Vuoto: "Nessuna classe con questo nome."},
+	// le sole classi del catalogo: per i campi che non ammettono quelle degli utenti
+	"classe-catalogo": {Tabella: "classi", Elenco: "/rest/classi", Vuoto: "Nessuna classe del catalogo con questo nome."},
+}
+
+// nomiCatalogo restituisce id → nome delle voci di un catalogo, letti una
+// volta sola (un errore non è fatale: si ritenta alla richiesta successiva).
+func (h *HTTPHandler) nomiCatalogo(genere string) map[string]string {
+	catalogo, ok := cataloghiRiferimento[genere]
+	if !ok || h.db == nil {
+		return nil
+	}
+	h.rifMu.Lock()
+	defer h.rifMu.Unlock()
+	if nomi, ok := h.rifNomi[genere]; ok {
+		return nomi
+	}
+	rows, err := h.db.Query("SELECT id, nome FROM " + catalogo.Tabella)
+	if err != nil {
+		log.Printf("WARN nomiCatalogo %s: %v", genere, err)
+		return nil
+	}
+	defer rows.Close()
+	nomi := map[string]string{}
+	for rows.Next() {
+		var id, nome string
+		if err := rows.Scan(&id, &nome); err != nil {
+			log.Printf("WARN nomiCatalogo %s: %v", genere, err)
+			return nil
+		}
+		nomi[id] = nome
+	}
+	if rows.Err() != nil {
+		return nil
+	}
+	if h.rifNomi == nil {
+		h.rifNomi = map[string]map[string]string{}
+	}
+	h.rifNomi[genere] = nomi
+	return nomi
+}
+
+// opzioniCatalogo elenca le voci di un catalogo breve, per nome.
+func (h *HTTPHandler) opzioniCatalogo(genere string) func() []opzione {
+	return func() []opzione {
+		nomi := h.nomiCatalogo(genere)
+		out := make([]opzione, 0, len(nomi))
+		for id, nome := range nomi {
+			out = append(out, opzione{Valore: id, Label: nome})
+		}
+		sort.Slice(out, func(a, b int) bool { return out[a].Label < out[b].Label })
+		return out
+	}
+}
+
+// nomeRiferimento dice a quale voce porta un id; i contenuti degli utenti
+// non hanno un nome da mostrare senza chiederlo all'archivio.
+func (h *HTTPHandler) nomeRiferimento(genere, id string) string {
+	if strings.HasPrefix(id, "cu-") {
+		return "contenuto di un utente"
+	}
+	if nome, ok := h.nomiCatalogo(genere)[id]; ok {
+		return nome
+	}
+	return "non è nel catalogo"
+}
+
+type risultatiRiferimentoUI struct {
+	Campo     string
+	Voci      []voceSelettoreUI
+	Messaggio string
+}
+
+// handleCreazioneRiferimenti risponde alla ricerca accanto a un campo che
+// contiene un id: le voci del catalogo con quel nome e i contenuti degli
+// utenti dello stesso genere visibili a chi cerca. Scegliere una voce manda
+// "imp:<campo>=<id>" nel form del modulo.
+func (h *HTTPHandler) handleCreazioneRiferimenti(w http.ResponseWriter, r *http.Request) {
+	catalogo, ok := cataloghiRiferimento[mux.Vars(r)["genere"]]
+	if !ok || catalogo.Elenco == "" {
+		http.NotFound(w, r)
+		return
+	}
+	sess := webauthtransports.GetSessione(r)
+	risultati := risultatiRiferimentoUI{Campo: r.URL.Query().Get("campo")}
+	testo := strings.TrimSpace(r.URL.Query().Get("q"))
+	if len([]rune(testo)) < 2 || risultati.Campo == "" {
+		h.frammento(w, "crea", "riferimento-risultati", risultati)
+		return
+	}
+	// la risposta di ogni elenco ha le voci sotto una chiave diversa: è
+	// l'unico elenco di oggetti con id e nome
+	var risposta map[string]json.RawMessage
+	valori := url.Values{"nome": {testo}, "$limit": {"8"}}
+	if err := h.chiamataJSON(r.Context(), sess, http.MethodGet, catalogo.Elenco+"?"+valori.Encode(), nil, &risposta); err != nil {
+		risultati.Messaggio = err.Error()
+		h.frammento(w, "crea", "riferimento-risultati", risultati)
+		return
+	}
+	for _, grezzo := range risposta {
+		var voci []struct {
+			ID   string `json:"id"`
+			Nome string `json:"nome"`
+		}
+		if json.Unmarshal(grezzo, &voci) != nil {
+			continue
+		}
+		for _, v := range voci {
+			if v.ID != "" && v.Nome != "" {
+				risultati.Voci = append(risultati.Voci, voceSelettoreUI{Valore: v.ID, Etichetta: v.Nome, Nota: v.ID})
+			}
+		}
+	}
+	if catalogo.TipoContenuto != "" {
+		var utenti elencoContenutiAPI
+		valori = url.Values{"tipo": {catalogo.TipoContenuto}, "nome": {testo}, "$limit": {"8"}}
+		if err := h.chiamataJSON(r.Context(), sess, http.MethodGet, "/rest/contenuti?"+valori.Encode(), nil, &utenti); err == nil {
+			for _, c := range utenti.Contenuti {
+				risultati.Voci = append(risultati.Voci, voceSelettoreUI{Valore: c.ID, Etichetta: c.Nome, Nota: "contenuto utente, " + c.Stato})
+			}
+		}
+	}
+	if len(risultati.Voci) == 0 {
+		risultati.Messaggio = catalogo.Vuoto
+	}
+	h.frammento(w, "crea", "riferimento-risultati", risultati)
+}
+
+// confModuliCreazione: ciò che il motore non può ricavare dallo swagger.
+func (h *HTTPHandler) confModuliCreazione() confModuli {
+	return confModuli{
+		// identificativi e collegamenti che niente valorizza; i discriminanti
+		// e tipo-elemento li mette il modulo
+		Nascoste: func() map[string]bool {
+			nascoste := map[string]bool{"*.id": true, "*.link": true, "*.tipo-elemento": true, "*.tipo-effetto-spell": true,
+				// la sorgente e il livello di un privilegio li scrive
+				// l'archivio; il bonus di competenza è del livello della
+				// classe, non della sottoclasse
+				"Tratto.id-dettaglio-sorgente": true, "Tratto.livello": true, "ProprietaLivelloSottoclasse.bonus-competenza": true}
+			// i blocchi per tipo ripetono i dati di base dell'oggetto: valgono quelli del primo passo
+			for _, schema := range []string{"Utensile", "Armatura", "Arma", "FocusIncantesimo", "AttrezzaturaAvventuriero", "CiboBevandeAlloggio", "CavalcaturaVeicolo"} {
+				for _, p := range []string{"nome", "descrizione", "documentazione-di-riferimento", "tipo-oggetto"} {
+					nascoste[schema+"."+p] = true
+				}
+			}
+			return nascoste
+		}(),
+		Fisse: map[string]map[string]interface{}{
+			"DatiIncantesimo":         {"tipo-elemento": "incantesimo"},
+			"Attacco":                 {"tipo-elemento": "attacco"},
+			"Effetto":                 {"tipo-elemento": "effetto"},
+			"Cura":                    {"tipo-elemento": "cura"},
+			"TipiDiDanno":             {"categoria": "Danno"},
+			"Condizioni":              {"categoria": "Condizione"},
+			"Azione":                  {"tipo-elemento": "azione"},
+			"DatiOggetto":             {"quantità": float64(1), "rarità": "Nessuna"},
+			"ProprietaMagicheOggetto": {"richiede-sintonia": false},
+		},
+		// i oneOf che hanno per discriminante tipo-elemento (le azioni leggendarie)
+		Discriminanti: map[string]map[string]string{
+			"tipo-elemento": {"Attacco": "attacco", "Azione": "azione", "Effetto": "effetto", "Cura": "cura", "Incantesimo": "incantesimo"},
+		},
+		Opzioni: map[string]func() []opzione{
+			"DatiIncantesimo.classi": h.opzioniClassi,
+			// i cataloghi brevi si scelgono da un elenco, ovunque compaia il loro id
+			"*.id-condizione": h.opzioniCatalogo("condizione"),
+			"*.id-maestria":   h.opzioniCatalogo("maestria"),
+			"*.id-talento":    h.opzioniCatalogo("talento"),
+			"*.id-specie":     h.opzioniCatalogo("specie"),
+			"*.id-classe":     h.opzioniCatalogo("classe"),
+		},
+		// i cataloghi lunghi si cercano per nome
+		Riferimenti: map[string]string{"id-incantesimo": "incantesimo", "id-oggetto": "oggetto", "id-mostro": "mostro",
+			// la classe di una sottoclasse: del catalogo o di un utente
+			"DatiSottoClasse.id-classe-associata": "classe",
+			// elenchi di id: la lista di incantesimi di una classe (le due
+			// proprietà stanno in un oggetto senza nome, da cui il punto
+			// iniziale) e gli oggetti base di un oggetto magico
+			".come-classi": "classe-catalogo", ".incantesimi": "incantesimo", "oggetti-base": "oggetto"},
+		NomeRiferimento: h.nomeRiferimento,
+		Etichette: map[string]string{
+			"scuola-di-magia": "Scuola di magia", "tempo-di-lancio": "Tempo di lancio", "tipo-area": "Forma dell'area",
+			"componenti-materiali": "Componenti materiali", "durata-dettaglio": "Durata strutturata",
+			"sempre-preparato": "Sempre preparato", "effetti-avanzati": "A livelli superiori",
+			"sintesi": "Sintesi per la carta", "effetto-incantesimo": "Blocco di effetti",
+			"slot-o-livello-incantesimo": "Vale da (slot o livello)", "ripetizione-effetto": "Ripetizioni dell'effetto",
+			"unità-di-misura": "Unità di misura", "tiro-salvezza": "Tiro salvezza su", "cd-formula": "CD (formula)",
+			"classe-difficoltà": "CD (numero fisso)", "danni-al-successo": "Danni se il tiro riesce",
+			"numero-di-dadi": "Numero di dadi", "tipo-di-dado": "Tipo di dado", "tipo-di-danno": "Tipo di danno",
+			"caratteristica-associata": "Caratteristica associata", "condizione-applicazione": "Si applica quando",
+			"consumo-risorsa": "Consumo di una risorsa", "movimento-forzato": "Movimento forzato",
+			"livello-condizione": "Livello della condizione", "si-applica-a": "Si applica a",
+			"valore-fisso": "Valore fisso", "bonus-competenza": "Aggiunge il bonus di competenza",
+			"moltiplicatore-livello": "Moltiplicatore del livello", "livello-riferimento": "Livello di riferimento",
+			"tipo-modifica": "Tipo di modifica", "cd-fuga": "CD per sfuggire", "vantaggio-svantaggio": "Vantaggio o svantaggio",
+			"distanza-massima": "Distanza massima", "distanza-minima": "Distanza minima", "abilità-bersaglio": "Abilità",
+			"caratteristica-bersaglio": "Caratteristica", "tiro-per-colpire-bersaglio": "Tiri per colpire",
+			"effetti-al-colpo": "Effetti al colpo", "effetto-attacco": "Effetto dell'attacco",
+			"danno-alternativo": "Danno alternativo", "forma-area-effetto": "Forma dell'area",
+			"dimensione-area-effetto": "Dimensione dell'area", "colpisce-automaticamente": "Colpisce automaticamente",
+			"ha-portata": "Ha portata", "tipo-competenza": "Competenza", "tipo-di-azione": "Tipo di azione",
+			"punti-ferita-temporanei": "Punti ferita temporanei", "turno-di": "Turno di",
+			"tipo-oggetto": "Tipo di oggetto", "quantità": "Quantità", "rarità": "Rarità", "proprieta": "Proprietà del tipo",
+			"proprietà-magiche": "Proprietà magiche", "richiede-sintonia": "Richiede sintonia",
+			"armonizzazione-prerequisiti": "Prerequisito della sintonia", "effetti-magici": "Effetti magici",
+			"effetto-magico-tipo": "Tipo di effetto", "effetto-magico": "Effetto", "cariche-da-spendere": "Cariche da spendere",
+			"oggetto-base": "Oggetto base", "valore-oro": "Valore in monete d'oro", "tipo-moneta": "Moneta", "quantita": "Quantità",
+			"unita": "Unità di misura", "mani-occupate": "Mani occupate", "classe-armatura": "Classe armatura",
+			"bonus-caratteristica": "Aggiunge il modificatore di", "valore-forza-richiesto": "Forza richiesta",
+			"svantaggio-stealth": "Svantaggio a Furtività", "tipo-danno": "Tipo di danno", "numero-dadi": "Numero di dadi",
+			"tipo-dado": "Tipo di dado", "nome-proprieta": "Proprietà", "id-maestria": "Maestria (id)", "proprieta-arma": "Proprietà dell'arma",
+			"focus-incantesimo": "Focus da incantatore", "attrezzatura-avventuriero": "Attrezzatura da avventuriero",
+			"cibo-bevande-alloggio": "Cibo, bevande o alloggio", "cavalcatura-veicolo": "Cavalcatura o veicolo",
+			"tipo-di-creazione": "Permette di creare", "tipo-creazione": "Oggetto creato", "classe-difficolta": "CD",
+			"id-oggetto-variante": "Oggetto variante (id)", "tipo-alloggio": "Tenore dell'alloggio", "velocita": "Velocità",
+			"capacita-carico": "Capacità di carico", "punti-ferita": "Punti ferita", "soglia-danno": "Soglia di danno",
+			"sotto-tabelle": "Sotto-tabelle", "valore-attuale": "Valore attuale", "valore-massimo": "Valore massimo",
+			"reset-con-riposo-breve": "Si recupera con un riposo breve", "reset-con-riposo-lungo": "Si recupera con un riposo lungo",
+			"reset-alba": "Si recupera all'alba", "reset-inizio-turno": "Si recupera a inizio turno",
+			"proprietà-recupero": "Quanto si recupera", "proprietà-recupero-riposo-breve": "Quanto si recupera con un riposo breve",
+			"formula-valore-massimo": "Valore massimo (formula)", "valore-massimo-situazionale": "Valore massimo in una situazione",
+			"id-incantesimo": "Incantesimo (id)", "classe-difficoltà-incantesimo": "CD",
+			"oggetti-base":        "Oggetti base (id)",
+			"proprietà-di-classe": "Livelli", "dado-vita": "Dado vita", "caratteristiche-primarie": "Caratteristiche primarie", "competenze": "Competenze", "equipaggiamento-di-partenza": "Equipaggiamento di partenza", "lista-incantesimi": "Lista degli incantesimi", "caratteristica-da-incantatore": "Caratteristica da incantatore", "progressione-incantesimi": "Progressione degli slot nel multiclasse", "come-classi": "Usa la lista di (classi del catalogo)", "multiclasse": "Come seconda classe (multiclasse)", "categorie-armature": "Armature (categorie)", "categorie-armi": "Armi (categorie)", "proprietà-armi-da-guerra": "Armi da guerra: solo con queste proprietà", "regola-multiclasse": "Regola speciale nel multiclasse", "armi-da-guerra": "Competenza nelle armi da guerra", "dalla-lista-della-classe": "Dalla lista di abilità della classe", "opzione-a": "Opzione A", "opzione-b": "Opzione B", "opzione-c": "Opzione C", "tiri-salvezza": "Tiri salvezza", "combinazione": "Combinazione", "strumenti": "Strumenti", "armi": "Armi", "armature": "Armature", "borsellino": "Borsellino",
+			"id-classe-associata": "Classe", "proprietà-di-sottoclasse": "Livelli", "livello-classe": "Livello di classe", "tratti-di-classe": "Privilegi", "risorse-di-classe": "Risorse del livello", "valori-di-classe": "Valori della tabella", "modificatori-velocita": "Modificatori di velocità", "incantesimi-di-classe": "Slot e incantesimi preparati", "incantesimi-di-sottoclasse": "Incantesimi sempre preparati", "slot-incantesimi": "Slot", "numero-slot": "Numero di slot", "livello-slot-incantesimo": "Livello dello slot", "incantesimi-preparati": "Incantesimi preparati", "trucchetti-conosciuti": "Trucchetti conosciuti", "livello-massimo-incantesimi": "Livello massimo degli incantesimi", "innesco": "Innesco",
+			"eccetto": "Eccetto (tipi di danno)", "eccetto-descrizione": "Eccetto (altro)",
+			"tipo-creatura": "Tipo di creatura", "sotto-tipo": "Sottotipo", "grado-sfida": "Grado sfida",
+			"punti-esperienza": "Punti esperienza", "modificatore-iniziativa": "Modificatore di iniziativa",
+			"punti-ferita-formula": "Punti ferita (formula)", "dettaglio-taglia": "Taglia (dettaglio)", "classe-armatura-formula": "Classe armatura (formula)", "velocità": "Velocità", "abilità": "Abilità", "immunità": "Immunità",
+			"vulnerabilità": "Vulnerabilità", "azioni-leggendarie": "Azioni leggendarie", "elenco-azioni": "Azioni leggendarie",
+			"azione-leggendaria": "Contenuto dell'azione", "numero-utilizzi": "Numero di utilizzi", "tipo-azione": "Tipo di azione",
+			"tipo-di-sorgente": "Sorgente del tratto", "id-dettaglio-sorgente": "Sorgente (id)", "numero-scelte": "Quante scelte", "categoria-talento": "Categoria del talento",
+			"id-attacco": "Attacco (id)", "livello-lancio": "Livello a cui lo lancia", "volte-al-giorno": "Volte al giorno",
+			"bonus-attacco": "Bonus di attacco", "id-fonte": "Fonte (id)", "id-oggetto": "Oggetto (id)", "nome-risorsa": "Nome della risorsa",
+			"id-risorsa": "Risorsa (id)", "tiro-salvezza-mostro": "Tiro salvezza", "tipo-di-condizione": "Condizione",
+			"caratteristica-incantatore": "Caratteristica da incantatore", "valore-minimo": "Valore minimo",
+		},
+		Varianti: map[string]string{
+			"attacco": "Attacco", "tiro-salvezza": "Tiro salvezza", "cura": "Cura", "effetto": "Effetto",
+			"GittataIncantesimoNumerica": "Distanza in metri", "GittataIncantesimiRavvicinati": "Tocco o sé stessi",
+			"GittataIncantesimoDescrittiva": "Descrizione libera",
+			"Danno":                         "Danni", "TiroSalvezzaEffetto": "Tiro salvezza", "ElementoDanno": "Danno", "Effetto": "Effetto",
+			"Incantesimo": "Incantesimo completo", "RiferimentoIncantesimoOggetto": "Incantesimo del catalogo (riferimento)",
+			"Pieno": "Tutto", "Metà": "La metà", "Fisso": "Un valore fisso", "Tiro di Dado": "Un tiro di dado",
+			"TipiDiDanno": "Tipo di danno", "Condizioni": "Condizione", "azione": "Azione", "incantesimo": "Incantesimo",
+			"TipoModValoreTotaleCaratteristica":             "Punteggio di caratteristica (valore)",
+			"TipoModBonusCaratteristica":                    "Aumento di caratteristica",
+			"TipoModVantaggioSvantaggio":                    "Vantaggio o svantaggio",
+			"TipoModClasseArmatura":                         "Classe armatura (modifica)",
+			"TipoModDifesa":                                 "Resistenza, immunità o vulnerabilità",
+			"TipoModCondizione":                             "Condizione (applica o rimuove)",
+			"TipoModSlotArmonizzazione":                     "Slot di sintonia",
+			"TipoModSenso":                                  "Senso",
+			"TipoModPuntiVitaMassimi":                       "Punti ferita massimi",
+			"TipoModIniziativa":                             "Iniziativa",
+			"TipoModLingua":                                 "Lingua",
+			"TipoModCompetenzaTiroSalvezza":                 "Competenza in un tiro salvezza",
+			"TipoModCompetenzaAbilita":                      "Competenza in un'abilità",
+			"TipoModCompetenzaArma":                         "Competenza in un'arma",
+			"TipoModCompetenzaArmatura":                     "Competenza in un'armatura",
+			"TipoModCompetenzaUtensile":                     "Competenza in un utensile",
+			"TipoModValoreTiroSalvezza":                     "Tiro salvezza (valore)",
+			"TipoModAbilita":                                "Abilità (bonus)",
+			"TipoModGlobaleClasseDifficoltaTiroIncantesimi": "CD o tiro per colpire degli incantesimi",
+			"TipoModGlobaleTiroPerColpireArma":              "Tiro per colpire con le armi",
+			"TipoModClasseDifficoltaCustom":                 "Classe di difficoltà personalizzata",
+			"TipoModVelocita":                               "Velocità",
+			"TipoModTiro":                                   "Bonus o malus a un tiro",
+			"TipoModDanno":                                  "Danni aggiuntivi",
+			"TipoModClasseArmaturaBase":                     "Classe armatura base (formula)",
+			"TipoModAttacchiExtra":                          "Attacchi extra",
+			"TipoModCritico":                                "Colpo critico (soglia)",
+			"TipoModEsitoAutomatico":                        "Esito automatico di un tiro",
+			"TipoModRestrizione":                            "Restrizione (ciò che non può fare)",
+			"TipoModIncantesimo":                            "Modifica a un incantesimo (tempo di lancio, gittata…)",
+		},
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Vista
+// ---------------------------------------------------------------------------
+
+type creazioneUI struct {
+	Modulo         *moduloCreazione
+	Procedura      proceduraUI
+	Passo          int
+	Finale         bool
+	Aiuto          string
+	Errore, Avviso string
+	// Documento: il JSON del documento, per il campo nascosto "doc"
+	Documento string
+	Radice    nodoModulo
+	// passo finale
+	Errori      []string
+	Anteprima   string
+	Salvataggio salvataggioUI
+	ID          string
+	Mio         bool
+}
+
+func documentoDa(testo string) map[string]interface{} {
+	var doc map[string]interface{}
+	if testo != "" {
+		decoder := json.NewDecoder(strings.NewReader(testo))
+		if decoder.Decode(&doc) != nil {
+			doc = nil
+		}
+	}
+	return doc
+}
+
+// proceduraCreazione interpreta il form, applica l'azione chiesta e prepara
+// il passo da mostrare.
+func (h *HTTPHandler) proceduraCreazione(mod *moduloCreazione, q url.Values) creazioneUI {
+	motore := h.moduli
+	doc := documentoDa(q.Get("doc"))
+	if doc == nil {
+		doc, _ = motore.predefinito(motore.schema(mod.Schema), mod.Schema).(map[string]interface{})
+		if doc == nil {
+			doc = map[string]interface{}{}
+		}
+	}
+	titoli := mod.titoliPassi()
+	attuale, destinazione := passoRichiesto(q, len(titoli))
+	// i campi arrivati sono quelli disegnati con il valore che il documento
+	// aveva: lo stesso motore li riporta, poi vale il valore nuovo
+	motore = h.moduli.conNascoste(mod.Blocchi.nascoste(doc))
+	if attuale <= len(mod.Passi) {
+		motore.aggiornaPasso(mod.Schema, doc, mod.Passi[attuale-1].Proprieta, q)
+	}
+	motore.applicaAzione(mod.Schema, doc, q.Get("azione"))
+	tolti := mod.Blocchi.togliEstranei(doc)
+	motore = h.moduli.conNascoste(mod.Blocchi.nascoste(doc))
+
+	ui := creazioneUI{Modulo: mod, Passo: destinazione, Procedura: nuovaProcedura(titoli, destinazione),
+		ID: q.Get("id"), Mio: q.Get("mio") == "1"}
+	if len(tolti) > 0 {
+		nomi := make([]string, 0, len(tolti))
+		for _, chiave := range tolti {
+			nomi = append(nomi, motore.etichetta(mod.Blocchi.Schema, chiave))
+		}
+		valore, _ := doc[mod.Blocchi.Da].(string)
+		ui.Avviso = fmt.Sprintf("Ho tolto dalle proprietà del tipo ciò che non corrisponde al tipo %q: %s.", valore, strings.Join(nomi, ", "))
+	}
+	testo, _ := json.Marshal(doc)
+	ui.Documento = string(testo)
+	if destinazione <= len(mod.Passi) {
+		ui.Aiuto = mod.Passi[destinazione-1].Aiuto
+		ui.Radice = motore.disegnaPasso(mod.Schema, doc, mod.Passi[destinazione-1].Proprieta)
+		return ui
+	}
+	ui.Finale = true
+	ui.Errori = motore.errori(mod.Schema, doc)
+	bello, _ := json.MarshalIndent(doc, "", "  ")
+	ui.Anteprima = string(bello)
+	nome, _ := doc[mod.NomeDa].(string)
+	ui.Salvataggio = salvataggioUI{ID: ui.ID, Nome: nome, Mio: ui.Mio, Azione: "/app/crea/" + mod.Chiave + "/salva"}
+	return ui
+}
+
+// ---------------------------------------------------------------------------
+// Handler
+// ---------------------------------------------------------------------------
+
+func (h *HTTPHandler) moduloDellaRichiesta(w http.ResponseWriter, r *http.Request) *moduloCreazione {
+	mod := trovaModuloCreazione(mux.Vars(r)["modulo"])
+	if mod == nil {
+		http.NotFound(w, r)
+	}
+	return mod
+}
+
+func (h *HTTPHandler) handleCreazionePagina(w http.ResponseWriter, r *http.Request) {
+	mod := h.moduloDellaRichiesta(w, r)
+	if mod == nil {
+		return
+	}
+	sess := webauthtransports.GetSessione(r)
+	valori := url.Values{}
+	var erroreApertura string
+	q := r.URL.Query()
+	switch {
+	case q.Get("id") != "":
+		// un contenuto salvato: da modificare se è mio, da copiare altrimenti
+		if v, err := h.apriContenutoCreato(r.Context(), sess, mod, q.Get("id")); err != nil {
+			erroreApertura = "Contenuto non aperto: " + err.Error()
+		} else {
+			valori = v
+		}
+	case q.Get("da") != "" && mod.Catalogo != "":
+		// una voce del catalogo come punto di partenza
+		if v, err := h.copiaDalCatalogo(r.Context(), sess, mod, q.Get("da")); err != nil {
+			erroreApertura = "Voce del catalogo non copiata: " + err.Error()
+		} else {
+			valori = v
+		}
+	}
+	h.render(w, "crea", map[string]interface{}{
+		"Creazione":      h.proceduraCreazione(mod, valori),
+		"ErroreApertura": erroreApertura,
+		"Archivio":       h.archivio(r.Context(), sess, mod.archivio(), true),
+	})
+}
+
+func (h *HTTPHandler) handleCreazionePasso(w http.ResponseWriter, r *http.Request) {
+	mod := h.moduloDellaRichiesta(w, r)
+	if mod == nil {
+		return
+	}
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "form non valido", http.StatusBadRequest)
+		return
+	}
+	h.frammento(w, "crea", "creazione-procedura", h.proceduraCreazione(mod, r.PostForm))
+}
+
+func (h *HTTPHandler) apriContenutoCreato(ctx context.Context, sess *webauth.Sessione, mod *moduloCreazione, id string) (url.Values, error) {
+	var c contenutoAPI
+	if err := h.chiamataJSON(ctx, sess, http.MethodGet, "/rest/contenuti/"+url.PathEscape(id), nil, &c); err != nil {
+		return nil, err
+	}
+	if c.Tipo != mod.Tipo || documentoDa(string(c.Dati)) == nil {
+		return nil, fmt.Errorf("il contenuto non è di questo tipo")
+	}
+	v := url.Values{"doc": {string(c.Dati)}, "id": {c.ID}}
+	if c.Mio {
+		v.Set("mio", "1")
+	}
+	return v, nil
+}
+
+func (h *HTTPHandler) copiaDalCatalogo(ctx context.Context, sess *webauth.Sessione, mod *moduloCreazione, id string) (url.Values, error) {
+	var doc map[string]interface{}
+	indirizzo := mod.Catalogo + url.PathEscape(id)
+	if mod.CatalogoDi != nil {
+		if indirizzo = mod.CatalogoDi(h, id); indirizzo == "" {
+			return nil, fmt.Errorf("voce non trovata nel catalogo")
+		}
+	}
+	if err := h.chiamataJSON(ctx, sess, http.MethodGet, indirizzo, nil, &doc); err != nil {
+		return nil, err
+	}
+	for _, p := range mod.SoloCatalogo {
+		delete(doc, p)
+	}
+	testo, _ := json.Marshal(doc)
+	return url.Values{"doc": {string(testo)}}, nil
+}
+
+// handleCreazioneSalva salva il documento: aggiorna il contenuto aperto (se è
+// di chi salva e non è chiesto "come nuovo"), altrimenti ne crea uno nuovo.
+func (h *HTTPHandler) handleCreazioneSalva(w http.ResponseWriter, r *http.Request) {
+	mod := h.moduloDellaRichiesta(w, r)
+	if mod == nil {
+		return
+	}
+	sess := webauthtransports.GetSessione(r)
+	ctx := r.Context()
+	rispondi := func(a archivioUI, salvataggio *salvataggioUI) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		if salvataggio != nil {
+			h.templates["crea"].ExecuteTemplate(w, "creazione-salvataggio", salvataggio)
+		}
+		h.templates["crea"].ExecuteTemplate(w, "archivio-contenuti", a)
+	}
+	fallito := func(messaggio string) {
+		a := h.archivio(ctx, sess, mod.archivio(), true)
+		a.Errore = messaggio
+		rispondi(a, nil)
+	}
+	if err := r.ParseForm(); err != nil {
+		fallito("form non valido")
+		return
+	}
+	q := r.PostForm
+	doc := documentoDa(q.Get("doc"))
+	if doc == nil {
+		fallito("documento non leggibile")
+		return
+	}
+	nome, _ := doc[mod.NomeDa].(string)
+	if nome = strings.TrimSpace(nome); nome == "" {
+		fallito("Manca il nome: torna al primo passo.")
+		return
+	}
+	if errori := h.moduli.errori(mod.Schema, doc); len(errori) > 0 {
+		fallito(fmt.Sprintf("Il documento ha %d errori: correggili prima di salvare.", len(errori)))
+		return
+	}
+	dati, _ := json.Marshal(doc)
+	var salvato contenutoAPI
+	var err error
+	messaggio := "Salvato."
+	if id := q.Get("id"); id != "" && q.Get("mio") == "1" && q.Get("come") != "nuovo" {
+		corpo, _ := json.Marshal(map[string]interface{}{"nome": nome, "dati": json.RawMessage(dati)})
+		err = h.chiamataJSON(ctx, sess, http.MethodPut, "/rest/contenuti/"+url.PathEscape(id), corpo, &salvato)
+		messaggio = "Modifiche salvate."
+	} else {
+		corpo, _ := json.Marshal(map[string]interface{}{"tipo": mod.Tipo, "nome": nome, "dati": json.RawMessage(dati)})
+		err = h.chiamataJSON(ctx, sess, http.MethodPost, "/rest/contenuti", corpo, &salvato)
+	}
+	if err != nil {
+		fallito(err.Error())
+		return
+	}
+	a := h.archivio(ctx, sess, mod.archivio(), true)
+	a.Messaggio = messaggio
+	rispondi(a, &salvataggioUI{ID: salvato.ID, Nome: salvato.Nome, Mio: true, FuoriBanda: true, Azione: "/app/crea/" + mod.Chiave + "/salva"})
+}
+
+func (h *HTTPHandler) handleCreazioneArchivio(w http.ResponseWriter, r *http.Request) {
+	mod := h.moduloDellaRichiesta(w, r)
+	if mod == nil {
+		return
+	}
+	if mux.Vars(r)["tipo"] != mod.Tipo {
+		http.NotFound(w, r)
+		return
+	}
+	h.azioneArchivio(w, r, "crea", mod.archivio(), true)
+}
+
+// azioneArchivio esegue la richiesta di pubblicazione o la cancellazione di
+// un contenuto dell'archivio a e ridisegna l'archivio.
+func (h *HTTPHandler) azioneArchivio(w http.ResponseWriter, r *http.Request, pagina string, a archivioUI, conPubblici bool) {
+	sess := webauthtransports.GetSessione(r)
+	vars := mux.Vars(r)
+	metodo, suffisso, messaggio := http.MethodDelete, "", "Cancellato."
+	if vars["azione"] == "pubblica" {
+		metodo, suffisso = http.MethodPost, "/richiesta-pubblicazione"
+		messaggio = "Pubblicazione richiesta: sarà visibile a tutti dopo l'approvazione di un amministratore."
+	}
+	// l'archivio è per tipo: non si agisce su un contenuto di un altro tipo
+	var c contenutoAPI
+	err := h.chiamataJSON(r.Context(), sess, http.MethodGet, "/rest/contenuti/"+url.PathEscape(vars["id"]), nil, &c)
+	if err == nil && c.Tipo != a.Tipo {
+		err = fmt.Errorf("contenuto non trovato")
+	}
+	if err == nil {
+		err = h.chiamataJSON(r.Context(), sess, metodo, "/rest/contenuti/"+url.PathEscape(vars["id"])+suffisso, nil, nil)
+	}
+	a = h.archivio(r.Context(), sess, a, conPubblici)
+	if err != nil {
+		a.Errore = err.Error()
+	} else {
+		a.Messaggio = messaggio
+	}
+	h.frammento(w, pagina, "archivio-contenuti", a)
+}

@@ -1,41 +1,49 @@
-.PHONY: fmt vet build run test test-e2e bench bench-save bench-compare loadtest docker-up docker-down clean
+.PHONY: run build test migrate studio build-studio test-studio test-apps
 
-fmt:
-	go fmt ./...
+# Avvia il server caricando le variabili da .env
+run:
+	export $(shell cat .env | xargs) && go run ./cmd/server/main.go
 
-vet: fmt
-	go vet ./...
+# Avvia lo Studio (apps/studio): tutti gli strumenti in un'unica applicazione;
+# l'API va avviata a parte
+studio:
+	export $(shell cat .env | xargs) && cd apps/studio && \
+	STUDIO_API_URL=$${STUDIO_API_URL:-http://localhost:$${SERVER_PORT:-8083}} go run .
 
-build: vet
-	go build -o bin/api ./cmd/api
+# Compila lo Studio
+build-studio:
+	cd apps/studio && go build -o ../../bin/studio .
 
-run: build docker-up
-	./bin/api
+# Esegui i test dello Studio
+test-studio:
+	cd apps/studio && go test ./...
 
+# Compila il binario
+build:
+	go build -o bin/server ./cmd/server/main.go
+
+# Esegui tutti i test (le app di apps/ sono moduli a parte: vedi test-apps)
 test:
-	go test ./internal/...
+	go test ./...
 
-test-e2e:
-	go test -tags e2e -v .
+# Esegui i test delle app (modulo condiviso e Studio)
+test-apps:
+	cd apps/condiviso && go test ./...
+	cd apps/studio && go test ./...
 
-bench:
-	go test -bench=. -benchmem ./internal/...
+# Esegui i test con coverage
+test-coverage:
+	go test ./... -coverprofile=coverage.out
+	go tool cover -html=coverage.out
 
-bench-save:
-	go test -bench=. -benchmem -count=6 ./internal/... > bench.txt
+# Esegui solo i test di integrazione (richiede DB attivo)
+test-integration:
+	export $(shell cat .env | xargs) && \
+	TEST_DATABASE_URL="postgres://$$DB_USER:$$DB_PASSWORD@$$DB_HOST:$$DB_PORT/$$DB_NAME?sslmode=$$DB_SSLMODE" \
+	go test ./internal/oggetti/persistence/...
 
-bench-compare:
-	go test -bench=. -benchmem -count=6 ./internal/... > bench_new.txt
-	benchstat bench.txt bench_new.txt
-
-loadtest:
-	./scripts/loadtest.sh
-
-docker-up:
-	docker-compose up -d postgres
-
-docker-down:
-	docker-compose down
-
-clean:
-	rm -rf bin/
+# Applica le migration al DB locale
+migrate:
+	export $(shell cat .env | xargs) && \
+	psql "postgres://$$DB_USER:$$DB_PASSWORD@$$DB_HOST:$$DB_PORT/$$DB_NAME" \
+	-f db/migrations/001_create_oggetti.sql

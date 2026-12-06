@@ -1,0 +1,65 @@
+﻿Input: assets\srd\srd-5e-2024-IT.pdf
+Output: db\seed\.generated\output_completo.json
+Tipi: ['incantesimi', 'mostri', 'oggetti', 'classi', 'specie', 'linguaggi', 'maestrie', 'talenti', 'sottoclassi', 'background', 'regole', 'condizioni', 'armi', 'equipaggiamento']
+
+=== INCANTESIMI ===
+Ricerca limiti sezione incantesimi...
+  Sezione incantesimi: pagine 121 → 202
+  Righe nel flusso: 8971
+  Incantesimi trovati: 339 (+4 schede-mostro incorporate)
+=== MOSTRI ===
+  Sezione mostri: pagine 294 → 405
+  Mostri trovati: 332
+=== OGGETTI MAGICI ===
+  Sezione oggetti: pagine 221 → 288
+=== ARMI ===
+  Armi trovate: 38
+  Oggetti trovati: 258
+=== ARMI ===
+  Armi trovate: 38
+=== EQUIPAGGIAMENTO ===
+  Equipaggiamento d'avventura: 85
+  Munizioni: 5
+  Armature: 13
+  Strumenti: 25
+  Cavalcature: 8
+  Finimenti e veicoli da tiro: 10
+  Veicoli grandi: 7
+  Vitto e alloggio: 17
+  Servizi: 3
+=== CLASSI ===
+  Classi individuate: 12
+  Classi trovate: 12
+=== SPECIE ===
+  Specie trovate: 9
+=== LINGUAGGI ===
+  Lingue trovate: 19
+=== MAESTRIE ===
+  Maestrie trovate: 8
+=== TALENTI ===
+  Talenti trovati: 17
+=== SOTTOCLASSI ===
+  Sottoclassi trovate: 12
+=== BACKGROUND ===
+  Background trovati: 4
+=== REGOLE ===
+  Regole trovate: 139
+=== CONDIZIONI ===
+  Condizioni trovate: 15
+
+Pulizia del testo: {'intestazioni di pagina': 3, 'parole ricongiunte': 13}
+
+JSON salvato: db\seed\.generated\output_completo.json
+Totale entità: 1378
+  background: 4
+  classi: 12
+  condizioni: 15
+  incantesimi: 339
+  linguaggi: 19
+  maestrie: 8
+  mostri: 336
+  oggetti: 468
+  regole: 139
+  sottoclassi: 12
+  specie: 9
+  talenti: 17

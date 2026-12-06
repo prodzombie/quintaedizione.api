@@ -2,93 +2,139 @@ package classi
 
 import (
 	"context"
-	"io"
-	"log/slog"
-
-	"github.com/emiliopalmerini/quintaedizione.api/internal/shared"
+	"fmt"
 )
 
-type Service struct {
-	repo   Repository
-	logger *slog.Logger
+type service struct {
+	repo Repository
 }
 
-func NewService(repo Repository, logger *slog.Logger) *Service {
-	if logger == nil {
-		logger = slog.New(slog.NewTextHandler(io.Discard, nil))
-	}
-	return &Service{
-		repo:   repo,
-		logger: logger,
-	}
+func NewService(repo Repository) Service {
+	return &service{repo: repo}
 }
 
-func (s *Service) ListClassi(ctx context.Context, filter shared.ListFilter) (*ListClassiResponse, error) {
-	classi, total, err := s.repo.List(ctx, filter)
+// ---------------------------------------------------------------------------
+// Classi
+// ---------------------------------------------------------------------------
+
+func (s *service) GetAll(ctx context.Context, filtri FiltriClassi) (*ListaClassi, error) {
+	if filtri.Limit <= 0 {
+		filtri.Limit = 20
+	}
+
+	lista, totale, err := s.repo.FindAll(ctx, filtri)
 	if err != nil {
-		s.logger.Error("failed to list classi", "error", err)
-		return nil, shared.NewInternalError(err)
+		return nil, fmt.Errorf("service.GetAll: %w", err)
 	}
 
-	return &ListClassiResponse{
-		PaginationMeta: shared.PaginationMeta{Pagina: filter.Page(), NumeroDiElementi: total},
-		Classi:         classi,
+	pagina := 0
+	if filtri.Limit > 0 {
+		pagina = filtri.Offset / filtri.Limit
+	}
+
+	return &ListaClassi{
+		Pagina:           pagina,
+		NumeroDiElementi: totale,
+		Classi:           lista,
 	}, nil
 }
 
-func (s *Service) GetClasse(ctx context.Context, id string) (*Classe, error) {
-	classe, err := s.repo.GetByID(ctx, id)
+func (s *service) GetByID(ctx context.Context, id string) (*Classe, error) {
+	if id == "" {
+		return nil, ErrClasseIDMissing
+	}
+
+	c, err := s.repo.FindByID(ctx, id)
 	if err != nil {
-		s.logger.Error("failed to get classe", "id", id, "error", err)
-		return nil, shared.NewInternalError(err)
+		return nil, fmt.Errorf("service.GetByID: %w", err)
 	}
-	if classe == nil {
-		return nil, ErrClasseNotFound(id)
+	if c == nil {
+		return nil, ErrClasseNotFound
 	}
-	return classe, nil
+
+	return c, nil
 }
 
-func (s *Service) verifyClasseExists(ctx context.Context, classeID string) error {
-	classe, err := s.repo.GetByID(ctx, classeID)
+// ---------------------------------------------------------------------------
+// Sottoclassi (annidate)
+// ---------------------------------------------------------------------------
+
+func (s *service) GetSottoclassiByClasse(ctx context.Context, idClasse string, filtri FiltriSottoclassi) (*ListaSottoclassi, error) {
+	if idClasse == "" {
+		return nil, ErrClasseIDMissing
+	}
+
+	if filtri.Limit <= 0 {
+		filtri.Limit = 20
+	}
+
+	// Verifica che la classe esista
+	classe, err := s.repo.FindByID(ctx, idClasse)
 	if err != nil {
-		s.logger.Error("failed to verify classe existence", "id", classeID, "error", err)
-		return shared.NewInternalError(err)
+		return nil, fmt.Errorf("service.GetSottoclassiByClasse: %w", err)
 	}
 	if classe == nil {
-		return ErrClasseNotFound(classeID)
-	}
-	return nil
-}
-
-func (s *Service) ListSottoclassi(ctx context.Context, classeID string, filter shared.ListFilter) (*ListSottoclassiResponse, error) {
-	if err := s.verifyClasseExists(ctx, classeID); err != nil {
-		return nil, err
+		return nil, ErrClasseNotFound
 	}
 
-	sottoclassi, total, err := s.repo.ListSottoclassi(ctx, classeID, filter)
+	lista, totale, err := s.repo.FindSottoclassiByClasse(ctx, idClasse, filtri)
 	if err != nil {
-		s.logger.Error("failed to list sottoclassi", "classeID", classeID, "error", err)
-		return nil, shared.NewInternalError(err)
+		return nil, fmt.Errorf("service.GetSottoclassiByClasse: %w", err)
 	}
 
-	return &ListSottoclassiResponse{
-		PaginationMeta: shared.PaginationMeta{Pagina: filter.Page(), NumeroDiElementi: total},
-		Sottoclassi:    sottoclassi,
+	pagina := 0
+	if filtri.Limit > 0 {
+		pagina = filtri.Offset / filtri.Limit
+	}
+
+	return &ListaSottoclassi{
+		Pagina:           pagina,
+		NumeroDiElementi: totale,
+		Sottoclassi:      lista,
 	}, nil
 }
 
-func (s *Service) GetSottoclasse(ctx context.Context, classeID, sottoclasseID string) (*SottoClasse, error) {
-	if err := s.verifyClasseExists(ctx, classeID); err != nil {
-		return nil, err
+func (s *service) GetSottoclasseByID(ctx context.Context, idClasse string, idSottoclasse string) (*SottoClasse, error) {
+	if idClasse == "" {
+		return nil, ErrClasseIDMissing
+	}
+	if idSottoclasse == "" {
+		return nil, ErrSottoclasseIDMissing
 	}
 
-	sottoclasse, err := s.repo.GetSottoclasseByID(ctx, classeID, sottoclasseID)
+	// Verifica che la classe esista
+	classe, err := s.repo.FindByID(ctx, idClasse)
 	if err != nil {
-		s.logger.Error("failed to get sottoclasse", "classeID", classeID, "sottoclasseID", sottoclasseID, "error", err)
-		return nil, shared.NewInternalError(err)
+		return nil, fmt.Errorf("service.GetSottoclasseByID: %w", err)
 	}
-	if sottoclasse == nil {
-		return nil, ErrSottoclasseNotFound(sottoclasseID)
+	if classe == nil {
+		return nil, ErrClasseNotFound
 	}
-	return sottoclasse, nil
+
+	sc, err := s.repo.FindSottoclasseByID(ctx, idClasse, idSottoclasse)
+	if err != nil {
+		return nil, fmt.Errorf("service.GetSottoclasseByID: %w", err)
+	}
+	if sc == nil {
+		return nil, ErrSottoclasseNotFound
+	}
+
+	return sc, nil
+}
+
+func (s *service) GetSottoclassiByID(ctx context.Context, idSottoclasse string) (*SottoClasse, error) {
+
+	if idSottoclasse == "" {
+		return nil, ErrSottoclasseIDMissing
+	}
+
+	sc, err := s.repo.FindSottoclassiByID(ctx, idSottoclasse)
+	if err != nil {
+		return nil, fmt.Errorf("service.GetSottoclassiByID: %w", err)
+	}
+	if sc == nil {
+		return nil, ErrSottoclasseNotFound
+	}
+
+	return sc, nil
 }

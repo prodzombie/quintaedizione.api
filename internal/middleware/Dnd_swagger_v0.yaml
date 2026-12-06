@@ -1,0 +1,4911 @@
+openapi: 3.0.1
+info:
+  description: Questo swagger contiene tutte le API utili per consultare il modello dati di Dnd
+  version: "1.0"
+  title: DND REST API Italiane
+servers:
+  - url: /rest
+paths:
+  /incantesimi:
+    get:
+      tags:
+        - incantesimi
+      description: questa API viene impiegata per recuperare una lista di incantesimi secondo determinati filtri
+      parameters:
+        - name: nome
+          in: query
+          description: il nome dell'incantesimo da ricercare
+          schema:
+           type: string
+        - name: livello
+          in: query
+          description: il livello dell'incantesimo da ricercare, i valori sono da 0 a 9. I trucchetti sono classificati come incantesimi di livello 0.
+          schema:
+           type: integer
+           format: int32
+           minimum: 0
+           maximum: 9
+        - name: tempo-di-lancio
+          in: query
+          description: indica il tempo di lancio dell'incantesimo, questo parametro può essere valorizzato anche con "Rituale" per ricercare incantesimi che possono essere lanciati in questa modalità 
+          schema:
+            type: string
+        - name: gittata
+          in: query
+          description: la gittata dell'incantesimo, in piedi
+          schema:
+            type: string
+        - name: concentrazione
+          in: query
+          description: indica se l'incantesimo ricercato preveda concentrazione o meno
+          schema:
+            type: boolean
+        - name: rituale
+          in: query
+          description: indica se l'incantesimo ricerca possa essere lanciato come rituale
+          schema:
+            type: boolean
+        - name: componenti
+          in: query
+          description: le componenti necessarie per lanciare l'incantesimo, la valorizzazione accettata è una lista contenente al massimo i valori 'V', 'S' ed 'M'. Se incluso più di un valore, la ricerca è in "AND" e non in "OR"
+          schema:
+            type: array
+            maxItems: 3
+            items:
+              type: string
+              enum:
+                  - V
+                  - S
+                  - M
+        - name: componenti-materiali
+          in: query
+          description: il tipo di componenti materiali richieste per lanciare l'incantesimo, se sono più di una, separare ciascuna componente con una ','
+          schema:
+            type: string
+        - name: scuola-di-magia
+          in: query
+          description: la scuola di magia associata all'incantesimo
+          schema:
+            type: string
+            enum:
+              - Abiurazione
+              - Divinazione
+              - Evocazione
+              - Invocazione
+              - Necromanzia
+              - Illusionismo
+              - Trasmutazione
+              - Ammaliamento
+        - name: durata
+          in: query
+          description: la durata dell'incantesimo
+          schema:
+            type: string
+        - name: classi
+          in: query
+          description: la classe o l'elenco delle classi separate da ',' associate all'incantesimo, se sono più di una, la ricerca sarà in "AND" e non in "OR"
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente l'incantesimo
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - incantesimi
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  incantesimi:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Incantesimo'
+        "400":
+          description: "Bad Request"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: "Unauthorized"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: "Internal Server Error"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /incantesimi/{id-incantesimo}:
+    get:
+      tags:
+        - incantesimi
+      parameters:
+        - name: id-incantesimo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incantesimo'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /mostri:
+    get:
+      tags:
+        - mostri
+      parameters:
+        - name: nome
+          in: query
+          description: il nome del mostro da ricercare
+          schema:
+            type: string
+        - name: tipo-creatura
+          in: query
+          description: il tipo del mostro da ricercare
+          schema:
+            $ref: '#/components/schemas/TipoCreatura'
+        - name: grado-sfida
+          in: query
+          description: il grado sfida del mostro da ricercare; accetta decimali (0.25) o frazioni (1/4)
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente il mostro
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - mostri
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  mostri:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mostro'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /mostri/{id-mostro}:
+    get:
+      tags:
+        - mostri
+      parameters:
+        - name: id-mostro
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mostro'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /oggetti:
+    get:
+      tags:
+        - oggetti
+      parameters:
+        - name: nome
+          in: query
+          description: il nome dell'oggetto da ricercare
+          schema:
+            type: string
+        - name: tipo
+          in: query
+          description: il tipo di oggetto da ricercare
+          schema:
+            type: string
+            enum:
+              - Arma
+              - Armatura
+              - Utensile
+              - Oggetto Magico
+              - Attrezzatura da Avventuriero
+              - Cibo Bevanda o Alloggio
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente l'oggetto
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - oggetti
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  oggetti:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Oggetto'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /oggetti/{id-oggetto}:
+    get:
+      tags:
+        - oggetti
+      parameters:
+        - name: id-oggetto
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Oggetto'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /maestrie:
+    get:
+      tags:
+        - maestrie
+      description: questa API viene impiegata per recuperare una lista di maestrie secondo determinati filtri
+      parameters:
+        - name: nome
+          in: query
+          description: il nome della maestria da ricercare
+          schema:
+           type: string
+        - name: arma
+          in: query
+          description: l'arma specifica per la quale si vuole verificare la maestria
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la maestria
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - maestrie
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  maestrie:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Maestria'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /maestrie/{id-maestria}:
+    get:
+      tags:
+        - maestrie
+      parameters:
+        - name: id-maestria
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Maestria'
+              examples: {}
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /classi:
+     get:
+      tags:
+        - classi
+      parameters:
+        - name: nome
+          in: query
+          description: il nome della maestria da ricercare
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la classe
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - classi
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  classi:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Classe'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /classi/{id-classe}:
+    get:
+      tags:
+        - classi
+      parameters:
+        - name: id-classe
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Classe'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /classi/{id-classe}/sotto-classi:
+     get:
+      tags:
+        - classi
+      parameters:
+        - name: id-classe
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: nome
+          in: query
+          description: il nome della maestria da ricercare
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la sottoclasse
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - sotto-classi
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  sotto-classi:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SottoClasse'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /classi/{id-classe}/sotto-classi/{id-sotto-classe}:
+     get:
+      tags:
+        - classi
+      parameters:
+        - name: id-classe
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id-sotto-classe
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SottoClasse'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /talenti:
+    get:
+      tags:
+        - talenti
+      parameters:
+        - name: nome
+          in: query
+          description: il nome del talento da ricercare
+          schema:
+            type: string
+        - name: categoria
+          in: query
+          description: la categoria del talento da ricercare
+          schema:
+            type: string
+            enum:
+              - Origine
+              - Generale
+              - Dono Epico
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente il talento
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - talenti
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  talenti:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Talento'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /talenti/{id-talento}:
+    get:
+      tags:
+        - talenti
+      parameters:
+        - name: id-talento
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Talento'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /specie:
+    get:
+      tags:
+        - specie
+      description: questa API viene impiegata per recuperare una lista di specie secondo determinati filtri
+      parameters:
+        - name: nome
+          in: query
+          description: il nome della specie da ricercare
+          schema:
+           type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: lingua
+          description: la lingua parlata dalla specie
+          in: query
+          schema:
+            type: string
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la specie
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - specie
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  specie:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Specie'
+              examples: {}
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /specie/{id-specie}:
+    get:
+      tags:
+        - specie
+      parameters:
+        - name: id-specie
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Specie'
+              examples: {}
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /background:
+    get:
+      tags:
+        - background
+      description: questa API viene impiegata per recuperare una lista di background secondo determinati filtri
+      parameters:
+            - name: nome
+              in: query
+              description: il nome del background da ricercare
+              schema:
+                type: string
+            - name: caratteristica-associata
+              in: query
+              description: il nome della caratteristica associata al background
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Caratteristica'
+            - name: sort
+              in: query
+              description: il tipo di ordinamento richiesto, se ascendente o descrescente
+              schema:
+                type: string
+                enum:
+                  - asc
+                  - desc
+            - name: $limit
+              description: il numero massimo di elementi da restituire
+              in: query
+              schema:
+                type: integer
+                format: int32
+            - name: $offset
+              description: indica l'offset da applicare per i risultati di ricerca
+              in: query
+              schema:
+                type: integer
+                format: int32
+            - name: documentazione-di-riferimento
+              description: la documentazione di riferimento in cui è presente il background
+              in: query
+              schema:
+                type: array
+                items:
+                  type: string
+                  enum:
+                    - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - background
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  background:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Background'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /background/{id-background}:
+    get:
+      tags:
+        - background
+      parameters:
+        - name: id-background
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Background'
+              examples: {}
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /regole:
+    get:
+      tags:
+        - regola
+      parameters:
+        - name: nome
+          in: query
+          description: il nome del background da ricercare
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la regola
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - regole
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  regole:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Regola'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /regole/{id-regola}:
+    get:
+      tags:
+        - regola
+      parameters:
+        - name: id-regola
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Regola'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /condizioni:
+    get:
+      tags:
+        - condizioni
+      parameters:
+        - name: nome
+          in: query
+          description: il nome della divinità da ricercare
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente la condizione
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - condizioni
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  condizioni:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Condizione'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /condizioni/{id-condizione}:
+    get:
+      tags:
+        - condizioni
+      parameters:
+        - name: id-condizione
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Condizione'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /linguaggi:
+    get:
+      tags:
+        - linguaggi
+      parameters:
+        - name: nome
+          in: query
+          description: il nome della divinità da ricercare
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: il tipo di ordinamento richiesto, se ascendente o descrescente
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: $limit
+          description: il numero massimo di elementi da restituire
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: $offset
+          description: indica l'offset da applicare per i risultati di ricerca
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: specie-associata
+          description: la specie associata alla lingua
+          in: query
+          schema:
+            type: string
+        - name: documentazione-di-riferimento
+          description: la documentazione di riferimento in cui è presente il linguaggio
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - DND 2024
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                required:
+                  - pagina
+                  - numero-di-elementi
+                  - linguaggi
+                properties:
+                  pagina:
+                    type: integer
+                  numero-di-elementi:
+                    type: integer
+                  linguaggi:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Lingua'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /linguaggi/{id-linguaggio}:
+    get:
+      tags:
+        - linguaggi
+      parameters:
+        - name: id-linguaggio
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lingua'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /ricerca:
+    post:
+      tags:
+      - ricerca
+      description: >
+        L'API di ricerca consente di eseguire una query di ricerca sul DB ed ottenere dei risultati
+        di ricerca che rispettino la query di input. Si può effettuare la ricerca su diversi oggetti come
+        Classi, Mostri, Incantesimi, Oggetti,...ecc.
+
+        Di seguito vengono elencati i tipi per i quali effettuare le ricerce e per i quali si può specificare un
+        perimetro di ricerca ed il numero di campi in output.
+
+         1. CLASSI
+         2. SOTTOCLASSI
+         2. MOSTRI
+         3. INCANTESIMI
+         4. SPECIE
+         5. BACKGROUND
+         6. OGGETTI
+         7. TALENTI
+         8. MAESTRIE
+         9. REGOLE
+         10. LINGUAGGI
+         11. CONDIZIONI
+
+         Per i tipi elencati sopra, se viene definito un perimetro di ricerca, allora questo viene applicato per tutti i tipi
+         a prescindere che sia compatibile o meno. Inoltre se i campi richiesti in output specificati non sono compatibili
+         con uno dei tipi, allora il risultato di ricerca non conterrà tali campi.
+         Se i parametri $limit o $offset vengono specificati, allora la ricerca salterà i primi n record specificati
+         da tutti i tipi e recupererà un numero di record pari a $limit.
+
+        esempi:
+
+        1. Recupera tutti gli incantesimi che contengono "fuoco" come sottostringa del nome
+
+        Payload : { "tipi" : ["INCANTESIMI"], "perimetro-ricerca":[ { "nome-attributo" : "nome", "parola-chiave" : ".*fuoco.*" }] }
+
+        Il payload sopracitato recupererà tutti gli incantesimi contenente la sottostringa fuoco nel nome.
+        La risposta conterrà tutti i campi del modello dati dell'incantesimo.
+
+        2. Recupera tutti gli incantesimi che contengono "fuoco" come sottostringa del nome e un set specifico di campi in response
+
+        Payload : { "tipi" : ["INCANTESIMI"], "perimetro-ricerca":[ { "nome-attributo" : "nome", "parola-chiave" : ".*fuoco.*" }],
+        "campi-in-risposta" : ["id", "scuola", "durata", "gittata", "concentrazione"]}
+
+        Per recuperare tutti i campi, l'utente può usare "*" in campi-in-risposta.
+
+        I campi-in-risposta possono essere identificati tramite la definizione dello schema presente all'interno di questo swagger
+
+        tipo: CLASSI, definizione: "#/components/schemas/Classe"
+        tipo: SOTTOCLASSI, definizione: "#/components/schemas/SottoClasse"
+        tipo: MOSTRI, definizione: "#/components/schemas/Mostro"
+        tipo: INCANTESIMI, definizione: "#/components/schemas/Incantesimo"
+        tipo: SPECIE, definizione: "#/components/schemas/Specie"
+        tipo: BACKGROUND, definizione: "#/components/schemas/Background"
+        tipo: OGGETTI, definizione: "#/components/schemas/Oggetto"
+        tipo: TALENTI, definizione: "#/components/schemas/Talento"
+        tipo: MAESTRIE, definizione: "#/components/schemas/Maestria"
+        tipo: REGOLE, definizione: "#/components/schemas/Regola"
+        tipo: LINGUAGGI, definizione: "#/components/schemas/Linguaggio"
+        tipo: CONDIZIONI, definizione: "#/components/schemas/Condizione"
+
+
+      operationId: ricerca-per-tipo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContestoRicerca"
+        description: I parametri di ricerca necessari per trovare uno specifico set di risultati rispetto ai tipi
+          specificati
+        required: true
+      responses:
+        "200":
+          description: Questo status code indica che il processo di ricerca ha avuto successo.
+            Il risultato è una mappa di tipi e oggetti. Ciascun tipo ha i propri risultati di ricerca mappati.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+        "400":
+          description: Questo status indica che vi è stato un errore durante il processo di ricerca o che l'utente
+            abbia dimenticato dei campi mandatori o abbia sbagliato la valorizzazione di uno dei campi di ricerca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "401":
+          description: Questo status code indica che l'utente non ha fornito le credenziali corrette
+            o le credenziali contenenti i privilegi per effettuare la ricerca.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: Questo status code indica che il processo di ricerca non è andato a buon fine a causa di un errore server interno.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+  /ricerca/suggerimenti:
+    get:
+      tags:
+      - ricerca
+      description: >
+        Ricerca per nome su tutti i domini (o su quelli indicati in `tipi`), pensata per suggerire opzioni
+        mentre si digita: restituisce solo tipo, id e nome di ogni elemento, senza caricare l'entità completa
+        (che si legge poi dall'endpoint di dettaglio del dominio). Il confronto ignora maiuscole e accenti.
+        Ordine: prima i nomi che iniziano con `q`, poi quelli con una parola che inizia con `q`, poi quelli
+        che lo contengono; a parità, i nomi più corti.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: testo cercato nel nome (almeno 2 caratteri)
+          schema:
+            type: string
+            minLength: 2
+        - name: tipi
+          in: query
+          required: false
+          description: tipi su cui cercare, separati da virgola (es. MOSTRI,INCANTESIMI); se assente, tutti
+          schema:
+            type: string
+        - name: $limit
+          in: query
+          required: false
+          description: numero massimo di suggerimenti (default 10, massimo 50)
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: suggerimenti trovati (anche nessuno)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuggerimentiRicerca'
+        "400":
+          description: q troppo corto, tipo o $limit non validi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+        "500":
+          description: errore server interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorObject'
+      security:
+        - ApiKeyAuth: []
+components:
+  securitySchemes:
+    ApiKeyAuth: # arbitrary name for the security scheme
+      type: apiKey
+      in: header # can be "header", "query" or "cookie"
+      name: X-API-KEY # name of the header, query parameter or cookie
+  schemas:
+    Caratteristica:
+      type: string
+      enum:
+        - Forza
+        - Destrezza
+        - Costituzione
+        - Saggezza
+        - Intelligenza
+        - Carisma
+    ContestoRicerca:
+      type: object
+      required:
+        - tipi
+      additionalProperties: false
+      properties:
+        condizione:
+          type: string
+          description: La condizione per il perimetro di ricerca specificato. Il valore può essere 'and' o
+            'or'
+          enum:
+            - and
+            - or
+        $offset:
+          type: integer
+          format: int32
+          description: L'indice iniziale per il quale i record devono essere recuperati. Il valore di
+            default è 0 che consente di recuperare la lista dall'inizio. Questo indice è applicato per
+            ciascun tipo separatamente. Per ciascun tipo i primi n record vengono saltati
+            come specificato dal campo $offset. Se il valore indicato è minore di 0, allora viene utilizzato
+            il valore di default per recuperare i record
+        campi-in-risposta:
+          type: array
+          description: Lista di campi che devono essere recuperati per gli specifici tipi.
+          items:
+            type: string
+        perimetro-ricerca:
+          type: array
+          items:
+            $ref: "#/components/schemas/CampoRicerca"
+        $limit:
+          type: integer
+          format: int32
+          description: Il numero di record da recuperare. Il valore di default value è -1, che indica il recupero di
+            tutti i record. Il limite è applicato separatamente per ciascun tipo. Ogni tipo avrà un numero di record
+            recuperati minore o uguale al limite specificato Se il valore specidicato è minore di 0 allora
+            viene usato il valore di default
+        ordina-per-campo:
+          type: string
+          description: Il nome del campo per il quale deve essere applicato l'ordinamento.
+        sort:
+          type: string
+          description: l'ordinamento dei record
+          enum:
+            - asc
+            - desc
+        tipi:
+          type: array
+          description: Lista dei tipi consentiti che possono essere ricercati all'interno del DB.
+          items:
+            type: string
+            enum:
+              - CLASSI
+              - SOTTOCLASSI
+              - MOSTRI
+              - INCANTESIMI
+              - SPECIE
+              - BACKGROUND
+              - OGGETTI
+              - TALENTI
+              - MAESTRIE
+              - REGOLE
+              - CONDIZIONI
+              - LINGUAGGI
+      description: Definisce la struttura della chiamata per ricercare elementi all'interno di tutto il Database
+    CampoRicerca:
+      type: object
+      properties:
+        nome-attributo:
+          type: string
+          description: Nome dell'attributo che deve essere cercato secondo le possibili tipologie
+        parola-chiave:
+          type: string
+          description: >-
+            Valore dell'attributo corrispondente che deve essere matched. Gli utentu possono utilizzare espressioni
+            regolari per specificare valori multipi per un singolo nome-attributo.
+            Per esempio per trovare
+             1. nome contiene "verde" or equals "lich" , possiamo usare {"nome-attributo" : "nome",
+             "parola-chiave" : ".*verde*|lich"}.
+             2. nome inizia con "goblin" - {"nome-attributo" : "nome", "parola-chiave" : "goblin.*"}.
+             3. la caratteristica è Forza or Destrezza - {"nome-attributo" : "caratteristica",
+             "parola-chiave" : "Forza|Destrezza"}.
+      description: "Il perimetro di ricerca è un criterio di filtraffio per la lista di tipi specificati nella ricerca
+        È una coppia chiave/valore. La chiave è il nome del campo per il quale la ricerca viene eseguita ed il valore contiene
+        la stringa che deve essere ricercata per il campo specificato. L'utente deve dapprima ispezionare il modello dati
+        per determinare il nome esatto dei campi da ricercare."
+    ErrorObject:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorCommon'
+    ErrorCommon:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 'an application-specific error code, expressed as a string value'
+        title:
+          type: string
+          description: 'a short, human-readable summary of the problem that should not change from occurrence to occurrence of the problem, except for purposes of localization'
+        detail:
+          type: string
+          description: 'a human-readable explanation specific to this occurrence of the problem. Like title, this field''s value can be localized'
+    Gittata:
+      type: object
+      properties:
+        distanza-minima:
+          type: number
+          format: double
+          minimum: 0
+        distanza-massima:
+          type: number
+          format: double
+        unità-di-misura:
+          type: string
+    Attacco:
+      type: object
+      required:
+        - tipo-elemento
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        tipo-elemento:
+          type: string
+          enum:
+            - attacco
+            - azione
+            - effetto
+            - cura
+            - incantesimo
+        tipo:
+          type: string
+          enum:
+            - Melee
+            - Distanza
+            - Incantesimo
+            - Tiro Salvezza Incantesimo
+            - Tiro Salvezza
+        descrizione:
+          type: string
+        tipo-di-azione:
+          type: string
+          enum:
+            - Azione
+            - Azione Bonus
+            - Reazione
+            - Azione Gratuita
+        link:
+          oneOf:
+            - type: object
+              properties:
+                id-incantesimo:
+                  type: string
+              required: [id-incantesimo]
+            - type: object
+              properties:
+                id-oggetto:
+                  type: string
+              required: [id-oggetto]
+        colpisce-automaticamente:
+          type: boolean
+        ha-portata:
+          type: boolean
+        tipo-competenza:
+          type: string
+          nullable: true
+          enum:
+            - Automatica
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+        bonus:
+          type: integer
+          nullable: true
+        uso-limitato:
+          type: object
+          nullable: true
+          properties:
+            volte-al-giorno:
+              type: integer
+              format: int32
+            ricarica:
+              type: string
+            recupero-riposo-lungo:
+              type: boolean
+            recupero-riposo-breve:
+              type: boolean
+        gittata:
+          $ref: '#/components/schemas/Gittata'
+        forma-area-effetto:
+          type: string
+          nullable: true
+          enum:
+            - linea
+            - cono
+            - cubo
+            - muro
+            - sfera
+            - cilindro
+            - emisfera
+            - quadrato
+            - emanazione
+        dimensione-area-effetto:
+          $ref: '#/components/schemas/Misura'
+        caratteristica-associata:
+          oneOf:
+            - type: string
+              enum:
+                - Nessuna
+                - Automatica
+            - $ref: '#/components/schemas/Caratteristica'
+        effetto-attacco:
+          oneOf:
+            -  $ref: '#/components/schemas/Danno'
+            -  $ref: '#/components/schemas/TiroSalvezzaEffetto'
+    Azione:
+      type: object
+      required:
+        - tipo-elemento
+      properties:
+        nome:
+          type: string
+        descrizione:
+          type: string
+        tipo-elemento:
+          type: string
+          enum:
+            - attacco
+            - azione
+            - effetto
+            - cura
+            - incantesimo
+        tipo-azione:
+          type: string
+          enum:
+            - Azione
+            - Azione Bonus
+            - Reazione
+            - Azione Gratuita
+        uso-limitato:
+          type: object
+          properties:
+            volte-al-giorno:
+              type: integer
+              format: int32
+            ricarica:
+              type: string
+            recupero-riposo-lungo:
+              type: boolean
+            recupero-riposo-breve:
+              type: boolean
+        tiro:
+          type: object
+          properties:
+            numero-dadi:
+              type: integer
+              format: int32
+            tipo-di-dado:
+              $ref: '#/components/schemas/TipiDiDado'
+            bonus:
+              type: integer
+              format: int32
+    Taglia:
+      type: string
+      description: identifica la stazza della specie
+      enum:
+        - Minuscola
+        - Piccola
+        - Media
+        - Grande
+        - Enorme
+        - Gargantuesca
+    Lignaggio:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        tratti:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tratto'
+    Velocita:
+      type: object
+      properties:
+        tipo:
+          type: string
+          enum:
+            - Corsa
+            - Volo
+            - Nuoto
+            - Scavo
+            - Arrampicata
+        valore:
+          type: number
+          format: double
+          description: decimale (es. 4,5 m, 10,5 m)
+        unità-di-misura:
+          type: string
+    Specie:
+      type: object
+      properties:
+        id:
+          type: string
+          description: l'id univoco che identifica la specie, in questo caso coincide con "<nome specie>-<nome documentazione di riferimento>"
+        tipo:
+          type: string
+          description: identifica il tipo di creatura
+        nome:
+          type: string
+          description: identifica il nome della specie
+        lignaggio:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lignaggio'
+        taglia:
+          $ref: '#/components/schemas/Taglia'
+        dettaglio-taglia:
+          type: string
+          description: indica il range di misure in piedi della taglia della specie
+        velocità:
+          type: array
+          description: indica la velocità di movimento della specie in piedi
+          items:
+            $ref: '#/components/schemas/Velocita'
+        descrizione:
+          type: string
+          description: la descrizione della specie
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tratti:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tratto'
+        lingua:
+          type: array
+          items:
+            type: object
+            properties:
+              id-lingua:
+                type: string
+    NomeAbilita:
+      type: string
+      description: nome di un'abilità (usato da solo dove serve il nome e non l'oggetto Abilita, es. le abilità dei mostri)
+      enum:
+        - Acrobazia
+        - Atletica
+        - Arcano
+        - Addestrare Animali
+        - Furtività
+        - Rapidità di mano
+        - Religione
+        - Sopravvivenza
+        - Persuasione
+        - Inganno
+        - Intimidire
+        - Indagare
+        - Storia
+        - Medicina
+        - Natura
+        - Percezione
+        - Intrattenere
+        - Intuizione
+    Abilita:
+      type: object
+      properties:
+        abilità:
+          $ref: '#/components/schemas/NomeAbilita'
+        competenza:
+          type: boolean
+          description: indica se si ha competenza in una determinata abilità
+        expertise:
+          type: boolean
+          description: indica se si ha expertisa in una determinata abilità
+        bonus:
+          type: integer
+          description: indica l'eventuale bonus all'abilità
+        caratteristica-collegata:
+          $ref: '#/components/schemas/Caratteristica'
+    ModificatoreSenso:
+      type: object
+      properties:
+        senso:
+          $ref: '#/components/schemas/Senso'
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+    Senso:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        gittata:
+          $ref: '#/components/schemas/Gittata'
+    CategoriaDannoCondizione:
+      type: string
+      enum:
+        - Danno
+        - Condizione
+    TipiDiDanno:
+      type: object
+      # required: distingue questo ramo da Condizioni nel oneOf
+      # TipiDiDanniECondizioni (senza, un oggetto combaciava con entrambi)
+      required:
+        - tipo-di-danno
+      properties:
+        categoria:
+          $ref: '#/components/schemas/CategoriaDannoCondizione'
+        tipo-di-danno:
+          $ref: '#/components/schemas/ElencoTipoDanno'
+    ElencoTipoDanno:
+      type: string
+      description: valori della tabella "Tipi di danno" dell'SRD italiano
+      enum:
+        - Perforante
+        - Contundente
+        - Necrotico
+        - Radioso
+        - Fuoco
+        - Freddo
+        - Acido
+        - Veleno
+        - Tuono
+        - Fulmine
+        - Forza
+        - Psichico
+        - Tagliente
+    ElencoCondizioni:
+      type: string
+      enum:
+        - Accecato
+        - Affascinato
+        - Afferrato
+        - Assordato
+        - Avvelenato
+        - In fiamme
+        - Incapacitato
+        - Indebolimento
+        - Invisibile
+        - Paralizzato
+        - Pietrificato
+        - Privo di sensi
+        - Prono
+        - Sorpreso
+        - Spaventato
+        - Stordito
+        - Trattenuto
+    Condizione:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          $ref: '#/components/schemas/Condizioni'
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        effetto:
+          type: array
+          items:
+            $ref: '#/components/schemas/Effetto'
+    Condizioni:
+      type: object
+      # required: distingue questo ramo da TipiDiDanno nel oneOf
+      # TipiDiDanniECondizioni
+      required:
+        - tipo-di-condizione
+      properties:
+        categoria:
+          $ref: '#/components/schemas/CategoriaDannoCondizione'
+        tipo-di-condizione:
+          $ref: '#/components/schemas/ElencoCondizioni'
+    TipiDiDanniECondizioni:
+      type: array
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/TipiDiDanno'
+          - $ref: '#/components/schemas/Condizioni'
+    Tratto:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        tipo-azione:
+          type: string
+          enum:
+            - Nessuna
+            - Azione Bonus
+            - Azione
+            - Reazione
+            - Azione Gratuita
+        tipo-di-sorgente:
+          type: string
+          enum:
+            - Specie
+            - Background
+            - Classe
+            - Talento
+            - Oggetto
+            - Incantesimo
+            - Custom
+        id-dettaglio-sorgente:
+          type: string
+        uso-limitato:
+          type: object
+          properties:
+            volte-al-giorno:
+              type: integer
+              format: int32
+            ricarica:
+              type: string
+            recupero-riposo-lungo:
+              type: boolean
+            recupero-riposo-breve:
+              type: boolean
+        incantesimi:
+          type: array
+          description: incantesimi concessi dal tratto, come riferimenti leggeri (l'incantesimo completo si legge da /incantesimi/{id})
+          items:
+            $ref: '#/components/schemas/RiferimentoIncantesimoTratto'
+        attacchi:
+          type: array
+          items:
+             $ref: '#/components/schemas/Attacco'
+        effetti:
+          type: array
+          items:
+            $ref: '#/components/schemas/Effetto'
+        cure:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cura'
+        azioni:
+          type: array
+          items:
+            $ref: '#/components/schemas/Azione'
+        risorse:
+          type: array
+          items:
+            $ref: '#/components/schemas/Risorsa'
+    Maestria:
+      type: object
+      required:
+        - id
+        - nome
+        - descrizione
+        - armi
+        - effetto
+        - documentazione-di-riferimento
+      properties:
+        id:
+          type: string
+          description: l'id univoco della maestria, in questo caso coincide con "<nome naestria>-<nome documentazione di riferimento>"
+        nome:
+          type: string
+          description: il nome della maestria
+        descrizione:
+          type: string
+          description: contiene la descrizione dell'effetto della maestria
+        armi:
+          type: array
+          description: questa lista contiene le armi che posseggono la maestria di interesse
+          items:
+            type: object
+            properties:
+              id_arma:
+                type: string
+        effetto:
+          $ref: "#/components/schemas/Effetto"
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+    Effetto:
+      type: object
+      required:
+        - tipo-elemento
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        tipo-elemento:
+          type: string
+          enum:
+            - attacco
+            - azione
+            - effetto
+            - cura
+            - incantesimo
+        link:
+          oneOf:
+            - type: object
+              properties:
+                id-incantesimo:
+                  type: string
+              required: [ id-incantesimo ]
+            - type: object
+              properties:
+                id-oggetto:
+                  type: string
+              required: [ id-oggetto ]
+            - type: object
+              properties:
+                id-condizione:
+                  type: string
+              required: [ id-condizione ]
+            - type: object
+              properties:
+                id-maestria:
+                  type: string
+              required: [ id-maestria ]
+            - type: object
+              properties:
+                id-attacco:
+                  type: string
+              required: [ id-attacco ]
+            - type: object
+              properties:
+                id-tratto:
+                  type: string
+              required: [ id-tratto ]
+            - type: object
+              properties:
+                id-tiro-salvezza:
+                  type: string
+              required: [ id-tiro-salvezza ]
+            - type: object
+              properties:
+                id-azione-leggendaria:
+                  type: string
+              required: [ id-azione-leggendaria ]
+        si-applica-a:
+          type: array
+          items:
+            type: string
+            enum:
+              - Danno
+              - Attacco
+              - Tiro Salvezza
+              - Check Abilità
+              - Iniziativa
+              - Abilità
+              - Caratteristica
+              - Classe Armatura
+              - Condizione
+        descrizione:
+          type: string
+        modificatori:
+          type: array
+          items:
+            $ref: '#/components/schemas/Modificatore'
+    Modificatore:
+        oneOf:
+          -  $ref: '#/components/schemas/ModificatoreValoreTotaleCaratteristica'
+          -  $ref: '#/components/schemas/ModificatoreBonusCaratteristica'
+          -  $ref: '#/components/schemas/ModificatoreVantaggioSvantaggio'
+          -  $ref: '#/components/schemas/ModificatoreClasseArmatura'
+          -  $ref: '#/components/schemas/ModificatoreDifesa'
+          -  $ref: '#/components/schemas/ModificatoreCondizione'
+          -  $ref: '#/components/schemas/ModificatoreSlotArmonizzazione'
+          -  $ref: '#/components/schemas/ModificatoreSenso'
+          -  $ref: '#/components/schemas/ModificatorePuntiVitaMassimi'
+          -  $ref: '#/components/schemas/ModificatoreIniziativa'
+          -  $ref: '#/components/schemas/ModificatoreLingua'
+          -  $ref: '#/components/schemas/ModificatoreCompetenzaTiroSalvezza'
+          -  $ref: '#/components/schemas/ModificatoreCompetenzaAbilita'
+          -  $ref: '#/components/schemas/ModificatoreCompetenzaArma'
+          -  $ref: '#/components/schemas/ModificatoreCompetenzaArmatura'
+          -  $ref: '#/components/schemas/ModificatoreCompetenzaUtensile'
+          -  $ref: '#/components/schemas/ModificatoreValoreTiroSalvezza'
+          -  $ref: '#/components/schemas/ModificatoreAbilita'
+          -  $ref: '#/components/schemas/ModificatoreGlobaleClasseDifficoltaIncantesimiTiroPerColpireIncantesimi'
+          -  $ref: '#/components/schemas/ModificatoreGlobaleTiroPerColpireArma'
+          -  $ref: '#/components/schemas/ModificatoreClasseDifficoltaCustom'
+          -  $ref: '#/components/schemas/ModificatoreVelocita'
+        discriminator:
+          propertyName: tipo-modificatore
+          mapping:
+            TipoModValoreTotaleCaratteristica: '#/components/schemas/ModificatoreValoreTotaleCaratteristica'
+            TipoModBonusCaratteristica: '#/components/schemas/ModificatoreBonusCaratteristica'
+            TipoModVantaggioSvantaggio: '#/components/schemas/ModificatoreVantaggioSvantaggio'
+            TipoModClasseArmatura: '#/components/schemas/ModificatoreClasseArmatura'
+            TipoModDifesa: '#/components/schemas/ModificatoreDifesa'
+            TipoModCondizione: '#/components/schemas/ModificatoreCondizione'
+            TipoModSlotArmonizzazione: '#/components/schemas/ModificatoreSlotArmonizzazione'
+            TipoModSenso: '#/components/schemas/ModificatoreSenso'
+            TipoModPuntiVitaMassimi: '#/components/schemas/ModificatorePuntiVitaMassimi'
+            TipoModIniziativa: '#/components/schemas/ModificatoreIniziativa'
+            TipoModLingua: '#/components/schemas/ModificatoreLingua'
+            TipoModCompetenzaTiroSalvezza: '#/components/schemas/ModificatoreCompetenzaTiroSalvezza'
+            TipoModCompetenzaAbilita: '#/components/schemas/ModificatoreCompetenzaAbilita'
+            TipoModCompetenzaArma: '#/components/schemas/ModificatoreCompetenzaArma'
+            TipoModCompetenzaArmatura: '#/components/schemas/ModificatoreCompetenzaArmatura'
+            TipoModCompetenzaUtensile: '#/components/schemas/ModificatoreCompetenzaUtensile'
+            TipoModValoreTiroSalvezza: '#/components/schemas/ModificatoreValoreTiroSalvezza'
+            TipoModAbilita: '#/components/schemas/ModificatoreAbilita'
+            TipoModGlobaleClasseDifficoltaTiroIncantesimi: '#/components/schemas/ModificatoreGlobaleClasseDifficoltaIncantesimiTiroPerColpireIncantesimi'
+            TipoModGlobaleTiroPerColpireArma: '#/components/schemas/ModificatoreGlobaleTiroPerColpireArma'
+            TipoModClasseDifficoltaCustom: '#/components/schemas/ModificatoreClasseDifficoltaCustom'
+            TipoModVelocita: '#/components/schemas/ModificatoreVelocita'
+
+    ModificatoreCondizione:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo-modifica:
+          type: string
+          enum:
+            - Aggiunta
+            - Rimozione
+        condizione:
+          $ref: '#/components/schemas/ElencoCondizioni'
+    ModificatoreClasseDifficoltaCustom:
+      type: object
+      properties:
+        nome:
+          type: string
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: integer
+          format: int32
+    ModificatoreGlobaleTiroPerColpireArma:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo:
+          type: string
+          enum:
+            - Melee
+            - Distanza
+            - Tutte
+        bonus-tiro-per-colpire:
+          type: integer
+          format: int32
+    ModificatoreGlobaleClasseDifficoltaIncantesimiTiroPerColpireIncantesimi:
+      type: object
+      properties:
+        tipo:
+          type: string
+          enum:
+            - Tiro per colpire Incantesimo
+            - Classe di difficoltà Incantesimo
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        valore:
+          type: integer
+          format: int32
+    ModificatoreVelocita:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo:
+          type: string
+          enum:
+            - Corsa
+            - Volo
+            - Nuoto
+            - Scavo
+            - Arrampicata
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: number
+          format: double
+          description: a differenza degli altri Modificatore*, può essere frazionario (es. bonus di velocità in metri, "4,5 m")
+    ModificatoreAbilita:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        abilità:
+          $ref: '#/components/schemas/Abilita'
+        valore:
+          type: integer
+          format: int32
+    ModificatoreValoreTiroSalvezza:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        caratteristica:
+          $ref: '#/components/schemas/Caratteristica'
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: integer
+          format: int32
+    ModificatoreCompetenzaUtensile:
+      type: object
+      properties:
+        id-utensile:
+          type: string
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        competenza:
+          type: string
+          enum:
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+    ModificatoreCompetenzaArmatura:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        id-armatura:
+          type: string
+        competenza:
+          type: string
+          enum:
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+    ModificatoreCompetenzaArma:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        id-arma:
+          type: string
+        competenza:
+          type: string
+          enum:
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+    ModificatoreCompetenzaAbilita:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        abilità:
+          $ref: '#/components/schemas/Abilita'
+        competenza:
+          type: string
+          enum:
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+    ModificatoreCompetenzaTiroSalvezza:
+      type: object
+      properties:
+        caratteristica:
+          $ref: '#/components/schemas/Caratteristica'
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        competenza:
+          type: string
+          enum:
+            - Non Competenza
+            - Mezza Competenza
+            - Competenza
+            - Expertise
+    ModificatoreLingua:
+      type: object
+      properties:
+        lingua:
+          $ref: '#/components/schemas/Lingua'
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        
+    LinguaMostri:
+      type: object
+      properties:
+        lingua:
+            type: string
+        range:
+          $ref: '#/components/schemas/Misura'  
+    Lingua:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        specie-associate:
+          type: array
+          items:
+            type: object
+            properties:
+              id-specie:
+                type: string
+    ModificatoreIniziativa:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        iniziativa:
+          type: integer
+          format: int32
+    ModificatorePuntiVitaMassimi:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        punti-vita:
+          type: integer
+          format: int32
+    ModificatoreSlotArmonizzazione:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: integer
+          format: int32
+    ModificatoreDifesa:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo:
+          type: string
+          enum:
+            - Resistenza
+            - Immunità
+            - Vulnerabilità
+        difesa:
+          oneOf:
+            - $ref: '#/components/schemas/TipiDiDanno'
+            - $ref: '#/components/schemas/Condizioni'
+          discriminator:
+            propertyName: categoria
+            mapping:
+              'Danno': '#/components/schemas/TipiDiDanno'
+              'Condizione': '#/components/schemas/Condizioni'
+    ModificatoreClasseArmatura:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: integer
+          format: int32
+    ModificatoreValoreTotaleCaratteristica:
+      type: object
+      properties:
+        caratteristica:
+          $ref: '#/components/schemas/Caratteristica'
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        tipo-modifica:
+          type: string
+          enum:
+            - minimo
+            - massimo
+            - moltiplicatore
+            - sovrascrittura
+            - somma
+        valore:
+          type: integer
+          format: int32
+    ModificatoreBonusCaratteristica:
+      type: object
+      properties:
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+        caratteristica:
+          $ref: '#/components/schemas/Caratteristica'
+        valore:
+          type: integer
+          format: int32
+    SiApplicaA:
+      type: string
+      enum:
+        - check abilità
+        - check caratteristica
+        - tiro salvezza
+        - tiro per colpire
+        - tiro iniziativa
+    ModificatoreVantaggioSvantaggio:
+      type: object
+      properties:
+        vantaggio-svantaggio:
+          $ref: '#/components/schemas/VantaggioSvantaggio'
+        tipo-modificatore:
+          type: string
+          enum:
+            - TipoModValoreTotaleCaratteristica
+            - TipoModBonusCaratteristica
+            - TipoModVantaggioSvantaggio
+            - TipoModClasseArmatura
+            - TipoModDifesa
+            - TipoModCondizione
+            - TipoModSlotArmonizzazione
+            - TipoModSenso
+            - TipoModPuntiVitaMassimi
+            - TipoModIniziativa
+            - TipoModLingua
+            - TipoModCompetenzaTiroSalvezza
+            - TipoModCompetenzaAbilita
+            - TipoModCompetenzaArma
+            - TipoModCompetenzaArmatura
+            - TipoModCompetenzaUtensile
+            - TipoModValoreTiroSalvezza
+            - TipoModAbilita
+            - TipoModGlobaleClasseDifficoltaTiroIncantesimi
+            - TipoModGlobaleTiroPerColpireArma
+            - TipoModClasseDifficoltaCustom
+            - TipoModVelocita
+    VantaggioSvantaggio:
+      type: object
+      properties:
+        tipo:
+          type: string
+          enum:
+            - Vantaggio
+            - Svantaggio
+        dettaglio:
+          oneOf:
+            - $ref: '#/components/schemas/VantaggioSvantaggioCheckAbilita'
+            - $ref: '#/components/schemas/VantaggioSvantaggioTiroPerColpire'
+            - $ref: '#/components/schemas/VantaggioSvantaggioTiroIniziativa'
+            - $ref: '#/components/schemas/VantaggioSvantaggioTiroSalvezza'
+            - $ref: '#/components/schemas/VantaggioSvantaggioCheckCaratteristica'
+          discriminator:
+            propertyName: si-applica-a
+            mapping:
+              'check abilità': '#/components/schemas/VantaggioSvantaggioCheckAbilita'
+              'tiro per colpire': '#/components/schemas/VantaggioSvantaggioTiroPerColpire'
+              'tiro iniziativa': '#/components/schemas/VantaggioSvantaggioTiroIniziativa'
+              'tiro salvezza': '#/components/schemas/VantaggioSvantaggioTiroSalvezza'
+              'check caratteristica': '#/components/schemas/VantaggioSvantaggioCheckCaratteristica'
+        situazione:
+          type: string
+          description: descrive il tipo di situazione all'interno della quale si applica il vantaggio / svantaggio
+    VantaggioSvantaggioCheckCaratteristica:
+      type: object
+      properties:
+        situazione:
+          type: string
+        si-applica-a:
+          $ref: '#/components/schemas/SiApplicaA'
+        caratteristica-bersaglio:
+          oneOf:
+            - type: string
+              enum:
+                - Tutte
+            - $ref: '#/components/schemas/Caratteristica'
+    VantaggioSvantaggioTiroPerColpire:
+      type: object
+      properties:
+        situazione:
+          type: string
+        si-applica-a:
+          $ref: '#/components/schemas/SiApplicaA'
+        tiro-per-colpire-bersaglio:
+          enum:
+            - Tutti
+            - Melee
+            - Distanza
+            - Incantesimo
+    VantaggioSvantaggioTiroIniziativa:
+      type: object
+      properties:
+        situazione:
+          type: string
+        si-applica-a:
+          $ref: '#/components/schemas/SiApplicaA'
+    VantaggioSvantaggioTiroSalvezza:
+      type: object
+      properties:
+        situazione:
+          type: string
+        si-applica-a:
+          $ref: '#/components/schemas/SiApplicaA'
+        caratteristica-bersaglio:
+          oneOf:
+            - type: string
+              enum:
+                - Tutte
+            - $ref: '#/components/schemas/Caratteristica'
+    VantaggioSvantaggioCheckAbilita:
+      type: object
+      properties:
+        situazione:
+          type: string
+        si-applica-a:
+          $ref: '#/components/schemas/SiApplicaA'
+        abilità-bersagio:
+          oneOf:
+            - type: string
+              enum:
+                - Tutte
+            - $ref: '#/components/schemas/Abilita'
+    TipiDiDado:
+      type: string
+      description: il tipo di dado associato al danno
+      enum:
+          - d3
+          - d4
+          - d6
+          - d8
+          - d10
+          - d12
+          - d20
+    Danno:
+      description: elenco di componenti di danno (es. "8 (1d8 + 4) danni perforanti più 21 (6d6) danni da veleno" sono due elementi)
+      type: array
+      items:
+        $ref: '#/components/schemas/ElementoDanno'
+    ElementoDanno:
+      description: una singola componente di danno; usata da sola dove l'elenco contiene danni ed effetti mescolati (effetti di successo/fallimento di un tiro salvezza)
+      type: object
+      required:
+        - tipo-di-danno
+        - numero-di-dadi
+        - tipo-di-dado
+      properties:
+        tipo-di-danno:
+          description: indica la tipologia di danno, nel caso in cui vi sia più di una tipologia associata, viene considerata come "OR" e non come "AND"
+          type: array
+          items:
+            $ref: '#/components/schemas/TipiDiDanno'
+        numero-di-dadi:
+          description: il numero di dadi associati al danno
+          type: integer
+        tipo-di-dado:
+          $ref: '#/components/schemas/TipiDiDado'
+        bonus:
+          type: integer
+          description: bonus fisso della formula (es. "2d6 + 5" → 5); assente se la formula non ne ha
+        caratteristica-associata:
+          oneOf:
+            - type: string
+              enum:
+                - Nessuna
+                - Automatica
+            - $ref: '#/components/schemas/Caratteristica'
+    SuccessoTiroSalvezza:
+      description: descrive l'effetto nel caso in cui il bersaglio superi il tiro salvezza
+      type: object
+      properties:
+        descrizione:
+          type: string
+          nullable: true
+        effetto:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/ElementoDanno'
+              - $ref: '#/components/schemas/Effetto'
+    FallimentoTiroSalvezza:
+      description: descrive l'effetto nel caso in cui il bersaglio non superi il tiro salvezza
+      type: object
+      properties:
+        descrizione:
+          type: string
+          nullable: true
+        effetto:
+          type: array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/ElementoDanno'
+              - $ref: '#/components/schemas/Effetto'
+    TiroSalvezzaEffetto:
+      type: object
+      required:
+        - tiro-salvezza
+        - successo
+        - fallimento
+      properties:
+        id:
+          type: string
+        link:
+          oneOf:
+            - type: object
+              properties:
+                id-incantesimo:
+                  type: string
+              required: [ id-incantesimo ]
+            - type: object
+              properties:
+                id-oggetto:
+                  type: string
+              required: [ id-oggetto ]
+        classe-difficoltà:
+            type: integer
+            format: int32
+            nullable: true
+        tiro-salvezza:
+          $ref: '#/components/schemas/Caratteristica'
+        successo:
+          $ref: '#/components/schemas/SuccessoTiroSalvezza'
+        fallimento:
+          $ref: '#/components/schemas/FallimentoTiroSalvezza'
+    EffettoIncantesimo:
+      description: descrive in modalità parametrica l'effetto dell'incantesimo
+      type: object
+      properties:
+        slot-o-livello-incantesimo:
+          type: object
+          properties:
+            indicatore:
+              type: string
+              enum:
+                - "livello personaggio"
+                - "slot incantesimo"
+            valore:
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 20
+        ripetizione-effetto:
+          type: integer
+        effetti:
+          type: array
+          items:
+            oneOf:
+              -  $ref: '#/components/schemas/Attacco'
+              -  $ref: '#/components/schemas/TiroSalvezzaEffetto'
+              -  $ref: '#/components/schemas/Cura'
+              -  $ref: '#/components/schemas/Effetto'
+            # Attacco, Cura ed Effetto condividono il campo obbligatorio
+            # tipo-elemento con lo stesso enum: senza discriminante un
+            # attacco combacerebbe con più rami
+            discriminator:
+              propertyName: tipo-effetto-spell
+              mapping:
+                attacco: '#/components/schemas/Attacco'
+                tiro-salvezza: '#/components/schemas/TiroSalvezzaEffetto'
+                cura: '#/components/schemas/Cura'
+                effetto: '#/components/schemas/Effetto'
+    Misura:
+      type: object
+      nullable: true
+      properties:
+        valore:
+          type: number
+          format: double
+          description: decimale (es. telepatia 1,5 km, area di 4,5 m)
+        unità-di-misura:
+          type: string
+    GittataIncantesimo:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/GittataIncantesimoNumerica'
+        - $ref: '#/components/schemas/GittataIncantesimiRavvicinati'
+        - $ref: '#/components/schemas/GittataIncantesimoDescrittiva'
+    GittataIncantesimoNumerica:
+      description: gittata espressa come distanza (stessa forma di Gittata, con la distanza massima obbligatoria per distinguerla dagli altri rami del oneOf)
+      allOf:
+        - $ref: '#/components/schemas/Gittata'
+        - type: object
+          required:
+            - distanza-massima
+    GittataIncantesimiRavvicinati:
+      type: object
+      required:
+        - distanza
+      properties:
+        distanza:
+          type: string
+          enum:
+            - Tocco
+            - Sé Stessi
+    GittataIncantesimoDescrittiva:
+      description: gittata non numerica e diversa da Tocco/Sé Stessi (es. "Illimitata", "vista", "1,5 chilometri", "speciale")
+      type: object
+      required:
+        - descrizione
+      properties:
+        descrizione:
+          type: string
+    Incantesimo:
+      type: object
+      required:
+        - id
+        - nome
+        - livello
+        - scuola-di-magia
+        - tempo-di-lancio
+        - gittata
+        - componenti
+        - durata
+        - descrizione
+        - classi
+        - documentazione-di-riferimento
+        - tipo-elemento
+      properties:
+        id:
+          type: string
+          description: l'identificativo univoco dell'incantesimo, la sintassi è "<nome incantesimo>-<nome documentazione di riferimento>"
+        nome:
+          type: string
+          description: il nome dell'incantesimo
+        tipo-elemento:
+          type: string
+          enum:
+            - attacco
+            - azione
+            - effetto
+            - cura
+            - incantesimo
+        livello:
+          type: integer
+          description: il livello dell'incantesimo, da 0 a 9, i trucchetti sono classificati come incantesimi di livello 0
+          format: int32
+          minimum: 0
+          maximum: 9
+        scuola-di-magia:
+          type: string
+          description: la scuola di magia associata all'incantesimo
+          enum:
+              - Abiurazione
+              - Divinazione
+              - Evocazione
+              - Invocazione
+              - Necromanzia
+              - Illusionismo
+              - Trasmutazione
+              - Ammaliamento
+        tempo-di-lancio:
+          type: string
+          description: indica il tempo di lancio dell'incantesimo, questo parametro può essere valorizzato anche con "Rituale" per ricercare incantesimi che possono essere lanciati in questa modalità
+        gittata:
+          $ref: '#/components/schemas/GittataIncantesimo'
+        bersaglio:
+          type: string
+          description: indica il bersaglio dell'incantesimo
+        area:
+          $ref: '#/components/schemas/Misura'
+        tipo-area:
+          type: string
+          nullable: true
+          description: tipo dell'area in cui avviene l'effetto
+          enum:
+            - linea
+            - cono
+            - cubo
+            - muro
+            - sfera
+            - cilindro
+            - emisfera
+            - quadrato
+            - emanazione
+        concentrazione:
+          type: boolean
+          description: indica se l'incantesimo richieda o meno concentrazione
+        sempre-preparato:
+          type: boolean
+          description: indica se l'incantesimo sia sempre prerato (è vero nel caso dei truccheti)
+        rituale:
+          type: boolean
+          description: indica se l'incantesimo possa essere lanciato come rituale o meno
+        effetto-incantesimo:
+          type: array
+          items:
+            $ref: '#/components/schemas/EffettoIncantesimo'
+        componenti:
+          type: array
+          description: le componenti necessarie per lanciare l'incantesimo, la valorizzazione accettata è una lista contenente al massimo i valori 'V', 'S' ed 'M'.
+          maxItems: 3
+          items:
+            type: string
+            enum:
+              - V
+              - S
+              - M
+        componenti-materiali:
+          type: string
+          nullable: true
+          description: il tipo di componenti materiali richieste per lanciare l'incantesimo
+        durata:
+          type: string
+          description: la durata dell'incantesimo
+        descrizione:
+          type: string
+          description: la descrizione degli effetti dell'incantesimo al suo livello base
+        effetti-avanzati:
+          type: string
+          description: effetti con uno slot di livello superiore ("Utilizzo di uno slot incantesimo di livello superiore") o del trucchetto potenziato ai livelli più alti; assente se l'incantesimo non scala
+        classi:
+          type: array
+          items:
+            type: string
+            description: la classe o l'elenco delle classi
+        uso-limitato:
+          type: object
+          nullable: true
+          properties:
+            volte-al-giorno:
+              type: integer
+              format: int32
+            ricarica:
+              type: string
+            recupero-riposo-lungo:
+              type: boolean
+            recupero-riposo-breve:
+              type: boolean
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+    Cura:
+      type: object
+      required:
+        - tipo-elemento
+      properties:
+        link:
+          oneOf:
+            - type: object
+              properties:
+                id-incantesimo:
+                  type: string
+              required: [ id-incantesimo ]
+            - type: object
+              properties:
+                id-oggetto:
+                  type: string
+              required: [ id-oggetto ]
+        nome:
+          type: string
+        id:
+          type: string
+        descrizione:
+          type: string
+        tipo-elemento:
+          type: string
+          enum:
+            - attacco
+            - azione
+            - effetto
+            - cura
+            - incantesimo
+        tipo-di-azione:
+          type: string
+          enum:
+            - Azione
+            - Azione Bonus
+            - Reazione
+            - Azione Gratuita
+        bonus:
+          type: integer
+        numero-di-dadi:
+          description: il numero di dadi associati alla cura
+          type: integer
+        caratteristica-associata:
+          oneOf:
+            - type: string
+              enum:
+                - Nessuna
+                - Automatica
+            - $ref: '#/components/schemas/Caratteristica'
+        tipo-di-dado:
+          $ref: '#/components/schemas/TipiDiDado'
+    Equipaggiamento:
+      type: object
+      properties:
+        oggetti:
+          type: array
+          items:
+            $ref: "#/components/schemas/Oggetto"
+        borsellino:
+          type: array
+          items:
+            $ref: "#/components/schemas/Importo"
+    Background:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        caratteristiche-associate:
+          type: array
+          items:
+            $ref: '#/components/schemas/Caratteristica'
+        id-talento:
+          type: string
+        competenza-abilità:
+          type: array
+          items:
+            $ref: '#/components/schemas/Abilita'
+        competenza-utensili:
+          type: array
+          items:
+            type: object
+            properties:
+              id-utensile:
+                type: string
+        equipaggiamento:
+          type: object
+          properties:
+            opzione-a:
+              $ref: "#/components/schemas/Equipaggiamento"
+            opzione-b:
+              $ref: "#/components/schemas/Importo"
+    Valuta:
+      type: object
+      properties:
+        tipo-moneta:
+          type: string
+        valore-in-monete-oro:
+          type: integer
+          format: float
+    Importo:
+      type: object
+      properties:
+        quantità:
+          type: integer
+        valuta:
+          $ref: "#/components/schemas/Valuta"
+    ElementoEquipaggiamentoIniziale:
+      type: object
+      description: >
+        Una riga dell'equipaggiamento di partenza di una classe: un oggetto
+        (id-oggetto valorizzato) oppure una somma di denaro (id-oggetto
+        assente, borsellino valorizzato).
+      properties:
+        id-oggetto:
+          type: string
+        quantita:
+          type: integer
+          format: int32
+        borsellino:
+          type: array
+          items:
+            $ref: "#/components/schemas/Importo"
+    Utensile:
+      type: object
+      properties:
+        nome:
+          type: string
+        id:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+           $ref: "#/components/schemas/DocumentazioneRiferimento"
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        costo:
+          $ref: "#/components/schemas/Importo"
+        competenza:
+          type: string
+          nullable: true
+        caratteristica-associata:
+          $ref: '#/components/schemas/Caratteristica'
+        utilizzo:
+          type: array
+          items:
+            type: object
+            properties:
+              descrizione:
+                type: string
+              classe-difficoltà:
+                type: integer
+                format: int32
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        tipo-di-creazione:
+          type: array
+          items:
+            type: string
+        varianti:
+          type: array
+          items:
+            type: object
+            properties:
+              id-oggetto:
+                type: string
+    Armatura:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        descrizione:
+          type: string
+        categoria:
+          type: string
+          enum:
+            - Leggera
+            - Media
+            - Pesante
+            - Scudo
+        mani-occupate:
+          type: integer
+          format: int32
+          maximum: 1
+          minimum: 0
+        classe-armatura:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int32
+            bonus-caratteristica:
+              $ref: '#/components/schemas/Caratteristica'
+            valore-forza-richiesto:
+              type: integer
+              format: int32
+            svantaggio-stealth:
+              type: boolean
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        costo:
+          $ref: '#/components/schemas/Importo'
+    Arma:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        categoria:
+          type: string
+          enum:
+            - Semplice
+            - Marziale
+        tipo:
+          type: string
+          enum:
+            - Melee
+            - Distanza
+        mani-occupate:
+          type: integer
+          format: int32
+          maximum: 2
+          minimum: 1
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        danno:
+          type: array
+          items:
+            $ref: "#/components/schemas/Danno"
+        proprietà:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProprietaArma"
+        id-maestria:
+          type: string
+        costo:
+          $ref: "#/components/schemas/Importo"
+        azioni:
+          type: array
+          items:
+            type: object
+            properties:
+              proprietà-arma:
+               $ref: "#/components/schemas/NomeProprietaArma"
+              attacco:
+                $ref: "#/components/schemas/Attacco"
+    NomeProprietaArma:
+      type: string
+      enum:
+            - Default
+            - Munizioni
+            - Due Mani
+            - Versatile
+            - Pesante
+            - Leggera
+            - Accurata
+            - Da Lancio
+            - A Distanza
+            - Portata Superiore
+            - Ricarica
+    ProprietaArma:
+      type: object
+      properties:
+        nome:
+          $ref: "#/components/schemas/NomeProprietaArma"
+        descrizione:
+          type: string
+    AttrezzaturaAvventuriero:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        consumabile:
+          type: boolean
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        variazioni:
+          type: array
+          items:
+            type: object
+            properties:
+              nome:
+                type: string
+              peso:
+                type: object
+                properties:
+                  valore:
+                    type: integer
+                    format: int64
+                  unità-di-misura:
+                    type: string
+              costo:
+                $ref: "#/components/schemas/Importo"
+              quantità:
+                type: integer
+                format: int32
+        costo:
+          $ref: "#/components/schemas/Importo"
+    TipoAlloggioCiboBevande:
+      type: string
+      enum:
+        - Cibo
+        - Bevanda
+        - Alloggio
+        - Servizio
+    CiboBevandeAlloggio:
+      type: object
+      description: >
+        Rappresenta cibo, bevande, alloggi e servizi (discriminati dal campo
+        interno `tipo`). `tipo-alloggio` è popolato solo quando `tipo` vale
+        "Alloggio" (fascia della locanda); non si applica a Cibo/Bevanda/
+        Servizio.
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        tipo:
+          $ref: "#/components/schemas/TipoAlloggioCiboBevande"
+        tipo-alloggio:
+          type: string
+          nullable: true
+          enum:
+            - Squallido
+            - Povero
+            - Modesto
+            - Agiato
+            - Ricco
+            - Aristocratico
+        costo:
+          $ref: "#/components/schemas/Importo"
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+    FocusIncantesimo:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        costo:
+          $ref: "#/components/schemas/Importo"
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        classi-utilizzatrici:
+          type: array
+          items:
+            type: object
+            properties:
+              id-classe:
+                type: string
+        variazioni:
+          items:
+            type: object
+            properties:
+              id-oggetto:
+                type: string
+    TipoOggetto:
+      type: string
+      enum:
+        - Arma
+        - Armatura
+        - Utensile
+        - Attrezzatura da Avventuriero
+        - Focus Incantesimo
+        - Cibo Bevanda o Alloggio
+        - Cavalcature o Veicoli
+    Oggetto:
+      type: object
+      properties:
+        quantità:
+          type: integer
+          format: int64
+        rarità:
+          type: string
+          enum:
+            - Nessuna
+            - Comune
+            - Non Comune
+            - Raro
+            - Molto Raro
+            - Leggendario
+            - Artefatto
+            - Vario
+            - Sconosciuto
+            - Sconosciuto (magico)
+            - Altro
+        proprietà:
+          oneOf:
+            - $ref: "#/components/schemas/Utensile"
+            - $ref: "#/components/schemas/Armatura"
+            - $ref: "#/components/schemas/Arma"
+            - $ref: "#/components/schemas/FocusIncantesimo"
+            - $ref: "#/components/schemas/AttrezzaturaAvventuriero"
+            - $ref: "#/components/schemas/CiboBevandeAlloggio"
+            - $ref: "#/components/schemas/CavalcaturaVeicolo"
+          discriminator:
+            propertyName: tipo-oggetto
+            mapping:
+              'Utensile': "#/components/schemas/Utensile"
+              'Armatura': "#/components/schemas/Armatura"
+              'Arma': "#/components/schemas/Arma"
+              'Attrezzatura da Avventuriero': "#/components/schemas/AttrezzaturaAvventuriero"
+              'Cibo Bevanda o Alloggio': "#/components/schemas/CiboBevandeAlloggio"
+              'Cavalcature o Veicoli': "#/components/schemas/CavalcaturaVeicolo"
+              'Focus Incantesimo': "#/components/schemas/FocusIncantesimo"
+        proprietà-magiche:
+          $ref: "#/components/schemas/ProprietaMagicheOggetto"
+    ProprietaMagicheOggetto:
+      type: object
+      properties:
+        armonizzazione:
+          $ref: "#/components/schemas/ArmonizzazioneOggettoMagico"
+        cariche:
+          $ref: "#/components/schemas/Risorsa"
+        effetti-magici:
+          type: array
+          items:
+            $ref: "#/components/schemas/EffettoOggettoMagico"
+        categoria:
+          type: string
+          description: categoria originale dell'oggetto magico (es. Anello, Pozione, Bacchetta, Bastone, Verga, Pergamena, Oggetto meraviglioso, Arma, Armatura); tipo-oggetto la riconduce a una delle categorie di equipaggiamento
+        oggetto-base:
+          type: string
+          description: oggetto base richiesto dall'oggetto magico (es. "qualsiasi arma semplice o da guerra", "scudo")
+        tabella:
+          type: object
+          additionalProperties: true
+          description: tabella dell'oggetto (tiri di dado, incantesimi per carica, varianti), nella forma estratta dal sorgente
+    ArmonizzazioneOggettoMagico:
+      type: object
+      properties:
+        pre-requisiti:
+          type: string
+    EffettoOggettoMagico:
+      type: object
+      properties:
+        cariche-da-spendere:
+          type: integer
+          format: int32
+          minimum: 0
+        effetto-magico:
+          oneOf:
+            - $ref: "#/components/schemas/Incantesimo"
+            - $ref: "#/components/schemas/Effetto"
+    Allineamento:
+      type: string
+      enum:
+        - Legale Buono
+        - Neutrale Buono
+        - Caotico Buono
+        - Neutrale
+        - Caotico Neutrale
+        - Legale Malvagio
+        - Neutrale Malvagio
+        - Caotico Malvagio
+        - Legale Neutrale
+        - Senza Allineamento
+    TipoCavalcaturaVeicolo:
+      type: string
+      enum:
+        - Cavalcatura
+        - Veicolo
+    CavalcaturaVeicolo:
+      type: object
+      description: >
+        Rappresenta sia cavalcature che veicoli (discriminati dal campo
+        interno `tipo`). Equipaggio/passeggeri/classe-armatura/punti-ferita/
+        soglia-danno sono popolati solo per "Veicolo aereo o imbarcazione":
+        le cavalcature e i veicoli terrestri non hanno questi dati nel
+        sorgente.
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        tipo-oggetto:
+          $ref: "#/components/schemas/TipoOggetto"
+        tipo:
+          $ref: "#/components/schemas/TipoCavalcaturaVeicolo"
+        velocita:
+          type: string
+        capacita-carico:
+          type: number
+          format: double
+        costo:
+          $ref: '#/components/schemas/Importo'
+        peso:
+          type: object
+          properties:
+            valore:
+              type: integer
+              format: int64
+            unità-di-misura:
+              type: string
+        equipaggio:
+          type: integer
+          format: int32
+        passeggeri:
+          type: integer
+          format: int32
+        classe-armatura:
+          type: integer
+          format: int32
+        punti-ferita:
+          type: integer
+          format: int32
+        soglia-danno:
+          type: integer
+          format: int32
+    Talento:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        categoria:
+          type: string
+          enum:
+            - Origine
+            - Generale
+            - Dono Epico
+        sotto-categoria:
+          type: string
+        ripetibile:
+          type: boolean
+        prerequisiti:
+          type: array
+          items:
+            type: string
+        benefici:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tratto'
+    TiroDiDado:
+      type: object
+      properties:
+        tipo-recupero:
+          $ref: '#/components/schemas/TipoRecuperoRisorsa'
+        numero-di-dadi:
+          description: il numero di dadi associati al danno
+          type: integer
+        tipo-di-dado:
+          $ref: '#/components/schemas/TipiDiDado'
+        bonus:
+          type: integer
+          description: bonus fisso del tiro (es. "1d6 + 1" → 1)
+    ValoreFisso:
+      type: object
+      properties:
+        tipo-recupero:
+          $ref: '#/components/schemas/TipoRecuperoRisorsa'
+        valore:
+          type: integer
+          format: int32
+    TipoRecuperoRisorsa:
+      type: string
+      enum:
+        - Pieno
+        - Metà
+        - Fisso
+        - Tiro di Dado
+    Risorsa:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        valore-attuale:
+          type: integer
+          format: int32
+        valore-massimo:
+          type: integer
+          format: int32
+        numero-dadi:
+          type: integer
+          format: int32
+          nullable: true
+          description: presente solo per risorse il cui valore scala come dado (es. Attacco Furtivo, Dado di Arti Marziali) invece che come intero puro; valore-attuale/valore-massimo riportano comunque il numero di dadi
+        tipo-dado:
+          $ref: '#/components/schemas/TipiDiDado'
+        reset-con-riposo-breve:
+          type: boolean
+        reset-con-riposo-lungo:
+          type: boolean
+        reset-alba:
+          type: boolean
+        proprietà-recupero:
+          oneOf:
+            - $ref: '#/components/schemas/TiroDiDado'
+            - $ref: '#/components/schemas/ValoreFisso'
+          discriminator:
+            propertyName: tipo-recupero
+            mapping:
+              'Fisso': '#/components/schemas/ValoreFisso'
+              'Tiro di Dado': '#/components/schemas/TiroDiDado'
+              # recupero totale o a metà: nessun valore da indicare, stessa
+              # forma di ValoreFisso senza 'valore'
+              'Pieno': '#/components/schemas/ValoreFisso'
+              'Metà': '#/components/schemas/ValoreFisso'
+    TipoCreatura:
+      type: string
+      enum:
+        - Aberrazione
+        - Bestia
+        - Celestiale
+        - Costrutto
+        - Drago
+        - Elementale
+        - Folletto
+        - Gigante
+        - Umanoide
+        - Mostruosità
+        - Demone
+        - Pianta
+        - Non Morto
+        - Melma
+    Mostro:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        taglia:
+          $ref: '#/components/schemas/Taglia'
+        allineamento:
+          $ref: '#/components/schemas/Allineamento'
+        tipo-creatura:
+          $ref: '#/components/schemas/TipoCreatura'
+        sotto-tipo:
+          type: string
+        classe-armatura:
+          type: integer
+          format: int32
+        modificatore-iniziativa:
+          type: integer
+          format: int32
+        grado-sfida:
+          type: number
+          format: double
+          description: grado sfida; le frazioni sono decimali (1/8 = 0.125, 1/4 = 0.25, 1/2 = 0.5)
+        punti-ferita:
+          type: integer
+          format: int32
+          nullable: true
+          description: punti ferita medi; assente per le schede-modello senza valore fisso
+        punti-ferita-formula:
+          type: string
+          nullable: true
+          description: formula a dadi (es. "7d10 + 14") oppure testo descrittivo per le schede-modello
+        velocità:
+          type: array
+          items:
+            $ref: '#/components/schemas/Velocita'
+        caratteristiche:
+          type: array
+          items:
+            type: object
+            properties:
+              caratteristica:
+                $ref: '#/components/schemas/Caratteristica'
+              valore:
+                type: integer
+                format: int32
+              modificatore:
+                type: integer
+                format: int32
+              tiro-salvezza:
+                type: integer
+                format: int32
+        abilità:
+          type: array
+          items:
+            type: object
+            properties:
+              abilità:
+                $ref: '#/components/schemas/NomeAbilita'
+              modificatore:
+                type: integer
+                format: int32
+        resistenze:
+         $ref: '#/components/schemas/TipiDiDanniECondizioni'
+        immunità:
+          $ref: '#/components/schemas/TipiDiDanniECondizioni'
+        vulnerabilità:
+          $ref: '#/components/schemas/TipiDiDanniECondizioni'
+        sensi:
+          type: array
+          items:
+            $ref: '#/components/schemas/Senso'
+        linguaggi:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinguaMostri'
+        punti-esperienza:
+          type: array
+          items:
+            type: object
+            properties:
+              valore:
+                type: integer
+                format: int32
+              situazione:
+                type: string
+        bonus-competenza:
+          type: integer
+          format: int32
+        tratti:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tratto'
+        attacchi:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attacco'
+        azioni:
+          type: array
+          items:
+            $ref: '#/components/schemas/Azione'
+        incantesimi:
+          type: array
+          description: incantesimi dello statblock (azione "Incantesimi", tratto "Magia della congrega", ...), come riferimenti al catalogo
+          items:
+            $ref: '#/components/schemas/IncantesimoMostro'
+        cure:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cura'
+        risorse:
+          type: array
+          items:
+              $ref: '#/components/schemas/Risorsa'
+        equipaggiamento:
+          type: array
+          description: equipaggiamento dello statblock, come riferimenti al catalogo oggetti
+          items:
+            $ref: '#/components/schemas/RiferimentoOggettoMostro'
+        azioni-leggendarie:
+          type: object
+          properties:
+            utilizzo:
+              type: array
+              items:
+                type: object
+                properties:
+                    numero-utilizzi:
+                      type: integer
+                      format: int32
+                    situazione:
+                      type: string
+                      nullable: true
+            descrizione:
+              type: string
+            elenco-azioni:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  azione-leggendaria:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/Attacco'
+                        - $ref: '#/components/schemas/Azione'
+                        - $ref: '#/components/schemas/Effetto'
+                        - $ref: '#/components/schemas/Cura'
+                        - $ref: '#/components/schemas/Incantesimo'
+                      discriminator:
+                        propertyName: tipo-elemento
+                        mapping:
+                            attacco: '#/components/schemas/Attacco'
+                            azione: '#/components/schemas/Azione'
+                            effetto: '#/components/schemas/Effetto'
+                            cura: '#/components/schemas/Cura'
+                            incantesimo: '#/components/schemas/Incantesimo'
+    CaratteristichePrimarie:
+      type: object
+      description: caratteristiche primarie della classe (tabella "Tratti del <classe>")
+      properties:
+        elenco:
+          type: array
+          items:
+            $ref: '#/components/schemas/Caratteristica'
+        combinazione:
+          type: string
+          description: '"tutte" se servono tutte (es. Monaco: Destrezza e Saggezza), "una" se ne basta una a scelta (es. Guerriero: Forza o Destrezza)'
+          enum:
+            - tutte
+            - una
+    CompetenzeClasse:
+      type: object
+      description: competenze iniziali della classe (tabella "Tratti del <classe>")
+      properties:
+        tiri-salvezza:
+          type: array
+          items:
+            $ref: '#/components/schemas/Caratteristica'
+        abilità:
+          type: object
+          properties:
+            numero-scelte:
+              type: integer
+              format: int32
+            opzioni:
+              type: array
+              description: abilità tra cui scegliere; vuoto se la scelta è libera tra tutte (es. Bardo)
+              items:
+                $ref: '#/components/schemas/NomeAbilita'
+            descrizione:
+              type: string
+              description: testo originale
+        armi:
+          type: string
+          description: testo originale (es. "Armi semplici e armi da guerra con la proprietà accurata o leggera")
+        armature:
+          type: string
+          description: testo originale (es. "Armature leggere e medie; scudi")
+        strumenti:
+          type: string
+          nullable: true
+          description: testo originale; assente se la classe non ha competenze negli strumenti
+    RiferimentoIncantesimoTratto:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        livello:
+          type: integer
+          format: int32
+        id-incantesimo:
+          type: string
+          description: id dell'incantesimo nel catalogo; assente se il nome non corrisponde esattamente a nessun incantesimo
+        nota:
+          type: string
+          description: condizioni d'uso (es. "appreso al 3º livello del personaggio")
+    SuggerimentiRicerca:
+      type: object
+      required:
+        - query
+        - suggerimenti
+      properties:
+        query:
+          type: string
+        suggerimenti:
+          type: array
+          items:
+            type: object
+            required:
+              - tipo
+              - id
+              - nome
+            properties:
+              tipo:
+                type: string
+                enum:
+                  - CLASSI
+                  - SOTTOCLASSI
+                  - MOSTRI
+                  - INCANTESIMI
+                  - SPECIE
+                  - BACKGROUND
+                  - OGGETTI
+                  - TALENTI
+                  - MAESTRIE
+                  - REGOLE
+                  - CONDIZIONI
+                  - LINGUAGGI
+              id:
+                type: string
+              nome:
+                type: string
+              id-classe-associata:
+                type: string
+                description: solo per le sottoclassi, per il percorso /classi/{id-classe}/sotto-classi/{id}
+    IncantesimoMostro:
+      type: object
+      required:
+        - nome
+      properties:
+        id-incantesimo:
+          type: string
+          description: id dell'incantesimo nel catalogo; assente se il nome non corrisponde esattamente
+        nome:
+          type: string
+        frequenza:
+          type: string
+          description: '"a volontà" oppure "N/giorno"; assente se la voce non indica una frequenza (es. Magia della congrega)'
+        volte-al-giorno:
+          type: integer
+          format: int32
+        livello-lancio:
+          type: integer
+          format: int32
+          description: livello a cui viene lanciato, se diverso dal base (es. "Cono di freddo (di 9º livello)")
+        nota:
+          type: string
+          description: condizioni d'uso tra parentesi nello statblock (es. "inclusa nella CA")
+        caratteristica:
+          $ref: '#/components/schemas/Caratteristica'
+        classe-difficoltà:
+          type: integer
+          format: int32
+        bonus-attacco:
+          type: integer
+          format: int32
+        fonte:
+          type: string
+          description: nome della voce dello statblock che concede l'incantesimo
+        id-fonte:
+          type: string
+          description: id dell'azione o del tratto che concede l'incantesimo
+    RiferimentoOggettoMostro:
+      type: object
+      required:
+        - nome
+        - quantità
+      properties:
+        id-oggetto:
+          type: string
+          nullable: true
+          description: id dell'oggetto nel catalogo; assente se il nome non corrisponde a nessuna voce del catalogo
+        nome:
+          type: string
+          description: nome come appare nello statblock
+        quantità:
+          type: integer
+          format: int32
+    Classe:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        dado-vita:
+          $ref: '#/components/schemas/TipiDiDado'
+        caratteristiche-primarie:
+          $ref: '#/components/schemas/CaratteristichePrimarie'
+        competenze:
+          $ref: '#/components/schemas/CompetenzeClasse'
+        elenco-sottoclassi:
+          type: array
+          items:
+            type: object
+            properties:
+              id-sottoclasse:
+                type: string
+        equipaggiamento-di-partenza:
+          type: object
+          properties:
+            opzione-a:
+              type: array
+              items:
+                $ref: "#/components/schemas/ElementoEquipaggiamentoIniziale"
+            opzione-b:
+              type: array
+              items:
+                $ref: "#/components/schemas/ElementoEquipaggiamentoIniziale"
+            opzione-c:
+              type: array
+              items:
+                $ref: "#/components/schemas/ElementoEquipaggiamentoIniziale"
+        proprietà-di-classe:
+          type: array
+          items:
+            type: object
+            properties:
+              livello-classe:
+                type: integer
+                format: int32
+              bonus-competenza:
+                type: integer
+                format: int32
+              tratti-di-classe:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tratto'
+              risorse-di-classe:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Risorsa'
+              modificatori-velocita:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ModificatoreVelocita'
+              incantesimi-di-classe:
+                type: object
+                properties:
+                  slot-incantesimi:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        numero-slot:
+                          type: integer
+                          format: int32
+                        livello-slot-incantesimo:
+                          type: integer
+                          format: int32
+                  incantesimi-preparati:
+                    type: integer
+                    format: int32
+                  trucchetti-conosciuti:
+                    type: integer
+                    format: int32
+    SottoClasse:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+        id-classe-associata:
+          type: string
+        proprietà-di-sottoclasse:
+          type: array
+          items:
+            type: object
+            properties:
+              livello-classe:
+                type: integer
+                format: int32
+              bonus-competenza:
+                type: integer
+                format: int32
+              tratti-di-classe:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tratto'
+              risorse-di-classe:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Risorsa'
+              modificatori-velocita:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ModificatoreVelocita'
+              incantesimi-di-classe:
+                type: object
+                properties:
+                  slot-incantesimi:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        numero-slot:
+                          type: integer
+                          format: int32
+                        livello-slot-incantesimo:
+                          type: integer
+                          format: int32
+                  incantesimi-preparati:
+                    type: integer
+                    format: int32
+                  trucchetti-conosciuti:
+                    type: integer
+                    format: int32
+              incantesimi-di-sottoclasse:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id-incantesimo:
+                      type: string
+    Regola:
+      type: object
+      properties:
+        id:
+          type: string
+        nome:
+          type: string
+        descrizione:
+          type: string
+        sottopunti:
+          type: array
+          items:
+            type: object
+            properties:
+              nome:
+                type: string
+              descrizione:
+                type: string
+        tabelle:
+          type: array
+          description: le tabelle di riferimento eventualmente associate alla regola (es. "Tipi di Danno"), come array di tabelle, ciascuna un array di righe con colonne dinamiche
+          nullable: true
+          items:
+            type: array
+            items:
+              type: object
+              additionalProperties:
+                type: string
+        documentazione-di-riferimento:
+          $ref: '#/components/schemas/DocumentazioneRiferimento'
+    DocumentazioneRiferimento:
+      type: string
+      enum:
+        - DND 2024

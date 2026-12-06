@@ -1,113 +1,220 @@
 package transports
 
 import (
-	"context"
+	"encoding/json"
+	"errors"
 	"net/http"
+	"strconv"
+	"strings"
 
-	"github.com/go-chi/chi/v5"
-
-	"github.com/emiliopalmerini/quintaedizione.api/internal/classi"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/shared"
+	"github.com/gorilla/mux"
+	"quintaedizione.api/internal/classi"
 )
 
-type ClassiService interface {
-	ListClassi(ctx context.Context, filter shared.ListFilter) (*classi.ListClassiResponse, error)
-	GetClasse(ctx context.Context, id string) (*classi.Classe, error)
-	ListSottoclassi(ctx context.Context, classeID string, filter shared.ListFilter) (*classi.ListSottoclassiResponse, error)
-	GetSottoclasse(ctx context.Context, classeID, sottoclasseID string) (*classi.SottoClasse, error)
+type ClassiHTTPHandler struct {
+	svc classi.Service
 }
 
-type Handler struct {
-	service ClassiService
+func NewClassiHTTPHandler(svc classi.Service) *ClassiHTTPHandler {
+	return &ClassiHTTPHandler{svc: svc}
 }
 
-func NewHandler(service ClassiService) *Handler {
-	return &Handler{service: service}
+func (h *ClassiHTTPHandler) RegisterRoutes(router *mux.Router) {
+	// ✅ Route classi
+	router.HandleFunc("/classi", h.GetAll).Methods(http.MethodGet)
+	router.HandleFunc("/classi/{id-classe}", h.GetByID).Methods(http.MethodGet)
+
+	// ✅ Route sottoclassi ANNIDATE sotto classi
+	router.HandleFunc("/classi/{id-classe}/sotto-classi", h.GetSottoclassi).Methods(http.MethodGet)
+	router.HandleFunc("/classi/{id-classe}/sotto-classi/{id-sotto-classe}", h.GetSottoclasseByID).Methods(http.MethodGet)
 }
 
-func (h *Handler) Routes() chi.Router {
-	r := chi.NewRouter()
+// ---------------------------------------------------------------------------
+// GET /classi
+// ---------------------------------------------------------------------------
 
-	r.Get("/", h.ListClassi)
-	r.Get("/{id-classe}", h.GetClasse)
-	r.Get("/{id-classe}/sotto-classi", h.ListSottoclassi)
-	r.Get("/{id-classe}/sotto-classi/{id-sotto-classe}", h.GetSottoclasse)
+func (h *ClassiHTTPHandler) GetAll(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
 
-	return r
-}
+	filtri := classi.FiltriClassi{
+		Limit:  20,
+		Offset: 0,
+	}
 
-func (h *Handler) ListClassi(w http.ResponseWriter, r *http.Request) {
-	filter, err := shared.NewListFilterFromRequest(r)
+	if nome := q.Get("nome"); nome != "" {
+		filtri.Nome = &nome
+	}
+
+	if dado := q.Get("dado-vita"); dado != "" {
+		filtri.DadoVita = &dado
+	}
+
+	if docs := q["documentazione-di-riferimento"]; len(docs) > 0 {
+		filtri.DocumentazioneRiferimento = docs
+	}
+
+	if sort := q.Get("sort"); sort == "asc" || sort == "desc" {
+		filtri.Sort = &sort
+	}
+
+	if limitStr := q.Get("$limit"); limitStr != "" {
+		if l, err := strconv.Atoi(limitStr); err == nil && l > 0 {
+			filtri.Limit = l
+		}
+	}
+
+	if offsetStr := q.Get("$offset"); offsetStr != "" {
+		if o, err := strconv.Atoi(offsetStr); err == nil && o >= 0 {
+			filtri.Offset = o
+		}
+	}
+
+	lista, err := h.svc.GetAll(r.Context(), filtri)
 	if err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	response, err := h.service.ListClassi(r.Context(), filter)
-	if err != nil {
-		shared.WriteError(w, err)
-		return
+	if lista.Classi == nil {
+		lista.Classi = []classi.Classe{}
 	}
 
-	shared.WriteJSON(w, http.StatusOK, response)
+	writeJSON(w, http.StatusOK, lista)
 }
 
-func (h *Handler) GetClasse(w http.ResponseWriter, r *http.Request) {
-	id := chi.URLParam(r, "id-classe")
-	if err := shared.ValidateID("id-classe", id); err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+// ---------------------------------------------------------------------------
+// GET /classi/{id-classe}
+// ---------------------------------------------------------------------------
+
+func (h *ClassiHTTPHandler) GetByID(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id := strings.TrimSpace(vars["id-classe"])
+
+	if id == "" {
+		writeError(w, http.StatusBadRequest, "id-classe mancante")
 		return
 	}
 
-	classe, err := h.service.GetClasse(r.Context(), id)
+	c, err := h.svc.GetByID(r.Context(), id)
 	if err != nil {
-		shared.WriteError(w, err)
+		if errors.Is(err, classi.ErrClasseNotFound) {
+			writeError(w, http.StatusNotFound, "classe non trovata")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	shared.WriteJSON(w, http.StatusOK, classe)
+	writeJSON(w, http.StatusOK, c)
 }
 
-func (h *Handler) ListSottoclassi(w http.ResponseWriter, r *http.Request) {
-	classeID := chi.URLParam(r, "id-classe")
-	if err := shared.ValidateID("id-classe", classeID); err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+// ---------------------------------------------------------------------------
+// GET /classi/{id-classe}/sotto-classi
+// ---------------------------------------------------------------------------
+
+func (h *ClassiHTTPHandler) GetSottoclassi(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	idClasse := strings.TrimSpace(vars["id-classe"])
+
+	if idClasse == "" {
+		writeError(w, http.StatusBadRequest, "id-classe mancante")
 		return
 	}
 
-	filter, err := shared.NewListFilterFromRequest(r)
+	q := r.URL.Query()
+
+	filtri := classi.FiltriSottoclassi{
+		Limit:  20,
+		Offset: 0,
+	}
+
+	if nome := q.Get("nome"); nome != "" {
+		filtri.Nome = &nome
+	}
+
+	if docs := q["documentazione-di-riferimento"]; len(docs) > 0 {
+		filtri.DocumentazioneRiferimento = docs
+	}
+
+	if sort := q.Get("sort"); sort == "asc" || sort == "desc" {
+		filtri.Sort = &sort
+	}
+
+	if limitStr := q.Get("$limit"); limitStr != "" {
+		if l, err := strconv.Atoi(limitStr); err == nil && l > 0 {
+			filtri.Limit = l
+		}
+	}
+
+	if offsetStr := q.Get("$offset"); offsetStr != "" {
+		if o, err := strconv.Atoi(offsetStr); err == nil && o >= 0 {
+			filtri.Offset = o
+		}
+	}
+
+	lista, err := h.svc.GetSottoclassiByClasse(r.Context(), idClasse, filtri)
 	if err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+		if errors.Is(err, classi.ErrClasseNotFound) {
+			writeError(w, http.StatusNotFound, "classe non trovata")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	response, err := h.service.ListSottoclassi(r.Context(), classeID, filter)
-	if err != nil {
-		shared.WriteError(w, err)
-		return
+	if lista.Sottoclassi == nil {
+		lista.Sottoclassi = []classi.SottoClasse{}
 	}
 
-	shared.WriteJSON(w, http.StatusOK, response)
+	writeJSON(w, http.StatusOK, lista)
 }
 
-func (h *Handler) GetSottoclasse(w http.ResponseWriter, r *http.Request) {
-	classeID := chi.URLParam(r, "id-classe")
-	if err := shared.ValidateID("id-classe", classeID); err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+// ---------------------------------------------------------------------------
+// GET /classi/{id-classe}/sotto-classi/{id-sotto-classe}
+// ---------------------------------------------------------------------------
+
+func (h *ClassiHTTPHandler) GetSottoclasseByID(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	idClasse := strings.TrimSpace(vars["id-classe"])
+	idSottoclasse := strings.TrimSpace(vars["id-sotto-classe"])
+
+	if idClasse == "" {
+		writeError(w, http.StatusBadRequest, "id-classe mancante")
 		return
 	}
 
-	sottoclasseID := chi.URLParam(r, "id-sotto-classe")
-	if err := shared.ValidateID("id-sotto-classe", sottoclasseID); err != nil {
-		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
+	if idSottoclasse == "" {
+		writeError(w, http.StatusBadRequest, "id-sotto-classe mancante")
 		return
 	}
 
-	sottoclasse, err := h.service.GetSottoclasse(r.Context(), classeID, sottoclasseID)
+	sc, err := h.svc.GetSottoclasseByID(r.Context(), idClasse, idSottoclasse)
 	if err != nil {
-		shared.WriteError(w, err)
+		if errors.Is(err, classi.ErrClasseNotFound) {
+			writeError(w, http.StatusNotFound, "classe non trovata")
+			return
+		}
+		if errors.Is(err, classi.ErrSottoclasseNotFound) {
+			writeError(w, http.StatusNotFound, "sottoclasse non trovata")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	shared.WriteJSON(w, http.StatusOK, sottoclasse)
+	writeJSON(w, http.StatusOK, sc)
+}
+
+// ---------------------------------------------------------------------------
+// Helper
+// ---------------------------------------------------------------------------
+
+func writeJSON(w http.ResponseWriter, status int, data interface{}) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(data)
+}
+
+func writeError(w http.ResponseWriter, status int, msg string) {
+	writeJSON(w, status, map[string]string{"errore": msg})
 }

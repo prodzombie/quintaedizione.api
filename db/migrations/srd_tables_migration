@@ -1,0 +1,3838 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 15.2
+-- Dumped by pg_dump version 15.2
+
+-- Started on 2026-07-02 15:08:49
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 297 (class 1255 OID 17569)
+-- Name: gget(text); Type: FUNCTION; Schema: public; Owner: postgres
+--
+
+CREATE FUNCTION public.gget(p_nome_variabile text) RETURNS text
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+    RETURN current_setting('session.' || p_nome_variabile);
+END $$;
+
+
+ALTER FUNCTION public.gget(p_nome_variabile text) OWNER TO postgres;
+
+--
+-- TOC entry 296 (class 1255 OID 17568)
+-- Name: gset(text, text); Type: FUNCTION; Schema: public; Owner: postgres
+--
+
+CREATE FUNCTION public.gset(p_nome_variabile text, p_valore text) RETURNS void
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+    PERFORM set_config('session.' || p_nome_variabile, p_valore, false);
+END $$;
+
+
+ALTER FUNCTION public.gset(p_nome_variabile text, p_valore text) OWNER TO postgres;
+
+--
+-- TOC entry 295 (class 1255 OID 16852)
+-- Name: update_updated_at_column(); Type: FUNCTION; Schema: public; Owner: postgres
+--
+
+CREATE FUNCTION public.update_updated_at_column() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$;
+
+
+ALTER FUNCTION public.update_updated_at_column() OWNER TO postgres;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 291 (class 1259 OID 17639)
+-- Name: api_definitions; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.api_definitions (
+    id integer NOT NULL,
+    nome_file text NOT NULL,
+    content text NOT NULL,
+    api_title text,
+    api_version text,
+    mime_type text DEFAULT 'application/x-yaml'::text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.api_definitions OWNER TO postgres;
+
+--
+-- TOC entry 290 (class 1259 OID 17638)
+-- Name: api_definitions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.api_definitions_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.api_definitions_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4079 (class 0 OID 0)
+-- Dependencies: 290
+-- Name: api_definitions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.api_definitions_id_seq OWNED BY public.api_definitions.id;
+
+
+--
+-- TOC entry 233 (class 1259 OID 16703)
+-- Name: api_keys; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.api_keys (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    key character varying(64) NOT NULL,
+    descrizione character varying(255),
+    attiva boolean DEFAULT true NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    last_used_at timestamp without time zone
+);
+
+
+ALTER TABLE public.api_keys OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16484)
+-- Name: armature; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.armature (
+    id character varying(255) NOT NULL,
+    categoria character varying(50) NOT NULL,
+    mani_occupate integer DEFAULT 0 NOT NULL,
+    ca_valore integer NOT NULL,
+    ca_bonus_caratteristica character varying(100),
+    ca_forza_richiesta integer,
+    ca_svantaggio_stealth boolean DEFAULT false NOT NULL,
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    CONSTRAINT chk_armature_categoria CHECK (((categoria)::text = ANY ((ARRAY['Leggera'::character varying, 'Media'::character varying, 'Pesante'::character varying, 'Scudo'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.armature OWNER TO postgres;
+
+--
+-- TOC entry 215 (class 1259 OID 16413)
+-- Name: armi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.armi (
+    id character varying(255) NOT NULL,
+    categoria character varying(50) NOT NULL,
+    tipo character varying(50) NOT NULL,
+    mani_occupate integer DEFAULT 1 NOT NULL,
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    id_maestria character varying(255),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    CONSTRAINT chk_armi_categoria CHECK (((categoria)::text = ANY ((ARRAY['Semplice'::character varying, 'Marziale'::character varying])::text[]))),
+    CONSTRAINT chk_armi_tipo CHECK (((tipo)::text = ANY ((ARRAY['Melee'::character varying, 'Distanza'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.armi OWNER TO postgres;
+
+--
+-- TOC entry 218 (class 1259 OID 16465)
+-- Name: armi_azioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.armi_azioni (
+    id character varying(255) NOT NULL,
+    id_arma character varying(255) NOT NULL,
+    proprieta_arma character varying(200),
+    attacco_json jsonb
+);
+
+
+ALTER TABLE public.armi_azioni OWNER TO postgres;
+
+--
+-- TOC entry 216 (class 1259 OID 16428)
+-- Name: armi_danno; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.armi_danno (
+    id character varying(255) NOT NULL,
+    id_arma character varying(255) NOT NULL,
+    tipo_danno character varying(100) NOT NULL,
+    numero_dadi integer,
+    tipo_dado character varying(10),
+    caratteristica_associata character varying(100),
+    bonus integer
+);
+
+
+ALTER TABLE public.armi_danno OWNER TO postgres;
+
+--
+-- TOC entry 217 (class 1259 OID 16447)
+-- Name: armi_proprieta; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.armi_proprieta (
+    id character varying(255) NOT NULL,
+    id_arma character varying(255) NOT NULL,
+    nome_proprieta character varying(200) NOT NULL,
+    descrizione text
+);
+
+
+ALTER TABLE public.armi_proprieta OWNER TO postgres;
+
+--
+-- TOC entry 224 (class 1259 OID 16563)
+-- Name: attrezzature_avventuriero; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.attrezzature_avventuriero (
+    id character varying(255) NOT NULL,
+    consumabile boolean DEFAULT false NOT NULL,
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2)
+);
+
+
+ALTER TABLE public.attrezzature_avventuriero OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16574)
+-- Name: attrezzature_variazioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.attrezzature_variazioni (
+    id character varying(255) NOT NULL,
+    id_attrezzatura character varying(255) NOT NULL,
+    nome character varying(500) NOT NULL,
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    quantita integer DEFAULT 1
+);
+
+
+ALTER TABLE public.attrezzature_variazioni OWNER TO postgres;
+
+--
+-- TOC entry 234 (class 1259 OID 16783)
+-- Name: background; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.background (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    id_talento character varying(255),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    equipaggiamento_opzione_b jsonb
+);
+
+
+ALTER TABLE public.background OWNER TO postgres;
+
+--
+-- TOC entry 236 (class 1259 OID 16794)
+-- Name: background_caratteristiche; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.background_caratteristiche (
+    id character varying(255) NOT NULL,
+    id_background character varying(255) NOT NULL,
+    caratteristica character varying(50) NOT NULL
+);
+
+
+ALTER TABLE public.background_caratteristiche OWNER TO postgres;
+
+--
+-- TOC entry 238 (class 1259 OID 16806)
+-- Name: background_competenze_abilita; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.background_competenze_abilita (
+    id character varying(255) NOT NULL,
+    id_background character varying(255) NOT NULL,
+    abilita character varying(100) NOT NULL,
+    competenza boolean DEFAULT true NOT NULL,
+    expertise boolean DEFAULT false NOT NULL,
+    bonus integer,
+    caratteristiche_collegate character varying(100)
+);
+
+
+ALTER TABLE public.background_competenze_abilita OWNER TO postgres;
+
+
+--
+-- TOC entry 240 (class 1259 OID 16818)
+-- Name: background_competenze_utensili; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.background_competenze_utensili (
+    id character varying(255) NOT NULL,
+    id_background character varying(255) NOT NULL,
+    id_utensile character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.background_competenze_utensili OWNER TO postgres;
+
+--
+-- TOC entry 242 (class 1259 OID 16832)
+-- Name: background_equipaggiamento_opzione_a; Type: TABLE; Schema: public; Owner: postgres
+--
+
+-- id testuale deterministico (era bigint con sequence, mai popolata: stesso
+-- difetto già corretto su classi_sottoclassi e altre tabelle figlie).
+CREATE TABLE public.background_equipaggiamento_opzione_a (
+    id character varying(255) NOT NULL,
+    id_background character varying(255) NOT NULL,
+    id_oggetto character varying(255),
+    quantita integer DEFAULT 1 NOT NULL,
+    borsellino jsonb
+);
+
+
+ALTER TABLE public.background_equipaggiamento_opzione_a OWNER TO postgres;
+
+
+--
+-- TOC entry 230 (class 1259 OID 16650)
+-- Name: cavalcature_veicoli; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cavalcature_veicoli (
+    id character varying(255) NOT NULL,
+    tipo character varying(100),
+    velocita character varying(100),
+    capacita_carico numeric(10,2),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    equipaggio integer,
+    passeggeri integer,
+    classe_armatura integer,
+    punti_ferita integer,
+    soglia_danno integer,
+    CONSTRAINT chk_cv_tipo CHECK (((tipo)::text = ANY ((ARRAY['Cavalcatura'::character varying, 'Veicolo'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.cavalcature_veicoli OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 16639)
+-- Name: cibi_bevande_alloggi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cibi_bevande_alloggi (
+    id character varying(255) NOT NULL,
+    tipo character varying(100),
+    tipo_alloggio character varying(20),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    CONSTRAINT chk_cba_tipo CHECK (((tipo)::text = ANY ((ARRAY['Cibo'::character varying, 'Bevanda'::character varying, 'Alloggio'::character varying, 'Servizio'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.cibi_bevande_alloggi OWNER TO postgres;
+
+--
+-- TOC entry 273 (class 1259 OID 17366)
+-- Name: classi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.classi (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    dado_vita character varying(10) NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    -- {elenco: [Caratteristica], combinazione: "tutte"|"una"}
+    caratteristiche_primarie jsonb,
+    -- {tiri-salvezza, abilità{numero-scelte, opzioni, descrizione}, armi,
+    -- armature, strumenti}
+    competenze jsonb,
+    -- multiclasse: la caratteristica con cui la classe lancia incantesimi,
+    -- come i suoi livelli contano per gli slot (completa, metà, patto) e ciò
+    -- che si ottiene prendendola come seconda classe
+    caratteristica_incantatore character varying(50),
+    progressione_incantesimi character varying(20),
+    multiclasse jsonb,
+    -- opzioni che la classe fa scegliere (Metamagia, Suppliche occulte):
+    -- [GruppoOpzioniClasse]
+    opzioni_di_classe jsonb
+);
+
+
+ALTER TABLE public.classi OWNER TO postgres;
+
+--
+-- TOC entry 277 (class 1259 OID 17391)
+-- Name: classi_equipaggiamento_opzioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.classi_equipaggiamento_opzioni (
+    id character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    opzione character varying(1) NOT NULL,
+    id_oggetto character varying(255),
+    quantita integer DEFAULT 1 NOT NULL,
+    borsellino jsonb,
+    CONSTRAINT chk_ceo_opzione CHECK (((opzione)::text = ANY ((ARRAY['A'::character varying, 'B'::character varying, 'C'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.classi_equipaggiamento_opzioni OWNER TO postgres;
+
+
+--
+-- TOC entry 279 (class 1259 OID 17406)
+-- Name: classi_proprieta; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.classi_proprieta (
+    id character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    livello_classe integer NOT NULL,
+    bonus_competenza integer DEFAULT 2 NOT NULL,
+    incantesimi_di_classe jsonb,
+    modificatori_velocita jsonb,
+    CONSTRAINT classi_proprieta_livello_classe_check CHECK (((livello_classe >= 1) AND (livello_classe <= 20)))
+);
+
+
+ALTER TABLE public.classi_proprieta OWNER TO postgres;
+
+--
+-- TOC entry 281 (class 1259 OID 17447)
+-- Name: classi_risorse; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.classi_risorse (
+    id character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    id_proprieta character varying(255) NOT NULL,
+    livello_classe integer NOT NULL,
+    nome character varying(255) NOT NULL,
+    valore_attuale integer DEFAULT 0 NOT NULL,
+    valore_massimo integer DEFAULT 0 NOT NULL,
+    numero_dadi integer,
+    tipo_dado character varying(10),
+    reset_con_riposo_breve boolean DEFAULT false NOT NULL,
+    reset_con_riposo_lungo boolean DEFAULT false NOT NULL,
+    reset_alba boolean DEFAULT false NOT NULL,
+    proprieta_recupero jsonb,
+    reset_inizio_turno boolean DEFAULT false NOT NULL,
+    proprieta_recupero_riposo_breve jsonb,
+    formula_valore_massimo jsonb,
+    ricarica jsonb,
+    valore_massimo_situazionale jsonb,
+    valore_di_classe boolean DEFAULT false NOT NULL
+);
+
+
+ALTER TABLE public.classi_risorse OWNER TO postgres;
+
+--
+-- valore_di_classe (esito 78): la riga è un valore della tabella della classe
+-- (Danni dell'Ira, Dado di Arti Marziali), non una risorsa da spendere; l'API
+-- la espone in valori-di-classe
+--
+
+--
+-- TOC entry 275 (class 1259 OID 17377)
+-- Name: classi_sottoclassi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.classi_sottoclassi (
+    id character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    id_sottoclasse character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.classi_sottoclassi OWNER TO postgres;
+
+--
+-- Name: tratti; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Tabella unica per i "tratti" di Classe/Sottoclasse/Mostro/Specie/Talento
+-- (consolida le precedenti classi_tratti/sottoclassi_tratti/mostri_tratti/
+-- specie_tratti/talenti_benefici, 5 tabelle quasi identiche). owner_type +
+-- owner_id sostituiscono le FK dirette (id_classe/id_sottoclasse/id_mostro/
+-- id_specie/id_talento): una FK singola non può puntare a 5 tabelle diverse
+-- contemporaneamente, quindi owner_id non è vincolata a livello DB (stesso
+-- pattern già usato altrove in questo schema, es.
+-- classi_equipaggiamento_opzioni.id_oggetto) — la correttezza è garantita
+-- dal mapper Python e verificata negli script di verifica del seed.
+-- id_proprieta (solo Classe/Sottoclasse, puntava a due tabelle diverse per
+-- gli stessi due owner_type — classi_proprieta/sottoclassi_proprieta) e
+-- id_lignaggio (solo Specie) hanno la stessa limitazione.
+--
+
+CREATE TABLE public.tratti (
+    id character varying(255) NOT NULL,
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    id_proprieta character varying(255),
+    livello integer,
+    id_lignaggio character varying(255),
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    tipo_azione character varying(50),
+    tipo_di_sorgente character varying(50),
+    id_dettaglio_sorgente character varying(255),
+    innesco text,
+    condizione_applicazione text,
+    scelte jsonb DEFAULT '[]'::jsonb,
+    incantesimi jsonb DEFAULT '[]'::jsonb,
+    attacchi jsonb DEFAULT '[]'::jsonb,
+    effetti jsonb DEFAULT '[]'::jsonb,
+    cure jsonb DEFAULT '[]'::jsonb,
+    azioni jsonb DEFAULT '[]'::jsonb,
+    risorse jsonb DEFAULT '[]'::jsonb,
+    -- la regola speciale dell'SRD per il privilegio nel multiclasse
+    regola_multiclasse character varying(60),
+    -- descrizione breve per le schede da stampare, scritta a mano (assets/srd/sintesi_privilegi.json)
+    sintesi text,
+    CONSTRAINT chk_tratti_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['Classe'::character varying, 'Sottoclasse'::character varying, 'Mostro'::character varying, 'Specie'::character varying, 'Talento'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.tratti OWNER TO postgres;
+
+--
+-- TOC entry 248 (class 1259 OID 16960)
+-- Name: condizioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.condizioni (
+    id character varying(255) NOT NULL,
+    categoria character varying(50) DEFAULT 'Condizione'::character varying NOT NULL,
+    tipo_di_condizione character varying(100) NOT NULL,
+    descrizione text NOT NULL,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    effetto jsonb DEFAULT '[]'::jsonb NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.condizioni OWNER TO postgres;
+
+--
+-- TOC entry 232 (class 1259 OID 16681)
+-- Name: effetti_magici_oggetto; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.effetti_magici_oggetto (
+    id character varying(255) NOT NULL,
+    id_proprieta_magiche character varying(255) NOT NULL,
+    cariche_da_spendere integer DEFAULT 0,
+    effetto_magico_tipo character varying(200) NOT NULL,
+    effetto_magico_json jsonb
+);
+
+
+ALTER TABLE public.effetti_magici_oggetto OWNER TO postgres;
+
+--
+-- TOC entry 226 (class 1259 OID 16593)
+-- Name: focus_incantesimo; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.focus_incantesimo (
+    id character varying(255) NOT NULL,
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2),
+    peso_valore numeric(10,2),
+    peso_unita character varying(20)
+);
+
+
+ALTER TABLE public.focus_incantesimo OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 16603)
+-- Name: focus_incantesimo_classi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.focus_incantesimo_classi (
+    id character varying(255) NOT NULL,
+    id_focus character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.focus_incantesimo_classi OWNER TO postgres;
+
+--
+-- TOC entry 228 (class 1259 OID 16621)
+-- Name: focus_incantesimo_variazioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.focus_incantesimo_variazioni (
+    id character varying(255) NOT NULL,
+    id_focus character varying(255) NOT NULL,
+    id_oggetto character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.focus_incantesimo_variazioni OWNER TO postgres;
+
+--
+-- TOC entry 270 (class 1259 OID 17310)
+-- Name: incantesimi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+--
+-- Name: contenuti_utente; Type: TABLE; Schema: public; Owner: postgres
+-- Contenuti creati dagli utenti (incontri salvati, e in seguito deck, creazioni,
+-- schede): tabella applicativa, non fa parte del seed SRD.
+--
+
+CREATE TABLE public.contenuti_utente (
+    id character varying(64) NOT NULL,
+    tipo character varying(50) NOT NULL,
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    nome character varying(200) NOT NULL,
+    stato character varying(20) DEFAULT 'privato'::character varying NOT NULL,
+    dati jsonb NOT NULL,
+    nota_revisione text,
+    creato_il timestamp with time zone DEFAULT now() NOT NULL,
+    aggiornato_il timestamp with time zone DEFAULT now() NOT NULL,
+    richiesto_il timestamp with time zone,
+    deciso_il timestamp with time zone,
+    deciso_da character varying(255),
+    CONSTRAINT chk_contenuti_utente_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['utente'::character varying, 'client'::character varying])::text[]))),
+    CONSTRAINT chk_contenuti_utente_stato CHECK (((stato)::text = ANY ((ARRAY['privato'::character varying, 'in attesa'::character varying, 'pubblico'::character varying, 'rifiutato'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.contenuti_utente OWNER TO postgres;
+
+ALTER TABLE ONLY public.contenuti_utente
+    ADD CONSTRAINT contenuti_utente_pkey PRIMARY KEY (id);
+
+CREATE INDEX idx_contenuti_utente_owner ON public.contenuti_utente USING btree (owner_type, owner_id);
+
+CREATE INDEX idx_contenuti_utente_tipo_stato ON public.contenuti_utente USING btree (tipo, stato);
+
+--
+-- Name: archivio_documenti, archivio_immagini; Type: TABLE; Schema: public; Owner: postgres
+-- Archivio delle applicazioni (lo Studio: carte, bozze, schede, incontri, e le
+-- immagini caricate): tabelle applicative, non fanno parte del seed SRD.
+--
+
+CREATE TABLE public.archivio_documenti (
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    strumento character varying(32) NOT NULL,
+    id character varying(64) NOT NULL,
+    nome character varying(200) DEFAULT ''::character varying NOT NULL,
+    livello integer DEFAULT 0 NOT NULL,
+    dati jsonb NOT NULL,
+    creato_il timestamp with time zone DEFAULT now() NOT NULL,
+    aggiornato_il timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT archivio_documenti_pkey PRIMARY KEY (owner_type, owner_id, strumento, id),
+    CONSTRAINT chk_archivio_documenti_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['utente'::character varying, 'client'::character varying])::text[])))
+);
+
+ALTER TABLE public.archivio_documenti OWNER TO postgres;
+
+CREATE INDEX idx_archivio_documenti_elenco ON public.archivio_documenti USING btree (owner_type, owner_id, strumento, aggiornato_il DESC);
+
+CREATE TABLE public.archivio_immagini (
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    nome character varying(40) NOT NULL,
+    tipo character varying(40) NOT NULL,
+    dimensione integer NOT NULL,
+    contenuto bytea NOT NULL,
+    creato_il timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT archivio_immagini_pkey PRIMARY KEY (owner_type, owner_id, nome),
+    CONSTRAINT chk_archivio_immagini_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['utente'::character varying, 'client'::character varying])::text[])))
+);
+
+ALTER TABLE public.archivio_immagini OWNER TO postgres;
+
+--
+-- Name: habitat; Type: TABLE; Schema: public; Owner: postgres
+-- Gli habitat dei mostri del catalogo (Manuale dei mostri 2024, non SRD): le
+-- righe le inserisce db/migrations/aggiornamenti/2026-11-24_habitat.sql
+--
+
+CREATE TABLE public.habitat (
+    id character varying(64) NOT NULL,
+    nome character varying(120) NOT NULL,
+    descrizione text DEFAULT ''::text NOT NULL,
+    documentazione_di_riferimento character varying(80) DEFAULT 'Manuale dei mostri 2024'::character varying NOT NULL,
+    piano_di_esistenza character varying(120),
+    profilo jsonb DEFAULT '{}'::jsonb NOT NULL,
+    CONSTRAINT habitat_pkey PRIMARY KEY (id)
+);
+
+ALTER TABLE public.habitat OWNER TO postgres;
+
+
+CREATE TABLE public.mostri_habitat (
+    id_mostro character varying(255) NOT NULL,
+    id_habitat character varying(64) NOT NULL REFERENCES public.habitat(id) ON DELETE CASCADE,
+    CONSTRAINT mostri_habitat_pkey PRIMARY KEY (id_mostro, id_habitat)
+);
+
+CREATE INDEX idx_mostri_habitat_habitat ON public.mostri_habitat (id_habitat);
+
+ALTER TABLE public.mostri_habitat OWNER TO postgres;
+
+
+CREATE TABLE public.incontri_budget_pe (
+    id character varying(255) NOT NULL,
+    livello integer NOT NULL,
+    facile integer NOT NULL,
+    media integer NOT NULL,
+    difficile integer NOT NULL,
+    doc_riferimento character varying(500),
+    CONSTRAINT chk_ibp_livello CHECK (((livello >= 1) AND (livello <= 20)))
+);
+
+
+ALTER TABLE public.incontri_budget_pe OWNER TO postgres;
+
+ALTER TABLE ONLY public.incontri_budget_pe
+    ADD CONSTRAINT incontri_budget_pe_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY public.incontri_budget_pe
+    ADD CONSTRAINT incontri_budget_pe_livello_key UNIQUE (livello);
+
+
+CREATE TABLE public.incantesimi (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    tipo_elemento character varying(50) DEFAULT 'incantesimo'::character varying NOT NULL,
+    livello integer NOT NULL,
+    scuola_di_magia character varying(50) NOT NULL,
+    tempo_di_lancio character varying(255) NOT NULL,
+    bersaglio character varying(255),
+    tipo_area character varying(50),
+    concentrazione boolean DEFAULT false NOT NULL,
+    sempre_preparato boolean DEFAULT false NOT NULL,
+    rituale boolean DEFAULT false NOT NULL,
+    durata character varying(100) NOT NULL,
+    descrizione text NOT NULL,
+    componenti_materiali character varying(500),
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    -- 'normale' (distanza min/max), 'ravvicinata' (Tocco/Sé Stessi) o
+    -- 'descrittiva' (testo libero, es. "Illimitata", "1,5 chilometri")
+    gittata_tipo character varying(20) DEFAULT 'normale'::character varying NOT NULL,
+    gittata_distanza character varying(50),
+    gittata_min double precision,
+    gittata_max double precision,
+    gittata_unita character varying(20) DEFAULT 'm'::character varying,
+    area_valore double precision,
+    area_unita character varying(20),
+    effetto_incantesimo jsonb DEFAULT '[]'::jsonb,
+    -- testo "Utilizzo di uno slot di livello superiore" / "Trucchetto potenziato"
+    effetti_avanzati text,
+    -- sintesi del testo per le carte, scritta a mano (assets/srd/sintesi_incantesimi.json)
+    sintesi text,
+    -- tabella dell'incantesimo, nello schema delle tabelle degli oggetti
+    tabella jsonb,
+    -- durata strutturata (schema Durata) ricavata da 'durata'
+    durata_dettaglio jsonb,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    CONSTRAINT incantesimi_livello_check CHECK (((livello >= 0) AND (livello <= 9)))
+);
+
+
+ALTER TABLE public.incantesimi OWNER TO postgres;
+
+--
+-- TOC entry 272 (class 1259 OID 17340)
+-- Name: incantesimi_classi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.incantesimi_classi (
+    id_incantesimo character varying(255) NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.incantesimi_classi OWNER TO postgres;
+
+--
+-- TOC entry 271 (class 1259 OID 17328)
+-- Name: incantesimi_componenti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.incantesimi_componenti (
+    id_incantesimo character varying(255) NOT NULL,
+    componente character varying(1) NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.incantesimi_componenti OWNER TO postgres;
+
+--
+-- TOC entry 245 (class 1259 OID 16884)
+-- Name: linguaggi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.linguaggi (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    tipo character varying(20),
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.linguaggi OWNER TO postgres;
+
+--
+-- TOC entry 247 (class 1259 OID 16914)
+-- Name: linguaggi_specie; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.linguaggi_specie (
+    id bigint NOT NULL,
+    id_linguaggio character varying(255) NOT NULL,
+    id_specie character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.linguaggi_specie OWNER TO postgres;
+
+--
+-- TOC entry 246 (class 1259 OID 16913)
+-- Name: linguaggi_specie_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.linguaggi_specie_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.linguaggi_specie_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4087 (class 0 OID 0)
+-- Dependencies: 246
+-- Name: linguaggi_specie_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.linguaggi_specie_id_seq OWNED BY public.linguaggi_specie.id;
+
+
+--
+-- TOC entry 243 (class 1259 OID 16854)
+-- Name: maestrie; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.maestrie (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    effetto jsonb NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.maestrie OWNER TO postgres;
+
+--
+-- TOC entry 244 (class 1259 OID 16865)
+-- Name: maestrie_armi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.maestrie_armi (
+    id_maestria character varying(255) NOT NULL,
+    id_arma character varying(255) NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.maestrie_armi OWNER TO postgres;
+
+--
+-- TOC entry 259 (class 1259 OID 17123)
+-- Name: mostri; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    taglia character varying(50) NOT NULL,
+    allineamento character varying(50),
+    tipo_creatura character varying(50) NOT NULL,
+    sotto_tipo character varying(100),
+    classe_armatura integer DEFAULT 10 NOT NULL,
+    modificatore_iniziativa integer DEFAULT 0 NOT NULL,
+    -- decimale: i gradi sfida 1/8, 1/4, 1/2 sono 0.125, 0.25, 0.5 (con un
+    -- intero diventavano tutti 0, indistinguibili dal grado sfida 0)
+    grado_sfida double precision,
+    bonus_competenza integer DEFAULT 2 NOT NULL,
+    azioni_leggendarie jsonb,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    linguaggi jsonb,
+    -- punti ferita medi; NULL per le schede-modello senza valore fisso
+    -- (es. Avatar della morte, i cui PF dipendono dall'invocatore)
+    punti_ferita integer,
+    -- formula a dadi ("7d10 + 14") o testo descrittivo per le schede-modello
+    punti_ferita_formula character varying(255),
+    -- la riga della taglia quando dice più della taglia di riferimento
+    -- ("Medio o Piccolo"); la CA delle creature evocate ("14 + il livello
+    -- dell'incantesimo")
+    dettaglio_taglia character varying(255),
+    classe_armatura_formula character varying(255),
+    -- [{id-oggetto, nome, quantità}]: riferimenti al catalogo oggetti
+    equipaggiamento jsonb,
+    -- [{id-incantesimo, nome, frequenza, volte-al-giorno, livello-lancio,
+    -- nota, caratteristica, classe-difficoltà, bonus-attacco, fonte,
+    -- id-fonte}]: incantesimi dello statblock
+    incantesimi jsonb
+);
+
+
+ALTER TABLE public.mostri OWNER TO postgres;
+
+--
+-- TOC entry 262 (class 1259 OID 17165)
+-- Name: mostri_abilita; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_abilita (
+    id_mostro character varying(255) NOT NULL,
+    abilita character varying(100) NOT NULL,
+    modificatore integer DEFAULT 0 NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.mostri_abilita OWNER TO postgres;
+
+--
+-- TOC entry 267 (class 1259 OID 17251)
+-- Name: mostri_attacchi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_attacchi (
+    id character varying(255) NOT NULL,
+    id_mostro character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    tipo character varying(50) NOT NULL,
+    tipo_di_azione character varying(50),
+    colpisce_automaticamente boolean DEFAULT false NOT NULL,
+    ha_portata boolean DEFAULT false NOT NULL,
+    tipo_competenza character varying(50),
+    bonus integer,
+    gittata_min double precision,
+    gittata_max double precision,
+    unita_misura character varying(20) DEFAULT 'm'::character varying,
+    forma_area_effetto character varying(50),
+    dimensione_area_effetto jsonb,
+    caratteristica_associata character varying(50),
+    effetto_attacco jsonb DEFAULT '[]'::jsonb NOT NULL,
+    tipo_elemento character varying(50) NOT NULL,
+    portata jsonb,
+    consumo_risorsa jsonb,
+    effetti_al_colpo jsonb DEFAULT '[]'::jsonb NOT NULL,
+    danno_alternativo jsonb
+);
+
+
+ALTER TABLE public.mostri_attacchi OWNER TO postgres;
+
+--
+-- TOC entry 268 (class 1259 OID 17267)
+-- Name: mostri_azioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_azioni (
+    id character varying(255) NOT NULL,
+    id_mostro character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    tipo_azione character varying(50),
+    tiro jsonb,
+    tipo_elemento character varying(50) NOT NULL,
+    consumo_risorsa jsonb,
+    multiattacco jsonb
+);
+
+
+ALTER TABLE public.mostri_azioni OWNER TO postgres;
+
+--
+-- TOC entry 261 (class 1259 OID 17151)
+-- Name: mostri_caratteristiche; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_caratteristiche (
+    id_mostro character varying(255) NOT NULL,
+    caratteristica character varying(50) NOT NULL,
+    valore integer DEFAULT 10 NOT NULL,
+    modificatore integer DEFAULT 0 NOT NULL,
+    tiro_salvezza integer,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.mostri_caratteristiche OWNER TO postgres;
+
+--
+-- TOC entry 263 (class 1259 OID 17178)
+-- Name: mostri_difese; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_difese (
+    id_mostro character varying(255) NOT NULL,
+    tipo_difesa character varying(20) NOT NULL,
+    categoria character varying(20) NOT NULL,
+    tipo_danno character varying(50),
+    tipo_condizione character varying(255),
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.mostri_difese OWNER TO postgres;
+
+--
+-- TOC entry 265 (class 1259 OID 17219)
+-- Name: mostri_punti_esperienza; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_punti_esperienza (
+    id_mostro character varying(255) NOT NULL,
+    situazione character varying(255),
+    id character varying(255) NOT NULL,
+    valore bigint
+);
+
+
+ALTER TABLE public.mostri_punti_esperienza OWNER TO postgres;
+
+--
+-- TOC entry 269 (class 1259 OID 17279)
+-- Name: mostri_risorse; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_risorse (
+    id character varying(255) NOT NULL,
+    id_mostro character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    valore_attuale integer DEFAULT 0 NOT NULL,
+    valore_massimo integer DEFAULT 0 NOT NULL,
+    reset_con_riposo_breve boolean DEFAULT false NOT NULL,
+    reset_con_riposo_lungo boolean DEFAULT false NOT NULL,
+    reset_alba boolean DEFAULT false NOT NULL,
+    proprieta_recupero jsonb,
+    numero_dadi integer,
+    tipo_dado character varying(10),
+    reset_inizio_turno boolean DEFAULT false NOT NULL,
+    proprieta_recupero_riposo_breve jsonb,
+    formula_valore_massimo jsonb,
+    ricarica jsonb,
+    valore_massimo_situazionale jsonb
+);
+
+
+ALTER TABLE public.mostri_risorse OWNER TO postgres;
+
+--
+-- TOC entry 264 (class 1259 OID 17190)
+-- Name: mostri_sensi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_sensi (
+    id_mostro character varying(255) NOT NULL,
+    nome character varying(100) NOT NULL,
+    descrizione text,
+    gittata_min double precision,
+    gittata_max double precision,
+    unita_misura character varying(20) DEFAULT 'm'::character varying,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.mostri_sensi OWNER TO postgres;
+
+--
+-- TOC entry 260 (class 1259 OID 17138)
+-- Name: mostri_velocita; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.mostri_velocita (
+    id_mostro character varying(255) NOT NULL,
+    tipo character varying(50) NOT NULL,
+    -- decimale: velocità come 4,5 m o 10,5 m (con un intero venivano troncate)
+    valore double precision NOT NULL,
+    unita_di_misura character varying(20) DEFAULT 'm'::character varying NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.mostri_velocita OWNER TO postgres;
+
+--
+-- TOC entry 294 (class 1259 OID 17680)
+-- Name: oauth2_clients; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.oauth2_clients (
+    id character varying(255) NOT NULL,
+    client_secret character varying(255),
+    descrizione character varying(255),
+    scopes text[] DEFAULT '{}'::text[] NOT NULL,
+    attivo boolean DEFAULT false NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    email character varying(255),
+    nome character varying(255),
+    tier character varying(50) DEFAULT 'base'::character varying NOT NULL,
+    stato_registrazione character varying(20) DEFAULT 'in_attesa'::character varying NOT NULL,
+    CONSTRAINT chk_oauth2_clients_stato CHECK (((stato_registrazione)::text = ANY ((ARRAY['in_attesa'::character varying, 'approvato'::character varying, 'rifiutato'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.oauth2_clients OWNER TO postgres;
+
+CREATE UNIQUE INDEX idx_oauth2_clients_email ON public.oauth2_clients USING btree (lower((email)::text)) WHERE (email IS NOT NULL);
+
+--
+-- Name: utenti; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Utenti fisici (persone), distinti dai client OAuth2 M2M
+-- (applicazioni): login email+password invece di client_id/secret,
+-- ma stesso schema di approvazione/tier/quota/sessione — vedi
+-- internal/utenti e internal/webauth.
+--
+-- Ciclo di vita della password (solo utenti fisici, non i client M2M):
+-- password_scade_il è la scadenza della password CORRENTE, sia essa
+-- quella temporanea generata all'approvazione (1h) sia quella scelta
+-- dall'utente al primo accesso (6 mesi) — un solo campo, controllato
+-- allo stesso modo in entrambi i casi da internal/webauth. richiede_
+-- cambio_password è vero finché è attiva la password temporanea;
+-- promemoria_scadenza_inviato evita di reinviare l'email di preavviso
+-- rinnovo ogni giorno nella finestra dei 7 giorni prima della scadenza.
+--
+
+CREATE TABLE public.utenti (
+    id character varying(255) NOT NULL,
+    email character varying(255) NOT NULL,
+    password_hash character varying(255),
+    nome character varying(255) NOT NULL,
+    tier character varying(50) DEFAULT 'base'::character varying NOT NULL,
+    scopes text[] DEFAULT '{}'::text[] NOT NULL,
+    stato_registrazione character varying(20) DEFAULT 'in_attesa'::character varying NOT NULL,
+    attivo boolean DEFAULT false NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    password_scade_il timestamp without time zone,
+    richiede_cambio_password boolean DEFAULT true NOT NULL,
+    promemoria_scadenza_inviato boolean DEFAULT false NOT NULL,
+    strumenti_richiesti text[] DEFAULT '{}'::text[] NOT NULL,
+    strumenti_approvati text[] DEFAULT '{}'::text[] NOT NULL,
+    CONSTRAINT chk_utenti_stato CHECK (((stato_registrazione)::text = ANY ((ARRAY['in_attesa'::character varying, 'approvato'::character varying, 'rifiutato'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.utenti OWNER TO postgres;
+
+CREATE UNIQUE INDEX idx_utenti_email ON public.utenti USING btree (lower((email)::text));
+
+--
+-- Name: chiamate_log; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Log per-chiamata (append-only, alto volume): id bigserial anziché
+-- testuale come il resto dello schema, perché è dato operativo/
+-- infrastrutturale, non contenuto SRD deterministico.
+--
+
+CREATE TABLE public.chiamate_log (
+    id bigint NOT NULL,
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    metodo character varying(10) NOT NULL,
+    endpoint character varying(500) NOT NULL,
+    status_code integer NOT NULL,
+    creato_il timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.chiamate_log OWNER TO postgres;
+
+CREATE SEQUENCE public.chiamate_log_id_seq
+    AS bigint
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+ALTER SEQUENCE public.chiamate_log_id_seq OWNED BY public.chiamate_log.id;
+
+ALTER TABLE ONLY public.chiamate_log ALTER COLUMN id SET DEFAULT nextval('public.chiamate_log_id_seq'::regclass);
+
+CREATE INDEX idx_chiamate_log_owner ON public.chiamate_log USING btree (owner_type, owner_id, creato_il DESC);
+
+--
+-- Name: oauth2_tiers; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Fasce utente per il rate limiting: limite_giornaliero NULL = illimitato.
+-- Tabella (non enum/hardcoded) per poter cambiare i limiti senza redeploy.
+--
+
+CREATE TABLE public.oauth2_tiers (
+    nome character varying(50) NOT NULL,
+    limite_giornaliero integer,
+    descrizione text
+);
+
+
+ALTER TABLE public.oauth2_tiers OWNER TO postgres;
+
+INSERT INTO public.oauth2_tiers (nome, limite_giornaliero, descrizione) VALUES
+    ('base', 100, 'Utente base'),
+    ('premium', 2000, 'Utente premium'),
+    ('admin', NULL, 'Amministratore, nessun limite');
+
+--
+-- Name: oauth2_refresh_tokens; Type: TABLE; Schema: public; Owner: postgres
+--
+-- token_hash = sha256 esadecimale del refresh token (token opachi ad alta
+-- entropia: sha256 basta, bcrypt è per segreti a bassa entropia come le
+-- password). Rotazione ad ogni uso: il vecchio viene marcato revocato_il,
+-- se ne crea uno nuovo (vedi internal/oauth2/refresh_store.go).
+--
+
+CREATE TABLE public.oauth2_refresh_tokens (
+    token_hash character varying(64) NOT NULL,
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    scadenza timestamp without time zone NOT NULL,
+    revocato_il timestamp without time zone,
+    creato_il timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    CONSTRAINT chk_oauth2_refresh_tokens_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['client'::character varying, 'utente'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.oauth2_refresh_tokens OWNER TO postgres;
+
+--
+-- Name: web_sessions; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Sessione del BFF per il futuro frontend htmx: il browser vede solo l'id
+-- di questa riga (cookie HttpOnly). access_token/refresh_token sono in
+-- chiaro qui (a differenza di oauth2_refresh_tokens, che ne salva solo
+-- l'hash) perché vanno ripresentati/riallegati alle chiamate reali — la
+-- fonte di verità sulla validità del refresh token resta
+-- oauth2_refresh_tokens.
+--
+
+CREATE TABLE public.web_sessions (
+    id character varying(64) NOT NULL,
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    access_token text NOT NULL,
+    access_token_scade_il timestamp without time zone NOT NULL,
+    refresh_token character varying(64) NOT NULL,
+    refresh_token_scade_il timestamp without time zone NOT NULL,
+    csrf_token character varying(64) NOT NULL,
+    creato_il timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    ultimo_accesso timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    CONSTRAINT chk_web_sessions_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['client'::character varying, 'utente'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.web_sessions OWNER TO postgres;
+
+--
+-- Name: oauth2_uso_giornaliero; Type: TABLE; Schema: public; Owner: postgres
+--
+-- Contatore quota, incremento atomico via
+-- INSERT ... ON CONFLICT (owner_type, owner_id, giorno) DO UPDATE SET conteggio = conteggio + 1.
+--
+
+CREATE TABLE public.oauth2_uso_giornaliero (
+    owner_type character varying(20) NOT NULL,
+    owner_id character varying(255) NOT NULL,
+    giorno date NOT NULL,
+    conteggio integer DEFAULT 0 NOT NULL,
+    CONSTRAINT chk_oauth2_uso_giornaliero_owner_type CHECK (((owner_type)::text = ANY ((ARRAY['client'::character varying, 'utente'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.oauth2_uso_giornaliero OWNER TO postgres;
+
+--
+-- TOC entry 214 (class 1259 OID 16398)
+-- Name: oggetti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.oggetti (
+    id character varying(255) NOT NULL,
+    tipo_oggetto character varying(100) NOT NULL,
+    nome character varying(500) NOT NULL,
+    descrizione text,
+    quantita bigint DEFAULT 1 NOT NULL,
+    rarita character varying(100) DEFAULT 'Nessuna'::character varying NOT NULL,
+    doc_riferimento character varying(500),
+    tabella jsonb,
+    CONSTRAINT chk_rarita CHECK (((rarita)::text = ANY ((ARRAY['Nessuna'::character varying, 'Comune'::character varying, 'Non Comune'::character varying, 'Raro'::character varying, 'Molto Raro'::character varying, 'Leggendario'::character varying, 'Artefatto'::character varying, 'Vario'::character varying, 'Sconosciuto'::character varying, 'Sconosciuto (magico)'::character varying, 'Altro'::character varying])::text[]))),
+    CONSTRAINT chk_tipo_oggetto CHECK (((tipo_oggetto)::text = ANY ((ARRAY['Arma'::character varying, 'Armatura'::character varying, 'Utensile'::character varying, 'Attrezzatura da Avventuriero'::character varying, 'Focus Incantesimo'::character varying, 'Cibo Bevanda o Alloggio'::character varying, 'Cavalcature o Veicoli'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.oggetti OWNER TO postgres;
+
+--
+-- Name: oggetti_dotazioni; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.oggetti_dotazioni (
+    id character varying(255) NOT NULL,
+    id_dotazione character varying(255) NOT NULL,
+    id_oggetto character varying(255) NOT NULL,
+    quantita integer DEFAULT 1 NOT NULL
+);
+
+
+ALTER TABLE public.oggetti_dotazioni OWNER TO postgres;
+
+--
+-- TOC entry 231 (class 1259 OID 16663)
+-- Name: proprieta_magiche_oggetto; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.proprieta_magiche_oggetto (
+    id character varying(255) NOT NULL,
+    id_oggetto character varying(255) NOT NULL,
+    -- la sintonia serve; i prerequisiti, se ci sono, in armonizzazione_prerequisiti
+    richiede_sintonia boolean DEFAULT false NOT NULL,
+    armonizzazione_prerequisiti text,
+    cariche jsonb,
+    -- categoria originale dell'oggetto magico (Anello, Pozione, Bacchetta,
+    -- Oggetto meraviglioso...): oggetti.tipo_oggetto la riconduce a una delle
+    -- 7 categorie di equipaggiamento ammesse dal CHECK, perdendola
+    categoria character varying(100),
+    -- oggetto base richiesto (es. "qualsiasi arma semplice o da guerra")
+    oggetto_base text,
+    oggetti_base jsonb
+);
+
+
+ALTER TABLE public.proprieta_magiche_oggetto OWNER TO postgres;
+
+--
+-- TOC entry 256 (class 1259 OID 17099)
+-- Name: regole; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.regole (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    tabelle jsonb
+);
+
+
+ALTER TABLE public.regole OWNER TO postgres;
+
+--
+-- TOC entry 258 (class 1259 OID 17110)
+-- Name: regole_sottopunti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.regole_sottopunti (
+    id character varying(255) NOT NULL,
+    id_regola character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    tabelle jsonb
+);
+
+
+ALTER TABLE public.regole_sottopunti OWNER TO postgres;
+
+--
+-- TOC entry 293 (class 1259 OID 17652)
+-- Name: seeder_state; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.seeder_state (
+    id bigint NOT NULL,
+    tipo_entita character varying(50) NOT NULL,
+    fonte character varying(255) NOT NULL,
+    stato character varying(20) DEFAULT 'pending'::character varying NOT NULL,
+    pagine_elaborate integer DEFAULT 0 NOT NULL,
+    totale_pagine integer DEFAULT 0 NOT NULL,
+    elementi_inseriti integer DEFAULT 0 NOT NULL,
+    errore text,
+    avviato_alle timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    completato_alle timestamp without time zone
+);
+
+
+ALTER TABLE public.seeder_state OWNER TO postgres;
+
+--
+-- TOC entry 292 (class 1259 OID 17651)
+-- Name: seeder_state_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.seeder_state_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.seeder_state_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4089 (class 0 OID 0)
+-- Dependencies: 292
+-- Name: seeder_state_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.seeder_state_id_seq OWNED BY public.seeder_state.id;
+
+
+--
+-- TOC entry 282 (class 1259 OID 17469)
+-- Name: sottoclassi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sottoclassi (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    id_classe character varying(255) NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.sottoclassi OWNER TO postgres;
+
+--
+-- TOC entry 286 (class 1259 OID 17529)
+-- Name: sottoclassi_incantesimi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sottoclassi_incantesimi (
+    id_sottoclasse character varying(255) NOT NULL,
+    id_proprieta character varying(255) NOT NULL,
+    livello integer NOT NULL,
+    id_incantesimo character varying(255) NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.sottoclassi_incantesimi OWNER TO postgres;
+
+--
+-- TOC entry 284 (class 1259 OID 17490)
+-- Name: sottoclassi_proprieta; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sottoclassi_proprieta (
+    id character varying(255) NOT NULL,
+    id_sottoclasse character varying(255) NOT NULL,
+    livello_classe integer NOT NULL,
+    bonus_competenza integer,
+    incantesimi_di_classe jsonb,
+    modificatori_velocita jsonb,
+    CONSTRAINT sottoclassi_proprieta_livello_check CHECK (((livello_classe >= 1) AND (livello_classe <= 20)))
+);
+
+
+ALTER TABLE public.sottoclassi_proprieta OWNER TO postgres;
+
+--
+-- TOC entry 287 (class 1259 OID 17605)
+-- Name: sottoclassi_risorse; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.sottoclassi_risorse (
+    id character varying(255) NOT NULL,
+    id_sottoclasse character varying(255) NOT NULL,
+    id_proprieta character varying(255) NOT NULL,
+    livello_classe integer NOT NULL,
+    nome character varying(255) NOT NULL,
+    valore_attuale integer DEFAULT 0 NOT NULL,
+    valore_massimo integer DEFAULT 0 NOT NULL,
+    numero_dadi integer,
+    tipo_dado character varying(10),
+    reset_con_riposo_breve boolean DEFAULT false NOT NULL,
+    reset_con_riposo_lungo boolean DEFAULT false NOT NULL,
+    reset_alba boolean DEFAULT false NOT NULL,
+    proprieta_recupero jsonb,
+    reset_inizio_turno boolean DEFAULT false NOT NULL,
+    proprieta_recupero_riposo_breve jsonb,
+    formula_valore_massimo jsonb,
+    ricarica jsonb,
+    valore_massimo_situazionale jsonb
+);
+
+
+ALTER TABLE public.sottoclassi_risorse OWNER TO postgres;
+
+--
+-- TOC entry 251 (class 1259 OID 17019)
+-- Name: specie; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.specie (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    tipo character varying(100) NOT NULL,
+    taglia character varying(50) NOT NULL,
+    dettaglio_taglia character varying(255),
+    descrizione text,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.specie OWNER TO postgres;
+
+--
+-- TOC entry 255 (class 1259 OID 17075)
+-- Name: specie_lignaggi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.specie_lignaggi (
+    id character varying(255) NOT NULL,
+    id_specie character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text
+);
+
+
+ALTER TABLE public.specie_lignaggi OWNER TO postgres;
+
+--
+-- TOC entry 253 (class 1259 OID 17043)
+-- Name: specie_lingue; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.specie_lingue (
+    id_specie character varying(255) NOT NULL,
+    id_lingua character varying(255) NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.specie_lingue OWNER TO postgres;
+
+--
+-- TOC entry 252 (class 1259 OID 17030)
+-- Name: specie_velocita; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.specie_velocita (
+    id_specie character varying(255) NOT NULL,
+    tipo character varying(50) NOT NULL,
+    -- decimale, come mostri_velocita.valore
+    valore double precision NOT NULL,
+    unita_di_misura character varying(20) DEFAULT 'm'::character varying NOT NULL,
+    id character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.specie_velocita OWNER TO postgres;
+
+--
+-- TOC entry 289 (class 1259 OID 17628)
+-- Name: srd_documents; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.srd_documents (
+    id integer NOT NULL,
+    nome_file text NOT NULL,
+    sistema_referenziato text NOT NULL,
+    content bytea NOT NULL,
+    mime_type text DEFAULT 'application/pdf'::text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.srd_documents OWNER TO postgres;
+
+--
+-- TOC entry 288 (class 1259 OID 17627)
+-- Name: srd_documents_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.srd_documents_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.srd_documents_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 4091 (class 0 OID 0)
+-- Dependencies: 288
+-- Name: srd_documents_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.srd_documents_id_seq OWNED BY public.srd_documents.id;
+
+
+--
+-- TOC entry 249 (class 1259 OID 16981)
+-- Name: talenti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.talenti (
+    id character varying(255) NOT NULL,
+    nome character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    doc_riferimento character varying(50) DEFAULT 'DND 2024'::character varying NOT NULL,
+    categoria character varying(50) NOT NULL,
+    sotto_categoria character varying(100),
+    ripetibile boolean DEFAULT false NOT NULL,
+    prerequisiti jsonb DEFAULT '[]'::jsonb NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+ALTER TABLE public.talenti OWNER TO postgres;
+
+--
+-- TOC entry 220 (class 1259 OID 16497)
+-- Name: utensili; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.utensili (
+    id character varying(255) NOT NULL,
+    competenza character varying(200),
+    caratteristica_associata character varying(100),
+    peso_valore numeric(10,2),
+    peso_unita character varying(20),
+    costo_quantita integer,
+    costo_tipo_moneta character varying(10),
+    costo_valore_oro numeric(10,2)
+);
+
+
+ALTER TABLE public.utensili OWNER TO postgres;
+
+--
+-- TOC entry 222 (class 1259 OID 16527)
+-- Name: utensili_tipo_creazione; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.utensili_tipo_creazione (
+    id character varying(255) NOT NULL,
+    id_utensile character varying(255) NOT NULL,
+    tipo_creazione character varying(200) NOT NULL
+);
+
+
+ALTER TABLE public.utensili_tipo_creazione OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16509)
+-- Name: utensili_utilizzo; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.utensili_utilizzo (
+    id character varying(255) NOT NULL,
+    id_utensile character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    classe_difficolta integer
+);
+
+
+ALTER TABLE public.utensili_utilizzo OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 16545)
+-- Name: utensili_varianti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.utensili_varianti (
+    id character varying(255) NOT NULL,
+    id_utensile character varying(255) NOT NULL,
+    id_oggetto_variante character varying(255) NOT NULL
+);
+
+
+ALTER TABLE public.utensili_varianti OWNER TO postgres;
+
+--
+-- TOC entry 3592 (class 2604 OID 17642)
+-- Name: api_definitions id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.api_definitions ALTER COLUMN id SET DEFAULT nextval('public.api_definitions_id_seq'::regclass);
+
+
+
+--
+-- TOC entry 3484 (class 2604 OID 16917)
+-- Name: linguaggi_specie id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linguaggi_specie ALTER COLUMN id SET DEFAULT nextval('public.linguaggi_specie_id_seq'::regclass);
+
+
+--
+-- TOC entry 3595 (class 2604 OID 17655)
+-- Name: seeder_state id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.seeder_state ALTER COLUMN id SET DEFAULT nextval('public.seeder_state_id_seq'::regclass);
+
+
+--
+-- TOC entry 3589 (class 2604 OID 17631)
+-- Name: srd_documents id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.srd_documents ALTER COLUMN id SET DEFAULT nextval('public.srd_documents_id_seq'::regclass);
+
+
+--
+-- TOC entry 3845 (class 2606 OID 17648)
+-- Name: api_definitions api_definitions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.api_definitions
+    ADD CONSTRAINT api_definitions_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3671 (class 2606 OID 16712)
+-- Name: api_keys api_keys_key_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.api_keys
+    ADD CONSTRAINT api_keys_key_key UNIQUE (key);
+
+
+--
+-- TOC entry 3673 (class 2606 OID 16710)
+-- Name: api_keys api_keys_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.api_keys
+    ADD CONSTRAINT api_keys_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3633 (class 2606 OID 16491)
+-- Name: armature armature_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armature
+    ADD CONSTRAINT armature_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3629 (class 2606 OID 16471)
+-- Name: armi_azioni armi_azioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_azioni
+    ADD CONSTRAINT armi_azioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3623 (class 2606 OID 16435)
+-- Name: armi_danno armi_danno_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_danno
+    ADD CONSTRAINT armi_danno_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3621 (class 2606 OID 16422)
+-- Name: armi armi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi
+    ADD CONSTRAINT armi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3626 (class 2606 OID 16453)
+-- Name: armi_proprieta armi_proprieta_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_proprieta
+    ADD CONSTRAINT armi_proprieta_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3646 (class 2606 OID 16568)
+-- Name: attrezzature_avventuriero attrezzature_avventuriero_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.attrezzature_avventuriero
+    ADD CONSTRAINT attrezzature_avventuriero_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3648 (class 2606 OID 16581)
+-- Name: attrezzature_variazioni attrezzature_variazioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.attrezzature_variazioni
+    ADD CONSTRAINT attrezzature_variazioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3680 (class 2606 OID 16799)
+-- Name: background_caratteristiche background_caratteristiche_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_caratteristiche
+    ADD CONSTRAINT background_caratteristiche_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3683 (class 2606 OID 16811)
+-- Name: background_competenze_abilita background_competenze_abilita_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_competenze_abilita
+    ADD CONSTRAINT background_competenze_abilita_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3686 (class 2606 OID 16825)
+-- Name: background_competenze_utensili background_competenze_utensili_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_competenze_utensili
+    ADD CONSTRAINT background_competenze_utensili_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3689 (class 2606 OID 16840)
+-- Name: background_equipaggiamento_opzione_a background_equipaggiamento_opzione_a_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_equipaggiamento_opzione_a
+    ADD CONSTRAINT background_equipaggiamento_opzione_a_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3676 (class 2606 OID 16792)
+-- Name: background background_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background
+    ADD CONSTRAINT background_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3661 (class 2606 OID 16657)
+-- Name: cavalcature_veicoli cavalcature_veicoli_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cavalcature_veicoli
+    ADD CONSTRAINT cavalcature_veicoli_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3659 (class 2606 OID 16644)
+-- Name: cibi_bevande_alloggi cibi_bevande_alloggi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cibi_bevande_alloggi
+    ADD CONSTRAINT cibi_bevande_alloggi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3810 (class 2606 OID 17399)
+-- Name: classi_equipaggiamento_opzioni classi_equipaggiamento_opzioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_equipaggiamento_opzioni
+    ADD CONSTRAINT classi_equipaggiamento_opzioni_pkey PRIMARY KEY (id);
+
+--
+-- Name: oggetti_dotazioni oggetti_dotazioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oggetti_dotazioni
+    ADD CONSTRAINT oggetti_dotazioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3802 (class 2606 OID 17375)
+-- Name: classi classi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi
+    ADD CONSTRAINT classi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3812 (class 2606 OID 17417)
+-- Name: classi_proprieta classi_proprieta_id_classe_livello_classe_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_proprieta
+    ADD CONSTRAINT classi_proprieta_id_classe_livello_classe_key UNIQUE (id_classe, livello_classe);
+
+
+--
+-- TOC entry 3814 (class 2606 OID 17415)
+-- Name: classi_proprieta classi_proprieta_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_proprieta
+    ADD CONSTRAINT classi_proprieta_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3822 (class 2606 OID 17458)
+-- Name: classi_risorse classi_risorse_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_risorse
+    ADD CONSTRAINT classi_risorse_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3807 (class 2606 OID 17384)
+-- Name: classi_sottoclassi classi_sottoclassi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_sottoclassi
+    ADD CONSTRAINT classi_sottoclassi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3818 (class 2606 OID 17436)
+-- Name: tratti tratti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.tratti
+    ADD CONSTRAINT tratti_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3709 (class 2606 OID 16971)
+-- Name: condizioni condizioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.condizioni
+    ADD CONSTRAINT condizioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3666 (class 2606 OID 16688)
+-- Name: effetti_magici_oggetto effetti_magici_oggetto_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.effetti_magici_oggetto
+    ADD CONSTRAINT effetti_magici_oggetto_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3653 (class 2606 OID 16609)
+-- Name: focus_incantesimo_classi focus_incantesimo_classi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_classi
+    ADD CONSTRAINT focus_incantesimo_classi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3651 (class 2606 OID 16597)
+-- Name: focus_incantesimo focus_incantesimo_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo
+    ADD CONSTRAINT focus_incantesimo_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3656 (class 2606 OID 16627)
+-- Name: focus_incantesimo_variazioni focus_incantesimo_variazioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_variazioni
+    ADD CONSTRAINT focus_incantesimo_variazioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3800 (class 2606 OID 25903)
+-- Name: incantesimi_classi incantesimi_classi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.incantesimi_classi
+    ADD CONSTRAINT incantesimi_classi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3796 (class 2606 OID 25896)
+-- Name: incantesimi_componenti incantesimi_componenti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.incantesimi_componenti
+    ADD CONSTRAINT incantesimi_componenti_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3792 (class 2606 OID 17326)
+-- Name: incantesimi incantesimi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.incantesimi
+    ADD CONSTRAINT incantesimi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3703 (class 2606 OID 16893)
+-- Name: linguaggi linguaggi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linguaggi
+    ADD CONSTRAINT linguaggi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3707 (class 2606 OID 16921)
+-- Name: linguaggi_specie linguaggi_specie_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linguaggi_specie
+    ADD CONSTRAINT linguaggi_specie_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3699 (class 2606 OID 42243)
+-- Name: maestrie_armi maestrie_armi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.maestrie_armi
+    ADD CONSTRAINT maestrie_armi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3695 (class 2606 OID 16863)
+-- Name: maestrie maestrie_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.maestrie
+    ADD CONSTRAINT maestrie_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3763 (class 2606 OID 25912)
+-- Name: mostri_abilita mostri_abilita_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_abilita
+    ADD CONSTRAINT mostri_abilita_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3776 (class 2606 OID 17261)
+-- Name: mostri_attacchi mostri_attacchi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_attacchi
+    ADD CONSTRAINT mostri_attacchi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3779 (class 2606 OID 17273)
+-- Name: mostri_azioni mostri_azioni_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_azioni
+    ADD CONSTRAINT mostri_azioni_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3760 (class 2606 OID 25916)
+-- Name: mostri_caratteristiche mostri_caratteristiche_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_caratteristiche
+    ADD CONSTRAINT mostri_caratteristiche_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3766 (class 2606 OID 25918)
+-- Name: mostri_difese mostri_difese_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_difese
+    ADD CONSTRAINT mostri_difese_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3754 (class 2606 OID 17136)
+-- Name: mostri mostri_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri
+    ADD CONSTRAINT mostri_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3770 (class 2606 OID 25922)
+-- Name: mostri_punti_esperienza mostri_punti_esperienza_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_punti_esperienza
+    ADD CONSTRAINT mostri_punti_esperienza_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3782 (class 2606 OID 17290)
+-- Name: mostri_risorse mostri_risorse_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_risorse
+    ADD CONSTRAINT mostri_risorse_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3768 (class 2606 OID 25924)
+-- Name: mostri_sensi mostri_sensi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_sensi
+    ADD CONSTRAINT mostri_sensi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3757 (class 2606 OID 25928)
+-- Name: mostri_velocita mostri_velocita_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_velocita
+    ADD CONSTRAINT mostri_velocita_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3851 (class 2606 OID 17689)
+-- Name: oauth2_clients oauth2_clients_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oauth2_clients
+    ADD CONSTRAINT oauth2_clients_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: oauth2_tiers oauth2_tiers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oauth2_tiers
+    ADD CONSTRAINT oauth2_tiers_pkey PRIMARY KEY (nome);
+
+
+--
+-- Name: utenti utenti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utenti
+    ADD CONSTRAINT utenti_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: oauth2_refresh_tokens oauth2_refresh_tokens_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oauth2_refresh_tokens
+    ADD CONSTRAINT oauth2_refresh_tokens_pkey PRIMARY KEY (token_hash);
+
+
+--
+-- Name: web_sessions web_sessions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.web_sessions
+    ADD CONSTRAINT web_sessions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: oauth2_uso_giornaliero oauth2_uso_giornaliero_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oauth2_uso_giornaliero
+    ADD CONSTRAINT oauth2_uso_giornaliero_pkey PRIMARY KEY (owner_type, owner_id, giorno);
+
+
+--
+-- TOC entry 3619 (class 2606 OID 16408)
+-- Name: oggetti oggetti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oggetti
+    ADD CONSTRAINT oggetti_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3664 (class 2606 OID 16669)
+-- Name: proprieta_magiche_oggetto proprieta_magiche_oggetto_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.proprieta_magiche_oggetto
+    ADD CONSTRAINT proprieta_magiche_oggetto_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3746 (class 2606 OID 17108)
+-- Name: regole regole_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.regole
+    ADD CONSTRAINT regole_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3748 (class 2606 OID 17117)
+-- Name: regole_sottopunti regole_sottopunti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.regole_sottopunti
+    ADD CONSTRAINT regole_sottopunti_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3849 (class 2606 OID 17664)
+-- Name: seeder_state seeder_state_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.seeder_state
+    ADD CONSTRAINT seeder_state_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3839 (class 2606 OID 25930)
+-- Name: sottoclassi_incantesimi sottoclassi_incantesimi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_incantesimi
+    ADD CONSTRAINT sottoclassi_incantesimi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3828 (class 2606 OID 17478)
+-- Name: sottoclassi sottoclassi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi
+    ADD CONSTRAINT sottoclassi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3831 (class 2606 OID 17498)
+-- Name: sottoclassi_proprieta sottoclassi_proprieta_id_sottoclasse_livello_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_proprieta
+    ADD CONSTRAINT sottoclassi_proprieta_id_sottoclasse_livello_key UNIQUE (id_sottoclasse, livello_classe);
+
+
+--
+-- TOC entry 3833 (class 2606 OID 17496)
+-- Name: sottoclassi_proprieta sottoclassi_proprieta_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_proprieta
+    ADD CONSTRAINT sottoclassi_proprieta_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3841 (class 2606 OID 17616)
+-- Name: sottoclassi_risorse sottoclassi_risorse_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_risorse
+    ADD CONSTRAINT sottoclassi_risorse_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3744 (class 2606 OID 17081)
+-- Name: specie_lignaggi specie_lignaggi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_lignaggi
+    ADD CONSTRAINT specie_lignaggi_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3736 (class 2606 OID 25932)
+-- Name: specie_lingue specie_lingue_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_lingue
+    ADD CONSTRAINT specie_lingue_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3728 (class 2606 OID 17028)
+-- Name: specie specie_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie
+    ADD CONSTRAINT specie_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3732 (class 2606 OID 25880)
+-- Name: specie_velocita specie_velocità_pk; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_velocita
+    ADD CONSTRAINT "specie_velocità_pk" PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3843 (class 2606 OID 17637)
+-- Name: srd_documents srd_documents_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.srd_documents
+    ADD CONSTRAINT srd_documents_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3719 (class 2606 OID 16992)
+-- Name: talenti talenti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.talenti
+    ADD CONSTRAINT talenti_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3635 (class 2606 OID 16503)
+-- Name: utensili utensili_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili
+    ADD CONSTRAINT utensili_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3641 (class 2606 OID 16533)
+-- Name: utensili_tipo_creazione utensili_tipo_creazione_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_tipo_creazione
+    ADD CONSTRAINT utensili_tipo_creazione_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3638 (class 2606 OID 16515)
+-- Name: utensili_utilizzo utensili_utilizzo_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_utilizzo
+    ADD CONSTRAINT utensili_utilizzo_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3644 (class 2606 OID 16551)
+-- Name: utensili_varianti utensili_varianti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_varianti
+    ADD CONSTRAINT utensili_varianti_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_tratti_owner; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_tratti_owner ON public.tratti USING btree (owner_type, owner_id);
+
+
+--
+-- Name: idx_tratti_proprieta; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_tratti_proprieta ON public.tratti USING btree (id_proprieta);
+
+
+--
+-- Name: idx_tratti_effetti; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_tratti_effetti ON public.tratti USING gin (effetti);
+
+
+--
+-- Name: idx_oauth2_refresh_tokens_client; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_oauth2_refresh_tokens_client ON public.oauth2_refresh_tokens USING btree (owner_type, owner_id);
+
+
+--
+-- Name: idx_web_sessions_client; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_web_sessions_client ON public.web_sessions USING btree (owner_type, owner_id);
+
+
+--
+-- TOC entry 3846 (class 1259 OID 17649)
+-- Name: idx_api_def_title_version; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_api_def_title_version ON public.api_definitions USING btree (api_title, api_version);
+
+
+--
+-- TOC entry 3674 (class 1259 OID 16713)
+-- Name: idx_api_keys_key; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_api_keys_key ON public.api_keys USING btree (key) WHERE (attiva = true);
+
+
+--
+-- TOC entry 3630 (class 1259 OID 16482)
+-- Name: idx_armi_azioni_arma; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_armi_azioni_arma ON public.armi_azioni USING btree (id_arma);
+
+
+--
+-- TOC entry 3631 (class 1259 OID 16483)
+-- Name: idx_armi_azioni_json; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_armi_azioni_json ON public.armi_azioni USING gin (attacco_json);
+
+
+--
+-- TOC entry 3624 (class 1259 OID 16446)
+-- Name: idx_armi_danno_arma; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_armi_danno_arma ON public.armi_danno USING btree (id_arma);
+
+
+--
+-- TOC entry 3627 (class 1259 OID 16464)
+-- Name: idx_armi_proprieta_arma; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_armi_proprieta_arma ON public.armi_proprieta USING btree (id_arma);
+
+
+--
+-- TOC entry 3649 (class 1259 OID 16592)
+-- Name: idx_attrezzature_variazioni_attr; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_attrezzature_variazioni_attr ON public.attrezzature_variazioni USING btree (id_attrezzatura);
+
+
+--
+-- TOC entry 3677 (class 1259 OID 16847)
+-- Name: idx_background_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_background_doc ON public.background USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3678 (class 1259 OID 16846)
+-- Name: idx_background_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_background_nome ON public.background USING btree (nome);
+
+
+--
+-- TOC entry 3681 (class 1259 OID 16848)
+-- Name: idx_bg_caratteristiche_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_bg_caratteristiche_id ON public.background_caratteristiche USING btree (id_background);
+
+
+--
+-- TOC entry 3684 (class 1259 OID 16849)
+-- Name: idx_bg_competenze_abilita_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_bg_competenze_abilita_id ON public.background_competenze_abilita USING btree (id_background);
+
+
+--
+-- TOC entry 3687 (class 1259 OID 16850)
+-- Name: idx_bg_competenze_utensili_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_bg_competenze_utensili_id ON public.background_competenze_utensili USING btree (id_background);
+
+
+--
+-- TOC entry 3690 (class 1259 OID 16851)
+-- Name: idx_bg_equipaggiamento_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_bg_equipaggiamento_id ON public.background_equipaggiamento_opzione_a USING btree (id_background);
+
+
+--
+-- TOC entry 3803 (class 1259 OID 17548)
+-- Name: idx_classi_dado_vita; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_dado_vita ON public.classi USING btree (dado_vita);
+
+
+--
+-- TOC entry 3804 (class 1259 OID 17549)
+-- Name: idx_classi_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_doc ON public.classi USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3805 (class 1259 OID 17547)
+-- Name: idx_classi_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_nome ON public.classi USING btree (nome);
+
+
+--
+-- TOC entry 3815 (class 1259 OID 17551)
+-- Name: idx_classi_proprieta_classe; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_proprieta_classe ON public.classi_proprieta USING btree (id_classe);
+
+
+--
+-- TOC entry 3816 (class 1259 OID 17552)
+-- Name: idx_classi_proprieta_livello; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_proprieta_livello ON public.classi_proprieta USING btree (livello_classe);
+
+
+--
+-- TOC entry 3823 (class 1259 OID 17555)
+-- Name: idx_classi_risorse_classe; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_risorse_classe ON public.classi_risorse USING btree (id_classe);
+
+
+--
+-- TOC entry 3808 (class 1259 OID 17550)
+-- Name: idx_classi_sottoclassi_classe; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_classi_sottoclassi_classe ON public.classi_sottoclassi USING btree (id_classe);
+
+
+--
+-- TOC entry 3710 (class 1259 OID 16973)
+-- Name: idx_condizioni_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_condizioni_doc ON public.condizioni USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3711 (class 1259 OID 16974)
+-- Name: idx_condizioni_effetto; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_condizioni_effetto ON public.condizioni USING gin (effetto);
+
+
+--
+-- TOC entry 3712 (class 1259 OID 16972)
+-- Name: idx_condizioni_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_condizioni_tipo ON public.condizioni USING btree (tipo_di_condizione);
+
+
+--
+-- TOC entry 3667 (class 1259 OID 16701)
+-- Name: idx_effetti_magici_json; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_effetti_magici_json ON public.effetti_magici_oggetto USING gin (effetto_magico_json);
+
+
+--
+-- TOC entry 3668 (class 1259 OID 16699)
+-- Name: idx_effetti_magici_prop; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_effetti_magici_prop ON public.effetti_magici_oggetto USING btree (id_proprieta_magiche);
+
+
+--
+-- TOC entry 3669 (class 1259 OID 16700)
+-- Name: idx_effetti_magici_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_effetti_magici_tipo ON public.effetti_magici_oggetto USING btree (effetto_magico_tipo);
+
+
+--
+-- TOC entry 3654 (class 1259 OID 16620)
+-- Name: idx_focus_classi_focus; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_focus_classi_focus ON public.focus_incantesimo_classi USING btree (id_focus);
+
+
+--
+-- TOC entry 3657 (class 1259 OID 16638)
+-- Name: idx_focus_variazioni_focus; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_focus_variazioni_focus ON public.focus_incantesimo_variazioni USING btree (id_focus);
+
+
+--
+-- TOC entry 3797 (class 1259 OID 17363)
+-- Name: idx_incantesimi_classi; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_classi ON public.incantesimi_classi USING btree (id_incantesimo);
+
+
+--
+-- TOC entry 3798 (class 1259 OID 17364)
+-- Name: idx_incantesimi_classi_classe; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_classi_classe ON public.incantesimi_classi USING btree (id_classe);
+
+
+--
+-- TOC entry 3793 (class 1259 OID 17361)
+-- Name: idx_incantesimi_componenti; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_componenti ON public.incantesimi_componenti USING btree (id_incantesimo);
+
+
+--
+-- TOC entry 3794 (class 1259 OID 17362)
+-- Name: idx_incantesimi_componenti_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_componenti_tipo ON public.incantesimi_componenti USING btree (componente);
+
+
+--
+-- TOC entry 3783 (class 1259 OID 17356)
+-- Name: idx_incantesimi_concentrazione; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_concentrazione ON public.incantesimi USING btree (concentrazione);
+
+
+--
+-- TOC entry 3784 (class 1259 OID 17359)
+-- Name: idx_incantesimi_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_doc ON public.incantesimi USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3785 (class 1259 OID 17360)
+-- Name: idx_incantesimi_effetto; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_effetto ON public.incantesimi USING gin (effetto_incantesimo);
+
+
+--
+-- TOC entry 3786 (class 1259 OID 17354)
+-- Name: idx_incantesimi_livello; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_livello ON public.incantesimi USING btree (livello);
+
+
+--
+-- TOC entry 3787 (class 1259 OID 17353)
+-- Name: idx_incantesimi_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_nome ON public.incantesimi USING btree (nome);
+
+
+--
+-- TOC entry 3788 (class 1259 OID 17357)
+-- Name: idx_incantesimi_rituale; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_rituale ON public.incantesimi USING btree (rituale);
+
+
+--
+-- TOC entry 3789 (class 1259 OID 17355)
+-- Name: idx_incantesimi_scuola; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_scuola ON public.incantesimi USING btree (scuola_di_magia);
+
+
+--
+-- TOC entry 3790 (class 1259 OID 25885)
+-- Name: idx_incantesimi_tempo_lancio; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_incantesimi_tempo_lancio ON public.incantesimi USING btree (tempo_di_lancio);
+
+
+--
+-- TOC entry 3700 (class 1259 OID 16909)
+-- Name: idx_linguaggi_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_linguaggi_doc ON public.linguaggi USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3701 (class 1259 OID 16908)
+-- Name: idx_linguaggi_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_linguaggi_nome ON public.linguaggi USING btree (nome);
+
+
+--
+-- TOC entry 3704 (class 1259 OID 16927)
+-- Name: idx_linguaggi_specie_linguaggio; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_linguaggi_specie_linguaggio ON public.linguaggi_specie USING btree (id_linguaggio);
+
+
+--
+-- TOC entry 3705 (class 1259 OID 16928)
+-- Name: idx_linguaggi_specie_specie; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_linguaggi_specie_specie ON public.linguaggi_specie USING btree (id_specie);
+
+
+--
+-- TOC entry 3696 (class 1259 OID 16881)
+-- Name: idx_maestrie_armi_arma; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_maestrie_armi_arma ON public.maestrie_armi USING btree (id_arma);
+
+
+--
+-- TOC entry 3697 (class 1259 OID 16880)
+-- Name: idx_maestrie_armi_maestria; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_maestrie_armi_maestria ON public.maestrie_armi USING btree (id_maestria);
+
+
+--
+-- TOC entry 3691 (class 1259 OID 16879)
+-- Name: idx_maestrie_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_maestrie_doc ON public.maestrie USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3692 (class 1259 OID 16882)
+-- Name: idx_maestrie_effetto; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_maestrie_effetto ON public.maestrie USING gin (effetto);
+
+
+--
+-- TOC entry 3693 (class 1259 OID 16878)
+-- Name: idx_maestrie_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_maestrie_nome ON public.maestrie USING btree (nome);
+
+
+--
+-- TOC entry 3761 (class 1259 OID 17302)
+-- Name: idx_mostri_abilita; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_abilita ON public.mostri_abilita USING btree (id_mostro);
+
+
+--
+-- TOC entry 3774 (class 1259 OID 17305)
+-- Name: idx_mostri_attacchi; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_attacchi ON public.mostri_attacchi USING btree (id_mostro);
+
+
+--
+-- TOC entry 3777 (class 1259 OID 17306)
+-- Name: idx_mostri_azioni; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_azioni ON public.mostri_azioni USING btree (id_mostro);
+
+
+--
+-- TOC entry 3758 (class 1259 OID 17301)
+-- Name: idx_mostri_caratteristiche; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_caratteristiche ON public.mostri_caratteristiche USING btree (id_mostro);
+
+
+--
+-- TOC entry 3764 (class 1259 OID 17303)
+-- Name: idx_mostri_difese; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_difese ON public.mostri_difese USING btree (id_mostro, tipo_difesa);
+
+
+--
+-- TOC entry 3749 (class 1259 OID 17299)
+-- Name: idx_mostri_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_doc ON public.mostri USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3750 (class 1259 OID 17298)
+-- Name: idx_mostri_grado_sfida; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_grado_sfida ON public.mostri USING btree (grado_sfida);
+
+
+--
+-- TOC entry 3751 (class 1259 OID 17296)
+-- Name: idx_mostri_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_nome ON public.mostri USING btree (nome);
+
+
+--
+-- TOC entry 3780 (class 1259 OID 17307)
+-- Name: idx_mostri_risorse; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_risorse ON public.mostri_risorse USING btree (id_mostro);
+
+
+--
+-- TOC entry 3752 (class 1259 OID 17297)
+-- Name: idx_mostri_tipo_creatura; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_tipo_creatura ON public.mostri USING btree (tipo_creatura);
+
+
+--
+-- TOC entry 3755 (class 1259 OID 17300)
+-- Name: idx_mostri_velocita; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_mostri_velocita ON public.mostri_velocita USING btree (id_mostro);
+
+
+--
+-- TOC entry 3614 (class 1259 OID 16412)
+-- Name: idx_oggetti_doc_rif; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_oggetti_doc_rif ON public.oggetti USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3615 (class 1259 OID 16409)
+-- Name: idx_oggetti_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_oggetti_nome ON public.oggetti USING btree (nome);
+
+
+--
+-- TOC entry 3616 (class 1259 OID 16411)
+-- Name: idx_oggetti_rarita; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_oggetti_rarita ON public.oggetti USING btree (rarita);
+
+
+--
+-- TOC entry 3617 (class 1259 OID 16410)
+-- Name: idx_oggetti_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_oggetti_tipo ON public.oggetti USING btree (tipo_oggetto);
+
+
+--
+-- TOC entry 3662 (class 1259 OID 16680)
+-- Name: idx_prop_magiche_oggetto; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_prop_magiche_oggetto ON public.proprieta_magiche_oggetto USING btree (id_oggetto);
+
+
+--
+-- TOC entry 3847 (class 1259 OID 17665)
+-- Name: idx_seeder_state_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_seeder_state_tipo ON public.seeder_state USING btree (tipo_entita, fonte, stato);
+
+
+--
+-- TOC entry 3824 (class 1259 OID 17557)
+-- Name: idx_sottoclassi_classe; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_sottoclassi_classe ON public.sottoclassi USING btree (id_classe);
+
+
+--
+-- TOC entry 3825 (class 1259 OID 17558)
+-- Name: idx_sottoclassi_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_sottoclassi_doc ON public.sottoclassi USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3837 (class 1259 OID 17561)
+-- Name: idx_sottoclassi_incantesimi; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_sottoclassi_incantesimi ON public.sottoclassi_incantesimi USING btree (id_sottoclasse);
+
+
+--
+-- TOC entry 3826 (class 1259 OID 17556)
+-- Name: idx_sottoclassi_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_sottoclassi_nome ON public.sottoclassi USING btree (nome);
+
+
+--
+-- TOC entry 3829 (class 1259 OID 17559)
+-- Name: idx_sottoclassi_proprieta; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_sottoclassi_proprieta ON public.sottoclassi_proprieta USING btree (id_sottoclasse);
+
+
+--
+-- TOC entry 3724 (class 1259 OID 17089)
+-- Name: idx_specie_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_doc ON public.specie USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3742 (class 1259 OID 17097)
+-- Name: idx_specie_lignaggi_specie; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_lignaggi_specie ON public.specie_lignaggi USING btree (id_specie);
+
+
+--
+-- TOC entry 3733 (class 1259 OID 17093)
+-- Name: idx_specie_lingue_lingua; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_lingue_lingua ON public.specie_lingue USING btree (id_lingua);
+
+
+--
+-- TOC entry 3734 (class 1259 OID 17092)
+-- Name: idx_specie_lingue_specie; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_lingue_specie ON public.specie_lingue USING btree (id_specie);
+
+
+--
+-- TOC entry 3725 (class 1259 OID 17087)
+-- Name: idx_specie_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_nome ON public.specie USING btree (nome);
+
+
+--
+-- TOC entry 3726 (class 1259 OID 17088)
+-- Name: idx_specie_taglia; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_taglia ON public.specie USING btree (taglia);
+
+
+--
+-- TOC entry 3729 (class 1259 OID 17090)
+-- Name: idx_specie_velocita_specie; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_velocita_specie ON public.specie_velocita USING btree (id_specie);
+
+
+--
+-- TOC entry 3730 (class 1259 OID 17091)
+-- Name: idx_specie_velocita_tipo; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_specie_velocita_tipo ON public.specie_velocita USING btree (tipo);
+
+
+--
+-- TOC entry 3713 (class 1259 OID 17012)
+-- Name: idx_talenti_categoria; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_talenti_categoria ON public.talenti USING btree (categoria);
+
+
+--
+-- TOC entry 3714 (class 1259 OID 17013)
+-- Name: idx_talenti_doc; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_talenti_doc ON public.talenti USING btree (doc_riferimento);
+
+
+--
+-- TOC entry 3715 (class 1259 OID 17011)
+-- Name: idx_talenti_nome; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_talenti_nome ON public.talenti USING btree (nome);
+
+
+--
+-- TOC entry 3716 (class 1259 OID 17015)
+-- Name: idx_talenti_prerequisiti; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_talenti_prerequisiti ON public.talenti USING gin (prerequisiti);
+
+
+--
+-- TOC entry 3717 (class 1259 OID 17014)
+-- Name: idx_talenti_ripetibile; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_talenti_ripetibile ON public.talenti USING btree (ripetibile);
+
+
+--
+-- TOC entry 3639 (class 1259 OID 16544)
+-- Name: idx_utensili_tipo_creazione_utensile; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_utensili_tipo_creazione_utensile ON public.utensili_tipo_creazione USING btree (id_utensile);
+
+
+--
+-- TOC entry 3636 (class 1259 OID 16526)
+-- Name: idx_utensili_utilizzo_utensile; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_utensili_utilizzo_utensile ON public.utensili_utilizzo USING btree (id_utensile);
+
+
+--
+-- TOC entry 3642 (class 1259 OID 16562)
+-- Name: idx_utensili_varianti_utensile; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_utensili_varianti_utensile ON public.utensili_varianti USING btree (id_utensile);
+
+
+--
+-- TOC entry 3922 (class 2620 OID 16853)
+-- Name: background update_background_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_background_updated_at BEFORE UPDATE ON public.background FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3930 (class 2620 OID 17562)
+-- Name: classi update_classi_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_classi_updated_at BEFORE UPDATE ON public.classi FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3925 (class 2620 OID 16975)
+-- Name: condizioni update_condizioni_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_condizioni_updated_at BEFORE UPDATE ON public.condizioni FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3929 (class 2620 OID 17365)
+-- Name: incantesimi update_incantesimi_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_incantesimi_updated_at BEFORE UPDATE ON public.incantesimi FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3924 (class 2620 OID 16912)
+-- Name: linguaggi update_linguaggi_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_linguaggi_updated_at BEFORE UPDATE ON public.linguaggi FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3923 (class 2620 OID 16883)
+-- Name: maestrie update_maestrie_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_maestrie_updated_at BEFORE UPDATE ON public.maestrie FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3928 (class 2620 OID 17308)
+-- Name: mostri update_mostri_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_mostri_updated_at BEFORE UPDATE ON public.mostri FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3931 (class 2620 OID 17563)
+-- Name: sottoclassi update_sottoclassi_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_sottoclassi_updated_at BEFORE UPDATE ON public.sottoclassi FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3927 (class 2620 OID 17098)
+-- Name: specie update_specie_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_specie_updated_at BEFORE UPDATE ON public.specie FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3926 (class 2620 OID 17018)
+-- Name: talenti update_talenti_updated_at; Type: TRIGGER; Schema: public; Owner: postgres
+--
+
+CREATE TRIGGER update_talenti_updated_at BEFORE UPDATE ON public.talenti FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- TOC entry 3859 (class 2606 OID 16492)
+-- Name: armature armature_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armature
+    ADD CONSTRAINT armature_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3857 (class 2606 OID 16472)
+-- Name: armi_azioni armi_azioni_id_arma_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_azioni
+    ADD CONSTRAINT armi_azioni_id_arma_fkey FOREIGN KEY (id_arma) REFERENCES public.armi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3853 (class 2606 OID 16436)
+-- Name: armi_danno armi_danno_id_arma_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_danno
+    ADD CONSTRAINT armi_danno_id_arma_fkey FOREIGN KEY (id_arma) REFERENCES public.armi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3852 (class 2606 OID 16423)
+-- Name: armi armi_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi
+    ADD CONSTRAINT armi_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3855 (class 2606 OID 16454)
+-- Name: armi_proprieta armi_proprieta_id_arma_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.armi_proprieta
+    ADD CONSTRAINT armi_proprieta_id_arma_fkey FOREIGN KEY (id_arma) REFERENCES public.armi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3867 (class 2606 OID 16569)
+-- Name: attrezzature_avventuriero attrezzature_avventuriero_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.attrezzature_avventuriero
+    ADD CONSTRAINT attrezzature_avventuriero_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3868 (class 2606 OID 16582)
+-- Name: attrezzature_variazioni attrezzature_variazioni_id_attrezzatura_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.attrezzature_variazioni
+    ADD CONSTRAINT attrezzature_variazioni_id_attrezzatura_fkey FOREIGN KEY (id_attrezzatura) REFERENCES public.attrezzature_avventuriero(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3881 (class 2606 OID 16800)
+-- Name: background_caratteristiche background_caratteristiche_id_background_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_caratteristiche
+    ADD CONSTRAINT background_caratteristiche_id_background_fkey FOREIGN KEY (id_background) REFERENCES public.background(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3882 (class 2606 OID 16812)
+-- Name: background_competenze_abilita background_competenze_abilita_id_background_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_competenze_abilita
+    ADD CONSTRAINT background_competenze_abilita_id_background_fkey FOREIGN KEY (id_background) REFERENCES public.background(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3883 (class 2606 OID 16826)
+-- Name: background_competenze_utensili background_competenze_utensili_id_background_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_competenze_utensili
+    ADD CONSTRAINT background_competenze_utensili_id_background_fkey FOREIGN KEY (id_background) REFERENCES public.background(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3884 (class 2606 OID 16841)
+-- Name: background_equipaggiamento_opzione_a background_equipaggiamento_opzione_a_id_background_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.background_equipaggiamento_opzione_a
+    ADD CONSTRAINT background_equipaggiamento_opzione_a_id_background_fkey FOREIGN KEY (id_background) REFERENCES public.background(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3876 (class 2606 OID 16658)
+-- Name: cavalcature_veicoli cavalcature_veicoli_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cavalcature_veicoli
+    ADD CONSTRAINT cavalcature_veicoli_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3875 (class 2606 OID 16645)
+-- Name: cibi_bevande_alloggi cibi_bevande_alloggi_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cibi_bevande_alloggi
+    ADD CONSTRAINT cibi_bevande_alloggi_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3908 (class 2606 OID 17400)
+-- Name: classi_equipaggiamento_opzioni classi_equipaggiamento_opzioni_id_classe_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_equipaggiamento_opzioni
+    ADD CONSTRAINT classi_equipaggiamento_opzioni_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+--
+-- Name: oggetti_dotazioni oggetti_dotazioni_id_dotazione_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oggetti_dotazioni
+    ADD CONSTRAINT oggetti_dotazioni_id_dotazione_fkey FOREIGN KEY (id_dotazione) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+--
+-- Name: oggetti_dotazioni oggetti_dotazioni_id_oggetto_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oggetti_dotazioni
+    ADD CONSTRAINT oggetti_dotazioni_id_oggetto_fkey FOREIGN KEY (id_oggetto) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3909 (class 2606 OID 17418)
+-- Name: classi_proprieta classi_proprieta_id_classe_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_proprieta
+    ADD CONSTRAINT classi_proprieta_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3912 (class 2606 OID 17459)
+-- Name: classi_risorse classi_risorse_id_classe_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_risorse
+    ADD CONSTRAINT classi_risorse_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3913 (class 2606 OID 17464)
+-- Name: classi_risorse classi_risorse_id_proprieta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_risorse
+    ADD CONSTRAINT classi_risorse_id_proprieta_fkey FOREIGN KEY (id_proprieta) REFERENCES public.classi_proprieta(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3906 (class 2606 OID 17385)
+-- Name: classi_sottoclassi classi_sottoclassi_id_classe_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_sottoclassi
+    ADD CONSTRAINT classi_sottoclassi_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3879 (class 2606 OID 16689)
+-- Name: effetti_magici_oggetto effetti_magici_oggetto_id_proprieta_magiche_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.effetti_magici_oggetto
+    ADD CONSTRAINT effetti_magici_oggetto_id_proprieta_magiche_fkey FOREIGN KEY (id_proprieta_magiche) REFERENCES public.proprieta_magiche_oggetto(id) ON DELETE CASCADE;
+
+
+-- (rimossi fk_armi_azioni_arma, fk_armi_danno_arma, fk_armi_proprieta_arma:
+-- duplicati senza ON DELETE CASCADE degli *_id_arma_fkey già dichiarati)
+
+
+--
+-- TOC entry 3869 (class 2606 OID 16587)
+-- Name: attrezzature_variazioni fk_attrezzature_variazioni; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.attrezzature_variazioni
+    ADD CONSTRAINT fk_attrezzature_variazioni FOREIGN KEY (id_attrezzatura) REFERENCES public.attrezzature_avventuriero(id);
+
+
+--
+-- TOC entry 3907 (class 2606 OID 17484)
+-- Name: classi_sottoclassi fk_classi_sottoclassi_sottoclasse; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.classi_sottoclassi
+    ADD CONSTRAINT fk_classi_sottoclassi_sottoclasse FOREIGN KEY (id_sottoclasse) REFERENCES public.sottoclassi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3880 (class 2606 OID 16694)
+-- Name: effetti_magici_oggetto fk_effetti_prop_magiche; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.effetti_magici_oggetto
+    ADD CONSTRAINT fk_effetti_prop_magiche FOREIGN KEY (id_proprieta_magiche) REFERENCES public.proprieta_magiche_oggetto(id);
+
+
+--
+-- TOC entry 3871 (class 2606 OID 16615)
+-- Name: focus_incantesimo_classi fk_focus_classi; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_classi
+    ADD CONSTRAINT fk_focus_classi FOREIGN KEY (id_focus) REFERENCES public.focus_incantesimo(id);
+
+
+--
+-- TOC entry 3873 (class 2606 OID 16633)
+-- Name: focus_incantesimo_variazioni fk_focus_variazioni; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_variazioni
+    ADD CONSTRAINT fk_focus_variazioni FOREIGN KEY (id_focus) REFERENCES public.focus_incantesimo(id);
+
+
+--
+-- TOC entry 3886 (class 2606 OID 17670)
+-- Name: linguaggi_specie fk_linguaggi_specie_specie; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linguaggi_specie
+    ADD CONSTRAINT fk_linguaggi_specie_specie FOREIGN KEY (id_specie) REFERENCES public.specie(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3877 (class 2606 OID 16675)
+-- Name: proprieta_magiche_oggetto fk_prop_magiche_oggetto; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.proprieta_magiche_oggetto
+    ADD CONSTRAINT fk_prop_magiche_oggetto FOREIGN KEY (id_oggetto) REFERENCES public.oggetti(id);
+
+
+--
+-- TOC entry 3863 (class 2606 OID 16539)
+-- Name: utensili_tipo_creazione fk_utensili_tipo_creazione; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_tipo_creazione
+    ADD CONSTRAINT fk_utensili_tipo_creazione FOREIGN KEY (id_utensile) REFERENCES public.utensili(id);
+
+
+--
+-- TOC entry 3861 (class 2606 OID 16521)
+-- Name: utensili_utilizzo fk_utensili_utilizzo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_utilizzo
+    ADD CONSTRAINT fk_utensili_utilizzo FOREIGN KEY (id_utensile) REFERENCES public.utensili(id);
+
+
+--
+-- TOC entry 3865 (class 2606 OID 16557)
+-- Name: utensili_varianti fk_utensili_varianti; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_varianti
+    ADD CONSTRAINT fk_utensili_varianti FOREIGN KEY (id_utensile) REFERENCES public.utensili(id);
+
+
+--
+-- TOC entry 3872 (class 2606 OID 16610)
+-- Name: focus_incantesimo_classi focus_incantesimo_classi_id_focus_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_classi
+    ADD CONSTRAINT focus_incantesimo_classi_id_focus_fkey FOREIGN KEY (id_focus) REFERENCES public.focus_incantesimo(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3870 (class 2606 OID 16598)
+-- Name: focus_incantesimo focus_incantesimo_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo
+    ADD CONSTRAINT focus_incantesimo_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3874 (class 2606 OID 16628)
+-- Name: focus_incantesimo_variazioni focus_incantesimo_variazioni_id_focus_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.focus_incantesimo_variazioni
+    ADD CONSTRAINT focus_incantesimo_variazioni_id_focus_fkey FOREIGN KEY (id_focus) REFERENCES public.focus_incantesimo(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3905 (class 2606 OID 17348)
+-- Name: incantesimi_classi incantesimi_classi_id_incantesimo_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.incantesimi_classi
+    ADD CONSTRAINT incantesimi_classi_id_incantesimo_fkey FOREIGN KEY (id_incantesimo) REFERENCES public.incantesimi(id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY public.incantesimi_classi
+    ADD CONSTRAINT incantesimi_classi_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3904 (class 2606 OID 17334)
+-- Name: incantesimi_componenti incantesimi_componenti_id_incantesimo_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.incantesimi_componenti
+    ADD CONSTRAINT incantesimi_componenti_id_incantesimo_fkey FOREIGN KEY (id_incantesimo) REFERENCES public.incantesimi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3887 (class 2606 OID 16922)
+-- Name: linguaggi_specie linguaggi_specie_id_linguaggio_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.linguaggi_specie
+    ADD CONSTRAINT linguaggi_specie_id_linguaggio_fkey FOREIGN KEY (id_linguaggio) REFERENCES public.linguaggi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3885 (class 2606 OID 16873)
+-- Name: maestrie_armi maestrie_armi_id_maestria_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.maestrie_armi
+    ADD CONSTRAINT maestrie_armi_id_maestria_fkey FOREIGN KEY (id_maestria) REFERENCES public.maestrie(id) ON DELETE CASCADE;
+
+--
+-- Name: maestrie_armi maestrie_armi_id_arma_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.maestrie_armi
+    ADD CONSTRAINT maestrie_armi_id_arma_fkey FOREIGN KEY (id_arma) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3896 (class 2606 OID 17172)
+-- Name: mostri_abilita mostri_abilita_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_abilita
+    ADD CONSTRAINT mostri_abilita_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3901 (class 2606 OID 17262)
+-- Name: mostri_attacchi mostri_attacchi_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_attacchi
+    ADD CONSTRAINT mostri_attacchi_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3902 (class 2606 OID 17274)
+-- Name: mostri_azioni mostri_azioni_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_azioni
+    ADD CONSTRAINT mostri_azioni_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3895 (class 2606 OID 17159)
+-- Name: mostri_caratteristiche mostri_caratteristiche_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_caratteristiche
+    ADD CONSTRAINT mostri_caratteristiche_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3897 (class 2606 OID 17184)
+-- Name: mostri_difese mostri_difese_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_difese
+    ADD CONSTRAINT mostri_difese_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3899 (class 2606 OID 17227)
+-- Name: mostri_punti_esperienza mostri_punti_esperienza_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_punti_esperienza
+    ADD CONSTRAINT mostri_punti_esperienza_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3903 (class 2606 OID 17291)
+-- Name: mostri_risorse mostri_risorse_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_risorse
+    ADD CONSTRAINT mostri_risorse_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3898 (class 2606 OID 17199)
+-- Name: mostri_sensi mostri_sensi_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_sensi
+    ADD CONSTRAINT mostri_sensi_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3894 (class 2606 OID 17145)
+-- Name: mostri_velocita mostri_velocita_id_mostro_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.mostri_velocita
+    ADD CONSTRAINT mostri_velocita_id_mostro_fkey FOREIGN KEY (id_mostro) REFERENCES public.mostri(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3878 (class 2606 OID 16670)
+-- Name: proprieta_magiche_oggetto proprieta_magiche_oggetto_id_oggetto_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.proprieta_magiche_oggetto
+    ADD CONSTRAINT proprieta_magiche_oggetto_id_oggetto_fkey FOREIGN KEY (id_oggetto) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3893 (class 2606 OID 17118)
+-- Name: regole_sottopunti regole_sottopunti_id_regola_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.regole_sottopunti
+    ADD CONSTRAINT regole_sottopunti_id_regola_fkey FOREIGN KEY (id_regola) REFERENCES public.regole(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3914 (class 2606 OID 17479)
+-- Name: sottoclassi sottoclassi_id_classe_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi
+    ADD CONSTRAINT sottoclassi_id_classe_fkey FOREIGN KEY (id_classe) REFERENCES public.classi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3918 (class 2606 OID 17542)
+-- Name: sottoclassi_incantesimi sottoclassi_incantesimi_id_proprieta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_incantesimi
+    ADD CONSTRAINT sottoclassi_incantesimi_id_proprieta_fkey FOREIGN KEY (id_proprieta) REFERENCES public.sottoclassi_proprieta(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3919 (class 2606 OID 17537)
+-- Name: sottoclassi_incantesimi sottoclassi_incantesimi_id_sottoclasse_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_incantesimi
+    ADD CONSTRAINT sottoclassi_incantesimi_id_sottoclasse_fkey FOREIGN KEY (id_sottoclasse) REFERENCES public.sottoclassi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3915 (class 2606 OID 17499)
+-- Name: sottoclassi_proprieta sottoclassi_proprieta_id_sottoclasse_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_proprieta
+    ADD CONSTRAINT sottoclassi_proprieta_id_sottoclasse_fkey FOREIGN KEY (id_sottoclasse) REFERENCES public.sottoclassi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3920 (class 2606 OID 17622)
+-- Name: sottoclassi_risorse sottoclassi_risorse_id_proprieta_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_risorse
+    ADD CONSTRAINT sottoclassi_risorse_id_proprieta_fkey FOREIGN KEY (id_proprieta) REFERENCES public.sottoclassi_proprieta(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3921 (class 2606 OID 17617)
+-- Name: sottoclassi_risorse sottoclassi_risorse_id_sottoclasse_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.sottoclassi_risorse
+    ADD CONSTRAINT sottoclassi_risorse_id_sottoclasse_fkey FOREIGN KEY (id_sottoclasse) REFERENCES public.sottoclassi(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3892 (class 2606 OID 17082)
+-- Name: specie_lignaggi specie_lignaggi_id_specie_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_lignaggi
+    ADD CONSTRAINT specie_lignaggi_id_specie_fkey FOREIGN KEY (id_specie) REFERENCES public.specie(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3890 (class 2606 OID 17051)
+-- Name: specie_lingue specie_lingue_id_specie_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_lingue
+    ADD CONSTRAINT specie_lingue_id_specie_fkey FOREIGN KEY (id_specie) REFERENCES public.specie(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3889 (class 2606 OID 17037)
+-- Name: specie_velocita specie_velocita_id_specie_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.specie_velocita
+    ADD CONSTRAINT specie_velocita_id_specie_fkey FOREIGN KEY (id_specie) REFERENCES public.specie(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3860 (class 2606 OID 16504)
+-- Name: utensili utensili_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili
+    ADD CONSTRAINT utensili_id_fkey FOREIGN KEY (id) REFERENCES public.oggetti(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3864 (class 2606 OID 16534)
+-- Name: utensili_tipo_creazione utensili_tipo_creazione_id_utensile_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_tipo_creazione
+    ADD CONSTRAINT utensili_tipo_creazione_id_utensile_fkey FOREIGN KEY (id_utensile) REFERENCES public.utensili(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3862 (class 2606 OID 16516)
+-- Name: utensili_utilizzo utensili_utilizzo_id_utensile_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_utilizzo
+    ADD CONSTRAINT utensili_utilizzo_id_utensile_fkey FOREIGN KEY (id_utensile) REFERENCES public.utensili(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 3866 (class 2606 OID 16552)
+-- Name: utensili_varianti utensili_varianti_id_utensile_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utensili_varianti
+    ADD CONSTRAINT utensili_varianti_id_utensile_fkey FOREIGN KEY (id_utensile) REFERENCES public.utensili(id) ON DELETE CASCADE;
+
+
+--
+-- Name: oauth2_clients oauth2_clients_tier_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.oauth2_clients
+    ADD CONSTRAINT oauth2_clients_tier_fkey FOREIGN KEY (tier) REFERENCES public.oauth2_tiers(nome);
+
+
+--
+-- Name: utenti utenti_tier_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.utenti
+    ADD CONSTRAINT utenti_tier_fkey FOREIGN KEY (tier) REFERENCES public.oauth2_tiers(nome);
+
+-- oauth2_refresh_tokens/web_sessions/oauth2_uso_giornaliero: nessuna FK su
+-- owner_id — owner_type/owner_id sono polimorfici (client O utente), una
+-- FK singola non può puntare a due tabelle diverse. Stesso trade-off già
+-- accettato per la tabella 'tratti': la correttezza dei riferimenti è
+-- garantita dal codice Go (internal/oauth2), non dal DB.
+
+-- Completed on 2026-07-02 15:08:50
+
+--
+-- PostgreSQL database dump complete
+--
+

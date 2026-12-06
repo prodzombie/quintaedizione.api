@@ -1,0 +1,1491 @@
+{
+  "_nota": "Sintesi dei privilegi del catalogo per le schede da stampare (strumento Schede dello Studio), per id del tratto. Scritte a mano, non vengono dall'SRD e non sostituiscono la descrizione completa; vanno rilette dall'utente. Si caricano con assets/srd/sintesi_privilegi_sql.py e dalla pipeline del seed (srd_to_db.py). Stato: monaco e Guerriero della Mano Aperta riletti e approvati dall'utente (26/11/2026); paladino e Giuramento di Devozione, tutte le specie con i loro lignaggi e i talenti, warlock e Patrono immondo, da rileggere (26/11/2026); barbaro, bardo, chierico, druido, guerriero, ladro, mago, ranger, stregone e le loro sottoclassi, da rileggere (27/11/2026).",
+  "monaco-dnd-2024-tratto-arti-marziali-1-dnd-2024": {
+    "nome": "Arti marziali",
+    "sintesi": "Senza armatura né scudo, con colpi senz'armi o armi da monaco (da mischia semplici e da guerra leggere): usi la Destrezza al posto della Forza, per i danni tiri il dado di Arti marziali e puoi fare un colpo senz'armi come azione bonus."
+  },
+  "monaco-dnd-2024-tratto-difesa-senza-armatura-1-dnd-2024": {
+    "nome": "Difesa senza armatura",
+    "sintesi": "Senza armatura né scudo, la tua CA è 10 + Destrezza + Saggezza."
+  },
+  "monaco-dnd-2024-tratto-concentrazione-da-monaco-2-dnd-2024": {
+    "nome": "Concentrazione da monaco",
+    "sintesi": "Hai tanti punti concentrazione (PC) quanto il tuo livello da monaco; tornano con un riposo breve o lungo. CD dei tuoi effetti: 8 + Saggezza + competenza. Come azione bonus: Raffica di colpi (1 PC, due colpi senz'armi), Difesa paziente (Disimpegno; con 1 PC anche Schivata), Passo del vento (Scatto; con 1 PC anche Disimpegno e salto raddoppiato)."
+  },
+  "monaco-dnd-2024-tratto-metabolismo-straordinario-2-dnd-2024": {
+    "nome": "Metabolismo straordinario",
+    "sintesi": "Quando tiri l'iniziativa puoi recuperare tutti i PC e curarti di un dado di Arti marziali + il tuo livello da monaco. Una volta per riposo lungo."
+  },
+  "monaco-dnd-2024-tratto-movimento-senza-armatura-2-dnd-2024": {
+    "nome": "Movimento senza armatura",
+    "sintesi": "Senza armatura né scudo la tua velocità aumenta: +3 m, e di più salendo di livello (tabella del monaco)."
+  },
+  "monaco-dnd-2024-tratto-devia-attacchi-3-dnd-2024": {
+    "nome": "Devia attacchi",
+    "sintesi": "Reazione quando un attacco ti colpisce con danni contundenti, perforanti o taglienti: li riduci di 1d10 + Destrezza + livello da monaco. Se li azzeri, con 1 PC rimandi il colpo su una creatura vicina (TS su Destrezza o due dadi di Arti marziali + Destrezza)."
+  },
+  "monaco-dnd-2024-tratto-sottoclasse-del-monaco-3-dnd-2024": {
+    "nome": "Sottoclasse del monaco",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da monaco che indica."
+  },
+  "monaco-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "monaco-dnd-2024-tratto-caduta-lenta-4-dnd-2024": {
+    "nome": "Caduta lenta",
+    "sintesi": "Reazione quando cadi: riduci i danni da caduta di 5 × il tuo livello da monaco."
+  },
+  "monaco-dnd-2024-tratto-attacco-extra-5-dnd-2024": {
+    "nome": "Attacco extra",
+    "sintesi": "Con l'azione di Attacco attacchi due volte invece di una."
+  },
+  "monaco-dnd-2024-tratto-colpo-stordente-5-dnd-2024": {
+    "nome": "Colpo stordente",
+    "sintesi": "Una volta per turno, quando colpisci con un'arma da monaco o un colpo senz'armi, spendi 1 PC: il bersaglio fa un TS su Costituzione o è stordito fino al tuo prossimo turno; se lo supera ha velocità dimezzata e il prossimo attacco contro di lui ha vantaggio."
+  },
+  "monaco-dnd-2024-tratto-colpi-potenziati-6-dnd-2024": {
+    "nome": "Colpi potenziati",
+    "sintesi": "I tuoi colpi senz'armi possono infliggere danni da forza invece del loro tipo normale."
+  },
+  "monaco-dnd-2024-tratto-elusione-7-dnd-2024": {
+    "nome": "Elusione",
+    "sintesi": "Con un TS su Destrezza che dimezza i danni: se lo superi non subisci danni, se lo fallisci ne subisci metà. Non vale se sei incapacitato."
+  },
+  "monaco-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "monaco-dnd-2024-tratto-movimento-acrobatico-9-dnd-2024": {
+    "nome": "Movimento acrobatico",
+    "sintesi": "Senza armatura né scudo, nel tuo turno puoi muoverti sulle pareti verticali e sui liquidi senza cadere."
+  },
+  "monaco-dnd-2024-tratto-autorigenerazione-10-dnd-2024": {
+    "nome": "Autorigenerazione",
+    "sintesi": "Alla fine di ogni tuo turno puoi togliere da te affascinato, spaventato o avvelenato. Fame e sete non ti danno indebolimento."
+  },
+  "monaco-dnd-2024-tratto-concentrazione-superiore-10-dnd-2024": {
+    "nome": "Concentrazione superiore",
+    "sintesi": "Raffica di colpi fa tre colpi invece di due; Difesa paziente con 1 PC ti dà PF temporanei pari a due dadi di Arti marziali; Passo del vento con 1 PC porta con te una creatura consenziente, Grande o più piccola, entro 1,5 m."
+  },
+  "monaco-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "monaco-dnd-2024-tratto-deviare-energia-13-dnd-2024": {
+    "nome": "Deviare energia",
+    "sintesi": "Devia attacchi funziona contro attacchi di qualsiasi tipo di danno."
+  },
+  "monaco-dnd-2024-tratto-esperto-di-sopravvivenza-disciplinato-14-dnd-2024": {
+    "nome": "Esperto di sopravvivenza disciplinato",
+    "sintesi": "Sei competente in tutti i tiri salvezza; se ne fallisci uno, con 1 PC lo ripeti e tieni il nuovo risultato."
+  },
+  "monaco-dnd-2024-tratto-concentrazione-perfetta-15-dnd-2024": {
+    "nome": "Concentrazione perfetta",
+    "sintesi": "Quando tiri l'iniziativa senza usare Metabolismo straordinario, se hai 3 PC o meno risali a 4."
+  },
+  "monaco-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "monaco-dnd-2024-tratto-difesa-superiore-18-dnd-2024": {
+    "nome": "Difesa superiore",
+    "sintesi": "All'inizio del tuo turno, con 3 PC ottieni resistenza a tutti i danni tranne quelli da forza, per 1 minuto o finché non sei incapacitato."
+  },
+  "monaco-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono dell'offensiva irresistibile)."
+  },
+  "monaco-dnd-2024-tratto-corpo-e-mente-20-dnd-2024": {
+    "nome": "Corpo e mente",
+    "sintesi": "Destrezza e Saggezza aumentano di 4, fino a un massimo di 25."
+  },
+  "guerriero-della-mano-aperta-dnd-2024-tratto-tecnica-della-mano-aperta-3-dnd-2024": {
+    "nome": "Tecnica della mano aperta",
+    "sintesi": "Quando colpisci con un attacco di Raffica di colpi, scegli un effetto: Disorientamento (niente attacchi di opportunità fino al suo prossimo turno), Spinta (TS su Forza o lo spingi fino a 4,5 m) o Rovesciamento (TS su Destrezza o cade prono)."
+  },
+  "guerriero-della-mano-aperta-dnd-2024-tratto-integrita-del-corpo-6-dnd-2024": {
+    "nome": "Integrità del corpo",
+    "sintesi": "Azione bonus: recuperi PF pari a un dado di Arti marziali + Saggezza (minimo 1). Tanti usi quanto il modificatore di Saggezza (minimo 1), tornano con un riposo lungo."
+  },
+  "guerriero-della-mano-aperta-dnd-2024-tratto-passo-lesto-11-dnd-2024": {
+    "nome": "Passo lesto",
+    "sintesi": "Dopo un'azione bonus diversa da Passo del vento, puoi usare subito anche Passo del vento."
+  },
+  "guerriero-della-mano-aperta-dnd-2024-tratto-palmo-tremante-17-dnd-2024": {
+    "nome": "Palmo tremante",
+    "sintesi": "Quando colpisci con un colpo senz'armi, con 4 PC avvii vibrazioni letali che durano giorni pari al tuo livello da monaco. Con un'azione, o rinunciando a un attacco, le fai esplodere: TS su Costituzione, 10d12 danni da forza (metà se lo supera). Una creatura alla volta."
+  },
+  "paladino-dnd-2024-tratto-imposizione-delle-mani-1-dnd-2024": {
+    "nome": "Imposizione delle mani",
+    "sintesi": "Azione bonus: tocchi una creatura (anche te stesso) e le ridai punti ferita dalla riserva, che vale 5 × il livello da paladino e torna con un riposo lungo. Con 5 punti della riserva togli invece la condizione avvelenato (non curano)."
+  },
+  "paladino-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da paladino con il Carisma (focus: simbolo sacro). Prepari quanti incantesimi dice la tabella, dei livelli di cui hai slot; dopo un riposo lungo puoi cambiarne uno. Gli slot tornano con un riposo lungo; gli incantesimi sempre preparati non contano."
+  },
+  "paladino-dnd-2024-tratto-padronanza-darmi-1-dnd-2024": {
+    "nome": "Padronanza d'armi",
+    "sintesi": "Usi la proprietà di padronanza di due tipi di armi in cui sei competente; dopo un riposo lungo puoi cambiarli."
+  },
+  "paladino-dnd-2024-tratto-punizione-del-paladino-2-dnd-2024": {
+    "nome": "Punizione del paladino",
+    "sintesi": "Punizione divina è sempre preparato; una volta per riposo lungo lo lanci senza spendere uno slot."
+  },
+  "paladino-dnd-2024-tratto-stile-di-combattimento-2-dnd-2024": {
+    "nome": "Stile di combattimento",
+    "sintesi": "Un talento Stile di combattimento, oppure Guerriero benedetto: due trucchetti da chierico (consigliati Guida e Fiamma sacra) lanciati con il Carisma; a ogni livello da paladino puoi cambiarne uno."
+  },
+  "paladino-dnd-2024-tratto-incanalare-divinita-3-dnd-2024": {
+    "nome": "Incanalare divinità",
+    "sintesi": "Due usi (tre dall'11º livello): uno torna con un riposo breve, tutti con un riposo lungo; le CD sono quelle dei tuoi incantesimi. Percezione del divino (azione bonus): per 10 minuti sai dove sono celestiali, immondi e non morti e i luoghi o oggetti sacri o sacrileghi entro 18 m."
+  },
+  "paladino-dnd-2024-tratto-sottoclasse-del-paladino-3-dnd-2024": {
+    "nome": "Sottoclasse del paladino",
+    "sintesi": "Scegli il tuo giuramento (sottoclasse): ne ottieni i privilegi ai livelli da paladino che indica."
+  },
+  "paladino-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "paladino-dnd-2024-tratto-attacco-extra-5-dnd-2024": {
+    "nome": "Attacco extra",
+    "sintesi": "Con l'azione di Attacco attacchi due volte invece di una."
+  },
+  "paladino-dnd-2024-tratto-fido-destriero-5-dnd-2024": {
+    "nome": "Fido destriero",
+    "sintesi": "Trova cavalcatura è sempre preparato; una volta per riposo lungo lo lanci senza spendere uno slot."
+  },
+  "paladino-dnd-2024-tratto-aura-di-protezione-6-dnd-2024": {
+    "nome": "Aura di protezione",
+    "sintesi": "Tu e gli alleati entro 3 m da te aggiungete il tuo modificatore di Carisma (minimo +1) ai tiri salvezza. Non vale se sei incapacitato; con più paladini, ognuno sceglie una sola aura."
+  },
+  "paladino-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "paladino-dnd-2024-tratto-abiurare-nemici-9-dnd-2024": {
+    "nome": "Abiurare nemici",
+    "sintesi": "Azione di Magia, 1 uso di Incanalare divinità: tante creature quanto il tuo modificatore di Carisma (minimo una) entro 18 m fanno un TS su Saggezza. Chi lo fallisce è spaventato per 1 minuto o finché subisce danni, e nel suo turno può solo muoversi, oppure fare un'azione o un'azione bonus."
+  },
+  "paladino-dnd-2024-tratto-aura-di-coraggio-10-dnd-2024": {
+    "nome": "Aura di coraggio",
+    "sintesi": "Tu e gli alleati nell'Aura di protezione non potete essere spaventati; chi lo è smette di esserlo mentre resta nell'aura."
+  },
+  "paladino-dnd-2024-tratto-colpi-radiosi-11-dnd-2024": {
+    "nome": "Colpi radiosi",
+    "sintesi": "Quando colpisci con un'arma da mischia o un colpo senz'armi, il bersaglio subisce 1d8 danni radiosi in più."
+  },
+  "paladino-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "paladino-dnd-2024-tratto-tocco-rigenerante-14-dnd-2024": {
+    "nome": "Tocco rigenerante",
+    "sintesi": "Con Imposizione delle mani puoi anche togliere, per 5 punti della riserva ciascuna, le condizioni accecato, affascinato, assordato, paralizzato, spaventato o stordito (quei punti non curano)."
+  },
+  "paladino-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "paladino-dnd-2024-tratto-ampliamento-dellaura-18-dnd-2024": {
+    "nome": "Ampliamento dell'aura",
+    "sintesi": "L'Aura di protezione (e le aure che la usano) arriva a 9 m da te."
+  },
+  "paladino-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono della vista pura)."
+  },
+  "giuramento-di-devozione-dnd-2024-tratto-incantesimi-del-giuramento-di-devozione-3-dnd-2024": {
+    "nome": "Incantesimi del Giuramento di devozione",
+    "sintesi": "Sempre preparati, dal livello da paladino indicato: 3º Protezione dal bene e dal male, Scudo della fede; 5º Aiuto, Zona di verità; 9º Dissolvi magie, Faro di speranza; 13º Libertà di movimento, Guardiano della fede; 17º Comunione, Colpo infuocato."
+  },
+  "giuramento-di-devozione-dnd-2024-tratto-arma-consacrata-3-dnd-2024": {
+    "nome": "Arma consacrata",
+    "sintesi": "Con l'azione di Attacco spendi 1 uso di Incanalare divinità: per 10 minuti l'arma da mischia che impugni aggiunge il tuo modificatore di Carisma (minimo +1) ai tiri per colpire, i suoi danni possono essere radiosi e fa luce intensa per 6 m (fioca per altri 6). Finisce se la lasci."
+  },
+  "giuramento-di-devozione-dnd-2024-tratto-aura-di-devozione-7-dnd-2024": {
+    "nome": "Aura di devozione",
+    "sintesi": "Tu e gli alleati nell'Aura di protezione non potete essere affascinati; chi lo è smette di esserlo mentre resta nell'aura."
+  },
+  "giuramento-di-devozione-dnd-2024-tratto-punizione-protettiva-15-dnd-2024": {
+    "nome": "Punizione protettiva",
+    "sintesi": "Quando lanci Punizione divina, tu e gli alleati nell'Aura di protezione avete mezza copertura fino all'inizio del tuo turno successivo."
+  },
+  "giuramento-di-devozione-dnd-2024-tratto-nube-sacra-20-dnd-2024": {
+    "nome": "Nube sacra",
+    "sintesi": "Azione bonus, per 10 minuti: i nemici che iniziano il turno nell'Aura di protezione subiscono danni radiosi pari a Carisma + bonus di competenza; l'aura fa luce solare; hai vantaggio ai TS di immondi e non morti. Una volta per riposo lungo, o di nuovo spendendo uno slot di 5º livello."
+  },
+  "dragonide-dnd-2024-tratto-discendenza-draconica-dnd-2024": {
+    "nome": "Discendenza draconica",
+    "sintesi": "Discendi da un drago: il tuo lignaggio fissa il tipo di danno del Soffio e della Resistenza ai danni, e il tuo aspetto."
+  },
+  "dragonide-dnd-2024-tratto-soffio-dnd-2024": {
+    "nome": "Soffio",
+    "sintesi": "Al posto di un attacco dell'azione di Attacco: cono di 4,5 m o linea di 9 × 1,5 m, TS su Destrezza (CD 8 + Costituzione + bonus di competenza), 1d10 danni del tuo tipo (metà se lo supera); 2d10 al 5º livello, 3d10 all'11º, 4d10 al 17º. Usi pari al bonus di competenza, tornano con un riposo lungo."
+  },
+  "dragonide-dnd-2024-tratto-resistenza-ai-danni-dnd-2024": {
+    "nome": "Resistenza ai danni",
+    "sintesi": "Hai resistenza ai danni del tipo della tua Discendenza draconica."
+  },
+  "dragonide-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 18 m."
+  },
+  "dragonide-dnd-2024-tratto-volo-draconico-dnd-2024": {
+    "nome": "Volo draconico",
+    "sintesi": "Dal 5º livello, azione bonus: ali spettrali per 10 minuti (o finché le fai sparire o sei incapacitato), con velocità di volo pari alla tua velocità. Una volta, torna con un riposo lungo."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-argento-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago argento: Soffio e Resistenza ai danni sono di tipo freddo."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-bianco-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago bianco: Soffio e Resistenza ai danni sono di tipo freddo."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-blu-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago blu: Soffio e Resistenza ai danni sono di tipo fulmine."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-bronzo-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago bronzo: Soffio e Resistenza ai danni sono di tipo fulmine."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-nero-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago nero: Soffio e Resistenza ai danni sono di tipo acido."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-oro-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago oro: Soffio e Resistenza ai danni sono di tipo fuoco."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-ottone-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago ottone: Soffio e Resistenza ai danni sono di tipo fuoco."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-rame-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago rame: Soffio e Resistenza ai danni sono di tipo acido."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-rosso-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago rosso: Soffio e Resistenza ai danni sono di tipo fuoco."
+  },
+  "dragonide-dnd-2024-lignaggio-drago-verde-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Antenato draconico",
+    "sintesi": "Drago verde: Soffio e Resistenza ai danni sono di tipo veleno."
+  },
+  "elfo-dnd-2024-tratto-lignaggio-elfico-dnd-2024": {
+    "nome": "Lignaggio elfico",
+    "sintesi": "Scegli un lignaggio (drow, elfo alto, elfo dei boschi): ne ottieni il beneficio di 1º livello e un incantesimo al 3º e al 5º, sempre preparati e lanciabili una volta senza slot per riposo lungo. Caratteristica da incantatore a scelta tra Intelligenza, Saggezza e Carisma."
+  },
+  "elfo-dnd-2024-tratto-retaggio-fatato-dnd-2024": {
+    "nome": "Retaggio fatato",
+    "sintesi": "Hai vantaggio ai TS per evitare o terminare la condizione affascinato."
+  },
+  "elfo-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 18 m."
+  },
+  "elfo-dnd-2024-tratto-sensi-acuti-dnd-2024": {
+    "nome": "Sensi acuti",
+    "sintesi": "Competenza in Intuizione, Percezione o Sopravvivenza (a scelta)."
+  },
+  "elfo-dnd-2024-tratto-trance-dnd-2024": {
+    "nome": "Trance",
+    "sintesi": "Non dormi e la magia non può farti addormentare; completi un riposo lungo in 4 ore di trance, restando cosciente."
+  },
+  "elfo-dnd-2024-lignaggio-drow-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Drow",
+    "sintesi": "Scurovisione fino a 36 m; conosci il trucchetto Luci danzanti."
+  },
+  "elfo-dnd-2024-lignaggio-drow-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Drow",
+    "sintesi": "Dal 3º livello: Luminescenza, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "elfo-dnd-2024-lignaggio-drow-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Drow",
+    "sintesi": "Dal 5º livello: Oscurità, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-alto-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Elfo alto",
+    "sintesi": "Conosci il trucchetto Prestidigitazione; dopo un riposo lungo puoi sostituirlo con un altro trucchetto del mago."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-alto-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Elfo alto",
+    "sintesi": "Dal 3º livello: Individuazione del magico, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-alto-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Elfo alto",
+    "sintesi": "Dal 5º livello: Passo velato, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-dei-boschi-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Elfo dei boschi",
+    "sintesi": "Velocità 10,5 m; conosci il trucchetto Artificio druidico."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-dei-boschi-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Elfo dei boschi",
+    "sintesi": "Dal 3º livello: Passo veloce, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "elfo-dnd-2024-lignaggio-elfo-dei-boschi-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Elfo dei boschi",
+    "sintesi": "Dal 5º livello: Passare senza tracce, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "gnomo-dnd-2024-tratto-astuzia-gnomesca-dnd-2024": {
+    "nome": "Astuzia gnomesca",
+    "sintesi": "Hai vantaggio ai TS su Intelligenza, Saggezza e Carisma."
+  },
+  "gnomo-dnd-2024-tratto-lignaggio-gnomesco-dnd-2024": {
+    "nome": "Lignaggio gnomesco",
+    "sintesi": "Scegli un lignaggio (gnomo delle foreste o delle rocce) e la caratteristica da incantatore dei suoi incantesimi: Intelligenza, Saggezza o Carisma."
+  },
+  "gnomo-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 18 m."
+  },
+  "gnomo-dnd-2024-lignaggio-gnomo-delle-foreste-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Gnomo delle foreste",
+    "sintesi": "Conosci il trucchetto Illusione minore. Parlare con gli animali è sempre preparato: lo lanci senza slot tante volte quanto il bonus di competenza (tornano con un riposo lungo), o con uno slot."
+  },
+  "gnomo-dnd-2024-lignaggio-gnomo-delle-rocce-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Gnomo delle rocce",
+    "sintesi": "Conosci Riparare e Prestidigitazione. Con 10 minuti di Prestidigitazione crei un piccolo congegno (CA 5, 1 PF) che riproduce un effetto di quel trucchetto con un'azione bonus a contatto; fino a tre insieme, ognuno dura 8 ore."
+  },
+  "goliath-dnd-2024-tratto-costituzione-robusta-dnd-2024": {
+    "nome": "Costituzione robusta",
+    "sintesi": "Vantaggio alle prove per non essere afferrato; capacità di trasporto di una taglia più grande."
+  },
+  "goliath-dnd-2024-tratto-discendenza-gigantica-dnd-2024": {
+    "nome": "Discendenza gigantica",
+    "sintesi": "Scegli un dono dei giganti (gelo, colline, fuoco, pietre, nuvole, tempeste): lo usi tante volte quanto il bonus di competenza, gli usi tornano con un riposo lungo."
+  },
+  "goliath-dnd-2024-tratto-forma-grande-dnd-2024": {
+    "nome": "Forma Grande",
+    "sintesi": "Dal 5º livello, azione bonus: diventi Grande per 10 minuti (se c'è spazio), con vantaggio alle prove di Forza e +3 m di velocità. Una volta, torna con un riposo lungo."
+  },
+  "goliath-dnd-2024-lignaggio-brivido-gelante-gigante-del-gelo-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Brivido gelante (gigante del gelo)",
+    "sintesi": "Quando colpisci e infliggi danni con un tiro per colpire: +1d6 danni da freddo e il bersaglio ha −3 m di velocità fino all'inizio del tuo turno successivo. Usi pari al bonus di competenza."
+  },
+  "goliath-dnd-2024-lignaggio-forza-della-collina-gigante-delle-colline-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Forza della collina (gigante delle colline)",
+    "sintesi": "Quando colpisci e infliggi danni a una creatura Grande o più piccola con un tiro per colpire, puoi farla cadere prona. Usi pari al bonus di competenza."
+  },
+  "goliath-dnd-2024-lignaggio-fuoco-bruciante-gigante-del-fuoco-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Fuoco bruciante (gigante del fuoco)",
+    "sintesi": "Quando colpisci e infliggi danni con un tiro per colpire: +1d10 danni da fuoco. Usi pari al bonus di competenza."
+  },
+  "goliath-dnd-2024-lignaggio-resistenza-della-pietra-gigante-delle-pietre-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Resistenza della pietra (gigante delle pietre)",
+    "sintesi": "Reazione quando subisci danni: riducili di 1d12 + Costituzione. Usi pari al bonus di competenza."
+  },
+  "goliath-dnd-2024-lignaggio-salta-nuvole-gigante-delle-nuvole-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Salta-nuvole (gigante delle nuvole)",
+    "sintesi": "Azione bonus: ti teletrasporti fino a 9 m in uno spazio libero che vedi. Usi pari al bonus di competenza."
+  },
+  "goliath-dnd-2024-lignaggio-tuono-tempestoso-gigante-delle-tempeste-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Tuono tempestoso (gigante delle tempeste)",
+    "sintesi": "Reazione quando una creatura entro 18 m ti infligge danni: le infliggi 1d8 danni da tuono. Usi pari al bonus di competenza."
+  },
+  "halfling-dnd-2024-tratto-agilita-halfling-dnd-2024": {
+    "nome": "Agilità halfling",
+    "sintesi": "Attraversi lo spazio delle creature più grandi di te, senza fermartici."
+  },
+  "halfling-dnd-2024-tratto-coraggioso-dnd-2024": {
+    "nome": "Coraggioso",
+    "sintesi": "Hai vantaggio ai TS per evitare o terminare la condizione spaventato."
+  },
+  "halfling-dnd-2024-tratto-fortuna-dnd-2024": {
+    "nome": "Fortuna",
+    "sintesi": "Quando ottieni 1 su una prova con d20, ritiri il dado e tieni il nuovo risultato."
+  },
+  "halfling-dnd-2024-tratto-furtivita-innata-dnd-2024": {
+    "nome": "Furtività innata",
+    "sintesi": "Puoi Nasconderti anche dietro una sola creatura, se è più grande di te di almeno una taglia."
+  },
+  "nano-dnd-2024-tratto-esperto-minatore-dnd-2024": {
+    "nome": "Esperto minatore",
+    "sintesi": "Azione bonus, su pietra o toccandola: percezione tellurica entro 18 m per 10 minuti. Usi pari al bonus di competenza, tornano con un riposo lungo."
+  },
+  "nano-dnd-2024-tratto-resilienza-nanica-dnd-2024": {
+    "nome": "Resilienza nanica",
+    "sintesi": "Resistenza ai danni da veleno e vantaggio ai TS per evitare o terminare la condizione avvelenato."
+  },
+  "nano-dnd-2024-tratto-robustezza-nanica-dnd-2024": {
+    "nome": "Robustezza nanica",
+    "sintesi": "+1 punto ferita massimo per ogni livello (già nel totale)."
+  },
+  "nano-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 36 m."
+  },
+  "orco-dnd-2024-tratto-resistenza-implacabile-dnd-2024": {
+    "nome": "Resistenza implacabile",
+    "sintesi": "Quando scendi a 0 PF senza morire sul colpo, puoi restare a 1 PF. Una volta, torna con un riposo lungo."
+  },
+  "orco-dnd-2024-tratto-scarica-di-adrenalina-dnd-2024": {
+    "nome": "Scarica di adrenalina",
+    "sintesi": "Azione bonus: Scatto e PF temporanei pari al bonus di competenza. Usi pari al bonus di competenza, tornano con un riposo breve o lungo."
+  },
+  "orco-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 36 m."
+  },
+  "tiefling-dnd-2024-tratto-presenza-ultraterrena-dnd-2024": {
+    "nome": "Presenza ultraterrena",
+    "sintesi": "Conosci il trucchetto Taumaturgia (con la caratteristica del Retaggio immondo). Al 3º e al 5º livello un incantesimo del retaggio, sempre preparato e lanciabile una volta senza slot per riposo lungo. Caratteristica da incantatore: Intelligenza, Saggezza o Carisma."
+  },
+  "tiefling-dnd-2024-tratto-retaggio-immondo-dnd-2024": {
+    "nome": "Retaggio immondo",
+    "sintesi": "Scegli un retaggio (abissale, ctonio, infernale): ne ottieni il beneficio di 1º livello e gli incantesimi del 3º e del 5º."
+  },
+  "tiefling-dnd-2024-tratto-scurovisione-dnd-2024": {
+    "nome": "Scurovisione",
+    "sintesi": "Vedi al buio fino a 18 m."
+  },
+  "tiefling-dnd-2024-lignaggio-abissale-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Abissale",
+    "sintesi": "Resistenza ai danni da veleno; conosci il trucchetto Spruzzo velenoso."
+  },
+  "tiefling-dnd-2024-lignaggio-abissale-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Abissale",
+    "sintesi": "Dal 3º livello: Raggio di infermità, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "tiefling-dnd-2024-lignaggio-abissale-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Abissale",
+    "sintesi": "Dal 5º livello: Blocca persone, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "tiefling-dnd-2024-lignaggio-ctonio-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Ctonio",
+    "sintesi": "Resistenza ai danni necrotici; conosci il trucchetto Tocco gelido."
+  },
+  "tiefling-dnd-2024-lignaggio-ctonio-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Ctonio",
+    "sintesi": "Dal 3º livello: Vita falsata, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "tiefling-dnd-2024-lignaggio-ctonio-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Ctonio",
+    "sintesi": "Dal 5º livello: Raggio di affaticamento, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "tiefling-dnd-2024-lignaggio-infernale-dnd-2024-tratto-1-dnd-2024": {
+    "nome": "Infernale",
+    "sintesi": "Resistenza ai danni da fuoco; conosci il trucchetto Dardo di fuoco."
+  },
+  "tiefling-dnd-2024-lignaggio-infernale-dnd-2024-tratto-3-dnd-2024": {
+    "nome": "Infernale",
+    "sintesi": "Dal 3º livello: Intimorire infernale, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "tiefling-dnd-2024-lignaggio-infernale-dnd-2024-tratto-5-dnd-2024": {
+    "nome": "Infernale",
+    "sintesi": "Dal 5º livello: Oscurità, sempre preparato; una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "umano-dnd-2024-tratto-intraprendente-dnd-2024": {
+    "nome": "Intraprendente",
+    "sintesi": "Ottieni Ispirazione eroica ogni volta che completi un riposo lungo."
+  },
+  "umano-dnd-2024-tratto-pluriabilita-dnd-2024": {
+    "nome": "Pluriabilità",
+    "sintesi": "Competenza in un'abilità a scelta."
+  },
+  "umano-dnd-2024-tratto-versatile-dnd-2024": {
+    "nome": "Versatile",
+    "sintesi": "Un talento Origini a scelta (consigliato: Abile)."
+  },
+  "abile-dnd-2024-tratto-abile-dnd-2024": {
+    "nome": "Abile",
+    "sintesi": "Competenza in tre abilità o strumenti a scelta, in qualsiasi combinazione."
+  },
+  "aggressore-selvaggio-dnd-2024-tratto-aggressore-selvaggio-dnd-2024": {
+    "nome": "Aggressore selvaggio",
+    "sintesi": "Una volta per turno, quando colpisci con un'arma, tiri due volte i dadi di danno dell'arma e tieni il risultato migliore."
+  },
+  "allerta-dnd-2024-tratto-competenza-in-iniziativa-dnd-2024": {
+    "nome": "Competenza in iniziativa",
+    "sintesi": "Aggiungi il bonus di competenza ai tiri di iniziativa (già nel valore)."
+  },
+  "allerta-dnd-2024-tratto-scambio-di-iniziativa-dnd-2024": {
+    "nome": "Scambio di iniziativa",
+    "sintesi": "Subito dopo aver tirato l'iniziativa puoi scambiare il tuo risultato con quello di un alleato consenziente, se nessuno dei due è incapacitato."
+  },
+  "aumento-dei-punteggi-di-caratteristica-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "+2 a una caratteristica, oppure +1 a due, senza superare 20."
+  },
+  "combattere-con-armi-possenti-dnd-2024-tratto-combattere-con-armi-possenti-dnd-2024": {
+    "nome": "Combattere con armi possenti",
+    "sintesi": "Con un'arma da mischia a due mani o versatile impugnata a due mani, ogni 1 o 2 sui dadi di danno conta come 3."
+  },
+  "combattere-con-due-armi-dnd-2024-tratto-combattere-con-due-armi-dnd-2024": {
+    "nome": "Combattere con due armi",
+    "sintesi": "Nell'attacco extra di un'arma leggera aggiungi il modificatore di caratteristica ai danni."
+  },
+  "difesa-dnd-2024-tratto-difesa-dnd-2024": {
+    "nome": "Difesa",
+    "sintesi": "+1 alla CA mentre indossi un'armatura leggera, media o pesante."
+  },
+  "dono-del-fato-dnd-2024-tratto-fato-migliorato-dnd-2024": {
+    "nome": "Fato migliorato",
+    "sintesi": "Quando tu o una creatura entro 18 m superate o fallite una prova con d20, tiri 2d4 e li aggiungi o li togli al risultato. Torna quando tiri l'iniziativa o con un riposo breve o lungo."
+  },
+  "dono-del-fato-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Una caratteristica a scelta aumenta di 1, fino a 30."
+  },
+  "dono-del-richiamo-degli-incantesimi-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Intelligenza, Saggezza o Carisma aumenta di 1, fino a 30."
+  },
+  "dono-del-richiamo-degli-incantesimi-dnd-2024-tratto-lancio-libero-dnd-2024": {
+    "nome": "Lancio libero",
+    "sintesi": "Quando lanci un incantesimo con uno slot dal 1º al 4º livello tiri 1d4: se esce il livello dello slot, lo slot non si consuma."
+  },
+  "dono-del-viaggio-dimensionale-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Una caratteristica a scelta aumenta di 1, fino a 30."
+  },
+  "dono-del-viaggio-dimensionale-dnd-2024-tratto-passi-fulminei-dnd-2024": {
+    "nome": "Passi fulminei",
+    "sintesi": "Subito dopo un'azione di Attacco o di Magia puoi teletrasportarti fino a 9 m in uno spazio libero che vedi."
+  },
+  "dono-della-vista-pura-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Una caratteristica a scelta aumenta di 1, fino a 30."
+  },
+  "dono-della-vista-pura-dnd-2024-tratto-vista-pura-dnd-2024": {
+    "nome": "Vista pura",
+    "sintesi": "Vista pura entro 18 m."
+  },
+  "dono-delle-abilita-di-combattimento-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Una caratteristica a scelta aumenta di 1, fino a 30."
+  },
+  "dono-delle-abilita-di-combattimento-dnd-2024-tratto-mira-impareggiabile-dnd-2024": {
+    "nome": "Mira impareggiabile",
+    "sintesi": "Quando manchi con un tiro per colpire, puoi invece colpire. Torna all'inizio del tuo turno successivo."
+  },
+  "dono-dello-spirito-notturno-dnd-2024-tratto-forma-dombra-dnd-2024": {
+    "nome": "Forma d'ombra",
+    "sintesi": "In oscurità o luce fioca hai resistenza a tutti i danni tranne psichici e radiosi."
+  },
+  "dono-dello-spirito-notturno-dnd-2024-tratto-fusione-con-le-ombre-dnd-2024": {
+    "nome": "Fusione con le ombre",
+    "sintesi": "In oscurità o luce fioca, azione bonus: diventi invisibile finché non fai un'azione, un'azione bonus o una reazione."
+  },
+  "dono-dello-spirito-notturno-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Una caratteristica a scelta aumenta di 1, fino a 30."
+  },
+  "dono-delloffensiva-irresistibile-dnd-2024-tratto-colpo-soverchiante-dnd-2024": {
+    "nome": "Colpo soverchiante",
+    "sintesi": "Quando ottieni 20 sul d20 di un tiro per colpire, infliggi danni in più pari al punteggio della caratteristica aumentata da questo dono, dello stesso tipo dell'attacco."
+  },
+  "dono-delloffensiva-irresistibile-dnd-2024-tratto-ignora-difese-dnd-2024": {
+    "nome": "Ignora difese",
+    "sintesi": "I tuoi danni contundenti, perforanti e taglienti ignorano la resistenza."
+  },
+  "dono-delloffensiva-irresistibile-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Forza o Destrezza aumenta di 1, fino a 30."
+  },
+  "iniziato-alla-magia-dnd-2024-tratto-cambio-incantesimo-dnd-2024": {
+    "nome": "Cambio incantesimo",
+    "sintesi": "Quando sali di livello puoi sostituire un incantesimo di questo talento con un altro dello stesso livello e della stessa lista."
+  },
+  "iniziato-alla-magia-dnd-2024-tratto-due-trucchetti-dnd-2024": {
+    "nome": "Due trucchetti",
+    "sintesi": "Due trucchetti dalla lista del chierico, del druido o del mago (una sola lista). Caratteristica da incantatore del talento: Intelligenza, Saggezza o Carisma."
+  },
+  "iniziato-alla-magia-dnd-2024-tratto-incantesimo-di-1o-livello-dnd-2024": {
+    "nome": "Incantesimo di 1º livello",
+    "sintesi": "Un incantesimo di 1º livello della stessa lista, sempre preparato: una volta senza slot (torna con un riposo lungo), o con uno slot."
+  },
+  "lottatore-dnd-2024-tratto-attacco-con-vantaggio-dnd-2024": {
+    "nome": "Attacco con vantaggio",
+    "sintesi": "Vantaggio ai tiri per colpire contro le creature che hai afferrato."
+  },
+  "lottatore-dnd-2024-tratto-colpisci-e-afferra-dnd-2024": {
+    "nome": "Colpisci e afferra",
+    "sintesi": "Una volta per turno, quando colpisci senz'armi durante l'azione di Attacco, infliggi i danni e afferri insieme."
+  },
+  "lottatore-dnd-2024-tratto-incremento-dei-punteggi-di-caratteristica-dnd-2024": {
+    "nome": "Incremento dei punteggi di caratteristica",
+    "sintesi": "Forza o Destrezza aumenta di 1, fino a 20."
+  },
+  "lottatore-dnd-2024-tratto-lottatore-rapido-dnd-2024": {
+    "nome": "Lottatore rapido",
+    "sintesi": "Spostare una creatura afferrata della tua taglia o più piccola non ti costa movimento in più."
+  },
+  "tiro-dnd-2024-tratto-tiro-dnd-2024": {
+    "nome": "Tiro",
+    "sintesi": "+2 ai tiri per colpire con le armi a distanza."
+  },
+  "warlock-dnd-2024-tratto-magia-del-patto-1-dnd-2024": {
+    "nome": "Magia del patto",
+    "sintesi": "Lanci incantesimi da warlock con il Carisma (focus arcano). Gli slot del patto sono tutti dello stesso livello (quello della tabella) e tornano con un riposo breve o lungo; ogni incantesimo si lancia a quel livello. Prepari quanti incantesimi dice la tabella; a ogni livello da warlock puoi cambiarne uno e un trucchetto."
+  },
+  "warlock-dnd-2024-tratto-suppliche-occulte-1-dnd-2024": {
+    "nome": "Suppliche occulte",
+    "sintesi": "Conosci le suppliche occulte della tabella (doti magiche permanenti, come Deflagrazione agonizzante o un Patto); quelle con prerequisiti richiedono di averli. A ogni livello da warlock puoi sostituirne una."
+  },
+  "warlock-dnd-2024-tratto-scaltrezza-magica-2-dnd-2024": {
+    "nome": "Scaltrezza magica",
+    "sintesi": "Con un rito di 1 minuto recuperi slot del patto spesi, fino a metà del massimo (per eccesso). Una volta, torna con un riposo lungo."
+  },
+  "warlock-dnd-2024-tratto-sottoclasse-del-warlock-3-dnd-2024": {
+    "nome": "Sottoclasse del warlock",
+    "sintesi": "Scegli il tuo patrono (sottoclasse): ne ottieni i privilegi ai livelli da warlock che indica."
+  },
+  "warlock-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "warlock-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "warlock-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "warlock-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "warlock-dnd-2024-tratto-contatta-patrono-9-dnd-2024": {
+    "nome": "Contatta patrono",
+    "sintesi": "Contattare altri piani è sempre preparato; una volta per riposo lungo lo lanci senza slot per contattare il patrono, superando in automatico il tiro salvezza."
+  },
+  "warlock-dnd-2024-tratto-arcanum-mistico-11-dnd-2024": {
+    "nome": "Arcanum mistico",
+    "sintesi": "Un incantesimo da warlock di 6º livello (poi di 7º al 13º, 8º al 15º, 9º al 17º) che lanci una volta senza slot; ogni arcanum torna con un riposo lungo. A ogni livello da warlock puoi cambiarne uno con un altro dello stesso livello."
+  },
+  "warlock-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del fato)."
+  },
+  "warlock-dnd-2024-tratto-maestro-dellocculto-20-dnd-2024": {
+    "nome": "Maestro dell'occulto",
+    "sintesi": "Scaltrezza magica ti fa recuperare tutti gli slot del patto spesi."
+  },
+  "patrono-immondo-dnd-2024-tratto-incantesimi-immondi-3-dnd-2024": {
+    "nome": "Incantesimi immondi",
+    "sintesi": "Sempre preparati, dal livello da warlock indicato: 3º Comando, Mani brucianti, Raggio rovente, Suggestione; 5º Nube maleodorante, Palla di fuoco; 7º Muro di fuoco, Scudo di fuoco; 9º Costrizione, Piaga degli insetti."
+  },
+  "patrono-immondo-dnd-2024-tratto-benedizione-delloscuro-3-dnd-2024": {
+    "nome": "Benedizione dell'oscuro",
+    "sintesi": "Quando porti un nemico a 0 PF, o lo fa qualcun altro entro 3 m da te, ottieni PF temporanei pari a Carisma + livello da warlock (minimo 1)."
+  },
+  "patrono-immondo-dnd-2024-tratto-fortuna-delloscuro-6-dnd-2024": {
+    "nome": "Fortuna dell'Oscuro",
+    "sintesi": "Dopo aver visto il tiro di una prova di caratteristica o di un TS (prima dell'esito), aggiungi 1d10. Usi pari al modificatore di Carisma (minimo 1), uno per tiro; tornano con un riposo lungo."
+  },
+  "patrono-immondo-dnd-2024-tratto-resilienza-immonda-10-dnd-2024": {
+    "nome": "Resilienza immonda",
+    "sintesi": "Dopo ogni riposo breve o lungo scegli un tipo di danno (non forza): hai resistenza a quel tipo finché non ne scegli un altro."
+  },
+  "patrono-immondo-dnd-2024-tratto-scagliare-allinferno-14-dnd-2024": {
+    "nome": "Scagliare all'Inferno",
+    "sintesi": "Una volta per turno, quando colpisci una creatura con un tiro per colpire: TS su Carisma contro la tua CD o sparisce nei Piani Inferiori fino alla fine del tuo turno successivo; se non è un immondo subisce 8d10 danni psichici ed è incapacitato. Una volta per riposo lungo, o di nuovo spendendo uno slot del patto."
+  },
+  "barbaro-dnd-2024-tratto-difesa-senza-armatura-1-dnd-2024": {
+    "nome": "Difesa senza armatura",
+    "sintesi": "Senza armatura, la tua CA è 10 + Destrezza + Costituzione; puoi usare lo scudo."
+  },
+  "barbaro-dnd-2024-tratto-ira-1-dnd-2024": {
+    "nome": "Ira",
+    "sintesi": "Azione bonus, senza armatura pesante; usi della colonna Ire (uno torna con un riposo breve, tutti con un riposo lungo). In ira: resistenza ai danni contundenti, perforanti e taglienti; + Danni dell'ira agli attacchi con armi o senz'armi che usano la Forza; vantaggio alle prove e ai TS su Forza; niente incantesimi né concentrazione. Dura fino alla fine del tuo turno successivo e si prolunga attaccando un nemico, costringendolo a un TS o con un'azione bonus (massimo 10 minuti); finisce con un'armatura pesante o se sei incapacitato."
+  },
+  "barbaro-dnd-2024-tratto-padronanza-darmi-1-dnd-2024": {
+    "nome": "Padronanza d'armi",
+    "sintesi": "Usi la proprietà di padronanza di due tipi di armi da mischia semplici o da guerra (di più ai livelli della tabella); dopo un riposo lungo puoi cambiarne uno."
+  },
+  "barbaro-dnd-2024-tratto-attacco-irruento-2-dnd-2024": {
+    "nome": "Attacco irruento",
+    "sintesi": "Al primo tiro per colpire del tuo turno puoi attaccare in modo irruento: fino all'inizio del tuo turno successivo hai vantaggio ai tiri per colpire con la Forza, ma anche gli attacchi contro di te hanno vantaggio."
+  },
+  "barbaro-dnd-2024-tratto-percezione-del-pericolo-2-dnd-2024": {
+    "nome": "Percezione del pericolo",
+    "sintesi": "Vantaggio ai TS su Destrezza, se non sei incapacitato."
+  },
+  "barbaro-dnd-2024-tratto-conoscenza-primordiale-3-dnd-2024": {
+    "nome": "Conoscenza primordiale",
+    "sintesi": "Competenza in un'altra abilità del barbaro. In ira, le prove di Acrobazia, Furtività, Intimidire, Percezione e Sopravvivenza le puoi fare con la Forza."
+  },
+  "barbaro-dnd-2024-tratto-sottoclasse-del-barbaro-3-dnd-2024": {
+    "nome": "Sottoclasse del barbaro",
+    "sintesi": "Scegli il tuo cammino (sottoclasse): ne ottieni i privilegi ai livelli da barbaro che indica."
+  },
+  "barbaro-dnd-2024-tratto-attacco-extra-5-dnd-2024": {
+    "nome": "Attacco extra",
+    "sintesi": "Con l'azione di Attacco attacchi due volte invece di una."
+  },
+  "barbaro-dnd-2024-tratto-movimento-veloce-5-dnd-2024": {
+    "nome": "Movimento veloce",
+    "sintesi": "+3 m alla velocità, se non indossi un'armatura pesante."
+  },
+  "barbaro-dnd-2024-tratto-balzo-istintivo-7-dnd-2024": {
+    "nome": "Balzo istintivo",
+    "sintesi": "Quando entri in ira, con la stessa azione bonus ti muovi fino a metà della tua velocità."
+  },
+  "barbaro-dnd-2024-tratto-istinto-ferino-7-dnd-2024": {
+    "nome": "Istinto ferino",
+    "sintesi": "Vantaggio ai tiri per l'iniziativa."
+  },
+  "barbaro-dnd-2024-tratto-colpo-brutale-9-dnd-2024": {
+    "nome": "Colpo brutale",
+    "sintesi": "Con Attacco irruento puoi rinunciare al vantaggio su un tiro per colpire con la Forza (senza svantaggio): se colpisci fai 1d10 danni in più dello stesso tipo e scegli un effetto. Colpo violento: il bersaglio è spinto di 4,5 m e tu puoi seguirlo per metà della velocità senza provocare attacchi di opportunità. Colpo spaccaossa: −4,5 m alla sua velocità fino all'inizio del tuo turno successivo."
+  },
+  "barbaro-dnd-2024-tratto-ira-implacabile-11-dnd-2024": {
+    "nome": "Ira implacabile",
+    "sintesi": "Se scendi a 0 PF in ira (e non muori sul colpo), TS su Costituzione CD 10: se lo superi torni a PF pari al doppio del livello da barbaro. La CD sale di 5 a ogni uso e torna a 10 con un riposo breve o lungo."
+  },
+  "barbaro-dnd-2024-tratto-colpo-brutale-migliorato-13-dnd-2024": {
+    "nome": "Colpo brutale migliorato",
+    "sintesi": "Due effetti nuovi per Colpo brutale. Colpo sbalorditivo: svantaggio al suo prossimo TS e niente attacchi di opportunità fino all'inizio del tuo turno successivo. Colpo di scissione: il prossimo attacco di un'altra creatura contro di lui, prima del tuo turno successivo, ha +5."
+  },
+  "barbaro-dnd-2024-tratto-ira-persistente-15-dnd-2024": {
+    "nome": "Ira persistente",
+    "sintesi": "Quando tiri l'iniziativa puoi recuperare tutti gli usi di Ira (una volta per riposo lungo). L'ira dura 10 minuti senza doverla prolungare; finisce se perdi i sensi o indossi un'armatura pesante."
+  },
+  "barbaro-dnd-2024-tratto-colpo-brutale-migliorato-17-dnd-2024": {
+    "nome": "Colpo brutale migliorato",
+    "sintesi": "Colpo brutale fa 2d10 danni in più e applica due effetti diversi."
+  },
+  "barbaro-dnd-2024-tratto-potenza-indomabile-18-dnd-2024": {
+    "nome": "Potenza indomabile",
+    "sintesi": "Se una prova o un TS su Forza dà meno del tuo punteggio di Forza, usi il punteggio."
+  },
+  "barbaro-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono dell'offensiva irresistibile)."
+  },
+  "barbaro-dnd-2024-tratto-campione-primordiale-20-dnd-2024": {
+    "nome": "Campione primordiale",
+    "sintesi": "+4 a Forza e Costituzione (massimo 25)."
+  },
+  "barbaro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "barbaro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "barbaro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "barbaro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "cammino-del-berserker-dnd-2024-tratto-frenesia-3-dnd-2024": {
+    "nome": "Frenesia",
+    "sintesi": "In ira, se usi Attacco irruento, il primo bersaglio che colpisci nel turno con un attacco di Forza subisce in più tanti d6 quanto il tuo bonus Danni dell'ira (stesso tipo dell'arma o del colpo)."
+  },
+  "cammino-del-berserker-dnd-2024-tratto-ira-incontenibile-6-dnd-2024": {
+    "nome": "Ira incontenibile",
+    "sintesi": "In ira non puoi essere affascinato né spaventato; entrando in ira queste condizioni finiscono."
+  },
+  "cammino-del-berserker-dnd-2024-tratto-ritorsione-10-dnd-2024": {
+    "nome": "Ritorsione",
+    "sintesi": "Reazione: quando una creatura entro 1,5 m ti infligge danni, le fai un attacco in mischia con un'arma o un colpo senz'armi."
+  },
+  "cammino-del-berserker-dnd-2024-tratto-presenza-intimidatoria-14-dnd-2024": {
+    "nome": "Presenza intimidatoria",
+    "sintesi": "Azione bonus: le creature che scegli entro 9 m fanno un TS su Saggezza (CD 8 + Forza + competenza); chi lo fallisce è spaventato per 1 minuto e ripete il TS alla fine di ogni suo turno. Una volta per riposo lungo, o spendendo un uso di Ira."
+  },
+  "bardo-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da bardo con il Carisma (focus: strumento musicale). Trucchetti e incantesimi preparati come dice la tabella, dei livelli di cui hai slot; gli slot tornano con un riposo lungo. A ogni livello da bardo puoi cambiare un trucchetto e un incantesimo preparato."
+  },
+  "bardo-dnd-2024-tratto-ispirazione-bardica-1-dnd-2024": {
+    "nome": "Ispirazione bardica",
+    "sintesi": "Azione bonus: una creatura entro 18 m che ti vede o ti sente riceve un dado bardico (d6, poi d8 al 5º, d10 al 10º, d12 al 15º). Entro un'ora, quando fallisce una prova con d20, lo tira e lo aggiunge. Tanti usi quanto il tuo modificatore di Carisma (minimo 1), tornano con un riposo lungo."
+  },
+  "bardo-dnd-2024-tratto-factotum-2-dnd-2024": {
+    "nome": "Factotum",
+    "sintesi": "Alle prove di abilità in cui non hai competenza aggiungi metà del bonus di competenza (per difetto)."
+  },
+  "bardo-dnd-2024-tratto-maestria-2-dnd-2024": {
+    "nome": "Maestria",
+    "sintesi": "Maestria in due abilità in cui hai competenza (consigliate Intrattenere e Persuasione); al 9º livello in altre due."
+  },
+  "bardo-dnd-2024-tratto-sottoclasse-del-bardo-3-dnd-2024": {
+    "nome": "Sottoclasse del bardo",
+    "sintesi": "Scegli il tuo collegio (sottoclasse): ne ottieni i privilegi ai livelli da bardo che indica."
+  },
+  "bardo-dnd-2024-tratto-fonte-di-ispirazione-5-dnd-2024": {
+    "nome": "Fonte di ispirazione",
+    "sintesi": "Gli usi di Ispirazione bardica tornano anche con un riposo breve. Puoi spendere uno slot (nessuna azione) per recuperarne uno."
+  },
+  "bardo-dnd-2024-tratto-controfascino-7-dnd-2024": {
+    "nome": "Controfascino",
+    "sintesi": "Reazione: quando tu o una creatura entro 9 m fallite un TS contro affascinato o spaventato, il TS si ripete con vantaggio."
+  },
+  "bardo-dnd-2024-tratto-segreti-magici-10-dnd-2024": {
+    "nome": "Segreti magici",
+    "sintesi": "Gli incantesimi che prepari o sostituisci puoi prenderli anche dalle liste del chierico, del druido e del mago; contano come incantesimi da bardo."
+  },
+  "bardo-dnd-2024-tratto-ispirazione-superiore-18-dnd-2024": {
+    "nome": "Ispirazione superiore",
+    "sintesi": "Quando tiri l'iniziativa, se hai meno di due usi di Ispirazione bardica, risali a due."
+  },
+  "bardo-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del richiamo degli incantesimi)."
+  },
+  "bardo-dnd-2024-tratto-parole-della-creazione-20-dnd-2024": {
+    "nome": "Parole della creazione",
+    "sintesi": "Parola del potere guarire e Parola del potere uccidere sono sempre preparati; quando li lanci puoi colpire anche una seconda creatura entro 3 m dalla prima."
+  },
+  "bardo-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "bardo-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "bardo-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "bardo-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "collegio-della-sapienza-dnd-2024-tratto-competenze-bonus-3-dnd-2024": {
+    "nome": "Competenze bonus",
+    "sintesi": "Competenza in tre abilità a scelta."
+  },
+  "collegio-della-sapienza-dnd-2024-tratto-parole-taglienti-3-dnd-2024": {
+    "nome": "Parole taglienti",
+    "sintesi": "Reazione, 1 uso di Ispirazione bardica: quando una creatura che vedi entro 18 m tira i danni, o supera una prova o un tiro per colpire, tiri il dado bardico e lo sottrai al suo risultato."
+  },
+  "collegio-della-sapienza-dnd-2024-tratto-scoperte-magiche-6-dnd-2024": {
+    "nome": "Scoperte magiche",
+    "sintesi": "Due incantesimi dalle liste del chierico, del druido o del mago (trucchetti o di livelli di cui hai slot), sempre preparati; a ogni livello da bardo puoi cambiarne uno."
+  },
+  "collegio-della-sapienza-dnd-2024-tratto-abilita-impareggiabile-14-dnd-2024": {
+    "nome": "Abilità impareggiabile",
+    "sintesi": "Quando fallisci una prova o un tiro per colpire, puoi spendere un uso di Ispirazione bardica e aggiungere il dado al d20; se fallisci comunque, l'uso non si spende."
+  },
+  "chierico-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da chierico con la Saggezza (focus: simbolo sacro). Trucchetti e incantesimi preparati come dice la tabella, dei livelli di cui hai slot; dopo un riposo lungo puoi cambiare gli incantesimi preparati. Gli slot tornano con un riposo lungo; gli incantesimi sempre preparati non contano."
+  },
+  "chierico-dnd-2024-tratto-ordine-divino-1-dnd-2024": {
+    "nome": "Ordine divino",
+    "sintesi": "Scegli un ruolo. Protettore: competenza con armi da guerra e armature pesanti. Taumaturgo: un trucchetto da chierico in più e un bonus pari alla Saggezza (minimo +1) alle prove di Intelligenza (Arcano o Religione)."
+  },
+  "chierico-dnd-2024-tratto-incanalare-divinita-2-dnd-2024": {
+    "nome": "Incanalare divinità",
+    "sintesi": "Usi della tabella (2, poi 3 al 6º e 4 al 18º): uno torna con un riposo breve, tutti con un riposo lungo; le CD sono quelle dei tuoi incantesimi. Scintilla divina (azione di Magia, 9 m): 1d8 + Saggezza (2d8 al 7º, 3d8 al 13º, 4d8 al 18º) di cura, oppure di danni necrotici o radiosi con TS su Costituzione (metà se lo supera). Scacciare non morti (azione di Magia): i non morti che scegli entro 9 m fanno un TS su Saggezza; chi lo fallisce è spaventato e incapacitato per 1 minuto, o finché subisce danni, e si allontana da te."
+  },
+  "chierico-dnd-2024-tratto-sottoclasse-del-chierico-3-dnd-2024": {
+    "nome": "Sottoclasse del chierico",
+    "sintesi": "Scegli il tuo dominio (sottoclasse): ne ottieni i privilegi ai livelli da chierico che indica."
+  },
+  "chierico-dnd-2024-tratto-bruciare-i-non-morti-5-dnd-2024": {
+    "nome": "Bruciare i non morti",
+    "sintesi": "Quando usi Scacciare non morti, chi fallisce il TS subisce anche tanti d8 danni radiosi quanto la tua Saggezza (minimo 1d8); l'effetto non si interrompe."
+  },
+  "chierico-dnd-2024-tratto-colpi-benedetti-7-dnd-2024": {
+    "nome": "Colpi benedetti",
+    "sintesi": "Scegli un'opzione. Colpo divino: una volta per turno, quando colpisci con un'arma, 1d8 danni necrotici o radiosi in più. Incantesimi potenti: aggiungi la Saggezza ai danni dei trucchetti da chierico."
+  },
+  "chierico-dnd-2024-tratto-intervento-divino-10-dnd-2024": {
+    "nome": "Intervento divino",
+    "sintesi": "Azione di Magia: lanci un incantesimo da chierico fino al 5º livello (non a reazione) senza slot né componenti materiali. Una volta per riposo lungo."
+  },
+  "chierico-dnd-2024-tratto-colpi-benedetti-migliorati-14-dnd-2024": {
+    "nome": "Colpi benedetti migliorati",
+    "sintesi": "Colpo divino: 2d8 danni in più. Incantesimi potenti: quando un trucchetto da chierico fa danni, tu o una creatura entro 18 m ottenete PF temporanei pari al doppio della Saggezza."
+  },
+  "chierico-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del fato)."
+  },
+  "chierico-dnd-2024-tratto-intervento-divino-superiore-20-dnd-2024": {
+    "nome": "Intervento divino superiore",
+    "sintesi": "Con Intervento divino puoi lanciare Desiderio; se lo fai, lo riusi solo dopo 2d4 riposi lunghi."
+  },
+  "chierico-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "chierico-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "chierico-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "chierico-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "dominio-della-vita-dnd-2024-tratto-discepolo-della-vita-3-dnd-2024": {
+    "nome": "Discepolo della vita",
+    "sintesi": "Quando un tuo incantesimo lanciato con uno slot cura una creatura, nel turno del lancio recupera in più 2 + il livello dello slot."
+  },
+  "dominio-della-vita-dnd-2024-tratto-incantesimi-del-dominio-della-vita-3-dnd-2024": {
+    "nome": "Incantesimi del Dominio della Vita",
+    "sintesi": "Gli incantesimi della tabella del dominio sono sempre preparati quando raggiungi il loro livello da chierico."
+  },
+  "dominio-della-vita-dnd-2024-tratto-preservare-vita-3-dnd-2024": {
+    "nome": "Preservare vita",
+    "sintesi": "Azione di Magia, 1 uso di Incanalare divinità: dividi 5 × il livello da chierico di PF tra creature sanguinanti entro 9 m (anche te); nessuna supera metà dei suoi PF massimi."
+  },
+  "dominio-della-vita-dnd-2024-tratto-guaritore-benedetto-6-dnd-2024": {
+    "nome": "Guaritore benedetto",
+    "sintesi": "Dopo aver curato con uno slot creature diverse da te, recuperi 2 + il livello dello slot."
+  },
+  "dominio-della-vita-dnd-2024-tratto-guarigione-suprema-17-dnd-2024": {
+    "nome": "Guarigione suprema",
+    "sintesi": "I dadi di cura dei tuoi incantesimi e di Incanalare divinità danno sempre il massimo."
+  },
+  "druido-dnd-2024-tratto-druidico-1-dnd-2024": {
+    "nome": "Druidico",
+    "sintesi": "Conosci il Druidico, la lingua segreta dei druidi, e lasci messaggi nascosti (chi non la conosce li nota con Indagare CD 15, ma non li legge). Parlare con gli animali è sempre preparato."
+  },
+  "druido-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da druido con la Saggezza (focus druidico). Trucchetti e incantesimi preparati come dice la tabella, dei livelli di cui hai slot; dopo un riposo lungo puoi cambiare gli incantesimi preparati. Gli slot tornano con un riposo lungo; gli incantesimi sempre preparati non contano."
+  },
+  "druido-dnd-2024-tratto-ordine-primordiale-1-dnd-2024": {
+    "nome": "Ordine primordiale",
+    "sintesi": "Scegli un ruolo. Mago: un trucchetto da druido in più e un bonus pari alla Saggezza (minimo +1) alle prove di Intelligenza (Arcano o Natura). Custode: competenza con armi da guerra e armature medie."
+  },
+  "druido-dnd-2024-tratto-compagno-selvatico-2-dnd-2024": {
+    "nome": "Compagno selvatico",
+    "sintesi": "Azione di Magia: spendendo uno slot o un uso di Forma selvatica lanci Trova famiglio senza componenti materiali; il famiglio è un folletto e sparisce col tuo riposo lungo."
+  },
+  "druido-dnd-2024-tratto-forma-selvatica-2-dnd-2024": {
+    "nome": "Forma selvatica",
+    "sintesi": "Azione bonus: assumi la forma di una bestia che conosci (4 forme, GS e numero crescono con la tabella; volo dall'8º) per metà del livello da druido in ore; ne esci con un'azione bonus, se sei incapacitato o se muori. Usi della tabella (2, poi 3 al 6º e 4 al 17º): uno torna con un riposo breve, tutti con un riposo lungo. Entrando ottieni PF temporanei pari al livello da druido. Prendi le statistiche della bestia ma tieni PF, Dadi Vita, Intelligenza, Saggezza, Carisma, privilegi, lingue, talenti e competenze; non lanci incantesimi ma la concentrazione resta."
+  },
+  "druido-dnd-2024-tratto-sottoclasse-del-druido-3-dnd-2024": {
+    "nome": "Sottoclasse del druido",
+    "sintesi": "Scegli il tuo circolo (sottoclasse): ne ottieni i privilegi ai livelli da druido che indica."
+  },
+  "druido-dnd-2024-tratto-rinascita-selvatica-5-dnd-2024": {
+    "nome": "Rinascita selvatica",
+    "sintesi": "Una volta per turno, se hai finito gli usi di Forma selvatica, ne recuperi uno spendendo uno slot. Puoi anche spendere un uso di Forma selvatica per uno slot di 1º livello (una volta per riposo lungo)."
+  },
+  "druido-dnd-2024-tratto-furia-elementale-7-dnd-2024": {
+    "nome": "Furia elementale",
+    "sintesi": "Scegli un'opzione. Incantesimi potenti: aggiungi la Saggezza ai danni dei trucchetti da druido. Colpo primordiale: una volta per turno, quando colpisci con un'arma o con un attacco della forma bestiale, 1d8 danni da freddo, fuoco, fulmine o tuono in più."
+  },
+  "druido-dnd-2024-tratto-furia-elementale-migliorata-15-dnd-2024": {
+    "nome": "Furia elementale migliorata",
+    "sintesi": "Incantesimi potenti: i trucchetti da druido con gittata di almeno 3 m arrivano 90 m più lontano. Colpo primordiale: 2d8 danni in più."
+  },
+  "druido-dnd-2024-tratto-incantesimi-bestiali-18-dnd-2024": {
+    "nome": "Incantesimi bestiali",
+    "sintesi": "In Forma selvatica puoi lanciare incantesimi, tranne quelli con componenti materiali di costo indicato o che si consumano."
+  },
+  "druido-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del viaggio dimensionale)."
+  },
+  "druido-dnd-2024-tratto-arcidruido-20-dnd-2024": {
+    "nome": "Arcidruido",
+    "sintesi": "Quando tiri l'iniziativa senza usi di Forma selvatica, ne recuperi uno. Una volta per riposo lungo trasformi usi di Forma selvatica in un solo slot (2 livelli per uso). Invecchi di 1 anno ogni 10."
+  },
+  "druido-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "druido-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "druido-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "druido-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "circolo-della-terra-dnd-2024-tratto-incantesimi-del-circolo-della-terra-3-dnd-2024": {
+    "nome": "Incantesimi del Circolo della Terra",
+    "sintesi": "Dopo un riposo lungo scegli un tipo di terra (arida, polare, temperata o tropicale): gli incantesimi della sua tabella fino al tuo livello da druido sono sempre preparati."
+  },
+  "circolo-della-terra-dnd-2024-tratto-ausilio-dalla-terra-3-dnd-2024": {
+    "nome": "Ausilio dalla terra",
+    "sintesi": "Azione di Magia, 1 uso di Forma selvatica: in una sfera di 3 m entro 18 m le creature che scegli fanno un TS su Costituzione e subiscono 2d6 necrotici (metà se lo superano); una creatura che scegli nell'area recupera 2d6 PF. 3d6 al 10º, 4d6 al 14º."
+  },
+  "circolo-della-terra-dnd-2024-tratto-recupero-naturale-6-dnd-2024": {
+    "nome": "Recupero naturale",
+    "sintesi": "Una volta per riposo lungo lanci senza slot un incantesimo di 1º livello o più degli Incantesimi del Circolo. Dopo un riposo breve, una volta per riposo lungo, recuperi slot spesi per un totale di livelli pari a metà del livello da druido (per eccesso), nessuno oltre il 6º."
+  },
+  "circolo-della-terra-dnd-2024-tratto-interdizione-della-natura-10-dnd-2024": {
+    "nome": "Interdizione della Natura",
+    "sintesi": "Immunità alla condizione avvelenato e resistenza al danno della tua terra: arida fuoco, polare freddo, temperata fulmine, tropicale veleno."
+  },
+  "circolo-della-terra-dnd-2024-tratto-rifugio-della-natura-14-dnd-2024": {
+    "nome": "Rifugio della Natura",
+    "sintesi": "Azione di Magia, 1 uso di Forma selvatica: un cubo di 4,5 m di alberi spettrali entro 36 m per 1 minuto. Dentro, tu e gli alleati avete mezza copertura e gli alleati la resistenza di Interdizione della Natura. Azione bonus: lo sposti di 18 m."
+  },
+  "guerriero-dnd-2024-tratto-padronanza-darmi-1-dnd-2024": {
+    "nome": "Padronanza d'armi",
+    "sintesi": "Usi la proprietà di padronanza di tre tipi di armi semplici o da guerra (di più ai livelli della tabella); dopo un riposo lungo puoi cambiarne uno."
+  },
+  "guerriero-dnd-2024-tratto-recuperare-energie-1-dnd-2024": {
+    "nome": "Recuperare energie",
+    "sintesi": "Azione bonus: recuperi 1d10 + il livello da guerriero PF. Usi della tabella (2, poi 3 al 4º e 4 al 10º): uno torna con un riposo breve, tutti con un riposo lungo."
+  },
+  "guerriero-dnd-2024-tratto-stile-di-combattimento-1-dnd-2024": {
+    "nome": "Stile di combattimento",
+    "sintesi": "Un talento Stile di combattimento (consigliato Difesa); a ogni livello da guerriero puoi cambiarlo."
+  },
+  "guerriero-dnd-2024-tratto-azione-impetuosa-2-dnd-2024": {
+    "nome": "Azione impetuosa",
+    "sintesi": "Nel tuo turno fai un'azione in più (non di Magia). Una volta per riposo breve o lungo; due dal 17º livello, ma una sola per turno."
+  },
+  "guerriero-dnd-2024-tratto-mente-tattica-2-dnd-2024": {
+    "nome": "Mente tattica",
+    "sintesi": "Quando fallisci una prova di caratteristica, spendi un uso di Recuperare energie per aggiungere 1d10; se fallisci comunque, l'uso non si spende."
+  },
+  "guerriero-dnd-2024-tratto-sottoclasse-del-guerriero-3-dnd-2024": {
+    "nome": "Sottoclasse del guerriero",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da guerriero che indica."
+  },
+  "guerriero-dnd-2024-tratto-attacco-extra-5-dnd-2024": {
+    "nome": "Attacco extra",
+    "sintesi": "Con l'azione di Attacco attacchi due volte invece di una."
+  },
+  "guerriero-dnd-2024-tratto-spostamento-tattico-5-dnd-2024": {
+    "nome": "Spostamento tattico",
+    "sintesi": "Quando usi Recuperare energie ti muovi fino a metà della velocità senza provocare attacchi di opportunità."
+  },
+  "guerriero-dnd-2024-tratto-indomabile-9-dnd-2024": {
+    "nome": "Indomabile",
+    "sintesi": "Quando fallisci un TS lo ripeti con un bonus pari al livello da guerriero e tieni il nuovo risultato. Una volta per riposo lungo; due dal 13º, tre dal 17º."
+  },
+  "guerriero-dnd-2024-tratto-signore-delle-tattiche-9-dnd-2024": {
+    "nome": "Signore delle tattiche",
+    "sintesi": "Attaccando con un'arma di cui usi la padronanza, per quell'attacco puoi usare invece spinta, fiaccare o lentezza."
+  },
+  "guerriero-dnd-2024-tratto-due-attacchi-extra-11-dnd-2024": {
+    "nome": "Due attacchi extra",
+    "sintesi": "Con l'azione di Attacco attacchi tre volte invece di una."
+  },
+  "guerriero-dnd-2024-tratto-attacchi-studiati-13-dnd-2024": {
+    "nome": "Attacchi studiati",
+    "sintesi": "Quando manchi una creatura, hai vantaggio al prossimo attacco contro di lei entro la fine del tuo turno successivo."
+  },
+  "guerriero-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono delle abilità di combattimento)."
+  },
+  "guerriero-dnd-2024-tratto-tre-attacchi-extra-20-dnd-2024": {
+    "nome": "Tre attacchi extra",
+    "sintesi": "Con l'azione di Attacco attacchi quattro volte invece di una."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-6-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-14-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "guerriero-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "campione-dnd-2024-tratto-critico-migliorato-3-dnd-2024": {
+    "nome": "Critico migliorato",
+    "sintesi": "I tuoi attacchi con armi e senz'armi fanno critico con 19 o 20."
+  },
+  "campione-dnd-2024-tratto-atleta-straordinario-3-dnd-2024": {
+    "nome": "Atleta straordinario",
+    "sintesi": "Vantaggio all'iniziativa e alle prove di Forza (Atletica). Dopo un colpo critico ti muovi fino a metà della velocità senza provocare attacchi di opportunità."
+  },
+  "campione-dnd-2024-tratto-stile-di-combattimento-aggiuntivo-7-dnd-2024": {
+    "nome": "Stile di combattimento aggiuntivo",
+    "sintesi": "Un altro talento Stile di combattimento."
+  },
+  "campione-dnd-2024-tratto-guerriero-eroico-10-dnd-2024": {
+    "nome": "Guerriero eroico",
+    "sintesi": "In combattimento, se inizi il turno senza Ispirazione eroica, te la dai."
+  },
+  "campione-dnd-2024-tratto-critico-superiore-15-dnd-2024": {
+    "nome": "Critico superiore",
+    "sintesi": "I tuoi attacchi con armi e senz'armi fanno critico con 18–20."
+  },
+  "campione-dnd-2024-tratto-sopravvissuto-18-dnd-2024": {
+    "nome": "Sopravvissuto",
+    "sintesi": "Vantaggio ai TS contro la morte, e 18–20 vale come 20. All'inizio di ogni tuo turno, se sei sanguinante e hai almeno 1 PF, recuperi 5 + Costituzione PF."
+  },
+  "ladro-dnd-2024-tratto-attacco-furtivo-1-dnd-2024": {
+    "nome": "Attacco furtivo",
+    "sintesi": "Una volta per turno, quando colpisci con un'arma accurata o a distanza e hai vantaggio, fai i danni extra della colonna Attacco furtivo (1d6 al 1º, fino a 10d6), dello stesso tipo dell'arma. Il vantaggio non serve se un tuo alleato non incapacitato è entro 1,5 m dal bersaglio e tu non hai svantaggio."
+  },
+  "ladro-dnd-2024-tratto-gergo-ladresco-1-dnd-2024": {
+    "nome": "Gergo ladresco",
+    "sintesi": "Conosci il Gergo ladresco e un'altra lingua a scelta."
+  },
+  "ladro-dnd-2024-tratto-maestria-1-dnd-2024": {
+    "nome": "Maestria",
+    "sintesi": "Maestria in due abilità in cui hai competenza (consigliate Furtività e Rapidità di mano); al 6º livello in altre due."
+  },
+  "ladro-dnd-2024-tratto-padronanza-darmi-1-dnd-2024": {
+    "nome": "Padronanza d'armi",
+    "sintesi": "Usi la proprietà di padronanza di due tipi di armi in cui sei competente (ad esempio pugnali e archi corti); dopo un riposo lungo puoi cambiarli."
+  },
+  "ladro-dnd-2024-tratto-azione-scaltra-2-dnd-2024": {
+    "nome": "Azione scaltra",
+    "sintesi": "Azione bonus: Scatto, Disimpegno o Nascondersi."
+  },
+  "ladro-dnd-2024-tratto-mira-ferma-3-dnd-2024": {
+    "nome": "Mira ferma",
+    "sintesi": "Azione bonus, se non ti sei mosso nel turno: vantaggio al prossimo tiro per colpire del turno; la tua velocità diventa 0 fino alla fine del turno."
+  },
+  "ladro-dnd-2024-tratto-sottoclasse-del-ladro-3-dnd-2024": {
+    "nome": "Sottoclasse del ladro",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da ladro che indica."
+  },
+  "ladro-dnd-2024-tratto-colpo-astuto-5-dnd-2024": {
+    "nome": "Colpo astuto",
+    "sintesi": "Quando fai danni da Attacco furtivo puoi togliere dadi prima di tirarli per un effetto (TS: CD 8 + Destrezza + competenza). Inciampo (1d6): una creatura fino a Grande fa un TS su Destrezza o cade prona. Ritirata (1d6): subito dopo ti muovi di metà velocità senza provocare attacchi di opportunità. Veleno (1d6, serve la dotazione da avvelenatore): TS su Costituzione o è avvelenata per 1 minuto, ripete il TS alla fine di ogni suo turno."
+  },
+  "ladro-dnd-2024-tratto-schivata-prodigiosa-5-dnd-2024": {
+    "nome": "Schivata prodigiosa",
+    "sintesi": "Reazione: quando ti colpisce un attacco di qualcuno che vedi, dimezzi i danni."
+  },
+  "ladro-dnd-2024-tratto-dote-affidabile-7-dnd-2024": {
+    "nome": "Dote affidabile",
+    "sintesi": "Nelle prove di abilità e strumenti in cui hai competenza, un 9 o meno sul d20 vale 10."
+  },
+  "ladro-dnd-2024-tratto-elusione-7-dnd-2024": {
+    "nome": "Elusione",
+    "sintesi": "Con un TS su Destrezza per dimezzare i danni: nessun danno se lo superi, metà se lo fallisci. Non vale se sei incapacitato."
+  },
+  "ladro-dnd-2024-tratto-colpo-astuto-migliorato-11-dnd-2024": {
+    "nome": "Colpo astuto migliorato",
+    "sintesi": "Puoi usare due effetti di Colpo astuto per Attacco furtivo, pagandoli entrambi."
+  },
+  "ladro-dnd-2024-tratto-colpi-infidi-14-dnd-2024": {
+    "nome": "Colpi infidi",
+    "sintesi": "Nuovi effetti di Colpo astuto. Confusione (2d6): TS su Costituzione o nel suo prossimo turno può solo muoversi, oppure fare un'azione o un'azione bonus. Rabbuio (3d6): TS su Destrezza o è accecata fino alla fine del suo turno successivo. Atterramento (6d6): TS su Costituzione o perde i sensi per 1 minuto o finché subisce danni, ripete il TS alla fine di ogni suo turno."
+  },
+  "ladro-dnd-2024-tratto-mente-sfuggente-15-dnd-2024": {
+    "nome": "Mente sfuggente",
+    "sintesi": "Competenza nei TS su Saggezza e Carisma."
+  },
+  "ladro-dnd-2024-tratto-inafferrabile-18-dnd-2024": {
+    "nome": "Inafferrabile",
+    "sintesi": "Nessun attacco contro di te ha vantaggio, se non sei incapacitato."
+  },
+  "ladro-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono dello spirito notturno)."
+  },
+  "ladro-dnd-2024-tratto-colpo-di-fortuna-20-dnd-2024": {
+    "nome": "Colpo di fortuna",
+    "sintesi": "Quando fallisci una prova con d20, il risultato diventa 20. Una volta per riposo breve o lungo."
+  },
+  "ladro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ladro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ladro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-10-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ladro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ladro-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "furfante-dnd-2024-tratto-mani-veloci-3-dnd-2024": {
+    "nome": "Mani veloci",
+    "sintesi": "Azione bonus: una prova di Destrezza (Rapidità di mano) per scassinare, disattivare una trappola o borseggiare, oppure l'azione di Utilizzo o di Magia per usare un oggetto magico."
+  },
+  "furfante-dnd-2024-tratto-lavoro-al-secondo-piano-3-dnd-2024": {
+    "nome": "Lavoro al secondo piano",
+    "sintesi": "Velocità di scalata pari alla velocità; per la distanza dei salti usi la Destrezza invece della Forza."
+  },
+  "furfante-dnd-2024-tratto-furtivita-suprema-9-dnd-2024": {
+    "nome": "Furtività suprema",
+    "sintesi": "Nuovo effetto di Colpo astuto. Attacco nascosto (1d6): se sei invisibile per Nascondersi, l'attacco non ti rivela se finisci il turno dietro tre quarti di copertura o copertura totale."
+  },
+  "furfante-dnd-2024-tratto-usare-oggetto-magico-13-dnd-2024": {
+    "nome": "Usare oggetto magico",
+    "sintesi": "Quando un oggetto magico spende cariche, con 6 su 1d6 non le spende. Usi qualsiasi pergamena con l'Intelligenza (oltre il 1º livello serve una prova di Arcano CD 10 + livello, o la pergamena si sbriciola). Sintonia con quattro oggetti."
+  },
+  "furfante-dnd-2024-tratto-riflessi-da-furfante-17-dnd-2024": {
+    "nome": "Riflessi da furfante",
+    "sintesi": "Nel primo round di ogni combattimento fai due turni: alla tua iniziativa e all'iniziativa − 10."
+  },
+  "mago-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da mago con l'Intelligenza (focus arcano o libro). Il libro degli incantesimi parte con sei incantesimi di 1º livello e a ogni livello da mago ne aggiungi due (di livelli di cui hai slot). Prepari dal libro quanti incantesimi dice la tabella e li cambi dopo un riposo lungo; dopo un riposo lungo cambi anche un trucchetto. Gli slot tornano con un riposo lungo."
+  },
+  "mago-dnd-2024-tratto-adepto-dei-rituali-1-dnd-2024": {
+    "nome": "Adepto dei rituali",
+    "sintesi": "Lanci come rituale gli incantesimi rituali del tuo libro anche se non sono preparati, leggendo il libro."
+  },
+  "mago-dnd-2024-tratto-recupero-arcano-1-dnd-2024": {
+    "nome": "Recupero arcano",
+    "sintesi": "Dopo un riposo breve recuperi slot spesi per un totale di livelli pari a metà del livello da mago (per eccesso), nessuno dal 6º in su. Una volta per riposo lungo."
+  },
+  "mago-dnd-2024-tratto-studioso-2-dnd-2024": {
+    "nome": "Studioso",
+    "sintesi": "Maestria in un'abilità in cui hai competenza tra Arcano, Indagare, Medicina, Natura, Religione e Storia."
+  },
+  "mago-dnd-2024-tratto-sottoclasse-del-mago-3-dnd-2024": {
+    "nome": "Sottoclasse del mago",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da mago che indica."
+  },
+  "mago-dnd-2024-tratto-memorizzare-incantesimi-5-dnd-2024": {
+    "nome": "Memorizzare incantesimi",
+    "sintesi": "Dopo un riposo breve puoi sostituire un incantesimo preparato di 1º livello o più con un altro del libro."
+  },
+  "mago-dnd-2024-tratto-maestria-negli-incantesimi-18-dnd-2024": {
+    "nome": "Maestria negli incantesimi",
+    "sintesi": "Scegli dal libro un incantesimo di 1º e uno di 2º livello con tempo di lancio di un'azione: sempre preparati, al loro livello li lanci senza slot. Dopo un riposo lungo puoi cambiarli."
+  },
+  "mago-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del richiamo degli incantesimi)."
+  },
+  "mago-dnd-2024-tratto-incantesimi-personali-20-dnd-2024": {
+    "nome": "Incantesimi personali",
+    "sintesi": "Due incantesimi di 3º livello del libro sempre preparati; ciascuno lo lanci una volta al 3º livello senza slot, e torna con un riposo breve o lungo."
+  },
+  "mago-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "mago-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "mago-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "mago-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "invocatore-dnd-2024-tratto-invocatore-sapiente-3-dnd-2024": {
+    "nome": "Invocatore sapiente",
+    "sintesi": "Due incantesimi di Invocazione fino al 2º livello gratis nel libro; poi uno gratis a ogni nuovo livello di slot."
+  },
+  "invocatore-dnd-2024-tratto-trucchetto-potente-3-dnd-2024": {
+    "nome": "Trucchetto potente",
+    "sintesi": "Quando un tuo trucchetto di danno manca o il bersaglio supera il TS, fa comunque metà danni (senza gli altri effetti)."
+  },
+  "invocatore-dnd-2024-tratto-plasmare-incantesimi-6-dnd-2024": {
+    "nome": "Plasmare incantesimi",
+    "sintesi": "Con un incantesimo di Invocazione scegli 1 + il suo livello creature che vedi: superano il TS in automatico e non subiscono danni se ne prenderebbero metà."
+  },
+  "invocatore-dnd-2024-tratto-invocazione-potente-10-dnd-2024": {
+    "nome": "Invocazione potente",
+    "sintesi": "Aggiungi l'Intelligenza a un tiro per i danni degli incantesimi di Invocazione."
+  },
+  "invocatore-dnd-2024-tratto-saturazione-magica-14-dnd-2024": {
+    "nome": "Saturazione magica",
+    "sintesi": "Quando un incantesimo con slot dal 1º al 5º fa danni, puoi dargli il massimo dei danni in quel turno. La prima volta è gratis; ogni volta in più prima di un riposo lungo subisci 2d12 necrotici per livello dell'incantesimo (+1d12 a ogni uso), che ignorano resistenze e immunità."
+  },
+  "ranger-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da ranger con la Saggezza (focus druidico). Prepari quanti incantesimi dice la tabella, dei livelli di cui hai slot; dopo un riposo lungo puoi cambiarne uno. Gli slot tornano con un riposo lungo; gli incantesimi sempre preparati non contano."
+  },
+  "ranger-dnd-2024-tratto-nemico-prescelto-1-dnd-2024": {
+    "nome": "Nemico prescelto",
+    "sintesi": "Marchio del cacciatore è sempre preparato e lo lanci senza slot tante volte quante la colonna Nemico prescelto (2, fino a 6); gli usi tornano con un riposo lungo."
+  },
+  "ranger-dnd-2024-tratto-padronanza-darmi-1-dnd-2024": {
+    "nome": "Padronanza d'armi",
+    "sintesi": "Usi la proprietà di padronanza di due tipi di armi in cui sei competente; dopo un riposo lungo puoi cambiarli."
+  },
+  "ranger-dnd-2024-tratto-esploratore-esperto-2-dnd-2024": {
+    "nome": "Esploratore esperto",
+    "sintesi": "Maestria in un'abilità in cui hai competenza; due lingue a scelta."
+  },
+  "ranger-dnd-2024-tratto-stile-di-combattimento-2-dnd-2024": {
+    "nome": "Stile di combattimento",
+    "sintesi": "Un talento Stile di combattimento, oppure Guerriero druidico: due trucchetti da druido (consigliati Guida e Luce splendente) lanciati con la Saggezza; a ogni livello da ranger puoi cambiarne uno."
+  },
+  "ranger-dnd-2024-tratto-sottoclasse-del-ranger-3-dnd-2024": {
+    "nome": "Sottoclasse del ranger",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da ranger che indica."
+  },
+  "ranger-dnd-2024-tratto-attacco-extra-5-dnd-2024": {
+    "nome": "Attacco extra",
+    "sintesi": "Con l'azione di Attacco attacchi due volte invece di una."
+  },
+  "ranger-dnd-2024-tratto-girovago-6-dnd-2024": {
+    "nome": "Girovago",
+    "sintesi": "+3 m alla velocità senza armatura pesante; velocità di scalata e di nuoto pari alla velocità."
+  },
+  "ranger-dnd-2024-tratto-maestria-9-dnd-2024": {
+    "nome": "Maestria",
+    "sintesi": "Maestria in due abilità in cui hai competenza."
+  },
+  "ranger-dnd-2024-tratto-instancabile-10-dnd-2024": {
+    "nome": "Instancabile",
+    "sintesi": "Azione di Magia: 1d8 + Saggezza PF temporanei (minimo 1), tante volte quanto la Saggezza (minimo 1) per riposo lungo. Dopo un riposo breve il tuo indebolimento cala di 1."
+  },
+  "ranger-dnd-2024-tratto-cacciatore-implacabile-13-dnd-2024": {
+    "nome": "Cacciatore implacabile",
+    "sintesi": "I danni non ti fanno perdere la concentrazione su Marchio del cacciatore."
+  },
+  "ranger-dnd-2024-tratto-velo-della-natura-14-dnd-2024": {
+    "nome": "Velo della natura",
+    "sintesi": "Azione bonus: diventi invisibile fino alla fine del tuo turno successivo. Tante volte quanto la Saggezza (minimo 1) per riposo lungo."
+  },
+  "ranger-dnd-2024-tratto-precisione-del-cacciatore-17-dnd-2024": {
+    "nome": "Precisione del cacciatore",
+    "sintesi": "Vantaggio agli attacchi contro la creatura con il tuo Marchio del cacciatore."
+  },
+  "ranger-dnd-2024-tratto-sensi-ferini-18-dnd-2024": {
+    "nome": "Sensi ferini",
+    "sintesi": "Vista cieca entro 9 m."
+  },
+  "ranger-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del viaggio dimensionale)."
+  },
+  "ranger-dnd-2024-tratto-sterminatore-di-nemici-20-dnd-2024": {
+    "nome": "Sterminatore di nemici",
+    "sintesi": "Il danno di Marchio del cacciatore usa il d10 invece del d6."
+  },
+  "ranger-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ranger-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ranger-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "ranger-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "cacciatore-dnd-2024-tratto-sapienza-del-cacciatore-3-dnd-2024": {
+    "nome": "Sapienza del cacciatore",
+    "sintesi": "Sai immunità, resistenze e vulnerabilità della creatura con il tuo Marchio del cacciatore."
+  },
+  "cacciatore-dnd-2024-tratto-preda-del-cacciatore-3-dnd-2024": {
+    "nome": "Preda del cacciatore",
+    "sintesi": "Scegli un'opzione (si cambia dopo un riposo breve o lungo). Devastatore dell'orda: una volta per turno, dopo un attacco con un'arma, ne fai un altro con la stessa arma a una creatura diversa entro 1,5 m dal bersaglio e a portata. Sterminatore di colossi: una volta per turno, colpendo con un'arma una creatura ferita, 1d8 danni in più."
+  },
+  "cacciatore-dnd-2024-tratto-tattiche-difensive-7-dnd-2024": {
+    "nome": "Tattiche difensive",
+    "sintesi": "Scegli un'opzione (si cambia dopo un riposo breve o lungo). Difesa dal multiattacco: chi ti colpisce ha svantaggio agli altri attacchi contro di te nel suo turno. Sfuggire all'orda: gli attacchi di opportunità contro di te hanno svantaggio."
+  },
+  "cacciatore-dnd-2024-tratto-preda-del-cacciatore-superiore-11-dnd-2024": {
+    "nome": "Preda del cacciatore superiore",
+    "sintesi": "Una volta per turno, quando ferisci la creatura con il tuo Marchio del cacciatore, i danni del marchio colpiscono anche una creatura che vedi entro 9 m da lei."
+  },
+  "cacciatore-dnd-2024-tratto-difesa-del-cacciatore-superiore-15-dnd-2024": {
+    "nome": "Difesa del cacciatore superiore",
+    "sintesi": "Reazione: quando subisci danni, resistenza a quel tipo di danno fino alla fine del turno."
+  },
+  "stregone-dnd-2024-tratto-incantesimi-1-dnd-2024": {
+    "nome": "Incantesimi",
+    "sintesi": "Lanci incantesimi da stregone con il Carisma (focus arcano). Trucchetti e incantesimi preparati come dice la tabella, dei livelli di cui hai slot; a ogni livello da stregone puoi cambiare un trucchetto, e dopo un riposo lungo un incantesimo preparato. Gli slot tornano con un riposo lungo."
+  },
+  "stregone-dnd-2024-tratto-stregoneria-innata-1-dnd-2024": {
+    "nome": "Stregoneria innata",
+    "sintesi": "Azione bonus, per 1 minuto: +1 alla CD dei tuoi incantesimi da stregone e vantaggio ai tiri per colpire degli incantesimi. Due usi, tornano con un riposo lungo."
+  },
+  "stregone-dnd-2024-tratto-fonte-di-magia-2-dnd-2024": {
+    "nome": "Fonte di magia",
+    "sintesi": "Punti stregoneria della tabella (tornano con un riposo lungo). Converti uno slot in tanti punti quanto il suo livello (nessuna azione); con un'azione bonus spendi punti per creare uno slot fino al 5º (costo e livello minimo nella tabella Creazione degli slot), che sparisce col riposo lungo."
+  },
+  "stregone-dnd-2024-tratto-metamagia-2-dnd-2024": {
+    "nome": "Metamagia",
+    "sintesi": "Due opzioni di Metamagia (altre due al 10º e al 17º); una per incantesimo, pagando i punti stregoneria. A ogni livello da stregone puoi cambiarne una."
+  },
+  "stregone-dnd-2024-tratto-sottoclasse-dello-stregone-3-dnd-2024": {
+    "nome": "Sottoclasse dello stregone",
+    "sintesi": "Scegli la tua sottoclasse: ne ottieni i privilegi ai livelli da stregone che indica."
+  },
+  "stregone-dnd-2024-tratto-ripristino-stregonesco-5-dnd-2024": {
+    "nome": "Ripristino stregonesco",
+    "sintesi": "Dopo un riposo breve recuperi punti stregoneria spesi fino a metà del livello da stregone (per difetto). Una volta per riposo lungo."
+  },
+  "stregone-dnd-2024-tratto-stregoneria-incarnata-7-dnd-2024": {
+    "nome": "Stregoneria incarnata",
+    "sintesi": "Finiti gli usi di Stregoneria innata, la attivi con un'azione bonus e 2 punti stregoneria. Mentre è attiva puoi usare due opzioni di Metamagia per incantesimo."
+  },
+  "stregone-dnd-2024-tratto-dono-epico-19-dnd-2024": {
+    "nome": "Dono epico",
+    "sintesi": "Un dono epico o un altro talento di cui hai i prerequisiti (consigliato: Dono del viaggio dimensionale)."
+  },
+  "stregone-dnd-2024-tratto-apoteosi-arcana-20-dnd-2024": {
+    "nome": "Apoteosi arcana",
+    "sintesi": "Con Stregoneria innata attiva, una volta per turno usi un'opzione di Metamagia senza spendere punti."
+  },
+  "stregone-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-4-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "stregone-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-8-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "stregone-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-12-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "stregone-dnd-2024-tratto-aumento-dei-punteggi-di-caratteristica-16-dnd-2024": {
+    "nome": "Aumento dei punteggi di caratteristica",
+    "sintesi": "Un talento a scelta: l'aumento dei punteggi di caratteristica (+2 a una, o +1 a due) o un altro di cui hai i prerequisiti."
+  },
+  "stregoneria-draconica-dnd-2024-tratto-resilienza-draconica-3-dnd-2024": {
+    "nome": "Resilienza draconica",
+    "sintesi": "+3 PF massimi, e +1 a ogni livello da stregone in più. Senza armatura, la tua CA è 10 + Destrezza + Carisma."
+  },
+  "stregoneria-draconica-dnd-2024-tratto-incantesimi-draconici-3-dnd-2024": {
+    "nome": "Incantesimi draconici",
+    "sintesi": "Gli incantesimi della tabella Incantesimi draconici sono sempre preparati quando raggiungi il loro livello da stregone."
+  },
+  "stregoneria-draconica-dnd-2024-tratto-affinita-elementale-6-dnd-2024": {
+    "nome": "Affinità elementale",
+    "sintesi": "Scegli acido, freddo, fulmine, fuoco o veleno: ne hai resistenza, e aggiungi il Carisma a un tiro per i danni degli incantesimi di quel tipo."
+  },
+  "stregoneria-draconica-dnd-2024-tratto-ali-di-drago-14-dnd-2024": {
+    "nome": "Ali di drago",
+    "sintesi": "Azione bonus: ali di drago per 1 ora (le togli quando vuoi), velocità di volo 18 m. Una volta per riposo lungo, o spendendo 3 punti stregoneria."
+  },
+  "stregoneria-draconica-dnd-2024-tratto-seguace-draconico-18-dnd-2024": {
+    "nome": "Seguace draconico",
+    "sintesi": "Richiama drago senza componente materiale; una volta per riposo lungo lo lanci senza slot, e quando lo lanci può non richiedere concentrazione (durata 1 minuto)."
+  }
+}

@@ -1,0 +1,271 @@
+package transports
+
+import (
+	"encoding/json"
+	"net/url"
+	"path/filepath"
+	"reflect"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/getkin/kin-openapi/openapi3"
+)
+
+const swaggerDiProva = "../../middleware/Dnd_swagger_v1.yaml"
+
+func motoreDiProva(t *testing.T) *motoreModuli {
+	t.Helper()
+	doc, err := openapi3.NewLoader().LoadFromFile(filepath.FromSlash(swaggerDiProva))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return nuovoMotoreModuli(doc, filepath.FromSlash(swaggerDiProva), (&HTTPHandler{}).confModuliCreazione())
+}
+
+// campiDi simula il browser: raccoglie i campi che il modulo disegnato
+// manderebbe al server senza che l'utente tocchi nulla.
+func campiDi(n nodoModulo, form url.Values) url.Values {
+	if len(n.Variante) > 0 {
+		for _, v := range n.Variante {
+			if v.Scelta {
+				form.Set("t:"+n.Percorso, v.Valore)
+			}
+		}
+	}
+	switch n.Genere {
+	case genereOggetto, genereElenco:
+	case genereSpunte:
+		form.Set("p:"+n.Percorso, "1")
+		for _, o := range n.Opzioni {
+			if o.Scelta {
+				form.Add("c:"+n.Percorso, o.Valore)
+			}
+		}
+	default:
+		form.Set("c:"+n.Percorso, n.Valore)
+	}
+	for _, figlio := range append(append([]nodoModulo{}, n.Figli...), n.Facoltativi...) {
+		campiDi(figlio, form)
+	}
+	return form
+}
+
+func daJSON(t *testing.T, testo string) map[string]interface{} {
+	t.Helper()
+	var v map[string]interface{}
+	if err := json.Unmarshal([]byte(testo), &v); err != nil {
+		t.Fatal(err)
+	}
+	return v
+}
+
+// giro disegna tutte le proprietà del documento, rimanda i campi così come
+// sono e restituisce il documento che ne esce.
+func giro(t *testing.T, m *motoreModuli, schema string, doc map[string]interface{}) map[string]interface{} {
+	t.Helper()
+	nome, s := m.apri(m.schema(schema))
+	proprieta := m.proprieta(nome, s, "")
+	radice := m.disegnaPasso(schema, doc, proprieta)
+	copia := daJSON(t, func() string { b, _ := json.Marshal(doc); return string(b) }())
+	m.aggiornaPasso(schema, copia, proprieta, campiDi(radice, url.Values{}))
+	return copia
+}
+
+func TestOrdineProprieta(t *testing.T) {
+	m := motoreDiProva(t)
+	if o := m.ordine["DatiIncantesimo"]; len(o) < 15 || o[0] != "nome" || o[1] != "tipo-elemento" {
+		t.Errorf("ordine di DatiIncantesimo: %v", o)
+	}
+	if o := m.ordine["Durata"]; len(o) == 0 || o[0] != "tipo" {
+		t.Errorf("ordine di Durata: %v", o)
+	}
+	if len(m.ordine) < 100 {
+		t.Errorf("schemi con un ordine: %d", len(m.ordine))
+	}
+}
+
+// Tutti i 30 tipi di modificatore (dal 5/12/2026 anche TipoModIncantesimo)
+// hanno un modulo: si creano, si disegnano, hanno un'etichetta e il
+// discriminante giusto.
+func TestTuttiIModificatori(t *testing.T) {
+	m := motoreDiProva(t)
+	_, s := m.apri(m.schema("Modificatore"))
+	rami, discriminante := m.rami(s)
+	if len(rami) != 30 || discriminante != "tipo-modificatore" {
+		t.Fatalf("rami %d, discriminante %q", len(rami), discriminante)
+	}
+	for i, r := range rami {
+		if r.chiave == "" || !strings.HasPrefix(r.chiave, "TipoMod") {
+			t.Errorf("ramo %d senza valore del discriminante: %+v", i, r)
+			continue
+		}
+		if r.etichetta == r.chiave {
+			t.Errorf("%s: manca l'etichetta in italiano", r.chiave)
+		}
+		valore := m.predefinitoRamo(r, discriminante)
+		oggetto, ok := valore.(map[string]interface{})
+		if !ok || oggetto[discriminante] != r.chiave {
+			t.Errorf("%s: predefinito %v", r.chiave, valore)
+			continue
+		}
+		if m.ramoDi(rami, discriminante, valore) != i {
+			t.Errorf("%s: il valore appena creato non viene riconosciuto", r.chiave)
+		}
+		n := m.disegna(m.schema("Modificatore"), valore, "m", "", "Modificatore", true)
+		campi := len(n.Figli) + len(n.Facoltativi) + len(n.Mancanti)
+		if n.Genere != genereOggetto || len(n.Variante) != 30 || campi == 0 {
+			t.Errorf("%s: nodo %s con %d campi e %d varianti", r.chiave, n.Genere, campi, len(n.Variante))
+		}
+		for _, f := range append(append([]nodoModulo{}, n.Figli...), n.Facoltativi...) {
+			if strings.HasSuffix(f.Percorso, "/tipo-modificatore") {
+				t.Errorf("%s: il discriminante è a schermo", r.chiave)
+			}
+		}
+	}
+}
+
+// Un incantesimo del catalogo (Palla di fuoco, con il suo effetto) esce dal
+// modulo uguale a come è entrato.
+func TestGiro_SenzaModificheIlDocumentoNonCambia(t *testing.T) {
+	m := motoreDiProva(t)
+	documenti := map[string]string{
+		"palla di fuoco": `{"nome":"Palla di fuoco","tipo-elemento":"incantesimo","livello":3,"scuola-di-magia":"Invocazione",
+			"tempo-di-lancio":"azione","gittata":{"distanza-minima":0,"distanza-massima":45,"unità-di-misura":"m"},
+			"area":{"valore":6,"unità-di-misura":"m"},"tipo-area":"sfera","concentrazione":false,"sempre-preparato":false,"rituale":false,
+			"componenti":["V","S","M"],"componenti-materiali":"una pallina di guano","durata":"istantanea",
+			"durata-dettaglio":{"tipo":"Istantanea","descrizione":"istantanea"},"descrizione":"Una scia di luce.",
+			"effetti-avanzati":"I danni aumentano di 1d6.","classi":["mago-dnd-2024","stregone-dnd-2024"],
+			"effetto-incantesimo":[{"slot-o-livello-incantesimo":{"valore":3,"indicatore":"slot incantesimo"},"effetti":[
+				{"tipo-effetto-spell":"tiro-salvezza","tiro-salvezza":"Destrezza","danni-al-successo":"Metà",
+				 "cd-formula":{"valore-fisso":8,"caratteristica":"Incantatore","bonus-competenza":true},
+				 "successo":{"effetto":[],"descrizione":"la metà dei danni"},
+				 "fallimento":{"descrizione":"subisce 8d6 danni da fuoco","effetto":[{"tipo-di-dado":"d6","numero-di-dadi":8,
+					"caratteristica-associata":"Nessuna","tipo-di-danno":[{"categoria":"Danno","tipo-di-danno":"Fuoco"}]}]}}]}]}`,
+		"tocco e modificatori": `{"nome":"Prova","tipo-elemento":"incantesimo","livello":0,"scuola-di-magia":"Abiurazione",
+			"tempo-di-lancio":"azione","gittata":{"distanza":"Tocco"},"componenti":["V"],"durata":"1 minuto","descrizione":"x","classi":[],
+			"effetto-incantesimo":[{"effetti":[
+				{"tipo-effetto-spell":"effetto","tipo-elemento":"effetto","durata":{"tipo":"Minuti","valore":1,"concentrazione":true},
+				 "modificatori":[
+					{"tipo-modificatore":"TipoModTiro","si-applica-a":["tiro per colpire","tiro salvezza"],"valore":{"numero-di-dadi":1,"tipo-di-dado":"d4"}},
+					{"tipo-modificatore":"TipoModCondizione","tipo-modifica":"Aggiunta","condizione":"Accecato"},
+					{"tipo-modificatore":"TipoModDifesa","tipo":"Resistenza","difesa":{"categoria":"Danno","tipo-di-danno":"Fuoco"}},
+					{"tipo-modificatore":"TipoModVantaggioSvantaggio","vantaggio-svantaggio":{"tipo":"Vantaggio","soggetto":"contro",
+						"dettaglio":{"si-applica-a":"tiro salvezza","caratteristica-bersaglio":"Tutte"}}},
+					{"tipo-modificatore":"TipoModVelocita","tipo":"Corsa","tipo-modifica":"somma","valore":3}]},
+				{"tipo-effetto-spell":"attacco","tipo-elemento":"attacco","tipo":"Incantesimo","effetto-attacco":[
+					{"tipo-di-danno":[{"categoria":"Danno","tipo-di-danno":"Fuoco"}],"numero-di-dadi":1,"tipo-di-dado":"d10"}]},
+				{"tipo-effetto-spell":"cura","tipo-elemento":"cura","numero-di-dadi":2,"tipo-di-dado":"d8","caratteristica-associata":"Incantatore"}]}]}`,
+		"gittata descrittiva": `{"nome":"Prova","tipo-elemento":"incantesimo","livello":9,"scuola-di-magia":"Divinazione",
+			"tempo-di-lancio":"1 ora","gittata":{"descrizione":"Illimitata"},"componenti":[],"durata":"x","descrizione":"y","classi":["mago-dnd-2024"]}`,
+	}
+	for nome, testo := range documenti {
+		doc := daJSON(t, testo)
+		if errori := m.errori("DatiIncantesimo", doc); len(errori) > 0 {
+			t.Errorf("%s: il documento di prova non è valido: %v", nome, errori)
+		}
+		if dopo := giro(t, m, "DatiIncantesimo", doc); !reflect.DeepEqual(doc, dopo) {
+			a, _ := json.Marshal(doc)
+			b, _ := json.Marshal(dopo)
+			t.Errorf("%s: il documento è cambiato\nprima: %s\ndopo:  %s", nome, a, b)
+		}
+	}
+}
+
+// Dal documento vuoto a un incantesimo valido, con le sole operazioni del modulo.
+func TestCostruzione_DaZero(t *testing.T) {
+	m := motoreDiProva(t)
+	const schema = "DatiIncantesimo"
+	nome, s := m.apri(m.schema(schema))
+	tutte := m.proprieta(nome, s, "")
+	doc, _ := m.predefinito(m.schema(schema), schema).(map[string]interface{})
+	if doc["tipo-elemento"] != "incantesimo" {
+		t.Fatalf("predefinito: %v", doc)
+	}
+	if len(m.errori(schema, doc)) == 0 {
+		t.Error("il documento vuoto risulta valido")
+	}
+	invia := func(campi map[string]string, azione string) {
+		form := campiDi(m.disegnaPasso(schema, doc, tutte), url.Values{})
+		for k, v := range campi {
+			if strings.HasPrefix(k, "+") { // casella da spuntare
+				form.Add(k[1:], v)
+			} else {
+				form.Set(k, v)
+			}
+		}
+		m.aggiornaPasso(schema, doc, tutte, form)
+		m.applicaAzione(schema, doc, azione)
+	}
+	invia(map[string]string{"c:nome": "Lampo", "c:livello": "1", "c:scuola-di-magia": "Invocazione", "c:tempo-di-lancio": "azione",
+		"c:durata": "istantanea", "c:descrizione": "Un lampo.", "+c:componenti": "V", "c:concentrazione": "false",
+		"t:gittata": "1"}, "agg:effetto-incantesimo")
+	if g, _ := doc["gittata"].(map[string]interface{}); g["distanza"] != "Tocco" {
+		t.Fatalf("gittata dopo la scelta della variante: %v", doc["gittata"])
+	}
+	invia(map[string]string{"+c:componenti": "S"}, "agg:effetto-incantesimo/0/effetti")
+	// il primo effetto nasce come attacco: lo si cambia in effetto e gli si aggiunge un modificatore
+	invia(map[string]string{"t:effetto-incantesimo/0/effetti/0": "3"}, "")
+	invia(nil, "agg:effetto-incantesimo/0/effetti/0/modificatori")
+	_, sm := m.apri(m.schema("Modificatore"))
+	rami, _ := m.rami(sm)
+	condizione := -1
+	for i, r := range rami {
+		if r.chiave == "TipoModCondizione" {
+			condizione = i
+		}
+	}
+	invia(map[string]string{"t:effetto-incantesimo/0/effetti/0/modificatori/0": strconv.Itoa(condizione)}, "")
+	invia(map[string]string{"c:effetto-incantesimo/0/effetti/0/modificatori/0/tipo-modifica": "Aggiunta",
+		"c:effetto-incantesimo/0/effetti/0/modificatori/0/condizione": "Prono"}, "agg:effetto-incantesimo/0/effetti/0/durata")
+	invia(map[string]string{"c:effetto-incantesimo/0/effetti/0/durata/tipo": "Round", "c:effetto-incantesimo/0/effetti/0/durata/valore": "1"}, "")
+
+	atteso := daJSON(t, `{"nome":"Lampo","tipo-elemento":"incantesimo","livello":1,"scuola-di-magia":"Invocazione","tempo-di-lancio":"azione",
+		"gittata":{"distanza":"Tocco"},"componenti":["V","S"],"durata":"istantanea","descrizione":"Un lampo.","concentrazione":false,"classi":[],
+		"effetto-incantesimo":[{"effetti":[{"tipo-effetto-spell":"effetto","tipo-elemento":"effetto","durata":{"tipo":"Round","valore":1},
+			"modificatori":[{"tipo-modificatore":"TipoModCondizione","tipo-modifica":"Aggiunta","condizione":"Prono"}]}]}]}`)
+	if !reflect.DeepEqual(doc, atteso) {
+		a, _ := json.Marshal(doc)
+		b, _ := json.Marshal(atteso)
+		t.Errorf("documento costruito:\n%s\natteso:\n%s", a, b)
+	}
+	if errori := m.errori(schema, doc); len(errori) > 0 {
+		t.Errorf("il documento costruito non è valido: %v", errori)
+	}
+	// togliere e spostare
+	invia(nil, "agg:effetto-incantesimo")
+	invia(nil, "su:effetto-incantesimo/1")
+	if blocchi := doc["effetto-incantesimo"].([]interface{}); len(blocchi) != 2 || len(blocchi[1].(map[string]interface{})["effetti"].([]interface{})) != 1 {
+		t.Errorf("dopo lo spostamento: %v", blocchi)
+	}
+	invia(nil, "tog:effetto-incantesimo/0")
+	invia(nil, "tog:effetto-incantesimo/0/effetti/0/durata")
+	if !reflect.DeepEqual(doc["effetto-incantesimo"], func() interface{} {
+		e := atteso["effetto-incantesimo"].([]interface{})[0].(map[string]interface{})["effetti"].([]interface{})[0].(map[string]interface{})
+		delete(e, "durata")
+		return atteso["effetto-incantesimo"]
+	}()) {
+		b, _ := json.Marshal(doc["effetto-incantesimo"])
+		t.Errorf("dopo aver tolto: %s", b)
+	}
+}
+
+func TestErrori_LeggibiliEConPercorso(t *testing.T) {
+	m := motoreDiProva(t)
+	doc := daJSON(t, `{"nome":"X","tipo-elemento":"incantesimo","livello":12,"scuola-di-magia":"Cucina","tempo-di-lancio":"azione",
+		"gittata":{"distanza":"Tocco"},"componenti":["V"],"durata":"x","classi":[]}`)
+	errori := strings.Join(m.errori("DatiIncantesimo", doc), "\n")
+	for _, atteso := range []string{"livello", "scuola-di-magia", "descrizione"} {
+		if !strings.Contains(errori, atteso) {
+			t.Errorf("manca l'errore su %s:\n%s", atteso, errori)
+		}
+	}
+	for _, atteso := range []string{"livello: il valore deve essere al massimo 9", "descrizione: manca, è obbligatoria", "scuola-di-magia: valore fuori elenco; ammessi: Abiurazione"} {
+		if !strings.Contains(errori, atteso) {
+			t.Errorf("manca il messaggio in italiano %q:\n%s", atteso, errori)
+		}
+	}
+	if strings.Contains(errori, "Schema:") {
+		t.Errorf("gli errori riportano lo schema per intero:\n%s", errori)
+	}
+}
