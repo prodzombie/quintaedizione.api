@@ -1,13 +1,15 @@
 package classi
 
-import "github.com/emiliopalmerini/quintaedizione.api/internal/shared"
-
-type ListClassiResponse struct {
-	shared.PaginationMeta
-	Classi []Classe `json:"classi"`
+// ListaClassi è la response del GET /classi
+type ListaClassi struct {
+	Pagina           int      `json:"pagina"`
+	NumeroDiElementi int      `json:"numero-di-elementi"`
+	Classi           []Classe `json:"classi"`
 }
 
-type ListSottoclassiResponse struct {
-	shared.PaginationMeta
-	Sottoclassi []SottoClasse `json:"sottoclassi"`
+// ListaSottoclassi è la response del GET /classi/{id-classe}/sotto-classi
+type ListaSottoclassi struct {
+	Pagina           int           `json:"pagina"`
+	NumeroDiElementi int           `json:"numero-di-elementi"`
+	Sottoclassi      []SottoClasse `json:"sotto-classi"`
 }

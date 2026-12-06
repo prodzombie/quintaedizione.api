@@ -1,0 +1,1078 @@
+package transports
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"os"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/getkin/kin-openapi/openapi3"
+	"quintaedizione.api/internal/contenuti"
+)
+
+// Moduli generati dagli schemi dello swagger.
+//
+// La creazione guidata dei contenuti non ha un modulo scritto a mano per ogni
+// struttura: il motore legge lo schema dello swagger e ne ricava i campi.
+// Così i 29 tipi di modificatore, gli effetti, gli attacchi, le formule e
+// tutto ciò che lo swagger descrive si compilano con la stessa procedura, e
+// una proprietà aggiunta allo swagger compare nel modulo senza altro codice.
+//
+// Il documento in costruzione è un valore JSON (map, slice, scalari). Tre
+// operazioni lo attraversano insieme allo schema:
+//   - aggiorna: riporta nel documento i campi arrivati dal form;
+//   - applica:  esegue un'azione di struttura (aggiungi, togli, sposta);
+//   - disegna:  produce i nodi da mostrare (template "nodo-modulo").
+//
+// Ogni campo ha per nome "c:" + il percorso della proprietà nel documento
+// (segmenti separati da "/"); la scelta di una variante di un oneOf viaggia
+// in "t:" + percorso.
+
+type confModuli struct {
+	// Nascoste: proprietà che il modulo non mostra e non tocca, come
+	// "Schema.proprietà" oppure "*.proprietà"
+	Nascoste map[string]bool
+	// Fisse: valori messi alla creazione di un oggetto di quello schema
+	// (schema → proprietà → valore)
+	Fisse map[string]map[string]interface{}
+	// Etichette: "Schema.proprietà" oppure "proprietà" → testo a schermo
+	Etichette map[string]string
+	// Varianti: valore del discriminante o nome dello schema → testo a schermo
+	Varianti map[string]string
+	// Opzioni: "Schema.proprietà" → elenco chiuso da proporre (es. le classi)
+	Opzioni map[string]func() []opzione
+	// Discriminanti: per i oneOf con discriminante ma senza mapping,
+	// proprietà → nome dello schema → valore
+	Discriminanti map[string]map[string]string
+	// Riferimenti: le proprietà che contengono l'id di una voce di un
+	// catalogo, oppure un elenco di id (vale allora per ogni sua voce),
+	// catalogo da cercare per nome ("Schema.proprietà" oppure "proprietà" →
+	// genere del catalogo, es. "incantesimo")
+	Riferimenti map[string]string
+	// NomeRiferimento: il nome della voce con quell'id ("" se non si sa)
+	NomeRiferimento func(genere, id string) string
+}
+
+type motoreModuli struct {
+	schemi openapi3.Schemas
+	// ordine: schema → proprietà nell'ordine in cui lo swagger le scrive
+	ordine map[string][]string
+	conf   confModuli
+	// nascosteQui: proprietà nascoste per il solo documento in lavorazione
+	// ("Schema.proprietà"), oltre a quelle della configurazione
+	nascosteQui map[string]bool
+}
+
+var (
+	reSchema    = regexp.MustCompile(`^    ([A-Za-z0-9_]+):\s*$`)
+	reProprieta = regexp.MustCompile(`^        ([^\s:#][^:]*):`)
+)
+
+// ordineProprieta legge dal file dello swagger l'ordine delle proprietà di
+// ogni schema: kin-openapi le tiene in una mappa e l'ordine si perde.
+func ordineProprieta(percorso string) map[string][]string {
+	out := map[string][]string{}
+	dati, err := os.ReadFile(percorso)
+	if err != nil {
+		return out
+	}
+	var schema string
+	inSchemi, inProprieta := false, false
+	for _, riga := range strings.Split(strings.ReplaceAll(string(dati), "\r\n", "\n"), "\n") {
+		switch {
+		case strings.HasPrefix(riga, "  schemas:"):
+			inSchemi = true
+		case !inSchemi:
+		case len(riga) > 2 && riga[0] == ' ' && riga[1] == ' ' && riga[2] != ' ' && !strings.HasPrefix(riga, "  #"):
+			inSchemi = false // un'altra sezione di components
+		case reSchema.MatchString(riga):
+			schema, inProprieta = reSchema.FindStringSubmatch(riga)[1], false
+		case riga == "      properties:":
+			inProprieta = true
+		case strings.HasPrefix(riga, "      ") && len(riga) > 6 && riga[6] != ' ':
+			inProprieta = false
+		case inProprieta && reProprieta.MatchString(riga):
+			out[schema] = append(out[schema], strings.Trim(reProprieta.FindStringSubmatch(riga)[1], `'"`))
+		}
+	}
+	return out
+}
+
+func nuovoMotoreModuli(doc *openapi3.T, percorsoSwagger string, conf confModuli) *motoreModuli {
+	m := &motoreModuli{conf: conf, ordine: ordineProprieta(percorsoSwagger)}
+	if doc != nil && doc.Components != nil {
+		m.schemi = doc.Components.Schemas
+	}
+	// uno schema fatto solo di allOf non ha proprietà scritte sotto il suo
+	// nome: il loro ordine è quello delle parti a cui rimanda
+	for nome, ref := range m.schemi {
+		if ref == nil || ref.Value == nil || len(ref.Value.AllOf) == 0 || len(m.ordine[nome]) > 0 {
+			continue
+		}
+		for _, parte := range ref.Value.AllOf {
+			if parte.Ref != "" {
+				m.ordine[nome] = append(m.ordine[nome], m.ordine[nomeDaRef(parte.Ref)]...)
+			}
+		}
+	}
+	return m
+}
+
+// conNascoste restituisce un motore uguale a questo che nasconde anche le
+// proprietà indicate ("Schema.proprietà"): serve quando ciò che va mostrato
+// dipende dal documento (il blocco di proprietà del tipo dell'oggetto).
+func (m *motoreModuli) conNascoste(nascoste map[string]bool) *motoreModuli {
+	if len(nascoste) == 0 {
+		return m
+	}
+	copia := *m
+	copia.nascosteQui = nascoste
+	return &copia
+}
+
+// ---------------------------------------------------------------------------
+// Lettura degli schemi
+// ---------------------------------------------------------------------------
+
+// schema restituisce lo schema con quel nome come riferimento: così chi lo
+// apre ne conosce il nome (la voce di components.schemas non lo porta con sé).
+func (m *motoreModuli) schema(nome string) *openapi3.SchemaRef {
+	definizione := m.schemi[nome]
+	if definizione == nil {
+		return nil
+	}
+	return &openapi3.SchemaRef{Ref: "#/components/schemas/" + nome, Value: definizione.Value}
+}
+
+func nomeDaRef(ref string) string {
+	return ref[strings.LastIndex(ref, "/")+1:]
+}
+
+// apri restituisce lo schema a cui un riferimento si riduce, con gli allOf
+// fusi, e il suo nome nello swagger (vuoto per uno schema scritto in linea).
+func (m *motoreModuli) apri(ref *openapi3.SchemaRef) (string, *openapi3.Schema) {
+	if ref == nil || ref.Value == nil {
+		return "", &openapi3.Schema{}
+	}
+	nome := ""
+	if ref.Ref != "" {
+		nome = nomeDaRef(ref.Ref)
+	}
+	s := ref.Value
+	if len(s.AllOf) == 0 {
+		return nome, s
+	}
+	fuso := *s
+	fuso.AllOf = nil
+	fuso.Properties = openapi3.Schemas{}
+	fuso.Required = nil
+	for _, parte := range append(append(openapi3.SchemaRefs{}, s.AllOf...), &openapi3.SchemaRef{Value: &openapi3.Schema{
+		Properties: s.Properties, Required: s.Required}}) {
+		nomeParte, p := m.apri(parte)
+		if len(p.Properties) == 0 && (len(p.Enum) > 0 || len(p.OneOf) > 0 || (p.Type != nil && !p.Type.Is("object"))) {
+			// allOf che avvolge uno scalare o un elenco chiuso (es. per dargli una descrizione)
+			copia := *p
+			if s.Description != "" {
+				copia.Description = s.Description
+			}
+			return nomeParte, &copia
+		}
+		for k, v := range p.Properties {
+			fuso.Properties[k] = v
+		}
+		fuso.Required = append(fuso.Required, p.Required...)
+		if nome == "" && nomeParte != "" && len(s.Properties) == 0 {
+			nome = nomeParte
+		}
+		if fuso.Type == nil {
+			fuso.Type = p.Type
+		}
+	}
+	return nome, &fuso
+}
+
+const (
+	genereTesto    = "testo"
+	genereLungo    = "lungo"
+	genereNumero   = "numero"
+	genereBooleano = "booleano"
+	genereScelta   = "scelta"
+	genereSpunte   = "spunte"
+	genereOggetto  = "oggetto"
+	genereElenco   = "elenco"
+	genereVariante = "variante"
+	// genereJSON: una mappa a chiavi libere (es. le celle di una riga di
+	// tabella, per chiave di colonna): si scrive come JSON
+	genereJSON = "json"
+)
+
+// opzioniChiuse restituisce i valori di uno schema che è un elenco chiuso
+// (enum, oppure oneOf di soli elenchi chiusi); ok è false se non lo è.
+func (m *motoreModuli) opzioniChiuse(s *openapi3.Schema) ([]string, bool) {
+	if len(s.Enum) > 0 {
+		out := make([]string, 0, len(s.Enum))
+		for _, v := range s.Enum {
+			out = append(out, fmt.Sprint(v))
+		}
+		return out, true
+	}
+	if len(s.OneOf) == 0 {
+		return nil, false
+	}
+	var out []string
+	for _, ramo := range s.OneOf {
+		_, r := m.apri(ramo)
+		valori, ok := m.opzioniChiuse(r)
+		if !ok {
+			return nil, false
+		}
+		out = append(out, valori...)
+	}
+	return out, true
+}
+
+func è(s *openapi3.Schema, tipo string) bool {
+	return s.Type != nil && s.Type.Is(tipo)
+}
+
+var proprietaLunghe = map[string]bool{"descrizione": true, "effetti-avanzati": true, "sintesi": true, "condizione-applicazione": true}
+
+// genere classifica uno schema; chiave è "Schema.proprietà" di chi lo contiene.
+func (m *motoreModuli) genere(s *openapi3.Schema, chiave string) string {
+	if _, chiuso := m.opzioniChiuse(s); chiuso {
+		return genereScelta
+	}
+	switch {
+	case len(s.OneOf) > 0:
+		return genereVariante
+	case è(s, "array"):
+		_, voci := m.apri(s.Items)
+		if _, chiuso := m.opzioniChiuse(voci); chiuso || m.conf.Opzioni[chiave] != nil {
+			return genereSpunte
+		}
+		return genereElenco
+	case è(s, "object") && len(s.Properties) == 0 && s.AdditionalProperties.Schema != nil:
+		return genereJSON
+	case è(s, "object") || len(s.Properties) > 0:
+		return genereOggetto
+	case è(s, "integer") || è(s, "number"):
+		return genereNumero
+	case è(s, "boolean"):
+		return genereBooleano
+	case m.fornitoreOpzioni(chiave) != nil:
+		return genereScelta
+	case proprietaLunghe[chiave[strings.LastIndex(chiave, ".")+1:]]:
+		return genereLungo
+	}
+	return genereTesto
+}
+
+// ultimaProprieta è la proprietà di una chiave "Schema.proprietà".
+func ultimaProprieta(chiave string) string {
+	return chiave[strings.LastIndex(chiave, ".")+1:]
+}
+
+// fornitoreOpzioni restituisce l'elenco chiuso configurato per un campo
+// semplice: per "Schema.proprietà", oppure per la proprietà in qualunque
+// schema ("*.proprietà").
+func (m *motoreModuli) fornitoreOpzioni(chiave string) func() []opzione {
+	if fornitore := m.conf.Opzioni[chiave]; fornitore != nil {
+		return fornitore
+	}
+	return m.conf.Opzioni["*."+ultimaProprieta(chiave)]
+}
+
+// riferimento restituisce il genere del catalogo a cui la proprietà rimanda
+// per id, "" se non è un riferimento.
+func (m *motoreModuli) riferimento(chiave string) string {
+	if genere, ok := m.conf.Riferimenti[chiave]; ok {
+		return genere
+	}
+	return m.conf.Riferimenti[ultimaProprieta(chiave)]
+}
+
+// proprieta elenca le proprietà visibili di un oggetto, nell'ordine dello
+// swagger (alfabetico per gli schemi in linea).
+func (m *motoreModuli) proprieta(nome string, s *openapi3.Schema, discriminante string) []string {
+	visti := map[string]bool{}
+	var out []string
+	aggiungi := func(p string) {
+		if _, esiste := s.Properties[p]; !esiste || visti[p] || p == discriminante ||
+			m.conf.Nascoste[nome+"."+p] || m.conf.Nascoste["*."+p] || m.nascosteQui[nome+"."+p] {
+			return
+		}
+		visti[p] = true
+		out = append(out, p)
+	}
+	for _, p := range m.ordine[nome] {
+		aggiungi(p)
+	}
+	var resto []string
+	for p := range s.Properties {
+		resto = append(resto, p)
+	}
+	sort.Strings(resto)
+	for _, p := range resto {
+		aggiungi(p)
+	}
+	return out
+}
+
+func contiene(elenco []string, valore string) bool {
+	for _, v := range elenco {
+		if v == valore {
+			return true
+		}
+	}
+	return false
+}
+
+// ramo è un ramo di un oneOf.
+type ramo struct {
+	ref *openapi3.SchemaRef
+	// valore del discriminante (vuoto se il oneOf non ne ha)
+	chiave    string
+	etichetta string
+}
+
+// rami elenca i rami di un oneOf e la proprietà discriminante, se c'è. Con
+// un discriminante c'è un ramo per ogni suo valore: più valori possono
+// portare allo stesso schema (es. il recupero "Pieno" e "Fisso").
+func (m *motoreModuli) rami(s *openapi3.Schema) ([]ramo, string) {
+	discriminante := ""
+	chiavi := map[string][]string{} // nome dello schema → valori del discriminante
+	if s.Discriminator != nil {
+		discriminante = s.Discriminator.PropertyName
+		for valore, destinazione := range s.Discriminator.Mapping {
+			nome := nomeDaRef(destinazione.Ref)
+			chiavi[nome] = append(chiavi[nome], valore)
+		}
+		for schema, valore := range m.conf.Discriminanti[discriminante] {
+			if len(chiavi[schema]) == 0 {
+				chiavi[schema] = []string{valore}
+			}
+		}
+	}
+	var out []ramo
+	for _, r := range s.OneOf {
+		nome, sr := m.apri(r)
+		valori := chiavi[nome]
+		if len(valori) == 0 {
+			valori = []string{""}
+		}
+		// nell'ordine in cui lo schema elenca i valori del discriminante
+		if dichiarati, ok := m.opzioniChiuseDi(sr, discriminante); ok && len(valori) > 1 {
+			posizione := map[string]int{}
+			for k, v := range dichiarati {
+				posizione[v] = k
+			}
+			sort.SliceStable(valori, func(a, b int) bool { return posizione[valori[a]] < posizione[valori[b]] })
+		} else {
+			sort.Strings(valori)
+		}
+		for _, chiave := range valori {
+			v := ramo{ref: r, chiave: chiave}
+			for _, candidata := range []string{chiave, nome} {
+				if e, ok := m.conf.Varianti[candidata]; ok && candidata != "" && v.etichetta == "" {
+					v.etichetta = e
+				}
+			}
+			if v.etichetta == "" {
+				if v.etichetta = chiave; v.etichetta == "" {
+					v.etichetta = nome
+				}
+			}
+			out = append(out, v)
+		}
+	}
+	return out, discriminante
+}
+
+// opzioniChiuseDi restituisce i valori ammessi per una proprietà di uno schema.
+func (m *motoreModuli) opzioniChiuseDi(s *openapi3.Schema, proprieta string) ([]string, bool) {
+	ref, ok := s.Properties[proprieta]
+	if !ok {
+		return nil, false
+	}
+	_, sp := m.apri(ref)
+	return m.opzioniChiuse(sp)
+}
+
+// ramoDi riconosce a quale ramo appartiene un valore.
+func (m *motoreModuli) ramoDi(rami []ramo, discriminante string, valore interface{}) int {
+	oggetto, èOggetto := valore.(map[string]interface{})
+	if discriminante != "" && èOggetto {
+		if chiave, ok := oggetto[discriminante].(string); ok {
+			for i, r := range rami {
+				if r.chiave == chiave {
+					return i
+				}
+			}
+		}
+	}
+	_, èElenco := valore.([]interface{})
+	migliore, punti := 0, -1
+	for i, r := range rami {
+		nome, s := m.apri(r.ref)
+		g := m.genere(s, nome)
+		switch {
+		case èElenco:
+			if g == genereElenco || g == genereSpunte {
+				return i
+			}
+		case èOggetto && g == genereOggetto:
+			richieste, estranee := true, 0
+			for _, p := range s.Required {
+				if _, ok := oggetto[p]; !ok {
+					richieste = false
+				}
+			}
+			for k := range oggetto {
+				if _, ok := s.Properties[k]; !ok {
+					estranee++
+				}
+			}
+			p := len(oggetto) - 2*estranee
+			if richieste {
+				p += 100
+			}
+			if p > punti {
+				migliore, punti = i, p
+			}
+		case !èOggetto && valore != nil && g != genereOggetto && g != genereElenco && g != genereSpunte:
+			return i
+		}
+	}
+	return migliore
+}
+
+// predefinito è il valore con cui nasce una struttura appena aggiunta.
+func (m *motoreModuli) predefinito(ref *openapi3.SchemaRef, chiave string) interface{} {
+	nome, s := m.apri(ref)
+	switch m.genere(s, chiave) {
+	case genereVariante:
+		rami, discriminante := m.rami(s)
+		return m.predefinitoRamo(rami[0], discriminante)
+	case genereElenco, genereSpunte:
+		return []interface{}{}
+	case genereOggetto:
+		out := map[string]interface{}{}
+		for p, v := range m.conf.Fisse[nome] {
+			out[p] = v
+		}
+		for _, p := range s.Required {
+			if _, già := out[p]; già {
+				continue
+			}
+			_, sp := m.apri(s.Properties[p])
+			switch g := m.genere(sp, nome+"."+p); g {
+			case genereTesto, genereLungo:
+				out[p] = ""
+			case genereElenco, genereSpunte, genereOggetto, genereVariante:
+				out[p] = m.predefinito(s.Properties[p], nome+"."+p)
+			}
+		}
+		return out
+	}
+	return nil
+}
+
+// predefinitoRamo è il valore con cui nasce il ramo scelto di un oneOf. Le
+// scelte obbligatorie partono dal primo valore: senza discriminante è da
+// quelle che il ramo si riconosce (es. la gittata "Tocco o sé stessi").
+func (m *motoreModuli) predefinitoRamo(r ramo, discriminante string) interface{} {
+	v := m.predefinito(r.ref, "")
+	oggetto, ok := v.(map[string]interface{})
+	if !ok {
+		return v
+	}
+	if discriminante != "" && r.chiave != "" {
+		oggetto[discriminante] = r.chiave
+		return v
+	}
+	nome, s := m.apri(r.ref)
+	for _, p := range s.Required {
+		if _, già := oggetto[p]; già {
+			continue
+		}
+		_, sp := m.apri(s.Properties[p])
+		if m.genere(sp, nome+"."+p) == genereScelta {
+			if valori, _ := m.opzioniChiuse(sp); len(valori) > 0 {
+				oggetto[p] = valori[0]
+			}
+		}
+	}
+	return v
+}
+
+// ---------------------------------------------------------------------------
+// aggiorna: dal form al documento
+// ---------------------------------------------------------------------------
+
+func unisci(percorso, segmento string) string {
+	if percorso == "" {
+		return segmento
+	}
+	return percorso + "/" + segmento
+}
+
+func numeroDaTesto(testo string, intero bool) (interface{}, bool) {
+	testo = strings.Replace(strings.TrimSpace(testo), ",", ".", 1)
+	if intero {
+		n, err := strconv.Atoi(testo)
+		return float64(n), err == nil
+	}
+	f, err := strconv.ParseFloat(testo, 64)
+	return f, err == nil
+}
+
+// aggiorna restituisce il valore aggiornato con i campi del form; il secondo
+// risultato è false se la proprietà va tolta dal documento.
+func (m *motoreModuli) aggiorna(ref *openapi3.SchemaRef, valore interface{}, percorso, chiave string, richiesta bool, form url.Values) (interface{}, bool) {
+	nome, s := m.apri(ref)
+	campo := "c:" + percorso
+	switch m.genere(s, chiave) {
+	case genereTesto, genereLungo, genereScelta:
+		if _, aSchermo := form[campo]; !aSchermo {
+			return valore, valore != nil
+		}
+		testo := strings.TrimSpace(form.Get(campo))
+		if testo == "" && !richiesta {
+			if vuota, ok := valore.(string); ok && vuota == "" {
+				return "", true // era già una stringa vuota: resta
+			}
+			return nil, false
+		}
+		if prima, ok := valore.(string); ok && strings.TrimSpace(prima) == testo {
+			return prima, true // nessun cambio: restano anche gli spazi che aveva
+		}
+		return testo, true
+	case genereJSON:
+		if _, aSchermo := form[campo]; !aSchermo {
+			return valore, valore != nil
+		}
+		testo := strings.TrimSpace(form.Get(campo))
+		if testo == "" {
+			if richiesta {
+				return map[string]interface{}{}, true
+			}
+			return nil, false
+		}
+		var letto interface{}
+		if json.Unmarshal([]byte(testo), &letto) != nil {
+			return testo, true // JSON non valido: resta com'è scritto, lo dirà la validazione
+		}
+		return letto, true
+	case genereNumero:
+		if _, aSchermo := form[campo]; !aSchermo {
+			return valore, valore != nil
+		}
+		testo := strings.TrimSpace(form.Get(campo))
+		if testo == "" {
+			return nil, false
+		}
+		if n, ok := numeroDaTesto(testo, è(s, "integer")); ok {
+			return n, true
+		}
+		return testo, true // non è un numero: lo dirà la validazione
+	case genereBooleano:
+		if _, aSchermo := form[campo]; !aSchermo {
+			return valore, valore != nil
+		}
+		switch form.Get(campo) {
+		case "true":
+			return true, true
+		case "false":
+			return false, true
+		}
+		return nil, false
+	case genereSpunte:
+		if form.Get("p:"+percorso) != "1" {
+			return valore, valore != nil
+		}
+		voci := make([]interface{}, 0, len(form[campo]))
+		for _, v := range form[campo] {
+			voci = append(voci, v)
+		}
+		if len(voci) == 0 && !richiesta {
+			if vuoto, ok := valore.([]interface{}); ok && len(vuoto) == 0 {
+				return vuoto, true // era già un elenco vuoto: resta (es. "a scelta tra tutte")
+			}
+			return nil, false
+		}
+		// le caselle arrivano nell'ordine dell'elenco chiuso: se le voci
+		// scelte sono le stesse di prima, resta l'ordine che avevano
+		if prima, ok := valore.([]interface{}); ok && len(prima) == len(voci) {
+			conta := map[string]int{}
+			for _, v := range prima {
+				conta[testoDi(v)]++
+			}
+			for _, v := range voci {
+				conta[testoDi(v)]--
+			}
+			uguali := true
+			for _, n := range conta {
+				uguali = uguali && n == 0
+			}
+			if uguali {
+				return prima, true
+			}
+		}
+		return voci, true
+	case genereElenco:
+		voci, ok := valore.([]interface{})
+		if !ok {
+			return valore, valore != nil
+		}
+		for i := range voci {
+			voci[i], _ = m.aggiorna(s.Items, voci[i], unisci(percorso, strconv.Itoa(i)), nome+"[]", true, form)
+		}
+		return voci, true
+	case genereVariante:
+		rami, discriminante := m.rami(s)
+		if valore == nil {
+			return nil, false
+		}
+		attuale := m.ramoDi(rami, discriminante, valore)
+		if scelto, err := strconv.Atoi(form.Get("t:" + percorso)); err == nil && scelto >= 0 && scelto < len(rami) && scelto != attuale {
+			return m.predefinitoRamo(rami[scelto], discriminante), true
+		}
+		aggiornato, _ := m.aggiornaOggetto(rami[attuale].ref, valore, percorso, discriminante, form)
+		return aggiornato, true
+	case genereOggetto:
+		if valore == nil {
+			return nil, false
+		}
+		return m.aggiornaOggetto(ref, valore, percorso, "", form)
+	}
+	return valore, valore != nil
+}
+
+func (m *motoreModuli) aggiornaOggetto(ref *openapi3.SchemaRef, valore interface{}, percorso, discriminante string, form url.Values) (interface{}, bool) {
+	nome, s := m.apri(ref)
+	oggetto, ok := valore.(map[string]interface{})
+	if !ok {
+		// il ramo non è un oggetto (es. un elenco di danni): è un valore qualunque
+		return m.aggiorna(ref, valore, percorso, nome, true, form)
+	}
+	m.aggiornaProprieta(nome, s, oggetto, m.proprieta(nome, s, discriminante), percorso, form)
+	return oggetto, true
+}
+
+// aggiornaProprieta aggiorna le proprietà indicate di un oggetto.
+func (m *motoreModuli) aggiornaProprieta(nome string, s *openapi3.Schema, oggetto map[string]interface{}, proprieta []string, percorso string, form url.Values) {
+	for _, p := range proprieta {
+		ref, esiste := s.Properties[p]
+		if !esiste {
+			continue
+		}
+		prima, cera := oggetto[p]
+		v, presente := m.aggiorna(ref, prima, unisci(percorso, p), nome+"."+p, contiene(s.Required, p), form)
+		switch {
+		case presente:
+			oggetto[p] = v
+		case cera && prima == nil:
+			// era un null esplicito e non è stato valorizzato: resta null
+		default:
+			delete(oggetto, p)
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// applica: azioni di struttura
+// ---------------------------------------------------------------------------
+
+// applicaAzione esegue "agg:<percorso>", "tog:<percorso>", "su:<percorso>",
+// "giu:<percorso>" oppure "imp:<percorso>=<valore>" (il valore scelto da una
+// ricerca) su un documento il cui schema è quello indicato.
+func (m *motoreModuli) applicaAzione(schema string, documento map[string]interface{}, azione string) {
+	verbo, percorso, ok := strings.Cut(azione, ":")
+	if !ok || percorso == "" {
+		return
+	}
+	if verbo == "imp" {
+		if percorso, valore, ok := strings.Cut(percorso, "="); ok && percorso != "" {
+			impostaPerPercorso(documento, strings.Split(percorso, "/"), valore)
+		}
+		return
+	}
+	segmenti := strings.Split(percorso, "/")
+	switch verbo {
+	case "agg":
+		m.aggiungi(m.schema(schema), documento, segmenti, schema)
+	case "tog", "su", "giu":
+		modificaPerPercorso(documento, segmenti, verbo)
+	}
+}
+
+// impostaPerPercorso scrive un testo al percorso indicato, se ciò che lo
+// contiene esiste già nel documento.
+func impostaPerPercorso(valore interface{}, segmenti []string, testo string) {
+	for i, segmento := range segmenti {
+		ultimo := i == len(segmenti)-1
+		switch v := valore.(type) {
+		case map[string]interface{}:
+			if ultimo {
+				v[segmento] = testo
+				return
+			}
+			valore = v[segmento]
+		case []interface{}:
+			indice, err := strconv.Atoi(segmento)
+			if err != nil || indice < 0 || indice >= len(v) {
+				return
+			}
+			if ultimo {
+				v[indice] = testo
+				return
+			}
+			valore = v[indice]
+		default:
+			return
+		}
+	}
+}
+
+// aggiungi crea la struttura al percorso indicato: una voce in più se è un
+// elenco, altrimenti la proprietà che mancava.
+func (m *motoreModuli) aggiungi(ref *openapi3.SchemaRef, valore interface{}, segmenti []string, chiave string) interface{} {
+	nome, s := m.apri(ref)
+	g := m.genere(s, chiave)
+	if g == genereVariante {
+		rami, discriminante := m.rami(s)
+		if valore == nil {
+			return m.predefinitoRamo(rami[0], discriminante)
+		}
+		return m.aggiungi(rami[m.ramoDi(rami, discriminante, valore)].ref, valore, segmenti, chiave)
+	}
+	if len(segmenti) == 0 {
+		if voci, ok := valore.([]interface{}); ok && g == genereElenco {
+			return append(voci, m.predefinito(s.Items, nome+"[]"))
+		}
+		if valore != nil {
+			return valore
+		}
+		if g == genereElenco {
+			return []interface{}{m.predefinito(s.Items, nome+"[]")}
+		}
+		return m.predefinito(ref, chiave)
+	}
+	switch v := valore.(type) {
+	case map[string]interface{}:
+		p := segmenti[0]
+		if sotto, ok := s.Properties[p]; ok {
+			if nuovo := m.aggiungi(sotto, v[p], segmenti[1:], nome+"."+p); nuovo != nil {
+				v[p] = nuovo
+			}
+		}
+	case []interface{}:
+		if i, err := strconv.Atoi(segmenti[0]); err == nil && i >= 0 && i < len(v) {
+			v[i] = m.aggiungi(s.Items, v[i], segmenti[1:], nome+"[]")
+		}
+	}
+	return valore
+}
+
+// modificaPerPercorso toglie o sposta l'elemento al percorso indicato.
+func modificaPerPercorso(valore interface{}, segmenti []string, verbo string) interface{} {
+	ultimo := len(segmenti) == 1
+	switch v := valore.(type) {
+	case map[string]interface{}:
+		if ultimo {
+			if verbo == "tog" {
+				delete(v, segmenti[0])
+			}
+			return v
+		}
+		if sotto, ok := v[segmenti[0]]; ok {
+			v[segmenti[0]] = modificaPerPercorso(sotto, segmenti[1:], verbo)
+		}
+	case []interface{}:
+		i, err := strconv.Atoi(segmenti[0])
+		if err != nil || i < 0 || i >= len(v) {
+			return v
+		}
+		if !ultimo {
+			v[i] = modificaPerPercorso(v[i], segmenti[1:], verbo)
+			return v
+		}
+		switch verbo {
+		case "tog":
+			return append(v[:i], v[i+1:]...)
+		case "su":
+			if i > 0 {
+				v[i-1], v[i] = v[i], v[i-1]
+			}
+		case "giu":
+			if i < len(v)-1 {
+				v[i+1], v[i] = v[i], v[i+1]
+			}
+		}
+	}
+	return valore
+}
+
+// ---------------------------------------------------------------------------
+// disegna: dal documento ai nodi del modulo
+// ---------------------------------------------------------------------------
+
+type opzioneNodo struct {
+	Valore, Etichetta string
+	Scelta            bool
+}
+
+type mancanteNodo struct {
+	Percorso, Etichetta string
+}
+
+// nodoModulo è un campo o un gruppo di campi (template "nodo-modulo").
+type nodoModulo struct {
+	Genere       string
+	Percorso     string
+	Etichetta    string
+	Aiuto        string
+	Obbligatorio bool
+	Intero       bool
+	Valore       string
+	Opzioni      []opzioneNodo
+	// Riferimento: per un campo che contiene l'id di una voce di un catalogo,
+	// il genere del catalogo (accanto al campo c'è la ricerca per nome);
+	// NomeRiferito è il nome della voce indicata, IDRisultati l'id
+	// dell'elemento in cui arrivano i risultati
+	Riferimento, NomeRiferito, IDRisultati string
+	// Variante: per un oneOf, i rami tra cui scegliere (il campo "t:<percorso>")
+	Variante []opzioneNodo
+	Figli    []nodoModulo
+	// Facoltativi: i campi semplici senza valore, tenuti sotto "Altri campi"
+	Facoltativi []nodoModulo
+	// Mancanti: strutture facoltative non ancora aggiunte
+	Mancanti []mancanteNodo
+	// Rimovibile: si può togliere dal documento (struttura facoltativa o voce di elenco)
+	Rimovibile bool
+	// InElenco: è una voce di un elenco (si può anche spostare)
+	InElenco      bool
+	Primo, Ultimo bool
+}
+
+func etichettaDaNome(p string) string {
+	if p == "" {
+		return ""
+	}
+	testo := strings.ReplaceAll(p, "-", " ")
+	return strings.ToUpper(testo[:1]) + testo[1:]
+}
+
+func (m *motoreModuli) etichetta(nome, p string) string {
+	for _, chiave := range []string{nome + "." + p, p} {
+		if e, ok := m.conf.Etichette[chiave]; ok {
+			return e
+		}
+	}
+	return etichettaDaNome(p)
+}
+
+func testoDi(v interface{}) string {
+	switch x := v.(type) {
+	case nil:
+		return ""
+	case string:
+		return x
+	case float64:
+		return strconv.FormatFloat(x, 'f', -1, 64)
+	case bool:
+		return strconv.FormatBool(x)
+	}
+	return fmt.Sprint(v)
+}
+
+func (m *motoreModuli) opzioniPer(s *openapi3.Schema, chiave string) []opzioneNodo {
+	fornitore := m.conf.Opzioni[chiave]
+	if fornitore == nil && !è(s, "array") {
+		fornitore = m.fornitoreOpzioni(chiave)
+	}
+	if fornitore != nil {
+		var out []opzioneNodo
+		for _, o := range fornitore() {
+			out = append(out, opzioneNodo{Valore: o.Valore, Etichetta: o.Label})
+		}
+		return out
+	}
+	valori, _ := m.opzioniChiuse(s)
+	out := make([]opzioneNodo, 0, len(valori))
+	for _, v := range valori {
+		out = append(out, opzioneNodo{Valore: v, Etichetta: v})
+	}
+	return out
+}
+
+func (m *motoreModuli) disegna(ref *openapi3.SchemaRef, valore interface{}, percorso, chiave, etichetta string, richiesta bool) nodoModulo {
+	nome, s := m.apri(ref)
+	n := nodoModulo{Genere: m.genere(s, chiave), Percorso: percorso, Etichetta: etichetta, Aiuto: strings.TrimSpace(s.Description),
+		Obbligatorio: richiesta, Intero: è(s, "integer")}
+	switch n.Genere {
+	case genereTesto, genereLungo, genereNumero:
+		n.Valore = testoDi(valore)
+		if genere := m.riferimento(chiave); genere != "" && n.Genere == genereTesto {
+			n.Riferimento = genere
+			n.IDRisultati = "rif-" + strings.ReplaceAll(percorso, "/", "__")
+			if m.conf.NomeRiferimento != nil && n.Valore != "" {
+				n.NomeRiferito = m.conf.NomeRiferimento(genere, n.Valore)
+			}
+		}
+	case genereJSON:
+		if testo, ok := valore.(string); ok {
+			n.Valore = testo
+		} else if valore != nil {
+			bello, _ := json.MarshalIndent(valore, "", "  ")
+			n.Valore = string(bello)
+		}
+	case genereBooleano:
+		n.Valore = testoDi(valore)
+		n.Opzioni = []opzioneNodo{{"true", "Sì", n.Valore == "true"}, {"false", "No", n.Valore == "false"}}
+	case genereScelta:
+		n.Valore = testoDi(valore)
+		n.Opzioni = m.opzioniPer(s, chiave)
+		trovato := n.Valore == ""
+		for i := range n.Opzioni {
+			n.Opzioni[i].Scelta = n.Opzioni[i].Valore == n.Valore
+			trovato = trovato || n.Opzioni[i].Scelta
+		}
+		if !trovato { // un valore fuori elenco resta visibile: lo segnalerà la validazione
+			n.Opzioni = append(n.Opzioni, opzioneNodo{n.Valore, n.Valore + " (fuori elenco)", true})
+		}
+	case genereSpunte:
+		_, voci := m.apri(s.Items)
+		n.Opzioni = m.opzioniPer(voci, chiave)
+		scelti := map[string]bool{}
+		if elenco, ok := valore.([]interface{}); ok {
+			for _, v := range elenco {
+				scelti[testoDi(v)] = true
+			}
+		}
+		for i := range n.Opzioni {
+			n.Opzioni[i].Scelta = scelti[n.Opzioni[i].Valore]
+			delete(scelti, n.Opzioni[i].Valore)
+		}
+		// i valori fuori elenco restano, nell'ordine in cui erano
+		elenco, _ := valore.([]interface{})
+		for _, v := range elenco {
+			if resto := testoDi(v); scelti[resto] {
+				delete(scelti, resto)
+				n.Opzioni = append(n.Opzioni, opzioneNodo{resto, resto + " (fuori elenco)", true})
+			}
+		}
+	case genereElenco:
+		voci, _ := valore.([]interface{})
+		for i, v := range voci {
+			figlio := m.disegna(s.Items, v, unisci(percorso, strconv.Itoa(i)), nome+"[]", fmt.Sprintf("%s %d", etichetta, i+1), true)
+			figlio.Rimovibile, figlio.InElenco, figlio.Primo, figlio.Ultimo = true, true, i == 0, i == len(voci)-1
+			// un elenco di id (Riferimenti lo indica con la chiave
+			// dell'elenco): ogni voce si cerca per nome come un campo singolo
+			if genere := m.riferimento(chiave); genere != "" && figlio.Genere == genereTesto && figlio.Riferimento == "" {
+				figlio.Riferimento = genere
+				figlio.IDRisultati = "rif-" + strings.ReplaceAll(figlio.Percorso, "/", "__")
+				if m.conf.NomeRiferimento != nil && figlio.Valore != "" {
+					figlio.NomeRiferito = m.conf.NomeRiferimento(genere, figlio.Valore)
+				}
+			}
+			n.Figli = append(n.Figli, figlio)
+		}
+	case genereVariante:
+		rami, discriminante := m.rami(s)
+		attuale := m.ramoDi(rami, discriminante, valore)
+		interno := m.disegnaRamo(rami[attuale].ref, valore, percorso, discriminante, etichetta)
+		interno.Aiuto, interno.Obbligatorio = n.Aiuto, richiesta
+		for i, r := range rami {
+			interno.Variante = append(interno.Variante, opzioneNodo{strconv.Itoa(i), r.etichetta, i == attuale})
+		}
+		return interno
+	case genereOggetto:
+		oggetto, _ := valore.(map[string]interface{})
+		m.disegnaProprieta(&n, nome, s, oggetto, m.proprieta(nome, s, ""), percorso)
+	}
+	return n
+}
+
+// disegnaRamo disegna il ramo scelto di un oneOf: un oggetto (senza il
+// discriminante) oppure un valore di altro genere.
+func (m *motoreModuli) disegnaRamo(ref *openapi3.SchemaRef, valore interface{}, percorso, discriminante, etichetta string) nodoModulo {
+	nome, s := m.apri(ref)
+	oggetto, ok := valore.(map[string]interface{})
+	if !ok {
+		return m.disegna(ref, valore, percorso, nome, etichetta, true)
+	}
+	n := nodoModulo{Genere: genereOggetto, Percorso: percorso, Etichetta: etichetta}
+	m.disegnaProprieta(&n, nome, s, oggetto, m.proprieta(nome, s, discriminante), percorso)
+	return n
+}
+
+// disegnaProprieta aggiunge a n le proprietà indicate di un oggetto: quelle
+// obbligatorie o con un valore tra i figli, i campi semplici vuoti tra i
+// facoltativi, le strutture facoltative assenti tra le mancanti.
+func (m *motoreModuli) disegnaProprieta(n *nodoModulo, nome string, s *openapi3.Schema, oggetto map[string]interface{}, proprieta []string, percorso string) {
+	for _, p := range proprieta {
+		ref := s.Properties[p]
+		_, sp := m.apri(ref)
+		chiave := nome + "." + p
+		richiesta := contiene(s.Required, p)
+		valore, presente := oggetto[p]
+		etichetta := m.etichetta(nome, p)
+		switch g := m.genere(sp, chiave); {
+		case !presente && (g == genereOggetto || g == genereElenco || g == genereVariante):
+			n.Mancanti = append(n.Mancanti, mancanteNodo{unisci(percorso, p), etichetta})
+		case !presente && !richiesta && g != genereSpunte && g != genereJSON:
+			n.Facoltativi = append(n.Facoltativi, m.disegna(ref, nil, unisci(percorso, p), chiave, etichetta, false))
+		default:
+			figlio := m.disegna(ref, valore, unisci(percorso, p), chiave, etichetta, richiesta)
+			figlio.Rimovibile = !richiesta && (figlio.Genere == genereOggetto || figlio.Genere == genereElenco)
+			n.Figli = append(n.Figli, figlio)
+		}
+	}
+}
+
+// disegnaPasso disegna le proprietà indicate del documento, il cui schema è
+// quello nominato: è il contenuto di un passo della creazione guidata.
+func (m *motoreModuli) disegnaPasso(schema string, documento map[string]interface{}, proprieta []string) nodoModulo {
+	nome, s := m.apri(m.schema(schema))
+	if nome == "" {
+		nome = schema
+	}
+	n := nodoModulo{Genere: genereOggetto}
+	m.disegnaProprieta(&n, nome, s, documento, proprieta, "")
+	// in un passo i campi semplici si vedono tutti, anche se vuoti
+	n.Figli = append(n.Figli, n.Facoltativi...)
+	n.Facoltativi = nil
+	ordine := map[string]int{}
+	for i, p := range proprieta {
+		ordine[p] = i
+	}
+	sort.SliceStable(n.Figli, func(a, b int) bool { return ordine[n.Figli[a].Percorso] < ordine[n.Figli[b].Percorso] })
+	return n
+}
+
+// aggiornaPasso riporta nel documento i campi del passo.
+func (m *motoreModuli) aggiornaPasso(schema string, documento map[string]interface{}, proprieta []string, form url.Values) {
+	nome, s := m.apri(m.schema(schema))
+	if nome == "" {
+		nome = schema
+	}
+	m.aggiornaProprieta(nome, s, documento, proprieta, "", form)
+}
+
+// errori valida il documento contro lo schema e restituisce i messaggi.
+func (m *motoreModuli) errori(schema string, documento map[string]interface{}) []string {
+	ref := m.schemi[schema]
+	if ref == nil || ref.Value == nil {
+		return []string{"schema " + schema + " non disponibile"}
+	}
+	err := ref.Value.VisitJSON(documento, openapi3.MultiErrors())
+	if err == nil {
+		return nil
+	}
+	return contenuti.ErroriSchema(err)
+}

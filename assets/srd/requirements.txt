@@ -1,0 +1,8 @@
+# Versioni fissate: l'estrazione del testo dipende dall'ordine in cui PyMuPDF
+# restituisce le righe. Con PyMuPDF 1.28.x il contenuto di alcune tabelle
+# (oggetti magici con cariche, tabelle di sottoclassi, Antenati draconici)
+# finisce dentro la prosa. 1.27.2.3 riproduce esattamente il JSON intermedio
+# di riferimento (srd-5e-2024-IT-35.json). Aggiornare solo dopo aver
+# confrontato il JSON rigenerato con quello di riferimento.
+pdfplumber==0.11.10
+PyMuPDF==1.27.2.3

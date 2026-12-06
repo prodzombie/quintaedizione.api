@@ -1,13 +1,10 @@
 package classi
 
-import (
-	"github.com/emiliopalmerini/quintaedizione.api/internal/shared"
+import "errors"
+
+var (
+	ErrClasseNotFound       = errors.New("classe non trovata")
+	ErrClasseIDMissing      = errors.New("id classe mancante")
+	ErrSottoclasseNotFound  = errors.New("sottoclasse non trovata")
+	ErrSottoclasseIDMissing = errors.New("id sottoclasse mancante")
 )
-
-func ErrClasseNotFound(id string) *shared.AppError {
-	return shared.NewNotFoundError("Classe", id)
-}
-
-func ErrSottoclasseNotFound(id string) *shared.AppError {
-	return shared.NewNotFoundError("SottoClasse", id)
-}

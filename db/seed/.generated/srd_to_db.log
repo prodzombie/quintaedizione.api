@@ -1,0 +1,66 @@
+﻿Entità processate: 1378
+Righe per tabella:
+  linguaggi: 19
+  oggetti: 513
+  oggetti_dotazioni: 63
+  proprieta_magiche_oggetto: 292
+  effetti_magici_oggetto: 210
+  armi: 38
+  armi_danno: 37
+  armi_proprieta: 70
+  armi_azioni: 7
+  armature: 13
+  utensili: 25
+  utensili_utilizzo: 34
+  utensili_tipo_creazione: 101
+  attrezzature_avventuriero: 80
+  focus_incantesimo: 14
+  focus_incantesimo_variazioni: 11
+  cavalcature_veicoli: 25
+  cibi_bevande_alloggi: 20
+  maestrie: 8
+  maestrie_armi: 171
+  condizioni: 17
+  talenti: 17
+  specie: 9
+  specie_velocita: 9
+  specie_lignaggi: 24
+  incantesimi: 339
+  incantesimi_componenti: 818
+  mostri: 336
+  mostri_velocita: 589
+  mostri_caratteristiche: 2016
+  mostri_abilita: 429
+  mostri_difese: 746
+  mostri_sensi: 645
+  mostri_punti_esperienza: 358
+  mostri_attacchi: 574
+  mostri_azioni: 371
+  classi: 12
+  classi_equipaggiamento_opzioni: 190
+  classi_proprieta: 240
+  classi_risorse: 217
+  sottoclassi: 12
+  sottoclassi_proprieta: 47
+  classi_sottoclassi: 12
+  incantesimi_classi: 879
+  sottoclassi_incantesimi: 29
+  tratti: 709
+  background: 4
+  background_caratteristiche: 12
+  background_competenze_abilita: 8
+  background_competenze_utensili: 3
+  background_equipaggiamento_opzione_a: 26
+  regole: 139
+Copertura dei parser a frase fissa:
+  area incantesimi: ricavata dalla descrizione: 85
+  cariche oggetti: con numero di cariche: 46
+  cariche oggetti: con recupero all'alba: 40
+  effetto-incantesimo: con scalatura per slot/livello: 44
+  effetto-incantesimo: incantesimi con effetto strutturato: 70
+  incantesimi mostri: collegate al catalogo: 319
+  incantesimi mostri: voci: 319
+  varianti oggetti: oggetti generati: 34
+
+SQL → db\seed\.generated\seed_completo.sql
+JSON → db\seed\.generated\conforme_swagger.json
