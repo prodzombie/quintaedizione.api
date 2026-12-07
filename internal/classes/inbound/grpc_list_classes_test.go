@@ -5,6 +5,8 @@ import (
 	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/classes"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -28,6 +30,29 @@ func TestListClassesScope(t *testing.T) {
 	items := response.GetItems()
 	if len(items) != 1 || items[0].GetSlug() != "barbarian" || items[0].GetName() != "Barbarian" {
 		t.Fatalf("ListClasses returned %v", items)
+	}
+}
+
+type classListErrorRepo struct {
+	classes.Repository
+	err error
+}
+
+func (r classListErrorRepo) List(context.Context, classes.ClassesListFilter) ([]classes.Class, bool, error) {
+	return nil, false, r.err
+}
+func TestListClassesReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := NewGRPCHandler(classes.NewService(classListErrorRepo{err: tt.err}, nil))
+		_, err := handler.ListClasses(t.Context(), &pb.ListClassesRequest{})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
 

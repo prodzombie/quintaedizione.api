@@ -85,7 +85,7 @@ func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClasse
 	for {
 		records, more, err := h.service.ListClasses(ctx, filter)
 		if err != nil {
-			return nil, err
+			return nil, platformgrpc.ReadError(err, "classes", "")
 		}
 		for _, record := range records {
 			response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
