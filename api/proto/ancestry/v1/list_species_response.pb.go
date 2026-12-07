@@ -24,6 +24,7 @@ const (
 type ListSpeciesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Summary             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListSpeciesResponse) GetItems() []*Summary {
 	return nil
 }
 
+func (x *ListSpeciesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_ancestry_v1_list_species_response_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_list_species_response_proto_rawDesc = "" +
 	"\n" +
-	"'ancestry/v1/list_species_response.proto\x12\vancestry.v1\x1a\x19ancestry/v1/summary.proto\"A\n" +
+	"'ancestry/v1/list_species_response.proto\x12\vancestry.v1\x1a\x19ancestry/v1/summary.proto\"i\n" +
 	"\x13ListSpeciesResponse\x12*\n" +
-	"\x05items\x18\x01 \x03(\v2\x14.ancestry.v1.SummaryR\x05itemsBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x14.ancestry.v1.SummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var (
 	file_ancestry_v1_list_species_response_proto_rawDescOnce sync.Once
