@@ -450,6 +450,18 @@ paths:
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
+  /languages:
+    parameters:
+      - name: rare
+        in: query
+        description: "Recorded 5.5e rarity flag. Legacy records without the field match neither value."
+        schema: {type: boolean}
+    get:
+      operationId: listLanguages
+      summary: List languages
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /magic-items:
     parameters:
       - name: rarity
@@ -614,6 +626,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /languages/{language_slug}:
+    get:
+      operationId: getLanguage
+      summary: Get languages detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: language_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/LanguageDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
 components:
   parameters:
     ClassSlug:
@@ -647,6 +679,18 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    LanguageDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        description: {type: string}
+        is_rare: {type: boolean}
+        name: {type: string}
+        note: {type: string}
+        script: {type: string}
+        slug: {type: string}
+        type: {type: string}
+        typical_speakers: {type: array, items: {type: string}}
     RuleDetail:
       type: object
       required: [slug, name]

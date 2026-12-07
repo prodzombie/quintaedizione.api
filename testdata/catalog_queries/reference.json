@@ -1,3 +1,8 @@
 [
-  {"edition":"5e","resource":"rules","query":"parent=combat","slugs":["actions-in-combat","cover","damage-and-healing"],"more":true}
+  {"edition":"5e","resource":"rules","query":"parent=combat","slugs":["actions-in-combat","cover","damage-and-healing"],"more":true},
+  {"edition":"5e","resource":"languages","query":"rare=false","slugs":[],"more":false},
+  {"edition":"5.5e","resource":"languages","query":"rare=false","slugs":["common","common-sign-language","draconic"],"more":true},
+  {"edition":"5e","resource":"languages","query":"rare=true","slugs":[],"more":false},
+  {"edition":"5.5e","resource":"languages","query":"rare=true","slugs":["abyssal","celestial","deep-speech"],"more":true},
+  {"edition":"5.5e","resource":"languages","query":"rare=sometimes","invalid":true}
 ]

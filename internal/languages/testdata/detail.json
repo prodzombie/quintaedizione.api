@@ -1,0 +1,116 @@
+[
+  {
+    "name": "5e_languages_common",
+    "edition": "5e",
+    "path": "/v1/languages/common",
+    "seed": [
+      {
+        "collection": "languages",
+        "data": {
+          "slug": "common",
+          "name": "Common",
+          "type": "Standard",
+          "typical_speakers": [
+            "Humans"
+          ],
+          "script": "Common"
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "common",
+      "name": "Common",
+      "type": "Standard",
+      "typical_speakers": [
+        "Humans"
+      ],
+      "script": "Common"
+    }
+  },
+  {
+    "name": "languages_unknown",
+    "edition": "5e",
+    "path": "/v1/languages/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Language with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "languages_invalid",
+    "edition": "5e",
+    "path": "/v1/languages/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "language_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "languages_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/languages/common",
+    "seed": [
+      {
+        "collection": "languages",
+        "data": {
+          "slug": "common",
+          "name": "Common",
+          "type": "Standard",
+          "typical_speakers": [
+            "Humans"
+          ],
+          "script": "Common"
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Language with id 'common' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_languages_common",
+    "edition": "5.5e",
+    "path": "/v1/languages/common",
+    "seed": [
+      {
+        "collection": "languages",
+        "data": {
+          "slug": "common",
+          "name": "Common",
+          "is_rare": false,
+          "note": ""
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "common",
+      "name": "Common",
+      "is_rare": false,
+      "note": ""
+    }
+  }
+]
