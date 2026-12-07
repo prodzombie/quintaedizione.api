@@ -98,6 +98,8 @@ func (a *App) setupRoutes() {
 
 		classesHandler := inbound.NewHandler(a.deps.ClassesService)
 		r.Mount("/classes", classesHandler.Routes())
+		cfg := a.deps.Config.Database
+		mountCatalogRoutes(r, a.client.Database(cfg.Name), cfg.Edition, a.deps.Logger)
 	})
 
 	a.router = r

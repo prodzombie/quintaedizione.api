@@ -1,0 +1,350 @@
+[
+  {
+    "name": "5e_spells_acid-arrow",
+    "edition": "5e",
+    "path": "/v1/spells/acid-arrow",
+    "seed": [
+      {
+        "collection": "spells",
+        "data": {
+          "slug": "acid-arrow",
+          "name": "Acid Arrow",
+          "desc": [
+            "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn."
+          ],
+          "higher_level": [
+            "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
+          ],
+          "range": "90 feet",
+          "components": [
+            "V",
+            "S",
+            "M"
+          ],
+          "material": "Powdered rhubarb leaf and an adder's stomach.",
+          "ritual": false,
+          "duration": "Instantaneous",
+          "concentration": false,
+          "casting_time": "1 action",
+          "level": 2,
+          "attack_type": "ranged",
+          "damage": [
+            {
+              "damage_type": {
+                "slug": "acid",
+                "name": "Acid"
+              },
+              "damage_at_slot_level": {
+                "2": "4d4",
+                "3": "5d4",
+                "4": "6d4",
+                "5": "7d4",
+                "6": "8d4",
+                "7": "9d4",
+                "8": "10d4",
+                "9": "11d4"
+              }
+            }
+          ],
+          "school": {
+            "slug": "evocation",
+            "name": "Evocation"
+          },
+          "classes": [
+            {
+              "slug": "wizard",
+              "name": "Wizard"
+            }
+          ],
+          "subclasses": [
+            {
+              "slug": "lore",
+              "name": "Lore"
+            },
+            {
+              "slug": "land",
+              "name": "Land"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "acid-arrow",
+      "name": "Acid Arrow",
+      "description": [
+        "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn."
+      ],
+      "higher_level": [
+        "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
+      ],
+      "range": "90 feet",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "material": "Powdered rhubarb leaf and an adder's stomach.",
+      "ritual": false,
+      "duration": "Instantaneous",
+      "concentration": false,
+      "casting_time": "1 action",
+      "level": 2,
+      "attack_type": "ranged",
+      "damage": [
+        {
+          "damage_type": {
+            "slug": "acid",
+            "name": "Acid"
+          },
+          "damage_at_slot_level": {
+            "2": "4d4",
+            "3": "5d4",
+            "4": "6d4",
+            "5": "7d4",
+            "6": "8d4",
+            "7": "9d4",
+            "8": "10d4",
+            "9": "11d4"
+          }
+        }
+      ],
+      "school": {
+        "slug": "evocation",
+        "name": "Evocation"
+      },
+      "classes": [
+        {
+          "slug": "wizard",
+          "name": "Wizard"
+        }
+      ],
+      "subclasses": [
+        {
+          "slug": "lore",
+          "name": "Lore"
+        },
+        {
+          "slug": "land",
+          "name": "Land"
+        }
+      ]
+    }
+  },
+  {
+    "name": "spells_unknown",
+    "edition": "5e",
+    "path": "/v1/spells/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Spell with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "spells_invalid",
+    "edition": "5e",
+    "path": "/v1/spells/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "spell_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "spells_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/spells/acid-arrow",
+    "seed": [
+      {
+        "collection": "spells",
+        "data": {
+          "slug": "acid-arrow",
+          "name": "Acid Arrow",
+          "desc": [
+            "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn."
+          ],
+          "higher_level": [
+            "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
+          ],
+          "range": "90 feet",
+          "components": [
+            "V",
+            "S",
+            "M"
+          ],
+          "material": "Powdered rhubarb leaf and an adder's stomach.",
+          "ritual": false,
+          "duration": "Instantaneous",
+          "concentration": false,
+          "casting_time": "1 action",
+          "level": 2,
+          "attack_type": "ranged",
+          "damage": [
+            {
+              "damage_type": {
+                "slug": "acid",
+                "name": "Acid"
+              },
+              "damage_at_slot_level": {
+                "2": "4d4",
+                "3": "5d4",
+                "4": "6d4",
+                "5": "7d4",
+                "6": "8d4",
+                "7": "9d4",
+                "8": "10d4",
+                "9": "11d4"
+              }
+            }
+          ],
+          "school": {
+            "slug": "evocation",
+            "name": "Evocation"
+          },
+          "classes": [
+            {
+              "slug": "wizard",
+              "name": "Wizard"
+            }
+          ],
+          "subclasses": [
+            {
+              "slug": "lore",
+              "name": "Lore"
+            },
+            {
+              "slug": "land",
+              "name": "Land"
+            }
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Spell with id 'acid-arrow' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_spells_acid-arrow",
+    "edition": "5.5e",
+    "path": "/v1/spells/acid-arrow",
+    "seed": [
+      {
+        "collection": "spells",
+        "data": {
+          "slug": "acid-arrow",
+          "name": "Acid Arrow",
+          "level": 2,
+          "school": {
+            "slug": "evocation",
+            "name": "Evocation"
+          },
+          "classes": [
+            {
+              "slug": "wizard",
+              "name": "Wizard"
+            }
+          ],
+          "casting_time": "Action",
+          "ritual": false,
+          "range": "90 feet",
+          "components": [
+            "V",
+            "S",
+            "M"
+          ],
+          "material": "powdered rhubarb leaf",
+          "duration": "Instantaneous",
+          "concentration": false,
+          "attack_type": "ranged",
+          "damage": {
+            "damage_type": {
+              "slug": "acid",
+              "name": "Acid"
+            },
+            "damage_at_slot_level": {
+              "2": "4d4",
+              "3": "5d4",
+              "4": "6d4",
+              "5": "7d4",
+              "6": "8d4",
+              "7": "9d4",
+              "8": "10d4",
+              "9": "11d4"
+            }
+          },
+          "description": "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage only.",
+          "higher_level": "The damage (both initial and later) increases by 1d4 for each spell slot level above 2."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "acid-arrow",
+      "name": "Acid Arrow",
+      "level": 2,
+      "school": {
+        "slug": "evocation",
+        "name": "Evocation"
+      },
+      "classes": [
+        {
+          "slug": "wizard",
+          "name": "Wizard"
+        }
+      ],
+      "casting_time": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "material": "powdered rhubarb leaf",
+      "duration": "Instantaneous",
+      "concentration": false,
+      "attack_type": "ranged",
+      "damage": {
+        "damage_type": {
+          "slug": "acid",
+          "name": "Acid"
+        },
+        "damage_at_slot_level": {
+          "2": "4d4",
+          "3": "5d4",
+          "4": "6d4",
+          "5": "7d4",
+          "6": "8d4",
+          "7": "9d4",
+          "8": "10d4",
+          "9": "11d4"
+        }
+      },
+      "description": "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage only.",
+      "higher_level": "The damage (both initial and later) increases by 1d4 for each spell slot level above 2."
+    }
+  }
+]

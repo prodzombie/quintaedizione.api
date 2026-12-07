@@ -113,6 +113,12 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}` | Class detail and progression |
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
+| GET | `/v1/spells/{spell_slug}` | Spell detail |
+
+Every top-level resource in this table also supports GET on its collection path.
+For example, `GET /v1/spells?$limit=2` returns spell summaries in `items`,
+each with a `slug` and `name`. Fetch the detail path for the full record.
+A collection with no matches in the configured edition returns `{"items":[]}`.
 
 Subclass detail includes a `levels` array ordered by class level. Each entry
 contains the level number and the granted features with their slugs, names and
@@ -197,8 +203,18 @@ available for the edition, such as `primary_ability`, `spellcasting`, and
 | `source` | string, repeatable | Filter by reference source (up to 10 values) |
 | `sort` | string | Sort order: `asc` or `desc` |
 | `$limit` | integer | Items per page (1–100, default 20) |
-| `$after` | string | Cursor for the class list |
+| `$after` | string | Cursor for top-level resource lists |
 | `$offset` | integer | Offset for the subclass list |
+
+Domain filters combine with name, source, sorting and pagination. Different
+keys must all match. Repeating a spell level selects any of those levels.
+Keep the same filters when following a cursor.
+
+| Resource | Example |
+| --- | --- |
+| Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
+
+A record with a missing field does not match that filter.
 
 For example, filter by name and pass multiple source values:
 
@@ -209,7 +225,8 @@ curl --get 'http://localhost:8080/v1/classes' \
   --data-urlencode 'source=DND 2014'
 ```
 
-The `/v1/classes` response contains classes in `items`. To continue, pass
+Top-level lists sort by name and break ties by slug in the same direction.
+The `/v1/classes` response contains classes in `items`. To continue any top-level list, pass
 `next_cursor` as `$after` in the next request with the same filters and sort
 order. The final page omits `next_cursor`. Subclass list responses contain
 `page`, `number_of_items`, and `subclasses`.

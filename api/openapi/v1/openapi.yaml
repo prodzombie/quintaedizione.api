@@ -11,7 +11,7 @@ paths:
       summary: List classes
       security:
         - ApiKey: []
-      parameters:
+      parameters: &cursorListParameters
         - name: name
           in: query
           schema: {type: string, maxLength: 100}
@@ -173,6 +173,55 @@ paths:
               schema: {$ref: "#/components/schemas/SubclassDetail"}
         default:
           $ref: "#/components/responses/Error"
+  /spells:
+    parameters:
+      - name: class
+        in: query
+        description: "Slug of a class with access to the spell."
+        schema: {type: string}
+      - name: level
+        in: query
+        description: "Spell levels to include. Repeat to match any supplied level."
+        schema: {type: array, items: {type: integer, minimum: 0, maximum: 9}}
+      - name: school
+        in: query
+        description: "Magic school slug."
+        schema: {type: string}
+      - name: ritual
+        in: query
+        description: "Whether the spell is a ritual."
+        schema: {type: boolean}
+    get:
+      operationId: listSpells
+      summary: List spell summaries
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: &summaryListResponses
+        "200":
+          $ref: "#/components/responses/SummaryPage"
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
+  /spells/{spell_slug}:
+    get:
+      operationId: getSpell
+      summary: Get spells detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: spell_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SpellDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
 components:
   parameters:
     ClassSlug:
@@ -185,6 +234,16 @@ components:
         maxLength: 50
         pattern: '^[A-Za-z0-9_-]+$'
   responses:
+    SummaryPage:
+      description: Summaries for the configured edition
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [items]
+            properties:
+              items: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+              next_cursor: {type: string, description: Present when more items follow}
     Error:
       description: Request error
       content:
@@ -196,6 +255,30 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    SpellDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        area_of_effect: {type: object}
+        attack_type: {type: string}
+        casting_time: {type: string}
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        components: {type: array, items: {type: string}}
+        concentration: {type: boolean}
+        damage: {type: [array, object], items: {type: object}}
+        dc: {type: object}
+        description: {type: [array, string], items: {type: string}}
+        duration: {type: string}
+        heal_at_slot_level: {type: object}
+        higher_level: {type: [array, string], items: {type: string}}
+        level: {type: integer}
+        material: {type: string}
+        name: {type: string}
+        range: {type: string}
+        ritual: {type: boolean}
+        school: {$ref: "#/components/schemas/SRDReference"}
+        slug: {type: string}
+        subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     Class:
       allOf:
         - $ref: "#/components/schemas/ClassFacts"

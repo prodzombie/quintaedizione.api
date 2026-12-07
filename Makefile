@@ -18,7 +18,7 @@ test:
 	go test ./internal/...
 
 test-e2e:
-	go test -tags e2e -v .
+	go test -tags 'e2e queryacceptance' -v . ./internal/app
 
 bench:
 	go test -bench=. -benchmem ./internal/...
