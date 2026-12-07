@@ -60,7 +60,7 @@ func NewGRPCHandler(service *ancestry.Service, listSpecies, listRaces func(conte
 func (h *GRPCHandler) ListRaces(ctx context.Context, req *pb.ListRacesRequest) (*pb.ListRacesResponse, error) {
 	records, err := h.listRaces(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "races", "")
 	}
 	response := &pb.ListRacesResponse{}
 	for _, record := range records {
