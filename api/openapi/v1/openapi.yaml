@@ -318,6 +318,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /equipment/{equipment_slug}:
+    get:
+      operationId: getEquipment
+      summary: Get equipment detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: equipment_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/EquipmentDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -363,6 +383,18 @@ paths:
     get:
       operationId: listBackgrounds
       summary: List backgrounds
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /equipment:
+    parameters:
+      - name: category
+        in: query
+        description: "Slug of an equipment category."
+        schema: {type: string}
+    get:
+      operationId: listEquipment
+      summary: List equipment
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -503,6 +535,47 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    EquipmentDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        ability: {$ref: "#/components/schemas/SRDReference"}
+        ammunition: {$ref: "#/components/schemas/SRDReference"}
+        armor_category: {type: string}
+        armor_class: {type: object}
+        capacity: {type: string}
+        category_range: {type: string}
+        contents: {type: array, items: {type: object}}
+        cost: {type: object}
+        craft: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        damage: {type: object}
+        description: {type: [array, string], items: {type: string}}
+        doff_time: {type: string}
+        don_time: {type: string}
+        equipment_categories: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        gear_category: {$ref: "#/components/schemas/SRDReference"}
+        image: {type: string}
+        mastery: {$ref: "#/components/schemas/SRDReference"}
+        name: {type: string}
+        notes: {type: array, items: {type: string}}
+        properties: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        quantity: {type: integer}
+        range: {type: object}
+        slug: {type: string}
+        special: {type: array, items: {type: string}}
+        speed: {type: object}
+        stealth_disadvantage: {type: boolean}
+        storage: {$ref: "#/components/schemas/SRDReference"}
+        str_minimum: {type: integer}
+        throw_range: {type: object}
+        tool_category: {type: string}
+        two_handed_damage: {type: object}
+        utilize: {type: array, items: {type: object}}
+        vehicle_category: {type: string}
+        weapon_category: {type: string}
+        weapon_range: {type: string}
+        weight: {type: number}
     ProficiencyDetail:
       type: object
       required: [slug, name]
