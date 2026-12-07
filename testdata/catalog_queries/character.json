@@ -1,6 +1,8 @@
 [
   {"edition":"5e","resource":"classes","query":"saving_throw=wis","slugs":["cleric","druid","paladin"],"more":true},
   {"edition":"5.5e","resource":"classes","query":"saving_throw=wis","slugs":["cleric","druid","paladin"],"more":true},
+  {"edition":"5e","resource":"races","query":"size=Small","slugs":["gnome","halfling"],"more":false},
+  {"edition":"5.5e","resource":"species","query":"size=Small","slugs":["gnome","halfling","human"],"more":true},
   {"edition":"5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":[],"more":false},
   {"edition":"5.5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":["acolyte","sage"],"more":false}
 ]

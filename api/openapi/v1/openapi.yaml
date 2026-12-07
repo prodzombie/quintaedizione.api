@@ -198,6 +198,46 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /races/{race_slug}:
+    get:
+      operationId: getRace
+      summary: Get races detail (5e)
+      security: [{ApiKey: []}]
+      parameters:
+        - name: race_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RaceDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
+  /species/{species_slug}:
+    get:
+      operationId: getSpecies
+      summary: Get species detail (5.5e)
+      security: [{ApiKey: []}]
+      parameters:
+        - name: species_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SpeciesDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -236,6 +276,30 @@ paths:
     get:
       operationId: listBackgrounds
       summary: List backgrounds
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /races:
+    parameters:
+      - name: size
+        in: query
+        description: "Recorded size."
+        schema: {type: string}
+    get:
+      operationId: listRaces
+      summary: List races
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /species:
+    parameters:
+      - name: size
+        in: query
+        description: "Fixed size or one of the offered size options."
+        schema: {type: string}
+    get:
+      operationId: listSpecies
+      summary: List species
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -316,6 +380,36 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    RaceDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        ability_bonus_options: {type: object}
+        ability_bonuses: {type: array, items: {type: object}}
+        age: {type: string}
+        alignment: {type: string}
+        language_desc: {type: string}
+        language_options: {type: object}
+        languages: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        size: {type: string}
+        size_description: {type: string}
+        slug: {type: string}
+        speed: {type: integer}
+        subraces: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    SpeciesDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        name: {type: string}
+        size: {type: string}
+        size_options: {type: object}
+        slug: {type: string}
+        speed: {type: integer}
+        subspecies: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        type: {type: string}
     BackgroundDetail:
       type: object
       required: [slug, name]

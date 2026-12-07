@@ -1,0 +1,1116 @@
+[
+  {
+    "name": "5e_races_dwarf",
+    "edition": "5e",
+    "path": "/v1/races/dwarf",
+    "seed": [
+      {
+        "collection": "races",
+        "data": {
+          "slug": "dwarf",
+          "name": "Dwarf",
+          "speed": 25,
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "con",
+                "name": "CON"
+              },
+              "bonus": 2
+            }
+          ],
+          "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+          "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+          "size": "Medium",
+          "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+          "languages": [
+            {
+              "slug": "common",
+              "name": "Common"
+            },
+            {
+              "slug": "dwarvish",
+              "name": "Dwarvish"
+            }
+          ],
+          "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+          "traits": [
+            {
+              "slug": "darkvision",
+              "name": "Darkvision"
+            },
+            {
+              "slug": "dwarven-resilience",
+              "name": "Dwarven Resilience"
+            },
+            {
+              "slug": "stonecunning",
+              "name": "Stonecunning"
+            },
+            {
+              "slug": "dwarven-combat-training",
+              "name": "Dwarven Combat Training"
+            },
+            {
+              "slug": "tool-proficiency",
+              "name": "Tool Proficiency"
+            }
+          ],
+          "subraces": [
+            {
+              "slug": "hill-dwarf",
+              "name": "Hill Dwarf"
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subraces",
+        "data": {
+          "slug": "hill-dwarf",
+          "name": "Hill Dwarf",
+          "race": {
+            "slug": "dwarf",
+            "name": "Dwarf"
+          },
+          "desc": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "wis",
+                "name": "WIS"
+              },
+              "bonus": 1
+            }
+          ],
+          "racial_traits": [
+            {
+              "slug": "dwarven-toughness",
+              "name": "Dwarven Toughness"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "dwarf",
+      "name": "Dwarf",
+      "speed": 25,
+      "ability_bonuses": [
+        {
+          "ability_score": {
+            "slug": "con",
+            "name": "CON"
+          },
+          "bonus": 2
+        }
+      ],
+      "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+      "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+      "size": "Medium",
+      "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+      "languages": [
+        {
+          "slug": "common",
+          "name": "Common"
+        },
+        {
+          "slug": "dwarvish",
+          "name": "Dwarvish"
+        }
+      ],
+      "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+      "traits": [
+        {
+          "slug": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "slug": "dwarven-resilience",
+          "name": "Dwarven Resilience"
+        },
+        {
+          "slug": "stonecunning",
+          "name": "Stonecunning"
+        },
+        {
+          "slug": "dwarven-combat-training",
+          "name": "Dwarven Combat Training"
+        },
+        {
+          "slug": "tool-proficiency",
+          "name": "Tool Proficiency"
+        }
+      ],
+      "subraces": [
+        {
+          "slug": "hill-dwarf",
+          "name": "Hill Dwarf",
+          "detail": {
+            "slug": "hill-dwarf",
+            "name": "Hill Dwarf",
+            "race": {
+              "slug": "dwarf",
+              "name": "Dwarf"
+            },
+            "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+            "ability_bonuses": [
+              {
+                "ability_score": {
+                  "slug": "wis",
+                  "name": "WIS"
+                },
+                "bonus": 1
+              }
+            ],
+            "racial_traits": [
+              {
+                "slug": "dwarven-toughness",
+                "name": "Dwarven Toughness"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "5e_races_dwarf_child_update",
+    "edition": "5e",
+    "path": "/v1/races/dwarf",
+    "seed": [
+      {
+        "collection": "races",
+        "data": {
+          "slug": "dwarf",
+          "name": "Dwarf",
+          "speed": 25,
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "con",
+                "name": "CON"
+              },
+              "bonus": 2
+            }
+          ],
+          "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+          "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+          "size": "Medium",
+          "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+          "languages": [
+            {
+              "slug": "common",
+              "name": "Common"
+            },
+            {
+              "slug": "dwarvish",
+              "name": "Dwarvish"
+            }
+          ],
+          "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+          "traits": [
+            {
+              "slug": "darkvision",
+              "name": "Darkvision"
+            },
+            {
+              "slug": "dwarven-resilience",
+              "name": "Dwarven Resilience"
+            },
+            {
+              "slug": "stonecunning",
+              "name": "Stonecunning"
+            },
+            {
+              "slug": "dwarven-combat-training",
+              "name": "Dwarven Combat Training"
+            },
+            {
+              "slug": "tool-proficiency",
+              "name": "Tool Proficiency"
+            }
+          ],
+          "subraces": [
+            {
+              "slug": "hill-dwarf",
+              "name": "Hill Dwarf"
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subraces",
+        "data": {
+          "slug": "hill-dwarf",
+          "name": "Hill Dwarf",
+          "race": {
+            "slug": "dwarf",
+            "name": "Dwarf"
+          },
+          "desc": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "wis",
+                "name": "WIS"
+              },
+              "bonus": 1
+            }
+          ],
+          "racial_traits": [
+            {
+              "slug": "dwarven-toughness",
+              "name": "Dwarven Toughness"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "dwarf",
+      "name": "Dwarf",
+      "speed": 25,
+      "ability_bonuses": [
+        {
+          "ability_score": {
+            "slug": "con",
+            "name": "CON"
+          },
+          "bonus": 2
+        }
+      ],
+      "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+      "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+      "size": "Medium",
+      "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+      "languages": [
+        {
+          "slug": "common",
+          "name": "Common"
+        },
+        {
+          "slug": "dwarvish",
+          "name": "Dwarvish"
+        }
+      ],
+      "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+      "traits": [
+        {
+          "slug": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "slug": "dwarven-resilience",
+          "name": "Dwarven Resilience"
+        },
+        {
+          "slug": "stonecunning",
+          "name": "Stonecunning"
+        },
+        {
+          "slug": "dwarven-combat-training",
+          "name": "Dwarven Combat Training"
+        },
+        {
+          "slug": "tool-proficiency",
+          "name": "Tool Proficiency"
+        }
+      ],
+      "subraces": [
+        {
+          "slug": "hill-dwarf",
+          "name": "Hill Dwarf",
+          "detail": {
+            "slug": "hill-dwarf",
+            "name": "Updated child name",
+            "race": {
+              "slug": "dwarf",
+              "name": "Dwarf"
+            },
+            "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+            "ability_bonuses": [
+              {
+                "ability_score": {
+                  "slug": "wis",
+                  "name": "WIS"
+                },
+                "bonus": 1
+              }
+            ],
+            "racial_traits": [
+              {
+                "slug": "dwarven-toughness",
+                "name": "Dwarven Toughness"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "replace": [
+      {
+        "collection": "subraces",
+        "data": {
+          "slug": "hill-dwarf",
+          "name": "Updated child name",
+          "race": {
+            "slug": "dwarf",
+            "name": "Dwarf"
+          },
+          "desc": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "wis",
+                "name": "WIS"
+              },
+              "bonus": 1
+            }
+          ],
+          "racial_traits": [
+            {
+              "slug": "dwarven-toughness",
+              "name": "Dwarven Toughness"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "races_unknown",
+    "edition": "5e",
+    "path": "/v1/races/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Race with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "races_invalid",
+    "edition": "5e",
+    "path": "/v1/races/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "race_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "races_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/races/dwarf",
+    "seed": [
+      {
+        "collection": "races",
+        "data": {
+          "slug": "dwarf",
+          "name": "Dwarf",
+          "speed": 25,
+          "ability_bonuses": [
+            {
+              "ability_score": {
+                "slug": "con",
+                "name": "CON"
+              },
+              "bonus": 2
+            }
+          ],
+          "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+          "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+          "size": "Medium",
+          "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+          "languages": [
+            {
+              "slug": "common",
+              "name": "Common"
+            },
+            {
+              "slug": "dwarvish",
+              "name": "Dwarvish"
+            }
+          ],
+          "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+          "traits": [
+            {
+              "slug": "darkvision",
+              "name": "Darkvision"
+            },
+            {
+              "slug": "dwarven-resilience",
+              "name": "Dwarven Resilience"
+            },
+            {
+              "slug": "stonecunning",
+              "name": "Stonecunning"
+            },
+            {
+              "slug": "dwarven-combat-training",
+              "name": "Dwarven Combat Training"
+            },
+            {
+              "slug": "tool-proficiency",
+              "name": "Tool Proficiency"
+            }
+          ],
+          "subraces": [
+            {
+              "slug": "hill-dwarf",
+              "name": "Hill Dwarf"
+            }
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Race with id 'dwarf' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_species_dragonborn",
+    "edition": "5.5e",
+    "path": "/v1/species/dragonborn",
+    "seed": [
+      {
+        "collection": "species",
+        "data": {
+          "slug": "dragonborn",
+          "name": "Dragonborn",
+          "type": "Humanoid",
+          "size": "Medium",
+          "speed": 30,
+          "subspecies": [
+            {
+              "slug": "draconic-ancestor-black",
+              "name": "Draconic Ancestor: Black"
+            },
+            {
+              "slug": "draconic-ancestor-blue",
+              "name": "Draconic Ancestor: Blue"
+            },
+            {
+              "slug": "draconic-ancestor-brass",
+              "name": "Draconic Ancestor: Brass"
+            },
+            {
+              "slug": "draconic-ancestor-bronze",
+              "name": "Draconic Ancestor: Bronze"
+            },
+            {
+              "slug": "draconic-ancestor-copper",
+              "name": "Draconic Ancestor: Copper"
+            },
+            {
+              "slug": "draconic-ancestor-gold",
+              "name": "Draconic Ancestor: Gold"
+            },
+            {
+              "slug": "draconic-ancestor-green",
+              "name": "Draconic Ancestor: Green"
+            },
+            {
+              "slug": "draconic-ancestor-red",
+              "name": "Draconic Ancestor: Red"
+            },
+            {
+              "slug": "draconic-ancestor-silver",
+              "name": "Draconic Ancestor: Silver"
+            },
+            {
+              "slug": "draconic-ancestor-white",
+              "name": "Draconic Ancestor: White"
+            }
+          ],
+          "traits": [
+            {
+              "slug": "draconic-ancestry",
+              "name": "Draconic Ancestry"
+            },
+            {
+              "slug": "darkvision-60",
+              "name": "Darkvision (60 ft.)"
+            },
+            {
+              "slug": "draconic-flight",
+              "name": "Draconic Flight"
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subspecies",
+        "data": {
+          "slug": "draconic-ancestor-black",
+          "name": "Draconic Ancestor: Black",
+          "damage_type": {
+            "slug": "acid",
+            "name": "Acid"
+          },
+          "species": {
+            "slug": "dragonborn",
+            "name": "Dragonborn"
+          },
+          "traits": [
+            {
+              "slug": "draconic-breath-weapon-acid",
+              "name": "Breath Weapon: Acid",
+              "level": 1
+            },
+            {
+              "slug": "draconic-damage-resistance-acid",
+              "name": "Damage Resistance: Acid",
+              "level": 1
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subspecies",
+        "data": {
+          "slug": "draconic-ancestor-blue",
+          "name": "Draconic Ancestor: Blue",
+          "damage_type": {
+            "slug": "lightning",
+            "name": "Lightning"
+          },
+          "species": {
+            "slug": "dragonborn",
+            "name": "Dragonborn"
+          },
+          "traits": [
+            {
+              "slug": "draconic-breath-weapon-lightning",
+              "name": "Breath Weapon: Lightning",
+              "level": 1
+            },
+            {
+              "slug": "draconic-damage-resistance-lightning",
+              "name": "Damage Resistance: Lightning",
+              "level": 1
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "dragonborn",
+      "name": "Dragonborn",
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "subspecies": [
+        {
+          "slug": "draconic-ancestor-black",
+          "name": "Draconic Ancestor: Black",
+          "detail": {
+            "slug": "draconic-ancestor-black",
+            "name": "Draconic Ancestor: Black",
+            "damage_type": {
+              "slug": "acid",
+              "name": "Acid"
+            },
+            "species": {
+              "slug": "dragonborn",
+              "name": "Dragonborn"
+            },
+            "traits": [
+              {
+                "slug": "draconic-breath-weapon-acid",
+                "name": "Breath Weapon: Acid",
+                "level": 1
+              },
+              {
+                "slug": "draconic-damage-resistance-acid",
+                "name": "Damage Resistance: Acid",
+                "level": 1
+              }
+            ]
+          }
+        },
+        {
+          "slug": "draconic-ancestor-blue",
+          "name": "Draconic Ancestor: Blue",
+          "detail": {
+            "slug": "draconic-ancestor-blue",
+            "name": "Draconic Ancestor: Blue",
+            "damage_type": {
+              "slug": "lightning",
+              "name": "Lightning"
+            },
+            "species": {
+              "slug": "dragonborn",
+              "name": "Dragonborn"
+            },
+            "traits": [
+              {
+                "slug": "draconic-breath-weapon-lightning",
+                "name": "Breath Weapon: Lightning",
+                "level": 1
+              },
+              {
+                "slug": "draconic-damage-resistance-lightning",
+                "name": "Damage Resistance: Lightning",
+                "level": 1
+              }
+            ]
+          }
+        },
+        {
+          "slug": "draconic-ancestor-brass",
+          "name": "Draconic Ancestor: Brass"
+        },
+        {
+          "slug": "draconic-ancestor-bronze",
+          "name": "Draconic Ancestor: Bronze"
+        },
+        {
+          "slug": "draconic-ancestor-copper",
+          "name": "Draconic Ancestor: Copper"
+        },
+        {
+          "slug": "draconic-ancestor-gold",
+          "name": "Draconic Ancestor: Gold"
+        },
+        {
+          "slug": "draconic-ancestor-green",
+          "name": "Draconic Ancestor: Green"
+        },
+        {
+          "slug": "draconic-ancestor-red",
+          "name": "Draconic Ancestor: Red"
+        },
+        {
+          "slug": "draconic-ancestor-silver",
+          "name": "Draconic Ancestor: Silver"
+        },
+        {
+          "slug": "draconic-ancestor-white",
+          "name": "Draconic Ancestor: White"
+        }
+      ],
+      "traits": [
+        {
+          "slug": "draconic-ancestry",
+          "name": "Draconic Ancestry"
+        },
+        {
+          "slug": "darkvision-60",
+          "name": "Darkvision (60 ft.)"
+        },
+        {
+          "slug": "draconic-flight",
+          "name": "Draconic Flight"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_species_dragonborn_child_update",
+    "edition": "5.5e",
+    "path": "/v1/species/dragonborn",
+    "seed": [
+      {
+        "collection": "species",
+        "data": {
+          "slug": "dragonborn",
+          "name": "Dragonborn",
+          "type": "Humanoid",
+          "size": "Medium",
+          "speed": 30,
+          "subspecies": [
+            {
+              "slug": "draconic-ancestor-black",
+              "name": "Draconic Ancestor: Black"
+            },
+            {
+              "slug": "draconic-ancestor-blue",
+              "name": "Draconic Ancestor: Blue"
+            },
+            {
+              "slug": "draconic-ancestor-brass",
+              "name": "Draconic Ancestor: Brass"
+            },
+            {
+              "slug": "draconic-ancestor-bronze",
+              "name": "Draconic Ancestor: Bronze"
+            },
+            {
+              "slug": "draconic-ancestor-copper",
+              "name": "Draconic Ancestor: Copper"
+            },
+            {
+              "slug": "draconic-ancestor-gold",
+              "name": "Draconic Ancestor: Gold"
+            },
+            {
+              "slug": "draconic-ancestor-green",
+              "name": "Draconic Ancestor: Green"
+            },
+            {
+              "slug": "draconic-ancestor-red",
+              "name": "Draconic Ancestor: Red"
+            },
+            {
+              "slug": "draconic-ancestor-silver",
+              "name": "Draconic Ancestor: Silver"
+            },
+            {
+              "slug": "draconic-ancestor-white",
+              "name": "Draconic Ancestor: White"
+            }
+          ],
+          "traits": [
+            {
+              "slug": "draconic-ancestry",
+              "name": "Draconic Ancestry"
+            },
+            {
+              "slug": "darkvision-60",
+              "name": "Darkvision (60 ft.)"
+            },
+            {
+              "slug": "draconic-flight",
+              "name": "Draconic Flight"
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subspecies",
+        "data": {
+          "slug": "draconic-ancestor-black",
+          "name": "Draconic Ancestor: Black",
+          "damage_type": {
+            "slug": "acid",
+            "name": "Acid"
+          },
+          "species": {
+            "slug": "dragonborn",
+            "name": "Dragonborn"
+          },
+          "traits": [
+            {
+              "slug": "draconic-breath-weapon-acid",
+              "name": "Breath Weapon: Acid",
+              "level": 1
+            },
+            {
+              "slug": "draconic-damage-resistance-acid",
+              "name": "Damage Resistance: Acid",
+              "level": 1
+            }
+          ]
+        }
+      },
+      {
+        "collection": "subspecies",
+        "data": {
+          "slug": "draconic-ancestor-blue",
+          "name": "Draconic Ancestor: Blue",
+          "damage_type": {
+            "slug": "lightning",
+            "name": "Lightning"
+          },
+          "species": {
+            "slug": "dragonborn",
+            "name": "Dragonborn"
+          },
+          "traits": [
+            {
+              "slug": "draconic-breath-weapon-lightning",
+              "name": "Breath Weapon: Lightning",
+              "level": 1
+            },
+            {
+              "slug": "draconic-damage-resistance-lightning",
+              "name": "Damage Resistance: Lightning",
+              "level": 1
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "dragonborn",
+      "name": "Dragonborn",
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "subspecies": [
+        {
+          "slug": "draconic-ancestor-black",
+          "name": "Draconic Ancestor: Black",
+          "detail": {
+            "slug": "draconic-ancestor-black",
+            "name": "Updated child name",
+            "damage_type": {
+              "slug": "acid",
+              "name": "Acid"
+            },
+            "species": {
+              "slug": "dragonborn",
+              "name": "Dragonborn"
+            },
+            "traits": [
+              {
+                "slug": "draconic-breath-weapon-acid",
+                "name": "Breath Weapon: Acid",
+                "level": 1
+              },
+              {
+                "slug": "draconic-damage-resistance-acid",
+                "name": "Damage Resistance: Acid",
+                "level": 1
+              }
+            ]
+          }
+        },
+        {
+          "slug": "draconic-ancestor-blue",
+          "name": "Draconic Ancestor: Blue",
+          "detail": {
+            "slug": "draconic-ancestor-blue",
+            "name": "Draconic Ancestor: Blue",
+            "damage_type": {
+              "slug": "lightning",
+              "name": "Lightning"
+            },
+            "species": {
+              "slug": "dragonborn",
+              "name": "Dragonborn"
+            },
+            "traits": [
+              {
+                "slug": "draconic-breath-weapon-lightning",
+                "name": "Breath Weapon: Lightning",
+                "level": 1
+              },
+              {
+                "slug": "draconic-damage-resistance-lightning",
+                "name": "Damage Resistance: Lightning",
+                "level": 1
+              }
+            ]
+          }
+        },
+        {
+          "slug": "draconic-ancestor-brass",
+          "name": "Draconic Ancestor: Brass"
+        },
+        {
+          "slug": "draconic-ancestor-bronze",
+          "name": "Draconic Ancestor: Bronze"
+        },
+        {
+          "slug": "draconic-ancestor-copper",
+          "name": "Draconic Ancestor: Copper"
+        },
+        {
+          "slug": "draconic-ancestor-gold",
+          "name": "Draconic Ancestor: Gold"
+        },
+        {
+          "slug": "draconic-ancestor-green",
+          "name": "Draconic Ancestor: Green"
+        },
+        {
+          "slug": "draconic-ancestor-red",
+          "name": "Draconic Ancestor: Red"
+        },
+        {
+          "slug": "draconic-ancestor-silver",
+          "name": "Draconic Ancestor: Silver"
+        },
+        {
+          "slug": "draconic-ancestor-white",
+          "name": "Draconic Ancestor: White"
+        }
+      ],
+      "traits": [
+        {
+          "slug": "draconic-ancestry",
+          "name": "Draconic Ancestry"
+        },
+        {
+          "slug": "darkvision-60",
+          "name": "Darkvision (60 ft.)"
+        },
+        {
+          "slug": "draconic-flight",
+          "name": "Draconic Flight"
+        }
+      ]
+    },
+    "replace": [
+      {
+        "collection": "subspecies",
+        "data": {
+          "slug": "draconic-ancestor-black",
+          "name": "Updated child name",
+          "damage_type": {
+            "slug": "acid",
+            "name": "Acid"
+          },
+          "species": {
+            "slug": "dragonborn",
+            "name": "Dragonborn"
+          },
+          "traits": [
+            {
+              "slug": "draconic-breath-weapon-acid",
+              "name": "Breath Weapon: Acid",
+              "level": 1
+            },
+            {
+              "slug": "draconic-damage-resistance-acid",
+              "name": "Damage Resistance: Acid",
+              "level": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "species_unknown",
+    "edition": "5.5e",
+    "path": "/v1/species/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Species with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "species_invalid",
+    "edition": "5.5e",
+    "path": "/v1/species/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "species_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "species_foreign_edition_only",
+    "edition": "5e",
+    "path": "/v1/species/dragonborn",
+    "seed": [
+      {
+        "collection": "species",
+        "data": {
+          "slug": "dragonborn",
+          "name": "Dragonborn",
+          "type": "Humanoid",
+          "size": "Medium",
+          "speed": 30,
+          "subspecies": [
+            {
+              "slug": "draconic-ancestor-black",
+              "name": "Draconic Ancestor: Black"
+            },
+            {
+              "slug": "draconic-ancestor-blue",
+              "name": "Draconic Ancestor: Blue"
+            },
+            {
+              "slug": "draconic-ancestor-brass",
+              "name": "Draconic Ancestor: Brass"
+            },
+            {
+              "slug": "draconic-ancestor-bronze",
+              "name": "Draconic Ancestor: Bronze"
+            },
+            {
+              "slug": "draconic-ancestor-copper",
+              "name": "Draconic Ancestor: Copper"
+            },
+            {
+              "slug": "draconic-ancestor-gold",
+              "name": "Draconic Ancestor: Gold"
+            },
+            {
+              "slug": "draconic-ancestor-green",
+              "name": "Draconic Ancestor: Green"
+            },
+            {
+              "slug": "draconic-ancestor-red",
+              "name": "Draconic Ancestor: Red"
+            },
+            {
+              "slug": "draconic-ancestor-silver",
+              "name": "Draconic Ancestor: Silver"
+            },
+            {
+              "slug": "draconic-ancestor-white",
+              "name": "Draconic Ancestor: White"
+            }
+          ],
+          "traits": [
+            {
+              "slug": "draconic-ancestry",
+              "name": "Draconic Ancestry"
+            },
+            {
+              "slug": "darkvision-60",
+              "name": "Darkvision (60 ft.)"
+            },
+            {
+              "slug": "draconic-flight",
+              "name": "Draconic Flight"
+            }
+          ]
+        },
+        "edition": "5.5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Species with id 'dragonborn' not found"
+        }
+      ]
+    }
+  }
+]
