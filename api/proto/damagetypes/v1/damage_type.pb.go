@@ -22,12 +22,13 @@ const (
 )
 
 type DamageType struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Slug                  string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name                  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description           *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	DescriptionParagraphs []string               `protobuf:"bytes,4,rep,name=description_paragraphs,json=descriptionParagraphs,proto3" json:"description_paragraphs,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *DamageType) Reset() {
@@ -81,16 +82,24 @@ func (x *DamageType) GetDescription() string {
 	return ""
 }
 
+func (x *DamageType) GetDescriptionParagraphs() []string {
+	if x != nil {
+		return x.DescriptionParagraphs
+	}
+	return nil
+}
+
 var File_damagetypes_v1_damage_type_proto protoreflect.FileDescriptor
 
 const file_damagetypes_v1_damage_type_proto_rawDesc = "" +
 	"\n" +
-	" damagetypes/v1/damage_type.proto\x12\x0edamagetypes.v1\"k\n" +
+	" damagetypes/v1/damage_type.proto\x12\x0edamagetypes.v1\"\xa2\x01\n" +
 	"\n" +
 	"DamageType\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
+	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01\x125\n" +
+	"\x16description_paragraphs\x18\x04 \x03(\tR\x15descriptionParagraphsB\x0e\n" +
 	"\f_descriptionBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
 
 var (
