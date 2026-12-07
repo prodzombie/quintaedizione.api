@@ -7,7 +7,11 @@ import (
 )
 
 type ClassesPosition = shared.ListPosition
-type ClassesListFilter = shared.CursorListFilter
+type ClassesListFilter struct {
+	shared.ListFilter
+	After       *ClassesPosition
+	SavingThrow string
+}
 
 type Repository interface {
 	List(ctx context.Context, filter ClassesListFilter) ([]Class, bool, error)

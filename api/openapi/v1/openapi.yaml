@@ -6,6 +6,11 @@ servers:
   - url: /v1
 paths:
   /classes:
+    parameters:
+      - name: saving_throw
+        in: query
+        description: "Ability slug for a saving throw granted by the class."
+        schema: {type: string}
     get:
       operationId: listClasses
       summary: List classes
