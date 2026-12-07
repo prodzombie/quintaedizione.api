@@ -24,3 +24,18 @@ func TestE2E_GRPCGetDamageType(t *testing.T) {
 		t.Fatalf("GetDamageType returned %v", got)
 	}
 }
+
+func TestE2E_GRPCListDamageTypes(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "damage-types", "acid", bson.M{"slug": "acid", "name": "Acid"})
+	api.insertClass(t, "barbarian", "Barbarian", 12)
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := damagetypesv1.NewDamageTypesServiceClient(conn).ListDamageTypes(ctx, &damagetypesv1.ListDamageTypesRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "acid" || items[0].GetName() != "Acid" {
+		t.Fatalf("ListDamageTypes returned %v", items)
+	}
+}
