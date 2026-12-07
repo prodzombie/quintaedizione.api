@@ -20,3 +20,15 @@ func (h *GRPCHandler) GetAbilityScore(ctx context.Context, req *pb.GetAbilitySco
 
 	return &pb.GetAbilityScoreResponse{AbilityScore: detail}, nil
 }
+
+func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*pb.GetSkillResponse, error) {
+	record, err := h.service.GetSkill(ctx, req.GetSlug())
+	if err != nil {
+		return nil, err
+	}
+	detail := &pb.Skill{Slug: record.Slug, Name: record.Name}
+	if ref := record.AbilityScore; ref != nil {
+		detail.AbilityScore = &pb.AbilityReference{Slug: ref.Slug, Name: ref.Name}
+	}
+	return &pb.GetSkillResponse{Skill: detail}, nil
+}

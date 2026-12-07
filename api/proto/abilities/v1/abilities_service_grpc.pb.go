@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	AbilitiesService_GetAbilityScore_FullMethodName = "/abilities.v1.AbilitiesService/GetAbilityScore"
+	AbilitiesService_GetSkill_FullMethodName        = "/abilities.v1.AbilitiesService/GetSkill"
 )
 
 // AbilitiesServiceClient is the client API for AbilitiesService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AbilitiesServiceClient interface {
 	GetAbilityScore(ctx context.Context, in *GetAbilityScoreRequest, opts ...grpc.CallOption) (*GetAbilityScoreResponse, error)
+	GetSkill(ctx context.Context, in *GetSkillRequest, opts ...grpc.CallOption) (*GetSkillResponse, error)
 }
 
 type abilitiesServiceClient struct {
@@ -47,11 +49,22 @@ func (c *abilitiesServiceClient) GetAbilityScore(ctx context.Context, in *GetAbi
 	return out, nil
 }
 
+func (c *abilitiesServiceClient) GetSkill(ctx context.Context, in *GetSkillRequest, opts ...grpc.CallOption) (*GetSkillResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSkillResponse)
+	err := c.cc.Invoke(ctx, AbilitiesService_GetSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AbilitiesServiceServer is the server API for AbilitiesService service.
 // All implementations must embed UnimplementedAbilitiesServiceServer
 // for forward compatibility.
 type AbilitiesServiceServer interface {
 	GetAbilityScore(context.Context, *GetAbilityScoreRequest) (*GetAbilityScoreResponse, error)
+	GetSkill(context.Context, *GetSkillRequest) (*GetSkillResponse, error)
 	mustEmbedUnimplementedAbilitiesServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedAbilitiesServiceServer struct{}
 
 func (UnimplementedAbilitiesServiceServer) GetAbilityScore(context.Context, *GetAbilityScoreRequest) (*GetAbilityScoreResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetAbilityScore not implemented")
+}
+func (UnimplementedAbilitiesServiceServer) GetSkill(context.Context, *GetSkillRequest) (*GetSkillResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSkill not implemented")
 }
 func (UnimplementedAbilitiesServiceServer) mustEmbedUnimplementedAbilitiesServiceServer() {}
 func (UnimplementedAbilitiesServiceServer) testEmbeddedByValue()                          {}
@@ -104,6 +120,24 @@ func _AbilitiesService_GetAbilityScore_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AbilitiesService_GetSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AbilitiesServiceServer).GetSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AbilitiesService_GetSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AbilitiesServiceServer).GetSkill(ctx, req.(*GetSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AbilitiesService_ServiceDesc is the grpc.ServiceDesc for AbilitiesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var AbilitiesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAbilityScore",
 			Handler:    _AbilitiesService_GetAbilityScore_Handler,
+		},
+		{
+			MethodName: "GetSkill",
+			Handler:    _AbilitiesService_GetSkill_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
