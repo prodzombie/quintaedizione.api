@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AlignmentsService_GetAlignment_FullMethodName = "/alignments.v1.AlignmentsService/GetAlignment"
+	AlignmentsService_GetAlignment_FullMethodName   = "/alignments.v1.AlignmentsService/GetAlignment"
+	AlignmentsService_ListAlignments_FullMethodName = "/alignments.v1.AlignmentsService/ListAlignments"
 )
 
 // AlignmentsServiceClient is the client API for AlignmentsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AlignmentsServiceClient interface {
 	GetAlignment(ctx context.Context, in *GetAlignmentRequest, opts ...grpc.CallOption) (*GetAlignmentResponse, error)
+	ListAlignments(ctx context.Context, in *ListAlignmentsRequest, opts ...grpc.CallOption) (*ListAlignmentsResponse, error)
 }
 
 type alignmentsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *alignmentsServiceClient) GetAlignment(ctx context.Context, in *GetAlign
 	return out, nil
 }
 
+func (c *alignmentsServiceClient) ListAlignments(ctx context.Context, in *ListAlignmentsRequest, opts ...grpc.CallOption) (*ListAlignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAlignmentsResponse)
+	err := c.cc.Invoke(ctx, AlignmentsService_ListAlignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AlignmentsServiceServer is the server API for AlignmentsService service.
 // All implementations must embed UnimplementedAlignmentsServiceServer
 // for forward compatibility.
 type AlignmentsServiceServer interface {
 	GetAlignment(context.Context, *GetAlignmentRequest) (*GetAlignmentResponse, error)
+	ListAlignments(context.Context, *ListAlignmentsRequest) (*ListAlignmentsResponse, error)
 	mustEmbedUnimplementedAlignmentsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedAlignmentsServiceServer struct{}
 
 func (UnimplementedAlignmentsServiceServer) GetAlignment(context.Context, *GetAlignmentRequest) (*GetAlignmentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetAlignment not implemented")
+}
+func (UnimplementedAlignmentsServiceServer) ListAlignments(context.Context, *ListAlignmentsRequest) (*ListAlignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAlignments not implemented")
 }
 func (UnimplementedAlignmentsServiceServer) mustEmbedUnimplementedAlignmentsServiceServer() {}
 func (UnimplementedAlignmentsServiceServer) testEmbeddedByValue()                           {}
@@ -104,6 +120,24 @@ func _AlignmentsService_GetAlignment_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AlignmentsService_ListAlignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAlignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AlignmentsServiceServer).ListAlignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AlignmentsService_ListAlignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AlignmentsServiceServer).ListAlignments(ctx, req.(*ListAlignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AlignmentsService_ServiceDesc is the grpc.ServiceDesc for AlignmentsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var AlignmentsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAlignment",
 			Handler:    _AlignmentsService_GetAlignment_Handler,
+		},
+		{
+			MethodName: "ListAlignments",
+			Handler:    _AlignmentsService_ListAlignments_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -24,19 +24,24 @@ var File_alignments_v1_alignments_service_proto protoreflect.FileDescriptor
 
 const file_alignments_v1_alignments_service_proto_rawDesc = "" +
 	"\n" +
-	"&alignments/v1/alignments_service.proto\x12\ralignments.v1\x1a)alignments/v1/get_alignment_request.proto\x1a*alignments/v1/get_alignment_response.proto2l\n" +
+	"&alignments/v1/alignments_service.proto\x12\ralignments.v1\x1a)alignments/v1/get_alignment_request.proto\x1a*alignments/v1/get_alignment_response.proto\x1a+alignments/v1/list_alignments_request.proto\x1a,alignments/v1/list_alignments_response.proto2\xcb\x01\n" +
 	"\x11AlignmentsService\x12W\n" +
-	"\fGetAlignment\x12\".alignments.v1.GetAlignmentRequest\x1a#.alignments.v1.GetAlignmentResponseBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1b\x06proto3"
+	"\fGetAlignment\x12\".alignments.v1.GetAlignmentRequest\x1a#.alignments.v1.GetAlignmentResponse\x12]\n" +
+	"\x0eListAlignments\x12$.alignments.v1.ListAlignmentsRequest\x1a%.alignments.v1.ListAlignmentsResponseBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1b\x06proto3"
 
 var file_alignments_v1_alignments_service_proto_goTypes = []any{
-	(*GetAlignmentRequest)(nil),  // 0: alignments.v1.GetAlignmentRequest
-	(*GetAlignmentResponse)(nil), // 1: alignments.v1.GetAlignmentResponse
+	(*GetAlignmentRequest)(nil),    // 0: alignments.v1.GetAlignmentRequest
+	(*ListAlignmentsRequest)(nil),  // 1: alignments.v1.ListAlignmentsRequest
+	(*GetAlignmentResponse)(nil),   // 2: alignments.v1.GetAlignmentResponse
+	(*ListAlignmentsResponse)(nil), // 3: alignments.v1.ListAlignmentsResponse
 }
 var file_alignments_v1_alignments_service_proto_depIdxs = []int32{
 	0, // 0: alignments.v1.AlignmentsService.GetAlignment:input_type -> alignments.v1.GetAlignmentRequest
-	1, // 1: alignments.v1.AlignmentsService.GetAlignment:output_type -> alignments.v1.GetAlignmentResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: alignments.v1.AlignmentsService.ListAlignments:input_type -> alignments.v1.ListAlignmentsRequest
+	2, // 2: alignments.v1.AlignmentsService.GetAlignment:output_type -> alignments.v1.GetAlignmentResponse
+	3, // 3: alignments.v1.AlignmentsService.ListAlignments:output_type -> alignments.v1.ListAlignmentsResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -49,6 +54,8 @@ func file_alignments_v1_alignments_service_proto_init() {
 	}
 	file_alignments_v1_get_alignment_request_proto_init()
 	file_alignments_v1_get_alignment_response_proto_init()
+	file_alignments_v1_list_alignments_request_proto_init()
+	file_alignments_v1_list_alignments_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
