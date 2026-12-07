@@ -19,6 +19,7 @@ func TestPublishedDetails(t *testing.T) {
 	for _, pkg := range []string{
 		"backgrounds",
 		"spells",
+		"ancestry",
 	} {
 		t.Run(pkg, func(t *testing.T) {
 			path := filepath.Join("..", pkg, "testdata", "detail.json")

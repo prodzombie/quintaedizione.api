@@ -114,6 +114,8 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
+| GET | `/v1/races/{race_slug}` | Race detail (5e) |
+| GET | `/v1/species/{species_slug}` | Species detail (5.5e) |
 | GET | `/v1/backgrounds/{background_slug}` | Background detail |
 
 Every top-level resource in this table also supports GET on its collection path.
@@ -214,6 +216,7 @@ Keep the same filters when following a cursor.
 | Resource | Example |
 | --- | --- |
 | Classes | `/v1/classes?saving_throw=wis` |
+| Races and species | `/v1/races?size=Small`, `/v1/species?size=Small` (includes selectable sizes) |
 | Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
 
 A record with a missing field does not match that filter.
