@@ -21,6 +21,138 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ListPoisonsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPoisonsRequest) Reset() {
+	*x = ListPoisonsRequest{}
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPoisonsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPoisonsRequest) ProtoMessage() {}
+
+func (x *ListPoisonsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPoisonsRequest.ProtoReflect.Descriptor instead.
+func (*ListPoisonsRequest) Descriptor() ([]byte, []int) {
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ListPoisonsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*PoisonSummary       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPoisonsResponse) Reset() {
+	*x = ListPoisonsResponse{}
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPoisonsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPoisonsResponse) ProtoMessage() {}
+
+func (x *ListPoisonsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPoisonsResponse.ProtoReflect.Descriptor instead.
+func (*ListPoisonsResponse) Descriptor() ([]byte, []int) {
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListPoisonsResponse) GetItems() []*PoisonSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type PoisonSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PoisonSummary) Reset() {
+	*x = PoisonSummary{}
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PoisonSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PoisonSummary) ProtoMessage() {}
+
+func (x *PoisonSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PoisonSummary.ProtoReflect.Descriptor instead.
+func (*PoisonSummary) Descriptor() ([]byte, []int) {
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *PoisonSummary) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *PoisonSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type GetPoisonRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -30,7 +162,7 @@ type GetPoisonRequest struct {
 
 func (x *GetPoisonRequest) Reset() {
 	*x = GetPoisonRequest{}
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[0]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +174,7 @@ func (x *GetPoisonRequest) String() string {
 func (*GetPoisonRequest) ProtoMessage() {}
 
 func (x *GetPoisonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[0]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +187,7 @@ func (x *GetPoisonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPoisonRequest.ProtoReflect.Descriptor instead.
 func (*GetPoisonRequest) Descriptor() ([]byte, []int) {
-	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{0}
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetPoisonRequest) GetSlug() string {
@@ -74,7 +206,7 @@ type GetPoisonResponse struct {
 
 func (x *GetPoisonResponse) Reset() {
 	*x = GetPoisonResponse{}
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[1]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +218,7 @@ func (x *GetPoisonResponse) String() string {
 func (*GetPoisonResponse) ProtoMessage() {}
 
 func (x *GetPoisonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[1]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +231,7 @@ func (x *GetPoisonResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPoisonResponse.ProtoReflect.Descriptor instead.
 func (*GetPoisonResponse) Descriptor() ([]byte, []int) {
-	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{1}
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetPoisonResponse) GetPoison() *Poison {
@@ -120,7 +252,7 @@ type Poison struct {
 
 func (x *Poison) Reset() {
 	*x = Poison{}
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[2]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +264,7 @@ func (x *Poison) String() string {
 func (*Poison) ProtoMessage() {}
 
 func (x *Poison) ProtoReflect() protoreflect.Message {
-	mi := &file_poisons_v1_poisons_service_proto_msgTypes[2]
+	mi := &file_poisons_v1_poisons_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +277,7 @@ func (x *Poison) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Poison.ProtoReflect.Descriptor instead.
 func (*Poison) Descriptor() ([]byte, []int) {
-	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{2}
+	return file_poisons_v1_poisons_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Poison) GetSlug() string {
@@ -174,7 +306,13 @@ var File_poisons_v1_poisons_service_proto protoreflect.FileDescriptor
 const file_poisons_v1_poisons_service_proto_rawDesc = "" +
 	"\n" +
 	" poisons/v1/poisons_service.proto\x12\n" +
-	"poisons.v1\"&\n" +
+	"poisons.v1\"\x14\n" +
+	"\x12ListPoisonsRequest\"F\n" +
+	"\x13ListPoisonsResponse\x12/\n" +
+	"\x05items\x18\x01 \x03(\v2\x19.poisons.v1.PoisonSummaryR\x05items\"7\n" +
+	"\rPoisonSummary\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"&\n" +
 	"\x10GetPoisonRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"?\n" +
 	"\x11GetPoisonResponse\x12*\n" +
@@ -182,9 +320,10 @@ const file_poisons_v1_poisons_service_proto_rawDesc = "" +
 	"\x06Poison\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04type\x18\x03 \x01(\tR\x04type2Z\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type2\xaa\x01\n" +
 	"\x0ePoisonsService\x12H\n" +
-	"\tGetPoison\x12\x1c.poisons.v1.GetPoisonRequest\x1a\x1d.poisons.v1.GetPoisonResponseBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
+	"\tGetPoison\x12\x1c.poisons.v1.GetPoisonRequest\x1a\x1d.poisons.v1.GetPoisonResponse\x12N\n" +
+	"\vListPoisons\x12\x1e.poisons.v1.ListPoisonsRequest\x1a\x1f.poisons.v1.ListPoisonsResponseBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
 
 var (
 	file_poisons_v1_poisons_service_proto_rawDescOnce sync.Once
@@ -198,21 +337,27 @@ func file_poisons_v1_poisons_service_proto_rawDescGZIP() []byte {
 	return file_poisons_v1_poisons_service_proto_rawDescData
 }
 
-var file_poisons_v1_poisons_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_poisons_v1_poisons_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_poisons_v1_poisons_service_proto_goTypes = []any{
-	(*GetPoisonRequest)(nil),  // 0: poisons.v1.GetPoisonRequest
-	(*GetPoisonResponse)(nil), // 1: poisons.v1.GetPoisonResponse
-	(*Poison)(nil),            // 2: poisons.v1.Poison
+	(*ListPoisonsRequest)(nil),  // 0: poisons.v1.ListPoisonsRequest
+	(*ListPoisonsResponse)(nil), // 1: poisons.v1.ListPoisonsResponse
+	(*PoisonSummary)(nil),       // 2: poisons.v1.PoisonSummary
+	(*GetPoisonRequest)(nil),    // 3: poisons.v1.GetPoisonRequest
+	(*GetPoisonResponse)(nil),   // 4: poisons.v1.GetPoisonResponse
+	(*Poison)(nil),              // 5: poisons.v1.Poison
 }
 var file_poisons_v1_poisons_service_proto_depIdxs = []int32{
-	2, // 0: poisons.v1.GetPoisonResponse.poison:type_name -> poisons.v1.Poison
-	0, // 1: poisons.v1.PoisonsService.GetPoison:input_type -> poisons.v1.GetPoisonRequest
-	1, // 2: poisons.v1.PoisonsService.GetPoison:output_type -> poisons.v1.GetPoisonResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: poisons.v1.ListPoisonsResponse.items:type_name -> poisons.v1.PoisonSummary
+	5, // 1: poisons.v1.GetPoisonResponse.poison:type_name -> poisons.v1.Poison
+	3, // 2: poisons.v1.PoisonsService.GetPoison:input_type -> poisons.v1.GetPoisonRequest
+	0, // 3: poisons.v1.PoisonsService.ListPoisons:input_type -> poisons.v1.ListPoisonsRequest
+	4, // 4: poisons.v1.PoisonsService.GetPoison:output_type -> poisons.v1.GetPoisonResponse
+	1, // 5: poisons.v1.PoisonsService.ListPoisons:output_type -> poisons.v1.ListPoisonsResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_poisons_v1_poisons_service_proto_init() }
@@ -226,7 +371,7 @@ func file_poisons_v1_poisons_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_poisons_v1_poisons_service_proto_rawDesc), len(file_poisons_v1_poisons_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

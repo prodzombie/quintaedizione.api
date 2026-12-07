@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PoisonsService_GetPoison_FullMethodName = "/poisons.v1.PoisonsService/GetPoison"
+	PoisonsService_GetPoison_FullMethodName   = "/poisons.v1.PoisonsService/GetPoison"
+	PoisonsService_ListPoisons_FullMethodName = "/poisons.v1.PoisonsService/ListPoisons"
 )
 
 // PoisonsServiceClient is the client API for PoisonsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PoisonsServiceClient interface {
 	GetPoison(ctx context.Context, in *GetPoisonRequest, opts ...grpc.CallOption) (*GetPoisonResponse, error)
+	ListPoisons(ctx context.Context, in *ListPoisonsRequest, opts ...grpc.CallOption) (*ListPoisonsResponse, error)
 }
 
 type poisonsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *poisonsServiceClient) GetPoison(ctx context.Context, in *GetPoisonReque
 	return out, nil
 }
 
+func (c *poisonsServiceClient) ListPoisons(ctx context.Context, in *ListPoisonsRequest, opts ...grpc.CallOption) (*ListPoisonsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPoisonsResponse)
+	err := c.cc.Invoke(ctx, PoisonsService_ListPoisons_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PoisonsServiceServer is the server API for PoisonsService service.
 // All implementations must embed UnimplementedPoisonsServiceServer
 // for forward compatibility.
 type PoisonsServiceServer interface {
 	GetPoison(context.Context, *GetPoisonRequest) (*GetPoisonResponse, error)
+	ListPoisons(context.Context, *ListPoisonsRequest) (*ListPoisonsResponse, error)
 	mustEmbedUnimplementedPoisonsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedPoisonsServiceServer struct{}
 
 func (UnimplementedPoisonsServiceServer) GetPoison(context.Context, *GetPoisonRequest) (*GetPoisonResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPoison not implemented")
+}
+func (UnimplementedPoisonsServiceServer) ListPoisons(context.Context, *ListPoisonsRequest) (*ListPoisonsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPoisons not implemented")
 }
 func (UnimplementedPoisonsServiceServer) mustEmbedUnimplementedPoisonsServiceServer() {}
 func (UnimplementedPoisonsServiceServer) testEmbeddedByValue()                        {}
@@ -104,6 +120,24 @@ func _PoisonsService_GetPoison_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PoisonsService_ListPoisons_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPoisonsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PoisonsServiceServer).ListPoisons(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PoisonsService_ListPoisons_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PoisonsServiceServer).ListPoisons(ctx, req.(*ListPoisonsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PoisonsService_ServiceDesc is the grpc.ServiceDesc for PoisonsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var PoisonsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPoison",
 			Handler:    _PoisonsService_GetPoison_Handler,
+		},
+		{
+			MethodName: "ListPoisons",
+			Handler:    _PoisonsService_ListPoisons_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

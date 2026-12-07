@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/
 
 service PoisonsService {
   rpc GetPoison(GetPoisonRequest) returns (GetPoisonResponse);
+  rpc ListPoisons(ListPoisonsRequest) returns (ListPoisonsResponse);
+}
+
+message ListPoisonsRequest {}
+
+message ListPoisonsResponse {
+  repeated PoisonSummary items = 1;
+}
+
+message PoisonSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetPoisonRequest {
