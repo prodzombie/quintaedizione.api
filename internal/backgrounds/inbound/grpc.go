@@ -36,7 +36,7 @@ func NewGRPCHandler(service *backgrounds.Service, listBackgrounds func(context.C
 func (h *GRPCHandler) ListBackgrounds(ctx context.Context, req *pb.ListBackgroundsRequest) (*pb.ListBackgroundsResponse, error) {
 	records, err := h.listBackgrounds(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "backgrounds", "")
 	}
 	response := &pb.ListBackgroundsResponse{}
 	for _, record := range records {
