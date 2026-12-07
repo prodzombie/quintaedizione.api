@@ -56,3 +56,13 @@ func TestGetSpeciesReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetSpeciesRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: ancestry.NewService(speciesErrorRepo{}, "5.5e")}
+	for _, req := range []*pb.GetSpeciesRequest{nil, {Slug: "bad.slug"}} {
+		_, err := handler.GetSpecies(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetSpecies(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}

@@ -16,6 +16,9 @@ type GRPCHandler struct {
 }
 
 func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest) (*pb.GetSpeciesResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetSpecies(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "species", req.GetSlug())
