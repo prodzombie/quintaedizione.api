@@ -7,10 +7,21 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/magicitems"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+func TestMagicItemsListFailure(t *testing.T) {
+	h := NewGRPCHandler(nil, func(context.Context) ([]platformmongo.Summary, error) {
+		return nil, errors.New("private storage failure")
+	})
+	_, err := h.ListMagicItems(t.Context(), &pb.ListMagicItemsRequest{})
+	if status.Code(err) != codes.Internal || status.Convert(err).Message() == "private storage failure" {
+		t.Fatalf("ListMagicItems error = %v, want internal status without storage details", err)
+	}
+}
 
 func TestMagicItemLookupStatus(t *testing.T) {
 	for _, tc := range []struct {
