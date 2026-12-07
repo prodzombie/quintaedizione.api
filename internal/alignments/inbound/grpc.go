@@ -34,7 +34,7 @@ func NewGRPCHandler(service *alignments.Service, listAlignments func(context.Con
 func (h *GRPCHandler) ListAlignments(ctx context.Context, req *pb.ListAlignmentsRequest) (*pb.ListAlignmentsResponse, error) {
 	records, err := h.listAlignments(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "alignments", "")
 	}
 	response := &pb.ListAlignmentsResponse{}
 	for _, record := range records {
