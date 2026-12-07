@@ -22,7 +22,7 @@ func TestGetEquipmentReturnsDetails(t *testing.T) {
 			t.Fatalf("lookup received context %v, slug %q", c, slug)
 		}
 
-		return &equipment.Equipment{"slug": "backpack", "name": "Backpack", "cost": bson.M{"unit": "gp"}}, nil
+		return &equipment.Equipment{"slug": "backpack", "name": "Backpack", "cost": bson.M{"quantity": 2, "unit": "gp"}}, nil
 	})
 	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetEquipment(ctx, &equipmentv1.GetEquipmentRequest{Slug: "backpack"})
@@ -30,7 +30,7 @@ func TestGetEquipmentReturnsDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetEquipment()
-	if got.GetSlug() != "backpack" || got.GetName() != "Backpack" || got.GetCostUnit() != "gp" {
+	if got.GetSlug() != "backpack" || got.GetName() != "Backpack" || got.GetCost().GetUnit() != "gp" || got.GetCost().GetQuantity() != 2 {
 		t.Fatalf("unexpected details: %v", got)
 	}
 }

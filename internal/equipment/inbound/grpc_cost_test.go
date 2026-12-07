@@ -23,7 +23,7 @@ func TestGetEquipmentReadsStoredCost(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if unit := response.GetEquipment().GetCostUnit(); unit != "sp" {
-		t.Fatalf("cost unit = %q, want sp", unit)
+	if cost := response.GetEquipment().GetCost(); cost.GetQuantity() != 1 || cost.GetUnit() != "sp" {
+		t.Fatalf("cost = %v, want 1 sp", cost)
 	}
 }

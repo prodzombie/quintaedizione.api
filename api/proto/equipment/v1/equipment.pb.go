@@ -25,7 +25,7 @@ type Equipment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	CostUnit      string                 `protobuf:"bytes,3,opt,name=cost_unit,json=costUnit,proto3" json:"cost_unit,omitempty"`
+	Cost          *Cost                  `protobuf:"bytes,3,opt,name=cost,proto3" json:"cost,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,22 +74,22 @@ func (x *Equipment) GetName() string {
 	return ""
 }
 
-func (x *Equipment) GetCostUnit() string {
+func (x *Equipment) GetCost() *Cost {
 	if x != nil {
-		return x.CostUnit
+		return x.Cost
 	}
-	return ""
+	return nil
 }
 
 var File_equipment_v1_equipment_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_proto_rawDesc = "" +
 	"\n" +
-	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\"P\n" +
+	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x17equipment/v1/cost.proto\"[\n" +
 	"\tEquipment\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
-	"\tcost_unit\x18\x03 \x01(\tR\bcostUnitBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
+	"\x04cost\x18\x03 \x01(\v2\x12.equipment.v1.CostR\x04costBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var (
 	file_equipment_v1_equipment_proto_rawDescOnce sync.Once
@@ -106,13 +106,15 @@ func file_equipment_v1_equipment_proto_rawDescGZIP() []byte {
 var file_equipment_v1_equipment_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_equipment_v1_equipment_proto_goTypes = []any{
 	(*Equipment)(nil), // 0: equipment.v1.Equipment
+	(*Cost)(nil),      // 1: equipment.v1.Cost
 }
 var file_equipment_v1_equipment_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: equipment.v1.Equipment.cost:type_name -> equipment.v1.Cost
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_equipment_v1_equipment_proto_init() }
@@ -120,6 +122,7 @@ func file_equipment_v1_equipment_proto_init() {
 	if File_equipment_v1_equipment_proto != nil {
 		return
 	}
+	file_equipment_v1_cost_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

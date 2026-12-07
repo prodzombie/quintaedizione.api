@@ -20,7 +20,7 @@ func TestE2E_GRPCGetEquipment(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetEquipment()
-	if got.GetSlug() != "backpack" || got.GetName() != "Backpack" || got.GetCostUnit() != "gp" {
+	if got.GetSlug() != "backpack" || got.GetName() != "Backpack" || got.GetCost().GetUnit() != "gp" || got.GetCost().GetQuantity() != 2 {
 		t.Fatalf("GetEquipment returned %v", got)
 	}
 }

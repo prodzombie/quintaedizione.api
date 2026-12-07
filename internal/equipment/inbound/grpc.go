@@ -42,17 +42,16 @@ func (h *GRPCHandler) GetEquipment(ctx context.Context, request *equipmentv1.Get
 	data := *record
 	slug, _ := data["slug"].(string)
 	name, _ := data["name"].(string)
-	var unit string
-	switch cost := data["cost"].(type) {
-	case bson.M:
-		unit, _ = cost["unit"].(string)
-	case bson.D:
-		for _, field := range cost {
-			if field.Key == "unit" {
-				unit, _ = field.Value.(string)
-				break
-			}
+	item := &equipmentv1.Equipment{Slug: slug, Name: name}
+	if cost := data["cost"]; cost != nil {
+		raw, err := bson.Marshal(cost)
+		if err != nil {
+			return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
+		}
+		item.Cost = &equipmentv1.Cost{}
+		if err := bson.Unmarshal(raw, item.Cost); err != nil {
+			return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
 		}
 	}
-	return &equipmentv1.GetEquipmentResponse{Equipment: &equipmentv1.Equipment{Slug: slug, Name: name, CostUnit: unit}}, nil
+	return &equipmentv1.GetEquipmentResponse{Equipment: item}, nil
 }
