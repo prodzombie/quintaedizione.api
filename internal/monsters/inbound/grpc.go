@@ -21,7 +21,7 @@ func NewGRPCHandler(service DetailService, list func(context.Context) ([]platfor
 func (h *GRPCHandler) ListMonsters(ctx context.Context, req *pb.ListMonstersRequest) (*pb.ListMonstersResponse, error) {
 	items, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "monsters", "")
 	}
 	response := &pb.ListMonstersResponse{}
 	for _, item := range items {
