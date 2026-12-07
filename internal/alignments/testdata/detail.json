@@ -1,0 +1,107 @@
+[
+  {
+    "name": "5e_alignments_lawful-good",
+    "edition": "5e",
+    "path": "/v1/alignments/lawful-good",
+    "seed": [
+      {
+        "collection": "alignments",
+        "data": {
+          "slug": "lawful-good",
+          "name": "Lawful Good",
+          "abbreviation": "LG",
+          "desc": "Lawful good (LG) creatures can be counted on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "lawful-good",
+      "name": "Lawful Good",
+      "abbreviation": "LG",
+      "description": "Lawful good (LG) creatures can be counted on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good."
+    }
+  },
+  {
+    "name": "alignments_unknown",
+    "edition": "5e",
+    "path": "/v1/alignments/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Alignment with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "alignments_invalid",
+    "edition": "5e",
+    "path": "/v1/alignments/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "alignment_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "alignments_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/alignments/lawful-good",
+    "seed": [
+      {
+        "collection": "alignments",
+        "data": {
+          "slug": "lawful-good",
+          "name": "Lawful Good",
+          "abbreviation": "LG",
+          "desc": "Lawful good (LG) creatures can be counted on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good."
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Alignment with id 'lawful-good' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_alignments_lawful-good",
+    "edition": "5.5e",
+    "path": "/v1/alignments/lawful-good",
+    "seed": [
+      {
+        "collection": "alignments",
+        "data": {
+          "slug": "lawful-good",
+          "name": "Lawful Good",
+          "abbreviation": "LG",
+          "description": "Lawful Good creatures endeavor to do the right thing as expected by society. Someone who fights injustice and protects the innocent without hesitation is probably Lawful Good."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "lawful-good",
+      "name": "Lawful Good",
+      "abbreviation": "LG",
+      "description": "Lawful Good creatures endeavor to do the right thing as expected by society. Someone who fights injustice and protects the innocent without hesitation is probably Lawful Good."
+    }
+  }
+]

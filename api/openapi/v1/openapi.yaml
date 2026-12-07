@@ -414,6 +414,13 @@ paths:
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
+  /alignments:
+    get:
+      operationId: listAlignments
+      summary: List alignments
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /backgrounds:
     parameters:
       - name: feat
@@ -646,6 +653,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /alignments/{alignment_slug}:
+    get:
+      operationId: getAlignment
+      summary: Get alignments detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: alignment_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AlignmentDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
 components:
   parameters:
     ClassSlug:
@@ -679,6 +706,14 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    AlignmentDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        abbreviation: {type: string}
+        description: {type: string}
+        name: {type: string}
+        slug: {type: string}
     LanguageDetail:
       type: object
       required: [slug, name]
