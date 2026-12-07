@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package proficiencies.v1;
+
+import "proficiencies/v1/proficiency.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
+
+message GetProficiencyResponse {
+  Proficiency proficiency = 1;
+}

@@ -10,7 +10,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
-	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -21,342 +20,31 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListProficienciesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListProficienciesRequest) Reset() {
-	*x = ListProficienciesRequest{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListProficienciesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListProficienciesRequest) ProtoMessage() {}
-
-func (x *ListProficienciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListProficienciesRequest.ProtoReflect.Descriptor instead.
-func (*ListProficienciesRequest) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ListProficienciesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*ProficiencySummary  `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListProficienciesResponse) Reset() {
-	*x = ListProficienciesResponse{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListProficienciesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListProficienciesResponse) ProtoMessage() {}
-
-func (x *ListProficienciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListProficienciesResponse.ProtoReflect.Descriptor instead.
-func (*ListProficienciesResponse) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListProficienciesResponse) GetItems() []*ProficiencySummary {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-type ProficiencySummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ProficiencySummary) Reset() {
-	*x = ProficiencySummary{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ProficiencySummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ProficiencySummary) ProtoMessage() {}
-
-func (x *ProficiencySummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ProficiencySummary.ProtoReflect.Descriptor instead.
-func (*ProficiencySummary) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ProficiencySummary) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *ProficiencySummary) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type GetProficiencyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetProficiencyRequest) Reset() {
-	*x = GetProficiencyRequest{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetProficiencyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetProficiencyRequest) ProtoMessage() {}
-
-func (x *GetProficiencyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetProficiencyRequest.ProtoReflect.Descriptor instead.
-func (*GetProficiencyRequest) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetProficiencyRequest) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-type GetProficiencyResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Proficiency   *Proficiency           `protobuf:"bytes,1,opt,name=proficiency,proto3" json:"proficiency,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetProficiencyResponse) Reset() {
-	*x = GetProficiencyResponse{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetProficiencyResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetProficiencyResponse) ProtoMessage() {}
-
-func (x *GetProficiencyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetProficiencyResponse.ProtoReflect.Descriptor instead.
-func (*GetProficiencyResponse) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetProficiencyResponse) GetProficiency() *Proficiency {
-	if x != nil {
-		return x.Proficiency
-	}
-	return nil
-}
-
-type Proficiency struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ReferenceSlug string                 `protobuf:"bytes,3,opt,name=reference_slug,json=referenceSlug,proto3" json:"reference_slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Proficiency) Reset() {
-	*x = Proficiency{}
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Proficiency) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Proficiency) ProtoMessage() {}
-
-func (x *Proficiency) ProtoReflect() protoreflect.Message {
-	mi := &file_proficiencies_v1_proficiencies_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Proficiency.ProtoReflect.Descriptor instead.
-func (*Proficiency) Descriptor() ([]byte, []int) {
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *Proficiency) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *Proficiency) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Proficiency) GetReferenceSlug() string {
-	if x != nil {
-		return x.ReferenceSlug
-	}
-	return ""
-}
-
 var File_proficiencies_v1_proficiencies_service_proto protoreflect.FileDescriptor
 
 const file_proficiencies_v1_proficiencies_service_proto_rawDesc = "" +
 	"\n" +
-	",proficiencies/v1/proficiencies_service.proto\x12\x10proficiencies.v1\"\x1a\n" +
-	"\x18ListProficienciesRequest\"W\n" +
-	"\x19ListProficienciesResponse\x12:\n" +
-	"\x05items\x18\x01 \x03(\v2$.proficiencies.v1.ProficiencySummaryR\x05items\"<\n" +
-	"\x12ProficiencySummary\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"+\n" +
-	"\x15GetProficiencyRequest\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\"Y\n" +
-	"\x16GetProficiencyResponse\x12?\n" +
-	"\vproficiency\x18\x01 \x01(\v2\x1d.proficiencies.v1.ProficiencyR\vproficiency\"\\\n" +
-	"\vProficiency\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\x0ereference_slug\x18\x03 \x01(\tR\rreferenceSlug2\xe9\x01\n" +
+	",proficiencies/v1/proficiencies_service.proto\x12\x10proficiencies.v1\x1a.proficiencies/v1/get_proficiency_request.proto\x1a/proficiencies/v1/get_proficiency_response.proto\x1a1proficiencies/v1/list_proficiencies_request.proto\x1a2proficiencies/v1/list_proficiencies_response.proto2\xe9\x01\n" +
 	"\x14ProficienciesService\x12c\n" +
 	"\x0eGetProficiency\x12'.proficiencies.v1.GetProficiencyRequest\x1a(.proficiencies.v1.GetProficiencyResponse\x12l\n" +
 	"\x11ListProficiencies\x12*.proficiencies.v1.ListProficienciesRequest\x1a+.proficiencies.v1.ListProficienciesResponseBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
 
-var (
-	file_proficiencies_v1_proficiencies_service_proto_rawDescOnce sync.Once
-	file_proficiencies_v1_proficiencies_service_proto_rawDescData []byte
-)
-
-func file_proficiencies_v1_proficiencies_service_proto_rawDescGZIP() []byte {
-	file_proficiencies_v1_proficiencies_service_proto_rawDescOnce.Do(func() {
-		file_proficiencies_v1_proficiencies_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proficiencies_v1_proficiencies_service_proto_rawDesc), len(file_proficiencies_v1_proficiencies_service_proto_rawDesc)))
-	})
-	return file_proficiencies_v1_proficiencies_service_proto_rawDescData
-}
-
-var file_proficiencies_v1_proficiencies_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_proficiencies_v1_proficiencies_service_proto_goTypes = []any{
-	(*ListProficienciesRequest)(nil),  // 0: proficiencies.v1.ListProficienciesRequest
-	(*ListProficienciesResponse)(nil), // 1: proficiencies.v1.ListProficienciesResponse
-	(*ProficiencySummary)(nil),        // 2: proficiencies.v1.ProficiencySummary
-	(*GetProficiencyRequest)(nil),     // 3: proficiencies.v1.GetProficiencyRequest
-	(*GetProficiencyResponse)(nil),    // 4: proficiencies.v1.GetProficiencyResponse
-	(*Proficiency)(nil),               // 5: proficiencies.v1.Proficiency
+	(*GetProficiencyRequest)(nil),     // 0: proficiencies.v1.GetProficiencyRequest
+	(*ListProficienciesRequest)(nil),  // 1: proficiencies.v1.ListProficienciesRequest
+	(*GetProficiencyResponse)(nil),    // 2: proficiencies.v1.GetProficiencyResponse
+	(*ListProficienciesResponse)(nil), // 3: proficiencies.v1.ListProficienciesResponse
 }
 var file_proficiencies_v1_proficiencies_service_proto_depIdxs = []int32{
-	2, // 0: proficiencies.v1.ListProficienciesResponse.items:type_name -> proficiencies.v1.ProficiencySummary
-	5, // 1: proficiencies.v1.GetProficiencyResponse.proficiency:type_name -> proficiencies.v1.Proficiency
-	3, // 2: proficiencies.v1.ProficienciesService.GetProficiency:input_type -> proficiencies.v1.GetProficiencyRequest
-	0, // 3: proficiencies.v1.ProficienciesService.ListProficiencies:input_type -> proficiencies.v1.ListProficienciesRequest
-	4, // 4: proficiencies.v1.ProficienciesService.GetProficiency:output_type -> proficiencies.v1.GetProficiencyResponse
-	1, // 5: proficiencies.v1.ProficienciesService.ListProficiencies:output_type -> proficiencies.v1.ListProficienciesResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: proficiencies.v1.ProficienciesService.GetProficiency:input_type -> proficiencies.v1.GetProficiencyRequest
+	1, // 1: proficiencies.v1.ProficienciesService.ListProficiencies:input_type -> proficiencies.v1.ListProficienciesRequest
+	2, // 2: proficiencies.v1.ProficienciesService.GetProficiency:output_type -> proficiencies.v1.GetProficiencyResponse
+	3, // 3: proficiencies.v1.ProficienciesService.ListProficiencies:output_type -> proficiencies.v1.ListProficienciesResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_proficiencies_v1_proficiencies_service_proto_init() }
@@ -364,19 +52,22 @@ func file_proficiencies_v1_proficiencies_service_proto_init() {
 	if File_proficiencies_v1_proficiencies_service_proto != nil {
 		return
 	}
+	file_proficiencies_v1_get_proficiency_request_proto_init()
+	file_proficiencies_v1_get_proficiency_response_proto_init()
+	file_proficiencies_v1_list_proficiencies_request_proto_init()
+	file_proficiencies_v1_list_proficiencies_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proficiencies_v1_proficiencies_service_proto_rawDesc), len(file_proficiencies_v1_proficiencies_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_proficiencies_v1_proficiencies_service_proto_goTypes,
 		DependencyIndexes: file_proficiencies_v1_proficiencies_service_proto_depIdxs,
-		MessageInfos:      file_proficiencies_v1_proficiencies_service_proto_msgTypes,
 	}.Build()
 	File_proficiencies_v1_proficiencies_service_proto = out.File
 	file_proficiencies_v1_proficiencies_service_proto_goTypes = nil

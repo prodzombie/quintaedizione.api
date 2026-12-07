@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package proficiencies.v1;
+
+import "proficiencies/v1/proficiency_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
+
+message ListProficienciesResponse {
+  repeated ProficiencySummary items = 1;
+}
