@@ -3,24 +3,19 @@ package inbound
 import (
 	"context"
 
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/equipment"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-type detailReader interface {
-	GetDetail(context.Context, string) (*equipment.Equipment, error)
-}
-
 type GRPCHandler struct {
 	equipmentv1.UnimplementedEquipmentServiceServer
-	service detailReader
+	service DetailService
 	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
@@ -37,6 +32,9 @@ func (h *GRPCHandler) ListEquipment(ctx context.Context, _ *equipmentv1.ListEqui
 }
 
 func (h *GRPCHandler) GetEquipment(ctx context.Context, request *equipmentv1.GetEquipmentRequest) (*equipmentv1.GetEquipmentResponse, error) {
+	if err := platformgrpc.ValidateSlug(request.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetDetail(ctx, request.GetSlug())
 	if err != nil {
 		return nil, err
