@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/language
 
 service LanguagesService {
   rpc GetLanguage(GetLanguageRequest) returns (GetLanguageResponse);
+  rpc ListLanguages(ListLanguagesRequest) returns (ListLanguagesResponse);
+}
+
+message ListLanguagesRequest {}
+
+message ListLanguagesResponse {
+  repeated LanguageSummary items = 1;
+}
+
+message LanguageSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetLanguageRequest {

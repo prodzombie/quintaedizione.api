@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	LanguagesService_GetLanguage_FullMethodName = "/languages.v1.LanguagesService/GetLanguage"
+	LanguagesService_GetLanguage_FullMethodName   = "/languages.v1.LanguagesService/GetLanguage"
+	LanguagesService_ListLanguages_FullMethodName = "/languages.v1.LanguagesService/ListLanguages"
 )
 
 // LanguagesServiceClient is the client API for LanguagesService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type LanguagesServiceClient interface {
 	GetLanguage(ctx context.Context, in *GetLanguageRequest, opts ...grpc.CallOption) (*GetLanguageResponse, error)
+	ListLanguages(ctx context.Context, in *ListLanguagesRequest, opts ...grpc.CallOption) (*ListLanguagesResponse, error)
 }
 
 type languagesServiceClient struct {
@@ -47,11 +49,22 @@ func (c *languagesServiceClient) GetLanguage(ctx context.Context, in *GetLanguag
 	return out, nil
 }
 
+func (c *languagesServiceClient) ListLanguages(ctx context.Context, in *ListLanguagesRequest, opts ...grpc.CallOption) (*ListLanguagesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListLanguagesResponse)
+	err := c.cc.Invoke(ctx, LanguagesService_ListLanguages_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // LanguagesServiceServer is the server API for LanguagesService service.
 // All implementations must embed UnimplementedLanguagesServiceServer
 // for forward compatibility.
 type LanguagesServiceServer interface {
 	GetLanguage(context.Context, *GetLanguageRequest) (*GetLanguageResponse, error)
+	ListLanguages(context.Context, *ListLanguagesRequest) (*ListLanguagesResponse, error)
 	mustEmbedUnimplementedLanguagesServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedLanguagesServiceServer struct{}
 
 func (UnimplementedLanguagesServiceServer) GetLanguage(context.Context, *GetLanguageRequest) (*GetLanguageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetLanguage not implemented")
+}
+func (UnimplementedLanguagesServiceServer) ListLanguages(context.Context, *ListLanguagesRequest) (*ListLanguagesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListLanguages not implemented")
 }
 func (UnimplementedLanguagesServiceServer) mustEmbedUnimplementedLanguagesServiceServer() {}
 func (UnimplementedLanguagesServiceServer) testEmbeddedByValue()                          {}
@@ -104,6 +120,24 @@ func _LanguagesService_GetLanguage_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LanguagesService_ListLanguages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListLanguagesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LanguagesServiceServer).ListLanguages(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LanguagesService_ListLanguages_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LanguagesServiceServer).ListLanguages(ctx, req.(*ListLanguagesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // LanguagesService_ServiceDesc is the grpc.ServiceDesc for LanguagesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var LanguagesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetLanguage",
 			Handler:    _LanguagesService_GetLanguage_Handler,
+		},
+		{
+			MethodName: "ListLanguages",
+			Handler:    _LanguagesService_ListLanguages_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

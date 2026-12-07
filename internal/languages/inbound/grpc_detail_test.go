@@ -23,7 +23,7 @@ func TestGetLanguageReturnsDetails(t *testing.T) {
 		field := false
 		return &languages.Language{Slug: "common", Name: "Common", IsRare: &field}, nil
 	})
-	handler := NewGRPCHandler(service)
+	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetLanguage(ctx, &languagesv1.GetLanguageRequest{Slug: "common"})
 	if err != nil {
 		t.Fatal(err)
