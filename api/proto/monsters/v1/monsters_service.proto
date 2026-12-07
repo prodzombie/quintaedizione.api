@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package monsters.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
+
+service MonstersService {
+  rpc GetMonster(GetMonsterRequest) returns (GetMonsterResponse);
+}
+
+message GetMonsterRequest {
+  string slug = 1;
+}
+
+message GetMonsterResponse {
+  Monster monster = 1;
+}
+
+message Monster {
+  string slug = 1;
+  string name = 2;
+  string size = 3;
+}
