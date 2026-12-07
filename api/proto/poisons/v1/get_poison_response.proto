@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package poisons.v1;
+
+import "poisons/v1/poison.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
+
+message GetPoisonResponse {
+  Poison poison = 1;
+}
