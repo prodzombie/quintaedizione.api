@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"net/url"
 	"testing"
 
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
@@ -10,11 +11,11 @@ import (
 
 func TestListConditionsReturnsSummaries(t *testing.T) {
 	ctx := t.Context()
-	read := func(c context.Context) ([]platformmongo.Summary, error) {
+	read := func(c context.Context, _ int32, _ string, _ url.Values) ([]platformmongo.Summary, string, error) {
 		if c != ctx {
 			t.Fatal("list lost the caller's context")
 		}
-		return []platformmongo.Summary{{Slug: "blinded", Name: "Blinded"}}, nil
+		return []platformmongo.Summary{{Slug: "blinded", Name: "Blinded"}}, "", nil
 	}
 	handler := NewGRPCHandler(nil, read)
 	response, err := handler.ListConditions(ctx, &conditionsv1.ListConditionsRequest{})

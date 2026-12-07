@@ -23,6 +23,7 @@ const (
 
 type ListConditionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +58,20 @@ func (*ListConditionsRequest) Descriptor() ([]byte, []int) {
 	return file_conditions_v1_list_conditions_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListConditionsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
 var File_conditions_v1_list_conditions_request_proto protoreflect.FileDescriptor
 
 const file_conditions_v1_list_conditions_request_proto_rawDesc = "" +
 	"\n" +
-	"+conditions/v1/list_conditions_request.proto\x12\rconditions.v1\"\x17\n" +
-	"\x15ListConditionsRequestBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
+	"+conditions/v1/list_conditions_request.proto\x12\rconditions.v1\"4\n" +
+	"\x15ListConditionsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSizeBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
 
 var (
 	file_conditions_v1_list_conditions_request_proto_rawDescOnce sync.Once

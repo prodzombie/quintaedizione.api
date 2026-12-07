@@ -5,21 +5,20 @@ import (
 
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	conditionsv1.UnimplementedConditionsServiceServer
 	service Service
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
-func (h *GRPCHandler) ListConditions(ctx context.Context, _ *conditionsv1.ListConditionsRequest) (*conditionsv1.ListConditionsResponse, error) {
-	summaries, err := h.list(ctx)
+func (h *GRPCHandler) ListConditions(ctx context.Context, request *conditionsv1.ListConditionsRequest) (*conditionsv1.ListConditionsResponse, error) {
+	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "conditions", "")
 	}
