@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListFeats(ctx context.Context, _ *featsv1.ListFeatsRequest) (*featsv1.ListFeatsResponse, error) {
 	summaries, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "feats", "")
 	}
 	response := &featsv1.ListFeatsResponse{}
 	for _, summary := range summaries {
