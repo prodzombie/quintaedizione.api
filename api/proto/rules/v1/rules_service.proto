@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package rules.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1";
+
+service RulesService {
+  rpc GetRule(GetRuleRequest) returns (GetRuleResponse);
+}
+
+message GetRuleRequest {
+  string slug = 1;
+}
+
+message GetRuleResponse {
+  Rule rule = 1;
+}
+
+message Rule {
+  string slug = 1;
+  string name = 2;
+  string parent_slug = 3;
+}
