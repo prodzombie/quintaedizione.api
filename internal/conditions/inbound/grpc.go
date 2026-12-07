@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListConditions(ctx context.Context, _ *conditionsv1.ListConditionsRequest) (*conditionsv1.ListConditionsResponse, error) {
 	summaries, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "conditions", "")
 	}
 	response := &conditionsv1.ListConditionsResponse{}
 	for _, summary := range summaries {
