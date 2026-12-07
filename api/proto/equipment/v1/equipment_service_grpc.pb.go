@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	EquipmentService_GetEquipment_FullMethodName = "/equipment.v1.EquipmentService/GetEquipment"
+	EquipmentService_GetEquipment_FullMethodName  = "/equipment.v1.EquipmentService/GetEquipment"
+	EquipmentService_ListEquipment_FullMethodName = "/equipment.v1.EquipmentService/ListEquipment"
 )
 
 // EquipmentServiceClient is the client API for EquipmentService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type EquipmentServiceClient interface {
 	GetEquipment(ctx context.Context, in *GetEquipmentRequest, opts ...grpc.CallOption) (*GetEquipmentResponse, error)
+	ListEquipment(ctx context.Context, in *ListEquipmentRequest, opts ...grpc.CallOption) (*ListEquipmentResponse, error)
 }
 
 type equipmentServiceClient struct {
@@ -47,11 +49,22 @@ func (c *equipmentServiceClient) GetEquipment(ctx context.Context, in *GetEquipm
 	return out, nil
 }
 
+func (c *equipmentServiceClient) ListEquipment(ctx context.Context, in *ListEquipmentRequest, opts ...grpc.CallOption) (*ListEquipmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListEquipmentResponse)
+	err := c.cc.Invoke(ctx, EquipmentService_ListEquipment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // EquipmentServiceServer is the server API for EquipmentService service.
 // All implementations must embed UnimplementedEquipmentServiceServer
 // for forward compatibility.
 type EquipmentServiceServer interface {
 	GetEquipment(context.Context, *GetEquipmentRequest) (*GetEquipmentResponse, error)
+	ListEquipment(context.Context, *ListEquipmentRequest) (*ListEquipmentResponse, error)
 	mustEmbedUnimplementedEquipmentServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedEquipmentServiceServer struct{}
 
 func (UnimplementedEquipmentServiceServer) GetEquipment(context.Context, *GetEquipmentRequest) (*GetEquipmentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetEquipment not implemented")
+}
+func (UnimplementedEquipmentServiceServer) ListEquipment(context.Context, *ListEquipmentRequest) (*ListEquipmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListEquipment not implemented")
 }
 func (UnimplementedEquipmentServiceServer) mustEmbedUnimplementedEquipmentServiceServer() {}
 func (UnimplementedEquipmentServiceServer) testEmbeddedByValue()                          {}
@@ -104,6 +120,24 @@ func _EquipmentService_GetEquipment_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EquipmentService_ListEquipment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEquipmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EquipmentServiceServer).ListEquipment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EquipmentService_ListEquipment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EquipmentServiceServer).ListEquipment(ctx, req.(*ListEquipmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // EquipmentService_ServiceDesc is the grpc.ServiceDesc for EquipmentService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var EquipmentService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEquipment",
 			Handler:    _EquipmentService_GetEquipment_Handler,
+		},
+		{
+			MethodName: "ListEquipment",
+			Handler:    _EquipmentService_ListEquipment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

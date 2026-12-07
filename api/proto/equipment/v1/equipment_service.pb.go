@@ -21,6 +21,138 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ListEquipmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEquipmentRequest) Reset() {
+	*x = ListEquipmentRequest{}
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEquipmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEquipmentRequest) ProtoMessage() {}
+
+func (x *ListEquipmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEquipmentRequest.ProtoReflect.Descriptor instead.
+func (*ListEquipmentRequest) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ListEquipmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*EquipmentSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEquipmentResponse) Reset() {
+	*x = ListEquipmentResponse{}
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEquipmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEquipmentResponse) ProtoMessage() {}
+
+func (x *ListEquipmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEquipmentResponse.ProtoReflect.Descriptor instead.
+func (*ListEquipmentResponse) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListEquipmentResponse) GetItems() []*EquipmentSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type EquipmentSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EquipmentSummary) Reset() {
+	*x = EquipmentSummary{}
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EquipmentSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EquipmentSummary) ProtoMessage() {}
+
+func (x *EquipmentSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EquipmentSummary.ProtoReflect.Descriptor instead.
+func (*EquipmentSummary) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *EquipmentSummary) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *EquipmentSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type GetEquipmentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -30,7 +162,7 @@ type GetEquipmentRequest struct {
 
 func (x *GetEquipmentRequest) Reset() {
 	*x = GetEquipmentRequest{}
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[0]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +174,7 @@ func (x *GetEquipmentRequest) String() string {
 func (*GetEquipmentRequest) ProtoMessage() {}
 
 func (x *GetEquipmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[0]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +187,7 @@ func (x *GetEquipmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEquipmentRequest.ProtoReflect.Descriptor instead.
 func (*GetEquipmentRequest) Descriptor() ([]byte, []int) {
-	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{0}
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetEquipmentRequest) GetSlug() string {
@@ -74,7 +206,7 @@ type GetEquipmentResponse struct {
 
 func (x *GetEquipmentResponse) Reset() {
 	*x = GetEquipmentResponse{}
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[1]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +218,7 @@ func (x *GetEquipmentResponse) String() string {
 func (*GetEquipmentResponse) ProtoMessage() {}
 
 func (x *GetEquipmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[1]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +231,7 @@ func (x *GetEquipmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEquipmentResponse.ProtoReflect.Descriptor instead.
 func (*GetEquipmentResponse) Descriptor() ([]byte, []int) {
-	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{1}
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetEquipmentResponse) GetEquipment() *Equipment {
@@ -120,7 +252,7 @@ type Equipment struct {
 
 func (x *Equipment) Reset() {
 	*x = Equipment{}
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[2]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +264,7 @@ func (x *Equipment) String() string {
 func (*Equipment) ProtoMessage() {}
 
 func (x *Equipment) ProtoReflect() protoreflect.Message {
-	mi := &file_equipment_v1_equipment_service_proto_msgTypes[2]
+	mi := &file_equipment_v1_equipment_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +277,7 @@ func (x *Equipment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Equipment.ProtoReflect.Descriptor instead.
 func (*Equipment) Descriptor() ([]byte, []int) {
-	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{2}
+	return file_equipment_v1_equipment_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Equipment) GetSlug() string {
@@ -173,7 +305,13 @@ var File_equipment_v1_equipment_service_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_service_proto_rawDesc = "" +
 	"\n" +
-	"$equipment/v1/equipment_service.proto\x12\fequipment.v1\")\n" +
+	"$equipment/v1/equipment_service.proto\x12\fequipment.v1\"\x16\n" +
+	"\x14ListEquipmentRequest\"M\n" +
+	"\x15ListEquipmentResponse\x124\n" +
+	"\x05items\x18\x01 \x03(\v2\x1e.equipment.v1.EquipmentSummaryR\x05items\":\n" +
+	"\x10EquipmentSummary\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\")\n" +
 	"\x13GetEquipmentRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"M\n" +
 	"\x14GetEquipmentResponse\x125\n" +
@@ -181,9 +319,10 @@ const file_equipment_v1_equipment_service_proto_rawDesc = "" +
 	"\tEquipment\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
-	"\tcost_unit\x18\x03 \x01(\tR\bcostUnit2i\n" +
+	"\tcost_unit\x18\x03 \x01(\tR\bcostUnit2\xc3\x01\n" +
 	"\x10EquipmentService\x12U\n" +
-	"\fGetEquipment\x12!.equipment.v1.GetEquipmentRequest\x1a\".equipment.v1.GetEquipmentResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
+	"\fGetEquipment\x12!.equipment.v1.GetEquipmentRequest\x1a\".equipment.v1.GetEquipmentResponse\x12X\n" +
+	"\rListEquipment\x12\".equipment.v1.ListEquipmentRequest\x1a#.equipment.v1.ListEquipmentResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var (
 	file_equipment_v1_equipment_service_proto_rawDescOnce sync.Once
@@ -197,21 +336,27 @@ func file_equipment_v1_equipment_service_proto_rawDescGZIP() []byte {
 	return file_equipment_v1_equipment_service_proto_rawDescData
 }
 
-var file_equipment_v1_equipment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_equipment_v1_equipment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_equipment_v1_equipment_service_proto_goTypes = []any{
-	(*GetEquipmentRequest)(nil),  // 0: equipment.v1.GetEquipmentRequest
-	(*GetEquipmentResponse)(nil), // 1: equipment.v1.GetEquipmentResponse
-	(*Equipment)(nil),            // 2: equipment.v1.Equipment
+	(*ListEquipmentRequest)(nil),  // 0: equipment.v1.ListEquipmentRequest
+	(*ListEquipmentResponse)(nil), // 1: equipment.v1.ListEquipmentResponse
+	(*EquipmentSummary)(nil),      // 2: equipment.v1.EquipmentSummary
+	(*GetEquipmentRequest)(nil),   // 3: equipment.v1.GetEquipmentRequest
+	(*GetEquipmentResponse)(nil),  // 4: equipment.v1.GetEquipmentResponse
+	(*Equipment)(nil),             // 5: equipment.v1.Equipment
 }
 var file_equipment_v1_equipment_service_proto_depIdxs = []int32{
-	2, // 0: equipment.v1.GetEquipmentResponse.equipment:type_name -> equipment.v1.Equipment
-	0, // 1: equipment.v1.EquipmentService.GetEquipment:input_type -> equipment.v1.GetEquipmentRequest
-	1, // 2: equipment.v1.EquipmentService.GetEquipment:output_type -> equipment.v1.GetEquipmentResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: equipment.v1.ListEquipmentResponse.items:type_name -> equipment.v1.EquipmentSummary
+	5, // 1: equipment.v1.GetEquipmentResponse.equipment:type_name -> equipment.v1.Equipment
+	3, // 2: equipment.v1.EquipmentService.GetEquipment:input_type -> equipment.v1.GetEquipmentRequest
+	0, // 3: equipment.v1.EquipmentService.ListEquipment:input_type -> equipment.v1.ListEquipmentRequest
+	4, // 4: equipment.v1.EquipmentService.GetEquipment:output_type -> equipment.v1.GetEquipmentResponse
+	1, // 5: equipment.v1.EquipmentService.ListEquipment:output_type -> equipment.v1.ListEquipmentResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_equipment_v1_equipment_service_proto_init() }
@@ -225,7 +370,7 @@ func file_equipment_v1_equipment_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_equipment_v1_equipment_service_proto_rawDesc), len(file_equipment_v1_equipment_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

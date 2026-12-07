@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipmen
 
 service EquipmentService {
   rpc GetEquipment(GetEquipmentRequest) returns (GetEquipmentResponse);
+  rpc ListEquipment(ListEquipmentRequest) returns (ListEquipmentResponse);
+}
+
+message ListEquipmentRequest {}
+
+message ListEquipmentResponse {
+  repeated EquipmentSummary items = 1;
+}
+
+message EquipmentSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetEquipmentRequest {

@@ -3,6 +3,8 @@ package inbound
 import (
 	"context"
 
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/equipment"
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -15,10 +17,23 @@ type detailReader interface {
 type GRPCHandler struct {
 	equipmentv1.UnimplementedEquipmentServiceServer
 	service detailReader
+	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader) *GRPCHandler {
-	return &GRPCHandler{service: service}
+func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, list: list}
+}
+
+func (h *GRPCHandler) ListEquipment(ctx context.Context, _ *equipmentv1.ListEquipmentRequest) (*equipmentv1.ListEquipmentResponse, error) {
+	summaries, err := h.list(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &equipmentv1.ListEquipmentResponse{}
+	for _, summary := range summaries {
+		response.Items = append(response.Items, &equipmentv1.EquipmentSummary{Slug: summary.Slug, Name: summary.Name})
+	}
+	return response, nil
 }
 
 func (h *GRPCHandler) GetEquipment(ctx context.Context, request *equipmentv1.GetEquipmentRequest) (*equipmentv1.GetEquipmentResponse, error) {

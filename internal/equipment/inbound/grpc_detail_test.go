@@ -24,7 +24,7 @@ func TestGetEquipmentReturnsDetails(t *testing.T) {
 
 		return &equipment.Equipment{"slug": "backpack", "name": "Backpack", "cost": bson.M{"unit": "gp"}}, nil
 	})
-	handler := NewGRPCHandler(service)
+	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetEquipment(ctx, &equipmentv1.GetEquipmentRequest{Slug: "backpack"})
 	if err != nil {
 		t.Fatal(err)
