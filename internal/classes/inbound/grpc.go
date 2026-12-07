@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/url"
 
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 
@@ -16,20 +17,19 @@ import (
 )
 
 type classGetter interface {
-	ListSubclasses(context.Context, string, shared.ListFilter) ([]classes.Subclass, int, error)
-
 	GetSubclass(context.Context, string, string) (*classes.Subclass, error)
 	GetClass(ctx context.Context, id string) (*classes.Class, error)
 }
 
 type GRPCHandler struct {
-	listClasses platformgrpc.PageReader
+	listSubclasses platformgrpc.PageReader
+	listClasses    platformgrpc.PageReader
 	classesv1.UnimplementedClassesServiceServer
 	service classGetter
 }
 
-func NewGRPCHandler(service classGetter) *GRPCHandler {
-	return &GRPCHandler{service: service}
+func NewGRPCHandler(service classGetter, listClasses, listSubclasses platformgrpc.PageReader) *GRPCHandler {
+	return &GRPCHandler{service: service, listClasses: listClasses, listSubclasses: listSubclasses}
 }
 
 func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassRequest) (*classesv1.GetClassResponse, error) {
@@ -95,14 +95,18 @@ func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClasse
 }
 
 func (h *GRPCHandler) ListSubclasses(ctx context.Context, req *classesv1.ListSubclassesRequest) (*classesv1.ListSubclassesResponse, error) {
-	if err := platformgrpc.ValidateSlug(req.GetClassSlug()); err != nil {
+	slug := req.GetClassSlug()
+	if err := platformgrpc.ValidateSlug(slug); err != nil {
 		return nil, err
 	}
-	records, _, err := h.service.ListSubclasses(ctx, req.GetClassSlug(), shared.ListFilter{})
-	if err != nil {
-		return nil, platformgrpc.ReadError(err, "class", req.GetClassSlug())
+	if _, err := h.service.GetClass(ctx, slug); err != nil {
+		return nil, platformgrpc.ReadError(err, "class", slug)
 	}
-	response := &classesv1.ListSubclassesResponse{}
+	records, next, err := h.listSubclasses(ctx, req.GetPageSize(), req.GetPageToken(), url.Values{"class_slug": {slug}})
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "subclasses", "")
+	}
+	response := &classesv1.ListSubclassesResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
 	}
