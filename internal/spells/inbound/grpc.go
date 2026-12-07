@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetSpell(ctx context.Context, req *pb.GetSpellRequest) (*p
 	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "spell", req.GetSlug())
 	}
 	slug, _ := (*record)["slug"].(string)
 	name, _ := (*record)["name"].(string)
