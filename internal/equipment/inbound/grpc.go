@@ -37,7 +37,7 @@ func (h *GRPCHandler) GetEquipment(ctx context.Context, request *equipmentv1.Get
 	}
 	record, err := h.service.GetDetail(ctx, request.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
 	}
 	data := *record
 	slug, _ := data["slug"].(string)
