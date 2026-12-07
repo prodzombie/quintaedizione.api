@@ -1,0 +1,87 @@
+[
+  {
+    "name": "5.5e_poisons_assassins-blood",
+    "edition": "5.5e",
+    "path": "/v1/poisons/assassins-blood",
+    "seed": [
+      {
+        "collection": "poisons",
+        "data": {
+          "slug": "assassins-blood",
+          "name": "Assassin's Blood",
+          "cost": 150,
+          "type": "ingested",
+          "description": "A creature subjected to Assassin's Blood makes a DC 10 Constitution saving throw. On a failed save, the creature takes 6 (1d12) Poison damage and has the Poisoned condition for 24 hours. On a successful save, the creature takes half as much damage only."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "assassins-blood",
+      "name": "Assassin's Blood",
+      "cost": 150,
+      "type": "ingested",
+      "description": "A creature subjected to Assassin's Blood makes a DC 10 Constitution saving throw. On a failed save, the creature takes 6 (1d12) Poison damage and has the Poisoned condition for 24 hours. On a successful save, the creature takes half as much damage only."
+    }
+  },
+  {
+    "name": "poisons_unknown",
+    "edition": "5.5e",
+    "path": "/v1/poisons/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Poison with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "poisons_invalid",
+    "edition": "5.5e",
+    "path": "/v1/poisons/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "poison_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "poisons_foreign_edition_only",
+    "edition": "5e",
+    "path": "/v1/poisons/assassins-blood",
+    "seed": [
+      {
+        "collection": "poisons",
+        "data": {
+          "slug": "assassins-blood",
+          "name": "Assassin's Blood",
+          "cost": 150,
+          "type": "ingested",
+          "description": "A creature subjected to Assassin's Blood makes a DC 10 Constitution saving throw. On a failed save, the creature takes 6 (1d12) Poison damage and has the Poisoned condition for 24 hours. On a successful save, the creature takes half as much damage only."
+        },
+        "edition": "5.5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Poison with id 'assassins-blood' not found"
+        }
+      ]
+    }
+  }
+]

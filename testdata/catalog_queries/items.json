@@ -2,5 +2,6 @@
   {"edition":"5e","resource":"equipment","query":"category=martial-melee-weapons","slugs":["battleaxe","flail","glaive"],"more":true},
   {"edition":"5.5e","resource":"equipment","query":"category=martial-melee-weapons","slugs":["battleaxe","flail","glaive"],"more":true},
   {"edition":"5e","resource":"magic-items","query":"rarity=rare","slugs":["ammunition-2","amulet-of-health","feather-token-anchor"],"more":true},
-  {"edition":"5.5e","resource":"magic-items","query":"rarity=rare","slugs":["amulet-of-health","armor-1","armor-of-resistance"],"more":true}
+  {"edition":"5.5e","resource":"magic-items","query":"rarity=rare","slugs":["amulet-of-health","armor-1","armor-of-resistance"],"more":true},
+  {"edition":"5.5e","resource":"poisons","query":"type=injury","slugs":["purple-worm-poison","serpent-venom","spiders-sting"],"more":true}
 ]
