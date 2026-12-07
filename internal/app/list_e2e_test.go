@@ -5,6 +5,7 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -18,6 +19,8 @@ import (
 
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+	"github.com/prodzombie/quintaedizione.api/internal/shared"
 	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
 )
 
@@ -72,6 +75,22 @@ func TestSpellListReturnsLocalizedSummaries(t *testing.T) {
 	seedSummary(t, db, "spells", "5.5e", "it", "light", "Luce")
 	seedSummary(t, db, "spells", "5.5e", "en", "light", "Light")
 	checkList(t, router, "/v1/spells", 200, `{"items":[{"slug":"light","name":"Light"}]}`)
+}
+
+func TestUnpaginatedCatalogListReturnsEverySummary(t *testing.T) {
+	db, _ := listApp(t, "5.5e")
+	want := make([]platformmongo.Summary, shared.DefaultLimit+1)
+	for i := range want {
+		slug := fmt.Sprintf("spell-%04d", i)
+		seedSummary(t, db, "spells", "5.5e", "en", slug, "Spell")
+		want[i] = platformmongo.Summary{Slug: slug, Name: "Spell"}
+	}
+	seedSummary(t, db, "spells", "5e", "en", "old-spell", "Spell")
+	seedSummary(t, db, "spells", "5.5e", "it", "luce", "Luce")
+	got, err := platformmongo.ListAllSummaries(t.Context(), db.Collection("spells"), "5.5e")
+	if err != nil || !reflect.DeepEqual(got, want) {
+		t.Fatalf("ListAllSummaries = %v, %v; want %v", got, err, want)
+	}
 }
 
 func TestCatalogListReadsItsOwnCollection(t *testing.T) {

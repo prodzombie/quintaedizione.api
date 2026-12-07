@@ -17,6 +17,25 @@ type Summary struct {
 	Name string `json:"name" bson:"name"`
 }
 
+func summaryProjection() bson.M {
+	return bson.M{"_id": 0, "slug": 1, "name": "$data.name"}
+}
+
+func ListAllSummaries(ctx context.Context, collection *mongo.Collection, edition string) ([]Summary, error) {
+	query := ListQuery(edition, shared.ListFilter{})
+	opts := options.Find().SetProjection(summaryProjection()).
+		SetSort(bson.D{{Key: "data.name", Value: 1}, {Key: "slug", Value: 1}})
+	cursor, err := collection.Find(ctx, query, opts)
+	if err != nil {
+		return nil, err
+	}
+	var summaries []Summary
+	if err := cursor.All(ctx, &summaries); err != nil {
+		return nil, err
+	}
+	return summaries, nil
+}
+
 func ListSummaries(ctx context.Context, collection *mongo.Collection, edition string, filter shared.CursorListFilter, predicate bson.D) ([]Summary, bool, error) {
 	if !IncludesSource(edition, filter.Sources) {
 		return []Summary{}, false, nil
@@ -26,7 +45,7 @@ func ListSummaries(ctx context.Context, collection *mongo.Collection, edition st
 		// Isolate domain alternatives from the cursor's top-level $or.
 		query = append(query, bson.E{Key: "$and", Value: bson.A{predicate}})
 	}
-	return FindPage[Summary](ctx, collection, query, filter, bson.M{"_id": 0, "slug": 1, "name": "$data.name"})
+	return FindPage[Summary](ctx, collection, query, filter, summaryProjection())
 }
 
 func IncludesSource(edition string, sources []string) bool {
