@@ -4,6 +4,7 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/backgrounds"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -16,7 +17,7 @@ type GRPCHandler struct {
 func (h *GRPCHandler) GetBackground(ctx context.Context, req *pb.GetBackgroundRequest) (*pb.GetBackgroundResponse, error) {
 	record, err := h.service.Get(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "background", req.GetSlug())
 	}
 	detail := &pb.Background{Slug: record.Slug, Name: record.Name}
 	if ref := record.Feat; ref != nil {

@@ -2,8 +2,11 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/backgrounds"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -30,5 +33,28 @@ func TestGetBackgroundDetail(t *testing.T) {
 	detail := response.GetBackground()
 	if detail.GetSlug() != "acolyte" || detail.GetName() != "Acolyte" || detail.GetFeat().GetSlug() != "magic-initiate" || detail.GetFeat().GetName() != "Magic Initiate" {
 		t.Fatalf("GetBackground returned %v", detail)
+	}
+}
+
+type backgroundErrorRepo struct {
+	backgrounds.Repository
+	err error
+}
+
+func (r backgroundErrorRepo) Find(context.Context, string) (*backgrounds.Background, error) {
+	return nil, r.err
+}
+func TestGetBackgroundReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{nil, codes.NotFound}, {context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := &GRPCHandler{service: backgrounds.NewService(backgroundErrorRepo{err: tt.err})}
+		_, err := handler.GetBackground(t.Context(), &pb.GetBackgroundRequest{Slug: "missing"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
