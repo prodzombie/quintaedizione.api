@@ -1,7 +1,9 @@
 package app
 
 import (
-	"context"
+	"net/url"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 
 	abilitiesv1 "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	alignmentsv1 "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
@@ -37,33 +39,36 @@ import (
 	proficienciesin "github.com/prodzombie/quintaedizione.api/internal/proficiencies/inbound"
 	rulesin "github.com/prodzombie/quintaedizione.api/internal/rules/inbound"
 	spellsin "github.com/prodzombie/quintaedizione.api/internal/spells/inbound"
+	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 )
 
 func (a *App) NewGRPCServer() *platformgrpc.Server {
 	server := platformgrpc.NewServer(a.deps.Config.APIKey)
-	abilitiesv1.RegisterAbilitiesServiceServer(server, abilitiesin.NewGRPCHandler(a.deps.AbilitiesService, a.catalogList("ability-scores"), a.catalogList("skills")))
-	alignmentsv1.RegisterAlignmentsServiceServer(server, alignmentsin.NewGRPCHandler(a.deps.AlignmentsService, a.catalogList("alignments")))
-	ancestryv1.RegisterAncestryServiceServer(server, ancestryin.NewGRPCHandler(a.deps.AncestryService, a.catalogList("species"), a.catalogList("races")))
-	backgroundsv1.RegisterBackgroundsServiceServer(server, backgroundsin.NewGRPCHandler(a.deps.BackgroundsService, a.catalogList("backgrounds")))
-	classesv1.RegisterClassesServiceServer(server, classesin.NewGRPCHandler(a.deps.ClassesService))
-	conditionsv1.RegisterConditionsServiceServer(server, conditionsin.NewGRPCHandler(a.deps.ConditionsService, a.catalogList("conditions")))
-	damagetypesv1.RegisterDamageTypesServiceServer(server, damagetypesin.NewGRPCHandler(a.deps.DamageTypesService, a.catalogList("damage-types")))
-	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment")))
-	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats")))
-	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages")))
-	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items")))
-	monstersv1.RegisterMonstersServiceServer(server, monstersin.NewGRPCHandler(a.deps.MonstersService, a.catalogList("monsters")))
-	poisonsv1.RegisterPoisonsServiceServer(server, poisonsin.NewGRPCHandler(a.deps.PoisonsService, a.catalogList("poisons")))
-	proficienciesv1.RegisterProficienciesServiceServer(server, proficienciesin.NewGRPCHandler(a.deps.ProficienciesService, a.catalogList("proficiencies")))
-	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules")))
-	spellsv1.RegisterSpellsServiceServer(server, spellsin.NewGRPCHandler(a.deps.SpellsService, a.catalogList("spells")))
+	abilitiesv1.RegisterAbilitiesServiceServer(server, abilitiesin.NewGRPCHandler(a.deps.AbilitiesService, a.catalogList("ability-scores", nil), a.catalogList("skills", nil)))
+	alignmentsv1.RegisterAlignmentsServiceServer(server, alignmentsin.NewGRPCHandler(a.deps.AlignmentsService, a.catalogList("alignments", nil)))
+	ancestryv1.RegisterAncestryServiceServer(server, ancestryin.NewGRPCHandler(a.deps.AncestryService, a.catalogList("species", nil), a.catalogList("races", nil)))
+	backgroundsv1.RegisterBackgroundsServiceServer(server, backgroundsin.NewGRPCHandler(a.deps.BackgroundsService, a.catalogList("backgrounds", nil)))
+	classesv1.RegisterClassesServiceServer(server, classesin.NewGRPCHandler(a.deps.ClassesService, a.catalogList("classes", nil), a.catalogList("subclasses", subclassScope)))
+	conditionsv1.RegisterConditionsServiceServer(server, conditionsin.NewGRPCHandler(a.deps.ConditionsService, a.catalogList("conditions", nil)))
+	damagetypesv1.RegisterDamageTypesServiceServer(server, damagetypesin.NewGRPCHandler(a.deps.DamageTypesService, a.catalogList("damage-types", nil)))
+	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment", nil)))
+	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats", nil)))
+	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages", nil)))
+	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items", nil)))
+	monstersv1.RegisterMonstersServiceServer(server, monstersin.NewGRPCHandler(a.deps.MonstersService, a.catalogList("monsters", nil)))
+	poisonsv1.RegisterPoisonsServiceServer(server, poisonsin.NewGRPCHandler(a.deps.PoisonsService, a.catalogList("poisons", nil)))
+	proficienciesv1.RegisterProficienciesServiceServer(server, proficienciesin.NewGRPCHandler(a.deps.ProficienciesService, a.catalogList("proficiencies", nil)))
+	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules", nil)))
+	spellsv1.RegisterSpellsServiceServer(server, spellsin.NewGRPCHandler(a.deps.SpellsService, a.catalogList("spells", spellsout.ListPredicate)))
 	return server
 }
 
-func (a *App) catalogList(name string) func(context.Context) ([]platformmongo.Summary, error) {
+func subclassScope(args url.Values) (bson.D, error) {
+	return platformmongo.MatchText(args, "class_slug", "data.class.slug"), nil
+}
+
+func (a *App) catalogList(name string, predicate platformmongo.ListPredicate) platformgrpc.PageReader {
 	cfg := a.deps.Config.Database
 	collection := a.client.Database(cfg.Name).Collection(name)
-	return func(ctx context.Context) ([]platformmongo.Summary, error) {
-		return platformmongo.ListAllSummaries(ctx, collection, cfg.Edition)
-	}
+	return catalogPageReader(collection, cfg.Edition, predicate)
 }
