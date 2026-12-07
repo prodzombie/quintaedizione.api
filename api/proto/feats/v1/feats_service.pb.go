@@ -21,6 +21,138 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ListFeatsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFeatsRequest) Reset() {
+	*x = ListFeatsRequest{}
+	mi := &file_feats_v1_feats_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFeatsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFeatsRequest) ProtoMessage() {}
+
+func (x *ListFeatsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feats_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFeatsRequest.ProtoReflect.Descriptor instead.
+func (*ListFeatsRequest) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ListFeatsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*FeatSummary         `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFeatsResponse) Reset() {
+	*x = ListFeatsResponse{}
+	mi := &file_feats_v1_feats_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFeatsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFeatsResponse) ProtoMessage() {}
+
+func (x *ListFeatsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feats_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFeatsResponse.ProtoReflect.Descriptor instead.
+func (*ListFeatsResponse) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListFeatsResponse) GetItems() []*FeatSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type FeatSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FeatSummary) Reset() {
+	*x = FeatSummary{}
+	mi := &file_feats_v1_feats_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FeatSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FeatSummary) ProtoMessage() {}
+
+func (x *FeatSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feats_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FeatSummary.ProtoReflect.Descriptor instead.
+func (*FeatSummary) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *FeatSummary) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *FeatSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type GetFeatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -30,7 +162,7 @@ type GetFeatRequest struct {
 
 func (x *GetFeatRequest) Reset() {
 	*x = GetFeatRequest{}
-	mi := &file_feats_v1_feats_service_proto_msgTypes[0]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +174,7 @@ func (x *GetFeatRequest) String() string {
 func (*GetFeatRequest) ProtoMessage() {}
 
 func (x *GetFeatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_feats_v1_feats_service_proto_msgTypes[0]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +187,7 @@ func (x *GetFeatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFeatRequest.ProtoReflect.Descriptor instead.
 func (*GetFeatRequest) Descriptor() ([]byte, []int) {
-	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{0}
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetFeatRequest) GetSlug() string {
@@ -74,7 +206,7 @@ type GetFeatResponse struct {
 
 func (x *GetFeatResponse) Reset() {
 	*x = GetFeatResponse{}
-	mi := &file_feats_v1_feats_service_proto_msgTypes[1]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +218,7 @@ func (x *GetFeatResponse) String() string {
 func (*GetFeatResponse) ProtoMessage() {}
 
 func (x *GetFeatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_feats_v1_feats_service_proto_msgTypes[1]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +231,7 @@ func (x *GetFeatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFeatResponse.ProtoReflect.Descriptor instead.
 func (*GetFeatResponse) Descriptor() ([]byte, []int) {
-	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{1}
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetFeatResponse) GetFeat() *Feat {
@@ -120,7 +252,7 @@ type Feat struct {
 
 func (x *Feat) Reset() {
 	*x = Feat{}
-	mi := &file_feats_v1_feats_service_proto_msgTypes[2]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +264,7 @@ func (x *Feat) String() string {
 func (*Feat) ProtoMessage() {}
 
 func (x *Feat) ProtoReflect() protoreflect.Message {
-	mi := &file_feats_v1_feats_service_proto_msgTypes[2]
+	mi := &file_feats_v1_feats_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +277,7 @@ func (x *Feat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Feat.ProtoReflect.Descriptor instead.
 func (*Feat) Descriptor() ([]byte, []int) {
-	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{2}
+	return file_feats_v1_feats_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Feat) GetSlug() string {
@@ -173,7 +305,13 @@ var File_feats_v1_feats_service_proto protoreflect.FileDescriptor
 
 const file_feats_v1_feats_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1cfeats/v1/feats_service.proto\x12\bfeats.v1\"$\n" +
+	"\x1cfeats/v1/feats_service.proto\x12\bfeats.v1\"\x12\n" +
+	"\x10ListFeatsRequest\"@\n" +
+	"\x11ListFeatsResponse\x12+\n" +
+	"\x05items\x18\x01 \x03(\v2\x15.feats.v1.FeatSummaryR\x05items\"5\n" +
+	"\vFeatSummary\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"$\n" +
 	"\x0eGetFeatRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"5\n" +
 	"\x0fGetFeatResponse\x12\"\n" +
@@ -182,9 +320,10 @@ const file_feats_v1_feats_service_proto_rawDesc = "" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
 	"\x04type\x18\x03 \x01(\tH\x00R\x04type\x88\x01\x01B\a\n" +
-	"\x05_type2N\n" +
+	"\x05_type2\x94\x01\n" +
 	"\fFeatsService\x12>\n" +
-	"\aGetFeat\x12\x18.feats.v1.GetFeatRequest\x1a\x19.feats.v1.GetFeatResponseBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
+	"\aGetFeat\x12\x18.feats.v1.GetFeatRequest\x1a\x19.feats.v1.GetFeatResponse\x12D\n" +
+	"\tListFeats\x12\x1a.feats.v1.ListFeatsRequest\x1a\x1b.feats.v1.ListFeatsResponseBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
 
 var (
 	file_feats_v1_feats_service_proto_rawDescOnce sync.Once
@@ -198,21 +337,27 @@ func file_feats_v1_feats_service_proto_rawDescGZIP() []byte {
 	return file_feats_v1_feats_service_proto_rawDescData
 }
 
-var file_feats_v1_feats_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_feats_v1_feats_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_feats_v1_feats_service_proto_goTypes = []any{
-	(*GetFeatRequest)(nil),  // 0: feats.v1.GetFeatRequest
-	(*GetFeatResponse)(nil), // 1: feats.v1.GetFeatResponse
-	(*Feat)(nil),            // 2: feats.v1.Feat
+	(*ListFeatsRequest)(nil),  // 0: feats.v1.ListFeatsRequest
+	(*ListFeatsResponse)(nil), // 1: feats.v1.ListFeatsResponse
+	(*FeatSummary)(nil),       // 2: feats.v1.FeatSummary
+	(*GetFeatRequest)(nil),    // 3: feats.v1.GetFeatRequest
+	(*GetFeatResponse)(nil),   // 4: feats.v1.GetFeatResponse
+	(*Feat)(nil),              // 5: feats.v1.Feat
 }
 var file_feats_v1_feats_service_proto_depIdxs = []int32{
-	2, // 0: feats.v1.GetFeatResponse.feat:type_name -> feats.v1.Feat
-	0, // 1: feats.v1.FeatsService.GetFeat:input_type -> feats.v1.GetFeatRequest
-	1, // 2: feats.v1.FeatsService.GetFeat:output_type -> feats.v1.GetFeatResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: feats.v1.ListFeatsResponse.items:type_name -> feats.v1.FeatSummary
+	5, // 1: feats.v1.GetFeatResponse.feat:type_name -> feats.v1.Feat
+	3, // 2: feats.v1.FeatsService.GetFeat:input_type -> feats.v1.GetFeatRequest
+	0, // 3: feats.v1.FeatsService.ListFeats:input_type -> feats.v1.ListFeatsRequest
+	4, // 4: feats.v1.FeatsService.GetFeat:output_type -> feats.v1.GetFeatResponse
+	1, // 5: feats.v1.FeatsService.ListFeats:output_type -> feats.v1.ListFeatsResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_feats_v1_feats_service_proto_init() }
@@ -220,14 +365,14 @@ func file_feats_v1_feats_service_proto_init() {
 	if File_feats_v1_feats_service_proto != nil {
 		return
 	}
-	file_feats_v1_feats_service_proto_msgTypes[2].OneofWrappers = []any{}
+	file_feats_v1_feats_service_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_feats_v1_feats_service_proto_rawDesc), len(file_feats_v1_feats_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

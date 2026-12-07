@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1
 
 service FeatsService {
   rpc GetFeat(GetFeatRequest) returns (GetFeatResponse);
+  rpc ListFeats(ListFeatsRequest) returns (ListFeatsResponse);
+}
+
+message ListFeatsRequest {}
+
+message ListFeatsResponse {
+  repeated FeatSummary items = 1;
+}
+
+message FeatSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetFeatRequest {

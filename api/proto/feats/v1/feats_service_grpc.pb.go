@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	FeatsService_GetFeat_FullMethodName = "/feats.v1.FeatsService/GetFeat"
+	FeatsService_GetFeat_FullMethodName   = "/feats.v1.FeatsService/GetFeat"
+	FeatsService_ListFeats_FullMethodName = "/feats.v1.FeatsService/ListFeats"
 )
 
 // FeatsServiceClient is the client API for FeatsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FeatsServiceClient interface {
 	GetFeat(ctx context.Context, in *GetFeatRequest, opts ...grpc.CallOption) (*GetFeatResponse, error)
+	ListFeats(ctx context.Context, in *ListFeatsRequest, opts ...grpc.CallOption) (*ListFeatsResponse, error)
 }
 
 type featsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *featsServiceClient) GetFeat(ctx context.Context, in *GetFeatRequest, op
 	return out, nil
 }
 
+func (c *featsServiceClient) ListFeats(ctx context.Context, in *ListFeatsRequest, opts ...grpc.CallOption) (*ListFeatsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListFeatsResponse)
+	err := c.cc.Invoke(ctx, FeatsService_ListFeats_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FeatsServiceServer is the server API for FeatsService service.
 // All implementations must embed UnimplementedFeatsServiceServer
 // for forward compatibility.
 type FeatsServiceServer interface {
 	GetFeat(context.Context, *GetFeatRequest) (*GetFeatResponse, error)
+	ListFeats(context.Context, *ListFeatsRequest) (*ListFeatsResponse, error)
 	mustEmbedUnimplementedFeatsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedFeatsServiceServer struct{}
 
 func (UnimplementedFeatsServiceServer) GetFeat(context.Context, *GetFeatRequest) (*GetFeatResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetFeat not implemented")
+}
+func (UnimplementedFeatsServiceServer) ListFeats(context.Context, *ListFeatsRequest) (*ListFeatsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFeats not implemented")
 }
 func (UnimplementedFeatsServiceServer) mustEmbedUnimplementedFeatsServiceServer() {}
 func (UnimplementedFeatsServiceServer) testEmbeddedByValue()                      {}
@@ -104,6 +120,24 @@ func _FeatsService_GetFeat_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FeatsService_ListFeats_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFeatsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeatsServiceServer).ListFeats(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeatsService_ListFeats_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeatsServiceServer).ListFeats(ctx, req.(*ListFeatsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FeatsService_ServiceDesc is the grpc.ServiceDesc for FeatsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var FeatsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetFeat",
 			Handler:    _FeatsService_GetFeat_Handler,
+		},
+		{
+			MethodName: "ListFeats",
+			Handler:    _FeatsService_ListFeats_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

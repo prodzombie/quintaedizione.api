@@ -21,7 +21,7 @@ func TestGetFeatReturnsDetails(t *testing.T) {
 		field := "origin"
 		return &feats.Feat{Slug: "alert", Name: "Alert", Type: &field}, nil
 	})
-	handler := NewGRPCHandler(service)
+	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetFeat(ctx, &featsv1.GetFeatRequest{Slug: "alert"})
 	if err != nil {
 		t.Fatal(err)
