@@ -4,6 +4,7 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/abilities"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -17,7 +18,7 @@ type GRPCHandler struct {
 func (h *GRPCHandler) GetAbilityScore(ctx context.Context, req *pb.GetAbilityScoreRequest) (*pb.GetAbilityScoreResponse, error) {
 	record, err := h.service.GetAbilityScore(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "ability score", req.GetSlug())
 	}
 	detail := &pb.AbilityScore{Slug: record.Slug, Name: record.Name, FullName: record.FullName}
 
