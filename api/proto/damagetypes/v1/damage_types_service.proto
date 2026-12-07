@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagety
 
 service DamageTypesService {
   rpc GetDamageType(GetDamageTypeRequest) returns (GetDamageTypeResponse);
+  rpc ListDamageTypes(ListDamageTypesRequest) returns (ListDamageTypesResponse);
+}
+
+message ListDamageTypesRequest {}
+
+message ListDamageTypesResponse {
+  repeated DamageTypeSummary items = 1;
+}
+
+message DamageTypeSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetDamageTypeRequest {

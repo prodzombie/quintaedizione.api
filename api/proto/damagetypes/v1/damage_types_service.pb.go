@@ -21,6 +21,138 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ListDamageTypesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDamageTypesRequest) Reset() {
+	*x = ListDamageTypesRequest{}
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDamageTypesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDamageTypesRequest) ProtoMessage() {}
+
+func (x *ListDamageTypesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDamageTypesRequest.ProtoReflect.Descriptor instead.
+func (*ListDamageTypesRequest) Descriptor() ([]byte, []int) {
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ListDamageTypesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*DamageTypeSummary   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDamageTypesResponse) Reset() {
+	*x = ListDamageTypesResponse{}
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDamageTypesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDamageTypesResponse) ProtoMessage() {}
+
+func (x *ListDamageTypesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDamageTypesResponse.ProtoReflect.Descriptor instead.
+func (*ListDamageTypesResponse) Descriptor() ([]byte, []int) {
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListDamageTypesResponse) GetItems() []*DamageTypeSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type DamageTypeSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DamageTypeSummary) Reset() {
+	*x = DamageTypeSummary{}
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DamageTypeSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DamageTypeSummary) ProtoMessage() {}
+
+func (x *DamageTypeSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DamageTypeSummary.ProtoReflect.Descriptor instead.
+func (*DamageTypeSummary) Descriptor() ([]byte, []int) {
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DamageTypeSummary) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *DamageTypeSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type GetDamageTypeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -30,7 +162,7 @@ type GetDamageTypeRequest struct {
 
 func (x *GetDamageTypeRequest) Reset() {
 	*x = GetDamageTypeRequest{}
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[0]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +174,7 @@ func (x *GetDamageTypeRequest) String() string {
 func (*GetDamageTypeRequest) ProtoMessage() {}
 
 func (x *GetDamageTypeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[0]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +187,7 @@ func (x *GetDamageTypeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDamageTypeRequest.ProtoReflect.Descriptor instead.
 func (*GetDamageTypeRequest) Descriptor() ([]byte, []int) {
-	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{0}
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetDamageTypeRequest) GetSlug() string {
@@ -74,7 +206,7 @@ type GetDamageTypeResponse struct {
 
 func (x *GetDamageTypeResponse) Reset() {
 	*x = GetDamageTypeResponse{}
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[1]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +218,7 @@ func (x *GetDamageTypeResponse) String() string {
 func (*GetDamageTypeResponse) ProtoMessage() {}
 
 func (x *GetDamageTypeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[1]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +231,7 @@ func (x *GetDamageTypeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDamageTypeResponse.ProtoReflect.Descriptor instead.
 func (*GetDamageTypeResponse) Descriptor() ([]byte, []int) {
-	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{1}
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetDamageTypeResponse) GetDamageType() *DamageType {
@@ -120,7 +252,7 @@ type DamageType struct {
 
 func (x *DamageType) Reset() {
 	*x = DamageType{}
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[2]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +264,7 @@ func (x *DamageType) String() string {
 func (*DamageType) ProtoMessage() {}
 
 func (x *DamageType) ProtoReflect() protoreflect.Message {
-	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[2]
+	mi := &file_damagetypes_v1_damage_types_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +277,7 @@ func (x *DamageType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DamageType.ProtoReflect.Descriptor instead.
 func (*DamageType) Descriptor() ([]byte, []int) {
-	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{2}
+	return file_damagetypes_v1_damage_types_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DamageType) GetSlug() string {
@@ -173,7 +305,13 @@ var File_damagetypes_v1_damage_types_service_proto protoreflect.FileDescriptor
 
 const file_damagetypes_v1_damage_types_service_proto_rawDesc = "" +
 	"\n" +
-	")damagetypes/v1/damage_types_service.proto\x12\x0edamagetypes.v1\"*\n" +
+	")damagetypes/v1/damage_types_service.proto\x12\x0edamagetypes.v1\"\x18\n" +
+	"\x16ListDamageTypesRequest\"R\n" +
+	"\x17ListDamageTypesResponse\x127\n" +
+	"\x05items\x18\x01 \x03(\v2!.damagetypes.v1.DamageTypeSummaryR\x05items\";\n" +
+	"\x11DamageTypeSummary\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"*\n" +
 	"\x14GetDamageTypeRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"T\n" +
 	"\x15GetDamageTypeResponse\x12;\n" +
@@ -184,9 +322,10 @@ const file_damagetypes_v1_damage_types_service_proto_rawDesc = "" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
 	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
-	"\f_description2r\n" +
+	"\f_description2\xd6\x01\n" +
 	"\x12DamageTypesService\x12\\\n" +
-	"\rGetDamageType\x12$.damagetypes.v1.GetDamageTypeRequest\x1a%.damagetypes.v1.GetDamageTypeResponseBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
+	"\rGetDamageType\x12$.damagetypes.v1.GetDamageTypeRequest\x1a%.damagetypes.v1.GetDamageTypeResponse\x12b\n" +
+	"\x0fListDamageTypes\x12&.damagetypes.v1.ListDamageTypesRequest\x1a'.damagetypes.v1.ListDamageTypesResponseBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
 
 var (
 	file_damagetypes_v1_damage_types_service_proto_rawDescOnce sync.Once
@@ -200,21 +339,27 @@ func file_damagetypes_v1_damage_types_service_proto_rawDescGZIP() []byte {
 	return file_damagetypes_v1_damage_types_service_proto_rawDescData
 }
 
-var file_damagetypes_v1_damage_types_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_damagetypes_v1_damage_types_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_damagetypes_v1_damage_types_service_proto_goTypes = []any{
-	(*GetDamageTypeRequest)(nil),  // 0: damagetypes.v1.GetDamageTypeRequest
-	(*GetDamageTypeResponse)(nil), // 1: damagetypes.v1.GetDamageTypeResponse
-	(*DamageType)(nil),            // 2: damagetypes.v1.DamageType
+	(*ListDamageTypesRequest)(nil),  // 0: damagetypes.v1.ListDamageTypesRequest
+	(*ListDamageTypesResponse)(nil), // 1: damagetypes.v1.ListDamageTypesResponse
+	(*DamageTypeSummary)(nil),       // 2: damagetypes.v1.DamageTypeSummary
+	(*GetDamageTypeRequest)(nil),    // 3: damagetypes.v1.GetDamageTypeRequest
+	(*GetDamageTypeResponse)(nil),   // 4: damagetypes.v1.GetDamageTypeResponse
+	(*DamageType)(nil),              // 5: damagetypes.v1.DamageType
 }
 var file_damagetypes_v1_damage_types_service_proto_depIdxs = []int32{
-	2, // 0: damagetypes.v1.GetDamageTypeResponse.damage_type:type_name -> damagetypes.v1.DamageType
-	0, // 1: damagetypes.v1.DamageTypesService.GetDamageType:input_type -> damagetypes.v1.GetDamageTypeRequest
-	1, // 2: damagetypes.v1.DamageTypesService.GetDamageType:output_type -> damagetypes.v1.GetDamageTypeResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: damagetypes.v1.ListDamageTypesResponse.items:type_name -> damagetypes.v1.DamageTypeSummary
+	5, // 1: damagetypes.v1.GetDamageTypeResponse.damage_type:type_name -> damagetypes.v1.DamageType
+	3, // 2: damagetypes.v1.DamageTypesService.GetDamageType:input_type -> damagetypes.v1.GetDamageTypeRequest
+	0, // 3: damagetypes.v1.DamageTypesService.ListDamageTypes:input_type -> damagetypes.v1.ListDamageTypesRequest
+	4, // 4: damagetypes.v1.DamageTypesService.GetDamageType:output_type -> damagetypes.v1.GetDamageTypeResponse
+	1, // 5: damagetypes.v1.DamageTypesService.ListDamageTypes:output_type -> damagetypes.v1.ListDamageTypesResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_damagetypes_v1_damage_types_service_proto_init() }
@@ -222,14 +367,14 @@ func file_damagetypes_v1_damage_types_service_proto_init() {
 	if File_damagetypes_v1_damage_types_service_proto != nil {
 		return
 	}
-	file_damagetypes_v1_damage_types_service_proto_msgTypes[2].OneofWrappers = []any{}
+	file_damagetypes_v1_damage_types_service_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_damagetypes_v1_damage_types_service_proto_rawDesc), len(file_damagetypes_v1_damage_types_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

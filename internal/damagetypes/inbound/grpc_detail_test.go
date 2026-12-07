@@ -23,7 +23,7 @@ func TestGetDamageTypeReturnsDetails(t *testing.T) {
 		field := "Corrosive liquids, digestive enzymes"
 		return &damagetypes.DamageType{Slug: "acid", Name: "Acid", Text: &field}, nil
 	})
-	handler := NewGRPCHandler(service)
+	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetDamageType(ctx, &damagetypesv1.GetDamageTypeRequest{Slug: "acid"})
 	if err != nil {
 		t.Fatal(err)

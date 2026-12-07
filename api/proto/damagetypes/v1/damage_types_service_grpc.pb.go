@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	DamageTypesService_GetDamageType_FullMethodName = "/damagetypes.v1.DamageTypesService/GetDamageType"
+	DamageTypesService_GetDamageType_FullMethodName   = "/damagetypes.v1.DamageTypesService/GetDamageType"
+	DamageTypesService_ListDamageTypes_FullMethodName = "/damagetypes.v1.DamageTypesService/ListDamageTypes"
 )
 
 // DamageTypesServiceClient is the client API for DamageTypesService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type DamageTypesServiceClient interface {
 	GetDamageType(ctx context.Context, in *GetDamageTypeRequest, opts ...grpc.CallOption) (*GetDamageTypeResponse, error)
+	ListDamageTypes(ctx context.Context, in *ListDamageTypesRequest, opts ...grpc.CallOption) (*ListDamageTypesResponse, error)
 }
 
 type damageTypesServiceClient struct {
@@ -47,11 +49,22 @@ func (c *damageTypesServiceClient) GetDamageType(ctx context.Context, in *GetDam
 	return out, nil
 }
 
+func (c *damageTypesServiceClient) ListDamageTypes(ctx context.Context, in *ListDamageTypesRequest, opts ...grpc.CallOption) (*ListDamageTypesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDamageTypesResponse)
+	err := c.cc.Invoke(ctx, DamageTypesService_ListDamageTypes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DamageTypesServiceServer is the server API for DamageTypesService service.
 // All implementations must embed UnimplementedDamageTypesServiceServer
 // for forward compatibility.
 type DamageTypesServiceServer interface {
 	GetDamageType(context.Context, *GetDamageTypeRequest) (*GetDamageTypeResponse, error)
+	ListDamageTypes(context.Context, *ListDamageTypesRequest) (*ListDamageTypesResponse, error)
 	mustEmbedUnimplementedDamageTypesServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedDamageTypesServiceServer struct{}
 
 func (UnimplementedDamageTypesServiceServer) GetDamageType(context.Context, *GetDamageTypeRequest) (*GetDamageTypeResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDamageType not implemented")
+}
+func (UnimplementedDamageTypesServiceServer) ListDamageTypes(context.Context, *ListDamageTypesRequest) (*ListDamageTypesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDamageTypes not implemented")
 }
 func (UnimplementedDamageTypesServiceServer) mustEmbedUnimplementedDamageTypesServiceServer() {}
 func (UnimplementedDamageTypesServiceServer) testEmbeddedByValue()                            {}
@@ -104,6 +120,24 @@ func _DamageTypesService_GetDamageType_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DamageTypesService_ListDamageTypes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDamageTypesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DamageTypesServiceServer).ListDamageTypes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DamageTypesService_ListDamageTypes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DamageTypesServiceServer).ListDamageTypes(ctx, req.(*ListDamageTypesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DamageTypesService_ServiceDesc is the grpc.ServiceDesc for DamageTypesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var DamageTypesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDamageType",
 			Handler:    _DamageTypesService_GetDamageType_Handler,
+		},
+		{
+			MethodName: "ListDamageTypes",
+			Handler:    _DamageTypesService_ListDamageTypes_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
