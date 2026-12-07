@@ -9,6 +9,24 @@ import (
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
+func TestListSpellsLevel(t *testing.T) {
+	for _, tc := range []struct {
+		level int32
+		query string
+	}{{0, "0"}, {3, "3"}} {
+		h := NewGRPCHandler(nil, func(_ context.Context, _ int32, _ string, filters url.Values) ([]platformmongo.Summary, string, error) {
+			if len(filters) != 1 || len(filters["level"]) != 1 || filters.Get("level") != tc.query {
+				t.Fatalf("level %d forwarded filters %v, want level=%s", tc.level, filters, tc.query)
+			}
+			return nil, "", nil
+		})
+		_, err := h.ListSpells(t.Context(), &pb.ListSpellsRequest{Level: &tc.level})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestListSpells(t *testing.T) {
 	ctx := t.Context()
 	handler := NewGRPCHandler(nil, func(got context.Context, size int32, token string, filters url.Values) ([]platformmongo.Summary, string, error) {

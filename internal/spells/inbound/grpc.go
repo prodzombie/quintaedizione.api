@@ -2,6 +2,8 @@ package inbound
 
 import (
 	"context"
+	"net/url"
+	"strconv"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
@@ -19,7 +21,11 @@ func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHa
 }
 
 func (h *GRPCHandler) ListSpells(ctx context.Context, req *pb.ListSpellsRequest) (*pb.ListSpellsResponse, error) {
-	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), nil)
+	var filters url.Values
+	if req != nil && req.Level != nil {
+		filters = url.Values{"level": {strconv.FormatInt(int64(req.GetLevel()), 10)}}
+	}
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), filters)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "spells", "")
 	}

@@ -7,4 +7,5 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v
 message ListSpellsRequest {
   int32 page_size = 1;
   string page_token = 2;
+  optional int32 level = 3;
 }
