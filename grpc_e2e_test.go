@@ -67,6 +67,11 @@ func TestE2E_GRPCGetClass(t *testing.T) {
 
 func newCatalogGRPCClient(t *testing.T) (context.Context, *grpc.ClientConn) {
 	t.Helper()
+	return newCatalogGRPCClientForEdition(t, testEdition)
+}
+
+func newCatalogGRPCClientForEdition(t *testing.T, edition string) (context.Context, *grpc.ClientConn) {
+	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
 	t.Cleanup(cancel)
 	endpoint, err := api.container.Endpoint(ctx, "mongodb")
@@ -77,7 +82,7 @@ func newCatalogGRPCClient(t *testing.T) (context.Context, *grpc.ClientConn) {
 	application, err := app.New(&config.Config{
 		Version:  "dev",
 		APIKey:   apiKey,
-		Database: config.DatabaseConfig{URI: endpoint, Name: api.db.Name(), Edition: testEdition},
+		Database: config.DatabaseConfig{URI: endpoint, Name: api.db.Name(), Edition: edition},
 	}, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
 		t.Fatal(err)
