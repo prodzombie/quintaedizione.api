@@ -18,11 +18,11 @@ func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler 
 }
 
 func (h *GRPCHandler) ListFeats(ctx context.Context, request *featsv1.ListFeatsRequest) (*featsv1.ListFeatsResponse, error) {
-	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "feats", "")
 	}
-	response := &featsv1.ListFeatsResponse{}
+	response := &featsv1.ListFeatsResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &featsv1.FeatSummary{Slug: summary.Slug, Name: summary.Name})
 	}

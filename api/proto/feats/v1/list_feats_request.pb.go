@@ -24,6 +24,7 @@ const (
 type ListFeatsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,22 @@ func (x *ListFeatsRequest) GetPageSize() int32 {
 	return 0
 }
 
+func (x *ListFeatsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_feats_v1_list_feats_request_proto protoreflect.FileDescriptor
 
 const file_feats_v1_list_feats_request_proto_rawDesc = "" +
 	"\n" +
-	"!feats/v1/list_feats_request.proto\x12\bfeats.v1\"/\n" +
+	"!feats/v1/list_feats_request.proto\x12\bfeats.v1\"N\n" +
 	"\x10ListFeatsRequest\x12\x1b\n" +
-	"\tpage_size\x18\x01 \x01(\x05R\bpageSizeBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
 
 var (
 	file_feats_v1_list_feats_request_proto_rawDescOnce sync.Once
