@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListRules(ctx context.Context, req *pb.ListRulesRequest) (*pb.ListRulesResponse, error) {
 	items, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "rules", "")
 	}
 	response := &pb.ListRulesResponse{}
 	for _, item := range items {

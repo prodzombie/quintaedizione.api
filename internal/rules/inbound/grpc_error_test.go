@@ -6,11 +6,22 @@ import (
 	"testing"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/rules"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+func TestRulesListFailure(t *testing.T) {
+	h := NewGRPCHandler(nil, func(context.Context) ([]platformmongo.Summary, error) {
+		return nil, errors.New("private storage failure")
+	})
+	_, err := h.ListRules(t.Context(), &pb.ListRulesRequest{})
+	if status.Code(err) != codes.Internal || status.Convert(err).Message() == "private storage failure" {
+		t.Fatalf("ListRules error = %v, want internal status without storage details", err)
+	}
+}
 
 func TestRuleLookupStatus(t *testing.T) {
 	for _, tc := range []struct {
