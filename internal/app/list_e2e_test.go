@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"reflect"
 	"testing"
 	"time"
@@ -18,10 +19,14 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	"github.com/prodzombie/quintaedizione.api/internal/config"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
+	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 func listApp(t *testing.T, edition string) (*mongo.Database, http.Handler) {
@@ -95,6 +100,15 @@ func TestCatalogListContinuesPastTheDefaultPage(t *testing.T) {
 	last, end, err := read(t.Context(), 0, token, nil)
 	if err != nil || end != "" || !reflect.DeepEqual(last, want[shared.DefaultLimit:]) {
 		t.Fatalf("last page = %v, %q, %v", last, end, err)
+	}
+}
+
+func TestCatalogPageRejectsInvalidSpellLevel(t *testing.T) {
+	db, _ := listApp(t, "5.5e")
+	read := catalogPageReader(db.Collection("spells"), "5.5e", spellsout.ListPredicate)
+	_, _, err := read(t.Context(), 1, "", url.Values{"level": {"10"}})
+	if err == nil || status.Code(platformgrpc.ReadError(err, "spells", "")) != codes.InvalidArgument {
+		t.Fatalf("level 10 returned %v, want InvalidArgument", err)
 	}
 }
 
