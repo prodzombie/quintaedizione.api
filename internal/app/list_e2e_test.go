@@ -5,9 +5,11 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"reflect"
 	"testing"
 	"time"
@@ -17,8 +19,14 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	"github.com/prodzombie/quintaedizione.api/internal/config"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+	"github.com/prodzombie/quintaedizione.api/internal/shared"
+	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 func listApp(t *testing.T, edition string) (*mongo.Database, http.Handler) {
@@ -72,6 +80,36 @@ func TestSpellListReturnsLocalizedSummaries(t *testing.T) {
 	seedSummary(t, db, "spells", "5.5e", "it", "light", "Luce")
 	seedSummary(t, db, "spells", "5.5e", "en", "light", "Light")
 	checkList(t, router, "/v1/spells", 200, `{"items":[{"slug":"light","name":"Light"}]}`)
+}
+
+func TestCatalogListContinuesPastTheDefaultPage(t *testing.T) {
+	db, _ := listApp(t, "5.5e")
+	want := make([]platformmongo.Summary, shared.DefaultLimit+1)
+	for i := range want {
+		slug := fmt.Sprintf("spell-%04d", i)
+		seedSummary(t, db, "spells", "5.5e", "en", slug, "Spell")
+		want[i] = platformmongo.Summary{Slug: slug, Name: "Spell"}
+	}
+	seedSummary(t, db, "spells", "5e", "en", "old-spell", "Spell")
+	seedSummary(t, db, "spells", "5.5e", "it", "luce", "Luce")
+	read := catalogPageReader(db.Collection("spells"), "5.5e", nil)
+	first, token, err := read(t.Context(), 0, "", nil)
+	if err != nil || token == "" || !reflect.DeepEqual(first, want[:shared.DefaultLimit]) {
+		t.Fatalf("first page = %v, %q, %v", first, token, err)
+	}
+	last, end, err := read(t.Context(), 0, token, nil)
+	if err != nil || end != "" || !reflect.DeepEqual(last, want[shared.DefaultLimit:]) {
+		t.Fatalf("last page = %v, %q, %v", last, end, err)
+	}
+}
+
+func TestCatalogPageRejectsInvalidSpellLevel(t *testing.T) {
+	db, _ := listApp(t, "5.5e")
+	read := catalogPageReader(db.Collection("spells"), "5.5e", spellsout.ListPredicate)
+	_, _, err := read(t.Context(), 1, "", url.Values{"level": {"10"}})
+	if err == nil || status.Code(platformgrpc.ReadError(err, "spells", "")) != codes.InvalidArgument {
+		t.Fatalf("level 10 returned %v, want InvalidArgument", err)
+	}
 }
 
 func TestCatalogListReadsItsOwnCollection(t *testing.T) {

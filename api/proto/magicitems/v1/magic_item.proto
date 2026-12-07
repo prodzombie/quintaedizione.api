@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package magicitems.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1";
+
+message MagicItem {
+  string slug = 1;
+  string name = 2;
+  string rarity_name = 3;
+}

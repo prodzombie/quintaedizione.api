@@ -19,7 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ClassesService_GetClass_FullMethodName = "/classes.v1.ClassesService/GetClass"
+	ClassesService_GetClass_FullMethodName       = "/classes.v1.ClassesService/GetClass"
+	ClassesService_GetSubclass_FullMethodName    = "/classes.v1.ClassesService/GetSubclass"
+	ClassesService_ListClasses_FullMethodName    = "/classes.v1.ClassesService/ListClasses"
+	ClassesService_ListSubclasses_FullMethodName = "/classes.v1.ClassesService/ListSubclasses"
 )
 
 // ClassesServiceClient is the client API for ClassesService service.
@@ -27,6 +30,9 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ClassesServiceClient interface {
 	GetClass(ctx context.Context, in *GetClassRequest, opts ...grpc.CallOption) (*GetClassResponse, error)
+	GetSubclass(ctx context.Context, in *GetSubclassRequest, opts ...grpc.CallOption) (*GetSubclassResponse, error)
+	ListClasses(ctx context.Context, in *ListClassesRequest, opts ...grpc.CallOption) (*ListClassesResponse, error)
+	ListSubclasses(ctx context.Context, in *ListSubclassesRequest, opts ...grpc.CallOption) (*ListSubclassesResponse, error)
 }
 
 type classesServiceClient struct {
@@ -47,11 +53,44 @@ func (c *classesServiceClient) GetClass(ctx context.Context, in *GetClassRequest
 	return out, nil
 }
 
+func (c *classesServiceClient) GetSubclass(ctx context.Context, in *GetSubclassRequest, opts ...grpc.CallOption) (*GetSubclassResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSubclassResponse)
+	err := c.cc.Invoke(ctx, ClassesService_GetSubclass_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *classesServiceClient) ListClasses(ctx context.Context, in *ListClassesRequest, opts ...grpc.CallOption) (*ListClassesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListClassesResponse)
+	err := c.cc.Invoke(ctx, ClassesService_ListClasses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *classesServiceClient) ListSubclasses(ctx context.Context, in *ListSubclassesRequest, opts ...grpc.CallOption) (*ListSubclassesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSubclassesResponse)
+	err := c.cc.Invoke(ctx, ClassesService_ListSubclasses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ClassesServiceServer is the server API for ClassesService service.
 // All implementations must embed UnimplementedClassesServiceServer
 // for forward compatibility.
 type ClassesServiceServer interface {
 	GetClass(context.Context, *GetClassRequest) (*GetClassResponse, error)
+	GetSubclass(context.Context, *GetSubclassRequest) (*GetSubclassResponse, error)
+	ListClasses(context.Context, *ListClassesRequest) (*ListClassesResponse, error)
+	ListSubclasses(context.Context, *ListSubclassesRequest) (*ListSubclassesResponse, error)
 	mustEmbedUnimplementedClassesServiceServer()
 }
 
@@ -64,6 +103,15 @@ type UnimplementedClassesServiceServer struct{}
 
 func (UnimplementedClassesServiceServer) GetClass(context.Context, *GetClassRequest) (*GetClassResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetClass not implemented")
+}
+func (UnimplementedClassesServiceServer) GetSubclass(context.Context, *GetSubclassRequest) (*GetSubclassResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSubclass not implemented")
+}
+func (UnimplementedClassesServiceServer) ListClasses(context.Context, *ListClassesRequest) (*ListClassesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListClasses not implemented")
+}
+func (UnimplementedClassesServiceServer) ListSubclasses(context.Context, *ListSubclassesRequest) (*ListSubclassesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSubclasses not implemented")
 }
 func (UnimplementedClassesServiceServer) mustEmbedUnimplementedClassesServiceServer() {}
 func (UnimplementedClassesServiceServer) testEmbeddedByValue()                        {}
@@ -104,6 +152,60 @@ func _ClassesService_GetClass_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ClassesService_GetSubclass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSubclassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClassesServiceServer).GetSubclass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClassesService_GetSubclass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClassesServiceServer).GetSubclass(ctx, req.(*GetSubclassRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ClassesService_ListClasses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListClassesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClassesServiceServer).ListClasses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClassesService_ListClasses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClassesServiceServer).ListClasses(ctx, req.(*ListClassesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ClassesService_ListSubclasses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSubclassesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClassesServiceServer).ListSubclasses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClassesService_ListSubclasses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClassesServiceServer).ListSubclasses(ctx, req.(*ListSubclassesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ClassesService_ServiceDesc is the grpc.ServiceDesc for ClassesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +216,18 @@ var ClassesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetClass",
 			Handler:    _ClassesService_GetClass_Handler,
+		},
+		{
+			MethodName: "GetSubclass",
+			Handler:    _ClassesService_GetSubclass_Handler,
+		},
+		{
+			MethodName: "ListClasses",
+			Handler:    _ClassesService_ListClasses_Handler,
+		},
+		{
+			MethodName: "ListSubclasses",
+			Handler:    _ClassesService_ListSubclasses_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package poisons.v1;
+
+import "poisons/v1/poison_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
+
+message ListPoisonsResponse {
+  repeated PoisonSummary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

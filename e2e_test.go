@@ -111,7 +111,11 @@ func (a *testAPI) shutdown() {
 
 func (a *testAPI) clearCollections(t *testing.T) {
 	t.Helper()
-	for _, name := range []string{"subclasses", "classes"} {
+	names, err := a.db.ListCollectionNames(t.Context(), bson.M{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range names {
 		if _, err := a.db.Collection(name).DeleteMany(t.Context(), bson.M{}); err != nil {
 			t.Fatalf("clear %s: %v", name, err)
 		}

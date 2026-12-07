@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package monsters.v1;
+
+import "monsters/v1/monster_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
+
+message ListMonstersResponse {
+  repeated MonsterSummary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

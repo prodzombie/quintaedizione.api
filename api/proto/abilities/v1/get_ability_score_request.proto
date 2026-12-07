@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package abilities.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
+
+message GetAbilityScoreRequest {
+  string slug = 1;
+}

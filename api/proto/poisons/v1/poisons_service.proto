@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package poisons.v1;
+
+import "poisons/v1/get_poison_request.proto";
+import "poisons/v1/get_poison_response.proto";
+import "poisons/v1/list_poisons_request.proto";
+import "poisons/v1/list_poisons_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
+
+service PoisonsService {
+  rpc GetPoison(GetPoisonRequest) returns (GetPoisonResponse);
+  rpc ListPoisons(ListPoisonsRequest) returns (ListPoisonsResponse);
+}

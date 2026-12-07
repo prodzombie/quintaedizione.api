@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package damagetypes.v1;
+
+import "damagetypes/v1/damage_type_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
+
+message ListDamageTypesResponse {
+  repeated DamageTypeSummary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package feats.v1;
+
+import "feats/v1/get_feat_request.proto";
+import "feats/v1/get_feat_response.proto";
+import "feats/v1/list_feats_request.proto";
+import "feats/v1/list_feats_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
+
+service FeatsService {
+  rpc GetFeat(GetFeatRequest) returns (GetFeatResponse);
+  rpc ListFeats(ListFeatsRequest) returns (ListFeatsResponse);
+}

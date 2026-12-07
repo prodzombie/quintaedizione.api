@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package alignments.v1;
+
+import "alignments/v1/alignment.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1";
+
+message GetAlignmentResponse {
+  Alignment alignment = 1;
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package equipment.v1;
+
+import "equipment/v1/equipment_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
+
+message ListEquipmentResponse {
+  repeated EquipmentSummary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

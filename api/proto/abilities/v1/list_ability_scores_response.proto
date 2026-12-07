@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package abilities.v1;
+
+import "abilities/v1/summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
+
+message ListAbilityScoresResponse {
+  repeated Summary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

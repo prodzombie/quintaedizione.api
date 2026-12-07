@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package feats.v1;
+
+import "feats/v1/feat_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
+
+message ListFeatsResponse {
+  repeated FeatSummary items = 1;
+  // Pass to the next request. Empty on the final page.
+  string next_page_token = 2;
+}

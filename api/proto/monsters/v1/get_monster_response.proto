@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package monsters.v1;
+
+import "monsters/v1/monster.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
+
+message GetMonsterResponse {
+  Monster monster = 1;
+}

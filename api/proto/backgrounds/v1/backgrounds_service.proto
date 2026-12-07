@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package backgrounds.v1;
+
+import "backgrounds/v1/get_background_request.proto";
+import "backgrounds/v1/get_background_response.proto";
+import "backgrounds/v1/list_backgrounds_request.proto";
+import "backgrounds/v1/list_backgrounds_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
+
+service BackgroundsService {
+  rpc GetBackground(GetBackgroundRequest) returns (GetBackgroundResponse);
+  rpc ListBackgrounds(ListBackgroundsRequest) returns (ListBackgroundsResponse);
+}

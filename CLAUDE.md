@@ -92,8 +92,9 @@ the class repository with `outbound.NewMongoRepository(db, edition)`, then wires
 - REST class endpoints start at `/v1/classes`. Subclasses use
   `/v1/classes/{class_slug}/subclasses/{subclass_slug}`.
 - Class list filters use `name` and repeatable `source` query parameters.
-- The gRPC package and service are `classes.v1.ClassesService`; the method is
-  `GetClass`. The response uses the generated `Class` message.
+- Catalog slices own versioned gRPC contracts under `api/proto/<slice>/v1`.
+  Preserve published field numbers and RPC names, including
+  `classes.v1.ClassesService/GetClass`.
 - When changing API names, preserve the migration notes in `README.md` so REST
   and gRPC callers can update route paths, filters, and generated clients.
 
