@@ -54,3 +54,15 @@ func TestE2E_GRPCListSubclasses(t *testing.T) {
 		t.Fatalf("ListSubclasses returned %v, want Berserker", items)
 	}
 }
+
+func TestE2E_GRPCListClassesPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "classes", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewClassesServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListClassesResponse, error) {
+		return client.ListClasses(ctx, &pb.ListClassesRequest{PageSize: 1, PageToken: token})
+	})
+}
