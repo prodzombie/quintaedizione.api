@@ -58,3 +58,13 @@ func TestGetAlignmentReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetAlignmentRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: alignments.NewService(alignmentErrorRepo{})}
+	for _, req := range []*pb.GetAlignmentRequest{nil, {Slug: "bad.slug"}} {
+		_, err := handler.GetAlignment(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetAlignment(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}

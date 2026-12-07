@@ -15,6 +15,9 @@ type GRPCHandler struct {
 }
 
 func (h *GRPCHandler) GetAlignment(ctx context.Context, req *pb.GetAlignmentRequest) (*pb.GetAlignmentResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetAlignment(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "alignment", req.GetSlug())
