@@ -358,6 +358,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /poisons/{poison_slug}:
+    get:
+      operationId: getPoison
+      summary: Get poisons detail (5.5e)
+      security: [{ApiKey: []}]
+      parameters:
+        - name: poison_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PoisonDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -439,6 +459,18 @@ paths:
     get:
       operationId: listMagicItems
       summary: List magic items
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /poisons:
+    parameters:
+      - name: type
+        in: query
+        description: "Delivery method, such as injury."
+        schema: {type: string}
+    get:
+      operationId: listPoisons
+      summary: List poisons
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -567,6 +599,15 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    PoisonDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        cost: {type: integer}
+        description: {type: string}
+        name: {type: string}
+        slug: {type: string}
+        type: {type: string}
     MagicItemDetail:
       type: object
       required: [slug, name]
