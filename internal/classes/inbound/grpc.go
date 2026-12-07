@@ -73,15 +73,22 @@ func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclas
 }
 
 func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClassesRequest) (*classesv1.ListClassesResponse, error) {
-	records, _, err := h.service.ListClasses(ctx, classes.ClassesListFilter{ListFilter: shared.ListFilter{Limit: shared.DefaultLimit}})
-	if err != nil {
-		return nil, err
-	}
+	filter := classes.ClassesListFilter{ListFilter: shared.ListFilter{Limit: shared.DefaultLimit}}
 	response := &classesv1.ListClassesResponse{}
-	for _, record := range records {
-		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
+	for {
+		records, more, err := h.service.ListClasses(ctx, filter)
+		if err != nil {
+			return nil, err
+		}
+		for _, record := range records {
+			response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
+		}
+		if !more {
+			return response, nil
+		}
+		last := records[len(records)-1]
+		filter.After = &classes.ClassesPosition{Name: last.Name, ID: last.Slug}
 	}
-	return response, nil
 }
 
 func (h *GRPCHandler) ListSubclasses(ctx context.Context, req *classesv1.ListSubclassesRequest) (*classesv1.ListSubclassesResponse, error) {
