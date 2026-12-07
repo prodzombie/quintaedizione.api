@@ -39,5 +39,10 @@ func (h *GRPCHandler) GetCondition(ctx context.Context, request *conditionsv1.Ge
 		return nil, platformgrpc.ReadError(err, "condition", request.GetSlug())
 	}
 
-	return &conditionsv1.GetConditionResponse{Condition: &conditionsv1.Condition{Slug: record.Slug, Name: record.Name, Description: record.Text}}, nil
+	return &conditionsv1.GetConditionResponse{
+		Condition: &conditionsv1.Condition{
+			Slug: record.Slug, Name: record.Name,
+			Description: record.Text, DescriptionParagraphs: record.Paragraphs,
+		},
+	}, nil
 }

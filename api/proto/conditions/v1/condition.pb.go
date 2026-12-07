@@ -22,12 +22,13 @@ const (
 )
 
 type Condition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Slug                  string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name                  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description           *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	DescriptionParagraphs []string               `protobuf:"bytes,4,rep,name=description_paragraphs,json=descriptionParagraphs,proto3" json:"description_paragraphs,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *Condition) Reset() {
@@ -81,15 +82,23 @@ func (x *Condition) GetDescription() string {
 	return ""
 }
 
+func (x *Condition) GetDescriptionParagraphs() []string {
+	if x != nil {
+		return x.DescriptionParagraphs
+	}
+	return nil
+}
+
 var File_conditions_v1_condition_proto protoreflect.FileDescriptor
 
 const file_conditions_v1_condition_proto_rawDesc = "" +
 	"\n" +
-	"\x1dconditions/v1/condition.proto\x12\rconditions.v1\"j\n" +
+	"\x1dconditions/v1/condition.proto\x12\rconditions.v1\"\xa1\x01\n" +
 	"\tCondition\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
+	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01\x125\n" +
+	"\x16description_paragraphs\x18\x04 \x03(\tR\x15descriptionParagraphsB\x0e\n" +
 	"\f_descriptionBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
 
 var (
