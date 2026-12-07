@@ -2,8 +2,11 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/ancestry"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -30,5 +33,26 @@ func TestGetRaceDetail(t *testing.T) {
 	detail := response.GetRace()
 	if detail.GetSlug() != "dwarf" || detail.GetName() != "Dwarf" || detail.GetSpeed() != 25 {
 		t.Fatalf("GetRace returned %v", detail)
+	}
+}
+
+type raceErrorRepo struct {
+	ancestry.Repository
+	err error
+}
+
+func (r raceErrorRepo) Find(context.Context, string) (*ancestry.Parent, error) { return nil, r.err }
+func TestGetRaceReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{nil, codes.NotFound}, {context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := &GRPCHandler{service: ancestry.NewService(raceErrorRepo{err: tt.err}, "5e")}
+		_, err := handler.GetRace(t.Context(), &pb.GetRaceRequest{Slug: "missing"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }

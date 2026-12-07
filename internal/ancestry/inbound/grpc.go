@@ -31,7 +31,7 @@ func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest)
 func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.GetRaceResponse, error) {
 	record, err := h.service.GetRace(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "race", req.GetSlug())
 	}
 	detail := &pb.Race{Slug: record.Slug, Name: record.Name, Speed: int32(record.Speed)}
 
