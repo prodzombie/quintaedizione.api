@@ -4,9 +4,11 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/abilities"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
+	listAbilityScores func(context.Context) ([]platformmongo.Summary, error)
 	pb.UnimplementedAbilitiesServiceServer
 	service *abilities.Service
 }
@@ -31,4 +33,16 @@ func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*p
 		detail.AbilityScore = &pb.AbilityReference{Slug: ref.Slug, Name: ref.Name}
 	}
 	return &pb.GetSkillResponse{Skill: detail}, nil
+}
+
+func (h *GRPCHandler) ListAbilityScores(ctx context.Context, req *pb.ListAbilityScoresRequest) (*pb.ListAbilityScoresResponse, error) {
+	records, err := h.listAbilityScores(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListAbilityScoresResponse{}
+	for _, record := range records {
+		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
 }

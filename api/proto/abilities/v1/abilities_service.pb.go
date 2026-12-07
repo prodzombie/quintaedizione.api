@@ -24,24 +24,29 @@ var File_abilities_v1_abilities_service_proto protoreflect.FileDescriptor
 
 const file_abilities_v1_abilities_service_proto_rawDesc = "" +
 	"\n" +
-	"$abilities/v1/abilities_service.proto\x12\fabilities.v1\x1a,abilities/v1/get_ability_score_request.proto\x1a-abilities/v1/get_ability_score_response.proto\x1a$abilities/v1/get_skill_request.proto\x1a%abilities/v1/get_skill_response.proto2\xbd\x01\n" +
+	"$abilities/v1/abilities_service.proto\x12\fabilities.v1\x1a,abilities/v1/get_ability_score_request.proto\x1a-abilities/v1/get_ability_score_response.proto\x1a$abilities/v1/get_skill_request.proto\x1a%abilities/v1/get_skill_response.proto\x1a.abilities/v1/list_ability_scores_request.proto\x1a/abilities/v1/list_ability_scores_response.proto2\xa3\x02\n" +
 	"\x10AbilitiesService\x12^\n" +
 	"\x0fGetAbilityScore\x12$.abilities.v1.GetAbilityScoreRequest\x1a%.abilities.v1.GetAbilityScoreResponse\x12I\n" +
-	"\bGetSkill\x12\x1d.abilities.v1.GetSkillRequest\x1a\x1e.abilities.v1.GetSkillResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
+	"\bGetSkill\x12\x1d.abilities.v1.GetSkillRequest\x1a\x1e.abilities.v1.GetSkillResponse\x12d\n" +
+	"\x11ListAbilityScores\x12&.abilities.v1.ListAbilityScoresRequest\x1a'.abilities.v1.ListAbilityScoresResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
 
 var file_abilities_v1_abilities_service_proto_goTypes = []any{
-	(*GetAbilityScoreRequest)(nil),  // 0: abilities.v1.GetAbilityScoreRequest
-	(*GetSkillRequest)(nil),         // 1: abilities.v1.GetSkillRequest
-	(*GetAbilityScoreResponse)(nil), // 2: abilities.v1.GetAbilityScoreResponse
-	(*GetSkillResponse)(nil),        // 3: abilities.v1.GetSkillResponse
+	(*GetAbilityScoreRequest)(nil),    // 0: abilities.v1.GetAbilityScoreRequest
+	(*GetSkillRequest)(nil),           // 1: abilities.v1.GetSkillRequest
+	(*ListAbilityScoresRequest)(nil),  // 2: abilities.v1.ListAbilityScoresRequest
+	(*GetAbilityScoreResponse)(nil),   // 3: abilities.v1.GetAbilityScoreResponse
+	(*GetSkillResponse)(nil),          // 4: abilities.v1.GetSkillResponse
+	(*ListAbilityScoresResponse)(nil), // 5: abilities.v1.ListAbilityScoresResponse
 }
 var file_abilities_v1_abilities_service_proto_depIdxs = []int32{
 	0, // 0: abilities.v1.AbilitiesService.GetAbilityScore:input_type -> abilities.v1.GetAbilityScoreRequest
 	1, // 1: abilities.v1.AbilitiesService.GetSkill:input_type -> abilities.v1.GetSkillRequest
-	2, // 2: abilities.v1.AbilitiesService.GetAbilityScore:output_type -> abilities.v1.GetAbilityScoreResponse
-	3, // 3: abilities.v1.AbilitiesService.GetSkill:output_type -> abilities.v1.GetSkillResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	2, // 2: abilities.v1.AbilitiesService.ListAbilityScores:input_type -> abilities.v1.ListAbilityScoresRequest
+	3, // 3: abilities.v1.AbilitiesService.GetAbilityScore:output_type -> abilities.v1.GetAbilityScoreResponse
+	4, // 4: abilities.v1.AbilitiesService.GetSkill:output_type -> abilities.v1.GetSkillResponse
+	5, // 5: abilities.v1.AbilitiesService.ListAbilityScores:output_type -> abilities.v1.ListAbilityScoresResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -56,6 +61,8 @@ func file_abilities_v1_abilities_service_proto_init() {
 	file_abilities_v1_get_ability_score_response_proto_init()
 	file_abilities_v1_get_skill_request_proto_init()
 	file_abilities_v1_get_skill_response_proto_init()
+	file_abilities_v1_list_ability_scores_request_proto_init()
+	file_abilities_v1_list_ability_scores_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
