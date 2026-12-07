@@ -36,3 +36,18 @@ func TestE2E_GRPCListAbilityScores(t *testing.T) {
 		t.Fatalf("ListAbilityScores returned %v, want STR", items)
 	}
 }
+
+func TestE2E_GRPCListSkills(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "skills", "athletics", bson.M{"slug": "athletics", "name": "Athletics"})
+	api.insertDocument(t, "ability-scores", "unrelated", bson.M{"slug": "unrelated", "name": "Unrelated"})
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewAbilitiesServiceClient(conn).ListSkills(ctx, &pb.ListSkillsRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "athletics" || items[0].GetName() != "Athletics" {
+		t.Fatalf("ListSkills returned %v, want Athletics", items)
+	}
+}
