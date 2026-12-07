@@ -3,23 +3,18 @@ package inbound
 import (
 	"context"
 
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/damagetypes"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
-
-type detailReader interface {
-	GetDamageType(context.Context, string) (*damagetypes.DamageType, error)
-}
 
 type GRPCHandler struct {
 	damagetypesv1.UnimplementedDamageTypesServiceServer
-	service detailReader
+	service Service
 	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
@@ -36,6 +31,9 @@ func (h *GRPCHandler) ListDamageTypes(ctx context.Context, _ *damagetypesv1.List
 }
 
 func (h *GRPCHandler) GetDamageType(ctx context.Context, request *damagetypesv1.GetDamageTypeRequest) (*damagetypesv1.GetDamageTypeResponse, error) {
+	if err := platformgrpc.ValidateSlug(request.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetDamageType(ctx, request.GetSlug())
 	if err != nil {
 		return nil, err
