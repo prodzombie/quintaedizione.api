@@ -4,5 +4,7 @@
   {"edition":"5e","resource":"races","query":"size=Small","slugs":["gnome","halfling"],"more":false},
   {"edition":"5.5e","resource":"species","query":"size=Small","slugs":["gnome","halfling","human"],"more":true},
   {"edition":"5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":[],"more":false},
-  {"edition":"5.5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":["acolyte","sage"],"more":false}
+  {"edition":"5.5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":["acolyte","sage"],"more":false},
+  {"edition":"5e","resource":"feats","query":"type=origin","slugs":[],"more":false},
+  {"edition":"5.5e","resource":"feats","query":"type=origin","slugs":["alert","magic-initiate","savage-attacker"],"more":true}
 ]

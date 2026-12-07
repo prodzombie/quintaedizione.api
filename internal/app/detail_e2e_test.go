@@ -19,6 +19,7 @@ func TestPublishedDetails(t *testing.T) {
 	for _, pkg := range []string{
 		"backgrounds",
 		"spells",
+		"feats",
 		"ancestry",
 	} {
 		t.Run(pkg, func(t *testing.T) {

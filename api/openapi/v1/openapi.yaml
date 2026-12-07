@@ -238,6 +238,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /feats/{feat_slug}:
+    get:
+      operationId: getFeat
+      summary: Get feats detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: feat_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/FeatDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -276,6 +296,18 @@ paths:
     get:
       operationId: listBackgrounds
       summary: List backgrounds
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /feats:
+    parameters:
+      - name: type
+        in: query
+        description: "Recorded feat type, such as origin."
+        schema: {type: string}
+    get:
+      operationId: listFeats
+      summary: List feats
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -380,6 +412,17 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    FeatDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        description: {type: [array, string], items: {type: string}}
+        name: {type: string}
+        prerequisite_options: {type: object}
+        prerequisites: {type: [array, object], items: {type: object}}
+        repeatable: {type: string}
+        slug: {type: string}
+        type: {type: string}
     RaceDetail:
       type: object
       required: [slug, name]

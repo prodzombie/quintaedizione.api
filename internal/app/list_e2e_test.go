@@ -78,7 +78,7 @@ func TestCatalogListReadsItsOwnCollection(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		db, router := listApp(t, edition)
 		for _, resource := range []string{
-			"backgrounds", "races", "species", "spells",
+			"backgrounds", "feats", "races", "species", "spells",
 		} {
 			t.Run(edition+"/"+resource, func(t *testing.T) {
 				path := "/v1/" + resource
