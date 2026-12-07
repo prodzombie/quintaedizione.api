@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetProficiency(ctx context.Context, req *pb.GetProficiency
 	}
 	record, err := h.service.Get(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "proficiency", req.GetSlug())
 	}
 
 	return &pb.GetProficiencyResponse{Proficiency: &pb.Proficiency{Slug: record.Slug, Name: record.Name, ReferenceSlug: record.Reference.Slug}}, nil
