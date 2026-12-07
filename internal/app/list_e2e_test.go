@@ -1,0 +1,125 @@
+//go:build e2e
+
+package app
+
+import (
+	"context"
+	"encoding/json"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+
+	"github.com/prodzombie/quintaedizione.api/internal/config"
+	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
+	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
+)
+
+func listApp(t *testing.T, edition string) (*mongo.Database, http.Handler) {
+	t.Helper()
+	client := sliceacceptance.Connect(t)
+	db := client.Database("list_test_" + uuid.NewString())
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if err := db.Drop(ctx); err != nil {
+			t.Error(err)
+		}
+	})
+	cfg := &config.Config{Database: config.DatabaseConfig{Name: db.Name(), Edition: edition}}
+	return db, newApp(client, cfg, slog.Default()).Router()
+}
+
+func seedSummary(t *testing.T, db *mongo.Database, resource, edition, language, slug, name string) {
+	t.Helper()
+	_, err := db.Collection(resource).InsertOne(t.Context(), bson.M{
+		"edition": edition, "language": language, "slug": slug,
+		"data": bson.M{"slug": slug, "name": name, "description": "Detail only"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func checkList(t *testing.T, router http.Handler, path string, status int, wantJSON string) {
+	t.Helper()
+	response := httptest.NewRecorder()
+	router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
+	if response.Code != status {
+		t.Fatalf("%s returned %d, want %d", path, response.Code, status)
+	}
+	var got, want any
+	if err := json.Unmarshal(response.Body.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(wantJSON), &want); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("%s returned %s, want %s", path, response.Body, wantJSON)
+	}
+}
+
+func TestSpellListReturnsLocalizedSummaries(t *testing.T) {
+	db, router := listApp(t, "5.5e")
+	seedSummary(t, db, "spells", "5e", "en", "light", "Old Light")
+	seedSummary(t, db, "spells", "5.5e", "it", "light", "Luce")
+	seedSummary(t, db, "spells", "5.5e", "en", "light", "Light")
+	checkList(t, router, "/v1/spells", 200, `{"items":[{"slug":"light","name":"Light"}]}`)
+}
+
+func TestCatalogListReadsItsOwnCollection(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		db, router := listApp(t, edition)
+		for _, resource := range []string{
+			"spells",
+		} {
+			t.Run(edition+"/"+resource, func(t *testing.T) {
+				path := "/v1/" + resource
+				if edition == "5e" && (resource == "poisons" || resource == "species") ||
+					edition == "5.5e" && (resource == "races" || resource == "rules") {
+					checkList(t, router, path, 200, `{"items":[]}`)
+					return
+				}
+				seedSummary(t, db, resource, edition, "en", "sample", resource)
+				checkList(t, router, path, 200, `{"items":[{"slug":"sample","name":"`+resource+`"}]}`)
+			})
+		}
+	}
+}
+
+func TestCatalogListMatchesAnyRequestedSource(t *testing.T) {
+	db, router := listApp(t, "5e")
+	seedSummary(t, db, "spells", "5e", "en", "light", "Light")
+	checkList(t, router, "/v1/spells?source=DND+2024", 200, `{"items":[]}`)
+	checkList(t, router, "/v1/spells?source=DND+2024&source=DND+2014", 200, `{"items":[{"slug":"light","name":"Light"}]}`)
+}
+
+func TestCatalogNameMatchesLiteralFragment(t *testing.T) {
+	db, router := listApp(t, "5.5e")
+	seedSummary(t, db, "spells", "5.5e", "en", "one", "Mark (A)")
+	seedSummary(t, db, "spells", "5.5e", "en", "two", "Mark A")
+	checkList(t, router, "/v1/spells?name=%28a%29", 200, `{"items":[{"slug":"one","name":"Mark (A)"}]}`)
+}
+
+func TestCatalogCursorContinuesAcrossTiedNames(t *testing.T) {
+	db, router := listApp(t, "5e")
+	for _, row := range []struct{ slug, name string }{{"b", "Tie"}, {"c", "Zulu"}, {"a", "Tie"}, {"d", "Alpha"}} {
+		seedSummary(t, db, "spells", "5e", "en", row.slug, row.name)
+	}
+	for _, tc := range []struct{ sort, last, first, second string }{
+		{"asc", "a", `[{"name":"Alpha","slug":"d"},{"name":"Tie","slug":"a"}]`, `[{"name":"Tie","slug":"b"},{"name":"Zulu","slug":"c"}]`},
+		{"desc", "b", `[{"name":"Zulu","slug":"c"},{"name":"Tie","slug":"b"}]`, `[{"name":"Tie","slug":"a"},{"name":"Alpha","slug":"d"}]`},
+	} {
+		cursor := (platformhttp.Cursor{Name: "Tie", ID: tc.last}).Encode()
+		path := "/v1/spells?$limit=2&sort=" + tc.sort
+		checkList(t, router, path, 200, `{"items":`+tc.first+`,"next_cursor":"`+cursor+`"}`)
+		checkList(t, router, path+"&$after="+cursor, 200, `{"items":`+tc.second+`}`)
+	}
+}

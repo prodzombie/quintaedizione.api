@@ -1,0 +1,17 @@
+[
+  {"edition":"5e","resource":"spells","query":"class=cleric","slugs":["aid","animate-dead","antimagic-field"],"more":true},
+  {"edition":"5.5e","resource":"spells","query":"class=cleric","slugs":["aid","animate-dead","antimagic-field"],"more":true},
+  {"edition":"5e","resource":"spells","query":"level=0","slugs":["acid-splash","chill-touch","dancing-lights"],"more":true},
+  {"edition":"5.5e","resource":"spells","query":"level=0","slugs":["acid-splash","chill-touch","dancing-lights"],"more":true},
+  {"edition":"5e","resource":"spells","query":"school=divination","slugs":["arcane-eye","augury","clairvoyance"],"more":true},
+  {"edition":"5.5e","resource":"spells","query":"school=divination","slugs":["arcane-eye","augury","clairvoyance"],"more":true},
+  {"edition":"5e","resource":"spells","query":"ritual=true","slugs":["alarm","animal-messenger","augury"],"more":true},
+  {"edition":"5.5e","resource":"spells","query":"ritual=true","slugs":["alarm","animal-messenger","augury"],"more":true},
+  {"edition":"5e","resource":"spells","query":"class=wizard&level=1&school=divination&ritual=true","slugs":["comprehend-languages","detect-magic","identify"],"more":false},
+  {"edition":"5.5e","resource":"spells","query":"class=wizard&level=1&school=divination&ritual=true","slugs":["comprehend-languages","detect-magic","identify"],"more":false},
+  {"edition":"5e","resource":"spells","query":"level=0&level=1&name=fire","slugs":["faerie-fire","fire-bolt"],"more":false},
+  {"edition":"5.5e","resource":"spells","query":"level=0&level=1&name=fire","slugs":["faerie-fire","fire-bolt"],"more":false},
+  {"edition":"5.5e","resource":"spells","query":"level=10","invalid":true},
+  {"edition":"5.5e","resource":"spells","query":"level=-1","invalid":true},
+  {"edition":"5.5e","resource":"spells","query":"ritual=sometimes","invalid":true}
+]
