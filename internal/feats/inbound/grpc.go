@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetFeat(ctx context.Context, request *featsv1.GetFeatReque
 	}
 	record, err := h.service.Get(ctx, request.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "feat", request.GetSlug())
 	}
 
 	return &featsv1.GetFeatResponse{Feat: &featsv1.Feat{Slug: record.Slug, Name: record.Name, Type: record.Type}}, nil
