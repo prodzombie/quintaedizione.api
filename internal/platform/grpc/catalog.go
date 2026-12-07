@@ -1,10 +1,25 @@
 package grpc
 
 import (
+	"context"
+	"errors"
+	"net/http"
+
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+func ReadError(err error, resource, slug string) error {
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return status.FromContextError(err).Err()
+	}
+	var appErr *shared.AppError
+	if errors.As(err, &appErr) && appErr.HTTPStatus == http.StatusNotFound {
+		return status.Errorf(codes.NotFound, "%s %q not found", resource, slug)
+	}
+	return status.Errorf(codes.Internal, "could not read %s", resource)
+}
 
 func ValidateSlug(slug string) error {
 	if err := shared.ValidateID("slug", slug); err != nil {
