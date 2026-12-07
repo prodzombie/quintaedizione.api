@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package damagetypes.v1;
+
+import "damagetypes/v1/damage_type_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
+
+message ListDamageTypesResponse {
+  repeated DamageTypeSummary items = 1;
+}

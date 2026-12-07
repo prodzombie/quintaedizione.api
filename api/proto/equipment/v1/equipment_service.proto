@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package equipment.v1;
+
+import "equipment/v1/get_equipment_request.proto";
+import "equipment/v1/get_equipment_response.proto";
+import "equipment/v1/list_equipment_request.proto";
+import "equipment/v1/list_equipment_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
+
+service EquipmentService {
+  rpc GetEquipment(GetEquipmentRequest) returns (GetEquipmentResponse);
+  rpc ListEquipment(ListEquipmentRequest) returns (ListEquipmentResponse);
+}

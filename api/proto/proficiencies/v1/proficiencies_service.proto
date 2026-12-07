@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package proficiencies.v1;
+
+import "proficiencies/v1/get_proficiency_request.proto";
+import "proficiencies/v1/get_proficiency_response.proto";
+import "proficiencies/v1/list_proficiencies_request.proto";
+import "proficiencies/v1/list_proficiencies_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
+
+service ProficienciesService {
+  rpc GetProficiency(GetProficiencyRequest) returns (GetProficiencyResponse);
+  rpc ListProficiencies(ListProficienciesRequest) returns (ListProficienciesResponse);
+}

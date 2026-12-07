@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package magicitems.v1;
+
+import "magicitems/v1/magic_item_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1";
+
+message ListMagicItemsResponse {
+  repeated MagicItemSummary items = 1;
+}

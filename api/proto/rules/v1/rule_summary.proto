@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package rules.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1";
+
+message RuleSummary {
+  string slug = 1;
+  string name = 2;
+}

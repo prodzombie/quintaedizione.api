@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package proficiencies.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
+
+message GetProficiencyRequest {
+  string slug = 1;
+}

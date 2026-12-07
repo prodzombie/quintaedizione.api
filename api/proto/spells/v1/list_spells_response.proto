@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package spells.v1;
+
+import "spells/v1/spell_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
+
+message ListSpellsResponse {
+  repeated SpellSummary items = 1;
+}

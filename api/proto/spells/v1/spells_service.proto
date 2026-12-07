@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package spells.v1;
+
+import "spells/v1/get_spell_request.proto";
+import "spells/v1/get_spell_response.proto";
+import "spells/v1/list_spells_request.proto";
+import "spells/v1/list_spells_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
+
+service SpellsService {
+  rpc GetSpell(GetSpellRequest) returns (GetSpellResponse);
+  rpc ListSpells(ListSpellsRequest) returns (ListSpellsResponse);
+}

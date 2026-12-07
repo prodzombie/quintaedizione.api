@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package rules.v1;
+
+import "rules/v1/rule_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1";
+
+message ListRulesResponse {
+  repeated RuleSummary items = 1;
+}

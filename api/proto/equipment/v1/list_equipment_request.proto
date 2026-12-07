@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package equipment.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
+
+message ListEquipmentRequest {}

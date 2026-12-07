@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package monsters.v1;
+
+import "monsters/v1/get_monster_request.proto";
+import "monsters/v1/get_monster_response.proto";
+import "monsters/v1/list_monsters_request.proto";
+import "monsters/v1/list_monsters_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
+
+service MonstersService {
+  rpc GetMonster(GetMonsterRequest) returns (GetMonsterResponse);
+  rpc ListMonsters(ListMonstersRequest) returns (ListMonstersResponse);
+}
