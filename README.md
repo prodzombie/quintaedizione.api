@@ -113,6 +113,7 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}` | Class detail and progression |
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
+| GET | `/v1/languages/{language_slug}` | Language detail |
 | GET | `/v1/rules/{rule_slug}` | Rule detail (5e) |
 | GET | `/v1/monsters/{monster_slug}` | Monster detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
@@ -232,8 +233,11 @@ Keep the same filters when following a cursor.
 | Poisons | `/v1/poisons?type=injury` |
 | Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
 | Monsters | `/v1/monsters?type=beast&min_cr=0.25&max_cr=0.5` (inclusive bounds) |
+| Rules and languages | `/v1/rules?parent=combat`, `/v1/languages?rare=false` |
 
-A record with a missing field does not match that filter.
+A record with a missing field does not match that filter. For example, both
+rarity filters return an empty language list in 5e, whose records lack the
+5.5e rarity flag.
 
 For example, filter by name and pass multiple source values:
 
