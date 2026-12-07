@@ -5,21 +5,20 @@ import (
 
 	featsv1 "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	featsv1.UnimplementedFeatsServiceServer
 	service Service
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
-func (h *GRPCHandler) ListFeats(ctx context.Context, _ *featsv1.ListFeatsRequest) (*featsv1.ListFeatsResponse, error) {
-	summaries, err := h.list(ctx)
+func (h *GRPCHandler) ListFeats(ctx context.Context, request *featsv1.ListFeatsRequest) (*featsv1.ListFeatsResponse, error) {
+	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "feats", "")
 	}
