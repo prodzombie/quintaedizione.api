@@ -6,12 +6,25 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/monsters"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type detailFunc func(context.Context, string) (*monsters.Monster, error)
 
 func (f detailFunc) GetDetail(ctx context.Context, slug string) (*monsters.Monster, error) {
 	return f(ctx, slug)
+}
+
+func TestMonsterSwimSpeed(t *testing.T) {
+	for _, nested := range []any{bson.D{{Key: "swim", Value: "40 ft."}}, bson.M{"swim": "40 ft."}, map[string]any{"swim": "40 ft."}} {
+		h := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
+			return &monsters.Monster{"speed": nested}, nil
+		}), nil)
+		response, err := h.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "aboleth"})
+		if err != nil || response.GetMonster().GetSwimSpeed() != "40 ft." {
+			t.Fatalf("GetMonster(%T) = %v, %v; want swim_speed %q", nested, response, err, "40 ft.")
+		}
+	}
 }
 
 func TestGetMonster(t *testing.T) {

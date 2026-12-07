@@ -41,5 +41,5 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	slug, _ := (*record)["slug"].(string)
 	name, _ := (*record)["name"].(string)
 	size, _ := (*record)["size"].(string)
-	return &pb.GetMonsterResponse{Monster: &pb.Monster{Slug: slug, Name: name, Size: size}}, nil
+	return &pb.GetMonsterResponse{Monster: &pb.Monster{Slug: slug, Name: name, Size: size, SwimSpeed: platformmongo.StringField((*record)["speed"], "swim")}}, nil
 }

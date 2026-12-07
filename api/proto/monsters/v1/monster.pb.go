@@ -26,6 +26,7 @@ type Monster struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Size          string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
+	SwimSpeed     string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -81,15 +82,24 @@ func (x *Monster) GetSize() string {
 	return ""
 }
 
+func (x *Monster) GetSwimSpeed() string {
+	if x != nil {
+		return x.SwimSpeed
+	}
+	return ""
+}
+
 var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"E\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"d\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04size\x18\x03 \x01(\tR\x04sizeBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
+	"\x04size\x18\x03 \x01(\tR\x04size\x12\x1d\n" +
+	"\n" +
+	"swim_speed\x18\x04 \x01(\tR\tswimSpeedBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
 var (
 	file_monsters_v1_monster_proto_rawDescOnce sync.Once

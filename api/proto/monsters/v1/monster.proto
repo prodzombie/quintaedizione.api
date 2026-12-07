@@ -8,4 +8,5 @@ message Monster {
   string slug = 1;
   string name = 2;
   string size = 3;
+  string swim_speed = 4;
 }
