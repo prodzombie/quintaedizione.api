@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/conditio
 
 service ConditionsService {
   rpc GetCondition(GetConditionRequest) returns (GetConditionResponse);
+  rpc ListConditions(ListConditionsRequest) returns (ListConditionsResponse);
+}
+
+message ListConditionsRequest {}
+
+message ListConditionsResponse {
+  repeated ConditionSummary items = 1;
+}
+
+message ConditionSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetConditionRequest {

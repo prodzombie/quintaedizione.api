@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConditionsService_GetCondition_FullMethodName = "/conditions.v1.ConditionsService/GetCondition"
+	ConditionsService_GetCondition_FullMethodName   = "/conditions.v1.ConditionsService/GetCondition"
+	ConditionsService_ListConditions_FullMethodName = "/conditions.v1.ConditionsService/ListConditions"
 )
 
 // ConditionsServiceClient is the client API for ConditionsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ConditionsServiceClient interface {
 	GetCondition(ctx context.Context, in *GetConditionRequest, opts ...grpc.CallOption) (*GetConditionResponse, error)
+	ListConditions(ctx context.Context, in *ListConditionsRequest, opts ...grpc.CallOption) (*ListConditionsResponse, error)
 }
 
 type conditionsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *conditionsServiceClient) GetCondition(ctx context.Context, in *GetCondi
 	return out, nil
 }
 
+func (c *conditionsServiceClient) ListConditions(ctx context.Context, in *ListConditionsRequest, opts ...grpc.CallOption) (*ListConditionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListConditionsResponse)
+	err := c.cc.Invoke(ctx, ConditionsService_ListConditions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ConditionsServiceServer is the server API for ConditionsService service.
 // All implementations must embed UnimplementedConditionsServiceServer
 // for forward compatibility.
 type ConditionsServiceServer interface {
 	GetCondition(context.Context, *GetConditionRequest) (*GetConditionResponse, error)
+	ListConditions(context.Context, *ListConditionsRequest) (*ListConditionsResponse, error)
 	mustEmbedUnimplementedConditionsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedConditionsServiceServer struct{}
 
 func (UnimplementedConditionsServiceServer) GetCondition(context.Context, *GetConditionRequest) (*GetConditionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCondition not implemented")
+}
+func (UnimplementedConditionsServiceServer) ListConditions(context.Context, *ListConditionsRequest) (*ListConditionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListConditions not implemented")
 }
 func (UnimplementedConditionsServiceServer) mustEmbedUnimplementedConditionsServiceServer() {}
 func (UnimplementedConditionsServiceServer) testEmbeddedByValue()                           {}
@@ -104,6 +120,24 @@ func _ConditionsService_GetCondition_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ConditionsService_ListConditions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListConditionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ConditionsServiceServer).ListConditions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ConditionsService_ListConditions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ConditionsServiceServer).ListConditions(ctx, req.(*ListConditionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ConditionsService_ServiceDesc is the grpc.ServiceDesc for ConditionsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var ConditionsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCondition",
 			Handler:    _ConditionsService_GetCondition_Handler,
+		},
+		{
+			MethodName: "ListConditions",
+			Handler:    _ConditionsService_ListConditions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

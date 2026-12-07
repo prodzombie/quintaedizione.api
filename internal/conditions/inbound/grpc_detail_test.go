@@ -23,7 +23,7 @@ func TestGetConditionReturnsDetails(t *testing.T) {
 		field := "Can't see."
 		return &conditions.Condition{Slug: "blinded", Name: "Blinded", Text: &field}, nil
 	})
-	handler := NewGRPCHandler(service)
+	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetCondition(ctx, &conditionsv1.GetConditionRequest{Slug: "blinded"})
 	if err != nil {
 		t.Fatal(err)
