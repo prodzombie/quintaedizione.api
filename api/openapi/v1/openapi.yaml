@@ -440,6 +440,13 @@ paths:
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
+  /damage-types:
+    get:
+      operationId: listDamageTypes
+      summary: List damage types
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /equipment:
     parameters:
       - name: category
@@ -700,6 +707,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /damage-types/{damage_type_slug}:
+    get:
+      operationId: getDamageType
+      summary: Get damage-types detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: damage_type_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/DamageTypeDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
 components:
   parameters:
     ClassSlug:
@@ -733,6 +760,13 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    DamageTypeDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        description: {type: [array, string], items: {type: string}}
+        name: {type: string}
+        slug: {type: string}
     ConditionDetail:
       type: object
       required: [slug, name]

@@ -1,0 +1,108 @@
+[
+  {
+    "name": "5e_damage-types_acid",
+    "edition": "5e",
+    "path": "/v1/damage-types/acid",
+    "seed": [
+      {
+        "collection": "damage-types",
+        "data": {
+          "slug": "acid",
+          "name": "Acid",
+          "desc": [
+            "The corrosive spray of a black dragon's breath and the dissolving enzymes secreted by a black pudding deal acid damage."
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "acid",
+      "name": "Acid",
+      "description": [
+        "The corrosive spray of a black dragon's breath and the dissolving enzymes secreted by a black pudding deal acid damage."
+      ]
+    }
+  },
+  {
+    "name": "damage-types_unknown",
+    "edition": "5e",
+    "path": "/v1/damage-types/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Damage type with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "damage-types_invalid",
+    "edition": "5e",
+    "path": "/v1/damage-types/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "damage_type_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "damage-types_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/damage-types/acid",
+    "seed": [
+      {
+        "collection": "damage-types",
+        "data": {
+          "slug": "acid",
+          "name": "Acid",
+          "desc": [
+            "The corrosive spray of a black dragon's breath and the dissolving enzymes secreted by a black pudding deal acid damage."
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Damage type with id 'acid' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_damage-types_acid",
+    "edition": "5.5e",
+    "path": "/v1/damage-types/acid",
+    "seed": [
+      {
+        "collection": "damage-types",
+        "data": {
+          "slug": "acid",
+          "name": "Acid",
+          "description": "Corrosive liquids, digestive enzymes"
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "acid",
+      "name": "Acid",
+      "description": "Corrosive liquids, digestive enzymes"
+    }
+  }
+]
