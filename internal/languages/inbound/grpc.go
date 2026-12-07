@@ -5,21 +5,20 @@ import (
 
 	languagesv1 "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	languagesv1.UnimplementedLanguagesServiceServer
 	service Service
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
-func (h *GRPCHandler) ListLanguages(ctx context.Context, _ *languagesv1.ListLanguagesRequest) (*languagesv1.ListLanguagesResponse, error) {
-	summaries, err := h.list(ctx)
+func (h *GRPCHandler) ListLanguages(ctx context.Context, request *languagesv1.ListLanguagesRequest) (*languagesv1.ListLanguagesResponse, error) {
+	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "languages", "")
 	}
