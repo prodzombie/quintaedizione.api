@@ -24,25 +24,30 @@ var File_ancestry_v1_ancestry_service_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_ancestry_service_proto_rawDesc = "" +
 	"\n" +
-	"\"ancestry/v1/ancestry_service.proto\x12\vancestry.v1\x1a\"ancestry/v1/get_race_request.proto\x1a#ancestry/v1/get_race_response.proto\x1a%ancestry/v1/get_species_request.proto\x1a&ancestry/v1/get_species_response.proto2\xa6\x01\n" +
+	"\"ancestry/v1/ancestry_service.proto\x12\vancestry.v1\x1a\"ancestry/v1/get_race_request.proto\x1a#ancestry/v1/get_race_response.proto\x1a%ancestry/v1/get_species_request.proto\x1a&ancestry/v1/get_species_response.proto\x1a&ancestry/v1/list_species_request.proto\x1a'ancestry/v1/list_species_response.proto2\xf8\x01\n" +
 	"\x0fAncestryService\x12M\n" +
 	"\n" +
 	"GetSpecies\x12\x1e.ancestry.v1.GetSpeciesRequest\x1a\x1f.ancestry.v1.GetSpeciesResponse\x12D\n" +
-	"\aGetRace\x12\x1b.ancestry.v1.GetRaceRequest\x1a\x1c.ancestry.v1.GetRaceResponseBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"\aGetRace\x12\x1b.ancestry.v1.GetRaceRequest\x1a\x1c.ancestry.v1.GetRaceResponse\x12P\n" +
+	"\vListSpecies\x12\x1f.ancestry.v1.ListSpeciesRequest\x1a .ancestry.v1.ListSpeciesResponseBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var file_ancestry_v1_ancestry_service_proto_goTypes = []any{
-	(*GetSpeciesRequest)(nil),  // 0: ancestry.v1.GetSpeciesRequest
-	(*GetRaceRequest)(nil),     // 1: ancestry.v1.GetRaceRequest
-	(*GetSpeciesResponse)(nil), // 2: ancestry.v1.GetSpeciesResponse
-	(*GetRaceResponse)(nil),    // 3: ancestry.v1.GetRaceResponse
+	(*GetSpeciesRequest)(nil),   // 0: ancestry.v1.GetSpeciesRequest
+	(*GetRaceRequest)(nil),      // 1: ancestry.v1.GetRaceRequest
+	(*ListSpeciesRequest)(nil),  // 2: ancestry.v1.ListSpeciesRequest
+	(*GetSpeciesResponse)(nil),  // 3: ancestry.v1.GetSpeciesResponse
+	(*GetRaceResponse)(nil),     // 4: ancestry.v1.GetRaceResponse
+	(*ListSpeciesResponse)(nil), // 5: ancestry.v1.ListSpeciesResponse
 }
 var file_ancestry_v1_ancestry_service_proto_depIdxs = []int32{
 	0, // 0: ancestry.v1.AncestryService.GetSpecies:input_type -> ancestry.v1.GetSpeciesRequest
 	1, // 1: ancestry.v1.AncestryService.GetRace:input_type -> ancestry.v1.GetRaceRequest
-	2, // 2: ancestry.v1.AncestryService.GetSpecies:output_type -> ancestry.v1.GetSpeciesResponse
-	3, // 3: ancestry.v1.AncestryService.GetRace:output_type -> ancestry.v1.GetRaceResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	2, // 2: ancestry.v1.AncestryService.ListSpecies:input_type -> ancestry.v1.ListSpeciesRequest
+	3, // 3: ancestry.v1.AncestryService.GetSpecies:output_type -> ancestry.v1.GetSpeciesResponse
+	4, // 4: ancestry.v1.AncestryService.GetRace:output_type -> ancestry.v1.GetRaceResponse
+	5, // 5: ancestry.v1.AncestryService.ListSpecies:output_type -> ancestry.v1.ListSpeciesResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -57,6 +62,8 @@ func file_ancestry_v1_ancestry_service_proto_init() {
 	file_ancestry_v1_get_race_response_proto_init()
 	file_ancestry_v1_get_species_request_proto_init()
 	file_ancestry_v1_get_species_response_proto_init()
+	file_ancestry_v1_list_species_request_proto_init()
+	file_ancestry_v1_list_species_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
