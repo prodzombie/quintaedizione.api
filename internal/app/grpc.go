@@ -4,8 +4,10 @@ import (
 	"context"
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
+	featsv1 "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1"
 	damagetypesin "github.com/prodzombie/quintaedizione.api/internal/damagetypes/inbound"
 	equipmentin "github.com/prodzombie/quintaedizione.api/internal/equipment/inbound"
+	featsin "github.com/prodzombie/quintaedizione.api/internal/feats/inbound"
 
 	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
@@ -21,6 +23,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	conditionsv1.RegisterConditionsServiceServer(server, conditionsin.NewGRPCHandler(a.deps.ConditionsService, a.catalogList("conditions")))
 	damagetypesv1.RegisterDamageTypesServiceServer(server, damagetypesin.NewGRPCHandler(a.deps.DamageTypesService, a.catalogList("damage-types")))
 	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment")))
+	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats")))
 	return server
 }
 
