@@ -9,6 +9,32 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestE2E_GRPCListSpellsContinuation(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "spells", "twin-b", bson.M{"slug": "twin-b", "name": "Twin", "level": 0})
+	api.insertDocument(t, "spells", "twin-a-decoy", bson.M{"slug": "twin-a-decoy", "name": "Twin", "level": 1})
+	api.insertDocument(t, "spells", "twin-a", bson.M{"slug": "twin-a", "name": "Twin", "level": 0})
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewSpellsServiceClient(conn)
+	var cantrip int32
+	request := &pb.ListSpellsRequest{PageSize: 1, Level: &cantrip}
+	first, err := client.ListSpells(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "twin-a" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want twin-a and a continuation token", first)
+	}
+	request.PageToken = first.GetNextPageToken()
+	second, err := client.ListSpells(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "twin-b" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want twin-b and an empty token", second)
+	}
+}
+
 func TestE2E_GRPCListSpells(t *testing.T) {
 	api.clearCollections(t)
 	api.insertDocument(t, "spells", "acid-arrow", bson.M{"slug": "acid-arrow", "name": "Acid Arrow"})

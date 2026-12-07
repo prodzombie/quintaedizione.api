@@ -23,6 +23,8 @@ const (
 
 type ListRacesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListRacesRequest) Descriptor() ([]byte, []int) {
 	return file_ancestry_v1_list_races_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListRacesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRacesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_ancestry_v1_list_races_request_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_list_races_request_proto_rawDesc = "" +
 	"\n" +
-	"$ancestry/v1/list_races_request.proto\x12\vancestry.v1\"\x12\n" +
-	"\x10ListRacesRequestBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"$ancestry/v1/list_races_request.proto\x12\vancestry.v1\"N\n" +
+	"\x10ListRacesRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var (
 	file_ancestry_v1_list_races_request_proto_rawDescOnce sync.Once

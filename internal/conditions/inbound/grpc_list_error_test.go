@@ -3,6 +3,7 @@ package inbound
 import (
 	"context"
 	"errors"
+	"net/url"
 	"testing"
 
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
@@ -12,7 +13,9 @@ import (
 )
 
 func TestListConditionsReportsReaderFailure(t *testing.T) {
-	read := func(context.Context) ([]platformmongo.Summary, error) { return nil, errors.New("read failed") }
+	read := func(context.Context, int32, string, url.Values) ([]platformmongo.Summary, string, error) {
+		return nil, "", errors.New("read failed")
+	}
 	_, err := NewGRPCHandler(nil, read).ListConditions(t.Context(), &conditionsv1.ListConditionsRequest{})
 	if status.Code(err) != codes.Internal {
 		t.Fatalf("got %v, want Internal", err)

@@ -54,3 +54,30 @@ func TestE2E_GRPCListSubclasses(t *testing.T) {
 		t.Fatalf("ListSubclasses returned %v, want Berserker", items)
 	}
 }
+
+func TestE2E_GRPCListClassesPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "classes", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewClassesServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListClassesResponse, error) {
+		return client.ListClasses(ctx, &pb.ListClassesRequest{PageSize: 1, PageToken: token})
+	})
+}
+
+func TestE2E_GRPCListSubclassesPagination(t *testing.T) {
+	api.clearCollections(t)
+	api.insertClass(t, "barbarian", "Barbarian", 12)
+	api.insertClass(t, "wizard", "Wizard", 6)
+	api.insertSubclass(t, "unrelated", "Same", "wizard")
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertSubclass(t, slug, "Same", "barbarian")
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewClassesServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListSubclassesResponse, error) {
+		return client.ListSubclasses(ctx, &pb.ListSubclassesRequest{ClassSlug: "barbarian", PageSize: 1, PageToken: token})
+	})
+}

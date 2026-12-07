@@ -4,4 +4,7 @@ package backgrounds.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
 
-message ListBackgroundsRequest {}
+message ListBackgroundsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

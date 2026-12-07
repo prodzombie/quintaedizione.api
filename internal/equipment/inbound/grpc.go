@@ -5,26 +5,25 @@ import (
 
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type GRPCHandler struct {
 	equipmentv1.UnimplementedEquipmentServiceServer
 	service DetailService
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
-func (h *GRPCHandler) ListEquipment(ctx context.Context, _ *equipmentv1.ListEquipmentRequest) (*equipmentv1.ListEquipmentResponse, error) {
-	summaries, err := h.list(ctx)
+func (h *GRPCHandler) ListEquipment(ctx context.Context, request *equipmentv1.ListEquipmentRequest) (*equipmentv1.ListEquipmentResponse, error) {
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "equipment", "")
 	}
-	response := &equipmentv1.ListEquipmentResponse{}
+	response := &equipmentv1.ListEquipmentResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &equipmentv1.EquipmentSummary{Slug: summary.Slug, Name: summary.Name})
 	}

@@ -24,6 +24,7 @@ const (
 type ListProficienciesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*ProficiencySummary  `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListProficienciesResponse) GetItems() []*ProficiencySummary {
 	return nil
 }
 
+func (x *ListProficienciesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_proficiencies_v1_list_proficiencies_response_proto protoreflect.FileDescriptor
 
 const file_proficiencies_v1_list_proficiencies_response_proto_rawDesc = "" +
 	"\n" +
-	"2proficiencies/v1/list_proficiencies_response.proto\x12\x10proficiencies.v1\x1a*proficiencies/v1/proficiency_summary.proto\"W\n" +
+	"2proficiencies/v1/list_proficiencies_response.proto\x12\x10proficiencies.v1\x1a*proficiencies/v1/proficiency_summary.proto\"\x7f\n" +
 	"\x19ListProficienciesResponse\x12:\n" +
-	"\x05items\x18\x01 \x03(\v2$.proficiencies.v1.ProficiencySummaryR\x05itemsBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2$.proficiencies.v1.ProficiencySummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
 
 var (
 	file_proficiencies_v1_list_proficiencies_response_proto_rawDescOnce sync.Once

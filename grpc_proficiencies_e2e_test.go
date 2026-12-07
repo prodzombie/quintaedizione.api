@@ -9,6 +9,32 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestE2E_GRPCListProficienciesContinuation(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "proficiencies", "twin-b", bson.M{"slug": "twin-b", "name": "Twin"})
+
+	api.insertDocument(t, "proficiencies", "twin-a", bson.M{"slug": "twin-a", "name": "Twin"})
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewProficienciesServiceClient(conn)
+
+	request := &pb.ListProficienciesRequest{PageSize: 1}
+	first, err := client.ListProficiencies(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "twin-a" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want twin-a and a continuation token", first)
+	}
+	request.PageToken = first.GetNextPageToken()
+	second, err := client.ListProficiencies(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "twin-b" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want twin-b and an empty token", second)
+	}
+}
+
 func TestE2E_GRPCListProficiencies(t *testing.T) {
 	api.clearCollections(t)
 	api.insertDocument(t, "proficiencies", "light-armor", bson.M{"slug": "light-armor", "name": "Light Armor"})

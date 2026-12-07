@@ -24,6 +24,8 @@ const (
 type ListSubclassesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClassSlug     string                 `protobuf:"bytes,1,opt,name=class_slug,json=classSlug,proto3" json:"class_slug,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,15 +67,32 @@ func (x *ListSubclassesRequest) GetClassSlug() string {
 	return ""
 }
 
+func (x *ListSubclassesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListSubclassesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_classes_v1_list_subclasses_request_proto protoreflect.FileDescriptor
 
 const file_classes_v1_list_subclasses_request_proto_rawDesc = "" +
 	"\n" +
 	"(classes/v1/list_subclasses_request.proto\x12\n" +
-	"classes.v1\"6\n" +
+	"classes.v1\"r\n" +
 	"\x15ListSubclassesRequest\x12\x1d\n" +
 	"\n" +
-	"class_slug\x18\x01 \x01(\tR\tclassSlugBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
+	"class_slug\x18\x01 \x01(\tR\tclassSlug\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageTokenBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
 
 var (
 	file_classes_v1_list_subclasses_request_proto_rawDescOnce sync.Once

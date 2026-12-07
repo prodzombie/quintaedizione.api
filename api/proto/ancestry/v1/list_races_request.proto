@@ -4,4 +4,7 @@ package ancestry.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
 
-message ListRacesRequest {}
+message ListRacesRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

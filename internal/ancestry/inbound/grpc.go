@@ -2,15 +2,15 @@ package inbound
 
 import (
 	"context"
+
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/ancestry"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
-	listRaces   func(context.Context) ([]platformmongo.Summary, error)
-	listSpecies func(context.Context) ([]platformmongo.Summary, error)
+	listRaces   platformgrpc.PageReader
+	listSpecies platformgrpc.PageReader
 	pb.UnimplementedAncestryServiceServer
 	service *ancestry.Service
 }
@@ -42,27 +42,29 @@ func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.
 }
 
 func (h *GRPCHandler) ListSpecies(ctx context.Context, req *pb.ListSpeciesRequest) (*pb.ListSpeciesResponse, error) {
-	records, err := h.listSpecies(ctx)
+
+	records, next, err := h.listSpecies(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "species", "")
 	}
-	response := &pb.ListSpeciesResponse{}
+	response := &pb.ListSpeciesResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}
 	return response, nil
 }
 
-func NewGRPCHandler(service *ancestry.Service, listSpecies, listRaces func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service *ancestry.Service, listSpecies, listRaces platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, listSpecies: listSpecies, listRaces: listRaces}
 }
 
 func (h *GRPCHandler) ListRaces(ctx context.Context, req *pb.ListRacesRequest) (*pb.ListRacesResponse, error) {
-	records, err := h.listRaces(ctx)
+
+	records, next, err := h.listRaces(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "races", "")
 	}
-	response := &pb.ListRacesResponse{}
+	response := &pb.ListRacesResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}

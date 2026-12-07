@@ -39,3 +39,26 @@ func TestE2E_GRPCListConditions(t *testing.T) {
 		t.Fatalf("ListConditions returned %v", items)
 	}
 }
+
+func TestE2E_GRPCListConditionsContinuesAcrossEqualNames(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"beta", "alpha"} {
+		api.insertDocument(t, "conditions", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := conditionsv1.NewConditionsServiceClient(conn)
+	first, err := client.ListConditions(ctx, &conditionsv1.ListConditionsRequest{PageSize: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "alpha" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want alpha and a continuation token", first)
+	}
+	second, err := client.ListConditions(ctx, &conditionsv1.ListConditionsRequest{PageSize: 1, PageToken: first.GetNextPageToken()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "beta" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want beta and no continuation token", second)
+	}
+}

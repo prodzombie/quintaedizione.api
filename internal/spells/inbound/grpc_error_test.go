@@ -3,6 +3,7 @@ package inbound
 import (
 	"context"
 	"errors"
+	"net/url"
 	"testing"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
@@ -14,8 +15,8 @@ import (
 )
 
 func TestSpellsListFailure(t *testing.T) {
-	h := NewGRPCHandler(nil, func(context.Context) ([]platformmongo.Summary, error) {
-		return nil, errors.New("private storage failure")
+	h := NewGRPCHandler(nil, func(context.Context, int32, string, url.Values) ([]platformmongo.Summary, string, error) {
+		return nil, "", errors.New("private storage failure")
 	})
 	_, err := h.ListSpells(t.Context(), &pb.ListSpellsRequest{})
 	if status.Code(err) != codes.Internal || status.Convert(err).Message() == "private storage failure" {

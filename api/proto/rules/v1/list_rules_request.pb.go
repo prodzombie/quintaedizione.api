@@ -23,6 +23,8 @@ const (
 
 type ListRulesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListRulesRequest) Descriptor() ([]byte, []int) {
 	return file_rules_v1_list_rules_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListRulesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRulesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_rules_v1_list_rules_request_proto protoreflect.FileDescriptor
 
 const file_rules_v1_list_rules_request_proto_rawDesc = "" +
 	"\n" +
-	"!rules/v1/list_rules_request.proto\x12\brules.v1\"\x12\n" +
-	"\x10ListRulesRequestBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
+	"!rules/v1/list_rules_request.proto\x12\brules.v1\"N\n" +
+	"\x10ListRulesRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
 
 var (
 	file_rules_v1_list_rules_request_proto_rawDescOnce sync.Once

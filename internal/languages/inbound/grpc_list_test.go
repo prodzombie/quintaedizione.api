@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"net/url"
 	"testing"
 
 	languagesv1 "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1"
@@ -10,11 +11,11 @@ import (
 
 func TestListLanguagesReturnsSummaries(t *testing.T) {
 	ctx := t.Context()
-	read := func(c context.Context) ([]platformmongo.Summary, error) {
+	read := func(c context.Context, _ int32, _ string, _ url.Values) ([]platformmongo.Summary, string, error) {
 		if c != ctx {
 			t.Fatal("list lost the caller's context")
 		}
-		return []platformmongo.Summary{{Slug: "common", Name: "Common"}}, nil
+		return []platformmongo.Summary{{Slug: "common", Name: "Common"}}, "", nil
 	}
 	handler := NewGRPCHandler(nil, read)
 	response, err := handler.ListLanguages(ctx, &languagesv1.ListLanguagesRequest{})

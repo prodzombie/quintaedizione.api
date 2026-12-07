@@ -24,6 +24,7 @@ const (
 type ListPoisonsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*PoisonSummary       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,14 +66,22 @@ func (x *ListPoisonsResponse) GetItems() []*PoisonSummary {
 	return nil
 }
 
+func (x *ListPoisonsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_poisons_v1_list_poisons_response_proto protoreflect.FileDescriptor
 
 const file_poisons_v1_list_poisons_response_proto_rawDesc = "" +
 	"\n" +
 	"&poisons/v1/list_poisons_response.proto\x12\n" +
-	"poisons.v1\x1a\x1fpoisons/v1/poison_summary.proto\"F\n" +
+	"poisons.v1\x1a\x1fpoisons/v1/poison_summary.proto\"n\n" +
 	"\x13ListPoisonsResponse\x12/\n" +
-	"\x05items\x18\x01 \x03(\v2\x19.poisons.v1.PoisonSummaryR\x05itemsBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x19.poisons.v1.PoisonSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
 
 var (
 	file_poisons_v1_list_poisons_response_proto_rawDescOnce sync.Once

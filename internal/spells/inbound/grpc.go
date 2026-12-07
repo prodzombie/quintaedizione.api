@@ -2,6 +2,8 @@ package inbound
 
 import (
 	"context"
+	"net/url"
+	"strconv"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
@@ -11,19 +13,23 @@ import (
 type GRPCHandler struct {
 	pb.UnimplementedSpellsServiceServer
 	service DetailService
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
 func (h *GRPCHandler) ListSpells(ctx context.Context, req *pb.ListSpellsRequest) (*pb.ListSpellsResponse, error) {
-	items, err := h.list(ctx)
+	var filters url.Values
+	if req != nil && req.Level != nil {
+		filters = url.Values{"level": {strconv.FormatInt(int64(req.GetLevel()), 10)}}
+	}
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), filters)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "spells", "")
 	}
-	response := &pb.ListSpellsResponse{}
+	response := &pb.ListSpellsResponse{NextPageToken: next}
 	for _, item := range items {
 		response.Items = append(response.Items, &pb.SpellSummary{Slug: item.Slug, Name: item.Name})
 	}

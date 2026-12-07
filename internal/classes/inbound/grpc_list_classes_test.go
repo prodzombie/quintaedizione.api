@@ -3,26 +3,22 @@ package inbound
 import (
 	"context"
 	"errors"
+	"net/url"
+	"testing"
+
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/classes"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"testing"
 )
 
-type classListRepo struct {
-	classes.Repository
-	t *testing.T
-}
-
-func (r classListRepo) List(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error) {
-	if ctx != r.t.Context() || filter.Limit <= 0 {
-		r.t.Fatal("incorrect class list query", filter)
-	}
-	return []classes.Class{{Slug: "barbarian", Name: "Barbarian"}}, false, nil
-}
 func TestListClassesScope(t *testing.T) {
-	handler := NewGRPCHandler(classes.NewService(classListRepo{t: t}, nil))
+	handler := &GRPCHandler{listClasses: func(ctx context.Context, size int32, token string, filters url.Values) ([]platformmongo.Summary, string, error) {
+		if ctx != t.Context() || size != 0 || token != "" || filters != nil {
+			t.Fatal("unexpected default page query")
+		}
+		return []platformmongo.Summary{{Slug: "barbarian", Name: "Barbarian"}}, "", nil
+	}}
 	response, err := handler.ListClasses(t.Context(), &pb.ListClassesRequest{})
 	if err != nil {
 		t.Fatal(err)
@@ -33,14 +29,6 @@ func TestListClassesScope(t *testing.T) {
 	}
 }
 
-type classListErrorRepo struct {
-	classes.Repository
-	err error
-}
-
-func (r classListErrorRepo) List(context.Context, classes.ClassesListFilter) ([]classes.Class, bool, error) {
-	return nil, false, r.err
-}
 func TestListClassesReadStatus(t *testing.T) {
 	for _, tt := range []struct {
 		err  error
@@ -48,7 +36,9 @@ func TestListClassesReadStatus(t *testing.T) {
 	}{
 		{context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
 	} {
-		handler := NewGRPCHandler(classes.NewService(classListErrorRepo{err: tt.err}, nil))
+		handler := &GRPCHandler{listClasses: func(context.Context, int32, string, url.Values) ([]platformmongo.Summary, string, error) {
+			return nil, "", tt.err
+		}}
 		_, err := handler.ListClasses(t.Context(), &pb.ListClassesRequest{})
 		if got := status.Code(err); got != tt.want {
 			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
@@ -56,25 +46,19 @@ func TestListClassesReadStatus(t *testing.T) {
 	}
 }
 
-type pagedClassRepo struct{ classes.Repository }
-
-func (pagedClassRepo) List(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error) {
-	if filter.After == nil {
-		return []classes.Class{{Slug: "fighter", Name: "Fighter"}}, true, nil
+func TestListClassesForwardsPage(t *testing.T) {
+	read := func(ctx context.Context, size int32, token string, filters url.Values) ([]platformmongo.Summary, string, error) {
+		if ctx != t.Context() || size != 2 || token != "first" || filters != nil {
+			t.Fatalf("unexpected page query: size=%d token=%q filters=%v", size, token, filters)
+		}
+		return []platformmongo.Summary{{Slug: "second", Name: "Second"}}, "next", nil
 	}
-	if filter.After.ID != "fighter" || filter.After.Name != "Fighter" {
-		return nil, false, errors.New("unexpected cursor")
-	}
-	return []classes.Class{{Slug: "wizard", Name: "Wizard"}}, false, nil
-}
-func TestListClassesIncludesLaterPages(t *testing.T) {
-	handler := NewGRPCHandler(classes.NewService(pagedClassRepo{}, nil))
-	response, err := handler.ListClasses(t.Context(), &pb.ListClassesRequest{})
+	handler := &GRPCHandler{listClasses: read}
+	response, err := handler.ListClasses(t.Context(), &pb.ListClassesRequest{PageSize: 2, PageToken: "first"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	items := response.GetItems()
-	if len(items) != 2 || items[0].GetSlug() != "fighter" || items[1].GetSlug() != "wizard" {
-		t.Fatalf("ListClasses returned %v", items)
+	if len(response.GetItems()) != 1 || response.GetItems()[0].GetSlug() != "second" || response.GetNextPageToken() != "next" {
+		t.Fatalf("ListClasses returned %v", response)
 	}
 }

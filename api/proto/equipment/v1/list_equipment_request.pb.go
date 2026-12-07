@@ -23,6 +23,8 @@ const (
 
 type ListEquipmentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListEquipmentRequest) Descriptor() ([]byte, []int) {
 	return file_equipment_v1_list_equipment_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListEquipmentRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListEquipmentRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_equipment_v1_list_equipment_request_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_list_equipment_request_proto_rawDesc = "" +
 	"\n" +
-	")equipment/v1/list_equipment_request.proto\x12\fequipment.v1\"\x16\n" +
-	"\x14ListEquipmentRequestBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
+	")equipment/v1/list_equipment_request.proto\x12\fequipment.v1\"R\n" +
+	"\x14ListEquipmentRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var (
 	file_equipment_v1_list_equipment_request_proto_rawDescOnce sync.Once

@@ -65,3 +65,27 @@ func TestE2E_GRPCSkillDetail(t *testing.T) {
 		t.Fatalf("GetSkill returned %v", skill)
 	}
 }
+
+func TestE2E_GRPCListAbilityScoresPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "ability-scores", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewAbilitiesServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListAbilityScoresResponse, error) {
+		return client.ListAbilityScores(ctx, &pb.ListAbilityScoresRequest{PageSize: 1, PageToken: token})
+	})
+}
+
+func TestE2E_GRPCListSkillsPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "skills", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewAbilitiesServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListSkillsResponse, error) {
+		return client.ListSkills(ctx, &pb.ListSkillsRequest{PageSize: 1, PageToken: token})
+	})
+}

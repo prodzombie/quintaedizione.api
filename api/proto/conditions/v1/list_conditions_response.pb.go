@@ -24,6 +24,7 @@ const (
 type ListConditionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*ConditionSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListConditionsResponse) GetItems() []*ConditionSummary {
 	return nil
 }
 
+func (x *ListConditionsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_conditions_v1_list_conditions_response_proto protoreflect.FileDescriptor
 
 const file_conditions_v1_list_conditions_response_proto_rawDesc = "" +
 	"\n" +
-	",conditions/v1/list_conditions_response.proto\x12\rconditions.v1\x1a%conditions/v1/condition_summary.proto\"O\n" +
+	",conditions/v1/list_conditions_response.proto\x12\rconditions.v1\x1a%conditions/v1/condition_summary.proto\"w\n" +
 	"\x16ListConditionsResponse\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x1f.conditions.v1.ConditionSummaryR\x05itemsBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x1f.conditions.v1.ConditionSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
 
 var (
 	file_conditions_v1_list_conditions_response_proto_rawDescOnce sync.Once

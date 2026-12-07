@@ -4,4 +4,7 @@ package proficiencies.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
 
-message ListProficienciesRequest {}
+message ListProficienciesRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

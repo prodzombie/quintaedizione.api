@@ -2,15 +2,15 @@ package inbound
 
 import (
 	"context"
+
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/abilities"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
-	listSkills        func(context.Context) ([]platformmongo.Summary, error)
-	listAbilityScores func(context.Context) ([]platformmongo.Summary, error)
+	listSkills        platformgrpc.PageReader
+	listAbilityScores platformgrpc.PageReader
 	pb.UnimplementedAbilitiesServiceServer
 	service *abilities.Service
 }
@@ -44,27 +44,29 @@ func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*p
 }
 
 func (h *GRPCHandler) ListAbilityScores(ctx context.Context, req *pb.ListAbilityScoresRequest) (*pb.ListAbilityScoresResponse, error) {
-	records, err := h.listAbilityScores(ctx)
+
+	records, next, err := h.listAbilityScores(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "ability scores", "")
 	}
-	response := &pb.ListAbilityScoresResponse{}
+	response := &pb.ListAbilityScoresResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}
 	return response, nil
 }
 
-func NewGRPCHandler(service *abilities.Service, listAbilityScores, listSkills func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service *abilities.Service, listAbilityScores, listSkills platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, listAbilityScores: listAbilityScores, listSkills: listSkills}
 }
 
 func (h *GRPCHandler) ListSkills(ctx context.Context, req *pb.ListSkillsRequest) (*pb.ListSkillsResponse, error) {
-	records, err := h.listSkills(ctx)
+
+	records, next, err := h.listSkills(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "skills", "")
 	}
-	response := &pb.ListSkillsResponse{}
+	response := &pb.ListSkillsResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}

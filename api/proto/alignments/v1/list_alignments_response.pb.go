@@ -24,6 +24,7 @@ const (
 type ListAlignmentsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Summary             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListAlignmentsResponse) GetItems() []*Summary {
 	return nil
 }
 
+func (x *ListAlignmentsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_alignments_v1_list_alignments_response_proto protoreflect.FileDescriptor
 
 const file_alignments_v1_list_alignments_response_proto_rawDesc = "" +
 	"\n" +
-	",alignments/v1/list_alignments_response.proto\x12\ralignments.v1\x1a\x1balignments/v1/summary.proto\"F\n" +
+	",alignments/v1/list_alignments_response.proto\x12\ralignments.v1\x1a\x1balignments/v1/summary.proto\"n\n" +
 	"\x16ListAlignmentsResponse\x12,\n" +
-	"\x05items\x18\x01 \x03(\v2\x16.alignments.v1.SummaryR\x05itemsBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x16.alignments.v1.SummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1b\x06proto3"
 
 var (
 	file_alignments_v1_list_alignments_response_proto_rawDescOnce sync.Once

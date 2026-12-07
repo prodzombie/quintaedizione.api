@@ -2,14 +2,14 @@ package inbound
 
 import (
 	"context"
+
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/alignments"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
-	listAlignments func(context.Context) ([]platformmongo.Summary, error)
+	listAlignments platformgrpc.PageReader
 	pb.UnimplementedAlignmentsServiceServer
 	service *alignments.Service
 }
@@ -27,16 +27,17 @@ func (h *GRPCHandler) GetAlignment(ctx context.Context, req *pb.GetAlignmentRequ
 	return &pb.GetAlignmentResponse{Alignment: detail}, nil
 }
 
-func NewGRPCHandler(service *alignments.Service, listAlignments func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service *alignments.Service, listAlignments platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, listAlignments: listAlignments}
 }
 
 func (h *GRPCHandler) ListAlignments(ctx context.Context, req *pb.ListAlignmentsRequest) (*pb.ListAlignmentsResponse, error) {
-	records, err := h.listAlignments(ctx)
+
+	records, next, err := h.listAlignments(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "alignments", "")
 	}
-	response := &pb.ListAlignmentsResponse{}
+	response := &pb.ListAlignmentsResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}

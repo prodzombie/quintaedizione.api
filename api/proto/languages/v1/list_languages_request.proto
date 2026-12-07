@@ -4,4 +4,7 @@ package languages.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1";
 
-message ListLanguagesRequest {}
+message ListLanguagesRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

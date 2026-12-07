@@ -5,25 +5,24 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	pb.UnimplementedMagicItemsServiceServer
 	service DetailService
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
 func (h *GRPCHandler) ListMagicItems(ctx context.Context, req *pb.ListMagicItemsRequest) (*pb.ListMagicItemsResponse, error) {
-	items, err := h.list(ctx)
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "magic items", "")
 	}
-	response := &pb.ListMagicItemsResponse{}
+	response := &pb.ListMagicItemsResponse{NextPageToken: next}
 	for _, item := range items {
 		response.Items = append(response.Items, &pb.MagicItemSummary{Slug: item.Slug, Name: item.Name})
 	}

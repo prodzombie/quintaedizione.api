@@ -24,6 +24,7 @@ const (
 type ListDamageTypesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*DamageTypeSummary   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListDamageTypesResponse) GetItems() []*DamageTypeSummary {
 	return nil
 }
 
+func (x *ListDamageTypesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_damagetypes_v1_list_damage_types_response_proto protoreflect.FileDescriptor
 
 const file_damagetypes_v1_list_damage_types_response_proto_rawDesc = "" +
 	"\n" +
-	"/damagetypes/v1/list_damage_types_response.proto\x12\x0edamagetypes.v1\x1a(damagetypes/v1/damage_type_summary.proto\"R\n" +
+	"/damagetypes/v1/list_damage_types_response.proto\x12\x0edamagetypes.v1\x1a(damagetypes/v1/damage_type_summary.proto\"z\n" +
 	"\x17ListDamageTypesResponse\x127\n" +
-	"\x05items\x18\x01 \x03(\v2!.damagetypes.v1.DamageTypeSummaryR\x05itemsBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2!.damagetypes.v1.DamageTypeSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
 
 var (
 	file_damagetypes_v1_list_damage_types_response_proto_rawDescOnce sync.Once

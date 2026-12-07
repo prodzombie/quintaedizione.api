@@ -4,4 +4,7 @@ package classes.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
 
-message ListClassesRequest {}
+message ListClassesRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

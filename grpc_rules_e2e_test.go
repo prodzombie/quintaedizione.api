@@ -9,6 +9,32 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestE2E_GRPCListRulesContinuation(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "rules", "twin-b", bson.M{"slug": "twin-b", "name": "Twin"})
+
+	api.insertDocument(t, "rules", "twin-a", bson.M{"slug": "twin-a", "name": "Twin"})
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewRulesServiceClient(conn)
+
+	request := &pb.ListRulesRequest{PageSize: 1}
+	first, err := client.ListRules(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "twin-a" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want twin-a and a continuation token", first)
+	}
+	request.PageToken = first.GetNextPageToken()
+	second, err := client.ListRules(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "twin-b" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want twin-b and an empty token", second)
+	}
+}
+
 func TestE2E_GRPCListRules(t *testing.T) {
 	api.clearCollections(t)
 	api.insertDocument(t, "rules", "the-order-of-combat", bson.M{"slug": "the-order-of-combat", "name": "The Order of Combat"})

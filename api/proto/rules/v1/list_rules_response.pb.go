@@ -24,6 +24,7 @@ const (
 type ListRulesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*RuleSummary         `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListRulesResponse) GetItems() []*RuleSummary {
 	return nil
 }
 
+func (x *ListRulesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_rules_v1_list_rules_response_proto protoreflect.FileDescriptor
 
 const file_rules_v1_list_rules_response_proto_rawDesc = "" +
 	"\n" +
-	"\"rules/v1/list_rules_response.proto\x12\brules.v1\x1a\x1brules/v1/rule_summary.proto\"@\n" +
+	"\"rules/v1/list_rules_response.proto\x12\brules.v1\x1a\x1brules/v1/rule_summary.proto\"h\n" +
 	"\x11ListRulesResponse\x12+\n" +
-	"\x05items\x18\x01 \x03(\v2\x15.rules.v1.RuleSummaryR\x05itemsBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x15.rules.v1.RuleSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
 
 var (
 	file_rules_v1_list_rules_response_proto_rawDescOnce sync.Once

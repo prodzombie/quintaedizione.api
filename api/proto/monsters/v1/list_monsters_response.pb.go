@@ -24,6 +24,7 @@ const (
 type ListMonstersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*MonsterSummary      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListMonstersResponse) GetItems() []*MonsterSummary {
 	return nil
 }
 
+func (x *ListMonstersResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_monsters_v1_list_monsters_response_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_list_monsters_response_proto_rawDesc = "" +
 	"\n" +
-	"(monsters/v1/list_monsters_response.proto\x12\vmonsters.v1\x1a!monsters/v1/monster_summary.proto\"I\n" +
+	"(monsters/v1/list_monsters_response.proto\x12\vmonsters.v1\x1a!monsters/v1/monster_summary.proto\"q\n" +
 	"\x14ListMonstersResponse\x121\n" +
-	"\x05items\x18\x01 \x03(\v2\x1b.monsters.v1.MonsterSummaryR\x05itemsBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x1b.monsters.v1.MonsterSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
 var (
 	file_monsters_v1_list_monsters_response_proto_rawDescOnce sync.Once

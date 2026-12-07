@@ -4,4 +4,7 @@ package feats.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
 
-message ListFeatsRequest {}
+message ListFeatsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

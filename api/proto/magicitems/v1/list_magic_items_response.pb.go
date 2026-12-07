@@ -24,6 +24,7 @@ const (
 type ListMagicItemsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*MagicItemSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListMagicItemsResponse) GetItems() []*MagicItemSummary {
 	return nil
 }
 
+func (x *ListMagicItemsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_magicitems_v1_list_magic_items_response_proto protoreflect.FileDescriptor
 
 const file_magicitems_v1_list_magic_items_response_proto_rawDesc = "" +
 	"\n" +
-	"-magicitems/v1/list_magic_items_response.proto\x12\rmagicitems.v1\x1a&magicitems/v1/magic_item_summary.proto\"O\n" +
+	"-magicitems/v1/list_magic_items_response.proto\x12\rmagicitems.v1\x1a&magicitems/v1/magic_item_summary.proto\"w\n" +
 	"\x16ListMagicItemsResponse\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x1f.magicitems.v1.MagicItemSummaryR\x05itemsBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x1f.magicitems.v1.MagicItemSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
 
 var (
 	file_magicitems_v1_list_magic_items_response_proto_rawDescOnce sync.Once

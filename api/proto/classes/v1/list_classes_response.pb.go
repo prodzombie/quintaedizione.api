@@ -24,6 +24,7 @@ const (
 type ListClassesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Summary             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,14 +66,22 @@ func (x *ListClassesResponse) GetItems() []*Summary {
 	return nil
 }
 
+func (x *ListClassesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_classes_v1_list_classes_response_proto protoreflect.FileDescriptor
 
 const file_classes_v1_list_classes_response_proto_rawDesc = "" +
 	"\n" +
 	"&classes/v1/list_classes_response.proto\x12\n" +
-	"classes.v1\x1a\x18classes/v1/summary.proto\"@\n" +
+	"classes.v1\x1a\x18classes/v1/summary.proto\"h\n" +
 	"\x13ListClassesResponse\x12)\n" +
-	"\x05items\x18\x01 \x03(\v2\x13.classes.v1.SummaryR\x05itemsBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x13.classes.v1.SummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
 
 var (
 	file_classes_v1_list_classes_response_proto_rawDescOnce sync.Once

@@ -3,8 +3,10 @@ package inbound
 import (
 	"context"
 	"errors"
-	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	"net/http"
+	"net/url"
+
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -15,19 +17,19 @@ import (
 )
 
 type classGetter interface {
-	ListSubclasses(context.Context, string, shared.ListFilter) ([]classes.Subclass, int, error)
-	ListClasses(context.Context, classes.ClassesListFilter) ([]classes.Class, bool, error)
 	GetSubclass(context.Context, string, string) (*classes.Subclass, error)
 	GetClass(ctx context.Context, id string) (*classes.Class, error)
 }
 
 type GRPCHandler struct {
+	listSubclasses platformgrpc.PageReader
+	listClasses    platformgrpc.PageReader
 	classesv1.UnimplementedClassesServiceServer
 	service classGetter
 }
 
-func NewGRPCHandler(service classGetter) *GRPCHandler {
-	return &GRPCHandler{service: service}
+func NewGRPCHandler(service classGetter, listClasses, listSubclasses platformgrpc.PageReader) *GRPCHandler {
+	return &GRPCHandler{service: service, listClasses: listClasses, listSubclasses: listSubclasses}
 }
 
 func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassRequest) (*classesv1.GetClassResponse, error) {
@@ -80,33 +82,31 @@ func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclas
 }
 
 func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClassesRequest) (*classesv1.ListClassesResponse, error) {
-	filter := classes.ClassesListFilter{ListFilter: shared.ListFilter{Limit: shared.DefaultLimit}}
-	response := &classesv1.ListClassesResponse{}
-	for {
-		records, more, err := h.service.ListClasses(ctx, filter)
-		if err != nil {
-			return nil, platformgrpc.ReadError(err, "classes", "")
-		}
-		for _, record := range records {
-			response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
-		}
-		if !more {
-			return response, nil
-		}
-		last := records[len(records)-1]
-		filter.After = &classes.ClassesPosition{Name: last.Name, ID: last.Slug}
+
+	records, next, err := h.listClasses(ctx, req.GetPageSize(), req.GetPageToken(), nil)
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "classes", "")
 	}
+	response := &classesv1.ListClassesResponse{NextPageToken: next}
+	for _, record := range records {
+		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
 }
 
 func (h *GRPCHandler) ListSubclasses(ctx context.Context, req *classesv1.ListSubclassesRequest) (*classesv1.ListSubclassesResponse, error) {
-	if err := platformgrpc.ValidateSlug(req.GetClassSlug()); err != nil {
+	slug := req.GetClassSlug()
+	if err := platformgrpc.ValidateSlug(slug); err != nil {
 		return nil, err
 	}
-	records, _, err := h.service.ListSubclasses(ctx, req.GetClassSlug(), shared.ListFilter{})
-	if err != nil {
-		return nil, platformgrpc.ReadError(err, "class", req.GetClassSlug())
+	if _, err := h.service.GetClass(ctx, slug); err != nil {
+		return nil, platformgrpc.ReadError(err, "class", slug)
 	}
-	response := &classesv1.ListSubclassesResponse{}
+	records, next, err := h.listSubclasses(ctx, req.GetPageSize(), req.GetPageToken(), url.Values{"class_slug": {slug}})
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "subclasses", "")
+	}
+	response := &classesv1.ListSubclassesResponse{NextPageToken: next}
 	for _, record := range records {
 		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
 	}
