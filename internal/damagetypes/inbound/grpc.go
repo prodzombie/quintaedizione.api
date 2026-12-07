@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListDamageTypes(ctx context.Context, _ *damagetypesv1.ListDamageTypesRequest) (*damagetypesv1.ListDamageTypesResponse, error) {
 	summaries, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "damagetypes", "")
 	}
 	response := &damagetypesv1.ListDamageTypesResponse{}
 	for _, summary := range summaries {
