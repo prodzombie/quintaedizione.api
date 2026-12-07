@@ -18,11 +18,11 @@ func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler 
 }
 
 func (h *GRPCHandler) ListConditions(ctx context.Context, request *conditionsv1.ListConditionsRequest) (*conditionsv1.ListConditionsResponse, error) {
-	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "conditions", "")
 	}
-	response := &conditionsv1.ListConditionsResponse{}
+	response := &conditionsv1.ListConditionsResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &conditionsv1.ConditionSummary{Slug: summary.Slug, Name: summary.Name})
 	}
