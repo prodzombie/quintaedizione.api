@@ -62,7 +62,7 @@ func NewGRPCHandler(service *abilities.Service, listAbilityScores, listSkills fu
 func (h *GRPCHandler) ListSkills(ctx context.Context, req *pb.ListSkillsRequest) (*pb.ListSkillsResponse, error) {
 	records, err := h.listSkills(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "skills", "")
 	}
 	response := &pb.ListSkillsResponse{}
 	for _, record := range records {
