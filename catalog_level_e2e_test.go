@@ -127,7 +127,7 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 				t.Run("subclass progression", func(t *testing.T) {
 					type feature struct{ Slug, Name, Description string }
 					type level struct {
-						Level int
+						Level    int
 						Features []feature
 					}
 					byID := make(map[string]feature)
