@@ -14,9 +14,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	openapiv1 "github.com/prodzombie/quintaedizione.api/api/openapi/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/classes"
 	"github.com/prodzombie/quintaedizione.api/internal/classes/inbound"
-	"github.com/prodzombie/quintaedizione.api/internal/classes/outbound"
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 	"github.com/prodzombie/quintaedizione.api/internal/health"
 	custommw "github.com/prodzombie/quintaedizione.api/internal/middleware"
@@ -45,13 +43,7 @@ func newApp(client *mongo.Client, cfg *config.Config, logger *slog.Logger) *App 
 		logger.Warn("API_KEY is not set — authentication is disabled (dev mode)")
 	}
 
-	repository := outbound.NewMongoRepository(client.Database(cfg.Database.Name), cfg.Database.Edition)
-	deps := &Dependencies{
-		ClassesService: classes.NewService(repository, logger),
-		Ping:           func(ctx context.Context) error { return client.Ping(ctx, nil) },
-		Logger:         logger,
-		Config:         cfg,
-	}
+	deps := newDependencies(client, cfg, logger)
 
 	app := &App{deps: deps, client: client}
 	app.setupRoutes()
@@ -99,7 +91,7 @@ func (a *App) setupRoutes() {
 		classesHandler := inbound.NewHandler(a.deps.ClassesService)
 		r.Mount("/classes", classesHandler.Routes())
 		cfg := a.deps.Config.Database
-		mountCatalogRoutes(r, a.client.Database(cfg.Name), cfg.Edition, a.deps.Logger)
+		a.mountCatalogRoutes(r, a.client.Database(cfg.Name), cfg.Edition)
 	})
 
 	a.router = r
