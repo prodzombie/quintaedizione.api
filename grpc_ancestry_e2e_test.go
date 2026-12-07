@@ -89,3 +89,18 @@ func TestE2E_GRPCListSpeciesPagination(t *testing.T) {
 		return client.ListSpecies(ctx, &pb.ListSpeciesRequest{PageSize: 1, PageToken: token})
 	})
 }
+
+func TestE2E_GRPCListRacesPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		_, err := api.db.Collection("races").InsertOne(t.Context(), bson.M{"slug": slug, "edition": "5e", "language": "en", "data": bson.M{"slug": slug, "name": "Same"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	ctx, conn := newCatalogGRPCClientForEdition(t, "5e")
+	client := pb.NewAncestryServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListRacesResponse, error) {
+		return client.ListRaces(ctx, &pb.ListRacesRequest{PageSize: 1, PageToken: token})
+	})
+}
