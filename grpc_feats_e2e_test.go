@@ -24,3 +24,18 @@ func TestE2E_GRPCGetFeat(t *testing.T) {
 		t.Fatalf("GetFeat returned %v", got)
 	}
 }
+
+func TestE2E_GRPCListFeats(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "feats", "alert", bson.M{"slug": "alert", "name": "Alert"})
+	api.insertClass(t, "barbarian", "Barbarian", 12)
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := featsv1.NewFeatsServiceClient(conn).ListFeats(ctx, &featsv1.ListFeatsRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "alert" || items[0].GetName() != "Alert" {
+		t.Fatalf("ListFeats returned %v", items)
+	}
+}
