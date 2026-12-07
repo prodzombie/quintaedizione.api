@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetDamageType(ctx context.Context, request *damagetypesv1.
 	}
 	record, err := h.service.GetDamageType(ctx, request.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "damage type", request.GetSlug())
 	}
 
 	return &damagetypesv1.GetDamageTypeResponse{DamageType: &damagetypesv1.DamageType{Slug: record.Slug, Name: record.Name, Description: record.Text}}, nil
