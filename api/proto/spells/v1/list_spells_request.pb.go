@@ -23,6 +23,8 @@ const (
 
 type ListSpellsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListSpellsRequest) Descriptor() ([]byte, []int) {
 	return file_spells_v1_list_spells_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListSpellsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListSpellsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_spells_v1_list_spells_request_proto protoreflect.FileDescriptor
 
 const file_spells_v1_list_spells_request_proto_rawDesc = "" +
 	"\n" +
-	"#spells/v1/list_spells_request.proto\x12\tspells.v1\"\x13\n" +
-	"\x11ListSpellsRequestBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
+	"#spells/v1/list_spells_request.proto\x12\tspells.v1\"O\n" +
+	"\x11ListSpellsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
 
 var (
 	file_spells_v1_list_spells_request_proto_rawDescOnce sync.Once

@@ -24,6 +24,7 @@ const (
 type ListSpellsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*SpellSummary        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListSpellsResponse) GetItems() []*SpellSummary {
 	return nil
 }
 
+func (x *ListSpellsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_spells_v1_list_spells_response_proto protoreflect.FileDescriptor
 
 const file_spells_v1_list_spells_response_proto_rawDesc = "" +
 	"\n" +
-	"$spells/v1/list_spells_response.proto\x12\tspells.v1\x1a\x1dspells/v1/spell_summary.proto\"C\n" +
+	"$spells/v1/list_spells_response.proto\x12\tspells.v1\x1a\x1dspells/v1/spell_summary.proto\"k\n" +
 	"\x12ListSpellsResponse\x12-\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.spells.v1.SpellSummaryR\x05itemsBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x17.spells.v1.SpellSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
 
 var (
 	file_spells_v1_list_spells_response_proto_rawDescOnce sync.Once
