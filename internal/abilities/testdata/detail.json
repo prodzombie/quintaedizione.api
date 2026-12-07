@@ -1,0 +1,272 @@
+[
+  {
+    "name": "5e_ability-scores_str",
+    "edition": "5e",
+    "path": "/v1/ability-scores/str",
+    "seed": [
+      {
+        "collection": "ability-scores",
+        "data": {
+          "slug": "str",
+          "name": "STR",
+          "full_name": "Strength",
+          "desc": [
+            "Strength measures bodily power, athletic training, and the extent to which you can exert raw physical force.",
+            "A Strength check can model any attempt to lift, push, pull, or break something, to force your body through a space, or to otherwise apply brute force to a situation. The Athletics skill reflects aptitude in certain kinds of Strength checks."
+          ],
+          "skills": [
+            {
+              "name": "Athletics",
+              "slug": "athletics"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "str",
+      "name": "STR",
+      "full_name": "Strength",
+      "description": [
+        "Strength measures bodily power, athletic training, and the extent to which you can exert raw physical force.",
+        "A Strength check can model any attempt to lift, push, pull, or break something, to force your body through a space, or to otherwise apply brute force to a situation. The Athletics skill reflects aptitude in certain kinds of Strength checks."
+      ],
+      "skills": [
+        {
+          "name": "Athletics",
+          "slug": "athletics"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ability-scores_unknown",
+    "edition": "5e",
+    "path": "/v1/ability-scores/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Ability score with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ability-scores_invalid",
+    "edition": "5e",
+    "path": "/v1/ability-scores/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "ability_score_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "ability-scores_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/ability-scores/str",
+    "seed": [
+      {
+        "collection": "ability-scores",
+        "data": {
+          "slug": "str",
+          "name": "STR",
+          "full_name": "Strength",
+          "desc": [
+            "Strength measures bodily power, athletic training, and the extent to which you can exert raw physical force.",
+            "A Strength check can model any attempt to lift, push, pull, or break something, to force your body through a space, or to otherwise apply brute force to a situation. The Athletics skill reflects aptitude in certain kinds of Strength checks."
+          ],
+          "skills": [
+            {
+              "name": "Athletics",
+              "slug": "athletics"
+            }
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Ability score with id 'str' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_ability-scores_str",
+    "edition": "5.5e",
+    "path": "/v1/ability-scores/str",
+    "seed": [
+      {
+        "collection": "ability-scores",
+        "data": {
+          "slug": "str",
+          "name": "STR",
+          "full_name": "Strength",
+          "description": "Physical might",
+          "skills": [
+            {
+              "name": "Athletics",
+              "slug": "athletics"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "str",
+      "name": "STR",
+      "full_name": "Strength",
+      "description": "Physical might",
+      "skills": [
+        {
+          "name": "Athletics",
+          "slug": "athletics"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5e_skills_athletics",
+    "edition": "5e",
+    "path": "/v1/skills/athletics",
+    "seed": [
+      {
+        "collection": "skills",
+        "data": {
+          "slug": "athletics",
+          "name": "Athletics",
+          "desc": [
+            "Your Strength (Athletics) check covers difficult situations you encounter while climbing, jumping, or swimming."
+          ],
+          "ability_score": {
+            "slug": "str",
+            "name": "STR"
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "athletics",
+      "name": "Athletics",
+      "description": [
+        "Your Strength (Athletics) check covers difficult situations you encounter while climbing, jumping, or swimming."
+      ],
+      "ability_score": {
+        "slug": "str",
+        "name": "STR"
+      }
+    }
+  },
+  {
+    "name": "skills_unknown",
+    "edition": "5e",
+    "path": "/v1/skills/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Skill with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "skills_invalid",
+    "edition": "5e",
+    "path": "/v1/skills/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "skill_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "skills_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/skills/athletics",
+    "seed": [
+      {
+        "collection": "skills",
+        "data": {
+          "slug": "athletics",
+          "name": "Athletics",
+          "desc": [
+            "Your Strength (Athletics) check covers difficult situations you encounter while climbing, jumping, or swimming."
+          ],
+          "ability_score": {
+            "slug": "str",
+            "name": "STR"
+          }
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Skill with id 'athletics' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_skills_athletics",
+    "edition": "5.5e",
+    "path": "/v1/skills/athletics",
+    "seed": [
+      {
+        "collection": "skills",
+        "data": {
+          "slug": "athletics",
+          "name": "Athletics",
+          "description": "Jump farther than normal, stay afloat in rough water, or break something.",
+          "ability_score": {
+            "slug": "str",
+            "name": "STR"
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "athletics",
+      "name": "Athletics",
+      "description": "Jump farther than normal, stay afloat in rough water, or break something.",
+      "ability_score": {
+        "slug": "str",
+        "name": "STR"
+      }
+    }
+  }
+]
