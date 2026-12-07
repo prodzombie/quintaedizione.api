@@ -6,12 +6,23 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/spells"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type detailFunc func(context.Context, string) (*spells.Spell, error)
 
 func (f detailFunc) GetDetail(ctx context.Context, slug string) (*spells.Spell, error) {
 	return f(ctx, slug)
+}
+
+func TestSpellSchoolSlug(t *testing.T) {
+	for _, nested := range []any{bson.D{{Key: "slug", Value: "evocation"}}, bson.M{"slug": "evocation"}, map[string]any{"slug": "evocation"}} {
+		h := NewGRPCHandler(detailFunc(func(context.Context, string) (*spells.Spell, error) { return &spells.Spell{"school": nested}, nil }), nil)
+		response, err := h.GetSpell(t.Context(), &pb.GetSpellRequest{Slug: "acid-arrow"})
+		if err != nil || response.GetSpell().GetSchoolSlug() != "evocation" {
+			t.Fatalf("GetSpell(%T) = %v, %v; want school_slug %q", nested, response, err, "evocation")
+		}
+	}
 }
 
 func TestGetSpell(t *testing.T) {

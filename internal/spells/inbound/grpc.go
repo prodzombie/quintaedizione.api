@@ -41,5 +41,5 @@ func (h *GRPCHandler) GetSpell(ctx context.Context, req *pb.GetSpellRequest) (*p
 	slug, _ := (*record)["slug"].(string)
 	name, _ := (*record)["name"].(string)
 	castingRange, _ := (*record)["range"].(string)
-	return &pb.GetSpellResponse{Spell: &pb.Spell{Slug: slug, Name: name, Range: castingRange}}, nil
+	return &pb.GetSpellResponse{Spell: &pb.Spell{Slug: slug, Name: name, Range: castingRange, SchoolSlug: platformmongo.StringField((*record)["school"], "slug")}}, nil
 }

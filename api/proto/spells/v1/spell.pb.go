@@ -26,6 +26,7 @@ type Spell struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Range         string                 `protobuf:"bytes,3,opt,name=range,proto3" json:"range,omitempty"`
+	SchoolSlug    string                 `protobuf:"bytes,4,opt,name=school_slug,json=schoolSlug,proto3" json:"school_slug,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -81,15 +82,24 @@ func (x *Spell) GetRange() string {
 	return ""
 }
 
+func (x *Spell) GetSchoolSlug() string {
+	if x != nil {
+		return x.SchoolSlug
+	}
+	return ""
+}
+
 var File_spells_v1_spell_proto protoreflect.FileDescriptor
 
 const file_spells_v1_spell_proto_rawDesc = "" +
 	"\n" +
-	"\x15spells/v1/spell.proto\x12\tspells.v1\"E\n" +
+	"\x15spells/v1/spell.proto\x12\tspells.v1\"f\n" +
 	"\x05Spell\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05range\x18\x03 \x01(\tR\x05rangeBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
+	"\x05range\x18\x03 \x01(\tR\x05range\x12\x1f\n" +
+	"\vschool_slug\x18\x04 \x01(\tR\n" +
+	"schoolSlugBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
 
 var (
 	file_spells_v1_spell_proto_rawDescOnce sync.Once

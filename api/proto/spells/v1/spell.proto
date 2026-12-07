@@ -8,4 +8,5 @@ message Spell {
   string slug = 1;
   string name = 2;
   string range = 3;
+  string school_slug = 4;
 }
