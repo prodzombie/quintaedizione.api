@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package abilities.v1;
+
+import "abilities/v1/get_ability_score_request.proto";
+import "abilities/v1/get_ability_score_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
+
+service AbilitiesService {
+  rpc GetAbilityScore(GetAbilityScoreRequest) returns (GetAbilityScoreResponse);
+}
