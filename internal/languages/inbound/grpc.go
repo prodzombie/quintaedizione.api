@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListLanguages(ctx context.Context, _ *languagesv1.ListLanguagesRequest) (*languagesv1.ListLanguagesResponse, error) {
 	summaries, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "languages", "")
 	}
 	response := &languagesv1.ListLanguagesResponse{}
 	for _, summary := range summaries {
