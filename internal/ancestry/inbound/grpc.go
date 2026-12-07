@@ -4,6 +4,7 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/ancestry"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -17,7 +18,7 @@ type GRPCHandler struct {
 func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest) (*pb.GetSpeciesResponse, error) {
 	record, err := h.service.GetSpecies(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "species", req.GetSlug())
 	}
 	detail := &pb.Species{Slug: record.Slug, Name: record.Name, Speed: int32(record.Speed)}
 

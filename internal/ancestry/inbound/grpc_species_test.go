@@ -2,8 +2,11 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/ancestry"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -30,5 +33,26 @@ func TestGetSpeciesDetail(t *testing.T) {
 	detail := response.GetSpecies()
 	if detail.GetSlug() != "dragonborn" || detail.GetName() != "Dragonborn" || detail.GetSpeed() != 30 {
 		t.Fatalf("GetSpecies returned %v", detail)
+	}
+}
+
+type speciesErrorRepo struct {
+	ancestry.Repository
+	err error
+}
+
+func (r speciesErrorRepo) Find(context.Context, string) (*ancestry.Parent, error) { return nil, r.err }
+func TestGetSpeciesReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{nil, codes.NotFound}, {context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := &GRPCHandler{service: ancestry.NewService(speciesErrorRepo{err: tt.err}, "5.5e")}
+		_, err := handler.GetSpecies(t.Context(), &pb.GetSpeciesRequest{Slug: "missing"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
