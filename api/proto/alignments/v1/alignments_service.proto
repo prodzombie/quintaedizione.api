@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package alignments.v1;
+
+import "alignments/v1/get_alignment_request.proto";
+import "alignments/v1/get_alignment_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1";
+
+service AlignmentsService {
+  rpc GetAlignment(GetAlignmentRequest) returns (GetAlignmentResponse);
+}
