@@ -39,3 +39,26 @@ func TestE2E_GRPCListFeats(t *testing.T) {
 		t.Fatalf("ListFeats returned %v", items)
 	}
 }
+
+func TestE2E_GRPCListFeatsContinuesAcrossEqualNames(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"beta", "alpha"} {
+		api.insertDocument(t, "feats", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := featsv1.NewFeatsServiceClient(conn)
+	first, err := client.ListFeats(ctx, &featsv1.ListFeatsRequest{PageSize: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "alpha" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want alpha and a continuation token", first)
+	}
+	second, err := client.ListFeats(ctx, &featsv1.ListFeatsRequest{PageSize: 1, PageToken: first.GetNextPageToken()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "beta" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want beta and no continuation token", second)
+	}
+}
