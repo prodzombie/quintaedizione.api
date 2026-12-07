@@ -20,3 +20,13 @@ func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest)
 
 	return &pb.GetSpeciesResponse{Species: detail}, nil
 }
+
+func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.GetRaceResponse, error) {
+	record, err := h.service.GetRace(ctx, req.GetSlug())
+	if err != nil {
+		return nil, err
+	}
+	detail := &pb.Race{Slug: record.Slug, Name: record.Name, Speed: int32(record.Speed)}
+
+	return &pb.GetRaceResponse{Race: detail}, nil
+}

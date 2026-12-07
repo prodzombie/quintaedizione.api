@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	AncestryService_GetSpecies_FullMethodName = "/ancestry.v1.AncestryService/GetSpecies"
+	AncestryService_GetRace_FullMethodName    = "/ancestry.v1.AncestryService/GetRace"
 )
 
 // AncestryServiceClient is the client API for AncestryService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AncestryServiceClient interface {
 	GetSpecies(ctx context.Context, in *GetSpeciesRequest, opts ...grpc.CallOption) (*GetSpeciesResponse, error)
+	GetRace(ctx context.Context, in *GetRaceRequest, opts ...grpc.CallOption) (*GetRaceResponse, error)
 }
 
 type ancestryServiceClient struct {
@@ -47,11 +49,22 @@ func (c *ancestryServiceClient) GetSpecies(ctx context.Context, in *GetSpeciesRe
 	return out, nil
 }
 
+func (c *ancestryServiceClient) GetRace(ctx context.Context, in *GetRaceRequest, opts ...grpc.CallOption) (*GetRaceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRaceResponse)
+	err := c.cc.Invoke(ctx, AncestryService_GetRace_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AncestryServiceServer is the server API for AncestryService service.
 // All implementations must embed UnimplementedAncestryServiceServer
 // for forward compatibility.
 type AncestryServiceServer interface {
 	GetSpecies(context.Context, *GetSpeciesRequest) (*GetSpeciesResponse, error)
+	GetRace(context.Context, *GetRaceRequest) (*GetRaceResponse, error)
 	mustEmbedUnimplementedAncestryServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedAncestryServiceServer struct{}
 
 func (UnimplementedAncestryServiceServer) GetSpecies(context.Context, *GetSpeciesRequest) (*GetSpeciesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSpecies not implemented")
+}
+func (UnimplementedAncestryServiceServer) GetRace(context.Context, *GetRaceRequest) (*GetRaceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRace not implemented")
 }
 func (UnimplementedAncestryServiceServer) mustEmbedUnimplementedAncestryServiceServer() {}
 func (UnimplementedAncestryServiceServer) testEmbeddedByValue()                         {}
@@ -104,6 +120,24 @@ func _AncestryService_GetSpecies_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AncestryService_GetRace_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRaceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AncestryServiceServer).GetRace(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AncestryService_GetRace_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AncestryServiceServer).GetRace(ctx, req.(*GetRaceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AncestryService_ServiceDesc is the grpc.ServiceDesc for AncestryService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var AncestryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSpecies",
 			Handler:    _AncestryService_GetSpecies_Handler,
+		},
+		{
+			MethodName: "GetRace",
+			Handler:    _AncestryService_GetRace_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

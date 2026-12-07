@@ -24,20 +24,25 @@ var File_ancestry_v1_ancestry_service_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_ancestry_service_proto_rawDesc = "" +
 	"\n" +
-	"\"ancestry/v1/ancestry_service.proto\x12\vancestry.v1\x1a%ancestry/v1/get_species_request.proto\x1a&ancestry/v1/get_species_response.proto2`\n" +
+	"\"ancestry/v1/ancestry_service.proto\x12\vancestry.v1\x1a\"ancestry/v1/get_race_request.proto\x1a#ancestry/v1/get_race_response.proto\x1a%ancestry/v1/get_species_request.proto\x1a&ancestry/v1/get_species_response.proto2\xa6\x01\n" +
 	"\x0fAncestryService\x12M\n" +
 	"\n" +
-	"GetSpecies\x12\x1e.ancestry.v1.GetSpeciesRequest\x1a\x1f.ancestry.v1.GetSpeciesResponseBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"GetSpecies\x12\x1e.ancestry.v1.GetSpeciesRequest\x1a\x1f.ancestry.v1.GetSpeciesResponse\x12D\n" +
+	"\aGetRace\x12\x1b.ancestry.v1.GetRaceRequest\x1a\x1c.ancestry.v1.GetRaceResponseBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var file_ancestry_v1_ancestry_service_proto_goTypes = []any{
 	(*GetSpeciesRequest)(nil),  // 0: ancestry.v1.GetSpeciesRequest
-	(*GetSpeciesResponse)(nil), // 1: ancestry.v1.GetSpeciesResponse
+	(*GetRaceRequest)(nil),     // 1: ancestry.v1.GetRaceRequest
+	(*GetSpeciesResponse)(nil), // 2: ancestry.v1.GetSpeciesResponse
+	(*GetRaceResponse)(nil),    // 3: ancestry.v1.GetRaceResponse
 }
 var file_ancestry_v1_ancestry_service_proto_depIdxs = []int32{
 	0, // 0: ancestry.v1.AncestryService.GetSpecies:input_type -> ancestry.v1.GetSpeciesRequest
-	1, // 1: ancestry.v1.AncestryService.GetSpecies:output_type -> ancestry.v1.GetSpeciesResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: ancestry.v1.AncestryService.GetRace:input_type -> ancestry.v1.GetRaceRequest
+	2, // 2: ancestry.v1.AncestryService.GetSpecies:output_type -> ancestry.v1.GetSpeciesResponse
+	3, // 3: ancestry.v1.AncestryService.GetRace:output_type -> ancestry.v1.GetRaceResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -48,6 +53,8 @@ func file_ancestry_v1_ancestry_service_proto_init() {
 	if File_ancestry_v1_ancestry_service_proto != nil {
 		return
 	}
+	file_ancestry_v1_get_race_request_proto_init()
+	file_ancestry_v1_get_race_response_proto_init()
 	file_ancestry_v1_get_species_request_proto_init()
 	file_ancestry_v1_get_species_response_proto_init()
 	type x struct{}
