@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"net/url"
 	"testing"
 
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
@@ -10,11 +11,11 @@ import (
 
 func TestListDamageTypesReturnsSummaries(t *testing.T) {
 	ctx := t.Context()
-	read := func(c context.Context) ([]platformmongo.Summary, error) {
+	read := func(c context.Context, _ int32, _ string, _ url.Values) ([]platformmongo.Summary, string, error) {
 		if c != ctx {
 			t.Fatal("list lost the caller's context")
 		}
-		return []platformmongo.Summary{{Slug: "acid", Name: "Acid"}}, nil
+		return []platformmongo.Summary{{Slug: "acid", Name: "Acid"}}, "", nil
 	}
 	handler := NewGRPCHandler(nil, read)
 	response, err := handler.ListDamageTypes(ctx, &damagetypesv1.ListDamageTypesRequest{})

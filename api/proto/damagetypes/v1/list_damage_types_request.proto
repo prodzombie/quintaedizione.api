@@ -4,4 +4,6 @@ package damagetypes.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
 
-message ListDamageTypesRequest {}
+message ListDamageTypesRequest {
+  int32 page_size = 1;
+}

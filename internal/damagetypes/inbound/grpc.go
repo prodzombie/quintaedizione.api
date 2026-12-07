@@ -5,21 +5,20 @@ import (
 
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	damagetypesv1.UnimplementedDamageTypesServiceServer
 	service Service
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
-func (h *GRPCHandler) ListDamageTypes(ctx context.Context, _ *damagetypesv1.ListDamageTypesRequest) (*damagetypesv1.ListDamageTypesResponse, error) {
-	summaries, err := h.list(ctx)
+func (h *GRPCHandler) ListDamageTypes(ctx context.Context, request *damagetypesv1.ListDamageTypesRequest) (*damagetypesv1.ListDamageTypesResponse, error) {
+	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "damagetypes", "")
 	}
