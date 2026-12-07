@@ -16,6 +16,9 @@ type GRPCHandler struct {
 }
 
 func (h *GRPCHandler) GetAbilityScore(ctx context.Context, req *pb.GetAbilityScoreRequest) (*pb.GetAbilityScoreResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetAbilityScore(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "ability score", req.GetSlug())
