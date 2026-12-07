@@ -8,6 +8,8 @@ import "abilities/v1/get_skill_request.proto";
 import "abilities/v1/get_skill_response.proto";
 import "abilities/v1/list_ability_scores_request.proto";
 import "abilities/v1/list_ability_scores_response.proto";
+import "abilities/v1/list_skills_request.proto";
+import "abilities/v1/list_skills_response.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
 
@@ -15,4 +17,5 @@ service AbilitiesService {
   rpc GetAbilityScore(GetAbilityScoreRequest) returns (GetAbilityScoreResponse);
   rpc GetSkill(GetSkillRequest) returns (GetSkillResponse);
   rpc ListAbilityScores(ListAbilityScoresRequest) returns (ListAbilityScoresResponse);
+  rpc ListSkills(ListSkillsRequest) returns (ListSkillsResponse);
 }

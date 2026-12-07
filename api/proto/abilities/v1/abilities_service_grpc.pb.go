@@ -22,6 +22,7 @@ const (
 	AbilitiesService_GetAbilityScore_FullMethodName   = "/abilities.v1.AbilitiesService/GetAbilityScore"
 	AbilitiesService_GetSkill_FullMethodName          = "/abilities.v1.AbilitiesService/GetSkill"
 	AbilitiesService_ListAbilityScores_FullMethodName = "/abilities.v1.AbilitiesService/ListAbilityScores"
+	AbilitiesService_ListSkills_FullMethodName        = "/abilities.v1.AbilitiesService/ListSkills"
 )
 
 // AbilitiesServiceClient is the client API for AbilitiesService service.
@@ -31,6 +32,7 @@ type AbilitiesServiceClient interface {
 	GetAbilityScore(ctx context.Context, in *GetAbilityScoreRequest, opts ...grpc.CallOption) (*GetAbilityScoreResponse, error)
 	GetSkill(ctx context.Context, in *GetSkillRequest, opts ...grpc.CallOption) (*GetSkillResponse, error)
 	ListAbilityScores(ctx context.Context, in *ListAbilityScoresRequest, opts ...grpc.CallOption) (*ListAbilityScoresResponse, error)
+	ListSkills(ctx context.Context, in *ListSkillsRequest, opts ...grpc.CallOption) (*ListSkillsResponse, error)
 }
 
 type abilitiesServiceClient struct {
@@ -71,6 +73,16 @@ func (c *abilitiesServiceClient) ListAbilityScores(ctx context.Context, in *List
 	return out, nil
 }
 
+func (c *abilitiesServiceClient) ListSkills(ctx context.Context, in *ListSkillsRequest, opts ...grpc.CallOption) (*ListSkillsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSkillsResponse)
+	err := c.cc.Invoke(ctx, AbilitiesService_ListSkills_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AbilitiesServiceServer is the server API for AbilitiesService service.
 // All implementations must embed UnimplementedAbilitiesServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type AbilitiesServiceServer interface {
 	GetAbilityScore(context.Context, *GetAbilityScoreRequest) (*GetAbilityScoreResponse, error)
 	GetSkill(context.Context, *GetSkillRequest) (*GetSkillResponse, error)
 	ListAbilityScores(context.Context, *ListAbilityScoresRequest) (*ListAbilityScoresResponse, error)
+	ListSkills(context.Context, *ListSkillsRequest) (*ListSkillsResponse, error)
 	mustEmbedUnimplementedAbilitiesServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedAbilitiesServiceServer) GetSkill(context.Context, *GetSkillRe
 }
 func (UnimplementedAbilitiesServiceServer) ListAbilityScores(context.Context, *ListAbilityScoresRequest) (*ListAbilityScoresResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAbilityScores not implemented")
+}
+func (UnimplementedAbilitiesServiceServer) ListSkills(context.Context, *ListSkillsRequest) (*ListSkillsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSkills not implemented")
 }
 func (UnimplementedAbilitiesServiceServer) mustEmbedUnimplementedAbilitiesServiceServer() {}
 func (UnimplementedAbilitiesServiceServer) testEmbeddedByValue()                          {}
@@ -172,6 +188,24 @@ func _AbilitiesService_ListAbilityScores_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AbilitiesService_ListSkills_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSkillsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AbilitiesServiceServer).ListSkills(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AbilitiesService_ListSkills_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AbilitiesServiceServer).ListSkills(ctx, req.(*ListSkillsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AbilitiesService_ServiceDesc is the grpc.ServiceDesc for AbilitiesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +224,10 @@ var AbilitiesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAbilityScores",
 			Handler:    _AbilitiesService_ListAbilityScores_Handler,
+		},
+		{
+			MethodName: "ListSkills",
+			Handler:    _AbilitiesService_ListSkills_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

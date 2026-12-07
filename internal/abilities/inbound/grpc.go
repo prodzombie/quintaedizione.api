@@ -8,6 +8,7 @@ import (
 )
 
 type GRPCHandler struct {
+	listSkills        func(context.Context) ([]platformmongo.Summary, error)
 	listAbilityScores func(context.Context) ([]platformmongo.Summary, error)
 	pb.UnimplementedAbilitiesServiceServer
 	service *abilities.Service
@@ -41,6 +42,22 @@ func (h *GRPCHandler) ListAbilityScores(ctx context.Context, req *pb.ListAbility
 		return nil, err
 	}
 	response := &pb.ListAbilityScoresResponse{}
+	for _, record := range records {
+		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
+}
+
+func NewGRPCHandler(service *abilities.Service, listAbilityScores, listSkills func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, listAbilityScores: listAbilityScores, listSkills: listSkills}
+}
+
+func (h *GRPCHandler) ListSkills(ctx context.Context, req *pb.ListSkillsRequest) (*pb.ListSkillsResponse, error) {
+	records, err := h.listSkills(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListSkillsResponse{}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}
