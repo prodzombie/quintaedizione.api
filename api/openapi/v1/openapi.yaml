@@ -258,6 +258,46 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /ability-scores/{ability_score_slug}:
+    get:
+      operationId: getAbilityScore
+      summary: Get ability-scores detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: ability_score_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AbilityScoreDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
+  /skills/{skill_slug}:
+    get:
+      operationId: getSkill
+      summary: Get skills detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: skill_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SkillDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -287,6 +327,13 @@ paths:
         "400": {$ref: "#/components/responses/Error"}
         "401": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /ability-scores:
+    get:
+      operationId: listAbilityScores
+      summary: List ability scores
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /backgrounds:
     parameters:
       - name: feat
@@ -320,6 +367,18 @@ paths:
     get:
       operationId: listRaces
       summary: List races
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /skills:
+    parameters:
+      - name: ability
+        in: query
+        description: "Governing ability slug."
+        schema: {type: string}
+    get:
+      operationId: listSkills
+      summary: List skills
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -412,6 +471,23 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    AbilityScoreDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        description: {type: [array, string], items: {type: string}}
+        full_name: {type: string}
+        name: {type: string}
+        skills: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        slug: {type: string}
+    SkillDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: [array, string], items: {type: string}}
+        name: {type: string}
+        slug: {type: string}
     FeatDetail:
       type: object
       required: [slug, name]

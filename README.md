@@ -114,6 +114,8 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
+| GET | `/v1/ability-scores/{ability_score_slug}` | Ability Score detail |
+| GET | `/v1/skills/{skill_slug}` | Skill detail |
 | GET | `/v1/feats/{feat_slug}` | Feat detail |
 | GET | `/v1/races/{race_slug}` | Race detail (5e) |
 | GET | `/v1/species/{species_slug}` | Species detail (5.5e) |
