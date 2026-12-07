@@ -4,11 +4,29 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	pb.UnimplementedMonstersServiceServer
 	service DetailService
+	list    func(context.Context) ([]platformmongo.Summary, error)
+}
+
+func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, list: list}
+}
+
+func (h *GRPCHandler) ListMonsters(ctx context.Context, req *pb.ListMonstersRequest) (*pb.ListMonstersResponse, error) {
+	items, err := h.list(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListMonstersResponse{}
+	for _, item := range items {
+		response.Items = append(response.Items, &pb.MonsterSummary{Slug: item.Slug, Name: item.Name})
+	}
+	return response, nil
 }
 
 func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest) (*pb.GetMonsterResponse, error) {

@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MonstersService_GetMonster_FullMethodName = "/monsters.v1.MonstersService/GetMonster"
+	MonstersService_GetMonster_FullMethodName   = "/monsters.v1.MonstersService/GetMonster"
+	MonstersService_ListMonsters_FullMethodName = "/monsters.v1.MonstersService/ListMonsters"
 )
 
 // MonstersServiceClient is the client API for MonstersService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MonstersServiceClient interface {
 	GetMonster(ctx context.Context, in *GetMonsterRequest, opts ...grpc.CallOption) (*GetMonsterResponse, error)
+	ListMonsters(ctx context.Context, in *ListMonstersRequest, opts ...grpc.CallOption) (*ListMonstersResponse, error)
 }
 
 type monstersServiceClient struct {
@@ -47,11 +49,22 @@ func (c *monstersServiceClient) GetMonster(ctx context.Context, in *GetMonsterRe
 	return out, nil
 }
 
+func (c *monstersServiceClient) ListMonsters(ctx context.Context, in *ListMonstersRequest, opts ...grpc.CallOption) (*ListMonstersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMonstersResponse)
+	err := c.cc.Invoke(ctx, MonstersService_ListMonsters_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MonstersServiceServer is the server API for MonstersService service.
 // All implementations must embed UnimplementedMonstersServiceServer
 // for forward compatibility.
 type MonstersServiceServer interface {
 	GetMonster(context.Context, *GetMonsterRequest) (*GetMonsterResponse, error)
+	ListMonsters(context.Context, *ListMonstersRequest) (*ListMonstersResponse, error)
 	mustEmbedUnimplementedMonstersServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedMonstersServiceServer struct{}
 
 func (UnimplementedMonstersServiceServer) GetMonster(context.Context, *GetMonsterRequest) (*GetMonsterResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMonster not implemented")
+}
+func (UnimplementedMonstersServiceServer) ListMonsters(context.Context, *ListMonstersRequest) (*ListMonstersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListMonsters not implemented")
 }
 func (UnimplementedMonstersServiceServer) mustEmbedUnimplementedMonstersServiceServer() {}
 func (UnimplementedMonstersServiceServer) testEmbeddedByValue()                         {}
@@ -104,6 +120,24 @@ func _MonstersService_GetMonster_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MonstersService_ListMonsters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMonstersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MonstersServiceServer).ListMonsters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MonstersService_ListMonsters_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MonstersServiceServer).ListMonsters(ctx, req.(*ListMonstersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MonstersService_ServiceDesc is the grpc.ServiceDesc for MonstersService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var MonstersService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMonster",
 			Handler:    _MonstersService_GetMonster_Handler,
+		},
+		{
+			MethodName: "ListMonsters",
+			Handler:    _MonstersService_ListMonsters_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
