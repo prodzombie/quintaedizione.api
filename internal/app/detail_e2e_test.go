@@ -18,6 +18,7 @@ func TestPublishedDetails(t *testing.T) {
 	client := sliceacceptance.Connect(t)
 	for _, pkg := range []string{
 		"backgrounds",
+		"rules",
 		"monsters",
 		"spells",
 		"poisons",
