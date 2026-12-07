@@ -6,10 +6,12 @@ import (
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	featsv1 "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1"
 	languagesv1 "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1"
+	magicitemsv1 "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
 	damagetypesin "github.com/prodzombie/quintaedizione.api/internal/damagetypes/inbound"
 	equipmentin "github.com/prodzombie/quintaedizione.api/internal/equipment/inbound"
 	featsin "github.com/prodzombie/quintaedizione.api/internal/feats/inbound"
 	languagesin "github.com/prodzombie/quintaedizione.api/internal/languages/inbound"
+	magicitemsin "github.com/prodzombie/quintaedizione.api/internal/magicitems/inbound"
 
 	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
@@ -27,6 +29,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment")))
 	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats")))
 	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages")))
+	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items")))
 	return server
 }
 
