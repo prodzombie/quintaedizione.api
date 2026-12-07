@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/emiliopalmerini/quintaedizione.api/internal/shared"
+	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
 
 func TestAPIKey(t *testing.T) {

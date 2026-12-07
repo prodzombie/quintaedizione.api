@@ -11,8 +11,8 @@ func TestValidateID(t *testing.T) {
 		value   string
 		wantErr bool
 	}{
-		{"valid id", "id", "barbaro", false},
-		{"valid with hyphen", "id", "sotto-classe", false},
+		{"valid id", "id", "barbarian", false},
+		{"valid with hyphen", "id", "sotto-class", false},
 		{"valid with underscore", "id", "some_id", false},
 		{"valid with numbers", "id", "class123", false},
 		{"empty value", "id", "", true},

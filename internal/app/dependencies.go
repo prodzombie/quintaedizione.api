@@ -1,15 +1,16 @@
 package app
 
 import (
+	"context"
 	"log/slog"
 
-	"github.com/jmoiron/sqlx"
-
-	"github.com/emiliopalmerini/quintaedizione.api/internal/config"
+	"github.com/prodzombie/quintaedizione.api/internal/classes"
+	"github.com/prodzombie/quintaedizione.api/internal/config"
 )
 
 type Dependencies struct {
-	DB     *sqlx.DB
-	Logger *slog.Logger
-	Config *config.Config
+	ClassesService *classes.Service
+	Ping           func(context.Context) error
+	Logger         *slog.Logger
+	Config         *config.Config
 }

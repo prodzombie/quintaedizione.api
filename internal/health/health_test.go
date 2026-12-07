@@ -19,7 +19,7 @@ func (m *mockPinger) PingContext(_ context.Context) error {
 
 func TestHandler_ServeHTTP(t *testing.T) {
 	t.Run("healthy database returns 200", func(t *testing.T) {
-		h := NewHandler(&mockPinger{}, "1.0.0")
+		h := NewHandler((&mockPinger{}).PingContext, "1.0.0")
 		req := httptest.NewRequest(http.MethodGet, "/health", nil)
 		rec := httptest.NewRecorder()
 
@@ -51,7 +51,7 @@ func TestHandler_ServeHTTP(t *testing.T) {
 	})
 
 	t.Run("unhealthy database returns 503", func(t *testing.T) {
-		h := NewHandler(&mockPinger{err: errors.New("connection refused")}, "1.0.0")
+		h := NewHandler((&mockPinger{err: errors.New("connection refused")}).PingContext, "1.0.0")
 		req := httptest.NewRequest(http.MethodGet, "/health", nil)
 		rec := httptest.NewRecorder()
 
@@ -74,7 +74,7 @@ func TestHandler_ServeHTTP(t *testing.T) {
 	})
 
 	t.Run("response has correct content type", func(t *testing.T) {
-		h := NewHandler(&mockPinger{}, "1.0.0")
+		h := NewHandler((&mockPinger{}).PingContext, "1.0.0")
 		req := httptest.NewRequest(http.MethodGet, "/health", nil)
 		rec := httptest.NewRecorder()
 
@@ -88,7 +88,7 @@ func TestHandler_ServeHTTP(t *testing.T) {
 
 func TestHandler_Liveness(t *testing.T) {
 	t.Run("returns 200 with ok status", func(t *testing.T) {
-		h := NewHandler(&mockPinger{}, "1.0.0")
+		h := NewHandler((&mockPinger{}).PingContext, "1.0.0")
 		req := httptest.NewRequest(http.MethodGet, "/livez", nil)
 		rec := httptest.NewRecorder()
 

@@ -4,7 +4,7 @@ import (
 	"crypto/subtle"
 	"net/http"
 
-	"github.com/emiliopalmerini/quintaedizione.api/internal/shared"
+	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
 
 const APIKeyHeader = "X-API-Key"

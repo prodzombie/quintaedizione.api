@@ -7,10 +7,6 @@ import (
 	"time"
 )
 
-type Pinger interface {
-	PingContext(ctx context.Context) error
-}
-
 type Response struct {
 	Status   string         `json:"status"`
 	Version  string         `json:"version,omitempty"`
@@ -24,14 +20,14 @@ type DatabaseStatus struct {
 }
 
 type Handler struct {
-	db        Pinger
+	ping      func(context.Context) error
 	version   string
 	startTime time.Time
 }
 
-func NewHandler(db Pinger, version string) *Handler {
+func NewHandler(ping func(context.Context) error, version string) *Handler {
 	return &Handler{
-		db:        db,
+		ping:      ping,
 		version:   version,
 		startTime: time.Now(),
 	}
@@ -48,7 +44,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	start := time.Now()
-	if err := h.db.PingContext(ctx); err != nil {
+	if err := h.ping(ctx); err != nil {
 		response.Status = "degraded"
 		response.Database = DatabaseStatus{
 			Status: "unhealthy",

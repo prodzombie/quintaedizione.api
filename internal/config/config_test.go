@@ -6,20 +6,21 @@ import (
 )
 
 func TestLoad(t *testing.T) {
-	t.Run("missing DATABASE_URL fails", func(t *testing.T) {
-		t.Setenv("DATABASE_URL", "")
+	t.Setenv("SRD_EDITION", "")
+	t.Run("missing MONGODB_URI fails", func(t *testing.T) {
+		t.Setenv("MONGODB_URI", "")
 		t.Setenv("API_KEY", "")
 		t.Setenv("APP_VERSION", "dev")
 
 		_, err := Load()
 
 		if err == nil {
-			t.Fatal("expected error for missing DATABASE_URL")
+			t.Fatal("expected error for missing MONGODB_URI")
 		}
 	})
 
 	t.Run("non-dev without API_KEY fails", func(t *testing.T) {
-		t.Setenv("DATABASE_URL", "postgres://localhost/test")
+		t.Setenv("MONGODB_URI", "mongodb://localhost:27017")
 		t.Setenv("API_KEY", "")
 		t.Setenv("APP_VERSION", "1.0.0")
 
@@ -31,7 +32,7 @@ func TestLoad(t *testing.T) {
 	})
 
 	t.Run("dev without API_KEY succeeds", func(t *testing.T) {
-		t.Setenv("DATABASE_URL", "postgres://localhost/test")
+		t.Setenv("MONGODB_URI", "mongodb://localhost:27017")
 		t.Setenv("API_KEY", "")
 		t.Setenv("APP_VERSION", "dev")
 
@@ -49,11 +50,12 @@ func TestLoad(t *testing.T) {
 	})
 
 	t.Run("defaults are applied", func(t *testing.T) {
-		t.Setenv("DATABASE_URL", "postgres://localhost/test")
+		t.Setenv("MONGODB_URI", "mongodb://localhost:27017")
 		t.Setenv("APP_VERSION", "dev")
 		t.Setenv("API_KEY", "")
 		t.Setenv("API_PORT", "")
-		t.Setenv("DB_MAX_OPEN_CONNS", "")
+		t.Setenv("MONGODB_DATABASE", "")
+		t.Setenv("SRD_EDITION", "")
 		t.Setenv("RATE_LIMIT_RPM", "")
 		t.Setenv("RATE_LIMIT_ENABLED", "")
 
@@ -65,8 +67,8 @@ func TestLoad(t *testing.T) {
 		if cfg.Server.Port != "8080" {
 			t.Errorf("expected default port 8080, got %q", cfg.Server.Port)
 		}
-		if cfg.Database.MaxOpenConns != 25 {
-			t.Errorf("expected default max open conns 25, got %d", cfg.Database.MaxOpenConns)
+		if cfg.Database.Name != "quintaedizione" || cfg.Database.Edition != "5.5e" {
+			t.Errorf("unexpected database defaults: %+v", cfg.Database)
 		}
 		if cfg.RateLimit.RequestsPerMinute != 60 {
 			t.Errorf("expected default RPM 60, got %d", cfg.RateLimit.RequestsPerMinute)
@@ -77,11 +79,12 @@ func TestLoad(t *testing.T) {
 	})
 
 	t.Run("custom env values override defaults", func(t *testing.T) {
-		t.Setenv("DATABASE_URL", "postgres://custom/db")
+		t.Setenv("MONGODB_URI", "mongodb://custom:27017")
 		t.Setenv("APP_VERSION", "dev")
 		t.Setenv("API_KEY", "")
 		t.Setenv("API_PORT", "9090")
-		t.Setenv("DB_MAX_OPEN_CONNS", "50")
+		t.Setenv("MONGODB_DATABASE", "custom")
+		t.Setenv("SRD_EDITION", "5e")
 		t.Setenv("SERVER_READ_TIMEOUT", "5s")
 		t.Setenv("RATE_LIMIT_ENABLED", "false")
 		t.Setenv("CORS_ALLOWED_ORIGINS", "http://a.com, http://b.com")
@@ -94,8 +97,8 @@ func TestLoad(t *testing.T) {
 		if cfg.Server.Port != "9090" {
 			t.Errorf("expected port 9090, got %q", cfg.Server.Port)
 		}
-		if cfg.Database.MaxOpenConns != 50 {
-			t.Errorf("expected max open conns 50, got %d", cfg.Database.MaxOpenConns)
+		if cfg.Database.Name != "custom" || cfg.Database.Edition != "5e" {
+			t.Errorf("unexpected database overrides: %+v", cfg.Database)
 		}
 		if cfg.Server.ReadTimeout != 5*time.Second {
 			t.Errorf("expected read timeout 5s, got %v", cfg.Server.ReadTimeout)

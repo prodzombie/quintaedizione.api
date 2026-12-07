@@ -1,0 +1,497 @@
+openapi: 3.2.1
+info:
+  title: Fifth Edition API
+  version: "1.0"
+servers:
+  - url: /v1
+paths:
+  /classes:
+    get:
+      operationId: listClasses
+      summary: List classes
+      security:
+        - ApiKey: []
+      parameters:
+        - name: name
+          in: query
+          schema: {type: string, maxLength: 100}
+        - name: source
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 10
+            items: {type: string, maxLength: 100}
+        - name: sort
+          in: query
+          schema: {type: string, enum: [asc, desc], default: asc}
+        - name: $limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+        - name: $after
+          in: query
+          description: Cursor returned by the previous page. Reuse the same filters and sort order.
+          schema: {type: string}
+      responses:
+        "200":
+          description: Page of classes matching the filters
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  next_cursor:
+                    description: Cursor for the next page, present when more classes are available.
+                    type: string
+                  items:
+                    type: array
+                    items: {$ref: "#/components/schemas/Class"}
+        "400":
+          description: Invalid parameters
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+        "401":
+          description: Missing or invalid API key when required
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+  /classes/{class_slug}:
+    get:
+      operationId: getClass
+      summary: Get a class
+      security:
+        - ApiKey: []
+      parameters:
+        - name: class_slug
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+            pattern: '^[A-Za-z0-9_-]+$'
+      responses:
+        "200":
+          description: Requested class with class progression and subclasses
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ClassDetail"}
+        "400":
+          description: Invalid class slug
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+        "401":
+          description: Missing or invalid API key when required
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+        "404":
+          description: Class not found
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Errors"}
+  /classes/{class_slug}/subclasses:
+    parameters:
+      - $ref: "#/components/parameters/ClassSlug"
+    get:
+      operationId: listSubclasses
+      summary: List subclasses for a class
+      security:
+        - ApiKey: []
+      parameters:
+        - name: name
+          in: query
+          schema: {type: string, maxLength: 100}
+        - name: source
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 10
+            items: {type: string, maxLength: 100}
+        - name: sort
+          in: query
+          schema: {type: string, enum: [asc, desc], default: asc}
+        - name: $limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+        - name: $offset
+          in: query
+          schema: {type: integer, minimum: 0, default: 0}
+      responses:
+        "200":
+          description: Page of subclasses
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [page, number_of_items, subclasses]
+                properties:
+                  page: {type: integer, minimum: 1}
+                  number_of_items: {type: integer, minimum: 0}
+                  subclasses:
+                    type: array
+                    items: {$ref: "#/components/schemas/Subclass"}
+        default:
+          $ref: "#/components/responses/Error"
+  /classes/{class_slug}/subclasses/{subclass_slug}:
+    parameters:
+      - $ref: "#/components/parameters/ClassSlug"
+      - name: subclass_slug
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: '^[A-Za-z0-9_-]+$'
+    get:
+      operationId: getSubclass
+      summary: Get a subclass
+      security:
+        - ApiKey: []
+      responses:
+        "200":
+          description: Requested subclass
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SubclassDetail"}
+        default:
+          $ref: "#/components/responses/Error"
+components:
+  parameters:
+    ClassSlug:
+      name: class_slug
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 50
+        pattern: '^[A-Za-z0-9_-]+$'
+  responses:
+    Error:
+      description: Request error
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Errors"}
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Class:
+      allOf:
+        - $ref: "#/components/schemas/ClassFacts"
+        - type: object
+          properties:
+            saving_throws:
+              type: array
+              items: {$ref: "#/components/schemas/SRDReference"}
+            proficiencies:
+              type: array
+              items: {$ref: "#/components/schemas/SRDReference"}
+            proficiency_choices:
+              type: array
+              items: {$ref: "#/components/schemas/SRDChoice"}
+            multi_classing: {$ref: "#/components/schemas/Multiclassing"}
+            starting_equipment:
+              description: Present in the 5e edition.
+              type: array
+              items: {$ref: "#/components/schemas/StartingEquipment"}
+            starting_equipment_options:
+              type: array
+              items: {$ref: "#/components/schemas/SRDChoice"}
+    ClassFacts:
+      type: object
+      required: [slug, name, hit_die]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        hit_die: {type: integer}
+        spells: {type: string, description: Reference provided by the source data.}
+        subclasses:
+          type: array
+          items: {$ref: "#/components/schemas/SRDReference"}
+        spellcasting: {$ref: "#/components/schemas/Spellcasting"}
+        primary_ability:
+          description: Present in the 5.5e edition.
+          $ref: "#/components/schemas/PrimaryAbility"
+    ClassDetail:
+      allOf:
+        - $ref: "#/components/schemas/ClassFacts"
+        - type: object
+          required: [events, features, progression]
+          properties:
+            events:
+              type: array
+              items: {$ref: "#/components/schemas/ClassEvent"}
+            features:
+              type: array
+              items: {$ref: "#/components/schemas/FeatureDefinition"}
+            progression:
+              type: object
+              required: [subclasses]
+              properties:
+                subclasses:
+                  type: array
+                  items: {$ref: "#/components/schemas/Subclass"}
+    ClassEvent:
+      type: object
+      required: [type, grants, choices]
+      properties:
+        type:
+          type: string
+          enum: [starting_class, multiclass_entry, class_level]
+        level: {type: integer, minimum: 1}
+        subclass_slug: {type: string}
+        grants: {$ref: "#/components/schemas/ClassEventGrants"}
+        choices:
+          type: array
+          items: {$ref: "#/components/schemas/ClassEventChoice"}
+        eligibility: {$ref: "#/components/schemas/ClassEventEligibility"}
+    ClassEventGrants:
+      type: object
+      required: [saving_throws, proficiencies, skill_proficiencies, equipment, feature_ids]
+      properties:
+        saving_throws:
+          type: array
+          items: {type: string}
+        proficiencies:
+          type: array
+          items: {$ref: "#/components/schemas/SRDReference"}
+        skill_proficiencies:
+          type: array
+          items: {type: string}
+        equipment:
+          type: array
+          items: {$ref: "#/components/schemas/StartingEquipment"}
+        feature_ids:
+          type: array
+          items: {type: string}
+    ClassEventChoice:
+      type: object
+      required: [pool, count, eligible_ids]
+      properties:
+        pool: {type: string}
+        count: {type: integer}
+        eligible_ids:
+          type: array
+          items: {type: string}
+        source: {$ref: "#/components/schemas/SRDChoice"}
+    ClassEventEligibility:
+      type: object
+      required: [prerequisites]
+      properties:
+        prerequisites:
+          description: All listed prerequisites are required.
+          type: array
+          items: {$ref: "#/components/schemas/MulticlassPrerequisite"}
+        prerequisite_options:
+          description: Apply the number of options specified by the choice, including OR groups.
+          $ref: "#/components/schemas/SRDChoice"
+    FeatureDefinition:
+      type: object
+      required: [slug, name, description]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        description: {type: string}
+        resource: {$ref: "#/components/schemas/FeatureResource"}
+        scales:
+          type: array
+          items: {$ref: "#/components/schemas/FeatureScale"}
+    FeatureResource:
+      type: object
+      required: [name, recovery]
+      properties:
+        name: {type: string}
+        recovery:
+          type: array
+          items: {$ref: "#/components/schemas/ResourceRecovery"}
+    ResourceRecovery:
+      type: object
+      required: [rest, amount]
+      properties:
+        rest: {type: string, enum: [short_rest, long_rest]}
+        amount: {type: string, enum: [one, all]}
+    FeatureScale:
+      type: object
+      required: [class_level, unlimited]
+      properties:
+        class_level: {type: integer, minimum: 1}
+        maximum_uses: {type: integer, minimum: 0}
+        unlimited: {type: boolean}
+        damage_bonus: {type: integer}
+    StartingEquipment:
+      type: object
+      required: [equipment, quantity]
+      properties:
+        equipment: {$ref: "#/components/schemas/SRDReference"}
+        quantity: {type: integer}
+    SRDChoice:
+      type: object
+      required: [desc, choose, type, from]
+      properties:
+        desc: {type: string}
+        choose: {type: integer}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/OptionSet"}
+    OptionSet:
+      type: object
+      required: [option_set_type]
+      properties:
+        option_set_type: {type: string}
+        options:
+          type: array
+          items: {$ref: "#/components/schemas/SRDOption"}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+    SRDOption:
+      type: object
+      required: [option_type]
+      properties:
+        option_type: {type: string}
+        count: {type: integer}
+        item: {$ref: "#/components/schemas/SRDReference"}
+        of: {$ref: "#/components/schemas/SRDReference"}
+        choice: {$ref: "#/components/schemas/SRDChoice"}
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/SRDOption"}
+        unit: {type: string}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer}
+    Multiclassing:
+      type: object
+      properties:
+        prerequisites:
+          type: array
+          items: {$ref: "#/components/schemas/MulticlassPrerequisite"}
+        prerequisite_options: {$ref: "#/components/schemas/SRDChoice"}
+        proficiencies:
+          type: array
+          items: {$ref: "#/components/schemas/SRDReference"}
+        proficiency_choices:
+          type: array
+          items: {$ref: "#/components/schemas/SRDChoice"}
+    MulticlassPrerequisite:
+      type: object
+      required: [ability_score, minimum_score]
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer}
+    Spellcasting:
+      type: object
+      required: [level, spellcasting_ability, info]
+      properties:
+        level: {type: integer}
+        spellcasting_ability: {$ref: "#/components/schemas/SRDReference"}
+        info:
+          type: array
+          items:
+            type: object
+            required: [name, desc]
+            properties:
+              name: {type: string}
+              desc:
+                type: array
+                items: {type: string}
+    PrimaryAbility:
+      type: object
+      required: [desc, ability_scores]
+      properties:
+        desc: {type: string}
+        ability_scores:
+          type: array
+          items: {$ref: "#/components/schemas/SRDReference"}
+    SRDReference:
+      type: object
+      required: [slug, name]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+    SubclassDetail:
+      allOf:
+        - $ref: "#/components/schemas/Subclass"
+        - type: object
+          required: [levels]
+          properties:
+            levels:
+              type: array
+              description: Subclass grants ordered by class level. Features retain their grant order within each level.
+              items:
+                type: object
+                required: [level, features]
+                properties:
+                  level: {type: integer}
+                  features:
+                    type: array
+                    items: {$ref: "#/components/schemas/FeatureDefinition"}
+    Subclass:
+      type: object
+      required: [slug, name]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        class: {$ref: "#/components/schemas/SRDReference"}
+        desc:
+          type: array
+          items: {type: string}
+        description: {type: string}
+        subclass_flavor: {type: string}
+        subclass_levels: {type: string}
+        summary: {type: string}
+        spells:
+          type: array
+          items:
+            type: object
+            required: [prerequisites, spell]
+            properties:
+              prerequisites:
+                type: array
+                items:
+                  type: object
+                  required: [slug, type, name]
+                  properties:
+                    slug: {type: string}
+                    type: {type: string}
+                    name: {type: string}
+              spell: {$ref: "#/components/schemas/SRDReference"}
+        features:
+          type: array
+          items:
+            type: object
+            required: [name, level, description]
+            properties:
+              name: {type: string}
+              level: {type: integer}
+              description: {type: string}
+    Errors:
+      type: object
+      required: [errors]
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            required: [code, title]
+            properties:
+              code: {type: string}
+              title: {type: string}
+              detail: {type: string}

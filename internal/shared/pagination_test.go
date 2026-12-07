@@ -3,6 +3,7 @@ package shared
 import (
 	"net/http"
 	"net/url"
+	"reflect"
 	"testing"
 )
 
@@ -27,7 +28,7 @@ func TestNewListFilterFromRequest(t *testing.T) {
 		{"offset negative", url.Values{"$offset": {"-1"}}, true, 0, 0, ""},
 		{"limit not integer", url.Values{"$limit": {"abc"}}, true, 0, 0, ""},
 		{"offset not integer", url.Values{"$offset": {"abc"}}, true, 0, 0, ""},
-		{"nome too long", url.Values{"nome": {string(make([]byte, 101))}}, true, 0, 0, ""},
+		{"name too long", url.Values{"name": {string(make([]byte, 101))}}, true, 0, 0, ""},
 	}
 
 	for _, tt := range tests {
@@ -52,5 +53,17 @@ func TestNewListFilterFromRequest(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestNewListFilterFromRequestAcceptsRepeatedSources(t *testing.T) {
+	r := &http.Request{URL: &url.URL{RawQuery: "source=2014&source=2024"}}
+
+	filter, err := NewListFilterFromRequest(r)
+	if err != nil {
+		t.Fatalf("NewListFilterFromRequest() error = %v", err)
+	}
+	if got, want := filter.Sources, []string{"2014", "2024"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("sources = %v, want %v", got, want)
 	}
 }

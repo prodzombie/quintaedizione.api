@@ -16,9 +16,7 @@ RUN apk --no-cache add ca-certificates
 WORKDIR /app
 
 COPY --from=builder /app/api .
-COPY --from=builder /app/migrations ./migrations
-COPY --from=builder /app/swagger ./swagger
 
-EXPOSE 8080
+EXPOSE 8080 50051
 
 CMD ["./api"]

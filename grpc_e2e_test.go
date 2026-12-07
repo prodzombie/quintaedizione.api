@@ -1,0 +1,105 @@
+//go:build e2e
+
+package e2e_test
+
+import (
+	"context"
+	"io"
+	"log/slog"
+	"net"
+	"testing"
+	"time"
+
+	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
+	"github.com/prodzombie/quintaedizione.api/internal/app"
+	"github.com/prodzombie/quintaedizione.api/internal/config"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/credentials/insecure"
+	healthv1 "google.golang.org/grpc/health/grpc_health_v1"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
+)
+
+func TestE2E_GRPCGetClass(t *testing.T) {
+	api.clearCollections(t)
+	const subclass = "path-of-the-berserker"
+	api.insertDocument(t, "classes", "barbarian", bson.M{
+		"slug": "barbarian", "name": "Barbarian", "hit_die": 12,
+		"subclasses": bson.A{bson.M{
+			"slug": subclass, "name": "Path of the Berserker",
+		}},
+	})
+
+	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
+	defer cancel()
+	endpoint, err := api.container.Endpoint(ctx, "mongodb")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const apiKey = "grpc-e2e-key"
+	application, err := app.New(&config.Config{
+		Version:  "dev",
+		APIKey:   apiKey,
+		Database: config.DatabaseConfig{URI: endpoint, Name: api.db.Name(), Edition: testEdition},
+	}, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = application.Close() })
+
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = listener.Close() })
+	server := application.NewGRPCServer()
+	stopped := make(chan error, 1)
+	go func() { stopped <- server.Serve(listener) }()
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		server.Shutdown(ctx)
+		if err := <-stopped; err != nil {
+			t.Errorf("gRPC server stopped with error: %v", err)
+		}
+	})
+
+	connection, err := grpc.NewClient(listener.Addr().String(), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = connection.Close() })
+
+	health, err := healthv1.NewHealthClient(connection).Check(ctx, &healthv1.HealthCheckRequest{})
+	if err != nil || health.GetStatus() != healthv1.HealthCheckResponse_SERVING {
+		t.Fatalf("health check = %v, %v, want SERVING", health, err)
+	}
+
+	client := classesv1.NewClassesServiceClient(connection)
+	request := &classesv1.GetClassRequest{Slug: "barbarian"}
+	if _, err := client.GetClass(ctx, request); status.Code(err) != codes.Unauthenticated {
+		t.Fatalf("without API key: got %v, want Unauthenticated", err)
+	}
+	authenticated := metadata.AppendToOutgoingContext(ctx, "x-api-key", apiKey)
+	response, err := client.GetClass(authenticated, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	class := response.GetClass()
+	if class.GetSlug() != "barbarian" || class.GetName() != "Barbarian" || class.GetHitDie() != 12 {
+		t.Fatalf("GetClass returned %v, want Barbarian with hit die 12", class)
+	}
+	refs := class.GetSubclasses()
+	if len(refs) != 1 || refs[0].GetSlug() != subclass || refs[0].GetName() != "Path of the Berserker" ||
+		refs[0].GetUrl() != "" {
+		t.Fatalf("GetClass subclass references = %v, want %q", refs, subclass)
+	}
+	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{}); status.Code(err) != codes.InvalidArgument {
+		t.Errorf("empty slug: got %v, want InvalidArgument", err)
+	}
+	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{Slug: "missing"}); status.Code(err) != codes.NotFound {
+		t.Errorf("missing class: got %v, want NotFound", err)
+	}
+}

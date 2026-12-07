@@ -1,117 +1,275 @@
 # Quinta Edizione API
 
-API REST per D&D 5a Edizione, scritta in Go.
+A REST API for Dungeons & Dragons 5th Edition, written in Go.
 
-## 1. Setup e sviluppo locale
+## 1. Setup and local development
 
-### Requisiti
+### Requirements
 
-- Go 1.25+
-- Docker e Docker Compose
+- Go 1.25 or later
+- Podman and a Compose provider
 
-### Avvio rapido
+### Quick start
 
 ```bash
-# 1. Copia il file di configurazione
+# 1. Copy the configuration file
 cp .env.example .env
 
-# 2. Avvia PostgreSQL e pgAdmin
+# 2. Start MongoDB
 make docker-up
 
-# 3. Avvia l'API
+# 3. Import the English SRD data
+MONGODB_URI=mongodb://127.0.0.1:27017 MONGODB_DATABASE=quintaedizione go run ./cmd/import-srd
+
+# 4. Start the API
 make run
 ```
 
-L'API sarà disponibile su `http://localhost:8080`, pgAdmin su `http://localhost:5050`.
+The API is available at `http://localhost:8080` and serves edition `5.5e` by
+default. To use Docker Compose, run `make docker-up COMPOSE="docker compose"`.
+To update a database that has already been imported, repeat step 3 before
+starting this API version. The import replaces `index` with `slug` in documents
+and references while preserving existing UUIDs.
 
-### Comandi Make
+### Make commands
 
-| Comando            | Descrizione                        |
-| ------------------ | ---------------------------------- |
-| `make build`       | Compila l'applicazione             |
-| `make run`         | Avvia l'API (con PostgreSQL)       |
-| `make test`        | Esegue i test unitari              |
-| `make test-e2e`    | Esegue i test end-to-end           |
-| `make bench`       | Esegue i benchmark                 |
-| `make loadtest`    | Esegue il load test                |
-| `make docker-up`   | Avvia i container                  |
-| `make docker-down` | Ferma i container                  |
-| `make fmt`         | Formatta il codice                 |
-| `make vet`         | Analisi statica                    |
-| `make clean`       | Rimuove la directory bin           |
+| Command | Description |
+| --- | --- |
+| `make build` | Compile the application |
+| `make run` | Start the API (with MongoDB) |
+| `make test` | Run unit tests |
+| `make test-e2e` | Run end-to-end tests |
+| `make bench` | Run benchmarks |
+| `make loadtest` | Run the load test |
+| `make docker-up` | Start the containers |
+| `make docker-down` | Stop the containers |
+| `make fmt` | Format the code |
+| `make vet` | Run static analysis |
+| `make clean` | Remove the `bin` directory |
 
-### Configurazione
+### Configuration
 
-La configurazione avviene tramite variabili d'ambiente. Vedi `.env.example` per la lista completa.
+Configuration is provided through environment variables. See `.env.example`
+for the complete list.
 
-| Variabile | Default | Descrizione |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `API_PORT` | `8080` | Porta del server |
-| `DATABASE_URL` | — | URL di connessione PostgreSQL (obbligatorio) |
-| `API_KEY` | — | Chiave API (obbligatoria in produzione) |
-| `RATE_LIMIT_RPM` | `60` | Richieste al minuto per IP |
-| `RATE_LIMIT_ENABLED` | `true` | Abilita/disabilita rate limiting |
-| `CORS_ALLOWED_ORIGINS` | `*` | Origini CORS consentite |
+| `API_PORT` | `8080` | HTTP server port |
+| `GRPC_ADDR` | `127.0.0.1:50051` | gRPC listen address |
+| `GRPC_PORT` | `50051` | gRPC port published locally by Compose |
+| `MONGODB_URI` | — | MongoDB connection URL (required) |
+| `MONGODB_DATABASE` | `quintaedizione` | MongoDB database name |
+| `SRD_EDITION` | `5.5e` | Edition served by the API: `5e` or `5.5e` |
+| `API_KEY` | — | API key (required in production) |
+| `RATE_LIMIT_RPM` | `60` | Requests per minute per IP address |
+| `RATE_LIMIT_ENABLED` | `true` | Enable or disable rate limiting |
+| `CORS_ALLOWED_ORIGINS` | `*` | Allowed CORS origins |
 
-### Autenticazione
+### Authentication
 
-Gli endpoint `/v1/*` richiedono l'header `X-API-Key` se `API_KEY` è configurata.
-
-```bash
-curl -H "X-API-Key: your-secret-key" http://localhost:8080/v1/classi
-```
-
-Per disabilitare l'autenticazione in sviluppo, lasciare `API_KEY` vuoto in `.env`.
-
-## 2. Modulo classi (implementazione di riferimento)
-
-Il modulo `classi` è il primo modulo di dominio e funge da esempio per i futuri moduli. Segue l'architettura esagonale:
-
-```
-internal/classi/
-├── models.go          # tipi di dominio (Classe, SottoClasse, enum)
-├── interfaces.go      # porta Repository (interfaccia)
-├── service.go         # logica di business
-├── errors.go          # errori di dominio
-├── responses.go       # DTO di risposta API
-├── persistence/
-│   └── postgres.go    # adapter Repository (PostgreSQL + JSONB)
-└── transports/
-    └── http.go        # adapter HTTP (handler chi)
-```
-
-Il dominio definisce l'interfaccia `Repository`; la persistenza la implementa. Il service e gli handler HTTP dipendono da interfacce, non da implementazioni concrete.
-
-### Endpoint
-
-| Metodo | Endpoint                            | Descrizione           |
-| ------ | ----------------------------------- | --------------------- |
-| GET    | `/health`                           | Health check          |
-| GET    | `/swagger`                          | Documentazione OpenAPI|
-| GET    | `/v1/classi`                        | Lista classi          |
-| GET    | `/v1/classi/{id}`                   | Dettaglio classe      |
-| GET    | `/v1/classi/{id}/sotto-classi`      | Lista sottoclassi     |
-| GET    | `/v1/classi/{id}/sotto-classi/{id}` | Dettaglio sottoclasse |
-
-### Query Parameters
-
-| Parametro | Tipo   | Descrizione                              |
-| --------- | ------ | ---------------------------------------- |
-| `nome`    | string | Filtra per nome (max 100 char)           |
-| `sort`    | string | Ordinamento: `asc` o `desc`              |
-| `$limit`  | int    | Elementi per pagina (1-100, default: 20) |
-| `$offset` | int    | Offset paginazione                       |
-
-### Test
+Endpoints under `/v1/*` require the `X-API-Key` header when `API_KEY` is set.
 
 ```bash
-# Test unitari
+curl -H "X-API-Key: your-secret-key" http://localhost:8080/v1/classes
+```
+
+For local development, leave `API_KEY` empty in `.env` to disable
+authentication.
+
+## 2. Classes module (reference implementation)
+
+The `classes` module is the first domain module and serves as the example for
+future modules. It follows hexagonal architecture:
+
+```
+internal/classes/
+├── models.go          # Typed SRD models (Class, Subclass)
+├── ports.go           # Repository port (interface)
+├── service.go         # Business logic
+├── errors.go          # Domain errors
+├── outbound/
+│   └── mongo.go       # MongoDB repository adapter
+└── inbound/
+    ├── http.go        # HTTP adapter (chi handlers)
+    └── responses.go
+```
+
+The domain defines the `Repository` interface; the persistence adapter
+implements it. The service and HTTP handlers depend on interfaces rather than
+concrete implementations.
+
+Class and subclass records follow the SRD data for the selected edition. JSON
+keys use English `snake_case`; descriptive values follow the language of the
+imported data. Classes, subclasses, and SRD references expose a `slug` field.
+`hit_die` is numeric, and each subclass includes a reference to its `class`.
+
+### Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/health` | Health check |
+| GET | `/swagger` | OpenAPI documentation |
+| GET | `/v1/classes` | List classes |
+| GET | `/v1/classes/{class_slug}` | Class detail and progression |
+| GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
+| GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
+
+Subclass detail includes a `levels` array ordered by class level. Each entry
+contains the level number and the granted features with their slugs, names and
+descriptions. A subclass with no recorded levels returns `"levels": []`.
+
+Class detail exposes `events` describing the grants for starting a class,
+entering a class through multiclassing, and gaining each class level. Each event
+contains `grants` and independent `choices` pools. Proficiency choices include
+the IDs of eligible options. Nested choices, such as tools or equipment, retain
+their original typed tree in the `source` field. Saving throws appear once in
+the `starting_class` event even when the source also lists them among
+proficiencies.
+
+The detail response includes one definition for each feature in `features`.
+`class_level` events refer to definitions through `grants.feature_ids`, and
+`subclass_slug` scopes an event to the relevant subclass branch. `Rage` has
+class-level scales for maximum uses, bonus damage, and recovery in a
+machine-readable form. Tracking current resource values remains the client's
+responsibility.
+
+`progression.subclasses` retains descriptive subclass data. Levels and features
+are represented by events and shared definitions, so feature descriptions are
+not repeated at every level. Class detail also retains other typed SRD fields
+available for the edition, such as `primary_ability`, `spellcasting`, and
+`spells`. Multiclass prerequisites appear in the `multiclass_entry` event.
+
+```json
+{
+  "slug": "barbarian",
+  "name": "Barbarian",
+  "hit_die": 12,
+  "events": [
+    {
+      "type": "starting_class",
+      "grants": {
+        "saving_throws": ["str", "con"],
+        "proficiencies": [],
+        "skill_proficiencies": [],
+        "equipment": [],
+        "feature_ids": []
+      },
+      "choices": []
+    },
+    {
+      "type": "class_level",
+      "level": 1,
+      "grants": {
+        "saving_throws": [],
+        "proficiencies": [],
+        "skill_proficiencies": [],
+        "equipment": [],
+        "feature_ids": ["rage"]
+      },
+      "choices": []
+    }
+  ],
+  "features": [
+    {
+      "slug": "rage",
+      "name": "Rage",
+      "description": "...",
+      "resource": {
+        "name": "rage",
+        "recovery": [{"rest": "long_rest", "amount": "all"}]
+      },
+      "scales": [
+        {"class_level": 2, "maximum_uses": 2, "unlimited": false, "damage_bonus": 2}
+      ]
+    }
+  ],
+  "progression": {
+    "subclasses": []
+  }
+}
+```
+
+### Query parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | string | Filter by name (up to 100 characters) |
+| `source` | string, repeatable | Filter by reference source (up to 10 values) |
+| `sort` | string | Sort order: `asc` or `desc` |
+| `$limit` | integer | Items per page (1–100, default 20) |
+| `$after` | string | Cursor for the class list |
+| `$offset` | integer | Offset for the subclass list |
+
+For example, filter by name and pass multiple source values:
+
+```bash
+curl --get 'http://localhost:8080/v1/classes' \
+  --data-urlencode 'name=barbarian' \
+  --data-urlencode 'source=DND 2024' \
+  --data-urlencode 'source=DND 2014'
+```
+
+The `/v1/classes` response contains classes in `items`. To continue, pass
+`next_cursor` as `$after` in the next request with the same filters and sort
+order. The final page omits `next_cursor`. Subclass list responses contain
+`page`, `number_of_items`, and `subclasses`.
+
+### gRPC
+
+The `classes.v1.ClassesService` contract exposes `GetClass`. The response
+contains the generated `Class` message. The standard health check service is
+available on the same listener.
+
+```bash
+buf curl --schema . --protocol grpc \
+  --data '{"slug":"barbarian"}' \
+  http://127.0.0.1:50051/classes.v1.ClassesService/GetClass
+```
+
+If `API_KEY` is configured, add `-H "x-api-key: $API_KEY"` to the call. The
+local listener uses cleartext HTTP/2. For remote access, use a gRPC proxy that
+terminates TLS.
+
+To regenerate Go stubs with Buf 1.76.0 and the Go plugins on your `PATH`:
+
+```bash
+go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
+buf lint
+buf generate
+```
+
+### Migration for API callers
+
+Callers moving from the previous Italian API names should update these values:
+
+| Previous name | Current name |
+| --- | --- |
+| `/v1/classi` | `/v1/classes` |
+| `/v1/classi/{slug-classe}` | `/v1/classes/{class_slug}` |
+| `/v1/classi/{slug-classe}/sotto-classi` | `/v1/classes/{class_slug}/subclasses` |
+| `/v1/classi/{slug-classe}/sotto-classi/{slug-sotto-classe}` | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` |
+| `nome` query parameter | `name` query parameter |
+| `documentazione-di-riferimento` query parameter | Repeatable `source` query parameter |
+| `classi.v1.ClassiService/GetClasse` | `classes.v1.ClassesService/GetClass` |
+| `GetClasseRequest` | `GetClassRequest` |
+| Go module `github.com/emiliopalmerini/quintaedizione.api` | `github.com/prodzombie/quintaedizione.api` |
+| Go package path `internal/classi` | `internal/classes` |
+
+Update generated gRPC clients from the new proto package and use its generated
+`Class` message. REST clients should also update route templates and query
+parameter names; `source` can be included more than once in the same request.
+
+### Tests
+
+```bash
+# Unit tests
 make test
 
-# Test end-to-end (richiede Docker)
+# End-to-end tests (requires Docker)
 make test-e2e
 
-# Benchmark
+# Benchmarks
 make bench
 
 # Load test
