@@ -44,7 +44,7 @@ func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.
 func (h *GRPCHandler) ListSpecies(ctx context.Context, req *pb.ListSpeciesRequest) (*pb.ListSpeciesResponse, error) {
 	records, err := h.listSpecies(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "species", "")
 	}
 	response := &pb.ListSpeciesResponse{}
 	for _, record := range records {
