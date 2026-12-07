@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1
 
 service RulesService {
   rpc GetRule(GetRuleRequest) returns (GetRuleResponse);
+  rpc ListRules(ListRulesRequest) returns (ListRulesResponse);
+}
+
+message ListRulesRequest {}
+
+message ListRulesResponse {
+  repeated RuleSummary items = 1;
+}
+
+message RuleSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetRuleRequest {

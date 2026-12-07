@@ -21,6 +21,138 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ListRulesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRulesRequest) Reset() {
+	*x = ListRulesRequest{}
+	mi := &file_rules_v1_rules_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRulesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRulesRequest) ProtoMessage() {}
+
+func (x *ListRulesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_rules_v1_rules_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRulesRequest.ProtoReflect.Descriptor instead.
+func (*ListRulesRequest) Descriptor() ([]byte, []int) {
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ListRulesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RuleSummary         `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRulesResponse) Reset() {
+	*x = ListRulesResponse{}
+	mi := &file_rules_v1_rules_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRulesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRulesResponse) ProtoMessage() {}
+
+func (x *ListRulesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_rules_v1_rules_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRulesResponse.ProtoReflect.Descriptor instead.
+func (*ListRulesResponse) Descriptor() ([]byte, []int) {
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListRulesResponse) GetItems() []*RuleSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RuleSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RuleSummary) Reset() {
+	*x = RuleSummary{}
+	mi := &file_rules_v1_rules_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RuleSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RuleSummary) ProtoMessage() {}
+
+func (x *RuleSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_rules_v1_rules_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RuleSummary.ProtoReflect.Descriptor instead.
+func (*RuleSummary) Descriptor() ([]byte, []int) {
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *RuleSummary) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *RuleSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type GetRuleRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -30,7 +162,7 @@ type GetRuleRequest struct {
 
 func (x *GetRuleRequest) Reset() {
 	*x = GetRuleRequest{}
-	mi := &file_rules_v1_rules_service_proto_msgTypes[0]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +174,7 @@ func (x *GetRuleRequest) String() string {
 func (*GetRuleRequest) ProtoMessage() {}
 
 func (x *GetRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_rules_v1_rules_service_proto_msgTypes[0]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +187,7 @@ func (x *GetRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRuleRequest.ProtoReflect.Descriptor instead.
 func (*GetRuleRequest) Descriptor() ([]byte, []int) {
-	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{0}
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetRuleRequest) GetSlug() string {
@@ -74,7 +206,7 @@ type GetRuleResponse struct {
 
 func (x *GetRuleResponse) Reset() {
 	*x = GetRuleResponse{}
-	mi := &file_rules_v1_rules_service_proto_msgTypes[1]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +218,7 @@ func (x *GetRuleResponse) String() string {
 func (*GetRuleResponse) ProtoMessage() {}
 
 func (x *GetRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_rules_v1_rules_service_proto_msgTypes[1]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +231,7 @@ func (x *GetRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRuleResponse.ProtoReflect.Descriptor instead.
 func (*GetRuleResponse) Descriptor() ([]byte, []int) {
-	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{1}
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetRuleResponse) GetRule() *Rule {
@@ -120,7 +252,7 @@ type Rule struct {
 
 func (x *Rule) Reset() {
 	*x = Rule{}
-	mi := &file_rules_v1_rules_service_proto_msgTypes[2]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +264,7 @@ func (x *Rule) String() string {
 func (*Rule) ProtoMessage() {}
 
 func (x *Rule) ProtoReflect() protoreflect.Message {
-	mi := &file_rules_v1_rules_service_proto_msgTypes[2]
+	mi := &file_rules_v1_rules_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +277,7 @@ func (x *Rule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rule.ProtoReflect.Descriptor instead.
 func (*Rule) Descriptor() ([]byte, []int) {
-	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{2}
+	return file_rules_v1_rules_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Rule) GetSlug() string {
@@ -173,7 +305,13 @@ var File_rules_v1_rules_service_proto protoreflect.FileDescriptor
 
 const file_rules_v1_rules_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1crules/v1/rules_service.proto\x12\brules.v1\"$\n" +
+	"\x1crules/v1/rules_service.proto\x12\brules.v1\"\x12\n" +
+	"\x10ListRulesRequest\"@\n" +
+	"\x11ListRulesResponse\x12+\n" +
+	"\x05items\x18\x01 \x03(\v2\x15.rules.v1.RuleSummaryR\x05items\"5\n" +
+	"\vRuleSummary\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"$\n" +
 	"\x0eGetRuleRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"5\n" +
 	"\x0fGetRuleResponse\x12\"\n" +
@@ -182,9 +320,10 @@ const file_rules_v1_rules_service_proto_rawDesc = "" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
 	"\vparent_slug\x18\x03 \x01(\tR\n" +
-	"parentSlug2N\n" +
+	"parentSlug2\x94\x01\n" +
 	"\fRulesService\x12>\n" +
-	"\aGetRule\x12\x18.rules.v1.GetRuleRequest\x1a\x19.rules.v1.GetRuleResponseBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
+	"\aGetRule\x12\x18.rules.v1.GetRuleRequest\x1a\x19.rules.v1.GetRuleResponse\x12D\n" +
+	"\tListRules\x12\x1a.rules.v1.ListRulesRequest\x1a\x1b.rules.v1.ListRulesResponseBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
 
 var (
 	file_rules_v1_rules_service_proto_rawDescOnce sync.Once
@@ -198,21 +337,27 @@ func file_rules_v1_rules_service_proto_rawDescGZIP() []byte {
 	return file_rules_v1_rules_service_proto_rawDescData
 }
 
-var file_rules_v1_rules_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_rules_v1_rules_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_rules_v1_rules_service_proto_goTypes = []any{
-	(*GetRuleRequest)(nil),  // 0: rules.v1.GetRuleRequest
-	(*GetRuleResponse)(nil), // 1: rules.v1.GetRuleResponse
-	(*Rule)(nil),            // 2: rules.v1.Rule
+	(*ListRulesRequest)(nil),  // 0: rules.v1.ListRulesRequest
+	(*ListRulesResponse)(nil), // 1: rules.v1.ListRulesResponse
+	(*RuleSummary)(nil),       // 2: rules.v1.RuleSummary
+	(*GetRuleRequest)(nil),    // 3: rules.v1.GetRuleRequest
+	(*GetRuleResponse)(nil),   // 4: rules.v1.GetRuleResponse
+	(*Rule)(nil),              // 5: rules.v1.Rule
 }
 var file_rules_v1_rules_service_proto_depIdxs = []int32{
-	2, // 0: rules.v1.GetRuleResponse.rule:type_name -> rules.v1.Rule
-	0, // 1: rules.v1.RulesService.GetRule:input_type -> rules.v1.GetRuleRequest
-	1, // 2: rules.v1.RulesService.GetRule:output_type -> rules.v1.GetRuleResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: rules.v1.ListRulesResponse.items:type_name -> rules.v1.RuleSummary
+	5, // 1: rules.v1.GetRuleResponse.rule:type_name -> rules.v1.Rule
+	3, // 2: rules.v1.RulesService.GetRule:input_type -> rules.v1.GetRuleRequest
+	0, // 3: rules.v1.RulesService.ListRules:input_type -> rules.v1.ListRulesRequest
+	4, // 4: rules.v1.RulesService.GetRule:output_type -> rules.v1.GetRuleResponse
+	1, // 5: rules.v1.RulesService.ListRules:output_type -> rules.v1.ListRulesResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_rules_v1_rules_service_proto_init() }
@@ -226,7 +371,7 @@ func file_rules_v1_rules_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rules_v1_rules_service_proto_rawDesc), len(file_rules_v1_rules_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
