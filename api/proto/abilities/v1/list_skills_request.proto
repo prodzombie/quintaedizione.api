@@ -4,4 +4,7 @@ package abilities.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
 
-message ListSkillsRequest {}
+message ListSkillsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
