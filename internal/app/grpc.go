@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	abilitiesv1 "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
+	alignmentsv1 "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	featsv1 "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1"
@@ -14,6 +15,7 @@ import (
 	rulesv1 "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
 	spellsv1 "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	abilitiesin "github.com/prodzombie/quintaedizione.api/internal/abilities/inbound"
+	alignmentsin "github.com/prodzombie/quintaedizione.api/internal/alignments/inbound"
 	damagetypesin "github.com/prodzombie/quintaedizione.api/internal/damagetypes/inbound"
 	equipmentin "github.com/prodzombie/quintaedizione.api/internal/equipment/inbound"
 	featsin "github.com/prodzombie/quintaedizione.api/internal/feats/inbound"
@@ -40,6 +42,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	damagetypesv1.RegisterDamageTypesServiceServer(server, damagetypesin.NewGRPCHandler(a.deps.DamageTypesService, a.catalogList("damage-types")))
 	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment")))
 	abilitiesv1.RegisterAbilitiesServiceServer(server, abilitiesin.NewGRPCHandler(a.deps.AbilitiesService, a.catalogList("ability-scores"), a.catalogList("skills")))
+	alignmentsv1.RegisterAlignmentsServiceServer(server, alignmentsin.NewGRPCHandler(a.deps.AlignmentsService, a.catalogList("alignments")))
 	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats")))
 	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages")))
 	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items")))
