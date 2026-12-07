@@ -1,0 +1,24 @@
+//go:build e2e
+
+package e2e_test
+
+import (
+	"testing"
+
+	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
+	"go.mongodb.org/mongo-driver/v2/bson"
+)
+
+func TestE2E_GRPCGetSpell(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "spells", "acid-arrow", bson.M{"slug": "acid-arrow", "name": "Acid Arrow", "range": "90 feet"})
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewSpellsServiceClient(conn).GetSpell(ctx, &pb.GetSpellRequest{Slug: "acid-arrow"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	detail := response.GetSpell()
+	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetRange() != "90 feet" {
+		t.Fatalf("GetSpell = %v, want Acid Arrow with range %q", detail, "90 feet")
+	}
+}
