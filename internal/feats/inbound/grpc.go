@@ -3,23 +3,18 @@ package inbound
 import (
 	"context"
 
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-
 	featsv1 "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/feats"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
-
-type detailReader interface {
-	Get(context.Context, string) (*feats.Feat, error)
-}
 
 type GRPCHandler struct {
 	featsv1.UnimplementedFeatsServiceServer
-	service detailReader
+	service Service
 	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
@@ -36,6 +31,9 @@ func (h *GRPCHandler) ListFeats(ctx context.Context, _ *featsv1.ListFeatsRequest
 }
 
 func (h *GRPCHandler) GetFeat(ctx context.Context, request *featsv1.GetFeatRequest) (*featsv1.GetFeatResponse, error) {
+	if err := platformgrpc.ValidateSlug(request.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.Get(ctx, request.GetSlug())
 	if err != nil {
 		return nil, err
