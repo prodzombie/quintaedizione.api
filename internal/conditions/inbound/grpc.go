@@ -3,23 +3,18 @@ package inbound
 import (
 	"context"
 
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/conditions"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
-
-type detailReader interface {
-	GetCondition(context.Context, string) (*conditions.Condition, error)
-}
 
 type GRPCHandler struct {
 	conditionsv1.UnimplementedConditionsServiceServer
-	service detailReader
+	service Service
 	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
@@ -36,6 +31,9 @@ func (h *GRPCHandler) ListConditions(ctx context.Context, _ *conditionsv1.ListCo
 }
 
 func (h *GRPCHandler) GetCondition(ctx context.Context, request *conditionsv1.GetConditionRequest) (*conditionsv1.GetConditionResponse, error) {
+	if err := platformgrpc.ValidateSlug(request.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetCondition(ctx, request.GetSlug())
 	if err != nil {
 		return nil, err
