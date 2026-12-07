@@ -23,6 +23,8 @@ const (
 
 type ListAbilityScoresRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListAbilityScoresRequest) Descriptor() ([]byte, []int) {
 	return file_abilities_v1_list_ability_scores_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListAbilityScoresRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAbilityScoresRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_abilities_v1_list_ability_scores_request_proto protoreflect.FileDescriptor
 
 const file_abilities_v1_list_ability_scores_request_proto_rawDesc = "" +
 	"\n" +
-	".abilities/v1/list_ability_scores_request.proto\x12\fabilities.v1\"\x1a\n" +
-	"\x18ListAbilityScoresRequestBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
+	".abilities/v1/list_ability_scores_request.proto\x12\fabilities.v1\"V\n" +
+	"\x18ListAbilityScoresRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
 
 var (
 	file_abilities_v1_list_ability_scores_request_proto_rawDescOnce sync.Once
