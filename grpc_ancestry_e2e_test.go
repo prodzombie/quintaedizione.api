@@ -5,6 +5,8 @@ package e2e_test
 import (
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -52,5 +54,26 @@ func TestE2E_GRPCListRaces(t *testing.T) {
 	items := response.GetItems()
 	if len(items) != 1 || items[0].GetSlug() != "dwarf" || items[0].GetName() != "Dwarf" {
 		t.Fatalf("ListRaces returned %v, want Dwarf", items)
+	}
+}
+
+func TestE2E_GRPCRaceEdition(t *testing.T) {
+	api.clearCollections(t)
+	_, err := api.db.Collection("races").InsertOne(t.Context(), bson.M{"slug": "dwarf", "edition": "5e", "language": "en", "data": bson.M{"slug": "dwarf", "name": "Dwarf", "speed": 25}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, test := range []struct {
+		edition string
+		want    codes.Code
+	}{{"5e", codes.OK}, {"5.5e", codes.NotFound}} {
+		ctx, conn := newCatalogGRPCClientForEdition(t, test.edition)
+		response, err := pb.NewAncestryServiceClient(conn).GetRace(ctx, &pb.GetRaceRequest{Slug: "dwarf"})
+		if got := status.Code(err); got != test.want {
+			t.Fatalf("GetRace for edition %s returned %v, want %v", test.edition, err, test.want)
+		}
+		if test.want == codes.OK && (response.GetRace().GetSlug() != "dwarf" || response.GetRace().GetSpeed() != 25) {
+			t.Fatalf("GetRace returned %v", response)
+		}
 	}
 }
