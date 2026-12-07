@@ -29,6 +29,9 @@ func (h *GRPCHandler) GetAbilityScore(ctx context.Context, req *pb.GetAbilitySco
 }
 
 func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*pb.GetSkillResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetSkill(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "skill", req.GetSlug())

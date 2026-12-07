@@ -58,3 +58,13 @@ func TestGetSkillReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetSkillRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: abilities.NewService(skillErrorRepo{})}
+	for _, req := range []*pb.GetSkillRequest{nil, {Slug: "bad.slug"}} {
+		_, err := handler.GetSkill(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetSkill(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}
