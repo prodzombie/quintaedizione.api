@@ -19,11 +19,11 @@ func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHa
 }
 
 func (h *GRPCHandler) ListEquipment(ctx context.Context, request *equipmentv1.ListEquipmentRequest) (*equipmentv1.ListEquipmentResponse, error) {
-	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "equipment", "")
 	}
-	response := &equipmentv1.ListEquipmentResponse{}
+	response := &equipmentv1.ListEquipmentResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &equipmentv1.EquipmentSummary{Slug: summary.Slug, Name: summary.Name})
 	}

@@ -8,4 +8,5 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipmen
 
 message ListEquipmentResponse {
   repeated EquipmentSummary items = 1;
+  string next_page_token = 2;
 }

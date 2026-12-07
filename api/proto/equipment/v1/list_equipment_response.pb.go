@@ -24,6 +24,7 @@ const (
 type ListEquipmentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*EquipmentSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,21 @@ func (x *ListEquipmentResponse) GetItems() []*EquipmentSummary {
 	return nil
 }
 
+func (x *ListEquipmentResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 var File_equipment_v1_list_equipment_response_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_list_equipment_response_proto_rawDesc = "" +
 	"\n" +
-	"*equipment/v1/list_equipment_response.proto\x12\fequipment.v1\x1a$equipment/v1/equipment_summary.proto\"M\n" +
+	"*equipment/v1/list_equipment_response.proto\x12\fequipment.v1\x1a$equipment/v1/equipment_summary.proto\"u\n" +
 	"\x15ListEquipmentResponse\x124\n" +
-	"\x05items\x18\x01 \x03(\v2\x1e.equipment.v1.EquipmentSummaryR\x05itemsBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x1e.equipment.v1.EquipmentSummaryR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var (
 	file_equipment_v1_list_equipment_response_proto_rawDescOnce sync.Once
