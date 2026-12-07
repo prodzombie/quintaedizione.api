@@ -8,6 +8,8 @@ import "classes/v1/get_subclass_request.proto";
 import "classes/v1/get_subclass_response.proto";
 import "classes/v1/list_classes_request.proto";
 import "classes/v1/list_classes_response.proto";
+import "classes/v1/list_subclasses_request.proto";
+import "classes/v1/list_subclasses_response.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
 
@@ -16,4 +18,5 @@ service ClassesService {
 
   rpc GetSubclass(GetSubclassRequest) returns (GetSubclassResponse);
   rpc ListClasses(ListClassesRequest) returns (ListClassesResponse);
+  rpc ListSubclasses(ListSubclassesRequest) returns (ListSubclassesResponse);
 }

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package classes.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
+
+message ListSubclassesRequest {
+  string class_slug = 1;
+}

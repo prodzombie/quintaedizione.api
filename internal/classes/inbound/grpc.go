@@ -14,6 +14,7 @@ import (
 )
 
 type classGetter interface {
+	ListSubclasses(context.Context, string, shared.ListFilter) ([]classes.Subclass, int, error)
 	ListClasses(context.Context, classes.ClassesListFilter) ([]classes.Class, bool, error)
 	GetSubclass(context.Context, string, string) (*classes.Subclass, error)
 	GetClass(ctx context.Context, id string) (*classes.Class, error)
@@ -77,6 +78,18 @@ func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClasse
 		return nil, err
 	}
 	response := &classesv1.ListClassesResponse{}
+	for _, record := range records {
+		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
+}
+
+func (h *GRPCHandler) ListSubclasses(ctx context.Context, req *classesv1.ListSubclassesRequest) (*classesv1.ListSubclassesResponse, error) {
+	records, _, err := h.service.ListSubclasses(ctx, req.GetClassSlug(), shared.ListFilter{})
+	if err != nil {
+		return nil, err
+	}
+	response := &classesv1.ListSubclassesResponse{}
 	for _, record := range records {
 		response.Items = append(response.Items, &classesv1.Summary{Slug: record.Slug, Name: record.Name})
 	}
