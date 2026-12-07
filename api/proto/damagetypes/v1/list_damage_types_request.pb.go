@@ -24,6 +24,7 @@ const (
 type ListDamageTypesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,13 +66,22 @@ func (x *ListDamageTypesRequest) GetPageSize() int32 {
 	return 0
 }
 
+func (x *ListDamageTypesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_damagetypes_v1_list_damage_types_request_proto protoreflect.FileDescriptor
 
 const file_damagetypes_v1_list_damage_types_request_proto_rawDesc = "" +
 	"\n" +
-	".damagetypes/v1/list_damage_types_request.proto\x12\x0edamagetypes.v1\"5\n" +
+	".damagetypes/v1/list_damage_types_request.proto\x12\x0edamagetypes.v1\"T\n" +
 	"\x16ListDamageTypesRequest\x12\x1b\n" +
-	"\tpage_size\x18\x01 \x01(\x05R\bpageSizeBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1b\x06proto3"
 
 var (
 	file_damagetypes_v1_list_damage_types_request_proto_rawDescOnce sync.Once

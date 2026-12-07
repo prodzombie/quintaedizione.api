@@ -18,11 +18,11 @@ func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler 
 }
 
 func (h *GRPCHandler) ListDamageTypes(ctx context.Context, request *damagetypesv1.ListDamageTypesRequest) (*damagetypesv1.ListDamageTypesResponse, error) {
-	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "damagetypes", "")
 	}
-	response := &damagetypesv1.ListDamageTypesResponse{}
+	response := &damagetypesv1.ListDamageTypesResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &damagetypesv1.DamageTypeSummary{Slug: summary.Slug, Name: summary.Name})
 	}

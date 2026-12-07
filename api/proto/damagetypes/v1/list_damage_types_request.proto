@@ -6,4 +6,5 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagety
 
 message ListDamageTypesRequest {
   int32 page_size = 1;
+  string page_token = 2;
 }
