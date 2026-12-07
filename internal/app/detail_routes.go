@@ -8,6 +8,10 @@ import (
 
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 
+	"github.com/prodzombie/quintaedizione.api/internal/rules"
+	rulesin "github.com/prodzombie/quintaedizione.api/internal/rules/inbound"
+	rulesout "github.com/prodzombie/quintaedizione.api/internal/rules/outbound"
+
 	"github.com/prodzombie/quintaedizione.api/internal/monsters"
 	monstersin "github.com/prodzombie/quintaedizione.api/internal/monsters/inbound"
 	monstersout "github.com/prodzombie/quintaedizione.api/internal/monsters/outbound"
@@ -54,6 +58,10 @@ func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger
 		routes.Get("/", listSummaries(db.Collection(collection), edition, predicate))
 		r.Mount("/"+collection, routes)
 	}
+
+	rulesRepo := rulesout.NewMongoRepository(db, edition)
+	rulesHandler := rulesin.NewHandler(rules.NewService(rulesRepo))
+	mount("rules", rulesHandler.Routes(), rulesout.ListPredicate)
 
 	monstersRepo := monstersout.NewMongoRepository(db, edition)
 	monstersHandler := monstersin.NewHandler(monsters.NewService(monstersRepo, logger))

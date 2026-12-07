@@ -518,6 +518,18 @@ paths:
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
+  /rules:
+    parameters:
+      - name: parent
+        in: query
+        description: "Slug of the immediate parent rule."
+        schema: {type: string}
+    get:
+      operationId: listRules
+      summary: List rules
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /skills:
     parameters:
       - name: ability
@@ -582,6 +594,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /rules/{rule_slug}:
+    get:
+      operationId: getRule
+      summary: Get rules detail (5e)
+      security: [{ApiKey: []}]
+      parameters:
+        - name: rule_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RuleDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
 components:
   parameters:
     ClassSlug:
@@ -615,6 +647,15 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    RuleDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        children: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        description: {type: string}
+        name: {type: string}
+        parent: {$ref: "#/components/schemas/SRDReference"}
+        slug: {type: string}
     MonsterDetail:
       type: object
       required: [slug, name]
