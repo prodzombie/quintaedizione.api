@@ -20,7 +20,12 @@ func ReadError(err error, resource, slug string) error {
 		case http.StatusNotFound:
 			return status.Errorf(codes.NotFound, "%s %q not found", resource, slug)
 		case http.StatusBadRequest:
-			return status.Error(codes.InvalidArgument, appErr.Response.Errors[0].Detail)
+			for _, problem := range appErr.Response.Errors {
+				if problem.Detail != "" {
+					return status.Error(codes.InvalidArgument, problem.Detail)
+				}
+			}
+			return status.Error(codes.InvalidArgument, "invalid request")
 		}
 	}
 	return status.Errorf(codes.Internal, "could not read %s", resource)

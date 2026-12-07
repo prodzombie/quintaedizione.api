@@ -20,6 +20,7 @@ func TestReadError(t *testing.T) {
 		{context.DeadlineExceeded, codes.DeadlineExceeded},
 		{shared.NewNotFoundError("spell", "light"), codes.NotFound},
 		{shared.NewBadRequestError("invalid page token", nil), codes.InvalidArgument},
+		{&shared.AppError{HTTPStatus: 400}, codes.InvalidArgument},
 		{errors.New("private database error"), codes.Internal},
 	} {
 		result := status.Convert(ReadError(fmt.Errorf("reading: %w", tc.err), "spell", "light"))
