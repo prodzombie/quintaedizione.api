@@ -62,3 +62,13 @@ func TestListSubclassesReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestListSubclassesRequiresValidParent(t *testing.T) {
+	handler := NewGRPCHandler(classes.NewService(subclassListErrorRepo{}, nil))
+	for _, req := range []*pb.ListSubclassesRequest{nil, {ClassSlug: "bad.slug"}} {
+		_, err := handler.ListSubclasses(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("ListSubclasses(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}

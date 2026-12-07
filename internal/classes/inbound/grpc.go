@@ -99,6 +99,9 @@ func (h *GRPCHandler) ListClasses(ctx context.Context, req *classesv1.ListClasse
 }
 
 func (h *GRPCHandler) ListSubclasses(ctx context.Context, req *classesv1.ListSubclassesRequest) (*classesv1.ListSubclassesResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetClassSlug()); err != nil {
+		return nil, err
+	}
 	records, _, err := h.service.ListSubclasses(ctx, req.GetClassSlug(), shared.ListFilter{})
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "class", req.GetClassSlug())
