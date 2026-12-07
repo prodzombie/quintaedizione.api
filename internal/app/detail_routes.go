@@ -8,6 +8,10 @@ import (
 
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 
+	"github.com/prodzombie/quintaedizione.api/internal/damagetypes"
+	damagetypesin "github.com/prodzombie/quintaedizione.api/internal/damagetypes/inbound"
+	damagetypesout "github.com/prodzombie/quintaedizione.api/internal/damagetypes/outbound"
+
 	"github.com/prodzombie/quintaedizione.api/internal/conditions"
 	conditionsin "github.com/prodzombie/quintaedizione.api/internal/conditions/inbound"
 	conditionsout "github.com/prodzombie/quintaedizione.api/internal/conditions/outbound"
@@ -70,6 +74,10 @@ func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger
 		routes.Get("/", listSummaries(db.Collection(collection), edition, predicate))
 		r.Mount("/"+collection, routes)
 	}
+
+	damagetypesRepo := damagetypesout.NewMongoRepository(db, edition)
+	damagetypesHandler := damagetypesin.NewHandler(damagetypes.NewService(damagetypesRepo))
+	mount("damage-types", damagetypesHandler.Routes(), nil)
 
 	conditionsRepo := conditionsout.NewMongoRepository(db, edition)
 	conditionsHandler := conditionsin.NewHandler(conditions.NewService(conditionsRepo))
