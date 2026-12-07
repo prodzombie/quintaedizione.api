@@ -21,3 +21,18 @@ func TestE2E_GRPCAlignmentDetail(t *testing.T) {
 		t.Fatalf("GetAlignment returned %v", detail)
 	}
 }
+
+func TestE2E_GRPCListAlignments(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "alignments", "lawful-good", bson.M{"slug": "lawful-good", "name": "Lawful Good"})
+	api.insertDocument(t, "backgrounds", "unrelated", bson.M{"slug": "unrelated", "name": "Unrelated"})
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewAlignmentsServiceClient(conn).ListAlignments(ctx, &pb.ListAlignmentsRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "lawful-good" || items[0].GetName() != "Lawful Good" {
+		t.Fatalf("ListAlignments returned %v, want Lawful Good", items)
+	}
+}
