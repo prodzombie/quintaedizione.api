@@ -11,19 +11,19 @@ import (
 type GRPCHandler struct {
 	pb.UnimplementedMonstersServiceServer
 	service DetailService
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
 func (h *GRPCHandler) ListMonsters(ctx context.Context, req *pb.ListMonstersRequest) (*pb.ListMonstersResponse, error) {
-	items, err := h.list(ctx)
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "monsters", "")
 	}
-	response := &pb.ListMonstersResponse{}
+	response := &pb.ListMonstersResponse{NextPageToken: next}
 	for _, item := range items {
 		response.Items = append(response.Items, &pb.MonsterSummary{Slug: item.Slug, Name: item.Name})
 	}
