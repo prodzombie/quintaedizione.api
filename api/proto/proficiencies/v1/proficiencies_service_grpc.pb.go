@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ProficienciesService_GetProficiency_FullMethodName = "/proficiencies.v1.ProficienciesService/GetProficiency"
+	ProficienciesService_GetProficiency_FullMethodName    = "/proficiencies.v1.ProficienciesService/GetProficiency"
+	ProficienciesService_ListProficiencies_FullMethodName = "/proficiencies.v1.ProficienciesService/ListProficiencies"
 )
 
 // ProficienciesServiceClient is the client API for ProficienciesService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ProficienciesServiceClient interface {
 	GetProficiency(ctx context.Context, in *GetProficiencyRequest, opts ...grpc.CallOption) (*GetProficiencyResponse, error)
+	ListProficiencies(ctx context.Context, in *ListProficienciesRequest, opts ...grpc.CallOption) (*ListProficienciesResponse, error)
 }
 
 type proficienciesServiceClient struct {
@@ -47,11 +49,22 @@ func (c *proficienciesServiceClient) GetProficiency(ctx context.Context, in *Get
 	return out, nil
 }
 
+func (c *proficienciesServiceClient) ListProficiencies(ctx context.Context, in *ListProficienciesRequest, opts ...grpc.CallOption) (*ListProficienciesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListProficienciesResponse)
+	err := c.cc.Invoke(ctx, ProficienciesService_ListProficiencies_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProficienciesServiceServer is the server API for ProficienciesService service.
 // All implementations must embed UnimplementedProficienciesServiceServer
 // for forward compatibility.
 type ProficienciesServiceServer interface {
 	GetProficiency(context.Context, *GetProficiencyRequest) (*GetProficiencyResponse, error)
+	ListProficiencies(context.Context, *ListProficienciesRequest) (*ListProficienciesResponse, error)
 	mustEmbedUnimplementedProficienciesServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedProficienciesServiceServer struct{}
 
 func (UnimplementedProficienciesServiceServer) GetProficiency(context.Context, *GetProficiencyRequest) (*GetProficiencyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProficiency not implemented")
+}
+func (UnimplementedProficienciesServiceServer) ListProficiencies(context.Context, *ListProficienciesRequest) (*ListProficienciesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListProficiencies not implemented")
 }
 func (UnimplementedProficienciesServiceServer) mustEmbedUnimplementedProficienciesServiceServer() {}
 func (UnimplementedProficienciesServiceServer) testEmbeddedByValue()                              {}
@@ -104,6 +120,24 @@ func _ProficienciesService_GetProficiency_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProficienciesService_ListProficiencies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProficienciesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProficienciesServiceServer).ListProficiencies(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProficienciesService_ListProficiencies_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProficienciesServiceServer).ListProficiencies(ctx, req.(*ListProficienciesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ProficienciesService_ServiceDesc is the grpc.ServiceDesc for ProficienciesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var ProficienciesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetProficiency",
 			Handler:    _ProficienciesService_GetProficiency_Handler,
+		},
+		{
+			MethodName: "ListProficiencies",
+			Handler:    _ProficienciesService_ListProficiencies_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

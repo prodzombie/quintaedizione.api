@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficie
 
 service ProficienciesService {
   rpc GetProficiency(GetProficiencyRequest) returns (GetProficiencyResponse);
+  rpc ListProficiencies(ListProficienciesRequest) returns (ListProficienciesResponse);
+}
+
+message ListProficienciesRequest {}
+
+message ListProficienciesResponse {
+  repeated ProficiencySummary items = 1;
+}
+
+message ProficiencySummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetProficiencyRequest {
