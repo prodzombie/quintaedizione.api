@@ -83,7 +83,11 @@ func (r *MongoRepository) List(ctx context.Context, filter classes.ClassesListFi
 	}
 
 	query := platformmongo.ListQuery(r.edition, filter.ListFilter)
-	records, hasMore, err := platformmongo.FindPage[platformmongo.Envelope[mongoClassData]](ctx, r.classes, query, filter, nil)
+	if filter.SavingThrow != "" {
+		query = append(query, bson.E{Key: "data.saving_throws.slug", Value: filter.SavingThrow})
+	}
+	page := shared.CursorListFilter{ListFilter: filter.ListFilter, After: filter.After}
+	records, hasMore, err := platformmongo.FindPage[platformmongo.Envelope[mongoClassData]](ctx, r.classes, query, page, nil)
 	if err != nil {
 		return nil, false, fmt.Errorf("list classes from MongoDB: %w", err)
 	}

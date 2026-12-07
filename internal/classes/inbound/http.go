@@ -44,7 +44,12 @@ func (h *Handler) ListClasses(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	classes, hasMore, err := h.service.ListClasses(r.Context(), filter)
+	itemsFilter := classes.ClassesListFilter{
+		ListFilter:  filter.ListFilter,
+		After:       filter.After,
+		SavingThrow: r.URL.Query().Get("saving_throw"),
+	}
+	classes, hasMore, err := h.service.ListClasses(r.Context(), itemsFilter)
 	if err != nil {
 		shared.WriteError(w, err)
 		return

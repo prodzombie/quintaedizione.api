@@ -212,6 +212,7 @@ Keep the same filters when following a cursor.
 
 | Resource | Example |
 | --- | --- |
+| Classes | `/v1/classes?saving_throw=wis` |
 | Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
 
 A record with a missing field does not match that filter.
