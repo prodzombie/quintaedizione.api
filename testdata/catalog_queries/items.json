@@ -1,0 +1,4 @@
+[
+  {"edition":"5e","resource":"equipment","query":"category=martial-melee-weapons","slugs":["battleaxe","flail","glaive"],"more":true},
+  {"edition":"5.5e","resource":"equipment","query":"category=martial-melee-weapons","slugs":["battleaxe","flail","glaive"],"more":true}
+]

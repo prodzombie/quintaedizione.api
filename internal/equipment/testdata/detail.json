@@ -1,0 +1,685 @@
+[
+  {
+    "name": "5e_equipment_club",
+    "edition": "5e",
+    "path": "/v1/equipment/club",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "club",
+          "name": "Club",
+          "equipment_category": {
+            "slug": "weapon",
+            "name": "Weapon"
+          },
+          "equipment_categories": [
+            {
+              "slug": "weapon",
+              "name": "Weapon"
+            },
+            {
+              "slug": "simple-weapons",
+              "name": "Simple Weapons"
+            },
+            {
+              "slug": "melee-weapons",
+              "name": "Melee Weapons"
+            },
+            {
+              "slug": "simple-melee-weapons",
+              "name": "Simple Melee Weapons"
+            }
+          ],
+          "weapon_category": "Simple",
+          "weapon_range": "Melee",
+          "category_range": "Simple Melee",
+          "cost": {
+            "quantity": 1,
+            "unit": "sp"
+          },
+          "damage": {
+            "damage_dice": "1d4",
+            "damage_type": {
+              "slug": "bludgeoning",
+              "name": "Bludgeoning"
+            }
+          },
+          "range": {
+            "normal": 5
+          },
+          "weight": 2,
+          "properties": [
+            {
+              "slug": "light",
+              "name": "Light"
+            },
+            {
+              "slug": "monk",
+              "name": "Monk"
+            }
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "club",
+      "name": "Club",
+      "equipment_category": {
+        "slug": "weapon",
+        "name": "Weapon"
+      },
+      "equipment_categories": [
+        {
+          "slug": "weapon",
+          "name": "Weapon"
+        },
+        {
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
+        },
+        {
+          "slug": "melee-weapons",
+          "name": "Melee Weapons"
+        },
+        {
+          "slug": "simple-melee-weapons",
+          "name": "Simple Melee Weapons"
+        }
+      ],
+      "weapon_category": "Simple",
+      "weapon_range": "Melee",
+      "category_range": "Simple Melee",
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "slug": "bludgeoning",
+          "name": "Bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "slug": "light",
+          "name": "Light"
+        },
+        {
+          "slug": "monk",
+          "name": "Monk"
+        }
+      ]
+    }
+  },
+  {
+    "name": "equipment_unknown",
+    "edition": "5e",
+    "path": "/v1/equipment/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Equipment with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "equipment_invalid",
+    "edition": "5e",
+    "path": "/v1/equipment/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "equipment_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "equipment_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/equipment/club",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "club",
+          "name": "Club",
+          "equipment_category": {
+            "slug": "weapon",
+            "name": "Weapon"
+          },
+          "equipment_categories": [
+            {
+              "slug": "weapon",
+              "name": "Weapon"
+            },
+            {
+              "slug": "simple-weapons",
+              "name": "Simple Weapons"
+            },
+            {
+              "slug": "melee-weapons",
+              "name": "Melee Weapons"
+            },
+            {
+              "slug": "simple-melee-weapons",
+              "name": "Simple Melee Weapons"
+            }
+          ],
+          "weapon_category": "Simple",
+          "weapon_range": "Melee",
+          "category_range": "Simple Melee",
+          "cost": {
+            "quantity": 1,
+            "unit": "sp"
+          },
+          "damage": {
+            "damage_dice": "1d4",
+            "damage_type": {
+              "slug": "bludgeoning",
+              "name": "Bludgeoning"
+            }
+          },
+          "range": {
+            "normal": 5
+          },
+          "weight": 2,
+          "properties": [
+            {
+              "slug": "light",
+              "name": "Light"
+            },
+            {
+              "slug": "monk",
+              "name": "Monk"
+            }
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Equipment with id 'club' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5e_equipment_battleaxe",
+    "edition": "5e",
+    "path": "/v1/equipment/battleaxe",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "battleaxe",
+          "name": "Battleaxe",
+          "equipment_category": {
+            "slug": "weapon",
+            "name": "Weapon"
+          },
+          "equipment_categories": [
+            {
+              "slug": "weapon",
+              "name": "Weapon"
+            },
+            {
+              "slug": "martial-weapons",
+              "name": "Martial Weapons"
+            },
+            {
+              "slug": "melee-weapons",
+              "name": "Melee Weapons"
+            },
+            {
+              "slug": "martial-melee-weapons",
+              "name": "Martial Melee Weapons"
+            }
+          ],
+          "weapon_category": "Martial",
+          "weapon_range": "Melee",
+          "category_range": "Martial Melee",
+          "cost": {
+            "quantity": 10,
+            "unit": "gp"
+          },
+          "damage": {
+            "damage_dice": "1d8",
+            "damage_type": {
+              "slug": "slashing",
+              "name": "Slashing"
+            }
+          },
+          "range": {
+            "normal": 5
+          },
+          "weight": 4,
+          "properties": [
+            {
+              "slug": "versatile",
+              "name": "Versatile"
+            }
+          ],
+          "two_handed_damage": {
+            "damage_dice": "1d10",
+            "damage_type": {
+              "slug": "slashing",
+              "name": "Slashing"
+            }
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "battleaxe",
+      "name": "Battleaxe",
+      "equipment_category": {
+        "slug": "weapon",
+        "name": "Weapon"
+      },
+      "equipment_categories": [
+        {
+          "slug": "weapon",
+          "name": "Weapon"
+        },
+        {
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
+        },
+        {
+          "slug": "melee-weapons",
+          "name": "Melee Weapons"
+        },
+        {
+          "slug": "martial-melee-weapons",
+          "name": "Martial Melee Weapons"
+        }
+      ],
+      "weapon_category": "Martial",
+      "weapon_range": "Melee",
+      "category_range": "Martial Melee",
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "slug": "slashing",
+          "name": "Slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "properties": [
+        {
+          "slug": "versatile",
+          "name": "Versatile"
+        }
+      ],
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "slug": "slashing",
+          "name": "Slashing"
+        }
+      }
+    }
+  },
+  {
+    "name": "5e_equipment_backpack",
+    "edition": "5e",
+    "path": "/v1/equipment/backpack",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "backpack",
+          "name": "Backpack",
+          "equipment_category": {
+            "slug": "adventuring-gear",
+            "name": "Adventuring Gear"
+          },
+          "equipment_categories": [
+            {
+              "slug": "adventuring-gear",
+              "name": "Adventuring Gear"
+            },
+            {
+              "slug": "standard-gear",
+              "name": "Standard Gear"
+            }
+          ],
+          "gear_category": {
+            "slug": "standard-gear",
+            "name": "Standard Gear"
+          },
+          "cost": {
+            "quantity": 2,
+            "unit": "gp"
+          },
+          "weight": 5
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "backpack",
+      "name": "Backpack",
+      "equipment_category": {
+        "slug": "adventuring-gear",
+        "name": "Adventuring Gear"
+      },
+      "equipment_categories": [
+        {
+          "slug": "adventuring-gear",
+          "name": "Adventuring Gear"
+        },
+        {
+          "slug": "standard-gear",
+          "name": "Standard Gear"
+        }
+      ],
+      "gear_category": {
+        "slug": "standard-gear",
+        "name": "Standard Gear"
+      },
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "name": "5.5e_equipment_backpack",
+    "edition": "5.5e",
+    "path": "/v1/equipment/backpack",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "backpack",
+          "name": "Backpack",
+          "equipment_categories": [
+            {
+              "slug": "adventuring-gear",
+              "name": "Adventuring Gear"
+            }
+          ],
+          "cost": {
+            "quantity": 2,
+            "unit": "gp"
+          },
+          "description": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+          "weight": 5
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "backpack",
+      "name": "Backpack",
+      "equipment_categories": [
+        {
+          "slug": "adventuring-gear",
+          "name": "Adventuring Gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "description": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+      "weight": 5
+    }
+  },
+  {
+    "name": "5.5e_equipment_battleaxe",
+    "edition": "5.5e",
+    "path": "/v1/equipment/battleaxe",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "battleaxe",
+          "name": "Battleaxe",
+          "equipment_categories": [
+            {
+              "slug": "martial-melee-weapons",
+              "name": "Martial Melee Weapons"
+            },
+            {
+              "slug": "martial-weapons",
+              "name": "Martial Weapons"
+            },
+            {
+              "slug": "melee-weapons",
+              "name": "Melee Weapons"
+            },
+            {
+              "slug": "weapons",
+              "name": "Weapons"
+            }
+          ],
+          "cost": {
+            "quantity": 10,
+            "unit": "gp"
+          },
+          "damage": {
+            "damage_dice": "1d8",
+            "damage_type": {
+              "slug": "slashing",
+              "name": "Slashing"
+            }
+          },
+          "range": {
+            "normal": 5
+          },
+          "weight": 4,
+          "properties": [
+            {
+              "slug": "versatile",
+              "name": "Versatile"
+            }
+          ],
+          "mastery": {
+            "slug": "topple",
+            "name": "Topple"
+          },
+          "two_handed_damage": {
+            "damage_dice": "1d10",
+            "damage_type": {
+              "slug": "slashing",
+              "name": "Slashing"
+            }
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "battleaxe",
+      "name": "Battleaxe",
+      "equipment_categories": [
+        {
+          "slug": "martial-melee-weapons",
+          "name": "Martial Melee Weapons"
+        },
+        {
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
+        },
+        {
+          "slug": "melee-weapons",
+          "name": "Melee Weapons"
+        },
+        {
+          "slug": "weapons",
+          "name": "Weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "slug": "slashing",
+          "name": "Slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "properties": [
+        {
+          "slug": "versatile",
+          "name": "Versatile"
+        }
+      ],
+      "mastery": {
+        "slug": "topple",
+        "name": "Topple"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "slug": "slashing",
+          "name": "Slashing"
+        }
+      }
+    }
+  },
+  {
+    "name": "5.5e_equipment_club",
+    "edition": "5.5e",
+    "path": "/v1/equipment/club",
+    "seed": [
+      {
+        "collection": "equipment",
+        "data": {
+          "slug": "club",
+          "name": "Club",
+          "equipment_categories": [
+            {
+              "slug": "melee-weapons",
+              "name": "Melee Weapons"
+            },
+            {
+              "slug": "simple-melee-weapons",
+              "name": "Simple Melee Weapons"
+            },
+            {
+              "slug": "simple-weapons",
+              "name": "Simple Weapons"
+            },
+            {
+              "slug": "weapons",
+              "name": "Weapons"
+            }
+          ],
+          "cost": {
+            "quantity": 1,
+            "unit": "sp"
+          },
+          "damage": {
+            "damage_dice": "1d4",
+            "damage_type": {
+              "slug": "bludgeoning",
+              "name": "Bludgeoning"
+            }
+          },
+          "range": {
+            "normal": 5
+          },
+          "properties": [
+            {
+              "slug": "light",
+              "name": "Light"
+            }
+          ],
+          "mastery": {
+            "slug": "slow",
+            "name": "Slow"
+          },
+          "weight": 2
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "club",
+      "name": "Club",
+      "equipment_categories": [
+        {
+          "slug": "melee-weapons",
+          "name": "Melee Weapons"
+        },
+        {
+          "slug": "simple-melee-weapons",
+          "name": "Simple Melee Weapons"
+        },
+        {
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
+        },
+        {
+          "slug": "weapons",
+          "name": "Weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "slug": "bludgeoning",
+          "name": "Bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "properties": [
+        {
+          "slug": "light",
+          "name": "Light"
+        }
+      ],
+      "mastery": {
+        "slug": "slow",
+        "name": "Slow"
+      },
+      "weight": 2
+    }
+  }
+]

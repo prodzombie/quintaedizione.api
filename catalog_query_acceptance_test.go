@@ -55,7 +55,7 @@ func TestCatalogQueries(t *testing.T) {
 		})
 		routers[edition] = server.Router()
 	}
-	for _, packet := range []string{"character", "encounters"} {
+	for _, packet := range []string{"character", "items", "encounters"} {
 		t.Run(packet, func(t *testing.T) {
 			data, err := os.ReadFile(filepath.Join("testdata", "catalog_queries", packet+".json"))
 			if err != nil {
