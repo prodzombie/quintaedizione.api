@@ -12,6 +12,10 @@ import (
 	spellsin "github.com/prodzombie/quintaedizione.api/internal/spells/inbound"
 	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 
+	"github.com/prodzombie/quintaedizione.api/internal/feats"
+	featsin "github.com/prodzombie/quintaedizione.api/internal/feats/inbound"
+	featsout "github.com/prodzombie/quintaedizione.api/internal/feats/outbound"
+
 	"github.com/prodzombie/quintaedizione.api/internal/ancestry"
 	ancestryin "github.com/prodzombie/quintaedizione.api/internal/ancestry/inbound"
 	ancestryout "github.com/prodzombie/quintaedizione.api/internal/ancestry/outbound"
@@ -30,6 +34,10 @@ func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger
 	spellsRepo := spellsout.NewMongoRepository(db, edition)
 	spellsHandler := spellsin.NewHandler(spells.NewService(spellsRepo, logger))
 	mount("spells", spellsHandler.Routes(), spellsout.ListPredicate)
+
+	featsRepo := featsout.NewMongoRepository(db, edition)
+	featsHandler := featsin.NewHandler(feats.NewService(featsRepo))
+	mount("feats", featsHandler.Routes(), featsout.ListPredicate)
 
 	ancestryRepo := ancestryout.NewMongoRepository(db, edition)
 	ancestryHandler := ancestryin.NewHandler(ancestry.NewService(ancestryRepo, edition))
