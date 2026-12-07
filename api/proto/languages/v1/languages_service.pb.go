@@ -10,7 +10,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
-	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -21,344 +20,31 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListLanguagesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListLanguagesRequest) Reset() {
-	*x = ListLanguagesRequest{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListLanguagesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListLanguagesRequest) ProtoMessage() {}
-
-func (x *ListLanguagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListLanguagesRequest.ProtoReflect.Descriptor instead.
-func (*ListLanguagesRequest) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ListLanguagesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*LanguageSummary     `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListLanguagesResponse) Reset() {
-	*x = ListLanguagesResponse{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListLanguagesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListLanguagesResponse) ProtoMessage() {}
-
-func (x *ListLanguagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListLanguagesResponse.ProtoReflect.Descriptor instead.
-func (*ListLanguagesResponse) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListLanguagesResponse) GetItems() []*LanguageSummary {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-type LanguageSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LanguageSummary) Reset() {
-	*x = LanguageSummary{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LanguageSummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LanguageSummary) ProtoMessage() {}
-
-func (x *LanguageSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LanguageSummary.ProtoReflect.Descriptor instead.
-func (*LanguageSummary) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *LanguageSummary) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *LanguageSummary) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type GetLanguageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetLanguageRequest) Reset() {
-	*x = GetLanguageRequest{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetLanguageRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetLanguageRequest) ProtoMessage() {}
-
-func (x *GetLanguageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetLanguageRequest.ProtoReflect.Descriptor instead.
-func (*GetLanguageRequest) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetLanguageRequest) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-type GetLanguageResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Language      *Language              `protobuf:"bytes,1,opt,name=language,proto3" json:"language,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetLanguageResponse) Reset() {
-	*x = GetLanguageResponse{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetLanguageResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetLanguageResponse) ProtoMessage() {}
-
-func (x *GetLanguageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetLanguageResponse.ProtoReflect.Descriptor instead.
-func (*GetLanguageResponse) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetLanguageResponse) GetLanguage() *Language {
-	if x != nil {
-		return x.Language
-	}
-	return nil
-}
-
-type Language struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	IsRare        *bool                  `protobuf:"varint,3,opt,name=is_rare,json=isRare,proto3,oneof" json:"is_rare,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Language) Reset() {
-	*x = Language{}
-	mi := &file_languages_v1_languages_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Language) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Language) ProtoMessage() {}
-
-func (x *Language) ProtoReflect() protoreflect.Message {
-	mi := &file_languages_v1_languages_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Language.ProtoReflect.Descriptor instead.
-func (*Language) Descriptor() ([]byte, []int) {
-	return file_languages_v1_languages_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *Language) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *Language) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Language) GetIsRare() bool {
-	if x != nil && x.IsRare != nil {
-		return *x.IsRare
-	}
-	return false
-}
-
 var File_languages_v1_languages_service_proto protoreflect.FileDescriptor
 
 const file_languages_v1_languages_service_proto_rawDesc = "" +
 	"\n" +
-	"$languages/v1/languages_service.proto\x12\flanguages.v1\"\x16\n" +
-	"\x14ListLanguagesRequest\"L\n" +
-	"\x15ListLanguagesResponse\x123\n" +
-	"\x05items\x18\x01 \x03(\v2\x1d.languages.v1.LanguageSummaryR\x05items\"9\n" +
-	"\x0fLanguageSummary\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"(\n" +
-	"\x12GetLanguageRequest\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\"I\n" +
-	"\x13GetLanguageResponse\x122\n" +
-	"\blanguage\x18\x01 \x01(\v2\x16.languages.v1.LanguageR\blanguage\"\\\n" +
-	"\bLanguage\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
-	"\ais_rare\x18\x03 \x01(\bH\x00R\x06isRare\x88\x01\x01B\n" +
-	"\n" +
-	"\b_is_rare2\xc0\x01\n" +
+	"$languages/v1/languages_service.proto\x12\flanguages.v1\x1a'languages/v1/get_language_request.proto\x1a(languages/v1/get_language_response.proto\x1a)languages/v1/list_languages_request.proto\x1a*languages/v1/list_languages_response.proto2\xc0\x01\n" +
 	"\x10LanguagesService\x12R\n" +
 	"\vGetLanguage\x12 .languages.v1.GetLanguageRequest\x1a!.languages.v1.GetLanguageResponse\x12X\n" +
 	"\rListLanguages\x12\".languages.v1.ListLanguagesRequest\x1a#.languages.v1.ListLanguagesResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1b\x06proto3"
 
-var (
-	file_languages_v1_languages_service_proto_rawDescOnce sync.Once
-	file_languages_v1_languages_service_proto_rawDescData []byte
-)
-
-func file_languages_v1_languages_service_proto_rawDescGZIP() []byte {
-	file_languages_v1_languages_service_proto_rawDescOnce.Do(func() {
-		file_languages_v1_languages_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_languages_v1_languages_service_proto_rawDesc), len(file_languages_v1_languages_service_proto_rawDesc)))
-	})
-	return file_languages_v1_languages_service_proto_rawDescData
-}
-
-var file_languages_v1_languages_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_languages_v1_languages_service_proto_goTypes = []any{
-	(*ListLanguagesRequest)(nil),  // 0: languages.v1.ListLanguagesRequest
-	(*ListLanguagesResponse)(nil), // 1: languages.v1.ListLanguagesResponse
-	(*LanguageSummary)(nil),       // 2: languages.v1.LanguageSummary
-	(*GetLanguageRequest)(nil),    // 3: languages.v1.GetLanguageRequest
-	(*GetLanguageResponse)(nil),   // 4: languages.v1.GetLanguageResponse
-	(*Language)(nil),              // 5: languages.v1.Language
+	(*GetLanguageRequest)(nil),    // 0: languages.v1.GetLanguageRequest
+	(*ListLanguagesRequest)(nil),  // 1: languages.v1.ListLanguagesRequest
+	(*GetLanguageResponse)(nil),   // 2: languages.v1.GetLanguageResponse
+	(*ListLanguagesResponse)(nil), // 3: languages.v1.ListLanguagesResponse
 }
 var file_languages_v1_languages_service_proto_depIdxs = []int32{
-	2, // 0: languages.v1.ListLanguagesResponse.items:type_name -> languages.v1.LanguageSummary
-	5, // 1: languages.v1.GetLanguageResponse.language:type_name -> languages.v1.Language
-	3, // 2: languages.v1.LanguagesService.GetLanguage:input_type -> languages.v1.GetLanguageRequest
-	0, // 3: languages.v1.LanguagesService.ListLanguages:input_type -> languages.v1.ListLanguagesRequest
-	4, // 4: languages.v1.LanguagesService.GetLanguage:output_type -> languages.v1.GetLanguageResponse
-	1, // 5: languages.v1.LanguagesService.ListLanguages:output_type -> languages.v1.ListLanguagesResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: languages.v1.LanguagesService.GetLanguage:input_type -> languages.v1.GetLanguageRequest
+	1, // 1: languages.v1.LanguagesService.ListLanguages:input_type -> languages.v1.ListLanguagesRequest
+	2, // 2: languages.v1.LanguagesService.GetLanguage:output_type -> languages.v1.GetLanguageResponse
+	3, // 3: languages.v1.LanguagesService.ListLanguages:output_type -> languages.v1.ListLanguagesResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_languages_v1_languages_service_proto_init() }
@@ -366,20 +52,22 @@ func file_languages_v1_languages_service_proto_init() {
 	if File_languages_v1_languages_service_proto != nil {
 		return
 	}
-	file_languages_v1_languages_service_proto_msgTypes[5].OneofWrappers = []any{}
+	file_languages_v1_get_language_request_proto_init()
+	file_languages_v1_get_language_response_proto_init()
+	file_languages_v1_list_languages_request_proto_init()
+	file_languages_v1_list_languages_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_languages_v1_languages_service_proto_rawDesc), len(file_languages_v1_languages_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_languages_v1_languages_service_proto_goTypes,
 		DependencyIndexes: file_languages_v1_languages_service_proto_depIdxs,
-		MessageInfos:      file_languages_v1_languages_service_proto_msgTypes,
 	}.Build()
 	File_languages_v1_languages_service_proto = out.File
 	file_languages_v1_languages_service_proto_goTypes = nil

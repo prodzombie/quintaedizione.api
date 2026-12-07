@@ -2,34 +2,14 @@ syntax = "proto3";
 
 package damagetypes.v1;
 
+import "damagetypes/v1/get_damage_type_request.proto";
+import "damagetypes/v1/get_damage_type_response.proto";
+import "damagetypes/v1/list_damage_types_request.proto";
+import "damagetypes/v1/list_damage_types_response.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
 
 service DamageTypesService {
   rpc GetDamageType(GetDamageTypeRequest) returns (GetDamageTypeResponse);
   rpc ListDamageTypes(ListDamageTypesRequest) returns (ListDamageTypesResponse);
-}
-
-message ListDamageTypesRequest {}
-
-message ListDamageTypesResponse {
-  repeated DamageTypeSummary items = 1;
-}
-
-message DamageTypeSummary {
-  string slug = 1;
-  string name = 2;
-}
-
-message GetDamageTypeRequest {
-  string slug = 1;
-}
-
-message GetDamageTypeResponse {
-  DamageType damage_type = 1;
-}
-
-message DamageType {
-  string slug = 1;
-  string name = 2;
-  optional string description = 3;
 }

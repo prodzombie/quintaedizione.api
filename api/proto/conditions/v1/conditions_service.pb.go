@@ -10,7 +10,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
-	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -21,343 +20,31 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListConditionsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListConditionsRequest) Reset() {
-	*x = ListConditionsRequest{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListConditionsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListConditionsRequest) ProtoMessage() {}
-
-func (x *ListConditionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListConditionsRequest.ProtoReflect.Descriptor instead.
-func (*ListConditionsRequest) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ListConditionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*ConditionSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListConditionsResponse) Reset() {
-	*x = ListConditionsResponse{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListConditionsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListConditionsResponse) ProtoMessage() {}
-
-func (x *ListConditionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListConditionsResponse.ProtoReflect.Descriptor instead.
-func (*ListConditionsResponse) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListConditionsResponse) GetItems() []*ConditionSummary {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-type ConditionSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConditionSummary) Reset() {
-	*x = ConditionSummary{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConditionSummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConditionSummary) ProtoMessage() {}
-
-func (x *ConditionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConditionSummary.ProtoReflect.Descriptor instead.
-func (*ConditionSummary) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ConditionSummary) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *ConditionSummary) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type GetConditionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetConditionRequest) Reset() {
-	*x = GetConditionRequest{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetConditionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetConditionRequest) ProtoMessage() {}
-
-func (x *GetConditionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetConditionRequest.ProtoReflect.Descriptor instead.
-func (*GetConditionRequest) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetConditionRequest) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-type GetConditionResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Condition     *Condition             `protobuf:"bytes,1,opt,name=condition,proto3" json:"condition,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetConditionResponse) Reset() {
-	*x = GetConditionResponse{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetConditionResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetConditionResponse) ProtoMessage() {}
-
-func (x *GetConditionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetConditionResponse.ProtoReflect.Descriptor instead.
-func (*GetConditionResponse) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetConditionResponse) GetCondition() *Condition {
-	if x != nil {
-		return x.Condition
-	}
-	return nil
-}
-
-type Condition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Condition) Reset() {
-	*x = Condition{}
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Condition) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Condition) ProtoMessage() {}
-
-func (x *Condition) ProtoReflect() protoreflect.Message {
-	mi := &file_conditions_v1_conditions_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Condition.ProtoReflect.Descriptor instead.
-func (*Condition) Descriptor() ([]byte, []int) {
-	return file_conditions_v1_conditions_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *Condition) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *Condition) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Condition) GetDescription() string {
-	if x != nil && x.Description != nil {
-		return *x.Description
-	}
-	return ""
-}
-
 var File_conditions_v1_conditions_service_proto protoreflect.FileDescriptor
 
 const file_conditions_v1_conditions_service_proto_rawDesc = "" +
 	"\n" +
-	"&conditions/v1/conditions_service.proto\x12\rconditions.v1\"\x17\n" +
-	"\x15ListConditionsRequest\"O\n" +
-	"\x16ListConditionsResponse\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x1f.conditions.v1.ConditionSummaryR\x05items\":\n" +
-	"\x10ConditionSummary\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\")\n" +
-	"\x13GetConditionRequest\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\"N\n" +
-	"\x14GetConditionResponse\x126\n" +
-	"\tcondition\x18\x01 \x01(\v2\x18.conditions.v1.ConditionR\tcondition\"j\n" +
-	"\tCondition\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
-	"\f_description2\xcb\x01\n" +
+	"&conditions/v1/conditions_service.proto\x12\rconditions.v1\x1a)conditions/v1/get_condition_request.proto\x1a*conditions/v1/get_condition_response.proto\x1a+conditions/v1/list_conditions_request.proto\x1a,conditions/v1/list_conditions_response.proto2\xcb\x01\n" +
 	"\x11ConditionsService\x12W\n" +
 	"\fGetCondition\x12\".conditions.v1.GetConditionRequest\x1a#.conditions.v1.GetConditionResponse\x12]\n" +
 	"\x0eListConditions\x12$.conditions.v1.ListConditionsRequest\x1a%.conditions.v1.ListConditionsResponseBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1b\x06proto3"
 
-var (
-	file_conditions_v1_conditions_service_proto_rawDescOnce sync.Once
-	file_conditions_v1_conditions_service_proto_rawDescData []byte
-)
-
-func file_conditions_v1_conditions_service_proto_rawDescGZIP() []byte {
-	file_conditions_v1_conditions_service_proto_rawDescOnce.Do(func() {
-		file_conditions_v1_conditions_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_conditions_v1_conditions_service_proto_rawDesc), len(file_conditions_v1_conditions_service_proto_rawDesc)))
-	})
-	return file_conditions_v1_conditions_service_proto_rawDescData
-}
-
-var file_conditions_v1_conditions_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_conditions_v1_conditions_service_proto_goTypes = []any{
-	(*ListConditionsRequest)(nil),  // 0: conditions.v1.ListConditionsRequest
-	(*ListConditionsResponse)(nil), // 1: conditions.v1.ListConditionsResponse
-	(*ConditionSummary)(nil),       // 2: conditions.v1.ConditionSummary
-	(*GetConditionRequest)(nil),    // 3: conditions.v1.GetConditionRequest
-	(*GetConditionResponse)(nil),   // 4: conditions.v1.GetConditionResponse
-	(*Condition)(nil),              // 5: conditions.v1.Condition
+	(*GetConditionRequest)(nil),    // 0: conditions.v1.GetConditionRequest
+	(*ListConditionsRequest)(nil),  // 1: conditions.v1.ListConditionsRequest
+	(*GetConditionResponse)(nil),   // 2: conditions.v1.GetConditionResponse
+	(*ListConditionsResponse)(nil), // 3: conditions.v1.ListConditionsResponse
 }
 var file_conditions_v1_conditions_service_proto_depIdxs = []int32{
-	2, // 0: conditions.v1.ListConditionsResponse.items:type_name -> conditions.v1.ConditionSummary
-	5, // 1: conditions.v1.GetConditionResponse.condition:type_name -> conditions.v1.Condition
-	3, // 2: conditions.v1.ConditionsService.GetCondition:input_type -> conditions.v1.GetConditionRequest
-	0, // 3: conditions.v1.ConditionsService.ListConditions:input_type -> conditions.v1.ListConditionsRequest
-	4, // 4: conditions.v1.ConditionsService.GetCondition:output_type -> conditions.v1.GetConditionResponse
-	1, // 5: conditions.v1.ConditionsService.ListConditions:output_type -> conditions.v1.ListConditionsResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: conditions.v1.ConditionsService.GetCondition:input_type -> conditions.v1.GetConditionRequest
+	1, // 1: conditions.v1.ConditionsService.ListConditions:input_type -> conditions.v1.ListConditionsRequest
+	2, // 2: conditions.v1.ConditionsService.GetCondition:output_type -> conditions.v1.GetConditionResponse
+	3, // 3: conditions.v1.ConditionsService.ListConditions:output_type -> conditions.v1.ListConditionsResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_conditions_v1_conditions_service_proto_init() }
@@ -365,20 +52,22 @@ func file_conditions_v1_conditions_service_proto_init() {
 	if File_conditions_v1_conditions_service_proto != nil {
 		return
 	}
-	file_conditions_v1_conditions_service_proto_msgTypes[5].OneofWrappers = []any{}
+	file_conditions_v1_get_condition_request_proto_init()
+	file_conditions_v1_get_condition_response_proto_init()
+	file_conditions_v1_list_conditions_request_proto_init()
+	file_conditions_v1_list_conditions_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_conditions_v1_conditions_service_proto_rawDesc), len(file_conditions_v1_conditions_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_conditions_v1_conditions_service_proto_goTypes,
 		DependencyIndexes: file_conditions_v1_conditions_service_proto_depIdxs,
-		MessageInfos:      file_conditions_v1_conditions_service_proto_msgTypes,
 	}.Build()
 	File_conditions_v1_conditions_service_proto = out.File
 	file_conditions_v1_conditions_service_proto_goTypes = nil

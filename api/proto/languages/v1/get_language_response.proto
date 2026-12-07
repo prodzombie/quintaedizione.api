@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package languages.v1;
+
+import "languages/v1/language.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1";
+
+message GetLanguageResponse {
+  Language language = 1;
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package equipment.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
+
+message Equipment {
+  string slug = 1;
+  string name = 2;
+  string cost_unit = 3;
+}

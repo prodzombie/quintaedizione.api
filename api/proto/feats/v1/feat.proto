@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package feats.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
+
+message Feat {
+  string slug = 1;
+  string name = 2;
+  optional string type = 3;
+}

@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package damagetypes.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
+
+message ListDamageTypesRequest {}

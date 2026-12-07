@@ -2,34 +2,14 @@ syntax = "proto3";
 
 package conditions.v1;
 
+import "conditions/v1/get_condition_request.proto";
+import "conditions/v1/get_condition_response.proto";
+import "conditions/v1/list_conditions_request.proto";
+import "conditions/v1/list_conditions_response.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1";
 
 service ConditionsService {
   rpc GetCondition(GetConditionRequest) returns (GetConditionResponse);
   rpc ListConditions(ListConditionsRequest) returns (ListConditionsResponse);
-}
-
-message ListConditionsRequest {}
-
-message ListConditionsResponse {
-  repeated ConditionSummary items = 1;
-}
-
-message ConditionSummary {
-  string slug = 1;
-  string name = 2;
-}
-
-message GetConditionRequest {
-  string slug = 1;
-}
-
-message GetConditionResponse {
-  Condition condition = 1;
-}
-
-message Condition {
-  string slug = 1;
-  string name = 2;
-  optional string description = 3;
 }

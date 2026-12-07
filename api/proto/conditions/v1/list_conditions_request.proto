@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package conditions.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1;conditionsv1";
+
+message ListConditionsRequest {}

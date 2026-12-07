@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package languages.v1;
+
+import "languages/v1/language_summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1";
+
+message ListLanguagesResponse {
+  repeated LanguageSummary items = 1;
+}
