@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package ancestry.v1;
+
+import "ancestry/v1/get_species_request.proto";
+import "ancestry/v1/get_species_response.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
+
+service AncestryService {
+  rpc GetSpecies(GetSpeciesRequest) returns (GetSpeciesResponse);
+}
