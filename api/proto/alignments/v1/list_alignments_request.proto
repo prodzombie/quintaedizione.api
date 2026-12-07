@@ -4,4 +4,7 @@ package alignments.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1";
 
-message ListAlignmentsRequest {}
+message ListAlignmentsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
