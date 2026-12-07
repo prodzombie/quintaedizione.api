@@ -6,6 +6,18 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/magicite
 
 service MagicItemsService {
   rpc GetMagicItem(GetMagicItemRequest) returns (GetMagicItemResponse);
+  rpc ListMagicItems(ListMagicItemsRequest) returns (ListMagicItemsResponse);
+}
+
+message ListMagicItemsRequest {}
+
+message ListMagicItemsResponse {
+  repeated MagicItemSummary items = 1;
+}
+
+message MagicItemSummary {
+  string slug = 1;
+  string name = 2;
 }
 
 message GetMagicItemRequest {

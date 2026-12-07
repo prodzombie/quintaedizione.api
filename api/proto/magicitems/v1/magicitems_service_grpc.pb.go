@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MagicItemsService_GetMagicItem_FullMethodName = "/magicitems.v1.MagicItemsService/GetMagicItem"
+	MagicItemsService_GetMagicItem_FullMethodName   = "/magicitems.v1.MagicItemsService/GetMagicItem"
+	MagicItemsService_ListMagicItems_FullMethodName = "/magicitems.v1.MagicItemsService/ListMagicItems"
 )
 
 // MagicItemsServiceClient is the client API for MagicItemsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MagicItemsServiceClient interface {
 	GetMagicItem(ctx context.Context, in *GetMagicItemRequest, opts ...grpc.CallOption) (*GetMagicItemResponse, error)
+	ListMagicItems(ctx context.Context, in *ListMagicItemsRequest, opts ...grpc.CallOption) (*ListMagicItemsResponse, error)
 }
 
 type magicItemsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *magicItemsServiceClient) GetMagicItem(ctx context.Context, in *GetMagic
 	return out, nil
 }
 
+func (c *magicItemsServiceClient) ListMagicItems(ctx context.Context, in *ListMagicItemsRequest, opts ...grpc.CallOption) (*ListMagicItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMagicItemsResponse)
+	err := c.cc.Invoke(ctx, MagicItemsService_ListMagicItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MagicItemsServiceServer is the server API for MagicItemsService service.
 // All implementations must embed UnimplementedMagicItemsServiceServer
 // for forward compatibility.
 type MagicItemsServiceServer interface {
 	GetMagicItem(context.Context, *GetMagicItemRequest) (*GetMagicItemResponse, error)
+	ListMagicItems(context.Context, *ListMagicItemsRequest) (*ListMagicItemsResponse, error)
 	mustEmbedUnimplementedMagicItemsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedMagicItemsServiceServer struct{}
 
 func (UnimplementedMagicItemsServiceServer) GetMagicItem(context.Context, *GetMagicItemRequest) (*GetMagicItemResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMagicItem not implemented")
+}
+func (UnimplementedMagicItemsServiceServer) ListMagicItems(context.Context, *ListMagicItemsRequest) (*ListMagicItemsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListMagicItems not implemented")
 }
 func (UnimplementedMagicItemsServiceServer) mustEmbedUnimplementedMagicItemsServiceServer() {}
 func (UnimplementedMagicItemsServiceServer) testEmbeddedByValue()                           {}
@@ -104,6 +120,24 @@ func _MagicItemsService_GetMagicItem_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MagicItemsService_ListMagicItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMagicItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MagicItemsServiceServer).ListMagicItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MagicItemsService_ListMagicItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MagicItemsServiceServer).ListMagicItems(ctx, req.(*ListMagicItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MagicItemsService_ServiceDesc is the grpc.ServiceDesc for MagicItemsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var MagicItemsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMagicItem",
 			Handler:    _MagicItemsService_GetMagicItem_Handler,
+		},
+		{
+			MethodName: "ListMagicItems",
+			Handler:    _MagicItemsService_ListMagicItems_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

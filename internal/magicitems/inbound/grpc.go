@@ -4,11 +4,29 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	pb.UnimplementedMagicItemsServiceServer
 	service DetailService
+	list    func(context.Context) ([]platformmongo.Summary, error)
+}
+
+func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, list: list}
+}
+
+func (h *GRPCHandler) ListMagicItems(ctx context.Context, req *pb.ListMagicItemsRequest) (*pb.ListMagicItemsResponse, error) {
+	items, err := h.list(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListMagicItemsResponse{}
+	for _, item := range items {
+		response.Items = append(response.Items, &pb.MagicItemSummary{Slug: item.Slug, Name: item.Name})
+	}
+	return response, nil
 }
 
 func (h *GRPCHandler) GetMagicItem(ctx context.Context, req *pb.GetMagicItemRequest) (*pb.GetMagicItemResponse, error) {
