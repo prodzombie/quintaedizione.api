@@ -5,25 +5,24 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	pb.UnimplementedRulesServiceServer
 	service Service
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
 func (h *GRPCHandler) ListRules(ctx context.Context, req *pb.ListRulesRequest) (*pb.ListRulesResponse, error) {
-	items, err := h.list(ctx)
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "rules", "")
 	}
-	response := &pb.ListRulesResponse{}
+	response := &pb.ListRulesResponse{NextPageToken: next}
 	for _, item := range items {
 		response.Items = append(response.Items, &pb.RuleSummary{Slug: item.Slug, Name: item.Name})
 	}
