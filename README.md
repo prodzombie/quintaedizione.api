@@ -259,14 +259,21 @@ order. The final page omits `next_cursor`. Subclass list responses contain
 
 ### gRPC
 
-The `classes.v1.ClassesService` contract exposes `GetClass`. The response
-contains the generated `Class` message. The standard health check service is
-available on the same listener.
+Each catalog resource has a detail RPC and a list RPC in its slice's
+versioned [protobuf package](api/proto). Detail requests take a slug.
+Top-level list requests are empty and return all matching slug and name
+summaries for the configured edition in `items`. For subclasses, pass
+`class_slug` to both methods and the subclass `slug` to `GetSubclass`.
+The standard health check service is available on the same listener.
 
 ```bash
 buf curl --schema . --protocol grpc \
   --data '{"slug":"barbarian"}' \
   http://127.0.0.1:50051/classes.v1.ClassesService/GetClass
+
+buf curl --schema . --protocol grpc \
+  --data '{}' \
+  http://127.0.0.1:50051/spells.v1.SpellsService/ListSpells
 ```
 
 If `API_KEY` is configured, add `-H "x-api-key: $API_KEY"` to the call. The
