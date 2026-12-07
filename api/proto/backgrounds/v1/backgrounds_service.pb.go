@@ -24,19 +24,24 @@ var File_backgrounds_v1_backgrounds_service_proto protoreflect.FileDescriptor
 
 const file_backgrounds_v1_backgrounds_service_proto_rawDesc = "" +
 	"\n" +
-	"(backgrounds/v1/backgrounds_service.proto\x12\x0ebackgrounds.v1\x1a+backgrounds/v1/get_background_request.proto\x1a,backgrounds/v1/get_background_response.proto2r\n" +
+	"(backgrounds/v1/backgrounds_service.proto\x12\x0ebackgrounds.v1\x1a+backgrounds/v1/get_background_request.proto\x1a,backgrounds/v1/get_background_response.proto\x1a-backgrounds/v1/list_backgrounds_request.proto\x1a.backgrounds/v1/list_backgrounds_response.proto2\xd6\x01\n" +
 	"\x12BackgroundsService\x12\\\n" +
-	"\rGetBackground\x12$.backgrounds.v1.GetBackgroundRequest\x1a%.backgrounds.v1.GetBackgroundResponseBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
+	"\rGetBackground\x12$.backgrounds.v1.GetBackgroundRequest\x1a%.backgrounds.v1.GetBackgroundResponse\x12b\n" +
+	"\x0fListBackgrounds\x12&.backgrounds.v1.ListBackgroundsRequest\x1a'.backgrounds.v1.ListBackgroundsResponseBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
 
 var file_backgrounds_v1_backgrounds_service_proto_goTypes = []any{
-	(*GetBackgroundRequest)(nil),  // 0: backgrounds.v1.GetBackgroundRequest
-	(*GetBackgroundResponse)(nil), // 1: backgrounds.v1.GetBackgroundResponse
+	(*GetBackgroundRequest)(nil),    // 0: backgrounds.v1.GetBackgroundRequest
+	(*ListBackgroundsRequest)(nil),  // 1: backgrounds.v1.ListBackgroundsRequest
+	(*GetBackgroundResponse)(nil),   // 2: backgrounds.v1.GetBackgroundResponse
+	(*ListBackgroundsResponse)(nil), // 3: backgrounds.v1.ListBackgroundsResponse
 }
 var file_backgrounds_v1_backgrounds_service_proto_depIdxs = []int32{
 	0, // 0: backgrounds.v1.BackgroundsService.GetBackground:input_type -> backgrounds.v1.GetBackgroundRequest
-	1, // 1: backgrounds.v1.BackgroundsService.GetBackground:output_type -> backgrounds.v1.GetBackgroundResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: backgrounds.v1.BackgroundsService.ListBackgrounds:input_type -> backgrounds.v1.ListBackgroundsRequest
+	2, // 2: backgrounds.v1.BackgroundsService.GetBackground:output_type -> backgrounds.v1.GetBackgroundResponse
+	3, // 3: backgrounds.v1.BackgroundsService.ListBackgrounds:output_type -> backgrounds.v1.ListBackgroundsResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -49,6 +54,8 @@ func file_backgrounds_v1_backgrounds_service_proto_init() {
 	}
 	file_backgrounds_v1_get_background_request_proto_init()
 	file_backgrounds_v1_get_background_response_proto_init()
+	file_backgrounds_v1_list_backgrounds_request_proto_init()
+	file_backgrounds_v1_list_backgrounds_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -4,9 +4,11 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/backgrounds"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
+	listBackgrounds func(context.Context) ([]platformmongo.Summary, error)
 	pb.UnimplementedBackgroundsServiceServer
 	service *backgrounds.Service
 }
@@ -21,4 +23,20 @@ func (h *GRPCHandler) GetBackground(ctx context.Context, req *pb.GetBackgroundRe
 		detail.Feat = &pb.FeatReference{Slug: ref.Slug, Name: ref.Name}
 	}
 	return &pb.GetBackgroundResponse{Background: detail}, nil
+}
+
+func NewGRPCHandler(service *backgrounds.Service, listBackgrounds func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, listBackgrounds: listBackgrounds}
+}
+
+func (h *GRPCHandler) ListBackgrounds(ctx context.Context, req *pb.ListBackgroundsRequest) (*pb.ListBackgroundsResponse, error) {
+	records, err := h.listBackgrounds(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListBackgroundsResponse{}
+	for _, record := range records {
+		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
 }

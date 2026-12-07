@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BackgroundsService_GetBackground_FullMethodName = "/backgrounds.v1.BackgroundsService/GetBackground"
+	BackgroundsService_GetBackground_FullMethodName   = "/backgrounds.v1.BackgroundsService/GetBackground"
+	BackgroundsService_ListBackgrounds_FullMethodName = "/backgrounds.v1.BackgroundsService/ListBackgrounds"
 )
 
 // BackgroundsServiceClient is the client API for BackgroundsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BackgroundsServiceClient interface {
 	GetBackground(ctx context.Context, in *GetBackgroundRequest, opts ...grpc.CallOption) (*GetBackgroundResponse, error)
+	ListBackgrounds(ctx context.Context, in *ListBackgroundsRequest, opts ...grpc.CallOption) (*ListBackgroundsResponse, error)
 }
 
 type backgroundsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *backgroundsServiceClient) GetBackground(ctx context.Context, in *GetBac
 	return out, nil
 }
 
+func (c *backgroundsServiceClient) ListBackgrounds(ctx context.Context, in *ListBackgroundsRequest, opts ...grpc.CallOption) (*ListBackgroundsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBackgroundsResponse)
+	err := c.cc.Invoke(ctx, BackgroundsService_ListBackgrounds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BackgroundsServiceServer is the server API for BackgroundsService service.
 // All implementations must embed UnimplementedBackgroundsServiceServer
 // for forward compatibility.
 type BackgroundsServiceServer interface {
 	GetBackground(context.Context, *GetBackgroundRequest) (*GetBackgroundResponse, error)
+	ListBackgrounds(context.Context, *ListBackgroundsRequest) (*ListBackgroundsResponse, error)
 	mustEmbedUnimplementedBackgroundsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedBackgroundsServiceServer struct{}
 
 func (UnimplementedBackgroundsServiceServer) GetBackground(context.Context, *GetBackgroundRequest) (*GetBackgroundResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBackground not implemented")
+}
+func (UnimplementedBackgroundsServiceServer) ListBackgrounds(context.Context, *ListBackgroundsRequest) (*ListBackgroundsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListBackgrounds not implemented")
 }
 func (UnimplementedBackgroundsServiceServer) mustEmbedUnimplementedBackgroundsServiceServer() {}
 func (UnimplementedBackgroundsServiceServer) testEmbeddedByValue()                            {}
@@ -104,6 +120,24 @@ func _BackgroundsService_GetBackground_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BackgroundsService_ListBackgrounds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBackgroundsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BackgroundsServiceServer).ListBackgrounds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BackgroundsService_ListBackgrounds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BackgroundsServiceServer).ListBackgrounds(ctx, req.(*ListBackgroundsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BackgroundsService_ServiceDesc is the grpc.ServiceDesc for BackgroundsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var BackgroundsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetBackground",
 			Handler:    _BackgroundsService_GetBackground_Handler,
+		},
+		{
+			MethodName: "ListBackgrounds",
+			Handler:    _BackgroundsService_ListBackgrounds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
