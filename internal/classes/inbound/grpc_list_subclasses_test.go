@@ -2,9 +2,12 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/classes"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -34,5 +37,28 @@ func TestListSubclassesScope(t *testing.T) {
 	items := response.GetItems()
 	if len(items) != 1 || items[0].GetSlug() != "berserker" || items[0].GetName() != "Berserker" {
 		t.Fatalf("ListSubclasses returned %v", items)
+	}
+}
+
+type subclassListErrorRepo struct {
+	classes.Repository
+	err error
+}
+
+func (r subclassListErrorRepo) GetByID(context.Context, string) (*classes.Class, error) {
+	return nil, r.err
+}
+func TestListSubclassesReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal}, {nil, codes.NotFound},
+	} {
+		handler := NewGRPCHandler(classes.NewService(subclassListErrorRepo{err: tt.err}, nil))
+		_, err := handler.ListSubclasses(t.Context(), &pb.ListSubclassesRequest{ClassSlug: "barbarian"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
