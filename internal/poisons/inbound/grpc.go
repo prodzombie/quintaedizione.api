@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetPoison(ctx context.Context, req *pb.GetPoisonRequest) (
 	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "poison", req.GetSlug())
 	}
 
 	return &pb.GetPoisonResponse{Poison: &pb.Poison{Slug: record.Slug, Name: record.Name, Type: record.Type}}, nil
