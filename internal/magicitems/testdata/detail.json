@@ -1,0 +1,319 @@
+[
+  {
+    "name": "5e_magic-items_adamantine-armor",
+    "edition": "5e",
+    "path": "/v1/magic-items/adamantine-armor",
+    "seed": [
+      {
+        "collection": "magic-items",
+        "data": {
+          "slug": "adamantine-armor",
+          "name": "Adamantine Armor",
+          "equipment_category": {
+            "slug": "armor",
+            "name": "Armor"
+          },
+          "rarity": {
+            "name": "Uncommon"
+          },
+          "variants": [],
+          "variant": false,
+          "desc": [
+            "Armor (medium or heavy, but not hide), uncommon",
+            "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any critical hit against you becomes a normal hit."
+          ],
+          "image": "/api/images/magic-items/adamantine-armor.png"
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "adamantine-armor",
+      "name": "Adamantine Armor",
+      "equipment_category": {
+        "slug": "armor",
+        "name": "Armor"
+      },
+      "rarity": {
+        "name": "Uncommon"
+      },
+      "variants": [],
+      "variant": false,
+      "description": [
+        "Armor (medium or heavy, but not hide), uncommon",
+        "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any critical hit against you becomes a normal hit."
+      ],
+      "image": "/api/images/magic-items/adamantine-armor.png"
+    }
+  },
+  {
+    "name": "magic-items_unknown",
+    "edition": "5e",
+    "path": "/v1/magic-items/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Magic item with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "magic-items_invalid",
+    "edition": "5e",
+    "path": "/v1/magic-items/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "magic_item_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "magic-items_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/magic-items/adamantine-armor",
+    "seed": [
+      {
+        "collection": "magic-items",
+        "data": {
+          "slug": "adamantine-armor",
+          "name": "Adamantine Armor",
+          "equipment_category": {
+            "slug": "armor",
+            "name": "Armor"
+          },
+          "rarity": {
+            "name": "Uncommon"
+          },
+          "variants": [],
+          "variant": false,
+          "desc": [
+            "Armor (medium or heavy, but not hide), uncommon",
+            "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any critical hit against you becomes a normal hit."
+          ],
+          "image": "/api/images/magic-items/adamantine-armor.png"
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Magic item with id 'adamantine-armor' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5e_magic-items_ammunition",
+    "edition": "5e",
+    "path": "/v1/magic-items/ammunition",
+    "seed": [
+      {
+        "collection": "magic-items",
+        "data": {
+          "slug": "ammunition",
+          "name": "Ammunition, +1, +2, or +3",
+          "equipment_category": {
+            "slug": "ammunition",
+            "name": "Ammunition"
+          },
+          "rarity": {
+            "name": "Varies"
+          },
+          "variants": [
+            {
+              "slug": "ammunition-1",
+              "name": "Ammunition, +1"
+            },
+            {
+              "slug": "ammunition-2",
+              "name": "Ammunition, +2"
+            },
+            {
+              "slug": "ammunition-3",
+              "name": "Ammunition, +3"
+            }
+          ],
+          "variant": false,
+          "desc": [
+            "Weapon (any ammunition), uncommon (+1), rare (+2), or very rare (+3)",
+            "You have a bonus to attack and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical."
+          ],
+          "image": "/api/images/magic-items/ammunition.png"
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "ammunition",
+      "name": "Ammunition, +1, +2, or +3",
+      "equipment_category": {
+        "slug": "ammunition",
+        "name": "Ammunition"
+      },
+      "rarity": {
+        "name": "Varies"
+      },
+      "variants": [
+        {
+          "slug": "ammunition-1",
+          "name": "Ammunition, +1"
+        },
+        {
+          "slug": "ammunition-2",
+          "name": "Ammunition, +2"
+        },
+        {
+          "slug": "ammunition-3",
+          "name": "Ammunition, +3"
+        }
+      ],
+      "variant": false,
+      "description": [
+        "Weapon (any ammunition), uncommon (+1), rare (+2), or very rare (+3)",
+        "You have a bonus to attack and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical."
+      ],
+      "image": "/api/images/magic-items/ammunition.png"
+    }
+  },
+  {
+    "name": "5.5e_magic-items_adamantine-armor",
+    "edition": "5.5e",
+    "path": "/v1/magic-items/adamantine-armor",
+    "seed": [
+      {
+        "collection": "magic-items",
+        "data": {
+          "slug": "adamantine-armor",
+          "image": "/api/images/magic-items/adamantine-armor.png",
+          "name": "Adamantine Armor",
+          "equipment_category": {
+            "slug": "armor",
+            "name": "Armor"
+          },
+          "variants": [],
+          "variant": false,
+          "attunement": false,
+          "rarity": {
+            "name": "Uncommon"
+          },
+          "desc": [
+            "Armor (Any Medium or Heavy, Except Hide Armor)",
+            "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any Critical Hit against you becomes a normal hit."
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "adamantine-armor",
+      "image": "/api/images/magic-items/adamantine-armor.png",
+      "name": "Adamantine Armor",
+      "equipment_category": {
+        "slug": "armor",
+        "name": "Armor"
+      },
+      "variants": [],
+      "variant": false,
+      "attunement": false,
+      "rarity": {
+        "name": "Uncommon"
+      },
+      "description": [
+        "Armor (Any Medium or Heavy, Except Hide Armor)",
+        "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any Critical Hit against you becomes a normal hit."
+      ]
+    }
+  },
+  {
+    "name": "5.5e_magic-items_ammunition",
+    "edition": "5.5e",
+    "path": "/v1/magic-items/ammunition",
+    "seed": [
+      {
+        "collection": "magic-items",
+        "data": {
+          "slug": "ammunition",
+          "image": "/api/images/magic-items/ammunition.png",
+          "name": "Ammunition",
+          "equipment_category": {
+            "slug": "weapons",
+            "name": "Weapons"
+          },
+          "variants": [
+            {
+              "slug": "ammunition-1",
+              "name": "Ammunition, +1"
+            },
+            {
+              "slug": "ammunition-2",
+              "name": "Ammunition, +2"
+            },
+            {
+              "slug": "ammunition-3",
+              "name": "Ammunition, +3"
+            }
+          ],
+          "variant": false,
+          "attunement": false,
+          "rarity": {
+            "name": "Uncommon (+1), Rare (+2), or Very Rare (+3)"
+          },
+          "desc": [
+            "Weapon (Any Ammunition)",
+            "You have a bonus to attack rolls and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical.",
+            "This ammunition is typically found or sold in quantities of ten or twenty pieces. Ten pieces of this ammunition are equivalent in value to a potion of the same rarity."
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "ammunition",
+      "image": "/api/images/magic-items/ammunition.png",
+      "name": "Ammunition",
+      "equipment_category": {
+        "slug": "weapons",
+        "name": "Weapons"
+      },
+      "variants": [
+        {
+          "slug": "ammunition-1",
+          "name": "Ammunition, +1"
+        },
+        {
+          "slug": "ammunition-2",
+          "name": "Ammunition, +2"
+        },
+        {
+          "slug": "ammunition-3",
+          "name": "Ammunition, +3"
+        }
+      ],
+      "variant": false,
+      "attunement": false,
+      "rarity": {
+        "name": "Uncommon (+1), Rare (+2), or Very Rare (+3)"
+      },
+      "description": [
+        "Weapon (Any Ammunition)",
+        "You have a bonus to attack rolls and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical.",
+        "This ammunition is typically found or sold in quantities of ten or twenty pieces. Ten pieces of this ammunition are equivalent in value to a potion of the same rarity."
+      ]
+    }
+  }
+]

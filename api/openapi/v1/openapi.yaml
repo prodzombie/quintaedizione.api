@@ -338,6 +338,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /magic-items/{magic_item_slug}:
+    get:
+      operationId: getMagicItem
+      summary: Get magic-items detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: magic_item_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/MagicItemDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -407,6 +427,18 @@ paths:
     get:
       operationId: listFeats
       summary: List feats
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /magic-items:
+    parameters:
+      - name: rarity
+        in: query
+        description: "Whole rarity label, matched case-insensitively."
+        schema: {type: string}
+    get:
+      operationId: listMagicItems
+      summary: List magic items
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -535,6 +567,20 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    MagicItemDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        attunement: {type: boolean}
+        description: {type: array, items: {type: string}}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        image: {type: string}
+        limited_to: {type: string}
+        name: {type: string}
+        rarity: {type: object}
+        slug: {type: string}
+        variant: {type: boolean}
+        variants: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     EquipmentDetail:
       type: object
       required: [slug, name]

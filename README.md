@@ -114,6 +114,7 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
+| GET | `/v1/magic-items/{magic_item_slug}` | Magic Item detail |
 | GET | `/v1/equipment/{equipment_slug}` | Equipment detail |
 | GET | `/v1/proficiencies/{proficiency_slug}` | Proficiency detail |
 | GET | `/v1/ability-scores/{ability_score_slug}` | Ability Score detail |
@@ -224,6 +225,7 @@ Keep the same filters when following a cursor.
 | Skills and proficiencies | `/v1/skills?ability=dex`, `/v1/proficiencies?class=wizard` |
 | Races and species | `/v1/races?size=Small`, `/v1/species?size=Small` (includes selectable sizes) |
 | Backgrounds and feats | `/v1/backgrounds?feat=magic-initiate`, `/v1/feats?type=origin` |
+| Equipment and magic items | `/v1/equipment?category=martial-melee-weapons`, `/v1/magic-items?rarity=rare` |
 | Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
 
 A record with a missing field does not match that filter.
