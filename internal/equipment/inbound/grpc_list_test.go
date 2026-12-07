@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"net/url"
 	"testing"
 
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
@@ -10,11 +11,11 @@ import (
 
 func TestListEquipmentReturnsSummaries(t *testing.T) {
 	ctx := t.Context()
-	read := func(c context.Context) ([]platformmongo.Summary, error) {
+	read := func(c context.Context, _ int32, _ string, _ url.Values) ([]platformmongo.Summary, string, error) {
 		if c != ctx {
 			t.Fatal("list lost the caller's context")
 		}
-		return []platformmongo.Summary{{Slug: "backpack", Name: "Backpack"}}, nil
+		return []platformmongo.Summary{{Slug: "backpack", Name: "Backpack"}}, "", nil
 	}
 	handler := NewGRPCHandler(nil, read)
 	response, err := handler.ListEquipment(ctx, &equipmentv1.ListEquipmentRequest{})
