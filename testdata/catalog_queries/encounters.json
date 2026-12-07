@@ -11,7 +11,18 @@
   {"edition":"5.5e","resource":"spells","query":"class=wizard&level=1&school=divination&ritual=true","slugs":["comprehend-languages","detect-magic","identify"],"more":false},
   {"edition":"5e","resource":"spells","query":"level=0&level=1&name=fire","slugs":["faerie-fire","fire-bolt"],"more":false},
   {"edition":"5.5e","resource":"spells","query":"level=0&level=1&name=fire","slugs":["faerie-fire","fire-bolt"],"more":false},
+  {"edition":"5e","resource":"monsters","query":"type=dragon","slugs":["adult-black-dragon","adult-blue-dragon","adult-brass-dragon"],"more":true},
+  {"edition":"5.5e","resource":"monsters","query":"type=dragon","slugs":["adult-black-dragon","adult-blue-dragon","adult-brass-dragon"],"more":true},
+  {"edition":"5e","resource":"monsters","query":"min_cr=20","slugs":["ancient-black-dragon","ancient-blue-dragon","ancient-brass-dragon"],"more":true},
+  {"edition":"5.5e","resource":"monsters","query":"min_cr=20","slugs":["ancient-black-dragon","ancient-blue-dragon","ancient-brass-dragon"],"more":true},
+  {"edition":"5e","resource":"monsters","query":"max_cr=0.5","slugs":["acolyte","ape","awakened-shrub"],"more":true},
+  {"edition":"5.5e","resource":"monsters","query":"max_cr=0.5","slugs":["animated-flying-sword","ape","awakened-shrub"],"more":true},
+  {"edition":"5e","resource":"monsters","query":"type=beast&min_cr=0.25&max_cr=0.5","slugs":["ape","axe-beak","black-bear"],"more":true},
+  {"edition":"5.5e","resource":"monsters","query":"type=beast&min_cr=0.25&max_cr=0.5","slugs":["ape","black-bear","boar"],"more":true},
   {"edition":"5.5e","resource":"spells","query":"level=10","invalid":true},
   {"edition":"5.5e","resource":"spells","query":"level=-1","invalid":true},
-  {"edition":"5.5e","resource":"spells","query":"ritual=sometimes","invalid":true}
+  {"edition":"5.5e","resource":"spells","query":"ritual=sometimes","invalid":true},
+  {"edition":"5.5e","resource":"monsters","query":"min_cr=0.5&max_cr=0.25","invalid":true},
+  {"edition":"5.5e","resource":"monsters","query":"max_cr=NaN","invalid":true},
+  {"edition":"5.5e","resource":"monsters","query":"min_cr=-1","invalid":true}
 ]

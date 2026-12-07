@@ -113,6 +113,7 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}` | Class detail and progression |
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
+| GET | `/v1/monsters/{monster_slug}` | Monster detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
 | GET | `/v1/poisons/{poison_slug}` | Poison detail (5.5e) |
 | GET | `/v1/magic-items/{magic_item_slug}` | Magic Item detail |
@@ -229,6 +230,7 @@ Keep the same filters when following a cursor.
 | Equipment and magic items | `/v1/equipment?category=martial-melee-weapons`, `/v1/magic-items?rarity=rare` |
 | Poisons | `/v1/poisons?type=injury` |
 | Spells | `/v1/spells?class=wizard&level=1&school=divination&ritual=true` |
+| Monsters | `/v1/monsters?type=beast&min_cr=0.25&max_cr=0.5` (inclusive bounds) |
 
 A record with a missing field does not match that filter.
 
