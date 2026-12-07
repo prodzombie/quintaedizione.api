@@ -1,13 +1,27 @@
 package app
 
 import (
+	"context"
+
 	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
+	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/classes/inbound"
+	conditionsin "github.com/prodzombie/quintaedizione.api/internal/conditions/inbound"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 func (a *App) NewGRPCServer() *platformgrpc.Server {
 	server := platformgrpc.NewServer(a.deps.Config.APIKey)
 	classesv1.RegisterClassesServiceServer(server, inbound.NewGRPCHandler(a.deps.ClassesService))
+	conditionsv1.RegisterConditionsServiceServer(server, conditionsin.NewGRPCHandler(a.deps.ConditionsService, a.catalogList("conditions")))
 	return server
+}
+
+func (a *App) catalogList(name string) func(context.Context) ([]platformmongo.Summary, error) {
+	cfg := a.deps.Config.Database
+	collection := a.client.Database(cfg.Name).Collection(name)
+	return func(ctx context.Context) ([]platformmongo.Summary, error) {
+		return platformmongo.ListAllSummaries(ctx, collection, cfg.Edition)
+	}
 }
