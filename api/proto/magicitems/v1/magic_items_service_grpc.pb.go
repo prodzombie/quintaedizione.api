@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             (unknown)
-// source: magicitems/v1/magicitems_service.proto
+// source: magicitems/v1/magic_items_service.proto
 
 package magicitemsv1
 
@@ -155,5 +155,5 @@ var MagicItemsService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "magicitems/v1/magicitems_service.proto",
+	Metadata: "magicitems/v1/magic_items_service.proto",
 }

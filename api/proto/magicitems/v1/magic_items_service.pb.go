@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        (unknown)
-// source: magicitems/v1/magicitems_service.proto
+// source: magicitems/v1/magic_items_service.proto
 
 package magicitemsv1
 
@@ -20,22 +20,22 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-var File_magicitems_v1_magicitems_service_proto protoreflect.FileDescriptor
+var File_magicitems_v1_magic_items_service_proto protoreflect.FileDescriptor
 
-const file_magicitems_v1_magicitems_service_proto_rawDesc = "" +
+const file_magicitems_v1_magic_items_service_proto_rawDesc = "" +
 	"\n" +
-	"&magicitems/v1/magicitems_service.proto\x12\rmagicitems.v1\x1a*magicitems/v1/get_magic_item_request.proto\x1a+magicitems/v1/get_magic_item_response.proto\x1a,magicitems/v1/list_magic_items_request.proto\x1a-magicitems/v1/list_magic_items_response.proto2\xcb\x01\n" +
+	"'magicitems/v1/magic_items_service.proto\x12\rmagicitems.v1\x1a*magicitems/v1/get_magic_item_request.proto\x1a+magicitems/v1/get_magic_item_response.proto\x1a,magicitems/v1/list_magic_items_request.proto\x1a-magicitems/v1/list_magic_items_response.proto2\xcb\x01\n" +
 	"\x11MagicItemsService\x12W\n" +
 	"\fGetMagicItem\x12\".magicitems.v1.GetMagicItemRequest\x1a#.magicitems.v1.GetMagicItemResponse\x12]\n" +
 	"\x0eListMagicItems\x12$.magicitems.v1.ListMagicItemsRequest\x1a%.magicitems.v1.ListMagicItemsResponseBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
 
-var file_magicitems_v1_magicitems_service_proto_goTypes = []any{
+var file_magicitems_v1_magic_items_service_proto_goTypes = []any{
 	(*GetMagicItemRequest)(nil),    // 0: magicitems.v1.GetMagicItemRequest
 	(*ListMagicItemsRequest)(nil),  // 1: magicitems.v1.ListMagicItemsRequest
 	(*GetMagicItemResponse)(nil),   // 2: magicitems.v1.GetMagicItemResponse
 	(*ListMagicItemsResponse)(nil), // 3: magicitems.v1.ListMagicItemsResponse
 }
-var file_magicitems_v1_magicitems_service_proto_depIdxs = []int32{
+var file_magicitems_v1_magic_items_service_proto_depIdxs = []int32{
 	0, // 0: magicitems.v1.MagicItemsService.GetMagicItem:input_type -> magicitems.v1.GetMagicItemRequest
 	1, // 1: magicitems.v1.MagicItemsService.ListMagicItems:input_type -> magicitems.v1.ListMagicItemsRequest
 	2, // 2: magicitems.v1.MagicItemsService.GetMagicItem:output_type -> magicitems.v1.GetMagicItemResponse
@@ -47,9 +47,9 @@ var file_magicitems_v1_magicitems_service_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_magicitems_v1_magicitems_service_proto_init() }
-func file_magicitems_v1_magicitems_service_proto_init() {
-	if File_magicitems_v1_magicitems_service_proto != nil {
+func init() { file_magicitems_v1_magic_items_service_proto_init() }
+func file_magicitems_v1_magic_items_service_proto_init() {
+	if File_magicitems_v1_magic_items_service_proto != nil {
 		return
 	}
 	file_magicitems_v1_get_magic_item_request_proto_init()
@@ -60,16 +60,16 @@ func file_magicitems_v1_magicitems_service_proto_init() {
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_magicitems_v1_magicitems_service_proto_rawDesc), len(file_magicitems_v1_magicitems_service_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_magicitems_v1_magic_items_service_proto_rawDesc), len(file_magicitems_v1_magic_items_service_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_magicitems_v1_magicitems_service_proto_goTypes,
-		DependencyIndexes: file_magicitems_v1_magicitems_service_proto_depIdxs,
+		GoTypes:           file_magicitems_v1_magic_items_service_proto_goTypes,
+		DependencyIndexes: file_magicitems_v1_magic_items_service_proto_depIdxs,
 	}.Build()
-	File_magicitems_v1_magicitems_service_proto = out.File
-	file_magicitems_v1_magicitems_service_proto_goTypes = nil
-	file_magicitems_v1_magicitems_service_proto_depIdxs = nil
+	File_magicitems_v1_magic_items_service_proto = out.File
+	file_magicitems_v1_magic_items_service_proto_goTypes = nil
+	file_magicitems_v1_magic_items_service_proto_depIdxs = nil
 }
