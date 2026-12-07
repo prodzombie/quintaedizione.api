@@ -1,0 +1,152 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"log"
+	"os"
+	"os/signal"
+	"path"
+	"slices"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/google/uuid"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+)
+
+const sourceRevision = "75565106d205109da2e37d3a173f27946b15e75f"
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, os.Getenv("MONGODB_URI"), os.Getenv("MONGODB_DATABASE"), os.DirFS("data/srd")); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(ctx context.Context, uri, database string, source fs.FS) error {
+	if uri == "" || database == "" {
+		return errors.New("set MONGODB_URI and MONGODB_DATABASE before importing")
+	}
+	startupCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	client, err := platformmongo.Connect(startupCtx, uri)
+	cancel()
+	if err != nil {
+		return err
+	}
+	defer func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = client.Disconnect(ctx)
+	}()
+	return importSRD(ctx, source, client.Database(database))
+}
+
+func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
+	for _, edition := range []string{"5e", "5.5e"} {
+		paths, err := fs.Glob(source, edition+"/en/5e-SRD-*.json")
+		if err != nil {
+			return err
+		}
+		if len(paths) == 0 {
+			return fmt.Errorf("no English SRD files found for %s", edition)
+		}
+		for _, filename := range paths {
+			name := strings.TrimSuffix(strings.TrimPrefix(path.Base(filename), "5e-SRD-"), ".json")
+			if err := importCollection(ctx, source, filename, edition, db.Collection(strings.ToLower(name))); err != nil {
+				return fmt.Errorf("import %s: %w", filename, err)
+			}
+		}
+	}
+	return nil
+}
+
+func importCollection(ctx context.Context, source fs.FS, filename, edition string, collection *mongo.Collection) error {
+	content, err := fs.ReadFile(source, filename)
+	if err != nil {
+		return err
+	}
+	var records []json.RawMessage
+	if err := json.Unmarshal(content, &records); err != nil {
+		return err
+	}
+	models := make([]mongo.WriteModel, 0, len(records))
+	seen := make(map[string]bool, len(records))
+	for _, record := range records {
+		var identity struct {
+			Slug string `json:"index"`
+		}
+		if err := json.Unmarshal(record, &identity); err != nil {
+			return err
+		}
+		if identity.Slug == "" || seen[identity.Slug] {
+			return fmt.Errorf("empty or duplicate source slug %q", identity.Slug)
+		}
+		seen[identity.Slug] = true
+		var data bson.D
+		if err := bson.UnmarshalExtJSON(record, false, &data); err != nil {
+			return fmt.Errorf("%s: %w", identity.Slug, err)
+		}
+		id, err := uuid.NewV7()
+		if err != nil {
+			return err
+		}
+		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
+		unchanged := bson.M{"$and": bson.A{
+			bson.M{"$eq": bson.A{"$data", dataLiteral}},
+			bson.M{"$eq": bson.A{"$metadata.sourceRevision", sourceRevision}},
+		}}
+		update := mongo.Pipeline{bson.D{{Key: "$set", Value: bson.M{
+			"_id":  bson.M{"$ifNull": bson.A{"$_id", id.String()}},
+			"data": dataLiteral,
+			"metadata": bson.M{
+				"sourceRevision": sourceRevision,
+				"createdAt":      bson.M{"$ifNull": bson.A{"$metadata.createdAt", "$$NOW"}},
+				"updatedAt":      bson.M{"$cond": bson.A{unchanged, "$metadata.updatedAt", "$$NOW"}},
+			},
+		}}}}
+		models = append(models, mongo.NewUpdateOneModel().
+			SetFilter(platformmongo.DocumentKey{Edition: edition, Language: "en", Slug: identity.Slug}).
+			SetUpdate(update).
+			SetUpsert(true))
+	}
+	if err := migrateCollectionSlugs(ctx, collection); err != nil {
+		return err
+	}
+	if len(models) == 0 {
+		return nil
+	}
+	_, err = collection.BulkWrite(ctx, models)
+	return err
+}
+
+func normalizeSourceData(value any) any {
+	switch value := value.(type) {
+	case bson.D:
+		value = slices.DeleteFunc(value, func(field bson.E) bool {
+			return field.Key == "url" || field.Key == "class_levels"
+		})
+		for i := range value {
+			if value[i].Key == "index" {
+				value[i].Key = "slug"
+			}
+			value[i].Value = normalizeSourceData(value[i].Value)
+		}
+		return value
+	case bson.A:
+		for i := range value {
+			value[i] = normalizeSourceData(value[i])
+		}
+		return value
+	default:
+		return value
+	}
+}

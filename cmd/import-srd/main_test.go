@@ -1,0 +1,173 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io/fs"
+	"os"
+	"path"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/testcontainers/testcontainers-go"
+	"github.com/testcontainers/testcontainers-go/wait"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
+
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+)
+
+func TestImportCanBeRerun(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Docker and MongoDB")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
+	defer cancel()
+	container, err := testcontainers.Run(ctx, "mongo:8.0",
+		testcontainers.WithExposedPorts("27017/tcp"),
+		testcontainers.WithWaitStrategy(wait.ForListeningPort("27017/tcp")))
+	testcontainers.CleanupContainer(t, container)
+	if err != nil {
+		t.Fatal(err)
+	}
+	endpoint, err := container.Endpoint(ctx, "mongodb")
+	if err != nil {
+		t.Fatal(err)
+	}
+	client, err := mongo.Connect(options.Client().ApplyURI(endpoint))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = client.Disconnect(context.Background()) })
+
+	source := os.DirFS("../../data/srd")
+	const database = "srd_test"
+	db := client.Database(database)
+	classes := db.Collection("classes")
+	if _, err := classes.Indexes().CreateOne(ctx, mongo.IndexModel{
+		Keys:    bson.D{{Key: "edition", Value: 1}, {Key: "language", Value: 1}, {Key: "index", Value: 1}},
+		Options: options.Index().SetUnique(true),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	legacyKey := platformmongo.DocumentKey{Edition: "5.5e", Language: "en", Slug: "barbarian"}
+	legacyID, err := uuid.NewV7()
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacyCreatedAt := time.Date(2026, time.December, 6, 0, 0, 0, 0, time.UTC)
+	metadata := platformmongo.Metadata{SourceRevision: sourceRevision, CreatedAt: legacyCreatedAt, UpdatedAt: legacyCreatedAt}
+	if _, err := classes.InsertMany(ctx, []bson.M{
+		{
+			"_id": legacyID.String(), "edition": legacyKey.Edition, "language": legacyKey.Language,
+			"index": legacyKey.Slug, "metadata": metadata,
+			"data": bson.M{"index": legacyKey.Slug, "url": "/legacy/barbarian"},
+		},
+		{
+			"_id": "stregone", "edition": legacyKey.Edition, "language": "it", "index": "stregone",
+			"metadata": metadata,
+			"data":     bson.M{"index": "stregone", "subclasses": bson.A{bson.M{"index": "magia-selvaggia"}}},
+		},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	type slugData struct {
+		Slug string `bson:"slug"`
+	}
+	firstDocuments := make(map[string]platformmongo.Envelope[slugData])
+	for attempt := 1; attempt <= 2; attempt++ {
+		if err := run(ctx, endpoint, database, source); err != nil {
+			t.Fatalf("import %d: %v", attempt, err)
+		}
+		var barbarian platformmongo.Envelope[bson.Raw]
+		if err := classes.FindOne(ctx, legacyKey).Decode(&barbarian); err != nil {
+			t.Fatal(err)
+		}
+		if barbarian.ID != legacyID.String() {
+			t.Fatalf("reimport changed the existing class UUID to %q", barbarian.ID)
+		}
+		if !barbarian.Metadata.CreatedAt.Equal(legacyCreatedAt) {
+			t.Fatalf("reimport changed the existing class creation time to %v", barbarian.Metadata.CreatedAt)
+		}
+		if _, err := barbarian.Data.LookupErr("url"); err == nil {
+			t.Error("reimport retained the class URL")
+		}
+		subclasses, err := barbarian.Data.Lookup("subclasses").Array().Values()
+		if err != nil || len(subclasses) == 0 {
+			t.Fatalf("missing subclass references after reimport: %v", err)
+		}
+		if _, err := subclasses[0].Document().LookupErr("url"); err == nil {
+			t.Error("reimport retained the nested subclass URL")
+		}
+		unlisted, err := classes.FindOne(ctx, bson.M{"_id": "stregone", "slug": "stregone", "index": bson.M{"$exists": false}}).Raw()
+		if err != nil {
+			t.Fatalf("find migrated class outside the source: %v", err)
+		}
+		references, err := unlisted.Lookup("data", "subclasses").Array().Values()
+		if err != nil || len(references) != 1 || references[0].Document().Lookup("slug").StringValue() != "magia-selvaggia" {
+			t.Fatalf("legacy class references were not migrated: %s (%v)", unlisted, err)
+		}
+		for _, edition := range []string{"5e", "5.5e"} {
+			paths, err := fs.Glob(source, edition+"/en/*.json")
+			if err != nil || len(paths) == 0 {
+				t.Fatalf("find %s datasets: %v", edition, err)
+			}
+			for _, filename := range paths {
+				content, err := fs.ReadFile(source, filename)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var records []struct {
+					Slug string `json:"index"`
+				}
+				if err := json.Unmarshal(content, &records); err != nil {
+					t.Fatal(err)
+				}
+				name := strings.ToLower(strings.TrimSuffix(strings.TrimPrefix(path.Base(filename), "5e-SRD-"), ".json"))
+				collection := db.Collection(name)
+				filter := bson.M{"edition": edition, "language": "en"}
+				count, err := collection.CountDocuments(ctx, filter)
+				if err != nil || count != int64(len(records)) {
+					t.Fatalf("run %d %s %s count = %d, want %d, error = %v", attempt, edition, name, count, len(records), err)
+				}
+				filter["slug"] = records[0].Slug
+				raw, err := collection.FindOne(ctx, filter).Raw()
+				if err != nil {
+					t.Fatal(err)
+				}
+				data, err := bson.MarshalExtJSON(raw.Lookup("data").Document(), false, false)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if bytes.Contains(data, []byte(`"url":`)) {
+					t.Fatalf("%s still contains a URL field", filename)
+				}
+				if _, err := raw.LookupErr("index"); err == nil || bytes.Contains(data, []byte(`"index":`)) {
+					t.Fatalf("%s still contains a legacy index field", filename)
+				}
+				var doc platformmongo.Envelope[slugData]
+				if err := bson.Unmarshal(raw, &doc); err != nil {
+					t.Fatal(err)
+				}
+				id, err := uuid.Parse(doc.ID)
+				if err != nil || id.Version() != 7 {
+					t.Fatalf("%s has invalid UUIDv7 %q", filename, doc.ID)
+				}
+				key := platformmongo.DocumentKey{Edition: edition, Language: "en", Slug: records[0].Slug}
+				if doc.DocumentKey != key || doc.Data.Slug != key.Slug || doc.Metadata.SourceRevision == "" ||
+					doc.Metadata.CreatedAt.IsZero() || doc.Metadata.UpdatedAt.IsZero() {
+					t.Fatalf("%s has incomplete source data or metadata: %+v", filename, doc)
+				}
+				if attempt == 1 {
+					firstDocuments[filename] = doc
+				} else if firstDocuments[filename] != doc {
+					t.Fatalf("%s changed identity or metadata on an identical rerun", filename)
+				}
+			}
+		}
+	}
+}

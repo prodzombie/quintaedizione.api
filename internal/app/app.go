@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -10,55 +11,45 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/go-chi/httprate"
-	"github.com/golang-migrate/migrate/v4"
-	"github.com/golang-migrate/migrate/v4/database/postgres"
-	_ "github.com/golang-migrate/migrate/v4/source/file"
-	"github.com/jmoiron/sqlx"
-	_ "github.com/lib/pq"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 
-	"github.com/emiliopalmerini/quintaedizione.api/internal/classi"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/classi/persistence"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/classi/transports"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/config"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/health"
-	custommw "github.com/emiliopalmerini/quintaedizione.api/internal/middleware"
+	openapiv1 "github.com/prodzombie/quintaedizione.api/api/openapi/v1"
+	"github.com/prodzombie/quintaedizione.api/internal/classes"
+	"github.com/prodzombie/quintaedizione.api/internal/classes/inbound"
+	"github.com/prodzombie/quintaedizione.api/internal/classes/outbound"
+	"github.com/prodzombie/quintaedizione.api/internal/config"
+	"github.com/prodzombie/quintaedizione.api/internal/health"
+	custommw "github.com/prodzombie/quintaedizione.api/internal/middleware"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type App struct {
+	client *mongo.Client
 	deps   *Dependencies
 	router chi.Router
 }
 
 func New(cfg *config.Config, logger *slog.Logger) (*App, error) {
-	db, err := sqlx.Connect("postgres", cfg.Database.URL)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	client, err := platformmongo.Connect(ctx, cfg.Database.URI)
 	if err != nil {
 		return nil, fmt.Errorf("connect to database: %w", err)
-	}
-
-	db.SetMaxOpenConns(cfg.Database.MaxOpenConns)
-	db.SetMaxIdleConns(cfg.Database.MaxIdleConns)
-	db.SetConnMaxLifetime(cfg.Database.ConnMaxLifetime)
-
-	if cfg.Version == "dev" {
-		logger.Info("dev mode: running auto-migrations")
-		if err := runMigrations(db); err != nil {
-			db.Close()
-			return nil, fmt.Errorf("run migrations: %w", err)
-		}
-		logger.Info("migrations applied successfully")
 	}
 
 	if cfg.APIKey == "" {
 		logger.Warn("API_KEY is not set — authentication is disabled (dev mode)")
 	}
 
+	repository := outbound.NewMongoRepository(client.Database(cfg.Database.Name), cfg.Database.Edition)
 	deps := &Dependencies{
-		DB:     db,
-		Logger: logger,
-		Config: cfg,
+		ClassesService: classes.NewService(repository, logger),
+		Ping:           func(ctx context.Context) error { return client.Ping(ctx, nil) },
+		Logger:         logger,
+		Config:         cfg,
 	}
 
-	app := &App{deps: deps}
+	app := &App{deps: deps, client: client}
 	app.setupRoutes()
 
 	return app, nil
@@ -92,21 +83,17 @@ func (a *App) setupRoutes() {
 	r.Use(middleware.Timeout(30 * time.Second))
 
 	// Public endpoints
-	healthHandler := health.NewHandler(a.deps.DB.DB, a.deps.Config.Version)
+	healthHandler := health.NewHandler(a.deps.Ping, a.deps.Config.Version)
 	r.Get("/health", healthHandler.ServeHTTP)
 	r.Get("/health/live", healthHandler.Liveness)
-	r.Get("/swagger", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "swagger/quintaedizioneswagger")
-	})
+	r.Get("/swagger", openapiv1.ServeOpenAPI)
 
 	// Protected API routes
 	r.Route("/v1", func(r chi.Router) {
 		r.Use(custommw.APIKey(a.deps.Config.APIKey))
 
-		classiRepo := persistence.NewPostgresRepository(a.deps.DB)
-		classiService := classi.NewService(classiRepo, a.deps.Logger)
-		classiHandler := transports.NewHandler(classiService)
-		r.Mount("/classi", classiHandler.Routes())
+		classesHandler := inbound.NewHandler(a.deps.ClassesService)
+		r.Mount("/classes", classesHandler.Routes())
 	})
 
 	a.router = r
@@ -117,27 +104,7 @@ func (a *App) Router() http.Handler {
 }
 
 func (a *App) Close() error {
-	return a.deps.DB.Close()
-}
-
-func runMigrations(db *sqlx.DB) error {
-	driver, err := postgres.WithInstance(db.DB, &postgres.Config{})
-	if err != nil {
-		return fmt.Errorf("create migration driver: %w", err)
-	}
-
-	m, err := migrate.NewWithDatabaseInstance(
-		"file://migrations",
-		"postgres",
-		driver,
-	)
-	if err != nil {
-		return fmt.Errorf("create migration instance: %w", err)
-	}
-
-	if err := m.Up(); err != nil && err != migrate.ErrNoChange {
-		return fmt.Errorf("apply migrations: %w", err)
-	}
-
-	return nil
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	return a.client.Disconnect(ctx)
 }

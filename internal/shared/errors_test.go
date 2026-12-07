@@ -86,12 +86,12 @@ func TestAppError(t *testing.T) {
 	})
 
 	t.Run("NewNotFoundError", func(t *testing.T) {
-		err := NewNotFoundError("classe", "barbaro")
+		err := NewNotFoundError("class", "barbarian")
 
 		if err.HTTPStatus != http.StatusNotFound {
 			t.Errorf("expected status 404, got %d", err.HTTPStatus)
 		}
-		if err.Response.Errors[0].Detail != "classe with id 'barbaro' not found" {
+		if err.Response.Errors[0].Detail != "class with id 'barbarian' not found" {
 			t.Errorf("unexpected detail: %q", err.Response.Errors[0].Detail)
 		}
 	})

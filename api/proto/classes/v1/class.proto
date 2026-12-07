@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package classes.v1;
+
+import "classes/v1/subclass_reference.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
+
+message Class {
+  string slug = 1;
+  string name = 2;
+  int32 hit_die = 3;
+  repeated SubclassReference subclasses = 4;
+}

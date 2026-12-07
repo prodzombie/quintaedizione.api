@@ -2,7 +2,10 @@ package main
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -11,8 +14,8 @@ import (
 
 	"github.com/joho/godotenv"
 
-	"github.com/emiliopalmerini/quintaedizione.api/internal/app"
-	"github.com/emiliopalmerini/quintaedizione.api/internal/config"
+	"github.com/prodzombie/quintaedizione.api/internal/app"
+	"github.com/prodzombie/quintaedizione.api/internal/config"
 )
 
 func main() {
@@ -41,7 +44,7 @@ func run(logger *slog.Logger) error {
 	}
 	defer application.Close()
 
-	server := &http.Server{
+	httpServer := &http.Server{
 		Addr:         ":" + cfg.Server.Port,
 		Handler:      application.Router(),
 		ReadTimeout:  cfg.Server.ReadTimeout,
@@ -49,30 +52,50 @@ func run(logger *slog.Logger) error {
 		IdleTimeout:  cfg.Server.IdleTimeout,
 	}
 
-	shutdown := make(chan os.Signal, 1)
-	signal.Notify(shutdown, os.Interrupt, syscall.SIGTERM)
+	httpListener, err := net.Listen("tcp", httpServer.Addr)
+	if err != nil {
+		return fmt.Errorf("listen for HTTP: %w", err)
+	}
+	defer httpListener.Close()
+	grpcListener, err := net.Listen("tcp", cfg.Server.GRPCAddr)
+	if err != nil {
+		return fmt.Errorf("listen for gRPC: %w", err)
+	}
+	defer grpcListener.Close()
+	grpcServer := application.NewGRPCServer()
 
-	serverErrors := make(chan error, 1)
+	shutdown, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	serverErrors := make(chan error, 2)
 	go func() {
-		logger.Info("server starting", "port", cfg.Server.Port)
-		serverErrors <- server.ListenAndServe()
+		logger.Info("HTTP server starting", "address", httpListener.Addr().String())
+		serverErrors <- httpServer.Serve(httpListener)
+	}()
+	go func() {
+		logger.Info("gRPC server starting", "address", grpcListener.Addr().String())
+		serverErrors <- grpcServer.Serve(grpcListener)
 	}()
 
+	var serveErr error
 	select {
-	case err := <-serverErrors:
-		return err
-
-	case sig := <-shutdown:
-		logger.Info("shutdown signal received", "signal", sig)
-
-		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-		defer cancel()
-
-		if err := server.Shutdown(ctx); err != nil {
-			server.Close()
-			return err
-		}
+	case serveErr = <-serverErrors:
+	case <-shutdown.Done():
+		logger.Info("shutdown requested")
 	}
+	stop()
 
-	return nil
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	grpcDone := make(chan struct{})
+	go func() {
+		defer close(grpcDone)
+		grpcServer.Shutdown(ctx)
+	}()
+	httpErr := httpServer.Shutdown(ctx)
+	if httpErr != nil {
+		_ = httpServer.Close()
+	}
+	<-grpcDone
+	return errors.Join(serveErr, httpErr)
 }

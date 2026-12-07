@@ -18,6 +18,7 @@ type Config struct {
 }
 
 type ServerConfig struct {
+	GRPCAddr     string
 	Port         string
 	ReadTimeout  time.Duration
 	WriteTimeout time.Duration
@@ -25,10 +26,9 @@ type ServerConfig struct {
 }
 
 type DatabaseConfig struct {
-	URL             string
-	MaxOpenConns    int
-	MaxIdleConns    int
-	ConnMaxLifetime time.Duration
+	URI     string
+	Name    string
+	Edition string
 }
 
 type CORSConfig struct {
@@ -46,16 +46,16 @@ func Load() (*Config, error) {
 	cfg := &Config{
 		Version: getEnv("APP_VERSION", "dev"),
 		Server: ServerConfig{
+			GRPCAddr:     getEnv("GRPC_ADDR", "127.0.0.1:50051"),
 			Port:         getEnv("API_PORT", "8080"),
 			ReadTimeout:  getDurationEnv("SERVER_READ_TIMEOUT", 10*time.Second),
 			WriteTimeout: getDurationEnv("SERVER_WRITE_TIMEOUT", 30*time.Second),
 			IdleTimeout:  getDurationEnv("SERVER_IDLE_TIMEOUT", 60*time.Second),
 		},
 		Database: DatabaseConfig{
-			URL:             os.Getenv("DATABASE_URL"),
-			MaxOpenConns:    getIntEnv("DB_MAX_OPEN_CONNS", 25),
-			MaxIdleConns:    getIntEnv("DB_MAX_IDLE_CONNS", 5),
-			ConnMaxLifetime: getDurationEnv("DB_CONN_MAX_LIFETIME", 5*time.Minute),
+			URI:     os.Getenv("MONGODB_URI"),
+			Name:    getEnv("MONGODB_DATABASE", "quintaedizione"),
+			Edition: getEnv("SRD_EDITION", "5.5e"),
 		},
 		CORS: CORSConfig{
 			AllowedOrigins: getSliceEnv("CORS_ALLOWED_ORIGINS", []string{"*"}),
@@ -77,8 +77,11 @@ func Load() (*Config, error) {
 }
 
 func (c *Config) validate() error {
-	if c.Database.URL == "" {
-		return fmt.Errorf("DATABASE_URL environment variable is required")
+	if c.Database.URI == "" {
+		return fmt.Errorf("MONGODB_URI environment variable is required")
+	}
+	if c.Database.Edition != "5e" && c.Database.Edition != "5.5e" {
+		return fmt.Errorf("SRD_EDITION must be 5e or 5.5e, got %q", c.Database.Edition)
 	}
 	if c.APIKey == "" && c.Version != "dev" {
 		return fmt.Errorf("API_KEY environment variable is required in non-dev environments (APP_VERSION=%q)", c.Version)

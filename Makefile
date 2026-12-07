@@ -1,5 +1,7 @@
 .PHONY: fmt vet build run test test-e2e bench bench-save bench-compare loadtest docker-up docker-down clean
 
+COMPOSE ?= podman compose
+
 fmt:
 	go fmt ./...
 
@@ -32,10 +34,10 @@ loadtest:
 	./scripts/loadtest.sh
 
 docker-up:
-	docker-compose up -d postgres
+	$(COMPOSE) up -d --wait mongo
 
 docker-down:
-	docker-compose down
+	$(COMPOSE) down
 
 clean:
 	rm -rf bin/

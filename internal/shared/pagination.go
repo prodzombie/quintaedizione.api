@@ -20,15 +20,15 @@ const (
 )
 
 type ListFilter struct {
-	Nome                        *string
-	DocumentazioneDiRiferimento []string
-	Sort                        SortOrder
-	Limit                       int
-	Offset                      int
+	Name    *string
+	Sources []string
+	Sort    SortOrder
+	Limit   int
+	Offset  int
 }
 
 type listFilterRequest struct {
-	Nome   string `validate:"max=100"`
+	Name   string `validate:"max=100"`
 	Sort   string `validate:"omitempty,oneof=asc desc"`
 	Limit  int    `validate:"min=1,max=100"`
 	Offset int    `validate:"min=0"`
@@ -44,7 +44,7 @@ func NewListFilterFromRequest(r *http.Request) (ListFilter, error) {
 	}
 
 	req := listFilterRequest{
-		Nome:   query.Get("nome"),
+		Name:   query.Get("name"),
 		Sort:   query.Get("sort"),
 		Limit:  DefaultLimit,
 		Offset: 0,
@@ -74,20 +74,20 @@ func NewListFilterFromRequest(r *http.Request) (ListFilter, error) {
 		return filter, err
 	}
 
-	if req.Nome != "" {
-		filter.Nome = &req.Nome
+	if req.Name != "" {
+		filter.Name = &req.Name
 	}
 
-	if docs := query["documentazione-di-riferimento"]; len(docs) > 0 {
+	if docs := query["source"]; len(docs) > 0 {
 		if len(docs) > 10 {
-			return filter, fmt.Errorf("documentazione-di-riferimento: too many values (max 10)")
+			return filter, fmt.Errorf("source: too many values (max 10)")
 		}
 		for _, d := range docs {
 			if len(d) > 100 {
-				return filter, fmt.Errorf("documentazione-di-riferimento: value exceeds max length of 100")
+				return filter, fmt.Errorf("source: value exceeds max length of 100")
 			}
 		}
-		filter.DocumentazioneDiRiferimento = docs
+		filter.Sources = docs
 	}
 
 	if req.Sort == "desc" {
@@ -101,8 +101,8 @@ func NewListFilterFromRequest(r *http.Request) (ListFilter, error) {
 }
 
 type PaginationMeta struct {
-	Pagina           int `json:"pagina"`
-	NumeroDiElementi int `json:"numero-di-elementi"`
+	Page          int `json:"page"`
+	NumberOfItems int `json:"number_of_items"`
 }
 
 func (f ListFilter) Page() int {
