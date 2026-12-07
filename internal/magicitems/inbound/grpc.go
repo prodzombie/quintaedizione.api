@@ -4,6 +4,7 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -30,6 +31,9 @@ func (h *GRPCHandler) ListMagicItems(ctx context.Context, req *pb.ListMagicItems
 }
 
 func (h *GRPCHandler) GetMagicItem(ctx context.Context, req *pb.GetMagicItemRequest) (*pb.GetMagicItemResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
 		return nil, err
