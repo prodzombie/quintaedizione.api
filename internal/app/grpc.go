@@ -10,6 +10,7 @@ import (
 	monstersv1 "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
 	poisonsv1 "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
 	proficienciesv1 "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1"
+	rulesv1 "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
 	damagetypesin "github.com/prodzombie/quintaedizione.api/internal/damagetypes/inbound"
 	equipmentin "github.com/prodzombie/quintaedizione.api/internal/equipment/inbound"
 	featsin "github.com/prodzombie/quintaedizione.api/internal/feats/inbound"
@@ -18,6 +19,7 @@ import (
 	monstersin "github.com/prodzombie/quintaedizione.api/internal/monsters/inbound"
 	poisonsin "github.com/prodzombie/quintaedizione.api/internal/poisons/inbound"
 	proficienciesin "github.com/prodzombie/quintaedizione.api/internal/proficiencies/inbound"
+	rulesin "github.com/prodzombie/quintaedizione.api/internal/rules/inbound"
 
 	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
@@ -39,6 +41,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	monstersv1.RegisterMonstersServiceServer(server, monstersin.NewGRPCHandler(a.deps.MonstersService, a.catalogList("monsters")))
 	poisonsv1.RegisterPoisonsServiceServer(server, poisonsin.NewGRPCHandler(a.deps.PoisonsService, a.catalogList("poisons")))
 	proficienciesv1.RegisterProficienciesServiceServer(server, proficienciesin.NewGRPCHandler(a.deps.ProficienciesService, a.catalogList("proficiencies")))
+	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules")))
 	return server
 }
 
