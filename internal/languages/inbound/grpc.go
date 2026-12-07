@@ -3,23 +3,18 @@ package inbound
 import (
 	"context"
 
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-
 	languagesv1 "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/languages"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
-
-type detailReader interface {
-	GetLanguage(context.Context, string) (*languages.Language, error)
-}
 
 type GRPCHandler struct {
 	languagesv1.UnimplementedLanguagesServiceServer
-	service detailReader
+	service Service
 	list    func(context.Context) ([]platformmongo.Summary, error)
 }
 
-func NewGRPCHandler(service detailReader, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
@@ -36,6 +31,9 @@ func (h *GRPCHandler) ListLanguages(ctx context.Context, _ *languagesv1.ListLang
 }
 
 func (h *GRPCHandler) GetLanguage(ctx context.Context, request *languagesv1.GetLanguageRequest) (*languagesv1.GetLanguageResponse, error) {
+	if err := platformgrpc.ValidateSlug(request.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetLanguage(ctx, request.GetSlug())
 	if err != nil {
 		return nil, err
