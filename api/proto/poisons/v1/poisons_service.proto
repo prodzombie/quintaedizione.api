@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package poisons.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
+
+service PoisonsService {
+  rpc GetPoison(GetPoisonRequest) returns (GetPoisonResponse);
+}
+
+message GetPoisonRequest {
+  string slug = 1;
+}
+
+message GetPoisonResponse {
+  Poison poison = 1;
+}
+
+message Poison {
+  string slug = 1;
+  string name = 2;
+  string type = 3;
+}
