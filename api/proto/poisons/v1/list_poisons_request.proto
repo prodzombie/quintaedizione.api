@@ -4,4 +4,7 @@ package poisons.v1;
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
 
-message ListPoisonsRequest {}
+message ListPoisonsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

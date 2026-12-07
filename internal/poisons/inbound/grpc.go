@@ -5,25 +5,24 @@ import (
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
 type GRPCHandler struct {
 	pb.UnimplementedPoisonsServiceServer
 	service DetailService
-	list    func(context.Context) ([]platformmongo.Summary, error)
+	list    platformgrpc.PageReader
 }
 
-func NewGRPCHandler(service DetailService, list func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+func NewGRPCHandler(service DetailService, list platformgrpc.PageReader) *GRPCHandler {
 	return &GRPCHandler{service: service, list: list}
 }
 
 func (h *GRPCHandler) ListPoisons(ctx context.Context, req *pb.ListPoisonsRequest) (*pb.ListPoisonsResponse, error) {
-	items, err := h.list(ctx)
+	items, next, err := h.list(ctx, req.GetPageSize(), req.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "poisons", "")
 	}
-	response := &pb.ListPoisonsResponse{}
+	response := &pb.ListPoisonsResponse{NextPageToken: next}
 	for _, item := range items {
 		response.Items = append(response.Items, &pb.PoisonSummary{Slug: item.Slug, Name: item.Name})
 	}
