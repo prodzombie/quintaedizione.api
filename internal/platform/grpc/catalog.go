@@ -15,8 +15,13 @@ func ReadError(err error, resource, slug string) error {
 		return status.FromContextError(err).Err()
 	}
 	var appErr *shared.AppError
-	if errors.As(err, &appErr) && appErr.HTTPStatus == http.StatusNotFound {
-		return status.Errorf(codes.NotFound, "%s %q not found", resource, slug)
+	if errors.As(err, &appErr) {
+		switch appErr.HTTPStatus {
+		case http.StatusNotFound:
+			return status.Errorf(codes.NotFound, "%s %q not found", resource, slug)
+		case http.StatusBadRequest:
+			return status.Error(codes.InvalidArgument, appErr.Response.Errors[0].Detail)
+		}
 	}
 	return status.Errorf(codes.Internal, "could not read %s", resource)
 }
