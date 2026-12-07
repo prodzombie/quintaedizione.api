@@ -3,6 +3,8 @@
   {"edition":"5.5e","resource":"classes","query":"saving_throw=wis","slugs":["cleric","druid","paladin"],"more":true},
   {"edition":"5e","resource":"skills","query":"ability=dex","slugs":["acrobatics","sleight-of-hand","stealth"],"more":false,"limit":1},
   {"edition":"5.5e","resource":"skills","query":"ability=dex","slugs":["acrobatics","sleight-of-hand","stealth"],"more":false,"limit":1},
+  {"edition":"5e","resource":"proficiencies","query":"class=wizard","slugs":["crossbows-light","daggers","darts"],"more":true},
+  {"edition":"5.5e","resource":"proficiencies","query":"class=wizard","slugs":["saving-throw-int","saving-throw-wis","simple-weapons"],"more":false},
   {"edition":"5e","resource":"races","query":"size=Small","slugs":["gnome","halfling"],"more":false},
   {"edition":"5.5e","resource":"species","query":"size=Small","slugs":["gnome","halfling","human"],"more":true},
   {"edition":"5e","resource":"backgrounds","query":"feat=magic-initiate","slugs":[],"more":false},
