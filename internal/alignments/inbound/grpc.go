@@ -4,6 +4,7 @@ import (
 	"context"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/alignments"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -16,7 +17,7 @@ type GRPCHandler struct {
 func (h *GRPCHandler) GetAlignment(ctx context.Context, req *pb.GetAlignmentRequest) (*pb.GetAlignmentResponse, error) {
 	record, err := h.service.GetAlignment(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "alignment", req.GetSlug())
 	}
 	detail := &pb.Alignment{Slug: record.Slug, Name: record.Name, Abbreviation: record.Abbreviation, Description: record.Description}
 

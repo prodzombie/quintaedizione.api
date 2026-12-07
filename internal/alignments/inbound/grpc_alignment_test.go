@@ -2,8 +2,11 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/alignments"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -30,5 +33,28 @@ func TestGetAlignmentDetail(t *testing.T) {
 	detail := response.GetAlignment()
 	if detail.GetSlug() != "lawful-good" || detail.GetName() != "Lawful Good" || detail.GetAbbreviation() != "LG" || detail.GetDescription() != "Lawful Good creatures endeavor to do the right thing as expected by society." {
 		t.Fatalf("GetAlignment returned %v", detail)
+	}
+}
+
+type alignmentErrorRepo struct {
+	alignments.Repository
+	err error
+}
+
+func (r alignmentErrorRepo) GetBySlug(context.Context, string) (*alignments.Alignment, error) {
+	return nil, r.err
+}
+func TestGetAlignmentReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{nil, codes.NotFound}, {context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := &GRPCHandler{service: alignments.NewService(alignmentErrorRepo{err: tt.err})}
+		_, err := handler.GetAlignment(t.Context(), &pb.GetAlignmentRequest{Slug: "missing"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
