@@ -10,7 +10,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
-	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -21,344 +20,31 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListMagicItemsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListMagicItemsRequest) Reset() {
-	*x = ListMagicItemsRequest{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListMagicItemsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListMagicItemsRequest) ProtoMessage() {}
-
-func (x *ListMagicItemsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListMagicItemsRequest.ProtoReflect.Descriptor instead.
-func (*ListMagicItemsRequest) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ListMagicItemsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*MagicItemSummary    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListMagicItemsResponse) Reset() {
-	*x = ListMagicItemsResponse{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListMagicItemsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListMagicItemsResponse) ProtoMessage() {}
-
-func (x *ListMagicItemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListMagicItemsResponse.ProtoReflect.Descriptor instead.
-func (*ListMagicItemsResponse) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListMagicItemsResponse) GetItems() []*MagicItemSummary {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-type MagicItemSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MagicItemSummary) Reset() {
-	*x = MagicItemSummary{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MagicItemSummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MagicItemSummary) ProtoMessage() {}
-
-func (x *MagicItemSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MagicItemSummary.ProtoReflect.Descriptor instead.
-func (*MagicItemSummary) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *MagicItemSummary) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *MagicItemSummary) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type GetMagicItemRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetMagicItemRequest) Reset() {
-	*x = GetMagicItemRequest{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetMagicItemRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetMagicItemRequest) ProtoMessage() {}
-
-func (x *GetMagicItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetMagicItemRequest.ProtoReflect.Descriptor instead.
-func (*GetMagicItemRequest) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetMagicItemRequest) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-type GetMagicItemResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MagicItem     *MagicItem             `protobuf:"bytes,1,opt,name=magic_item,json=magicItem,proto3" json:"magic_item,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetMagicItemResponse) Reset() {
-	*x = GetMagicItemResponse{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetMagicItemResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetMagicItemResponse) ProtoMessage() {}
-
-func (x *GetMagicItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetMagicItemResponse.ProtoReflect.Descriptor instead.
-func (*GetMagicItemResponse) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetMagicItemResponse) GetMagicItem() *MagicItem {
-	if x != nil {
-		return x.MagicItem
-	}
-	return nil
-}
-
-type MagicItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	RarityName    string                 `protobuf:"bytes,3,opt,name=rarity_name,json=rarityName,proto3" json:"rarity_name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MagicItem) Reset() {
-	*x = MagicItem{}
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MagicItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MagicItem) ProtoMessage() {}
-
-func (x *MagicItem) ProtoReflect() protoreflect.Message {
-	mi := &file_magicitems_v1_magicitems_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MagicItem.ProtoReflect.Descriptor instead.
-func (*MagicItem) Descriptor() ([]byte, []int) {
-	return file_magicitems_v1_magicitems_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *MagicItem) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *MagicItem) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *MagicItem) GetRarityName() string {
-	if x != nil {
-		return x.RarityName
-	}
-	return ""
-}
-
 var File_magicitems_v1_magicitems_service_proto protoreflect.FileDescriptor
 
 const file_magicitems_v1_magicitems_service_proto_rawDesc = "" +
 	"\n" +
-	"&magicitems/v1/magicitems_service.proto\x12\rmagicitems.v1\"\x17\n" +
-	"\x15ListMagicItemsRequest\"O\n" +
-	"\x16ListMagicItemsResponse\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x1f.magicitems.v1.MagicItemSummaryR\x05items\":\n" +
-	"\x10MagicItemSummary\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\")\n" +
-	"\x13GetMagicItemRequest\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\"O\n" +
-	"\x14GetMagicItemResponse\x127\n" +
-	"\n" +
-	"magic_item\x18\x01 \x01(\v2\x18.magicitems.v1.MagicItemR\tmagicItem\"T\n" +
-	"\tMagicItem\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
-	"\vrarity_name\x18\x03 \x01(\tR\n" +
-	"rarityName2\xcb\x01\n" +
+	"&magicitems/v1/magicitems_service.proto\x12\rmagicitems.v1\x1a*magicitems/v1/get_magic_item_request.proto\x1a+magicitems/v1/get_magic_item_response.proto\x1a,magicitems/v1/list_magic_items_request.proto\x1a-magicitems/v1/list_magic_items_response.proto2\xcb\x01\n" +
 	"\x11MagicItemsService\x12W\n" +
 	"\fGetMagicItem\x12\".magicitems.v1.GetMagicItemRequest\x1a#.magicitems.v1.GetMagicItemResponse\x12]\n" +
 	"\x0eListMagicItems\x12$.magicitems.v1.ListMagicItemsRequest\x1a%.magicitems.v1.ListMagicItemsResponseBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
 
-var (
-	file_magicitems_v1_magicitems_service_proto_rawDescOnce sync.Once
-	file_magicitems_v1_magicitems_service_proto_rawDescData []byte
-)
-
-func file_magicitems_v1_magicitems_service_proto_rawDescGZIP() []byte {
-	file_magicitems_v1_magicitems_service_proto_rawDescOnce.Do(func() {
-		file_magicitems_v1_magicitems_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_magicitems_v1_magicitems_service_proto_rawDesc), len(file_magicitems_v1_magicitems_service_proto_rawDesc)))
-	})
-	return file_magicitems_v1_magicitems_service_proto_rawDescData
-}
-
-var file_magicitems_v1_magicitems_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_magicitems_v1_magicitems_service_proto_goTypes = []any{
-	(*ListMagicItemsRequest)(nil),  // 0: magicitems.v1.ListMagicItemsRequest
-	(*ListMagicItemsResponse)(nil), // 1: magicitems.v1.ListMagicItemsResponse
-	(*MagicItemSummary)(nil),       // 2: magicitems.v1.MagicItemSummary
-	(*GetMagicItemRequest)(nil),    // 3: magicitems.v1.GetMagicItemRequest
-	(*GetMagicItemResponse)(nil),   // 4: magicitems.v1.GetMagicItemResponse
-	(*MagicItem)(nil),              // 5: magicitems.v1.MagicItem
+	(*GetMagicItemRequest)(nil),    // 0: magicitems.v1.GetMagicItemRequest
+	(*ListMagicItemsRequest)(nil),  // 1: magicitems.v1.ListMagicItemsRequest
+	(*GetMagicItemResponse)(nil),   // 2: magicitems.v1.GetMagicItemResponse
+	(*ListMagicItemsResponse)(nil), // 3: magicitems.v1.ListMagicItemsResponse
 }
 var file_magicitems_v1_magicitems_service_proto_depIdxs = []int32{
-	2, // 0: magicitems.v1.ListMagicItemsResponse.items:type_name -> magicitems.v1.MagicItemSummary
-	5, // 1: magicitems.v1.GetMagicItemResponse.magic_item:type_name -> magicitems.v1.MagicItem
-	3, // 2: magicitems.v1.MagicItemsService.GetMagicItem:input_type -> magicitems.v1.GetMagicItemRequest
-	0, // 3: magicitems.v1.MagicItemsService.ListMagicItems:input_type -> magicitems.v1.ListMagicItemsRequest
-	4, // 4: magicitems.v1.MagicItemsService.GetMagicItem:output_type -> magicitems.v1.GetMagicItemResponse
-	1, // 5: magicitems.v1.MagicItemsService.ListMagicItems:output_type -> magicitems.v1.ListMagicItemsResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: magicitems.v1.MagicItemsService.GetMagicItem:input_type -> magicitems.v1.GetMagicItemRequest
+	1, // 1: magicitems.v1.MagicItemsService.ListMagicItems:input_type -> magicitems.v1.ListMagicItemsRequest
+	2, // 2: magicitems.v1.MagicItemsService.GetMagicItem:output_type -> magicitems.v1.GetMagicItemResponse
+	3, // 3: magicitems.v1.MagicItemsService.ListMagicItems:output_type -> magicitems.v1.ListMagicItemsResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_magicitems_v1_magicitems_service_proto_init() }
@@ -366,19 +52,22 @@ func file_magicitems_v1_magicitems_service_proto_init() {
 	if File_magicitems_v1_magicitems_service_proto != nil {
 		return
 	}
+	file_magicitems_v1_get_magic_item_request_proto_init()
+	file_magicitems_v1_get_magic_item_response_proto_init()
+	file_magicitems_v1_list_magic_items_request_proto_init()
+	file_magicitems_v1_list_magic_items_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_magicitems_v1_magicitems_service_proto_rawDesc), len(file_magicitems_v1_magicitems_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_magicitems_v1_magicitems_service_proto_goTypes,
 		DependencyIndexes: file_magicitems_v1_magicitems_service_proto_depIdxs,
-		MessageInfos:      file_magicitems_v1_magicitems_service_proto_msgTypes,
 	}.Build()
 	File_magicitems_v1_magicitems_service_proto = out.File
 	file_magicitems_v1_magicitems_service_proto_goTypes = nil
