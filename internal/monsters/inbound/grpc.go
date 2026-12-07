@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
 	slug, _ := (*record)["slug"].(string)
 	name, _ := (*record)["name"].(string)
