@@ -10,7 +10,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
-	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -21,343 +20,32 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ListMonstersRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListMonstersRequest) Reset() {
-	*x = ListMonstersRequest{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListMonstersRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListMonstersRequest) ProtoMessage() {}
-
-func (x *ListMonstersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListMonstersRequest.ProtoReflect.Descriptor instead.
-func (*ListMonstersRequest) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ListMonstersResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*MonsterSummary      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListMonstersResponse) Reset() {
-	*x = ListMonstersResponse{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListMonstersResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListMonstersResponse) ProtoMessage() {}
-
-func (x *ListMonstersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListMonstersResponse.ProtoReflect.Descriptor instead.
-func (*ListMonstersResponse) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListMonstersResponse) GetItems() []*MonsterSummary {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-type MonsterSummary struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MonsterSummary) Reset() {
-	*x = MonsterSummary{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MonsterSummary) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MonsterSummary) ProtoMessage() {}
-
-func (x *MonsterSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MonsterSummary.ProtoReflect.Descriptor instead.
-func (*MonsterSummary) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *MonsterSummary) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *MonsterSummary) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type GetMonsterRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetMonsterRequest) Reset() {
-	*x = GetMonsterRequest{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetMonsterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetMonsterRequest) ProtoMessage() {}
-
-func (x *GetMonsterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetMonsterRequest.ProtoReflect.Descriptor instead.
-func (*GetMonsterRequest) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetMonsterRequest) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-type GetMonsterResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Monster       *Monster               `protobuf:"bytes,1,opt,name=monster,proto3" json:"monster,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetMonsterResponse) Reset() {
-	*x = GetMonsterResponse{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetMonsterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetMonsterResponse) ProtoMessage() {}
-
-func (x *GetMonsterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetMonsterResponse.ProtoReflect.Descriptor instead.
-func (*GetMonsterResponse) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetMonsterResponse) GetMonster() *Monster {
-	if x != nil {
-		return x.Monster
-	}
-	return nil
-}
-
-type Monster struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Size          string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Monster) Reset() {
-	*x = Monster{}
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Monster) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Monster) ProtoMessage() {}
-
-func (x *Monster) ProtoReflect() protoreflect.Message {
-	mi := &file_monsters_v1_monsters_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Monster.ProtoReflect.Descriptor instead.
-func (*Monster) Descriptor() ([]byte, []int) {
-	return file_monsters_v1_monsters_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *Monster) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *Monster) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Monster) GetSize() string {
-	if x != nil {
-		return x.Size
-	}
-	return ""
-}
-
 var File_monsters_v1_monsters_service_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monsters_service_proto_rawDesc = "" +
 	"\n" +
-	"\"monsters/v1/monsters_service.proto\x12\vmonsters.v1\"\x15\n" +
-	"\x13ListMonstersRequest\"I\n" +
-	"\x14ListMonstersResponse\x121\n" +
-	"\x05items\x18\x01 \x03(\v2\x1b.monsters.v1.MonsterSummaryR\x05items\"8\n" +
-	"\x0eMonsterSummary\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"'\n" +
-	"\x11GetMonsterRequest\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\"D\n" +
-	"\x12GetMonsterResponse\x12.\n" +
-	"\amonster\x18\x01 \x01(\v2\x14.monsters.v1.MonsterR\amonster\"E\n" +
-	"\aMonster\x12\x12\n" +
-	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04size\x18\x03 \x01(\tR\x04size2\xb5\x01\n" +
+	"\"monsters/v1/monsters_service.proto\x12\vmonsters.v1\x1a%monsters/v1/get_monster_request.proto\x1a&monsters/v1/get_monster_response.proto\x1a'monsters/v1/list_monsters_request.proto\x1a(monsters/v1/list_monsters_response.proto2\xb5\x01\n" +
 	"\x0fMonstersService\x12M\n" +
 	"\n" +
 	"GetMonster\x12\x1e.monsters.v1.GetMonsterRequest\x1a\x1f.monsters.v1.GetMonsterResponse\x12S\n" +
 	"\fListMonsters\x12 .monsters.v1.ListMonstersRequest\x1a!.monsters.v1.ListMonstersResponseBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
-var (
-	file_monsters_v1_monsters_service_proto_rawDescOnce sync.Once
-	file_monsters_v1_monsters_service_proto_rawDescData []byte
-)
-
-func file_monsters_v1_monsters_service_proto_rawDescGZIP() []byte {
-	file_monsters_v1_monsters_service_proto_rawDescOnce.Do(func() {
-		file_monsters_v1_monsters_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_monsters_v1_monsters_service_proto_rawDesc), len(file_monsters_v1_monsters_service_proto_rawDesc)))
-	})
-	return file_monsters_v1_monsters_service_proto_rawDescData
-}
-
-var file_monsters_v1_monsters_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_monsters_v1_monsters_service_proto_goTypes = []any{
-	(*ListMonstersRequest)(nil),  // 0: monsters.v1.ListMonstersRequest
-	(*ListMonstersResponse)(nil), // 1: monsters.v1.ListMonstersResponse
-	(*MonsterSummary)(nil),       // 2: monsters.v1.MonsterSummary
-	(*GetMonsterRequest)(nil),    // 3: monsters.v1.GetMonsterRequest
-	(*GetMonsterResponse)(nil),   // 4: monsters.v1.GetMonsterResponse
-	(*Monster)(nil),              // 5: monsters.v1.Monster
+	(*GetMonsterRequest)(nil),    // 0: monsters.v1.GetMonsterRequest
+	(*ListMonstersRequest)(nil),  // 1: monsters.v1.ListMonstersRequest
+	(*GetMonsterResponse)(nil),   // 2: monsters.v1.GetMonsterResponse
+	(*ListMonstersResponse)(nil), // 3: monsters.v1.ListMonstersResponse
 }
 var file_monsters_v1_monsters_service_proto_depIdxs = []int32{
-	2, // 0: monsters.v1.ListMonstersResponse.items:type_name -> monsters.v1.MonsterSummary
-	5, // 1: monsters.v1.GetMonsterResponse.monster:type_name -> monsters.v1.Monster
-	3, // 2: monsters.v1.MonstersService.GetMonster:input_type -> monsters.v1.GetMonsterRequest
-	0, // 3: monsters.v1.MonstersService.ListMonsters:input_type -> monsters.v1.ListMonstersRequest
-	4, // 4: monsters.v1.MonstersService.GetMonster:output_type -> monsters.v1.GetMonsterResponse
-	1, // 5: monsters.v1.MonstersService.ListMonsters:output_type -> monsters.v1.ListMonstersResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: monsters.v1.MonstersService.GetMonster:input_type -> monsters.v1.GetMonsterRequest
+	1, // 1: monsters.v1.MonstersService.ListMonsters:input_type -> monsters.v1.ListMonstersRequest
+	2, // 2: monsters.v1.MonstersService.GetMonster:output_type -> monsters.v1.GetMonsterResponse
+	3, // 3: monsters.v1.MonstersService.ListMonsters:output_type -> monsters.v1.ListMonstersResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_monsters_v1_monsters_service_proto_init() }
@@ -365,19 +53,22 @@ func file_monsters_v1_monsters_service_proto_init() {
 	if File_monsters_v1_monsters_service_proto != nil {
 		return
 	}
+	file_monsters_v1_get_monster_request_proto_init()
+	file_monsters_v1_get_monster_response_proto_init()
+	file_monsters_v1_list_monsters_request_proto_init()
+	file_monsters_v1_list_monsters_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_monsters_v1_monsters_service_proto_rawDesc), len(file_monsters_v1_monsters_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_monsters_v1_monsters_service_proto_goTypes,
 		DependencyIndexes: file_monsters_v1_monsters_service_proto_depIdxs,
-		MessageInfos:      file_monsters_v1_monsters_service_proto_msgTypes,
 	}.Build()
 	File_monsters_v1_monsters_service_proto = out.File
 	file_monsters_v1_monsters_service_proto_goTypes = nil
