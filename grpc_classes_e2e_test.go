@@ -37,3 +37,20 @@ func TestE2E_GRPCListClasses(t *testing.T) {
 		t.Fatalf("ListClasses returned %v, want Barbarian", items)
 	}
 }
+
+func TestE2E_GRPCListSubclasses(t *testing.T) {
+	api.clearCollections(t)
+	api.insertClass(t, "barbarian", "Barbarian", 12)
+	api.insertClass(t, "wizard", "Wizard", 6)
+	api.insertSubclass(t, "berserker", "Berserker", "barbarian")
+	api.insertSubclass(t, "evoker", "Evoker", "wizard")
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewClassesServiceClient(conn).ListSubclasses(ctx, &pb.ListSubclassesRequest{ClassSlug: "barbarian"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "berserker" || items[0].GetName() != "Berserker" {
+		t.Fatalf("ListSubclasses returned %v, want Berserker", items)
+	}
+}
