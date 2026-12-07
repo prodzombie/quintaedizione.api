@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetMagicItem(ctx context.Context, req *pb.GetMagicItemRequ
 	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "magic item", req.GetSlug())
 	}
 
 	return &pb.GetMagicItemResponse{MagicItem: &pb.MagicItem{Slug: record.Slug, Name: record.Name, RarityName: record.Rarity.Name}}, nil
