@@ -4,6 +4,7 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -30,6 +31,9 @@ func (h *GRPCHandler) ListRules(ctx context.Context, req *pb.ListRulesRequest) (
 }
 
 func (h *GRPCHandler) GetRule(ctx context.Context, req *pb.GetRuleRequest) (*pb.GetRuleResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetRule(ctx, req.GetSlug())
 	if err != nil {
 		return nil, err
