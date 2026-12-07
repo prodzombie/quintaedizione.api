@@ -21,3 +21,18 @@ func TestE2E_GRPCSpeciesDetail(t *testing.T) {
 		t.Fatalf("GetSpecies returned %v", detail)
 	}
 }
+
+func TestE2E_GRPCListSpecies(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "species", "dragonborn", bson.M{"slug": "dragonborn", "name": "Dragonborn"})
+	api.insertDocument(t, "races", "unrelated", bson.M{"slug": "unrelated", "name": "Unrelated"})
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewAncestryServiceClient(conn).ListSpecies(ctx, &pb.ListSpeciesRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "dragonborn" || items[0].GetName() != "Dragonborn" {
+		t.Fatalf("ListSpecies returned %v, want Dragonborn", items)
+	}
+}
