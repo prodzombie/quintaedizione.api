@@ -6,6 +6,8 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/
 
 message ListSubclassesRequest {
   string class_slug = 1;
+  // Maximum items to return. Zero uses 20. Values above 100 are capped.
   int32 page_size = 2;
+  // Continuation token from the same query. Omit for the first page.
   string page_token = 3;
 }

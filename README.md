@@ -261,8 +261,8 @@ order. The final page omits `next_cursor`. Subclass list responses contain
 
 Each catalog resource has a detail RPC and a list RPC in its slice's
 versioned [protobuf package](api/proto). Detail requests take a slug.
-Top-level list requests are empty and return all matching slug and name
-summaries for the configured edition in `items`. For subclasses, pass
+List RPCs return a page of slug and name summaries for the configured
+edition in `items`, ordered by name and then slug. For subclasses, pass
 `class_slug` to both methods and the subclass `slug` to `GetSubclass`.
 The standard health check service is available on the same listener.
 
@@ -272,9 +272,18 @@ buf curl --schema . --protocol grpc \
   http://127.0.0.1:50051/classes.v1.ClassesService/GetClass
 
 buf curl --schema . --protocol grpc \
-  --data '{}' \
+  --data '{"pageSize":10,"level":0}' \
   http://127.0.0.1:50051/spells.v1.SpellsService/ListSpells
 ```
+
+Omit `page_size` or send zero for 20 items per page. Sizes above 100 are
+capped at 100. A negative size returns `InvalidArgument`. To continue, pass
+the response's `next_page_token` as `page_token` on the same RPC with the
+same edition, parent and filters. You may change the page size. An empty
+`next_page_token` marks the final page.
+
+`ListSpells` accepts an optional `level` from 0 to 9. The example lists
+cantrips. Omit `level` to include every spell level.
 
 If `API_KEY` is configured, add `-H "x-api-key: $API_KEY"` to the call. The
 local listener uses cleartext HTTP/2. For remote access, use a gRPC proxy that

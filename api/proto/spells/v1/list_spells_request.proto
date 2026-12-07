@@ -5,7 +5,10 @@ package spells.v1;
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
 
 message ListSpellsRequest {
+  // Maximum items to return. Zero uses 20. Values above 100 are capped.
   int32 page_size = 1;
+  // Continuation token from the same query. Omit for the first page.
   string page_token = 2;
+  // Spell level from 0 to 9. Omit to include all levels.
   optional int32 level = 3;
 }

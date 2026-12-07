@@ -8,5 +8,6 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/
 
 message ListPoisonsResponse {
   repeated PoisonSummary items = 1;
+  // Pass to the next request. Empty on the final page.
   string next_page_token = 2;
 }

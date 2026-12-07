@@ -22,9 +22,10 @@ const (
 )
 
 type ListRacesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*Summary             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Items []*Summary             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// Pass to the next request. Empty on the final page.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

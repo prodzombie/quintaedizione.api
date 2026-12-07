@@ -5,6 +5,8 @@ package feats.v1;
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
 
 message ListFeatsRequest {
+  // Maximum items to return. Zero uses 20. Values above 100 are capped.
   int32 page_size = 1;
+  // Continuation token from the same query. Omit for the first page.
   string page_token = 2;
 }
