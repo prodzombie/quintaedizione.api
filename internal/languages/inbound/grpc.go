@@ -36,7 +36,7 @@ func (h *GRPCHandler) GetLanguage(ctx context.Context, request *languagesv1.GetL
 	}
 	record, err := h.service.GetLanguage(ctx, request.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "language", request.GetSlug())
 	}
 
 	return &languagesv1.GetLanguageResponse{Language: &languagesv1.Language{Slug: record.Slug, Name: record.Name, IsRare: record.IsRare}}, nil
