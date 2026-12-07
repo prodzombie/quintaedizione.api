@@ -4,6 +4,7 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -30,6 +31,9 @@ func (h *GRPCHandler) ListPoisons(ctx context.Context, req *pb.ListPoisonsReques
 }
 
 func (h *GRPCHandler) GetPoison(ctx context.Context, req *pb.GetPoisonRequest) (*pb.GetPoisonResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetDetail(ctx, req.GetSlug())
 	if err != nil {
 		return nil, err
