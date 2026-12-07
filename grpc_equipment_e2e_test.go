@@ -24,3 +24,18 @@ func TestE2E_GRPCGetEquipment(t *testing.T) {
 		t.Fatalf("GetEquipment returned %v", got)
 	}
 }
+
+func TestE2E_GRPCListEquipment(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "equipment", "backpack", bson.M{"slug": "backpack", "name": "Backpack"})
+	api.insertClass(t, "barbarian", "Barbarian", 12)
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := equipmentv1.NewEquipmentServiceClient(conn).ListEquipment(ctx, &equipmentv1.ListEquipmentRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "backpack" || items[0].GetName() != "Backpack" {
+		t.Fatalf("ListEquipment returned %v", items)
+	}
+}
