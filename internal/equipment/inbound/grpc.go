@@ -22,7 +22,7 @@ func NewGRPCHandler(service DetailService, list func(context.Context) ([]platfor
 func (h *GRPCHandler) ListEquipment(ctx context.Context, _ *equipmentv1.ListEquipmentRequest) (*equipmentv1.ListEquipmentResponse, error) {
 	summaries, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "equipment", "")
 	}
 	response := &equipmentv1.ListEquipmentResponse{}
 	for _, summary := range summaries {
