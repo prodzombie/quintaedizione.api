@@ -9,6 +9,21 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestE2E_GRPCListProficiencies(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "proficiencies", "light-armor", bson.M{"slug": "light-armor", "name": "Light Armor"})
+	api.insertDocument(t, "classes", "fighter", bson.M{"slug": "fighter", "name": "Fighter"})
+	ctx, conn := newCatalogGRPCClient(t)
+	response, err := pb.NewProficienciesServiceClient(conn).ListProficiencies(ctx, &pb.ListProficienciesRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := response.GetItems()
+	if len(items) != 1 || items[0].GetSlug() != "light-armor" || items[0].GetName() != "Light Armor" {
+		t.Fatalf("ListProficiencies = %v, want only Light Armor", items)
+	}
+}
+
 func TestE2E_GRPCGetProficiency(t *testing.T) {
 	api.clearCollections(t)
 	api.insertDocument(t, "proficiencies", "light-armor", bson.M{"slug": "light-armor", "name": "Light Armor", "reference": bson.M{"slug": "light-armor", "name": "Light Armor"}})
