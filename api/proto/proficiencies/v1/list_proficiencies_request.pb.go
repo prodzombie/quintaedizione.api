@@ -23,6 +23,8 @@ const (
 
 type ListProficienciesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,12 +59,29 @@ func (*ListProficienciesRequest) Descriptor() ([]byte, []int) {
 	return file_proficiencies_v1_list_proficiencies_request_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *ListProficienciesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListProficienciesRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
 var File_proficiencies_v1_list_proficiencies_request_proto protoreflect.FileDescriptor
 
 const file_proficiencies_v1_list_proficiencies_request_proto_rawDesc = "" +
 	"\n" +
-	"1proficiencies/v1/list_proficiencies_request.proto\x12\x10proficiencies.v1\"\x1a\n" +
-	"\x18ListProficienciesRequestBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
+	"1proficiencies/v1/list_proficiencies_request.proto\x12\x10proficiencies.v1\"V\n" +
+	"\x18ListProficienciesRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageTokenBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
 
 var (
 	file_proficiencies_v1_list_proficiencies_request_proto_rawDescOnce sync.Once
