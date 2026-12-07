@@ -77,7 +77,7 @@ func TestSpellListReturnsLocalizedSummaries(t *testing.T) {
 	checkList(t, router, "/v1/spells", 200, `{"items":[{"slug":"light","name":"Light"}]}`)
 }
 
-func TestUnpaginatedCatalogListReturnsEverySummary(t *testing.T) {
+func TestCatalogListContinuesPastTheDefaultPage(t *testing.T) {
 	db, _ := listApp(t, "5.5e")
 	want := make([]platformmongo.Summary, shared.DefaultLimit+1)
 	for i := range want {
@@ -87,9 +87,14 @@ func TestUnpaginatedCatalogListReturnsEverySummary(t *testing.T) {
 	}
 	seedSummary(t, db, "spells", "5e", "en", "old-spell", "Spell")
 	seedSummary(t, db, "spells", "5.5e", "it", "luce", "Luce")
-	got, err := platformmongo.ListAllSummaries(t.Context(), db.Collection("spells"), "5.5e")
-	if err != nil || !reflect.DeepEqual(got, want) {
-		t.Fatalf("ListAllSummaries = %v, %v; want %v", got, err, want)
+	read := catalogPageReader(db.Collection("spells"), "5.5e", nil)
+	first, token, err := read(t.Context(), 0, "", nil)
+	if err != nil || token == "" || !reflect.DeepEqual(first, want[:shared.DefaultLimit]) {
+		t.Fatalf("first page = %v, %q, %v", first, token, err)
+	}
+	last, end, err := read(t.Context(), 0, token, nil)
+	if err != nil || end != "" || !reflect.DeepEqual(last, want[shared.DefaultLimit:]) {
+		t.Fatalf("last page = %v, %q, %v", last, end, err)
 	}
 }
 
