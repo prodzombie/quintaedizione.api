@@ -4,13 +4,36 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"net/http"
 	"strings"
+
+	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
 
 // Cursor is the position of the last item in a list ordered by name and ID.
 type Cursor struct {
 	Name string `json:"name"`
 	ID   string `json:"id"`
+}
+
+func ParseCursorListFilter(r *http.Request) (shared.CursorListFilter, error) {
+	query := r.URL.Query()
+	if query.Has("$offset") {
+		return shared.CursorListFilter{}, errors.New("$offset is not supported; use $after")
+	}
+	list, err := shared.NewListFilterFromRequest(r)
+	filter := shared.CursorListFilter{ListFilter: list}
+	if err != nil {
+		return filter, err
+	}
+	if query.Has("$after") {
+		cursor, err := DecodeCursor(query.Get("$after"))
+		if err != nil {
+			return filter, err
+		}
+		filter.After = &shared.ListPosition{Name: cursor.Name, ID: cursor.ID}
+	}
+	return filter, nil
 }
 
 func (c Cursor) Encode() string {
