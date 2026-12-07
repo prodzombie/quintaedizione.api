@@ -58,3 +58,13 @@ func TestGetBackgroundReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetBackgroundRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: backgrounds.NewService(backgroundErrorRepo{})}
+	for _, req := range []*pb.GetBackgroundRequest{nil, {Slug: "bad.slug"}} {
+		_, err := handler.GetBackground(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetBackground(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}

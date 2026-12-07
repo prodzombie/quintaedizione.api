@@ -15,6 +15,9 @@ type GRPCHandler struct {
 }
 
 func (h *GRPCHandler) GetBackground(ctx context.Context, req *pb.GetBackgroundRequest) (*pb.GetBackgroundResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.Get(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "background", req.GetSlug())
