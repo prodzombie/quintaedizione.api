@@ -67,3 +67,13 @@ func TestGetSubclassReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetSubclassRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: classes.NewService(subclassErrorRepo{}, nil)}
+	for _, req := range []*pb.GetSubclassRequest{{ClassSlug: "barbarian", Slug: "!"}, {ClassSlug: "!", Slug: "berserker"}} {
+		_, err := handler.GetSubclass(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetSubclass(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}

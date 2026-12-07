@@ -64,6 +64,12 @@ func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassR
 }
 
 func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclassRequest) (*classesv1.GetSubclassResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetClassSlug()); err != nil {
+		return nil, err
+	}
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetSubclass(ctx, req.GetClassSlug(), req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "subclass", req.GetSlug())
