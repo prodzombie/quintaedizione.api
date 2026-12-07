@@ -3,6 +3,7 @@ package inbound
 import (
 	"context"
 	"errors"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	"net/http"
 
 	"google.golang.org/grpc/codes"
@@ -65,7 +66,7 @@ func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassR
 func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclassRequest) (*classesv1.GetSubclassResponse, error) {
 	record, err := h.service.GetSubclass(ctx, req.GetClassSlug(), req.GetSlug())
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "subclass", req.GetSlug())
 	}
 	detail := &classesv1.Subclass{Slug: record.Slug, Name: record.Name, Flavor: record.Flavor}
 
