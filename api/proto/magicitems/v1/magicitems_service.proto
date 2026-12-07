@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package magicitems.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1";
+
+service MagicItemsService {
+  rpc GetMagicItem(GetMagicItemRequest) returns (GetMagicItemResponse);
+}
+
+message GetMagicItemRequest {
+  string slug = 1;
+}
+
+message GetMagicItemResponse {
+  MagicItem magic_item = 1;
+}
+
+message MagicItem {
+  string slug = 1;
+  string name = 2;
+  string rarity_name = 3;
+}
