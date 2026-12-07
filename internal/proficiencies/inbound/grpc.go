@@ -4,6 +4,7 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1"
+	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
@@ -30,6 +31,9 @@ func (h *GRPCHandler) ListProficiencies(ctx context.Context, req *pb.ListProfici
 }
 
 func (h *GRPCHandler) GetProficiency(ctx context.Context, req *pb.GetProficiencyRequest) (*pb.GetProficiencyResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.Get(ctx, req.GetSlug())
 	if err != nil {
 		return nil, err
