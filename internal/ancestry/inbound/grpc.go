@@ -29,6 +29,9 @@ func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest)
 }
 
 func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.GetRaceResponse, error) {
+	if err := platformgrpc.ValidateSlug(req.GetSlug()); err != nil {
+		return nil, err
+	}
 	record, err := h.service.GetRace(ctx, req.GetSlug())
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "race", req.GetSlug())

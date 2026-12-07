@@ -56,3 +56,13 @@ func TestGetRaceReadStatus(t *testing.T) {
 		}
 	}
 }
+
+func TestGetRaceRejectsInvalidSlug(t *testing.T) {
+	handler := &GRPCHandler{service: ancestry.NewService(raceErrorRepo{}, "5e")}
+	for _, req := range []*pb.GetRaceRequest{nil, {Slug: "bad.slug"}} {
+		_, err := handler.GetRace(t.Context(), req)
+		if status.Code(err) != codes.InvalidArgument {
+			t.Errorf("GetRace(%v) returned %v, want InvalidArgument", req, err)
+		}
+	}
+}
