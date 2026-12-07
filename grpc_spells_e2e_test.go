@@ -11,14 +11,14 @@ import (
 
 func TestE2E_GRPCGetSpell(t *testing.T) {
 	api.clearCollections(t)
-	api.insertDocument(t, "spells", "acid-arrow", bson.M{"slug": "acid-arrow", "name": "Acid Arrow", "range": "90 feet"})
+	api.insertDocument(t, "spells", "acid-arrow", bson.M{"slug": "acid-arrow", "name": "Acid Arrow", "range": "90 feet", "school": bson.M{"slug": "evocation"}})
 	ctx, conn := newCatalogGRPCClient(t)
 	response, err := pb.NewSpellsServiceClient(conn).GetSpell(ctx, &pb.GetSpellRequest{Slug: "acid-arrow"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	detail := response.GetSpell()
-	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetRange() != "90 feet" {
+	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetRange() != "90 feet" || detail.GetSchoolSlug() != "evocation" {
 		t.Fatalf("GetSpell = %v, want Acid Arrow with range %q", detail, "90 feet")
 	}
 }
