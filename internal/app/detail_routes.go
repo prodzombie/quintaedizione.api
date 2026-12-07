@@ -8,6 +8,10 @@ import (
 
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 
+	"github.com/prodzombie/quintaedizione.api/internal/conditions"
+	conditionsin "github.com/prodzombie/quintaedizione.api/internal/conditions/inbound"
+	conditionsout "github.com/prodzombie/quintaedizione.api/internal/conditions/outbound"
+
 	"github.com/prodzombie/quintaedizione.api/internal/alignments"
 	alignmentsin "github.com/prodzombie/quintaedizione.api/internal/alignments/inbound"
 	alignmentsout "github.com/prodzombie/quintaedizione.api/internal/alignments/outbound"
@@ -66,6 +70,10 @@ func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger
 		routes.Get("/", listSummaries(db.Collection(collection), edition, predicate))
 		r.Mount("/"+collection, routes)
 	}
+
+	conditionsRepo := conditionsout.NewMongoRepository(db, edition)
+	conditionsHandler := conditionsin.NewHandler(conditions.NewService(conditionsRepo))
+	mount("conditions", conditionsHandler.Routes(), nil)
 
 	alignmentsRepo := alignmentsout.NewMongoRepository(db, edition)
 	alignmentsHandler := alignmentsin.NewHandler(alignments.NewService(alignmentsRepo))

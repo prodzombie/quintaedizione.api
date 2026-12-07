@@ -1,0 +1,111 @@
+[
+  {
+    "name": "5e_conditions_blinded",
+    "edition": "5e",
+    "path": "/v1/conditions/blinded",
+    "seed": [
+      {
+        "collection": "conditions",
+        "data": {
+          "slug": "blinded",
+          "name": "Blinded",
+          "desc": [
+            "- A blinded creature can't see and automatically fails any ability check that requires sight.",
+            "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
+          ]
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "blinded",
+      "name": "Blinded",
+      "description": [
+        "- A blinded creature can't see and automatically fails any ability check that requires sight.",
+        "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
+      ]
+    }
+  },
+  {
+    "name": "conditions_unknown",
+    "edition": "5e",
+    "path": "/v1/conditions/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Condition with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "conditions_invalid",
+    "edition": "5e",
+    "path": "/v1/conditions/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "condition_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "conditions_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/conditions/blinded",
+    "seed": [
+      {
+        "collection": "conditions",
+        "data": {
+          "slug": "blinded",
+          "name": "Blinded",
+          "desc": [
+            "- A blinded creature can't see and automatically fails any ability check that requires sight.",
+            "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
+          ]
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Condition with id 'blinded' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_conditions_blinded",
+    "edition": "5.5e",
+    "path": "/v1/conditions/blinded",
+    "seed": [
+      {
+        "collection": "conditions",
+        "data": {
+          "slug": "blinded",
+          "name": "Blinded",
+          "description": "While you have the Blinded condition, you experience the following effects.\n**Can't See.** You can't see and automatically fail any ability check that requires sight.\n**Attacks Affected.** Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "blinded",
+      "name": "Blinded",
+      "description": "While you have the Blinded condition, you experience the following effects.\n**Can't See.** You can't see and automatically fail any ability check that requires sight.\n**Attacks Affected.** Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+    }
+  }
+]
