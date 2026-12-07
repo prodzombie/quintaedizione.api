@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package classes.v1;
+
+import "classes/v1/summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
+
+message ListClassesResponse {
+  repeated Summary items = 1;
+}

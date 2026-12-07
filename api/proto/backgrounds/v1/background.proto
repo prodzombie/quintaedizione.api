@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package backgrounds.v1;
+
+import "backgrounds/v1/feat_reference.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
+
+message Background {
+  string slug = 1;
+  string name = 2;
+  FeatReference feat = 3;
+}

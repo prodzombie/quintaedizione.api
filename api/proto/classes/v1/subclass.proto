@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package classes.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
+
+message Subclass {
+  string slug = 1;
+  string name = 2;
+  string flavor = 3;
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package abilities.v1;
+
+import "abilities/v1/skill.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
+
+message GetSkillResponse {
+  Skill skill = 1;
+}

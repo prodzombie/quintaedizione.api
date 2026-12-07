@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package backgrounds.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
+
+message ListBackgroundsRequest {}

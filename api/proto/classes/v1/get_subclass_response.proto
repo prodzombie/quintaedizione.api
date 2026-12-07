@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package classes.v1;
+
+import "classes/v1/subclass.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
+
+message GetSubclassResponse {
+  Subclass subclass = 1;
+}

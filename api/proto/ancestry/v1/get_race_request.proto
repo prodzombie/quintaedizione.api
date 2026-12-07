@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package ancestry.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
+
+message GetRaceRequest {
+  string slug = 1;
+}
