@@ -36,3 +36,15 @@ func TestE2E_GRPCListBackgrounds(t *testing.T) {
 		t.Fatalf("ListBackgrounds returned %v, want Acolyte", items)
 	}
 }
+
+func TestE2E_GRPCListBackgroundsPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "backgrounds", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewBackgroundsServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListBackgroundsResponse, error) {
+		return client.ListBackgrounds(ctx, &pb.ListBackgroundsRequest{PageSize: 1, PageToken: token})
+	})
+}
