@@ -37,6 +37,10 @@ func New(cfg *config.Config, logger *slog.Logger) (*App, error) {
 		return nil, fmt.Errorf("connect to database: %w", err)
 	}
 
+	return newApp(client, cfg, logger), nil
+}
+
+func newApp(client *mongo.Client, cfg *config.Config, logger *slog.Logger) *App {
 	if cfg.APIKey == "" {
 		logger.Warn("API_KEY is not set — authentication is disabled (dev mode)")
 	}
@@ -52,7 +56,7 @@ func New(cfg *config.Config, logger *slog.Logger) (*App, error) {
 	app := &App{deps: deps, client: client}
 	app.setupRoutes()
 
-	return app, nil
+	return app
 }
 
 func (a *App) setupRoutes() {

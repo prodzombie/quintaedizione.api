@@ -4,8 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"regexp"
-	"slices"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -46,13 +44,6 @@ type mongoSubclassData struct {
 	SubclassFields classes.SubclassFields `bson:",inline"`
 }
 
-func (r *MongoRepository) sourceName() string {
-	if r.edition == "5e" {
-		return "DND 2014"
-	}
-	return "DND 2024"
-}
-
 func decodeClass(record platformmongo.Envelope[mongoClassData]) classes.Class {
 	return classes.Class{
 		Slug:        record.Slug,
@@ -85,50 +76,16 @@ func (r *MongoRepository) GetByID(ctx context.Context, id string) (*classes.Clas
 	return &result, nil
 }
 
-func (r *MongoRepository) listFilter(filter shared.ListFilter) bson.D {
-	query := bson.D{{Key: "edition", Value: r.edition}, {Key: "language", Value: "en"}}
-	if filter.Name != nil {
-		query = append(query, bson.E{Key: "data.name", Value: bson.Regex{Pattern: regexp.QuoteMeta(*filter.Name), Options: "i"}})
-	}
-	return query
-}
-
-func (r *MongoRepository) includesSource(filter shared.ListFilter) bool {
-	return len(filter.Sources) == 0 ||
-		slices.Contains(filter.Sources, r.sourceName())
-}
-
 func (r *MongoRepository) List(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error) {
 	result := make([]classes.Class, 0)
-	if !r.includesSource(filter.ListFilter) {
+	if !platformmongo.IncludesSource(r.edition, filter.Sources) {
 		return result, false, nil
 	}
 
-	query := r.listFilter(filter.ListFilter)
-	direction, comparison := 1, "$gt"
-	if filter.Sort == shared.SortDesc {
-		direction, comparison = -1, "$lt"
-	}
-	if filter.After != nil {
-		query = append(query, bson.E{Key: "$or", Value: bson.A{
-			bson.M{"data.name": bson.M{comparison: filter.After.Name}},
-			bson.M{"data.name": filter.After.Name, "slug": bson.M{comparison: filter.After.ID}},
-		}})
-	}
-	opts := options.Find().
-		SetSort(bson.D{{Key: "data.name", Value: direction}, {Key: "slug", Value: direction}}).
-		SetLimit(int64(filter.Limit) + 1)
-	cursor, err := r.classes.Find(ctx, query, opts)
+	query := platformmongo.ListQuery(r.edition, filter.ListFilter)
+	records, hasMore, err := platformmongo.FindPage[platformmongo.Envelope[mongoClassData]](ctx, r.classes, query, filter, nil)
 	if err != nil {
 		return nil, false, fmt.Errorf("list classes from MongoDB: %w", err)
-	}
-	var records []platformmongo.Envelope[mongoClassData]
-	if err := cursor.All(ctx, &records); err != nil {
-		return nil, false, fmt.Errorf("decode MongoDB classes: %w", err)
-	}
-	hasMore := len(records) > filter.Limit
-	if hasMore {
-		records = records[:filter.Limit]
 	}
 	for _, record := range records {
 		result = append(result, decodeClass(record))
@@ -138,11 +95,11 @@ func (r *MongoRepository) List(ctx context.Context, filter classes.ClassesListFi
 
 func (r *MongoRepository) ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error) {
 	result := make([]classes.Subclass, 0)
-	if !r.includesSource(filter) {
+	if !platformmongo.IncludesSource(r.edition, filter.Sources) {
 		return result, 0, nil
 	}
 
-	query := append(r.listFilter(filter), bson.E{Key: "data.class.slug", Value: classID})
+	query := append(platformmongo.ListQuery(r.edition, filter), bson.E{Key: "data.class.slug", Value: classID})
 	total, err := r.subclasses.CountDocuments(ctx, query)
 	if err != nil {
 		return nil, 0, fmt.Errorf("count subclasses from MongoDB: %w", err)

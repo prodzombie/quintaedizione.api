@@ -27,6 +27,16 @@ type ListFilter struct {
 	Offset  int
 }
 
+type ListPosition struct {
+	Name string
+	ID   string
+}
+
+type CursorListFilter struct {
+	ListFilter
+	After *ListPosition
+}
+
 type listFilterRequest struct {
 	Name   string `validate:"max=100"`
 	Sort   string `validate:"omitempty,oneof=asc desc"`

@@ -38,24 +38,10 @@ func (h *Handler) Routes() chi.Router {
 }
 
 func (h *Handler) ListClasses(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query()
-	if query.Has("$offset") {
-		shared.WriteError(w, shared.NewBadRequestError("$offset is not supported; use $after", nil))
-		return
-	}
-	listFilter, err := shared.NewListFilterFromRequest(r)
+	filter, err := platformhttp.ParseCursorListFilter(r)
 	if err != nil {
 		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
 		return
-	}
-	filter := classes.ClassesListFilter{ListFilter: listFilter}
-	if query.Has("$after") {
-		cursor, err := platformhttp.DecodeCursor(query.Get("$after"))
-		if err != nil {
-			shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
-			return
-		}
-		filter.After = &classes.ClassesPosition{Name: cursor.Name, ID: cursor.ID}
 	}
 
 	classes, hasMore, err := h.service.ListClasses(r.Context(), filter)

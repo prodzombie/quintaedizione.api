@@ -6,15 +6,8 @@ import (
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
 
-type ClassesPosition struct {
-	Name string
-	ID   string
-}
-
-type ClassesListFilter struct {
-	shared.ListFilter
-	After *ClassesPosition
-}
+type ClassesPosition = shared.ListPosition
+type ClassesListFilter = shared.CursorListFilter
 
 type Repository interface {
 	List(ctx context.Context, filter ClassesListFilter) ([]Class, bool, error)

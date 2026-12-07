@@ -8,17 +8,30 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/go-chi/chi/v5"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"gopkg.in/yaml.v3"
 
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 )
 
+func contractApp(t *testing.T) *App {
+	t.Helper()
+	client, err := mongo.Connect()
+	if err != nil {
+		t.Fatal(err)
+	}
+	app := newApp(client, &config.Config{Database: config.DatabaseConfig{Name: "contract"}, APIKey: "test"}, slog.Default())
+	t.Cleanup(func() {
+		if err := app.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+	return app
+}
+
 func TestSwaggerServesV1ClassContract(t *testing.T) {
-	app := &App{deps: &Dependencies{
-		Logger: slog.Default(),
-		Config: &config.Config{},
-	}}
-	app.setupRoutes()
+	app := contractApp(t)
 
 	response := httptest.NewRecorder()
 	app.Router().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/swagger", nil))
@@ -77,9 +90,56 @@ func TestSwaggerServesV1ClassContract(t *testing.T) {
 	})
 }
 
+func TestPublishedDetailRoutesMatchProtectedRouter(t *testing.T) {
+	app := contractApp(t)
+	response := httptest.NewRecorder()
+	app.Router().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/swagger", nil))
+	var spec struct {
+		Paths map[string]struct {
+			Get struct {
+				Security []map[string][]string
+			}
+		}
+	}
+	if err := yaml.Unmarshal(response.Body.Bytes(), &spec); err != nil {
+		t.Fatal(err)
+	}
+	registered := make(map[string]bool)
+	err := chi.Walk(app.router, func(method, route string, _ http.Handler, _ ...func(http.Handler) http.Handler) error {
+		if method != http.MethodGet || !strings.HasPrefix(route, "/v1/") {
+			return nil
+		}
+		path := strings.TrimSuffix(strings.TrimPrefix(route, "/v1"), "/")
+		registered[path] = true
+		operation, ok := spec.Paths[path]
+		if !ok || !reflect.DeepEqual(operation.Get.Security, []map[string][]string{{"ApiKey": {}}}) {
+			t.Errorf("missing secured GET operation for %s", path)
+		}
+		requestPath := route
+		for strings.Contains(requestPath, "{") {
+			start := strings.Index(requestPath, "{")
+			end := strings.Index(requestPath[start:], "}") + start
+			requestPath = requestPath[:start] + "test" + requestPath[end+1:]
+		}
+		result := httptest.NewRecorder()
+		app.Router().ServeHTTP(result, httptest.NewRequest(method, requestPath, nil))
+		if result.Code != http.StatusUnauthorized {
+			t.Errorf("unauthenticated %s returned %d", route, result.Code)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for path := range spec.Paths {
+		if !registered[path] {
+			t.Errorf("published path %s has no registered GET route", path)
+		}
+	}
+}
+
 func TestClassDetailContractDescribesEventsAndFeatureScales(t *testing.T) {
-	app := &App{deps: &Dependencies{Logger: slog.Default(), Config: &config.Config{}}}
-	app.setupRoutes()
+	app := contractApp(t)
 	response := httptest.NewRecorder()
 	app.Router().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/swagger", nil))
 	var spec struct {
@@ -118,8 +178,7 @@ func TestClassDetailContractDescribesEventsAndFeatureScales(t *testing.T) {
 }
 
 func TestClassDetailContractDocumentsEventStateAndTypedRules(t *testing.T) {
-	app := &App{deps: &Dependencies{Logger: slog.Default(), Config: &config.Config{}}}
-	app.setupRoutes()
+	app := contractApp(t)
 	response := httptest.NewRecorder()
 	app.Router().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/swagger", nil))
 	var spec struct {
