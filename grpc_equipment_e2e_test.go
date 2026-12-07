@@ -39,3 +39,26 @@ func TestE2E_GRPCListEquipment(t *testing.T) {
 		t.Fatalf("ListEquipment returned %v", items)
 	}
 }
+
+func TestE2E_GRPCListEquipmentContinuesAcrossEqualNames(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"beta", "alpha"} {
+		api.insertDocument(t, "equipment", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := equipmentv1.NewEquipmentServiceClient(conn)
+	first, err := client.ListEquipment(ctx, &equipmentv1.ListEquipmentRequest{PageSize: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(first.GetItems()) != 1 || first.GetItems()[0].GetSlug() != "alpha" || first.GetNextPageToken() == "" {
+		t.Fatalf("first page = %v, want alpha and a continuation token", first)
+	}
+	second, err := client.ListEquipment(ctx, &equipmentv1.ListEquipmentRequest{PageSize: 1, PageToken: first.GetNextPageToken()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(second.GetItems()) != 1 || second.GetItems()[0].GetSlug() != "beta" || second.GetNextPageToken() != "" {
+		t.Fatalf("second page = %v, want beta and no continuation token", second)
+	}
+}
