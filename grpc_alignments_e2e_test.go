@@ -36,3 +36,15 @@ func TestE2E_GRPCListAlignments(t *testing.T) {
 		t.Fatalf("ListAlignments returned %v, want Lawful Good", items)
 	}
 }
+
+func TestE2E_GRPCListAlignmentsPagination(t *testing.T) {
+	api.clearCollections(t)
+	for _, slug := range []string{"zulu", "alpha"} {
+		api.insertDocument(t, "alignments", slug, bson.M{"slug": slug, "name": "Same"})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewAlignmentsServiceClient(conn)
+	checkCatalogPages(t, func(token string) (*pb.ListAlignmentsResponse, error) {
+		return client.ListAlignments(ctx, &pb.ListAlignmentsRequest{PageSize: 1, PageToken: token})
+	})
+}
