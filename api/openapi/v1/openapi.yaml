@@ -298,6 +298,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /proficiencies/{proficiency_slug}:
+    get:
+      operationId: getProficiency
+      summary: Get proficiencies detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: proficiency_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ProficiencyDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -355,6 +375,18 @@ paths:
     get:
       operationId: listFeats
       summary: List feats
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
+  /proficiencies:
+    parameters:
+      - name: class
+        in: query
+        description: "Slug of an associated class."
+        schema: {type: string}
+    get:
+      operationId: listProficiencies
+      summary: List proficiencies
       security: [{ApiKey: []}]
       parameters: *cursorListParameters
       responses: *summaryListResponses
@@ -471,6 +503,17 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    ProficiencyDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        backgrounds: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        races: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        reference: {$ref: "#/components/schemas/SRDReference"}
+        slug: {type: string}
+        type: {type: string}
     AbilityScoreDetail:
       type: object
       required: [slug, name]

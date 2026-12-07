@@ -1,0 +1,16 @@
+package proficiencies
+
+type Proficiency struct {
+	Slug        string       `json:"slug" bson:"slug"`
+	Name        string       `json:"name" bson:"name"`
+	Type        string       `json:"type" bson:"type"`
+	Classes     []Reference  `json:"classes" bson:"classes"`
+	Races       *[]Reference `json:"races,omitempty" bson:"races,omitempty"`
+	Backgrounds *[]Reference `json:"backgrounds,omitempty" bson:"backgrounds,omitempty"`
+	Reference   Reference    `json:"reference" bson:"reference"`
+}
+
+type Reference struct {
+	Slug string `json:"slug" bson:"slug"`
+	Name string `json:"name" bson:"name"`
+}

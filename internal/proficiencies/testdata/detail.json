@@ -1,0 +1,293 @@
+[
+  {
+    "name": "5e_proficiencies_light-armor",
+    "edition": "5e",
+    "path": "/v1/proficiencies/light-armor",
+    "seed": [
+      {
+        "collection": "proficiencies",
+        "data": {
+          "slug": "light-armor",
+          "type": "Armor",
+          "name": "Light Armor",
+          "classes": [
+            {
+              "slug": "barbarian",
+              "name": "Barbarian"
+            },
+            {
+              "slug": "bard",
+              "name": "Bard"
+            },
+            {
+              "slug": "cleric",
+              "name": "Cleric"
+            },
+            {
+              "slug": "druid",
+              "name": "Druid"
+            },
+            {
+              "slug": "ranger",
+              "name": "Ranger"
+            },
+            {
+              "slug": "rogue",
+              "name": "Rogue"
+            },
+            {
+              "slug": "warlock",
+              "name": "Warlock"
+            }
+          ],
+          "races": [],
+          "reference": {
+            "slug": "light-armor",
+            "name": "Light Armor"
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "light-armor",
+      "type": "Armor",
+      "name": "Light Armor",
+      "classes": [
+        {
+          "slug": "barbarian",
+          "name": "Barbarian"
+        },
+        {
+          "slug": "bard",
+          "name": "Bard"
+        },
+        {
+          "slug": "cleric",
+          "name": "Cleric"
+        },
+        {
+          "slug": "druid",
+          "name": "Druid"
+        },
+        {
+          "slug": "ranger",
+          "name": "Ranger"
+        },
+        {
+          "slug": "rogue",
+          "name": "Rogue"
+        },
+        {
+          "slug": "warlock",
+          "name": "Warlock"
+        }
+      ],
+      "races": [],
+      "reference": {
+        "slug": "light-armor",
+        "name": "Light Armor"
+      }
+    }
+  },
+  {
+    "name": "proficiencies_unknown",
+    "edition": "5e",
+    "path": "/v1/proficiencies/unknown-slug",
+    "seed": [],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Proficiency with id 'unknown-slug' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "proficiencies_invalid",
+    "edition": "5e",
+    "path": "/v1/proficiencies/bad.slug",
+    "seed": [],
+    "status": 400,
+    "want": {
+      "errors": [
+        {
+          "code": "BAD_REQUEST",
+          "title": "Bad Request",
+          "detail": "proficiency_slug contains invalid characters (allowed: a-z, A-Z, 0-9, -, _)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "proficiencies_foreign_edition_only",
+    "edition": "5.5e",
+    "path": "/v1/proficiencies/light-armor",
+    "seed": [
+      {
+        "collection": "proficiencies",
+        "data": {
+          "slug": "light-armor",
+          "type": "Armor",
+          "name": "Light Armor",
+          "classes": [
+            {
+              "slug": "barbarian",
+              "name": "Barbarian"
+            },
+            {
+              "slug": "bard",
+              "name": "Bard"
+            },
+            {
+              "slug": "cleric",
+              "name": "Cleric"
+            },
+            {
+              "slug": "druid",
+              "name": "Druid"
+            },
+            {
+              "slug": "ranger",
+              "name": "Ranger"
+            },
+            {
+              "slug": "rogue",
+              "name": "Rogue"
+            },
+            {
+              "slug": "warlock",
+              "name": "Warlock"
+            }
+          ],
+          "races": [],
+          "reference": {
+            "slug": "light-armor",
+            "name": "Light Armor"
+          }
+        },
+        "edition": "5e"
+      }
+    ],
+    "status": 404,
+    "want": {
+      "errors": [
+        {
+          "code": "NOT_FOUND",
+          "title": "Not Found",
+          "detail": "Proficiency with id 'light-armor' not found"
+        }
+      ]
+    }
+  },
+  {
+    "name": "5.5e_proficiencies_light-armor",
+    "edition": "5.5e",
+    "path": "/v1/proficiencies/light-armor",
+    "seed": [
+      {
+        "collection": "proficiencies",
+        "data": {
+          "slug": "light-armor",
+          "type": "Armor",
+          "name": "Light Armor",
+          "classes": [
+            {
+              "slug": "barbarian",
+              "name": "Barbarian"
+            },
+            {
+              "slug": "bard",
+              "name": "Bard"
+            },
+            {
+              "slug": "cleric",
+              "name": "Cleric"
+            },
+            {
+              "slug": "druid",
+              "name": "Druid"
+            },
+            {
+              "slug": "fighter",
+              "name": "Fighter"
+            },
+            {
+              "slug": "paladin",
+              "name": "Paladin"
+            },
+            {
+              "slug": "ranger",
+              "name": "Ranger"
+            },
+            {
+              "slug": "rogue",
+              "name": "Rogue"
+            },
+            {
+              "slug": "warlock",
+              "name": "Warlock"
+            }
+          ],
+          "backgrounds": [],
+          "reference": {
+            "slug": "light-armor",
+            "name": "Light Armor"
+          }
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "light-armor",
+      "type": "Armor",
+      "name": "Light Armor",
+      "classes": [
+        {
+          "slug": "barbarian",
+          "name": "Barbarian"
+        },
+        {
+          "slug": "bard",
+          "name": "Bard"
+        },
+        {
+          "slug": "cleric",
+          "name": "Cleric"
+        },
+        {
+          "slug": "druid",
+          "name": "Druid"
+        },
+        {
+          "slug": "fighter",
+          "name": "Fighter"
+        },
+        {
+          "slug": "paladin",
+          "name": "Paladin"
+        },
+        {
+          "slug": "ranger",
+          "name": "Ranger"
+        },
+        {
+          "slug": "rogue",
+          "name": "Rogue"
+        },
+        {
+          "slug": "warlock",
+          "name": "Warlock"
+        }
+      ],
+      "backgrounds": [],
+      "reference": {
+        "slug": "light-armor",
+        "name": "Light Armor"
+      }
+    }
+  }
+]
