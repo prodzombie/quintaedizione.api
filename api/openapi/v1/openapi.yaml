@@ -178,6 +178,26 @@ paths:
               schema: {$ref: "#/components/schemas/SubclassDetail"}
         default:
           $ref: "#/components/responses/Error"
+  /backgrounds/{background_slug}:
+    get:
+      operationId: getBackground
+      summary: Get backgrounds detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: background_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/BackgroundDetail"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /spells:
     parameters:
       - name: class
@@ -207,6 +227,18 @@ paths:
         "400": {$ref: "#/components/responses/Error"}
         "401": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /backgrounds:
+    parameters:
+      - name: feat
+        in: query
+        description: "Slug of the granted feat."
+        schema: {type: string}
+    get:
+      operationId: listBackgrounds
+      summary: List backgrounds
+      security: [{ApiKey: []}]
+      parameters: *cursorListParameters
+      responses: *summaryListResponses
   /spells/{spell_slug}:
     get:
       operationId: getSpell
@@ -284,6 +316,27 @@ components:
         school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    BackgroundDetail:
+      type: object
+      required: [slug, name]
+      properties:
+        ability_scores: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        bonds: {type: object}
+        equipment_options: {type: array, items: {type: object}}
+        feat: {$ref: "#/components/schemas/SRDReference"}
+        feature: {type: object}
+        flaws: {type: object}
+        ideals: {type: object}
+        language_options: {type: object}
+        name: {type: string}
+        personality_traits: {type: object}
+        proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        proficiency_choices: {type: array, items: {type: object}}
+        slug: {type: string}
+        starting_equipment: {type: array, items: {type: object}}
+        starting_equipment_options: {type: array, items: {type: object}}
+        starting_gold: {type: object}
+        starting_proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     Class:
       allOf:
         - $ref: "#/components/schemas/ClassFacts"

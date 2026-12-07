@@ -114,6 +114,7 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
 | GET | `/v1/spells/{spell_slug}` | Spell detail |
+| GET | `/v1/backgrounds/{background_slug}` | Background detail |
 
 Every top-level resource in this table also supports GET on its collection path.
 For example, `GET /v1/spells?$limit=2` returns spell summaries in `items`,
