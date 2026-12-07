@@ -25,19 +25,24 @@ var File_classes_v1_classes_service_proto protoreflect.FileDescriptor
 const file_classes_v1_classes_service_proto_rawDesc = "" +
 	"\n" +
 	" classes/v1/classes_service.proto\x12\n" +
-	"classes.v1\x1a\"classes/v1/get_class_request.proto\x1a#classes/v1/get_class_response.proto2W\n" +
+	"classes.v1\x1a\"classes/v1/get_class_request.proto\x1a#classes/v1/get_class_response.proto\x1a%classes/v1/get_subclass_request.proto\x1a&classes/v1/get_subclass_response.proto2\xa7\x01\n" +
 	"\x0eClassesService\x12E\n" +
-	"\bGetClass\x12\x1b.classes.v1.GetClassRequest\x1a\x1c.classes.v1.GetClassResponseBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
+	"\bGetClass\x12\x1b.classes.v1.GetClassRequest\x1a\x1c.classes.v1.GetClassResponse\x12N\n" +
+	"\vGetSubclass\x12\x1e.classes.v1.GetSubclassRequest\x1a\x1f.classes.v1.GetSubclassResponseBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
 
 var file_classes_v1_classes_service_proto_goTypes = []any{
-	(*GetClassRequest)(nil),  // 0: classes.v1.GetClassRequest
-	(*GetClassResponse)(nil), // 1: classes.v1.GetClassResponse
+	(*GetClassRequest)(nil),     // 0: classes.v1.GetClassRequest
+	(*GetSubclassRequest)(nil),  // 1: classes.v1.GetSubclassRequest
+	(*GetClassResponse)(nil),    // 2: classes.v1.GetClassResponse
+	(*GetSubclassResponse)(nil), // 3: classes.v1.GetSubclassResponse
 }
 var file_classes_v1_classes_service_proto_depIdxs = []int32{
 	0, // 0: classes.v1.ClassesService.GetClass:input_type -> classes.v1.GetClassRequest
-	1, // 1: classes.v1.ClassesService.GetClass:output_type -> classes.v1.GetClassResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: classes.v1.ClassesService.GetSubclass:input_type -> classes.v1.GetSubclassRequest
+	2, // 2: classes.v1.ClassesService.GetClass:output_type -> classes.v1.GetClassResponse
+	3, // 3: classes.v1.ClassesService.GetSubclass:output_type -> classes.v1.GetSubclassResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -50,6 +55,8 @@ func file_classes_v1_classes_service_proto_init() {
 	}
 	file_classes_v1_get_class_request_proto_init()
 	file_classes_v1_get_class_response_proto_init()
+	file_classes_v1_get_subclass_request_proto_init()
+	file_classes_v1_get_subclass_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

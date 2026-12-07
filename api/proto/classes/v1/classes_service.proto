@@ -4,9 +4,13 @@ package classes.v1;
 
 import "classes/v1/get_class_request.proto";
 import "classes/v1/get_class_response.proto";
+import "classes/v1/get_subclass_request.proto";
+import "classes/v1/get_subclass_response.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
 
 service ClassesService {
   rpc GetClass(GetClassRequest) returns (GetClassResponse);
+
+  rpc GetSubclass(GetSubclassRequest) returns (GetSubclassResponse);
 }

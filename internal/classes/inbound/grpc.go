@@ -14,6 +14,7 @@ import (
 )
 
 type classGetter interface {
+	GetSubclass(context.Context, string, string) (*classes.Subclass, error)
 	GetClass(ctx context.Context, id string) (*classes.Class, error)
 }
 
@@ -57,4 +58,14 @@ func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassR
 		}
 	}
 	return &classesv1.GetClassResponse{Class: class}, nil
+}
+
+func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclassRequest) (*classesv1.GetSubclassResponse, error) {
+	record, err := h.service.GetSubclass(ctx, req.GetClassSlug(), req.GetSlug())
+	if err != nil {
+		return nil, err
+	}
+	detail := &classesv1.Subclass{Slug: record.Slug, Name: record.Name, Flavor: record.Flavor}
+
+	return &classesv1.GetSubclassResponse{Subclass: detail}, nil
 }
