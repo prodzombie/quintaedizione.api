@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package ancestry.v1;
+
+import "ancestry/v1/summary.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
+
+message ListRacesResponse {
+  repeated Summary items = 1;
+}

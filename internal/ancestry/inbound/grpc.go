@@ -8,6 +8,7 @@ import (
 )
 
 type GRPCHandler struct {
+	listRaces   func(context.Context) ([]platformmongo.Summary, error)
 	listSpecies func(context.Context) ([]platformmongo.Summary, error)
 	pb.UnimplementedAncestryServiceServer
 	service *ancestry.Service
@@ -39,6 +40,22 @@ func (h *GRPCHandler) ListSpecies(ctx context.Context, req *pb.ListSpeciesReques
 		return nil, err
 	}
 	response := &pb.ListSpeciesResponse{}
+	for _, record := range records {
+		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
+	}
+	return response, nil
+}
+
+func NewGRPCHandler(service *ancestry.Service, listSpecies, listRaces func(context.Context) ([]platformmongo.Summary, error)) *GRPCHandler {
+	return &GRPCHandler{service: service, listSpecies: listSpecies, listRaces: listRaces}
+}
+
+func (h *GRPCHandler) ListRaces(ctx context.Context, req *pb.ListRacesRequest) (*pb.ListRacesResponse, error) {
+	records, err := h.listRaces(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := &pb.ListRacesResponse{}
 	for _, record := range records {
 		response.Items = append(response.Items, &pb.Summary{Slug: record.Slug, Name: record.Name})
 	}

@@ -22,6 +22,7 @@ const (
 	AncestryService_GetSpecies_FullMethodName  = "/ancestry.v1.AncestryService/GetSpecies"
 	AncestryService_GetRace_FullMethodName     = "/ancestry.v1.AncestryService/GetRace"
 	AncestryService_ListSpecies_FullMethodName = "/ancestry.v1.AncestryService/ListSpecies"
+	AncestryService_ListRaces_FullMethodName   = "/ancestry.v1.AncestryService/ListRaces"
 )
 
 // AncestryServiceClient is the client API for AncestryService service.
@@ -31,6 +32,7 @@ type AncestryServiceClient interface {
 	GetSpecies(ctx context.Context, in *GetSpeciesRequest, opts ...grpc.CallOption) (*GetSpeciesResponse, error)
 	GetRace(ctx context.Context, in *GetRaceRequest, opts ...grpc.CallOption) (*GetRaceResponse, error)
 	ListSpecies(ctx context.Context, in *ListSpeciesRequest, opts ...grpc.CallOption) (*ListSpeciesResponse, error)
+	ListRaces(ctx context.Context, in *ListRacesRequest, opts ...grpc.CallOption) (*ListRacesResponse, error)
 }
 
 type ancestryServiceClient struct {
@@ -71,6 +73,16 @@ func (c *ancestryServiceClient) ListSpecies(ctx context.Context, in *ListSpecies
 	return out, nil
 }
 
+func (c *ancestryServiceClient) ListRaces(ctx context.Context, in *ListRacesRequest, opts ...grpc.CallOption) (*ListRacesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRacesResponse)
+	err := c.cc.Invoke(ctx, AncestryService_ListRaces_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AncestryServiceServer is the server API for AncestryService service.
 // All implementations must embed UnimplementedAncestryServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type AncestryServiceServer interface {
 	GetSpecies(context.Context, *GetSpeciesRequest) (*GetSpeciesResponse, error)
 	GetRace(context.Context, *GetRaceRequest) (*GetRaceResponse, error)
 	ListSpecies(context.Context, *ListSpeciesRequest) (*ListSpeciesResponse, error)
+	ListRaces(context.Context, *ListRacesRequest) (*ListRacesResponse, error)
 	mustEmbedUnimplementedAncestryServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedAncestryServiceServer) GetRace(context.Context, *GetRaceReque
 }
 func (UnimplementedAncestryServiceServer) ListSpecies(context.Context, *ListSpeciesRequest) (*ListSpeciesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListSpecies not implemented")
+}
+func (UnimplementedAncestryServiceServer) ListRaces(context.Context, *ListRacesRequest) (*ListRacesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRaces not implemented")
 }
 func (UnimplementedAncestryServiceServer) mustEmbedUnimplementedAncestryServiceServer() {}
 func (UnimplementedAncestryServiceServer) testEmbeddedByValue()                         {}
@@ -172,6 +188,24 @@ func _AncestryService_ListSpecies_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AncestryService_ListRaces_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRacesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AncestryServiceServer).ListRaces(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AncestryService_ListRaces_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AncestryServiceServer).ListRaces(ctx, req.(*ListRacesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AncestryService_ServiceDesc is the grpc.ServiceDesc for AncestryService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +224,10 @@ var AncestryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSpecies",
 			Handler:    _AncestryService_ListSpecies_Handler,
+		},
+		{
+			MethodName: "ListRaces",
+			Handler:    _AncestryService_ListRaces_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
