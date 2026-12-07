@@ -18,11 +18,11 @@ func NewGRPCHandler(service Service, list platformgrpc.PageReader) *GRPCHandler 
 }
 
 func (h *GRPCHandler) ListLanguages(ctx context.Context, request *languagesv1.ListLanguagesRequest) (*languagesv1.ListLanguagesResponse, error) {
-	summaries, _, err := h.list(ctx, request.GetPageSize(), "", nil)
+	summaries, next, err := h.list(ctx, request.GetPageSize(), request.GetPageToken(), nil)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "languages", "")
 	}
-	response := &languagesv1.ListLanguagesResponse{}
+	response := &languagesv1.ListLanguagesResponse{NextPageToken: next}
 	for _, summary := range summaries {
 		response.Items = append(response.Items, &languagesv1.LanguageSummary{Slug: summary.Slug, Name: summary.Name})
 	}

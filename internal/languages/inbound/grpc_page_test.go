@@ -24,3 +24,19 @@ func TestListLanguagesForwardsPageSize(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestListLanguagesPassesPageTokens(t *testing.T) {
+	read := func(_ context.Context, _ int32, token string, _ url.Values) ([]platformmongo.Summary, string, error) {
+		if token != "previous" {
+			t.Fatalf("page token = %q, want previous", token)
+		}
+		return nil, "next", nil
+	}
+	response, err := NewGRPCHandler(nil, read).ListLanguages(t.Context(), &languagesv1.ListLanguagesRequest{PageToken: "previous"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.GetNextPageToken() != "next" {
+		t.Fatalf("next page token = %q, want next", response.GetNextPageToken())
+	}
+}
