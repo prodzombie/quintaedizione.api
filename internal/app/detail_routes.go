@@ -11,6 +11,10 @@ import (
 	"github.com/prodzombie/quintaedizione.api/internal/spells"
 	spellsin "github.com/prodzombie/quintaedizione.api/internal/spells/inbound"
 	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
+
+	"github.com/prodzombie/quintaedizione.api/internal/backgrounds"
+	backgroundsin "github.com/prodzombie/quintaedizione.api/internal/backgrounds/inbound"
+	backgroundsout "github.com/prodzombie/quintaedizione.api/internal/backgrounds/outbound"
 )
 
 func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger *slog.Logger) {
@@ -22,5 +26,9 @@ func mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string, logger
 	spellsRepo := spellsout.NewMongoRepository(db, edition)
 	spellsHandler := spellsin.NewHandler(spells.NewService(spellsRepo, logger))
 	mount("spells", spellsHandler.Routes(), spellsout.ListPredicate)
+
+	backgroundsRepo := backgroundsout.NewMongoRepository(db, edition)
+	backgroundsHandler := backgroundsin.NewHandler(backgrounds.NewService(backgroundsRepo))
+	mount("backgrounds", backgroundsHandler.Routes(), backgroundsout.ListPredicate)
 
 }

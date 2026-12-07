@@ -17,6 +17,7 @@ import (
 func TestPublishedDetails(t *testing.T) {
 	client := sliceacceptance.Connect(t)
 	for _, pkg := range []string{
+		"backgrounds",
 		"spells",
 	} {
 		t.Run(pkg, func(t *testing.T) {
