@@ -46,7 +46,7 @@ func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*p
 func (h *GRPCHandler) ListAbilityScores(ctx context.Context, req *pb.ListAbilityScoresRequest) (*pb.ListAbilityScoresResponse, error) {
 	records, err := h.listAbilityScores(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "ability scores", "")
 	}
 	response := &pb.ListAbilityScoresResponse{}
 	for _, record := range records {
