@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package damagetypes.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1;damagetypesv1";
+
+service DamageTypesService {
+  rpc GetDamageType(GetDamageTypeRequest) returns (GetDamageTypeResponse);
+}
+
+message GetDamageTypeRequest {
+  string slug = 1;
+}
+
+message GetDamageTypeResponse {
+  DamageType damage_type = 1;
+}
+
+message DamageType {
+  string slug = 1;
+  string name = 2;
+  optional string description = 3;
+}
