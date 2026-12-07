@@ -32,8 +32,43 @@ func TestE2E_GRPCGetClass(t *testing.T) {
 		}},
 	})
 
+	authenticated, connection := newCatalogGRPCClient(t)
+	ctx := t.Context()
+	health, err := healthv1.NewHealthClient(connection).Check(ctx, &healthv1.HealthCheckRequest{})
+	if err != nil || health.GetStatus() != healthv1.HealthCheckResponse_SERVING {
+		t.Fatalf("health check = %v, %v, want SERVING", health, err)
+	}
+
+	client := classesv1.NewClassesServiceClient(connection)
+	request := &classesv1.GetClassRequest{Slug: "barbarian"}
+	if _, err := client.GetClass(ctx, request); status.Code(err) != codes.Unauthenticated {
+		t.Fatalf("without API key: got %v, want Unauthenticated", err)
+	}
+	response, err := client.GetClass(authenticated, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	class := response.GetClass()
+	if class.GetSlug() != "barbarian" || class.GetName() != "Barbarian" || class.GetHitDie() != 12 {
+		t.Fatalf("GetClass returned %v, want Barbarian with hit die 12", class)
+	}
+	refs := class.GetSubclasses()
+	if len(refs) != 1 || refs[0].GetSlug() != subclass || refs[0].GetName() != "Path of the Berserker" ||
+		refs[0].GetUrl() != "" {
+		t.Fatalf("GetClass subclass references = %v, want %q", refs, subclass)
+	}
+	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{}); status.Code(err) != codes.InvalidArgument {
+		t.Errorf("empty slug: got %v, want InvalidArgument", err)
+	}
+	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{Slug: "missing"}); status.Code(err) != codes.NotFound {
+		t.Errorf("missing class: got %v, want NotFound", err)
+	}
+}
+
+func newCatalogGRPCClient(t *testing.T) (context.Context, *grpc.ClientConn) {
+	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
-	defer cancel()
+	t.Cleanup(cancel)
 	endpoint, err := api.container.Endpoint(ctx, "mongodb")
 	if err != nil {
 		t.Fatal(err)
@@ -72,34 +107,5 @@ func TestE2E_GRPCGetClass(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = connection.Close() })
 
-	health, err := healthv1.NewHealthClient(connection).Check(ctx, &healthv1.HealthCheckRequest{})
-	if err != nil || health.GetStatus() != healthv1.HealthCheckResponse_SERVING {
-		t.Fatalf("health check = %v, %v, want SERVING", health, err)
-	}
-
-	client := classesv1.NewClassesServiceClient(connection)
-	request := &classesv1.GetClassRequest{Slug: "barbarian"}
-	if _, err := client.GetClass(ctx, request); status.Code(err) != codes.Unauthenticated {
-		t.Fatalf("without API key: got %v, want Unauthenticated", err)
-	}
-	authenticated := metadata.AppendToOutgoingContext(ctx, "x-api-key", apiKey)
-	response, err := client.GetClass(authenticated, request)
-	if err != nil {
-		t.Fatal(err)
-	}
-	class := response.GetClass()
-	if class.GetSlug() != "barbarian" || class.GetName() != "Barbarian" || class.GetHitDie() != 12 {
-		t.Fatalf("GetClass returned %v, want Barbarian with hit die 12", class)
-	}
-	refs := class.GetSubclasses()
-	if len(refs) != 1 || refs[0].GetSlug() != subclass || refs[0].GetName() != "Path of the Berserker" ||
-		refs[0].GetUrl() != "" {
-		t.Fatalf("GetClass subclass references = %v, want %q", refs, subclass)
-	}
-	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{}); status.Code(err) != codes.InvalidArgument {
-		t.Errorf("empty slug: got %v, want InvalidArgument", err)
-	}
-	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{Slug: "missing"}); status.Code(err) != codes.NotFound {
-		t.Errorf("missing class: got %v, want NotFound", err)
-	}
+	return metadata.AppendToOutgoingContext(ctx, "x-api-key", apiKey), connection
 }
