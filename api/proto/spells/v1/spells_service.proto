@@ -2,34 +2,14 @@ syntax = "proto3";
 
 package spells.v1;
 
+import "spells/v1/get_spell_request.proto";
+import "spells/v1/get_spell_response.proto";
+import "spells/v1/list_spells_request.proto";
+import "spells/v1/list_spells_response.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
 
 service SpellsService {
   rpc GetSpell(GetSpellRequest) returns (GetSpellResponse);
   rpc ListSpells(ListSpellsRequest) returns (ListSpellsResponse);
-}
-
-message ListSpellsRequest {}
-
-message ListSpellsResponse {
-  repeated SpellSummary items = 1;
-}
-
-message SpellSummary {
-  string slug = 1;
-  string name = 2;
-}
-
-message GetSpellRequest {
-  string slug = 1;
-}
-
-message GetSpellResponse {
-  Spell spell = 1;
-}
-
-message Spell {
-  string slug = 1;
-  string name = 2;
-  string range = 3;
 }

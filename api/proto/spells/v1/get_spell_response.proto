@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package spells.v1;
+
+import "spells/v1/spell.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
+
+message GetSpellResponse {
+  Spell spell = 1;
+}
