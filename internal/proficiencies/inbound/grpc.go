@@ -21,7 +21,7 @@ func NewGRPCHandler(service Service, list func(context.Context) ([]platformmongo
 func (h *GRPCHandler) ListProficiencies(ctx context.Context, req *pb.ListProficienciesRequest) (*pb.ListProficienciesResponse, error) {
 	items, err := h.list(ctx)
 	if err != nil {
-		return nil, err
+		return nil, platformgrpc.ReadError(err, "proficiencies", "")
 	}
 	response := &pb.ListProficienciesResponse{}
 	for _, item := range items {
