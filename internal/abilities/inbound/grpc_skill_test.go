@@ -2,8 +2,11 @@ package inbound
 
 import (
 	"context"
+	"errors"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/abilities"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
 
@@ -30,5 +33,28 @@ func TestGetSkillDetail(t *testing.T) {
 	detail := response.GetSkill()
 	if detail.GetSlug() != "athletics" || detail.GetName() != "Athletics" || detail.GetAbilityScore().GetSlug() != "str" || detail.GetAbilityScore().GetName() != "STR" {
 		t.Fatalf("GetSkill returned %v", detail)
+	}
+}
+
+type skillErrorRepo struct {
+	abilities.Repository
+	err error
+}
+
+func (r skillErrorRepo) FindSkill(context.Context, string) (*abilities.Detail, error) {
+	return nil, r.err
+}
+func TestGetSkillReadStatus(t *testing.T) {
+	for _, tt := range []struct {
+		err  error
+		want codes.Code
+	}{
+		{nil, codes.NotFound}, {context.Canceled, codes.Canceled}, {context.DeadlineExceeded, codes.DeadlineExceeded}, {errors.New("storage failed"), codes.Internal},
+	} {
+		handler := &GRPCHandler{service: abilities.NewService(skillErrorRepo{err: tt.err})}
+		_, err := handler.GetSkill(t.Context(), &pb.GetSkillRequest{Slug: "missing"})
+		if got := status.Code(err); got != tt.want {
+			t.Errorf("when storage returns %v, got %v, want %v", tt.err, got, tt.want)
+		}
 	}
 }
