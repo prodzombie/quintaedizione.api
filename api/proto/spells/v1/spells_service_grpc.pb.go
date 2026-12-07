@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SpellsService_GetSpell_FullMethodName = "/spells.v1.SpellsService/GetSpell"
+	SpellsService_GetSpell_FullMethodName   = "/spells.v1.SpellsService/GetSpell"
+	SpellsService_ListSpells_FullMethodName = "/spells.v1.SpellsService/ListSpells"
 )
 
 // SpellsServiceClient is the client API for SpellsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SpellsServiceClient interface {
 	GetSpell(ctx context.Context, in *GetSpellRequest, opts ...grpc.CallOption) (*GetSpellResponse, error)
+	ListSpells(ctx context.Context, in *ListSpellsRequest, opts ...grpc.CallOption) (*ListSpellsResponse, error)
 }
 
 type spellsServiceClient struct {
@@ -47,11 +49,22 @@ func (c *spellsServiceClient) GetSpell(ctx context.Context, in *GetSpellRequest,
 	return out, nil
 }
 
+func (c *spellsServiceClient) ListSpells(ctx context.Context, in *ListSpellsRequest, opts ...grpc.CallOption) (*ListSpellsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSpellsResponse)
+	err := c.cc.Invoke(ctx, SpellsService_ListSpells_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SpellsServiceServer is the server API for SpellsService service.
 // All implementations must embed UnimplementedSpellsServiceServer
 // for forward compatibility.
 type SpellsServiceServer interface {
 	GetSpell(context.Context, *GetSpellRequest) (*GetSpellResponse, error)
+	ListSpells(context.Context, *ListSpellsRequest) (*ListSpellsResponse, error)
 	mustEmbedUnimplementedSpellsServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedSpellsServiceServer struct{}
 
 func (UnimplementedSpellsServiceServer) GetSpell(context.Context, *GetSpellRequest) (*GetSpellResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSpell not implemented")
+}
+func (UnimplementedSpellsServiceServer) ListSpells(context.Context, *ListSpellsRequest) (*ListSpellsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSpells not implemented")
 }
 func (UnimplementedSpellsServiceServer) mustEmbedUnimplementedSpellsServiceServer() {}
 func (UnimplementedSpellsServiceServer) testEmbeddedByValue()                       {}
@@ -104,6 +120,24 @@ func _SpellsService_GetSpell_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SpellsService_ListSpells_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSpellsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SpellsServiceServer).ListSpells(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SpellsService_ListSpells_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SpellsServiceServer).ListSpells(ctx, req.(*ListSpellsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SpellsService_ServiceDesc is the grpc.ServiceDesc for SpellsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var SpellsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSpell",
 			Handler:    _SpellsService_GetSpell_Handler,
+		},
+		{
+			MethodName: "ListSpells",
+			Handler:    _SpellsService_ListSpells_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
