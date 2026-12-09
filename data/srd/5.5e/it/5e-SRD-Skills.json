@@ -1,0 +1,200 @@
+[
+  {
+    "index": "acrobatics",
+    "name": "Acrobazia",
+    "description": "Rimani in piedi in una situazione difficile o esegui un'acrobazia.",
+    "ability_score": {
+      "index": "dex",
+      "name": "DES",
+      "url": "/api/2024/ability-scores/dex"
+    },
+    "url": "/api/2024/skills/acrobatics"
+  },
+  {
+    "index": "animal-handling",
+    "name": "Addestrare animali",
+    "description": "Calma o addestra un animale, o fallo comportare in una certa maniera.",
+    "ability_score": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "url": "/api/2024/skills/animal-handling"
+  },
+  {
+    "index": "arcana",
+    "name": "Arcano",
+    "description": "Richiama la conoscenza su incantesimi, oggetti magici e piani di esistenza.",
+    "ability_score": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2024/ability-scores/int"
+    },
+    "url": "/api/2024/skills/arcana"
+  },
+  {
+    "index": "athletics",
+    "name": "Atletica",
+    "description": "Salta più lontano del normale, resta a galla in acque agitate o rompi qualcosa.",
+    "ability_score": {
+      "index": "str",
+      "name": "FOR",
+      "url": "/api/2024/ability-scores/str"
+    },
+    "url": "/api/2024/skills/athletics"
+  },
+  {
+    "index": "deception",
+    "name": "Inganno",
+    "description": "Racconta una bugia convincente o indossa un travestimento credibile.",
+    "ability_score": {
+      "index": "cha",
+      "name": "CAR",
+      "url": "/api/2024/ability-scores/cha"
+    },
+    "url": "/api/2024/skills/deception"
+  },
+  {
+    "index": "history",
+    "name": "Storia",
+    "description": "Ricorda dati e leggende su eventi storici, persone, nazioni e culture.",
+    "ability_score": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2024/ability-scores/int"
+    },
+    "url": "/api/2024/skills/history"
+  },
+  {
+    "index": "insight",
+    "name": "Intuizione",
+    "description": "Discerni l'umore e le intenzioni di una persona.",
+    "ability_score": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "url": "/api/2024/skills/insight"
+  },
+  {
+    "index": "intimidation",
+    "name": "Intimidire",
+    "description": "Impressiona o minaccia qualcuno facendogli fare quello che vuoi.",
+    "ability_score": {
+      "index": "cha",
+      "name": "CAR",
+      "url": "/api/2024/ability-scores/cha"
+    },
+    "url": "/api/2024/skills/intimidation"
+  },
+  {
+    "index": "investigation",
+    "name": "Indagare",
+    "description": "Trova informazioni sepolte nei libri o deduci il funzionamento degli oggetti più disparati.",
+    "ability_score": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2024/ability-scores/int"
+    },
+    "url": "/api/2024/skills/investigation"
+  },
+  {
+    "index": "medicine",
+    "name": "Medicina",
+    "description": "Diagnostica una malattia o determina cosa abbia recentemente ucciso qualcuno.",
+    "ability_score": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "url": "/api/2024/skills/medicine"
+  },
+  {
+    "index": "nature",
+    "name": "Natura",
+    "description": "Richiama la conoscenza su terreno, piante, animali e tempo.",
+    "ability_score": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2024/ability-scores/int"
+    },
+    "url": "/api/2024/skills/nature"
+  },
+  {
+    "index": "perception",
+    "name": "Percezione",
+    "description": "Usando una combinazione di sensi, nota qualcosa che è facile trascurare.",
+    "ability_score": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "url": "/api/2024/skills/perception"
+  },
+  {
+    "index": "performance",
+    "name": "Intrattenere",
+    "description": "Recita, narra una storia, suona o danza.",
+    "ability_score": {
+      "index": "cha",
+      "name": "CAR",
+      "url": "/api/2024/ability-scores/cha"
+    },
+    "url": "/api/2024/skills/performance"
+  },
+  {
+    "index": "persuasion",
+    "name": "Persuasione",
+    "description": "Convinci qualcuno di qualcosa con onestà e buone maniere.",
+    "ability_score": {
+      "index": "cha",
+      "name": "CAR",
+      "url": "/api/2024/ability-scores/cha"
+    },
+    "url": "/api/2024/skills/persuasion"
+  },
+  {
+    "index": "religion",
+    "name": "Religione",
+    "description": "Richiama la conoscenza su divinità, rituali religiosi e simboli sacri.",
+    "ability_score": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2024/ability-scores/int"
+    },
+    "url": "/api/2024/skills/religion"
+  },
+  {
+    "index": "sleight-of-hand",
+    "name": "Rapidità di mano",
+    "description": "Svuota le tasche, nascondi un oggetto tenuto in mano o esegui un gioco di prestigio.",
+    "ability_score": {
+      "index": "dex",
+      "name": "DES",
+      "url": "/api/2024/ability-scores/dex"
+    },
+    "url": "/api/2024/skills/sleight-of-hand"
+  },
+  {
+    "index": "stealth",
+    "name": "Furtività",
+    "description": "Evita di farti notare muovendoti in silenzio e nascondendoti dietro gli oggetti.",
+    "ability_score": {
+      "index": "dex",
+      "name": "DES",
+      "url": "/api/2024/ability-scores/dex"
+    },
+    "url": "/api/2024/skills/stealth"
+  },
+  {
+    "index": "survival",
+    "name": "Sopravvivenza",
+    "description": "Segui le tracce, cerca cibo, trova un sentiero o evita i pericoli naturali.",
+    "ability_score": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "url": "/api/2024/skills/survival"
+  }
+]
