@@ -1,0 +1,50 @@
+[
+  {
+    "index": "cleave",
+    "name": "Doppio fendente",
+    "description": "Se il personaggio colpisce una creatura con un tiro per colpire in mischia usando quest'arma, può effettuarne un altro con la stessa arma contro un altro bersaglio entro 1,5 metri dal primo che sia a portata. Se il colpo va a segno, la seconda creatura subisce i danni inferti dall'arma, ma non puoi aggiungere il modificatore di caratteristica del personaggio al danno a meno che questo non sia di valore negativo. L'attacco extra può essere eseguito solo una volta per turno.",
+    "url": "/api/2024/weapon-mastery-properties/cleave"
+  },
+  {
+    "index": "graze",
+    "name": "Colpo di striscio",
+    "description": "Se il tiro per colpire con quest'arma non va a segno contro una creatura, il personaggio può infliggere una quantità di danni alla creatura pari al modificatore di caratteristica utilizzato per il tiro per colpire. Il danno è della stessa tipologia dell'arma e può essere aumentato solo incrementando il modificatore di caratteristica.",
+    "url": "/api/2024/weapon-mastery-properties/graze"
+  },
+  {
+    "index": "nick",
+    "name": "Graffio",
+    "description": "Quando il personaggio effettua l'attacco extra della proprietà leggera, può renderlo parte dell'azione di Attacco invece che dell'azione bonus. L'attacco extra può essere eseguito solo una volta per turno.",
+    "url": "/api/2024/weapon-mastery-properties/nick"
+  },
+  {
+    "index": "push",
+    "name": "Spinta",
+    "description": "Se il personaggio colpisce una creatura con quest'arma, può spingerla via da sé di almeno 3 metri se è di taglia Grande o inferiore.",
+    "url": "/api/2024/weapon-mastery-properties/push"
+  },
+  {
+    "index": "sap",
+    "name": "Fiaccare",
+    "description": "Se il personaggio colpisce una creatura con quest'arma, la creatura avrà svantaggio al prossimo tiro per colpire prima dell'inizio del prossimo turno del personaggio.",
+    "url": "/api/2024/weapon-mastery-properties/sap"
+  },
+  {
+    "index": "slow",
+    "name": "Lentezza",
+    "description": "Se il personaggio colpisce una creatura con quest'arma e le infligge dei danni, può ridurne la velocità di 3 metri fino all'inizio del turno successivo del personaggio. Se la creatura viene colpita più di una volta da armi con questa proprietà, la riduzione di velocità non supera i 3 metri.",
+    "url": "/api/2024/weapon-mastery-properties/slow"
+  },
+  {
+    "index": "topple",
+    "name": "Rovesciamento",
+    "description": "Se il personaggio colpisce una creatura con quest'arma, può costringerla a effettuare un tiro salvezza su Costituzione (CD 8 più il modificatore di caratteristica utilizzato per il tiro per colpire e il bonus di competenza del personaggio). Se lo fallisce, cade a terra prona.",
+    "url": "/api/2024/weapon-mastery-properties/topple"
+  },
+  {
+    "index": "vex",
+    "name": "Vessazione",
+    "description": "Se il personaggio colpisce una creatura con quest'arma e le infligge dei danni, avrà vantaggio al prossimo tiro per colpire eseguito contro la creatura prima del termine del proprio turno successivo.",
+    "url": "/api/2024/weapon-mastery-properties/vex"
+  }
+]
