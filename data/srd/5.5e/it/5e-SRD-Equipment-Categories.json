@@ -1,0 +1,3042 @@
+[
+  {
+    "index": "adventuring-gear",
+    "name": "Equipaggiamento d'avventura",
+    "equipment": [
+      {
+        "index": "acid",
+        "name": "Acido",
+        "url": "/api/2024/equipment/acid"
+      },
+      {
+        "index": "alchemists-fire",
+        "name": "Fuoco dell'alchimista",
+        "url": "/api/2024/equipment/alchemists-fire"
+      },
+      {
+        "index": "amulet",
+        "name": "Amuleto",
+        "url": "/api/2024/equipment/amulet"
+      },
+      {
+        "index": "antitoxin",
+        "name": "Antitossina",
+        "url": "/api/2024/equipment/antitoxin"
+      },
+      {
+        "index": "backpack",
+        "name": "Zaino",
+        "url": "/api/2024/equipment/backpack"
+      },
+      {
+        "index": "ball-bearings",
+        "name": "Sfere metalliche",
+        "url": "/api/2024/equipment/ball-bearings"
+      },
+      {
+        "index": "barrel",
+        "name": "Barile",
+        "url": "/api/2024/equipment/barrel"
+      },
+      {
+        "index": "basket",
+        "name": "Cesto",
+        "url": "/api/2024/equipment/basket"
+      },
+      {
+        "index": "bedroll",
+        "name": "Giaciglio",
+        "url": "/api/2024/equipment/bedroll"
+      },
+      {
+        "index": "bell",
+        "name": "Campana",
+        "url": "/api/2024/equipment/bell"
+      },
+      {
+        "index": "blanket",
+        "name": "Coperta",
+        "url": "/api/2024/equipment/blanket"
+      },
+      {
+        "index": "block-and-tackle",
+        "name": "Carrucola e paranco",
+        "url": "/api/2024/equipment/block-and-tackle"
+      },
+      {
+        "index": "book",
+        "name": "Libro",
+        "url": "/api/2024/equipment/book"
+      },
+      {
+        "index": "bottle-glass",
+        "name": "Bottiglia di vetro",
+        "url": "/api/2024/equipment/bottle-glass"
+      },
+      {
+        "index": "bucket",
+        "name": "Secchio",
+        "url": "/api/2024/equipment/bucket"
+      },
+      {
+        "index": "burglars-pack",
+        "name": "Dotazione da scassinatore",
+        "url": "/api/2024/equipment/burglars-pack"
+      },
+      {
+        "index": "caltrops",
+        "name": "Triboli",
+        "url": "/api/2024/equipment/caltrops"
+      },
+      {
+        "index": "candle",
+        "name": "Candela",
+        "url": "/api/2024/equipment/candle"
+      },
+      {
+        "index": "case-crossbow-bolt",
+        "name": "Custodia per quadrelli da balestra",
+        "url": "/api/2024/equipment/case-crossbow-bolt"
+      },
+      {
+        "index": "case-map-or-scroll",
+        "name": "Custodia per mappe o pergamene",
+        "url": "/api/2024/equipment/case-map-or-scroll"
+      },
+      {
+        "index": "chain",
+        "name": "Catena",
+        "url": "/api/2024/equipment/chain"
+      },
+      {
+        "index": "chest",
+        "name": "Forziere",
+        "url": "/api/2024/equipment/chest"
+      },
+      {
+        "index": "climbers-kit",
+        "name": "Attrezzi da scalatore",
+        "url": "/api/2024/equipment/climbers-kit"
+      },
+      {
+        "index": "clothes-fine",
+        "name": "Abiti eleganti",
+        "url": "/api/2024/equipment/clothes-fine"
+      },
+      {
+        "index": "clothes-travelers",
+        "name": "Abiti da viaggiatore",
+        "url": "/api/2024/equipment/clothes-travelers"
+      },
+      {
+        "index": "component-pouch",
+        "name": "Borsa per componenti",
+        "url": "/api/2024/equipment/component-pouch"
+      },
+      {
+        "index": "costume",
+        "name": "Costume",
+        "url": "/api/2024/equipment/costume"
+      },
+      {
+        "index": "crowbar",
+        "name": "Piede di porco",
+        "url": "/api/2024/equipment/crowbar"
+      },
+      {
+        "index": "crystal",
+        "name": "Cristallo",
+        "url": "/api/2024/equipment/crystal"
+      },
+      {
+        "index": "diplomat-pack",
+        "name": "Dotazione da diplomatico",
+        "url": "/api/2024/equipment/diplomat-pack"
+      },
+      {
+        "index": "dungeoneer-pack",
+        "name": "Dotazione da avventuriero",
+        "url": "/api/2024/equipment/dungeoneer-pack"
+      },
+      {
+        "index": "emblem",
+        "name": "Emblema",
+        "url": "/api/2024/equipment/emblem"
+      },
+      {
+        "index": "entertainers-pack",
+        "name": "Dotazione da intrattenitore",
+        "url": "/api/2024/equipment/entertainers-pack"
+      },
+      {
+        "index": "explorers-pack",
+        "name": "Dotazione da esploratore",
+        "url": "/api/2024/equipment/explorers-pack"
+      },
+      {
+        "index": "flask",
+        "name": "Ampolla",
+        "url": "/api/2024/equipment/flask"
+      },
+      {
+        "index": "grappling-hook",
+        "name": "Rampino",
+        "url": "/api/2024/equipment/grappling-hook"
+      },
+      {
+        "index": "healers-kit",
+        "name": "Borsa del guaritore",
+        "url": "/api/2024/equipment/healers-kit"
+      },
+      {
+        "index": "holy-water",
+        "name": "Acqua santa",
+        "url": "/api/2024/equipment/holy-water"
+      },
+      {
+        "index": "hunting-trap",
+        "name": "Tagliola",
+        "url": "/api/2024/equipment/hunting-trap"
+      },
+      {
+        "index": "ink",
+        "name": "Inchiostro",
+        "url": "/api/2024/equipment/ink"
+      },
+      {
+        "index": "ink-pen",
+        "name": "Pennino",
+        "url": "/api/2024/equipment/ink-pen"
+      },
+      {
+        "index": "jug",
+        "name": "Brocca",
+        "url": "/api/2024/equipment/jug"
+      },
+      {
+        "index": "ladder",
+        "name": "Scala a pioli",
+        "url": "/api/2024/equipment/ladder"
+      },
+      {
+        "index": "lamp",
+        "name": "Lampada",
+        "url": "/api/2024/equipment/lamp"
+      },
+      {
+        "index": "lantern-bullseye",
+        "name": "Lanterna a lente sporgente",
+        "url": "/api/2024/equipment/lantern-bullseye"
+      },
+      {
+        "index": "lantern-hooded",
+        "name": "Lanterna schermabile",
+        "url": "/api/2024/equipment/lantern-hooded"
+      },
+      {
+        "index": "lock",
+        "name": "Serratura",
+        "url": "/api/2024/equipment/lock"
+      },
+      {
+        "index": "magnifying-glass",
+        "name": "Lente d'ingrandimento",
+        "url": "/api/2024/equipment/magnifying-glass"
+      },
+      {
+        "index": "manacles",
+        "name": "Manette",
+        "url": "/api/2024/equipment/manacles"
+      },
+      {
+        "index": "map",
+        "name": "Mappa",
+        "url": "/api/2024/equipment/map"
+      },
+      {
+        "index": "mirror",
+        "name": "Specchio",
+        "url": "/api/2024/equipment/mirror"
+      },
+      {
+        "index": "net",
+        "name": "Rete",
+        "url": "/api/2024/equipment/net"
+      },
+      {
+        "index": "oil",
+        "name": "Olio",
+        "url": "/api/2024/equipment/oil"
+      },
+      {
+        "index": "orb",
+        "name": "Globo",
+        "url": "/api/2024/equipment/orb"
+      },
+      {
+        "index": "paper",
+        "name": "Carta",
+        "url": "/api/2024/equipment/paper"
+      },
+      {
+        "index": "parchment",
+        "name": "Pergamena",
+        "url": "/api/2024/equipment/parchment"
+      },
+      {
+        "index": "perfume",
+        "name": "Profumo",
+        "url": "/api/2024/equipment/perfume"
+      },
+      {
+        "index": "poison-basic",
+        "name": "Veleno base",
+        "url": "/api/2024/equipment/poison-basic"
+      },
+      {
+        "index": "pouch",
+        "name": "Borsa",
+        "url": "/api/2024/equipment/pouch"
+      },
+      {
+        "index": "pole",
+        "name": "Asta",
+        "url": "/api/2024/equipment/pole"
+      },
+      {
+        "index": "pot-iron",
+        "name": "Pentola di ferro",
+        "url": "/api/2024/equipment/pot-iron"
+      },
+      {
+        "index": "potion-of-healing",
+        "name": "Pozione di guarigione",
+        "url": "/api/2024/equipment/potion-of-healing"
+      },
+      {
+        "index": "priests-pack",
+        "name": "Dotazione da sacerdote",
+        "url": "/api/2024/equipment/priests-pack"
+      },
+      {
+        "index": "quiver",
+        "name": "Faretra",
+        "url": "/api/2024/equipment/quiver"
+      },
+      {
+        "index": "ram-portable",
+        "name": "Ariete portatile",
+        "url": "/api/2024/equipment/ram-portable"
+      },
+      {
+        "index": "rations",
+        "name": "Razioni",
+        "url": "/api/2024/equipment/rations"
+      },
+      {
+        "index": "reliquary",
+        "name": "Reliquiario",
+        "url": "/api/2024/equipment/reliquary"
+      },
+      {
+        "index": "robe",
+        "name": "Tunica",
+        "url": "/api/2024/equipment/robe"
+      },
+      {
+        "index": "rod",
+        "name": "Verga",
+        "url": "/api/2024/equipment/rod"
+      },
+      {
+        "index": "rope",
+        "name": "Corda",
+        "url": "/api/2024/equipment/rope"
+      },
+      {
+        "index": "sack",
+        "name": "Sacco",
+        "url": "/api/2024/equipment/sack"
+      },
+      {
+        "index": "scholars-pack",
+        "name": "Dotazione da studioso",
+        "url": "/api/2024/equipment/scholars-pack"
+      },
+      {
+        "index": "shovel",
+        "name": "Pala",
+        "url": "/api/2024/equipment/shovel"
+      },
+      {
+        "index": "signal-whistle",
+        "name": "Fischietto da richiamo",
+        "url": "/api/2024/equipment/signal-whistle"
+      },
+      {
+        "index": "spell-scroll-cantrip",
+        "name": "Pergamena magica (trucchetto)",
+        "url": "/api/2024/equipment/spell-scroll-cantrip"
+      },
+      {
+        "index": "spell-scroll-level-1",
+        "name": "Pergamena magica (livello 1)",
+        "url": "/api/2024/equipment/spell-scroll-level-1"
+      },
+      {
+        "index": "spikes-iron",
+        "name": "Spuntoni di ferro",
+        "url": "/api/2024/equipment/spikes-iron"
+      },
+      {
+        "index": "sprig-of-mistletoe",
+        "name": "Rametto di vischio",
+        "url": "/api/2024/equipment/sprig-of-mistletoe"
+      },
+      {
+        "index": "spyglass",
+        "name": "Cannocchiale",
+        "url": "/api/2024/equipment/spyglass"
+      },
+      {
+        "index": "staff",
+        "name": "Bastone",
+        "url": "/api/2024/equipment/staff"
+      },
+      {
+        "index": "string",
+        "name": "Spago",
+        "url": "/api/2024/equipment/string"
+      },
+      {
+        "index": "tent",
+        "name": "Tenda",
+        "url": "/api/2024/equipment/tent"
+      },
+      {
+        "index": "tinderbox",
+        "name": "Acciarino con pietra focaia",
+        "url": "/api/2024/equipment/tinderbox"
+      },
+      {
+        "index": "torch",
+        "name": "Torcia",
+        "url": "/api/2024/equipment/torch"
+      },
+      {
+        "index": "vial",
+        "name": "Fiala",
+        "url": "/api/2024/equipment/vial"
+      },
+      {
+        "index": "wand",
+        "name": "Bacchetta",
+        "url": "/api/2024/equipment/wand"
+      },
+      {
+        "index": "waterskin",
+        "name": "Otre",
+        "url": "/api/2024/equipment/waterskin"
+      },
+      {
+        "index": "yew-wand",
+        "name": "Bacchetta in legno di tasso",
+        "url": "/api/2024/equipment/yew-wand"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/adventuring-gear"
+  },
+  {
+    "index": "ammunition",
+    "name": "Munizioni",
+    "equipment": [
+      {
+        "index": "arrows",
+        "name": "Frecce",
+        "url": "/api/2024/equipment/arrows"
+      },
+      {
+        "index": "bolts",
+        "name": "Quadrelli",
+        "url": "/api/2024/equipment/bolts"
+      },
+      {
+        "index": "bullets-firearm",
+        "name": "Proiettili, arma da fuoco",
+        "url": "/api/2024/equipment/bullets-firearm"
+      },
+      {
+        "index": "bullets-sling",
+        "name": "Proiettili, fionda",
+        "url": "/api/2024/equipment/bullets-sling"
+      },
+      {
+        "index": "needles",
+        "name": "Aghi",
+        "url": "/api/2024/equipment/needles"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/ammunition"
+  },
+  {
+    "index": "arcane-foci",
+    "name": "Focus arcani",
+    "equipment": [
+      {
+        "index": "crystal",
+        "name": "Cristallo",
+        "url": "/api/2024/equipment/crystal"
+      },
+      {
+        "index": "orb",
+        "name": "Globo",
+        "url": "/api/2024/equipment/orb"
+      },
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "rod",
+        "name": "Verga",
+        "url": "/api/2024/equipment/rod"
+      },
+      {
+        "index": "staff",
+        "name": "Bastone",
+        "url": "/api/2024/equipment/staff"
+      },
+      {
+        "index": "wand",
+        "name": "Bacchetta",
+        "url": "/api/2024/equipment/wand"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/arcane-foci"
+  },
+  {
+    "index": "armor",
+    "name": "Armature",
+    "equipment": [
+      {
+        "index": "breastplate",
+        "name": "Corazza di piastre",
+        "url": "/api/2024/equipment/breastplate"
+      },
+      {
+        "index": "chain-mail",
+        "name": "Cotta di maglia",
+        "url": "/api/2024/equipment/chain-mail"
+      },
+      {
+        "index": "chain-shirt",
+        "name": "Giaco di maglia",
+        "url": "/api/2024/equipment/chain-shirt"
+      },
+      {
+        "index": "half-plate-armor",
+        "name": "Mezza armatura",
+        "url": "/api/2024/equipment/half-plate-armor"
+      },
+      {
+        "index": "hide-armor",
+        "name": "Armatura di pelle",
+        "url": "/api/2024/equipment/hide-armor"
+      },
+      {
+        "index": "leather-armor",
+        "name": "Armatura di cuoio",
+        "url": "/api/2024/equipment/leather-armor"
+      },
+      {
+        "index": "padded-armor",
+        "name": "Armatura imbottita",
+        "url": "/api/2024/equipment/padded-armor"
+      },
+      {
+        "index": "plate-armor",
+        "name": "Armatura a piastre",
+        "url": "/api/2024/equipment/plate-armor"
+      },
+      {
+        "index": "ring-mail",
+        "name": "Corazza ad anelli",
+        "url": "/api/2024/equipment/ring-mail"
+      },
+      {
+        "index": "scale-mail",
+        "name": "Corazza a scaglie",
+        "url": "/api/2024/equipment/scale-mail"
+      },
+      {
+        "index": "shield",
+        "name": "Scudo",
+        "url": "/api/2024/equipment/shield"
+      },
+      {
+        "index": "splint-armor",
+        "name": "Corazza a strisce",
+        "url": "/api/2024/equipment/splint-armor"
+      },
+      {
+        "index": "studded-leather-armor",
+        "name": "Armatura di cuoio borchiato",
+        "url": "/api/2024/equipment/studded-leather-armor"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/armor"
+  },
+  {
+    "index": "artisans-tools",
+    "name": "Strumenti da artigiano",
+    "equipment": [
+      {
+        "index": "alchemists-supplies",
+        "name": "Scorte da alchimista",
+        "url": "/api/2024/equipment/alchemists-supplies"
+      },
+      {
+        "index": "brewers-supplies",
+        "name": "Scorte da birraio",
+        "url": "/api/2024/equipment/brewers-supplies"
+      },
+      {
+        "index": "calligraphers-supplies",
+        "name": "Scorte da calligrafo",
+        "url": "/api/2024/equipment/calligraphers-supplies"
+      },
+      {
+        "index": "carpenters-tools",
+        "name": "Strumenti da falegname",
+        "url": "/api/2024/equipment/carpenters-tools"
+      },
+      {
+        "index": "cartographer-tools",
+        "name": "Strumenti da cartografo",
+        "url": "/api/2024/equipment/cartographer-tools"
+      },
+      {
+        "index": "cobblers-tools",
+        "name": "Strumenti da calzolaio",
+        "url": "/api/2024/equipment/cobblers-tools"
+      },
+      {
+        "index": "cooks-utensils",
+        "name": "Utensili da cuoco",
+        "url": "/api/2024/equipment/cooks-utensils"
+      },
+      {
+        "index": "glassblowers-tools",
+        "name": "Strumenti da soffiatore",
+        "url": "/api/2024/equipment/glassblowers-tools"
+      },
+      {
+        "index": "jewelers-tools",
+        "name": "Strumenti da gioielliere",
+        "url": "/api/2024/equipment/jewelers-tools"
+      },
+      {
+        "index": "leatherworkers-tools",
+        "name": "Strumenti da conciatore",
+        "url": "/api/2024/equipment/leatherworkers-tools"
+      },
+      {
+        "index": "masons-tools",
+        "name": "Strumenti da muratore",
+        "url": "/api/2024/equipment/masons-tools"
+      },
+      {
+        "index": "painters-supplies",
+        "name": "Strumenti da pittore",
+        "url": "/api/2024/equipment/painters-supplies"
+      },
+      {
+        "index": "potters-tools",
+        "name": "Strumenti da vasaio",
+        "url": "/api/2024/equipment/potters-tools"
+      },
+      {
+        "index": "smiths-tools",
+        "name": "Strumenti da fabbro",
+        "url": "/api/2024/equipment/smiths-tools"
+      },
+      {
+        "index": "tinkers-tools",
+        "name": "Strumenti da inventore",
+        "url": "/api/2024/equipment/tinkers-tools"
+      },
+      {
+        "index": "weavers-tools",
+        "name": "Strumenti da tessitore",
+        "url": "/api/2024/equipment/weavers-tools"
+      },
+      {
+        "index": "woodcarvers-tools",
+        "name": "Strumenti da intagliatore",
+        "url": "/api/2024/equipment/woodcarvers-tools"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/artisans-tools"
+  },
+  {
+    "index": "druidic-foci",
+    "name": "Focus druidici",
+    "equipment": [
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "sprig-of-mistletoe",
+        "name": "Rametto di vischio",
+        "url": "/api/2024/equipment/sprig-of-mistletoe"
+      },
+      {
+        "index": "staff",
+        "name": "Bastone",
+        "url": "/api/2024/equipment/staff"
+      },
+      {
+        "index": "yew-wand",
+        "name": "Bacchetta in legno di tasso",
+        "url": "/api/2024/equipment/yew-wand"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/druidic-foci"
+  },
+  {
+    "index": "equipment-packs",
+    "name": "Dotazioni",
+    "equipment": [
+      {
+        "index": "burglars-pack",
+        "name": "Dotazione da scassinatore",
+        "url": "/api/2024/equipment/burglars-pack"
+      },
+      {
+        "index": "diplomat-pack",
+        "name": "Dotazione da diplomatico",
+        "url": "/api/2024/equipment/diplomat-pack"
+      },
+      {
+        "index": "explorers-pack",
+        "name": "Dotazione da esploratore",
+        "url": "/api/2024/equipment/explorers-pack"
+      },
+      {
+        "index": "dungeoneer-pack",
+        "name": "Dotazione da avventuriero",
+        "url": "/api/2024/equipment/dungeoneer-pack"
+      },
+      {
+        "index": "entertainers-pack",
+        "name": "Dotazione da intrattenitore",
+        "url": "/api/2024/equipment/entertainers-pack"
+      },
+      {
+        "index": "priests-pack",
+        "name": "Dotazione da sacerdote",
+        "url": "/api/2024/equipment/priests-pack"
+      },
+      {
+        "index": "scholars-pack",
+        "name": "Dotazione da studioso",
+        "url": "/api/2024/equipment/scholars-pack"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/equipment-packs"
+  },
+  {
+    "index": "gaming-sets",
+    "name": "Giochi",
+    "equipment": [
+      {
+        "index": "dice",
+        "name": "Dadi",
+        "url": "/api/2024/equipment/dice"
+      },
+      {
+        "index": "dragonchess",
+        "name": "Scacchi dei draghi",
+        "url": "/api/2024/equipment/dragonchess"
+      },
+      {
+        "index": "playing-cards",
+        "name": "Carte da gioco",
+        "url": "/api/2024/equipment/playing-cards"
+      },
+      {
+        "index": "three-dragon-ante",
+        "name": "Tre draghi al buio",
+        "url": "/api/2024/equipment/three-dragon-ante"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/gaming-sets"
+  },
+  {
+    "index": "heavy-armor",
+    "name": "Armature pesanti",
+    "equipment": [
+      {
+        "index": "chain-mail",
+        "name": "Cotta di maglia",
+        "url": "/api/2024/equipment/chain-mail"
+      },
+      {
+        "index": "plate-armor",
+        "name": "Armatura a piastre",
+        "url": "/api/2024/equipment/plate-armor"
+      },
+      {
+        "index": "ring-mail",
+        "name": "Corazza ad anelli",
+        "url": "/api/2024/equipment/ring-mail"
+      },
+      {
+        "index": "splint-armor",
+        "name": "Corazza a strisce",
+        "url": "/api/2024/equipment/splint-armor"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/heavy-armor"
+  },
+  {
+    "index": "holy-symbols",
+    "name": "Simboli sacri",
+    "equipment": [
+      {
+        "index": "amulet",
+        "name": "Amuleto",
+        "url": "/api/2024/equipment/amulet"
+      },
+      {
+        "index": "emblem",
+        "name": "Emblema",
+        "url": "/api/2024/equipment/emblem"
+      },
+      {
+        "index": "reliquary",
+        "name": "Reliquiario",
+        "url": "/api/2024/equipment/reliquary"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/holy-symbols"
+  },
+  {
+    "index": "light-armor",
+    "name": "Armature leggere",
+    "equipment": [
+      {
+        "index": "leather-armor",
+        "name": "Armatura di cuoio",
+        "url": "/api/2024/equipment/leather-armor"
+      },
+      {
+        "index": "padded-armor",
+        "name": "Armatura imbottita",
+        "url": "/api/2024/equipment/padded-armor"
+      },
+      {
+        "index": "studded-leather-armor",
+        "name": "Armatura di cuoio borchiato",
+        "url": "/api/2024/equipment/studded-leather-armor"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/light-armor"
+  },
+  {
+    "index": "martial-weapons",
+    "name": "Armi da guerra",
+    "equipment": [
+      {
+        "index": "battleaxe",
+        "name": "Ascia da battaglia",
+        "url": "/api/2024/equipment/battleaxe"
+      },
+      {
+        "index": "blowgun",
+        "name": "Cerbottana",
+        "url": "/api/2024/equipment/blowgun"
+      },
+      {
+        "index": "flail",
+        "name": "Mazzafrusto",
+        "url": "/api/2024/equipment/flail"
+      },
+      {
+        "index": "glaive",
+        "name": "Falcione",
+        "url": "/api/2024/equipment/glaive"
+      },
+      {
+        "index": "greataxe",
+        "name": "Ascia bipenne",
+        "url": "/api/2024/equipment/greataxe"
+      },
+      {
+        "index": "greatsword",
+        "name": "Spadone",
+        "url": "/api/2024/equipment/greatsword"
+      },
+      {
+        "index": "hand-crossbow",
+        "name": "Balestra a mano",
+        "url": "/api/2024/equipment/hand-crossbow"
+      },
+      {
+        "index": "halberd",
+        "name": "Alabarda",
+        "url": "/api/2024/equipment/halberd"
+      },
+      {
+        "index": "heavy-crossbow",
+        "name": "Balestra pesante",
+        "url": "/api/2024/equipment/heavy-crossbow"
+      },
+      {
+        "index": "lance",
+        "name": "Lancia da cavaliere",
+        "url": "/api/2024/equipment/lance"
+      },
+      {
+        "index": "longbow",
+        "name": "Arco lungo",
+        "url": "/api/2024/equipment/longbow"
+      },
+      {
+        "index": "longsword",
+        "name": "Spada lunga",
+        "url": "/api/2024/equipment/longsword"
+      },
+      {
+        "index": "maul",
+        "name": "Maglio",
+        "url": "/api/2024/equipment/maul"
+      },
+      {
+        "index": "morningstar",
+        "name": "Mazza chiodata",
+        "url": "/api/2024/equipment/morningstar"
+      },
+      {
+        "index": "musket",
+        "name": "Moschetto",
+        "url": "/api/2024/equipment/musket"
+      },
+      {
+        "index": "pike",
+        "name": "Picca",
+        "url": "/api/2024/equipment/pike"
+      },
+      {
+        "index": "pistol",
+        "name": "Pistola",
+        "url": "/api/2024/equipment/pistol"
+      },
+      {
+        "index": "rapier",
+        "name": "Stocco",
+        "url": "/api/2024/equipment/rapier"
+      },
+      {
+        "index": "scimitar",
+        "name": "Scimitarra",
+        "url": "/api/2024/equipment/scimitar"
+      },
+      {
+        "index": "shortsword",
+        "name": "Spada corta",
+        "url": "/api/2024/equipment/shortsword"
+      },
+      {
+        "index": "trident",
+        "name": "Tridente",
+        "url": "/api/2024/equipment/trident"
+      },
+      {
+        "index": "warhammer",
+        "name": "Martello da guerra",
+        "url": "/api/2024/equipment/warhammer"
+      },
+      {
+        "index": "war-pick",
+        "name": "Piccone da guerra",
+        "url": "/api/2024/equipment/war-pick"
+      },
+      {
+        "index": "whip",
+        "name": "Frusta",
+        "url": "/api/2024/equipment/whip"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/martial-weapons"
+  },
+  {
+    "index": "martial-melee-weapons",
+    "name": "Armi da mischia da guerra",
+    "equipment": [
+      {
+        "index": "battleaxe",
+        "name": "Ascia da battaglia",
+        "url": "/api/2024/equipment/battleaxe"
+      },
+      {
+        "index": "flail",
+        "name": "Mazzafrusto",
+        "url": "/api/2024/equipment/flail"
+      },
+      {
+        "index": "glaive",
+        "name": "Falcione",
+        "url": "/api/2024/equipment/glaive"
+      },
+      {
+        "index": "greataxe",
+        "name": "Ascia bipenne",
+        "url": "/api/2024/equipment/greataxe"
+      },
+      {
+        "index": "greatsword",
+        "name": "Spadone",
+        "url": "/api/2024/equipment/greatsword"
+      },
+      {
+        "index": "halberd",
+        "name": "Alabarda",
+        "url": "/api/2024/equipment/halberd"
+      },
+      {
+        "index": "lance",
+        "name": "Lancia da cavaliere",
+        "url": "/api/2024/equipment/lance"
+      },
+      {
+        "index": "maul",
+        "name": "Maglio",
+        "url": "/api/2024/equipment/maul"
+      },
+      {
+        "index": "morningstar",
+        "name": "Mazza chiodata",
+        "url": "/api/2024/equipment/morningstar"
+      },
+      {
+        "index": "pike",
+        "name": "Picca",
+        "url": "/api/2024/equipment/pike"
+      },
+      {
+        "index": "rapier",
+        "name": "Stocco",
+        "url": "/api/2024/equipment/rapier"
+      },
+      {
+        "index": "scimitar",
+        "name": "Scimitarra",
+        "url": "/api/2024/equipment/scimitar"
+      },
+      {
+        "index": "shortsword",
+        "name": "Spada corta",
+        "url": "/api/2024/equipment/shortsword"
+      },
+      {
+        "index": "trident",
+        "name": "Tridente",
+        "url": "/api/2024/equipment/trident"
+      },
+      {
+        "index": "warhammer",
+        "name": "Martello da guerra",
+        "url": "/api/2024/equipment/warhammer"
+      },
+      {
+        "index": "war-pick",
+        "name": "Piccone da guerra",
+        "url": "/api/2024/equipment/war-pick"
+      },
+      {
+        "index": "whip",
+        "name": "Frusta",
+        "url": "/api/2024/equipment/whip"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/martial-melee-weapons"
+  },
+  {
+    "index": "martial-ranged-weapons",
+    "name": "Armi a distanza da guerra",
+    "equipment": [
+      {
+        "index": "blowgun",
+        "name": "Cerbottana",
+        "url": "/api/2024/equipment/blowgun"
+      },
+      {
+        "index": "hand-crossbow",
+        "name": "Balestra a mano",
+        "url": "/api/2024/equipment/hand-crossbow"
+      },
+      {
+        "index": "heavy-crossbow",
+        "name": "Balestra pesante",
+        "url": "/api/2024/equipment/heavy-crossbow"
+      },
+      {
+        "index": "longbow",
+        "name": "Arco lungo",
+        "url": "/api/2024/equipment/longbow"
+      },
+      {
+        "index": "musket",
+        "name": "Moschetto",
+        "url": "/api/2024/equipment/musket"
+      },
+      {
+        "index": "pistol",
+        "name": "Pistola",
+        "url": "/api/2024/equipment/pistol"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/martial-ranged-weapons"
+  },
+  {
+    "index": "medium-armor",
+    "name": "Armature medie",
+    "equipment": [
+      {
+        "index": "breastplate",
+        "name": "Corazza di piastre",
+        "url": "/api/2024/equipment/breastplate"
+      },
+      {
+        "index": "chain-shirt",
+        "name": "Giaco di maglia",
+        "url": "/api/2024/equipment/chain-shirt"
+      },
+      {
+        "index": "half-plate-armor",
+        "name": "Mezza armatura",
+        "url": "/api/2024/equipment/half-plate-armor"
+      },
+      {
+        "index": "hide-armor",
+        "name": "Armatura di pelle",
+        "url": "/api/2024/equipment/hide-armor"
+      },
+      {
+        "index": "scale-mail",
+        "name": "Corazza a scaglie",
+        "url": "/api/2024/equipment/scale-mail"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/medium-armor"
+  },
+  {
+    "index": "melee-weapons",
+    "name": "Armi da mischia",
+    "equipment": [
+      {
+        "index": "battleaxe",
+        "name": "Ascia da battaglia",
+        "url": "/api/2024/equipment/battleaxe"
+      },
+      {
+        "index": "club",
+        "name": "Randello",
+        "url": "/api/2024/equipment/club"
+      },
+      {
+        "index": "dagger",
+        "name": "Pugnale",
+        "url": "/api/2024/equipment/dagger"
+      },
+      {
+        "index": "flail",
+        "name": "Mazzafrusto",
+        "url": "/api/2024/equipment/flail"
+      },
+      {
+        "index": "glaive",
+        "name": "Falcione",
+        "url": "/api/2024/equipment/glaive"
+      },
+      {
+        "index": "greataxe",
+        "name": "Ascia bipenne",
+        "url": "/api/2024/equipment/greataxe"
+      },
+      {
+        "index": "greatclub",
+        "name": "Randello pesante",
+        "url": "/api/2024/equipment/greatclub"
+      },
+      {
+        "index": "greatsword",
+        "name": "Spadone",
+        "url": "/api/2024/equipment/greatsword"
+      },
+      {
+        "index": "halberd",
+        "name": "Alabarda",
+        "url": "/api/2024/equipment/halberd"
+      },
+      {
+        "index": "handaxe",
+        "name": "Ascia",
+        "url": "/api/2024/equipment/handaxe"
+      },
+      {
+        "index": "javelin",
+        "name": "Giavellotto",
+        "url": "/api/2024/equipment/javelin"
+      },
+      {
+        "index": "lance",
+        "name": "Lancia da cavaliere",
+        "url": "/api/2024/equipment/lance"
+      },
+      {
+        "index": "light-hammer",
+        "name": "Martello leggero",
+        "url": "/api/2024/equipment/light-hammer"
+      },
+      {
+        "index": "longsword",
+        "name": "Spada lunga",
+        "url": "/api/2024/equipment/longsword"
+      },
+      {
+        "index": "mace",
+        "name": "Mazza",
+        "url": "/api/2024/equipment/mace"
+      },
+      {
+        "index": "maul",
+        "name": "Maglio",
+        "url": "/api/2024/equipment/maul"
+      },
+      {
+        "index": "morningstar",
+        "name": "Mazza chiodata",
+        "url": "/api/2024/equipment/morningstar"
+      },
+      {
+        "index": "pike",
+        "name": "Picca",
+        "url": "/api/2024/equipment/pike"
+      },
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "rapier",
+        "name": "Stocco",
+        "url": "/api/2024/equipment/rapier"
+      },
+      {
+        "index": "scimitar",
+        "name": "Scimitarra",
+        "url": "/api/2024/equipment/scimitar"
+      },
+      {
+        "index": "shortsword",
+        "name": "Spada corta",
+        "url": "/api/2024/equipment/shortsword"
+      },
+      {
+        "index": "sickle",
+        "name": "Falcetto",
+        "url": "/api/2024/equipment/sickle"
+      },
+      {
+        "index": "spear",
+        "name": "Lancia",
+        "url": "/api/2024/equipment/spear"
+      },
+      {
+        "index": "trident",
+        "name": "Tridente",
+        "url": "/api/2024/equipment/trident"
+      },
+      {
+        "index": "warhammer",
+        "name": "Martello da guerra",
+        "url": "/api/2024/equipment/warhammer"
+      },
+      {
+        "index": "war-pick",
+        "name": "Piccone da guerra",
+        "url": "/api/2024/equipment/war-pick"
+      },
+      {
+        "index": "whip",
+        "name": "Frusta",
+        "url": "/api/2024/equipment/whip"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/melee-weapons"
+  },
+  {
+    "index": "musical-instruments",
+    "name": "Strumenti musicali",
+    "equipment": [
+      {
+        "index": "bagpipes",
+        "name": "Cornamusa",
+        "url": "/api/2024/equipment/bagpipes"
+      },
+      {
+        "index": "drum",
+        "name": "Tamburo",
+        "url": "/api/2024/equipment/drum"
+      },
+      {
+        "index": "dulcimer",
+        "name": "Dulcimer",
+        "url": "/api/2024/equipment/dulcimer"
+      },
+      {
+        "index": "flute",
+        "name": "Flauto",
+        "url": "/api/2024/equipment/flute"
+      },
+      {
+        "index": "horn",
+        "name": "Corno",
+        "url": "/api/2024/equipment/horn"
+      },
+      {
+        "index": "lute",
+        "name": "Liuto",
+        "url": "/api/2024/equipment/lute"
+      },
+      {
+        "index": "lyre",
+        "name": "Lira",
+        "url": "/api/2024/equipment/lyre"
+      },
+      {
+        "index": "pan-flute",
+        "name": "Flauto di pan",
+        "url": "/api/2024/equipment/pan-flute"
+      },
+      {
+        "index": "shawm",
+        "name": "Ciaramella",
+        "url": "/api/2024/equipment/shawm"
+      },
+      {
+        "index": "viol",
+        "name": "Viola",
+        "url": "/api/2024/equipment/viol"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/musical-instruments"
+  },
+  {
+    "index": "other-tools",
+    "name": "Altri strumenti",
+    "equipment": [
+      {
+        "index": "disguise-kit",
+        "name": "Trucchi per il camuffamento",
+        "url": "/api/2024/equipment/disguise-kit"
+      },
+      {
+        "index": "forgery-kit",
+        "name": "Arnesi da falsario",
+        "url": "/api/2024/equipment/forgery-kit"
+      },
+      {
+        "index": "herbalism-kit",
+        "name": "Borsa da erborista",
+        "url": "/api/2024/equipment/herbalism-kit"
+      },
+      {
+        "index": "navigators-tools",
+        "name": "Strumenti da navigatore",
+        "url": "/api/2024/equipment/navigators-tools"
+      },
+      {
+        "index": "poisoners-kit",
+        "name": "Sostanze da avvelenatore",
+        "url": "/api/2024/equipment/poisoners-kit"
+      },
+      {
+        "index": "thieves-tools",
+        "name": "Arnesi da scasso",
+        "url": "/api/2024/equipment/thieves-tools"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/other-tools"
+  },
+  {
+    "name": "Pozioni",
+    "index": "potions",
+    "equipment": [
+      {
+        "index": "oil-of-etherealness",
+        "name": "Olio della forma eterea",
+        "url": "/api/2024/magic-items/oil-of-etherealness"
+      },
+      {
+        "index": "oil-of-sharpness",
+        "name": "Olio dell'affilatura",
+        "url": "/api/2024/magic-items/oil-of-sharpness"
+      },
+      {
+        "index": "oil-of-slipperiness",
+        "name": "Olio della scivolosità",
+        "url": "/api/2024/magic-items/oil-of-slipperiness"
+      },
+      {
+        "index": "philter-of-love",
+        "name": "Filtro d'amore",
+        "url": "/api/2024/magic-items/philter-of-love"
+      },
+      {
+        "index": "potion-of-animal-friendship",
+        "name": "Pozione di amicizia con gli animali",
+        "url": "/api/2024/magic-items/potion-of-animal-friendship"
+      },
+      {
+        "index": "potion-of-clairvoyance",
+        "name": "Pozione di chiaroveggenza",
+        "url": "/api/2024/magic-items/potion-of-clairvoyance"
+      },
+      {
+        "index": "potion-of-climbing",
+        "name": "Pozione di scalare",
+        "url": "/api/2024/magic-items/potion-of-climbing"
+      },
+      {
+        "index": "potion-of-diminution",
+        "name": "Pozione di diminuzione",
+        "url": "/api/2024/magic-items/potion-of-diminution"
+      },
+      {
+        "index": "potion-of-flying",
+        "name": "Pozione di volare",
+        "url": "/api/2024/magic-items/potion-of-flying"
+      },
+      {
+        "index": "potion-of-growth",
+        "name": "Pozione di crescita",
+        "url": "/api/2024/magic-items/potion-of-growth"
+      },
+      {
+        "index": "potions-of-healing",
+        "name": "Pozioni di guarigione",
+        "url": "/api/2024/magic-items/potions-of-healing"
+      },
+      {
+        "index": "potion-of-gaseous-form",
+        "name": "Pozione della forma gassosa",
+        "url": "/api/2024/magic-items/potion-of-gaseous-form"
+      },
+      {
+        "index": "potion-of-heroism",
+        "name": "Pozione di eroismo",
+        "url": "/api/2024/magic-items/potion-of-heroism"
+      },
+      {
+        "index": "potion-of-giant-strength",
+        "name": "Pozione della forza dei giganti",
+        "url": "/api/2024/magic-items/potion-of-giant-strength"
+      },
+      {
+        "index": "potion-of-invisibility",
+        "name": "Pozione di invisibilità",
+        "url": "/api/2024/magic-items/potion-of-invisibility"
+      },
+      {
+        "index": "potion-of-mind-reading",
+        "name": "Pozione di lettura della mente",
+        "url": "/api/2024/magic-items/potion-of-mind-reading"
+      },
+      {
+        "index": "potion-of-poison",
+        "name": "Pozione velenosa",
+        "url": "/api/2024/magic-items/potion-of-poison"
+      },
+      {
+        "index": "potion-of-resistance",
+        "name": "Pozione di resistenza",
+        "url": "/api/2024/magic-items/potion-of-resistance"
+      },
+      {
+        "index": "potion-of-speed",
+        "name": "Pozione di velocità",
+        "url": "/api/2024/magic-items/potion-of-speed"
+      },
+      {
+        "index": "potion-of-water-breathing",
+        "name": "Pozione del respirare sott'acqua",
+        "url": "/api/2024/magic-items/potion-of-water-breathing"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/potions"
+  },
+  {
+    "index": "ranged-weapons",
+    "name": "Armi a distanza",
+    "equipment": [
+      {
+        "index": "blowgun",
+        "name": "Cerbottana",
+        "url": "/api/2024/equipment/blowgun"
+      },
+      {
+        "index": "dart",
+        "name": "Dardo",
+        "url": "/api/2024/equipment/dart"
+      },
+      {
+        "index": "hand-crossbow",
+        "name": "Balestra a mano",
+        "url": "/api/2024/equipment/hand-crossbow"
+      },
+      {
+        "index": "heavy-crossbow",
+        "name": "Balestra pesante",
+        "url": "/api/2024/equipment/heavy-crossbow"
+      },
+      {
+        "index": "light-crossbow",
+        "name": "Balestra leggera",
+        "url": "/api/2024/equipment/light-crossbow"
+      },
+      {
+        "index": "longbow",
+        "name": "Arco lungo",
+        "url": "/api/2024/equipment/longbow"
+      },
+      {
+        "index": "musket",
+        "name": "Moschetto",
+        "url": "/api/2024/equipment/musket"
+      },
+      {
+        "index": "pistol",
+        "name": "Pistola",
+        "url": "/api/2024/equipment/pistol"
+      },
+      {
+        "index": "shortbow",
+        "name": "Arco corto",
+        "url": "/api/2024/equipment/shortbow"
+      },
+      {
+        "index": "sling",
+        "name": "Fionda",
+        "url": "/api/2024/equipment/sling"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/ranged-weapons"
+  },
+  {
+    "name": "Anelli",
+    "index": "rings",
+    "equipment": [
+      {
+        "index": "ring-of-animal-influence",
+        "name": "Anello di influenza sugli animali",
+        "url": "/api/2024/magic-items/ring-of-animal-influence"
+      },
+      {
+        "index": "ring-of-djinni-summoning",
+        "name": "Anello di richiamo del djinni",
+        "url": "/api/2024/magic-items/ring-of-djinni-summoning"
+      },
+      {
+        "index": "ring-of-elemental-command",
+        "name": "Anello del comando degli elementali",
+        "url": "/api/2024/magic-items/ring-of-elemental-command"
+      },
+      {
+        "index": "ring-of-evasion",
+        "name": "Anello di eludere",
+        "url": "/api/2024/magic-items/ring-of-evasion"
+      },
+      {
+        "index": "ring-of-feather-falling",
+        "name": "Anello della caduta morbida",
+        "url": "/api/2024/magic-items/ring-of-feather-falling"
+      },
+      {
+        "index": "ring-of-free-action",
+        "name": "Anello della libertà di azione",
+        "url": "/api/2024/magic-items/ring-of-free-action"
+      },
+      {
+        "index": "ring-of-invisibility",
+        "name": "Anello di invisibilità",
+        "url": "/api/2024/magic-items/ring-of-invisibility"
+      },
+      {
+        "index": "ring-of-jumping",
+        "name": "Anello del saltare",
+        "url": "/api/2024/magic-items/ring-of-jumping"
+      },
+      {
+        "index": "ring-of-mind-shielding",
+        "name": "Anello di scudo mentale",
+        "url": "/api/2024/magic-items/ring-of-mind-shielding"
+      },
+      {
+        "index": "ring-of-protection",
+        "name": "Anello di protezione",
+        "url": "/api/2024/magic-items/ring-of-protection"
+      },
+      {
+        "index": "ring-of-regeneration",
+        "name": "Anello di rigenerazione",
+        "url": "/api/2024/magic-items/ring-of-regeneration"
+      },
+      {
+        "index": "ring-of-resistance",
+        "name": "Anello di resistenza",
+        "url": "/api/2024/magic-items/ring-of-resistance"
+      },
+      {
+        "index": "ring-of-shooting-stars",
+        "name": "Anello di stelle cadenti",
+        "url": "/api/2024/magic-items/ring-of-shooting-stars"
+      },
+      {
+        "index": "ring-of-spell-storing",
+        "name": "Anello accumula incantesimi",
+        "url": "/api/2024/magic-items/ring-of-spell-storing"
+      },
+      {
+        "index": "ring-of-spell-turning",
+        "name": "Anello rifletti incantesimo",
+        "url": "/api/2024/magic-items/ring-of-spell-turning"
+      },
+      {
+        "index": "ring-of-swimming",
+        "name": "Anello del nuotare",
+        "url": "/api/2024/magic-items/ring-of-swimming"
+      },
+      {
+        "index": "ring-of-telekinesis",
+        "name": "Anello di telecinesi",
+        "url": "/api/2024/magic-items/ring-of-telekinesis"
+      },
+      {
+        "index": "ring-of-the-ram",
+        "name": "Anello dell'ariete",
+        "url": "/api/2024/magic-items/ring-of-the-ram"
+      },
+      {
+        "index": "ring-of-three-wishes",
+        "name": "Anello dei tre desideri",
+        "url": "/api/2024/magic-items/ring-of-three-wishes"
+      },
+      {
+        "index": "ring-of-warmth",
+        "name": "Anello del calore",
+        "url": "/api/2024/magic-items/ring-of-warmth"
+      },
+      {
+        "index": "ring-of-water-walking",
+        "name": "Anello del camminare sull'acqua",
+        "url": "/api/2024/magic-items/ring-of-water-walking"
+      },
+      {
+        "index": "ring-of-x-ray-vision",
+        "name": "Anello della vista a raggi X",
+        "url": "/api/2024/magic-items/ring-of-x-ray-vision"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/rings"
+  },
+  {
+    "index": "shields",
+    "name": "Scudi",
+    "equipment": [
+      {
+        "index": "shield",
+        "name": "Scudo",
+        "url": "/api/2024/equipment/shield"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/shields"
+  },
+  {
+    "index": "simple-melee-weapons",
+    "name": "Armi da mischia semplici",
+    "equipment": [
+      {
+        "index": "club",
+        "name": "Randello",
+        "url": "/api/2024/equipment/club"
+      },
+      {
+        "index": "dagger",
+        "name": "Pugnale",
+        "url": "/api/2024/equipment/dagger"
+      },
+      {
+        "index": "greatclub",
+        "name": "Randello pesante",
+        "url": "/api/2024/equipment/greatclub"
+      },
+      {
+        "index": "handaxe",
+        "name": "Ascia",
+        "url": "/api/2024/equipment/handaxe"
+      },
+      {
+        "index": "javelin",
+        "name": "Giavellotto",
+        "url": "/api/2024/equipment/javelin"
+      },
+      {
+        "index": "light-hammer",
+        "name": "Martello leggero",
+        "url": "/api/2024/equipment/light-hammer"
+      },
+      {
+        "index": "mace",
+        "name": "Mazza",
+        "url": "/api/2024/equipment/mace"
+      },
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "sickle",
+        "name": "Falcetto",
+        "url": "/api/2024/equipment/sickle"
+      },
+      {
+        "index": "spear",
+        "name": "Lancia",
+        "url": "/api/2024/equipment/spear"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/simple-melee-weapons"
+  },
+  {
+    "index": "simple-ranged-weapons",
+    "name": "Armi a distanza semplici",
+    "equipment": [
+      {
+        "index": "dart",
+        "name": "Dardo",
+        "url": "/api/2024/equipment/dart"
+      },
+      {
+        "index": "light-crossbow",
+        "name": "Balestra leggera",
+        "url": "/api/2024/equipment/light-crossbow"
+      },
+      {
+        "index": "shortbow",
+        "name": "Arco corto",
+        "url": "/api/2024/equipment/shortbow"
+      },
+      {
+        "index": "sling",
+        "name": "Fionda",
+        "url": "/api/2024/equipment/sling"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/simple-ranged-weapons"
+  },
+  {
+    "index": "simple-weapons",
+    "name": "Armi semplici",
+    "equipment": [
+      {
+        "index": "club",
+        "name": "Randello",
+        "url": "/api/2024/equipment/club"
+      },
+      {
+        "index": "dagger",
+        "name": "Pugnale",
+        "url": "/api/2024/equipment/dagger"
+      },
+      {
+        "index": "dart",
+        "name": "Dardo",
+        "url": "/api/2024/equipment/dart"
+      },
+      {
+        "index": "greatclub",
+        "name": "Randello pesante",
+        "url": "/api/2024/equipment/greatclub"
+      },
+      {
+        "index": "handaxe",
+        "name": "Ascia",
+        "url": "/api/2024/equipment/handaxe"
+      },
+      {
+        "index": "javelin",
+        "name": "Giavellotto",
+        "url": "/api/2024/equipment/javelin"
+      },
+      {
+        "index": "light-crossbow",
+        "name": "Balestra leggera",
+        "url": "/api/2024/equipment/light-crossbow"
+      },
+      {
+        "index": "light-hammer",
+        "name": "Martello leggero",
+        "url": "/api/2024/equipment/light-hammer"
+      },
+      {
+        "index": "mace",
+        "name": "Mazza",
+        "url": "/api/2024/equipment/mace"
+      },
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "shortbow",
+        "name": "Arco corto",
+        "url": "/api/2024/equipment/shortbow"
+      },
+      {
+        "index": "sickle",
+        "name": "Falcetto",
+        "url": "/api/2024/equipment/sickle"
+      },
+      {
+        "index": "sling",
+        "name": "Fionda",
+        "url": "/api/2024/equipment/sling"
+      },
+      {
+        "index": "spear",
+        "name": "Lancia",
+        "url": "/api/2024/equipment/spear"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/simple-weapons"
+  },
+  {
+    "name": "Bastoni",
+    "index": "staffs",
+    "equipment": [
+      {
+        "index": "staff-of-charming",
+        "name": "Bastone dello charme",
+        "url": "/api/2024/magic-items/staff-of-charming"
+      },
+      {
+        "index": "staff-of-fire",
+        "name": "Bastone del fuoco",
+        "url": "/api/2024/magic-items/staff-of-fire"
+      },
+      {
+        "index": "staff-of-frost",
+        "name": "Bastone del gelo",
+        "url": "/api/2024/magic-items/staff-of-frost"
+      },
+      {
+        "index": "staff-of-healing",
+        "name": "Bastone della guarigione",
+        "url": "/api/2024/magic-items/staff-of-healing"
+      },
+      {
+        "index": "staff-of-power",
+        "name": "Bastone del potere",
+        "url": "/api/2024/magic-items/staff-of-power"
+      },
+      {
+        "index": "staff-of-striking",
+        "name": "Bastone del colpo possente",
+        "url": "/api/2024/magic-items/staff-of-striking"
+      },
+      {
+        "index": "staff-of-swarming-insects",
+        "name": "Bastone dello sciame di insetti",
+        "url": "/api/2024/magic-items/staff-of-swarming-insects"
+      },
+      {
+        "index": "staff-of-the-magi",
+        "name": "Bastone dei magi",
+        "url": "/api/2024/magic-items/staff-of-the-magi"
+      },
+      {
+        "index": "staff-of-the-python",
+        "name": "Bastone del pitone",
+        "url": "/api/2024/magic-items/staff-of-the-python"
+      },
+      {
+        "index": "staff-of-the-woodlands",
+        "name": "Bastone dei boschi",
+        "url": "/api/2024/magic-items/staff-of-the-woodlands"
+      },
+      {
+        "index": "staff-of-thunder-and-lightning",
+        "name": "Bastone dei tuoni e fulmini",
+        "url": "/api/2024/magic-items/staff-of-thunder-and-lightning"
+      },
+      {
+        "index": "staff-of-withering",
+        "name": "Bastone del deperimento",
+        "url": "/api/2024/magic-items/staff-of-withering"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/staffs"
+  },
+  {
+    "index": "tools",
+    "name": "Strumenti",
+    "equipment": [
+      {
+        "index": "alchemists-supplies",
+        "name": "Scorte da alchimista",
+        "url": "/api/2024/equipment/alchemists-supplies"
+      },
+      {
+        "index": "bagpipes",
+        "name": "Cornamusa",
+        "url": "/api/2024/equipment/bagpipes"
+      },
+      {
+        "index": "brewers-supplies",
+        "name": "Scorte da birraio",
+        "url": "/api/2024/equipment/brewers-supplies"
+      },
+      {
+        "index": "calligraphers-supplies",
+        "name": "Scorte da calligrafo",
+        "url": "/api/2024/equipment/calligraphers-supplies"
+      },
+      {
+        "index": "carpenters-tools",
+        "name": "Strumenti da falegname",
+        "url": "/api/2024/equipment/carpenters-tools"
+      },
+      {
+        "index": "cartographer-tools",
+        "name": "Strumenti da cartografo",
+        "url": "/api/2024/equipment/cartographer-tools"
+      },
+      {
+        "index": "cobblers-tools",
+        "name": "Strumenti da calzolaio",
+        "url": "/api/2024/equipment/cobblers-tools"
+      },
+      {
+        "index": "cooks-utensils",
+        "name": "Utensili da cuoco",
+        "url": "/api/2024/equipment/cooks-utensils"
+      },
+      {
+        "index": "dice",
+        "name": "Dadi",
+        "url": "/api/2024/equipment/dice"
+      },
+      {
+        "index": "disguise-kit",
+        "name": "Trucchi per il camuffamento",
+        "url": "/api/2024/equipment/disguise-kit"
+      },
+      {
+        "index": "dragonchess",
+        "name": "Scacchi dei draghi",
+        "url": "/api/2024/equipment/dragonchess"
+      },
+      {
+        "index": "drum",
+        "name": "Tamburo",
+        "url": "/api/2024/equipment/drum"
+      },
+      {
+        "index": "dulcimer",
+        "name": "Dulcimer",
+        "url": "/api/2024/equipment/dulcimer"
+      },
+      {
+        "index": "flute",
+        "name": "Flauto",
+        "url": "/api/2024/equipment/flute"
+      },
+      {
+        "index": "glassblowers-tools",
+        "name": "Strumenti da soffiatore",
+        "url": "/api/2024/equipment/glassblowers-tools"
+      },
+      {
+        "index": "herbalism-kit",
+        "name": "Borsa da erborista",
+        "url": "/api/2024/equipment/herbalism-kit"
+      },
+      {
+        "index": "horn",
+        "name": "Corno",
+        "url": "/api/2024/equipment/horn"
+      },
+      {
+        "index": "jewelers-tools",
+        "name": "Strumenti da gioielliere",
+        "url": "/api/2024/equipment/jewelers-tools"
+      },
+      {
+        "index": "leatherworkers-tools",
+        "name": "Strumenti da conciatore",
+        "url": "/api/2024/equipment/leatherworkers-tools"
+      },
+      {
+        "index": "lute",
+        "name": "Liuto",
+        "url": "/api/2024/equipment/lute"
+      },
+      {
+        "index": "lyre",
+        "name": "Lira",
+        "url": "/api/2024/equipment/lyre"
+      },
+      {
+        "index": "masons-tools",
+        "name": "Strumenti da muratore",
+        "url": "/api/2024/equipment/masons-tools"
+      },
+      {
+        "index": "navigators-tools",
+        "name": "Strumenti da navigatore",
+        "url": "/api/2024/equipment/navigators-tools"
+      },
+      {
+        "index": "painters-supplies",
+        "name": "Strumenti da pittore",
+        "url": "/api/2024/equipment/painters-supplies"
+      },
+      {
+        "index": "pan-flute",
+        "name": "Flauto di pan",
+        "url": "/api/2024/equipment/pan-flute"
+      },
+      {
+        "index": "playing-cards",
+        "name": "Carte da gioco",
+        "url": "/api/2024/equipment/playing-cards"
+      },
+      {
+        "index": "poisoners-kit",
+        "name": "Sostanze da avvelenatore",
+        "url": "/api/2024/equipment/poisoners-kit"
+      },
+      {
+        "index": "potters-tools",
+        "name": "Strumenti da vasaio",
+        "url": "/api/2024/equipment/potters-tools"
+      },
+      {
+        "index": "shawm",
+        "name": "Ciaramella",
+        "url": "/api/2024/equipment/shawm"
+      },
+      {
+        "index": "smiths-tools",
+        "name": "Strumenti da fabbro",
+        "url": "/api/2024/equipment/smiths-tools"
+      },
+      {
+        "index": "thieves-tools",
+        "name": "Arnesi da scasso",
+        "url": "/api/2024/equipment/thieves-tools"
+      },
+      {
+        "index": "three-dragon-ante",
+        "name": "Tre draghi al buio",
+        "url": "/api/2024/equipment/three-dragon-ante"
+      },
+      {
+        "index": "tinkers-tools",
+        "name": "Strumenti da inventore",
+        "url": "/api/2024/equipment/tinkers-tools"
+      },
+      {
+        "index": "viol",
+        "name": "Viola",
+        "url": "/api/2024/equipment/viol"
+      },
+      {
+        "index": "weavers-tools",
+        "name": "Strumenti da tessitore",
+        "url": "/api/2024/equipment/weavers-tools"
+      },
+      {
+        "index": "woodcarvers-tools",
+        "name": "Strumenti da intagliatore",
+        "url": "/api/2024/equipment/woodcarvers-tools"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/tools"
+  },
+  {
+    "name": "Bacchette",
+    "index": "wands",
+    "equipment": [
+      {
+        "index": "wand-of-binding",
+        "name": "Bacchetta del legame",
+        "url": "/api/2024/magic-items/wand-of-binding"
+      },
+      {
+        "index": "wand-of-enemy-detection",
+        "name": "Bacchetta di individuazione dei nemici",
+        "url": "/api/2024/magic-items/wand-of-enemy-detection"
+      },
+      {
+        "index": "wand-of-fear",
+        "name": "Bacchetta della paura",
+        "url": "/api/2024/magic-items/wand-of-fear"
+      },
+      {
+        "index": "wand-of-fireballs",
+        "name": "Bacchetta delle palle di fuoco",
+        "url": "/api/2024/magic-items/wand-of-fireballs"
+      },
+      {
+        "index": "wand-of-lightning-bolts",
+        "name": "Bacchetta dei fulmini",
+        "url": "/api/2024/magic-items/wand-of-lightning-bolts"
+      },
+      {
+        "index": "wand-of-magic-detection",
+        "name": "Bacchetta di individuazione del magico",
+        "url": "/api/2024/magic-items/wand-of-magic-detection"
+      },
+      {
+        "index": "wand-of-magic-missiles",
+        "name": "Bacchetta di dardi incantati",
+        "url": "/api/2024/magic-items/wand-of-magic-missiles"
+      },
+      {
+        "index": "wand-of-paralysis",
+        "name": "Bacchetta della paralisi",
+        "url": "/api/2024/magic-items/wand-of-paralysis"
+      },
+      {
+        "index": "wand-of-polymorph",
+        "name": "Bacchetta della metamorfosi",
+        "url": "/api/2024/magic-items/wand-of-polymorph"
+      },
+      {
+        "index": "wand-of-secrets",
+        "name": "Bacchetta dei segreti",
+        "url": "/api/2024/magic-items/wand-of-secrets"
+      },
+      {
+        "index": "wand-of-the-war-mage",
+        "name": "Bacchetta del mago da guerra",
+        "url": "/api/2024/magic-items/wand-of-the-war-mage"
+      },
+      {
+        "index": "wand-of-the-war-mage-1",
+        "name": "Bacchetta del mago da guerra +1",
+        "url": "/api/2024/magic-items/wand-of-the-war-mage-1"
+      },
+      {
+        "index": "wand-of-the-war-mage-2",
+        "name": "Bacchetta del mago da guerra +2",
+        "url": "/api/2024/magic-items/wand-of-the-war-mage-2"
+      },
+      {
+        "index": "wand-of-the-war-mage-3",
+        "name": "Bacchetta del mago da guerra +3",
+        "url": "/api/2024/magic-items/wand-of-the-war-mage-3"
+      },
+      {
+        "index": "wand-of-web",
+        "name": "Bacchetta della ragnatela",
+        "url": "/api/2024/magic-items/wand-of-web"
+      },
+      {
+        "index": "wand-of-wonder",
+        "name": "Bacchetta delle meraviglie",
+        "url": "/api/2024/magic-items/wand-of-wonder"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/wands"
+  },
+  {
+    "index": "weapons",
+    "name": "Armi",
+    "equipment": [
+      {
+        "index": "battleaxe",
+        "name": "Ascia da battaglia",
+        "url": "/api/2024/equipment/battleaxe"
+      },
+      {
+        "index": "blowgun",
+        "name": "Cerbottana",
+        "url": "/api/2024/equipment/blowgun"
+      },
+      {
+        "index": "club",
+        "name": "Randello",
+        "url": "/api/2024/equipment/club"
+      },
+      {
+        "index": "dagger",
+        "name": "Pugnale",
+        "url": "/api/2024/equipment/dagger"
+      },
+      {
+        "index": "dart",
+        "name": "Dardo",
+        "url": "/api/2024/equipment/dart"
+      },
+      {
+        "index": "flail",
+        "name": "Mazzafrusto",
+        "url": "/api/2024/equipment/flail"
+      },
+      {
+        "index": "glaive",
+        "name": "Falcione",
+        "url": "/api/2024/equipment/glaive"
+      },
+      {
+        "index": "greataxe",
+        "name": "Ascia bipenne",
+        "url": "/api/2024/equipment/greataxe"
+      },
+      {
+        "index": "greatclub",
+        "name": "Randello pesante",
+        "url": "/api/2024/equipment/greatclub"
+      },
+      {
+        "index": "greatsword",
+        "name": "Spadone",
+        "url": "/api/2024/equipment/greatsword"
+      },
+      {
+        "index": "halberd",
+        "name": "Alabarda",
+        "url": "/api/2024/equipment/halberd"
+      },
+      {
+        "index": "hand-crossbow",
+        "name": "Balestra a mano",
+        "url": "/api/2024/equipment/hand-crossbow"
+      },
+      {
+        "index": "handaxe",
+        "name": "Ascia",
+        "url": "/api/2024/equipment/handaxe"
+      },
+      {
+        "index": "heavy-crossbow",
+        "name": "Balestra pesante",
+        "url": "/api/2024/equipment/heavy-crossbow"
+      },
+      {
+        "index": "javelin",
+        "name": "Giavellotto",
+        "url": "/api/2024/equipment/javelin"
+      },
+      {
+        "index": "lance",
+        "name": "Lancia da cavaliere",
+        "url": "/api/2024/equipment/lance"
+      },
+      {
+        "index": "light-crossbow",
+        "name": "Balestra leggera",
+        "url": "/api/2024/equipment/light-crossbow"
+      },
+      {
+        "index": "light-hammer",
+        "name": "Martello leggero",
+        "url": "/api/2024/equipment/light-hammer"
+      },
+      {
+        "index": "longbow",
+        "name": "Arco lungo",
+        "url": "/api/2024/equipment/longbow"
+      },
+      {
+        "index": "longsword",
+        "name": "Spada lunga",
+        "url": "/api/2024/equipment/longsword"
+      },
+      {
+        "index": "mace",
+        "name": "Mazza",
+        "url": "/api/2024/equipment/mace"
+      },
+      {
+        "index": "maul",
+        "name": "Maglio",
+        "url": "/api/2024/equipment/maul"
+      },
+      {
+        "index": "morningstar",
+        "name": "Mazza chiodata",
+        "url": "/api/2024/equipment/morningstar"
+      },
+      {
+        "index": "musket",
+        "name": "Moschetto",
+        "url": "/api/2024/equipment/musket"
+      },
+      {
+        "index": "pike",
+        "name": "Picca",
+        "url": "/api/2024/equipment/pike"
+      },
+      {
+        "index": "pistol",
+        "name": "Pistola",
+        "url": "/api/2024/equipment/pistol"
+      },
+      {
+        "index": "quarterstaff",
+        "name": "Bastone ferrato",
+        "url": "/api/2024/equipment/quarterstaff"
+      },
+      {
+        "index": "rapier",
+        "name": "Stocco",
+        "url": "/api/2024/equipment/rapier"
+      },
+      {
+        "index": "scimitar",
+        "name": "Scimitarra",
+        "url": "/api/2024/equipment/scimitar"
+      },
+      {
+        "index": "shortbow",
+        "name": "Arco corto",
+        "url": "/api/2024/equipment/shortbow"
+      },
+      {
+        "index": "shortsword",
+        "name": "Spada corta",
+        "url": "/api/2024/equipment/shortsword"
+      },
+      {
+        "index": "sickle",
+        "name": "Falcetto",
+        "url": "/api/2024/equipment/sickle"
+      },
+      {
+        "index": "sling",
+        "name": "Fionda",
+        "url": "/api/2024/equipment/sling"
+      },
+      {
+        "index": "spear",
+        "name": "Lancia",
+        "url": "/api/2024/equipment/spear"
+      },
+      {
+        "index": "trident",
+        "name": "Tridente",
+        "url": "/api/2024/equipment/trident"
+      },
+      {
+        "index": "warhammer",
+        "name": "Martello da guerra",
+        "url": "/api/2024/equipment/warhammer"
+      },
+      {
+        "index": "war-pick",
+        "name": "Piccone da guerra",
+        "url": "/api/2024/equipment/war-pick"
+      },
+      {
+        "index": "whip",
+        "name": "Frusta",
+        "url": "/api/2024/equipment/whip"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/weapons"
+  },
+  {
+    "name": "Oggetti meravigliosi",
+    "index": "wondrous-items",
+    "equipment": [
+      {
+        "index": "amulet-of-health",
+        "name": "Amuleto della salute",
+        "url": "/api/2024/magic-items/amulet-of-health"
+      },
+      {
+        "index": "amulet-of-proof-against-detection-and-location",
+        "name": "Amuleto anti-individuazione e localizzazione",
+        "url": "/api/2024/magic-items/amulet-of-proof-against-detection-and-location"
+      },
+      {
+        "index": "amulet-of-the-planes",
+        "name": "Amuleto dei piani",
+        "url": "/api/2024/magic-items/amulet-of-the-planes"
+      },
+      {
+        "index": "apparatus-of-the-crab",
+        "name": "Apparatus del granchio",
+        "url": "/api/2024/magic-items/apparatus-of-the-crab"
+      },
+      {
+        "index": "bag-of-beans",
+        "name": "Borsa dei fagioli magici",
+        "url": "/api/2024/magic-items/bag-of-beans"
+      },
+      {
+        "index": "bag-of-devouring",
+        "name": "Borsa divorante",
+        "url": "/api/2024/magic-items/bag-of-devouring"
+      },
+      {
+        "index": "bag-of-holding",
+        "name": "Borsa conservante",
+        "url": "/api/2024/magic-items/bag-of-holding"
+      },
+      {
+        "index": "bag-of-tricks",
+        "name": "Borsa dei trucchi",
+        "url": "/api/2024/magic-items/bag-of-tricks"
+      },
+      {
+        "index": "bead-of-force",
+        "name": "Biglia di forza",
+        "url": "/api/2024/magic-items/bead-of-force"
+      },
+      {
+        "index": "belt-of-dwarvenkind",
+        "name": "Cintura nanica",
+        "url": "/api/2024/magic-items/belt-of-dwarvenkind"
+      },
+      {
+        "index": "belt-of-giant-strength",
+        "name": "Cintura della forza dei giganti",
+        "url": "/api/2024/magic-items/belt-of-giant-strength"
+      },
+      {
+        "index": "boots-of-elvenkind",
+        "name": "Stivali elfici",
+        "url": "/api/2024/magic-items/boots-of-elvenkind"
+      },
+      {
+        "index": "boots-of-levitation",
+        "name": "Stivali della levitazione",
+        "url": "/api/2024/magic-items/boots-of-levitation"
+      },
+      {
+        "index": "boots-of-speed",
+        "name": "Stivali della velocità",
+        "url": "/api/2024/magic-items/boots-of-speed"
+      },
+      {
+        "index": "boots-of-striding-and-springing",
+        "name": "Stivali molleggiati",
+        "url": "/api/2024/magic-items/boots-of-striding-and-springing"
+      },
+      {
+        "index": "boots-of-the-winterlands",
+        "name": "Stivali dell'inverno",
+        "url": "/api/2024/magic-items/boots-of-the-winterlands"
+      },
+      {
+        "index": "bowl-of-commanding-water-elementals",
+        "name": "Boccia del comando degli elementali dell'acqua",
+        "url": "/api/2024/magic-items/bowl-of-commanding-water-elementals"
+      },
+      {
+        "index": "bracers-of-archery",
+        "name": "Bracciali dell'arciere",
+        "url": "/api/2024/magic-items/bracers-of-archery"
+      },
+      {
+        "index": "bracers-of-defense",
+        "name": "Bracciali della difesa",
+        "url": "/api/2024/magic-items/bracers-of-defense"
+      },
+      {
+        "index": "brazier-of-commanding-fire-elementals",
+        "name": "Braciere del comando degli elementali del fuoco",
+        "url": "/api/2024/magic-items/brazier-of-commanding-fire-elementals"
+      },
+      {
+        "index": "brooch-of-shielding",
+        "name": "Fermaglio dello scudo",
+        "url": "/api/2024/magic-items/brooch-of-shielding"
+      },
+      {
+        "index": "broom-of-flying",
+        "name": "Scopa volante",
+        "url": "/api/2024/magic-items/broom-of-flying"
+      },
+      {
+        "index": "candle-of-invocation",
+        "name": "Candela dell'invocazione",
+        "url": "/api/2024/magic-items/candle-of-invocation"
+      },
+      {
+        "index": "cape-of-the-mountebank",
+        "name": "Cappa del saltimbanco",
+        "url": "/api/2024/magic-items/cape-of-the-mountebank"
+      },
+      {
+        "index": "carpet-of-flying",
+        "name": "Tappeto volante",
+        "url": "/api/2024/magic-items/carpet-of-flying"
+      },
+      {
+        "index": "censer-of-controlling-air-elementals",
+        "name": "Incensiere del controllo degli elementali dell'aria",
+        "url": "/api/2024/magic-items/censer-of-controlling-air-elementals"
+      },
+      {
+        "index": "chime-of-opening",
+        "name": "Campana dell'apertura",
+        "url": "/api/2024/magic-items/chime-of-opening"
+      },
+      {
+        "index": "circlet-of-blasting",
+        "name": "Diadema incandescente",
+        "url": "/api/2024/magic-items/circlet-of-blasting"
+      },
+      {
+        "index": "cloak-of-arachnida",
+        "name": "Mantello dell'aracnide",
+        "url": "/api/2024/magic-items/cloak-of-arachnida"
+      },
+      {
+        "index": "cloak-of-displacement",
+        "name": "Mantello distorcente",
+        "url": "/api/2024/magic-items/cloak-of-displacement"
+      },
+      {
+        "index": "cloak-of-elvenkind",
+        "name": "Mantello elfico",
+        "url": "/api/2024/magic-items/cloak-of-elvenkind"
+      },
+      {
+        "index": "cloak-of-protection",
+        "name": "Mantello della protezione",
+        "url": "/api/2024/magic-items/cloak-of-protection"
+      },
+      {
+        "index": "cloak-of-the-bat",
+        "name": "Mantello del pipistrello",
+        "url": "/api/2024/magic-items/cloak-of-the-bat"
+      },
+      {
+        "index": "cloak-of-the-manta-ray",
+        "name": "Mantello della manta",
+        "url": "/api/2024/magic-items/cloak-of-the-manta-ray"
+      },
+      {
+        "index": "crystal-ball",
+        "name": "Sfera di cristallo",
+        "url": "/api/2024/magic-items/crystal-ball"
+      },
+      {
+        "index": "crystal-ball-of-mind-reading",
+        "name": "Sfera di cristallo della lettura del pensiero",
+        "url": "/api/2024/magic-items/crystal-ball-of-mind-reading"
+      },
+      {
+        "index": "crystal-ball-of-telepathy",
+        "name": "Sfera di cristallo della telepatia",
+        "url": "/api/2024/magic-items/crystal-ball-of-telepathy"
+      },
+      {
+        "index": "crystal-ball-of-true-seeing",
+        "name": "Sfera di cristallo della visione del vero",
+        "url": "/api/2024/magic-items/crystal-ball-of-true-seeing"
+      },
+      {
+        "index": "cube-of-force",
+        "name": "Cubo di forza",
+        "url": "/api/2024/magic-items/cube-of-force"
+      },
+      {
+        "index": "cubic-gate",
+        "name": "Cubo dei portali",
+        "url": "/api/2024/magic-items/cubic-gate"
+      },
+      {
+        "index": "decanter-of-endless-water",
+        "name": "Caraffa dell'acqua eterna",
+        "url": "/api/2024/magic-items/decanter-of-endless-water"
+      },
+      {
+        "index": "deck-of-illusions",
+        "name": "Mazzo delle illusioni",
+        "url": "/api/2024/magic-items/deck-of-illusions"
+      },
+      {
+        "index": "dimensional-shackles",
+        "name": "Manette dimensionali",
+        "url": "/api/2024/magic-items/dimensional-shackles"
+      },
+      {
+        "index": "dragon-orb",
+        "name": "Sfera del drago",
+        "url": "/api/2024/magic-items/dragon-orb"
+      },
+      {
+        "index": "dust-of-disappearance",
+        "name": "Polvere dell'invisibilità",
+        "url": "/api/2024/magic-items/dust-of-disappearance"
+      },
+      {
+        "index": "dust-of-dryness",
+        "name": "Polvere prosciugante",
+        "url": "/api/2024/magic-items/dust-of-dryness"
+      },
+      {
+        "index": "dust-of-sneezing-and-choking",
+        "name": "Polvere dello starnuto e del soffocamento",
+        "url": "/api/2024/magic-items/dust-of-sneezing-and-choking"
+      },
+      {
+        "index": "efficient-quiver",
+        "name": "Faretra efficiente",
+        "url": "/api/2024/magic-items/efficient-quiver"
+      },
+      {
+        "index": "efreeti-bottle",
+        "name": "Bottiglia dell'efreeti",
+        "url": "/api/2024/magic-items/efreeti-bottle"
+      },
+      {
+        "index": "elemental-gem",
+        "name": "Gemma elementale",
+        "url": "/api/2024/magic-items/elemental-gem"
+      },
+      {
+        "index": "eversmoking-bottle",
+        "name": "Bottiglia del fumo perenne",
+        "url": "/api/2024/magic-items/eversmoking-bottle"
+      },
+      {
+        "index": "eyes-of-charming",
+        "name": "Lenti dello charme",
+        "url": "/api/2024/magic-items/eyes-of-charming"
+      },
+      {
+        "index": "eyes-of-minute-seeing",
+        "name": "Lenti della visione dettagliata",
+        "url": "/api/2024/magic-items/eyes-of-minute-seeing"
+      },
+      {
+        "index": "eyes-of-the-eagle",
+        "name": "Lenti dell'aquila",
+        "url": "/api/2024/magic-items/eyes-of-the-eagle"
+      },
+      {
+        "index": "feather-token",
+        "name": "Piuma di Quaal",
+        "url": "/api/2024/magic-items/feather-token"
+      },
+      {
+        "index": "figurine-of-wondrous-power",
+        "name": "Statuina del potere meraviglioso",
+        "url": "/api/2024/magic-items/figurine-of-wondrous-power"
+      },
+      {
+        "index": "folding-boat",
+        "name": "Barca pieghevole",
+        "url": "/api/2024/magic-items/folding-boat"
+      },
+      {
+        "index": "gauntlets-of-ogre-power",
+        "name": "Guanti del potere orchesco",
+        "url": "/api/2024/magic-items/gauntlets-of-ogre-power"
+      },
+      {
+        "index": "gem-of-brightness",
+        "name": "Gemma della luminosità",
+        "url": "/api/2024/magic-items/gem-of-brightness"
+      },
+      {
+        "index": "gem-of-seeing",
+        "name": "Gemma della visione",
+        "url": "/api/2024/magic-items/gem-of-seeing"
+      },
+      {
+        "index": "gloves-of-missile-snaring",
+        "name": "Guanti catturaproiettili",
+        "url": "/api/2024/magic-items/gloves-of-missile-snaring"
+      },
+      {
+        "index": "gloves-of-swimming-and-climbing",
+        "name": "Guanti del nuotare e scalare",
+        "url": "/api/2024/magic-items/gloves-of-swimming-and-climbing"
+      },
+      {
+        "index": "goggles-of-night",
+        "name": "Occhiali della notte",
+        "url": "/api/2024/magic-items/goggles-of-night"
+      },
+      {
+        "index": "handy-haversack",
+        "name": "Zainetto pratico",
+        "url": "/api/2024/magic-items/handy-haversack"
+      },
+      {
+        "index": "hat-of-disguise",
+        "name": "Cappello del camuffamento",
+        "url": "/api/2024/magic-items/hat-of-disguise"
+      },
+      {
+        "index": "headband-of-intellect",
+        "name": "Fascia dell'intelletto",
+        "url": "/api/2024/magic-items/headband-of-intellect"
+      },
+      {
+        "index": "helm-of-brilliance",
+        "name": "Elmo della luminosità",
+        "url": "/api/2024/magic-items/helm-of-brilliance"
+      },
+      {
+        "index": "helm-of-comprehending-languages",
+        "name": "Elmo della comprensione dei linguaggi",
+        "url": "/api/2024/magic-items/helm-of-comprehending-languages"
+      },
+      {
+        "index": "helm-of-telepathy",
+        "name": "Elmo della telepatia",
+        "url": "/api/2024/magic-items/helm-of-telepathy"
+      },
+      {
+        "index": "helm-of-teleportation",
+        "name": "Elmo del teletrasporto",
+        "url": "/api/2024/magic-items/helm-of-teleportation"
+      },
+      {
+        "index": "horn-of-blasting",
+        "name": "Corno della distruzione",
+        "url": "/api/2024/magic-items/horn-of-blasting"
+      },
+      {
+        "index": "horn-of-valhalla",
+        "name": "Corno del Valhalla",
+        "url": "/api/2024/magic-items/horn-of-valhalla"
+      },
+      {
+        "index": "horn-of-valhalla-1",
+        "name": "Corno del Valhalla d'argento",
+        "url": "/api/2024/magic-items/horn-of-valhalla-1"
+      },
+      {
+        "index": "horn-of-valhalla-2",
+        "name": "Corno del Valhalla d'ottone",
+        "url": "/api/2024/magic-items/horn-of-valhalla-2"
+      },
+      {
+        "index": "horn-of-valhalla-3",
+        "name": "Corno del Valhalla di bronzo",
+        "url": "/api/2024/magic-items/horn-of-valhalla-3"
+      },
+      {
+        "index": "horn-of-valhalla-4",
+        "name": "Corno del Valhalla di ferro",
+        "url": "/api/2024/magic-items/horn-of-valhalla-4"
+      },
+      {
+        "index": "horseshoes-of-a-zephyr",
+        "name": "Ferri dello zefiro",
+        "url": "/api/2024/magic-items/horseshoes-of-a-zephyr"
+      },
+      {
+        "index": "horseshoes-of-speed",
+        "name": "Ferri della velocità",
+        "url": "/api/2024/magic-items/horseshoes-of-speed"
+      },
+      {
+        "index": "immovable-rod",
+        "name": "Verga inamovibile",
+        "url": "/api/2024/magic-items/immovable-rod"
+      },
+      {
+        "index": "instant-fortress",
+        "name": "Fortezza istantanea",
+        "url": "/api/2024/magic-items/instant-fortress"
+      },
+      {
+        "index": "ioun-stone",
+        "name": "Pietra di Ioun",
+        "url": "/api/2024/magic-items/ioun-stone"
+      },
+      {
+        "index": "iron-bands",
+        "name": "Fasce metalliche",
+        "url": "/api/2024/magic-items/iron-bands"
+      },
+      {
+        "index": "iron-flask",
+        "name": "Ampolla di ferro",
+        "url": "/api/2024/magic-items/iron-flask"
+      },
+      {
+        "index": "lantern-of-revealing",
+        "name": "Lanterna della rivelazione",
+        "url": "/api/2024/magic-items/lantern-of-revealing"
+      },
+      {
+        "index": "mantle-of-spell-resistance",
+        "name": "Mantello della resistenza agli incantesimi",
+        "url": "/api/2024/magic-items/mantle-of-spell-resistance"
+      },
+      {
+        "index": "manual-of-bodily-health",
+        "name": "Manuale della salute",
+        "url": "/api/2024/magic-items/manual-of-bodily-health"
+      },
+      {
+        "index": "manual-of-gainful-exercise",
+        "name": "Manuale dell'esercizio fisico",
+        "url": "/api/2024/magic-items/manual-of-gainful-exercise"
+      },
+      {
+        "index": "manual-of-golems",
+        "name": "Manuale dei golem",
+        "url": "/api/2024/magic-items/manual-of-golems"
+      },
+      {
+        "index": "manual-of-quickness-of-action",
+        "name": "Manuale della velocità di azione",
+        "url": "/api/2024/magic-items/manual-of-quickness-of-action"
+      },
+      {
+        "index": "marvelous-pigments",
+        "name": "Pigmenti meravigliosi",
+        "url": "/api/2024/magic-items/marvelous-pigments"
+      },
+      {
+        "index": "medallion-of-thoughts",
+        "name": "Medaglione dei pensieri",
+        "url": "/api/2024/magic-items/medallion-of-thoughts"
+      },
+      {
+        "index": "mirror-of-life-trapping",
+        "name": "Specchio imprigionante",
+        "url": "/api/2024/magic-items/mirror-of-life-trapping"
+      },
+      {
+        "index": "mysterious-deck",
+        "name": "Mazzo delle meraviglie",
+        "url": "/api/2024/magic-items/mysterious-deck"
+      },
+      {
+        "index": "necklace-of-adaptation",
+        "name": "Collana dell'adattamento",
+        "url": "/api/2024/magic-items/necklace-of-adaptation"
+      },
+      {
+        "index": "necklace-of-fireballs",
+        "name": "Collana delle palle di fuoco",
+        "url": "/api/2024/magic-items/necklace-of-fireballs"
+      },
+      {
+        "index": "necklace-of-prayer-beads",
+        "name": "Collana del rosario",
+        "url": "/api/2024/magic-items/necklace-of-prayer-beads"
+      },
+      {
+        "index": "pearl-of-power",
+        "name": "Perla del potere",
+        "url": "/api/2024/magic-items/pearl-of-power"
+      },
+      {
+        "index": "periapt-of-health",
+        "name": "Talismano della salute",
+        "url": "/api/2024/magic-items/periapt-of-health"
+      },
+      {
+        "index": "periapt-of-proof-against-poison",
+        "name": "Talismano anti-veleno",
+        "url": "/api/2024/magic-items/periapt-of-proof-against-poison"
+      },
+      {
+        "index": "periapt-of-wound-closure",
+        "name": "Talismano della rimarginazione",
+        "url": "/api/2024/magic-items/periapt-of-wound-closure"
+      },
+      {
+        "index": "pipes-of-haunting",
+        "name": "Flauto incantatore",
+        "url": "/api/2024/magic-items/pipes-of-haunting"
+      },
+      {
+        "index": "pipes-of-the-sewers",
+        "name": "Flauto dei topi",
+        "url": "/api/2024/magic-items/pipes-of-the-sewers"
+      },
+      {
+        "index": "portable-hole",
+        "name": "Buco portatile",
+        "url": "/api/2024/magic-items/portable-hole"
+      },
+      {
+        "index": "robe-of-eyes",
+        "name": "Tunica degli occhi",
+        "url": "/api/2024/magic-items/robe-of-eyes"
+      },
+      {
+        "index": "robe-of-scintillating-colors",
+        "name": "Tunica dei colori scintillanti",
+        "url": "/api/2024/magic-items/robe-of-scintillating-colors"
+      },
+      {
+        "index": "robe-of-stars",
+        "name": "Tunica delle stelle",
+        "url": "/api/2024/magic-items/robe-of-stars"
+      },
+      {
+        "index": "robe-of-the-archmagi",
+        "name": "Tunica dell'arcimago",
+        "url": "/api/2024/magic-items/robe-of-the-archmagi"
+      },
+      {
+        "index": "robe-of-useful-items",
+        "name": "Tunica degli oggetti utili",
+        "url": "/api/2024/magic-items/robe-of-useful-items"
+      },
+      {
+        "index": "rod-of-absorption",
+        "name": "Verga dell'assorbimento",
+        "url": "/api/2024/magic-items/rod-of-absorption"
+      },
+      {
+        "index": "rod-of-alertness",
+        "name": "Verga dell'allerta",
+        "url": "/api/2024/magic-items/rod-of-alertness"
+      },
+      {
+        "index": "rod-of-lordly-might",
+        "name": "Verga della potenza divina",
+        "url": "/api/2024/magic-items/rod-of-lordly-might"
+      },
+      {
+        "index": "rod-of-rulership",
+        "name": "Verga della sovranità",
+        "url": "/api/2024/magic-items/rod-of-rulership"
+      },
+      {
+        "index": "rod-of-security",
+        "name": "Verga della sicurezza",
+        "url": "/api/2024/magic-items/rod-of-security"
+      },
+      {
+        "index": "rope-of-climbing",
+        "name": "Corda per scalare",
+        "url": "/api/2024/magic-items/rope-of-climbing"
+      },
+      {
+        "index": "rope-of-entanglement",
+        "name": "Corda intralciante",
+        "url": "/api/2024/magic-items/rope-of-entanglement"
+      },
+      {
+        "index": "scarab-of-protection",
+        "name": "Scarabeo di protezione",
+        "url": "/api/2024/magic-items/scarab-of-protection"
+      },
+      {
+        "index": "slippers-of-spider-climbing",
+        "name": "Pantofole del ragno",
+        "url": "/api/2024/magic-items/slippers-of-spider-climbing"
+      },
+      {
+        "index": "sovereign-glue",
+        "name": "Colla meravigliosa",
+        "url": "/api/2024/magic-items/sovereign-glue"
+      },
+      {
+        "index": "spell-scroll",
+        "name": "Pergamena magica",
+        "url": "/api/2024/magic-items/spell-scroll"
+      },
+      {
+        "index": "sphere-of-annihilation",
+        "name": "Sfera annientatrice",
+        "url": "/api/2024/magic-items/sphere-of-annihilation"
+      },
+      {
+        "index": "stone-of-controlling-earth-elementals",
+        "name": "Pietra del controllo degli elementali della terra",
+        "url": "/api/2024/magic-items/stone-of-controlling-earth-elementals"
+      },
+      {
+        "index": "stone-of-good-luck-luckstone",
+        "name": "Pietra della buona fortuna (pietrafortuna)",
+        "url": "/api/2024/magic-items/stone-of-good-luck-luckstone"
+      },
+      {
+        "index": "talisman-of-pure-good",
+        "name": "Talismano del bene puro",
+        "url": "/api/2024/magic-items/talisman-of-pure-good"
+      },
+      {
+        "index": "talisman-of-the-sphere",
+        "name": "Talismano della sfera",
+        "url": "/api/2024/magic-items/talisman-of-the-sphere"
+      },
+      {
+        "index": "talisman-of-ultimate-evil",
+        "name": "Talismano del male estremo",
+        "url": "/api/2024/magic-items/talisman-of-ultimate-evil"
+      },
+      {
+        "index": "tome-of-clear-thought",
+        "name": "Tomo del nitido pensiero",
+        "url": "/api/2024/magic-items/tome-of-clear-thought"
+      },
+      {
+        "index": "tome-of-leadership-and-influence",
+        "name": "Tomo del comando e dell'influenza",
+        "url": "/api/2024/magic-items/tome-of-leadership-and-influence"
+      },
+      {
+        "index": "tome-of-understanding",
+        "name": "Tomo della comprensione",
+        "url": "/api/2024/magic-items/tome-of-understanding"
+      },
+      {
+        "index": "universal-solvent",
+        "name": "Solvente universale",
+        "url": "/api/2024/magic-items/universal-solvent"
+      },
+      {
+        "index": "well-of-many-worlds",
+        "name": "Pozzo dei mondi",
+        "url": "/api/2024/magic-items/well-of-many-worlds"
+      },
+      {
+        "index": "wind-fan",
+        "name": "Ventaglio",
+        "url": "/api/2024/magic-items/wind-fan"
+      },
+      {
+        "index": "winged-boots",
+        "name": "Stivali alati",
+        "url": "/api/2024/magic-items/winged-boots"
+      },
+      {
+        "index": "wings-of-flying",
+        "name": "Ali del volo",
+        "url": "/api/2024/magic-items/wings-of-flying"
+      }
+    ],
+    "url": "/api/2024/equipment-categories/wondrous-items"
+  }
+]
