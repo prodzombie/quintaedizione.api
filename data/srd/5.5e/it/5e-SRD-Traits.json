@@ -1,0 +1,1621 @@
+[
+  {
+    "index": "adrenaline-rush",
+    "url": "/api/2024/traits/adrenaline-rush",
+    "name": "Scarica di adrenalina",
+    "description": "L'orco può utilizzare l'azione di Scatto come azione bonus. Ogni volta che lo fa, ottiene un numero di punti ferita temporanei pari al suo bonus di competenza.\nIl personaggio può usare questo tratto un numero di volte pari al valore del suo bonus di competenza e recupera tutti gli utilizzi spesi quando completa un riposo breve o lungo.",
+    "species": [
+      {
+        "index": "orc",
+        "url": "/api/2024/species/orc",
+        "name": "Orco"
+      }
+    ]
+  },
+  {
+    "index": "brave",
+    "url": "/api/2024/traits/brave",
+    "name": "Coraggioso",
+    "description": "Dispone di vantaggio ai tiri salvezza eseguiti per evitare o terminare la condizione spaventato su se stesso.",
+    "species": [
+      {
+        "index": "halfling",
+        "url": "/api/2024/species/halfling",
+        "name": "Halfling"
+      }
+    ]
+  },
+  {
+    "index": "draconic-breath-weapon-acid",
+    "url": "/api/2024/traits/draconic-breath-weapon-acid",
+    "name": "Soffio: Acido",
+    "description": "Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni da acido. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10). Il personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-black",
+        "url": "/api/2024/subspecies/draconic-ancestor-black",
+        "name": "Antenato draconico: Nero"
+      },
+      {
+        "index": "draconic-ancestor-copper",
+        "url": "/api/2024/subspecies/draconic-ancestor-copper",
+        "name": "Antenato draconico: Rame"
+      }
+    ]
+  },
+  {
+    "index": "draconic-breath-weapon-cold",
+    "url": "/api/2024/traits/draconic-breath-weapon-cold",
+    "name": "Soffio: Freddo",
+    "description": "Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni da freddo. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10). Il personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-silver",
+        "url": "/api/2024/subspecies/draconic-ancestor-silver",
+        "name": "Antenato draconico: Argento"
+      },
+      {
+        "index": "draconic-ancestor-white",
+        "url": "/api/2024/subspecies/draconic-ancestor-white",
+        "name": "Antenato draconico: Bianco"
+      }
+    ]
+  },
+  {
+    "index": "draconic-breath-weapon-fire",
+    "url": "/api/2024/traits/draconic-breath-weapon-fire",
+    "name": "Soffio: Fuoco",
+    "description": "Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni da fuoco. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10). Il personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-brass",
+        "url": "/api/2024/subspecies/draconic-ancestor-brass",
+        "name": "Antenato draconico: Ottone"
+      },
+      {
+        "index": "draconic-ancestor-gold",
+        "url": "/api/2024/subspecies/draconic-ancestor-gold",
+        "name": "Antenato draconico: Oro"
+      },
+      {
+        "index": "draconic-ancestor-red",
+        "url": "/api/2024/subspecies/draconic-ancestor-red",
+        "name": "Antenato draconico: Rosso"
+      }
+    ]
+  },
+  {
+    "index": "draconic-breath-weapon-lightning",
+    "url": "/api/2024/traits/draconic-breath-weapon-lightning",
+    "name": "Soffio: Fulmine",
+    "description": "Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni da fulmine. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10). Il personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-blue",
+        "url": "/api/2024/subspecies/draconic-ancestor-blue",
+        "name": "Antenato draconico: Blu"
+      },
+      {
+        "index": "draconic-ancestor-bronze",
+        "url": "/api/2024/subspecies/draconic-ancestor-bronze",
+        "name": "Antenato draconico: Bronzo"
+      }
+    ]
+  },
+  {
+    "index": "draconic-breath-weapon-poison",
+    "url": "/api/2024/traits/draconic-breath-weapon-poison",
+    "name": "Soffio: Veleno",
+    "description": "Quando il personaggio esegue l'azione di Attacco durante il turno, può sostituire uno dei suoi attacchi con un'esalazione di energia magica in un cono di 4,5 metri o in una linea lunga 9 metri e larga 1,5 (puoi scegliere la forma a ogni utilizzo). Ogni creatura nell'area deve effettuare un tiro salvezza su Destrezza (CD 8 più il modificatore di Costituzione e il bonus di competenza del personaggio). In caso di fallimento, vengono inflitti 1d10 danni da veleno. In caso di successo, subisce soltanto la metà di quei danni. I danni aumentano di 1d10 quando il personaggio raggiunge il 5º livello (2d10), l'11º livello (3d10) e il 17º livello (4d10). Il personaggio può utilizzare il Soffio un numero di volte pari al valore del suo bonus di competenza e recuperare tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-green",
+        "url": "/api/2024/subspecies/draconic-ancestor-green",
+        "name": "Antenato draconico: Verde"
+      }
+    ]
+  },
+  {
+    "index": "draconic-damage-resistance-acid",
+    "url": "/api/2024/traits/draconic-damage-resistance-acid",
+    "name": "Resistenza ai danni: Acido",
+    "description": "Il personaggio dispone di resistenza ai danni da acido, come determinato dal tratto Discendenza draconica.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-black",
+        "url": "/api/2024/subspecies/draconic-ancestor-black",
+        "name": "Antenato draconico: Nero"
+      },
+      {
+        "index": "draconic-ancestor-copper",
+        "url": "/api/2024/subspecies/draconic-ancestor-copper",
+        "name": "Antenato draconico: Rame"
+      }
+    ]
+  },
+  {
+    "index": "draconic-damage-resistance-cold",
+    "url": "/api/2024/traits/draconic-damage-resistance-cold",
+    "name": "Resistenza ai danni: Freddo",
+    "description": "Il personaggio dispone di resistenza ai danni da freddo, come determinato dal tratto Discendenza draconica.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-silver",
+        "url": "/api/2024/subspecies/draconic-ancestor-silver",
+        "name": "Antenato draconico: Argento"
+      },
+      {
+        "index": "draconic-ancestor-white",
+        "url": "/api/2024/subspecies/draconic-ancestor-white",
+        "name": "Antenato draconico: Bianco"
+      }
+    ]
+  },
+  {
+    "index": "draconic-damage-resistance-fire",
+    "url": "/api/2024/traits/draconic-damage-resistance-fire",
+    "name": "Resistenza ai danni: Fuoco",
+    "description": "Il personaggio dispone di resistenza ai danni da fuoco, come determinato dal tratto Discendenza draconica.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-brass",
+        "url": "/api/2024/subspecies/draconic-ancestor-brass",
+        "name": "Antenato draconico: Ottone"
+      },
+      {
+        "index": "draconic-ancestor-gold",
+        "url": "/api/2024/subspecies/draconic-ancestor-gold",
+        "name": "Antenato draconico: Oro"
+      },
+      {
+        "index": "draconic-ancestor-red",
+        "url": "/api/2024/subspecies/draconic-ancestor-red",
+        "name": "Antenato draconico: Rosso"
+      }
+    ]
+  },
+  {
+    "index": "draconic-damage-resistance-lightning",
+    "url": "/api/2024/traits/draconic-damage-resistance-lightning",
+    "name": "Resistenza ai danni: Fulmine",
+    "description": "Il personaggio dispone di resistenza ai danni da fulmine, come determinato dal tratto Discendenza draconica.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ]
+  },
+  {
+    "index": "draconic-damage-resistance-poison",
+    "url": "/api/2024/traits/draconic-damage-resistance-poison",
+    "name": "Resistenza ai danni: Veleno",
+    "description": "Il personaggio dispone di resistenza ai danni da veleno, come determinato dal tratto Discendenza draconica.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ]
+  },
+  {
+    "index": "darkvision-60",
+    "url": "/api/2024/traits/darkvision-60",
+    "name": "Scurovisione (18 metri)",
+    "description": "Il personaggio ha scurovisione fino a un raggio di 18 metri.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      },
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      },
+      {
+        "index": "gnome",
+        "url": "/api/2024/species/gnome",
+        "name": "Gnomo"
+      },
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ]
+  },
+  {
+    "index": "darkvision-120",
+    "url": "/api/2024/traits/darkvision-120",
+    "name": "Scurovisione (36 metri)",
+    "description": "Il personaggio ha scurovisione fino a un raggio di 36 metri.",
+    "species": [
+      {
+        "index": "dwarf",
+        "url": "/api/2024/species/dwarf",
+        "name": "Nano"
+      },
+      {
+        "index": "orc",
+        "url": "/api/2024/species/orc",
+        "name": "Orco"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-drow",
+        "url": "/api/2024/subspecies/elven-lineage-drow",
+        "name": "Lignaggio elfico: Drow"
+      }
+    ]
+  },
+  {
+    "index": "draconic-ancestry",
+    "url": "/api/2024/traits/draconic-ancestry",
+    "name": "Discendenza draconica",
+    "description": "Il personaggio discende da un progenitore draconico. Scegli la tipologia dalla tabella Antenati draconici. La tua decisione definisce il tipo di soffio e il tratto di resistenza ai danni, ma anche l'aspetto del personaggio.\nAntenati draconici\nDrago / Tipo di danni\nArgento / Freddo\nBianco / Freddo\nBlu / Fulmine\nBronzo / Fulmine\nNero / Acido\nOro / Fuoco\nOttone / Fuoco\nRame / Acido\nRosso / Fuoco\nVerde / Veleno",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ]
+  },
+  {
+    "index": "draconic-flight",
+    "url": "/api/2024/traits/draconic-flight",
+    "name": "Volo draconico",
+    "description": "Quando il personaggio raggiunge il 5º livello, può incanalare dell'energia draconica per volare temporaneamente. Come azione bonus, può far spuntare delle ali spettrali dalla sua schiena che durano per 10 minuti, fino al momento in cui decide di farle scomparire (nessuna azione richiesta) o finché non diventa incapacitato. Durante quel periodo, è dotato di una velocità di volo pari alla sua velocità. L'aspetto delle ali varia in base al tipo di energia del Soffio. Dopo aver usato questo tratto, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.",
+    "species": [
+      {
+        "index": "dragonborn",
+        "url": "/api/2024/species/dragonborn",
+        "name": "Dragonide"
+      }
+    ]
+  },
+  {
+    "index": "dwarven-resilience",
+    "url": "/api/2024/traits/dwarven-resilience",
+    "name": "Resilienza nanica",
+    "description": "Ha resistenza ai danni da veleno. Dispone di vantaggio sui tiri salvezza eseguiti per evitare o terminare la condizione avvelenato su se stesso.",
+    "species": [
+      {
+        "index": "dwarf",
+        "url": "/api/2024/species/dwarf",
+        "name": "Nano"
+      }
+    ]
+  },
+  {
+    "index": "dwarven-toughness",
+    "url": "/api/2024/traits/dwarven-toughness",
+    "name": "Robustezza nanica",
+    "description": "I punti ferita massimi di un nano aumentano di 1 e aumentano di nuovo di 1 ogni volta che acquisisce un livello.",
+    "species": [
+      {
+        "index": "dwarf",
+        "url": "/api/2024/species/dwarf",
+        "name": "Nano"
+      }
+    ]
+  },
+  {
+    "index": "elven-lineage",
+    "url": "/api/2024/traits/elven-lineage",
+    "name": "Lignaggio elfico",
+    "description": "Come parte di un lignaggio, è dotato di abilità soprannaturali. Scegli un lignaggio dalla tabella Lignaggi elfici. Il personaggio otterrà il beneficio di 1º livello di quel determinato lignaggio. Quando raggiunge i livelli 3 e 5, apprenderà un incantesimo di livello superiore, come mostrato nella tabella. Tale incantesimo è sempre considerato come preparato. Può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciarlo usando gli slot incantesimo a sua disposizione del livello appropriato. La caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il lignaggio).\nLignaggi elfici\nDrow\nLivello 1. La portata di scurovisione aumenta fino a 36 metri. Inoltre, il personaggio conosce il trucchetto luci danzanti.\nLivello 3. Luminescenza\nLivello 5. Oscurità\nElfo alto\nLivello 1. Il personaggio impara il trucchetto prestidigitazione. Ogni volta che completa un riposo lungo, può sostituirlo con un altro trucchetto dalla lista degli incantesimi del mago.\nLivello 3. Individuazione del magico\nLivello 5. Passo velato\nElfo dei boschi\nLivello 1. La velocità del personaggio aumenta a 10,5 metri. Inoltre, conosce il trucchetto artificio druidico.\nLivello 3. Passo veloce\nLivello 5. Passare senza tracce",
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ]
+  },
+  {
+    "index": "fey-ancestry",
+    "url": "/api/2024/traits/fey-ancestry",
+    "name": "Retaggio fatato",
+    "description": "Dispone di vantaggio ai tiri salvezza eseguiti per evitare o terminare la condizione affascinato su se stesso.",
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ]
+  },
+  {
+    "index": "fiendish-legacy",
+    "url": "/api/2024/traits/fiendish-legacy",
+    "name": "Retaggio immondo",
+    "description": "Grazie alla sua discendenza è dotato di abilità soprannaturali. Scegli un retaggio dalla tabella Retaggi immondi. Dopodiché, il personaggio otterrà il beneficio di 1º livello del retaggio selezionato.\nQuando raggiunge i livelli 3 e 5, apprenderà un incantesimo di livello superiore, come mostrato nella tabella. Tale incantesimo è sempre considerato come preparato. Può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciarlo usando gli slot incantesimo a sua disposizione del livello appropriato. La caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il retaggio).\nRetaggi immondi\nAbissale\nLivello 1. Possiede resistenza ai danni da veleno. Inoltre, conosce il trucchetto spruzzo velenoso.\nLivello 3. Raggio di infermità\nLivello 5. Blocca persone\nCtonio\nLivello 1. Possiede resistenza ai danni necrotici. Inoltre, conosce il trucchetto tocco gelido.\nLivello 3. Vita falsata\nLivello 5. Raggio di affaticamento\nInfernale\nLivello 1. Possiede resistenza ai danni da fuoco. Inoltre, conosce il trucchetto dardo di fuoco.\nLivello 3. Intimorire infernale\nLivello 5. Oscurità",
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry",
+    "url": "/api/2024/traits/giant-ancestry",
+    "name": "Discendenza gigantica",
+    "description": "Il personaggio discende dai giganti. Sceglie uno dei seguenti doni soprannaturali derivati dal suo retaggio. Il personaggio può utilizzare il beneficio un numero di volte pari al valore del suo bonus di competenza e recupera tutti gli utilizzi spesi quando completa un riposo lungo: Brivido gelante (gigante del gelo). Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d6 danni da freddo e ridurre la sua velocità di 3 metri fino all'inizio del proprio turno successivo. Forza della collina (gigante delle colline). Quando colpisce una creatura di taglia Grande o inferiore con un tiro per colpire e le infligge dei danni, quest'ultima può cadere prona. Fuoco bruciante (gigante del fuoco). Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d10 danni da fuoco. Resistenza della pietra (gigante delle pietre). Quando subisce danni, può usare una reazione per tirare 1d12. Aggiungi il suo modificatore di Costituzione al numero ottenuto e sottrai il totale ai danni subiti. Salta-nuvole (gigante delle nuvole). Come azione bonus, può teletrasportarsi magicamente di un massimo di 9 metri fino a uno spazio libero che è in grado di vedere. Tuono tempestoso (gigante delle tempeste). Quando subisce danni da una creatura entro 18 metri da sé, può usare una reazione per infliggerle 1d8 danni da tuono.",
+    "species": [
+      {
+        "index": "goliath",
+        "url": "/api/2024/species/goliath",
+        "name": "Goliath"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-clouds-jaunt",
+    "url": "/api/2024/traits/giant-ancestry-clouds-jaunt",
+    "name": "Discendenza gigantica: Salta-nuvole",
+    "description": "Come azione bonus, può teletrasportarsi magicamente di un massimo di 9 metri fino a uno spazio libero che è in grado di vedere.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-clouds-jaunt",
+        "url": "/api/2024/subspecies/giant-ancestry-clouds-jaunt",
+        "name": "Discendenza gigantica: Salta-nuvole"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-fires-burn",
+    "url": "/api/2024/traits/giant-ancestry-fires-burn",
+    "name": "Discendenza gigantica: Fuoco bruciante",
+    "description": "Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d10 danni da fuoco.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-fires-burn",
+        "url": "/api/2024/subspecies/giant-ancestry-fires-burn",
+        "name": "Discendenza gigantica: Fuoco bruciante"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-frosts-chill",
+    "url": "/api/2024/traits/giant-ancestry-frosts-chill",
+    "name": "Discendenza gigantica: Brivido gelante",
+    "description": "Quando colpisce un bersaglio con un tiro per colpire e gli infligge dei danni, può anche infliggergli 1d6 danni da freddo e ridurre la sua velocità di 3 metri fino all'inizio del proprio turno successivo.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-frosts-chill",
+        "url": "/api/2024/subspecies/giant-ancestry-frosts-chill",
+        "name": "Discendenza gigantica: Brivido gelante"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-hills-tumble",
+    "url": "/api/2024/traits/giant-ancestry-hills-tumble",
+    "name": "Discendenza gigantica: Forza della collina",
+    "description": "Quando colpisce una creatura di taglia Grande o inferiore con un tiro per colpire e le infligge dei danni, quest'ultima può cadere prona.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-hills-tumble",
+        "url": "/api/2024/subspecies/giant-ancestry-hills-tumble",
+        "name": "Discendenza gigantica: Forza della collina"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-stones-endurance",
+    "url": "/api/2024/traits/giant-ancestry-stones-endurance",
+    "name": "Discendenza gigantica: Resistenza della pietra",
+    "description": "Quando subisce danni, può usare una reazione per tirare 1d12. Aggiungi il suo modificatore di Costituzione al numero ottenuto e sottrai il totale ai danni subiti.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-stones-endurance",
+        "url": "/api/2024/subspecies/giant-ancestry-stones-endurance",
+        "name": "Discendenza gigantica: Resistenza della pietra"
+      }
+    ]
+  },
+  {
+    "index": "giant-ancestry-storms-thunder",
+    "url": "/api/2024/traits/giant-ancestry-storms-thunder",
+    "name": "Discendenza gigantica: Tuono tempestoso",
+    "description": "Quando subisce danni da una creatura entro 18 metri da sé, può usare una reazione per infliggerle 1d8 danni da tuono.",
+    "species": [
+      {
+        "index": "goliath",
+        "name": "Goliath",
+        "url": "/api/2024/species/goliath"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-storms-thunder",
+        "url": "/api/2024/subspecies/giant-ancestry-storms-thunder",
+        "name": "Discendenza gigantica: Tuono tempestoso"
+      }
+    ]
+  },
+  {
+    "index": "gnomish-cunning",
+    "url": "/api/2024/traits/gnomish-cunning",
+    "name": "Astuzia gnomesca",
+    "description": "Dispone di vantaggio ai tiri salvezza su Intelligenza, Saggezza e Carisma.",
+    "species": [
+      {
+        "index": "gnome",
+        "url": "/api/2024/species/gnome",
+        "name": "Gnomo"
+      }
+    ]
+  },
+  {
+    "index": "gnomish-lineage",
+    "url": "/api/2024/traits/gnomish-lineage",
+    "name": "Lignaggio gnomesco",
+    "description": "Come parte di un lignaggio, è dotato di abilità soprannaturali. Scegli una delle opzioni seguenti. A prescindere da quella selezionata, la caratteristica da incantatore del personaggio può essere Intelligenza, Saggezza o Carisma per gli incantesimi lanciati con questo tratto (decidi l'abilità quando scegli il lignaggio): Gnomo delle foreste. Il personaggio conosce il trucchetto illusione minore. Inoltre, l'incantesimo parlare con gli animali è sempre considerato come preparato. Può lanciarlo senza consumare uno slot incantesimo un numero di volte pari al suo bonus di competenza e riacquista tutti gli usi spesi al termine di un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione. Gnomo delle rocce. Conosce i trucchetti riparare e prestidigitazione. Inoltre, può impiegare 10 minuti di lancio di prestidigitazione per creare un piccolo dispositivo meccanico (CA 5, 1 PF), come un giocattolo, un accendifuoco o un carillon. Una volta creato, puoi determinare il suo effetto scegliendolo fra quelli di prestidigitazione. Il dispositivo lo produrrà ogni volta che il personaggio o un'altra creatura utilizza un'azione bonus per attivarlo a contatto. Se l'effetto selezionato presenta ulteriori opzioni, puoi sceglierne una al momento della creazione del congegno. Per esempio, puoi selezionare l'effetto di accensione o spegnimento e decidere quale dei due applicare. Il dispositivo creato non può eseguirli entrambi. Il personaggio può avere in contemporanea fino a tre oggetti del genere. Ciascuno si smantella 8 ore dopo la sua creazione o finché non lo fa il personaggio stesso con un'azione di Contatto o Utilizzo.",
+    "species": [
+      {
+        "index": "gnome",
+        "url": "/api/2024/species/gnome",
+        "name": "Gnomo"
+      }
+    ]
+  },
+  {
+    "index": "gnomish-lineage-forest-gnome",
+    "url": "/api/2024/traits/gnomish-lineage-forest-gnome",
+    "name": "Lignaggio gnomesco: Gnomo delle foreste",
+    "description": "L'incantesimo parlare con gli animali è sempre considerato come preparato. Può lanciarlo senza consumare uno slot incantesimo un numero di volte pari al suo bonus di competenza e riacquista tutti gli usi spesi al termine di un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione.",
+    "spells": [
+      {
+        "spell": {
+          "index": "speak-with-animals",
+          "name": "Parlare con gli animali",
+          "url": "/api/2024/spells/speak-with-animals"
+        },
+        "uses": "Proficiency Bonus",
+        "recovery": "Long Rest"
+      }
+    ],
+    "species": [
+      {
+        "index": "gnome",
+        "name": "Gnomo",
+        "url": "/api/2024/species/gnome"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "gnomish-lineage-forest-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-forest-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle foreste"
+      }
+    ]
+  },
+  {
+    "index": "gnomish-lineage-rock-gnome",
+    "url": "/api/2024/traits/gnomish-lineage-rock-gnome",
+    "name": "Lignaggio gnomesco: Gnomo delle rocce",
+    "description": "Conosce il trucchetto prestidigitazione. Inoltre, può impiegare 10 minuti di lancio di prestidigitazione per creare un piccolo dispositivo meccanico (CA 5, 1 PF), come un giocattolo, un accendifuoco o un carillon. Una volta creato, puoi determinare il suo effetto scegliendolo fra quelli di prestidigitazione. Il dispositivo lo produrrà ogni volta che il personaggio o un'altra creatura utilizza un'azione bonus per attivarlo a contatto. Se l'effetto selezionato presenta ulteriori opzioni, puoi sceglierne una al momento della creazione del congegno. Per esempio, puoi selezionare l'effetto di accensione o spegnimento e decidere quale dei due applicare. Il dispositivo creato non può eseguirli entrambi. Il personaggio può avere in contemporanea fino a tre oggetti del genere. Ciascuno si smantella 8 ore dopo la sua creazione o finché non lo fa il personaggio stesso con un'azione di Contatto o Utilizzo.",
+    "spells": [
+      {
+        "spell": {
+          "index": "prestidigitation",
+          "name": "Prestidigitazione",
+          "url": "/api/2024/spells/prestidigitation"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "gnome",
+        "name": "Gnomo",
+        "url": "/api/2024/species/gnome"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "gnomish-lineage-rock-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-rock-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle rocce"
+      }
+    ]
+  },
+  {
+    "index": "halfling-nimbleness",
+    "url": "/api/2024/traits/halfling-nimbleness",
+    "name": "Agilità halfling",
+    "description": "Può attraversare lo spazio occupato da qualsiasi creatura più grande di lui, ma non può soffermarcisi.",
+    "species": [
+      {
+        "index": "halfling",
+        "url": "/api/2024/species/halfling",
+        "name": "Halfling"
+      }
+    ]
+  },
+  {
+    "index": "high-elf-cantrip-versatility",
+    "url": "/api/2024/traits/high-elf-cantrip-versatility",
+    "name": "Elfo alto: Versatilità dei trucchetti",
+    "description": "Il personaggio impara il trucchetto prestidigitazione. Ogni volta che completa un riposo lungo, può sostituirlo con un altro trucchetto dalla lista degli incantesimi del mago.",
+    "spells": [
+      {
+        "spell": {
+          "index": "prestidigitation",
+          "name": "Prestidigitazione",
+          "url": "/api/2024/spells/prestidigitation"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-high-elf",
+        "url": "/api/2024/subspecies/elven-lineage-high-elf",
+        "name": "Lignaggio elfico: Elfo alto"
+      }
+    ]
+  },
+  {
+    "index": "keen-senses",
+    "url": "/api/2024/traits/keen-senses",
+    "name": "Sensi acuti",
+    "description": "Ha competenza nelle abilità Intuizione, Percezione o Sopravvivenza.",
+    "proficiency_choices": {
+      "desc": "Scegli una delle seguenti abilità: Intuizione, Percezione o Sopravvivenza.",
+      "choose": 1,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "insight",
+              "name": "Intuizione",
+              "url": "/api/2024/skills/insight"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "perception",
+              "name": "Percezione",
+              "url": "/api/2024/skills/perception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "survival",
+              "name": "Sopravvivenza",
+              "url": "/api/2024/skills/survival"
+            }
+          }
+        ]
+      }
+    },
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ]
+  },
+  {
+    "index": "large-form",
+    "url": "/api/2024/traits/large-form",
+    "name": "Forma Grande",
+    "description": "A partire dal 5º livello, come azione bonus può diventare di taglia Grande se si trova in uno spazio abbastanza ampio. La trasformazione dura per 10 minuti o finché non la interrompe (nessuna azione richiesta). Per tutta la sua durata, ottiene vantaggio alle prove di Forza e la sua velocità aumenta di 3 metri. Dopo aver usato questo tratto, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo.",
+    "species": [
+      {
+        "index": "goliath",
+        "url": "/api/2024/species/goliath",
+        "name": "Goliath"
+      }
+    ]
+  },
+  {
+    "index": "lineage-resistance-fire",
+    "url": "/api/2024/traits/lineage-resistance-fire",
+    "name": "Resistenza ai danni: Fuoco",
+    "description": "Il personaggio dispone di resistenza ai danni da fuoco.",
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-infernal",
+        "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+        "name": "Retaggio immondo: Infernale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-resistance-necrotic",
+    "url": "/api/2024/traits/lineage-resistance-necrotic",
+    "name": "Resistenza ai danni: Necrotico",
+    "description": "Il personaggio dispone di resistenza ai danni necrotici.",
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-chthonic",
+        "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+        "name": "Retaggio immondo: Ctonio"
+      }
+    ]
+  },
+  {
+    "index": "lineage-resistance-poison",
+    "url": "/api/2024/traits/lineage-resistance-poison",
+    "name": "Resistenza ai danni: Veleno",
+    "description": "Il personaggio dispone di resistenza ai danni da veleno.",
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-abyssal",
+        "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+        "name": "Retaggio immondo: Abissale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-chill-touch",
+    "url": "/api/2024/traits/lineage-spell-chill-touch",
+    "name": "Tocco gelido",
+    "description": "Il personaggio conosce l'incantesimo tocco gelido.",
+    "spells": [
+      {
+        "spell": {
+          "index": "chill-touch",
+          "name": "Tocco gelido",
+          "url": "/api/2024/spells/chill-touch"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-chthonic",
+        "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+        "name": "Retaggio immondo: Ctonio"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-dancing-lights",
+    "url": "/api/2024/traits/lineage-spell-dancing-lights",
+    "name": "Luci danzanti",
+    "description": "Il personaggio conosce l'incantesimo luci danzanti.",
+    "spells": [
+      {
+        "spell": {
+          "index": "dancing-lights",
+          "name": "Luci danzanti",
+          "url": "/api/2024/spells/dancing-lights"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-drow",
+        "url": "/api/2024/subspecies/elven-lineage-drow",
+        "name": "Lignaggio elfico: Drow"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-darkness",
+    "url": "/api/2024/traits/lineage-spell-darkness",
+    "name": "Oscurità",
+    "description": "Il personaggio conosce l'incantesimo oscurità.",
+    "spells": [
+      {
+        "spell": {
+          "index": "darkness",
+          "name": "Oscurità",
+          "url": "/api/2024/spells/darkness"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      },
+      {
+        "index": "tiefling",
+        "name": "Tiefling",
+        "url": "/api/2024/species/tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-drow",
+        "url": "/api/2024/subspecies/elven-lineage-drow",
+        "name": "Lignaggio elfico: Drow"
+      },
+      {
+        "index": "fiendish-legacy-infernal",
+        "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+        "name": "Retaggio immondo: Infernale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-druidcraft",
+    "url": "/api/2024/traits/lineage-spell-druidcraft",
+    "name": "Artificio druidico",
+    "description": "Il personaggio conosce il trucchetto artificio druidico.",
+    "spells": [
+      {
+        "spell": {
+          "index": "druidcraft",
+          "name": "Artificio druidico",
+          "url": "/api/2024/spells/druidcraft"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-wood-elf",
+        "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+        "name": "Lignaggio elfico: Elfo dei boschi"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-detect-magic",
+    "url": "/api/2024/traits/lineage-spell-detect-magic",
+    "name": "Individuazione del magico",
+    "description": "Il personaggio conosce l'incantesimo individuazione del magico.",
+    "spells": [
+      {
+        "spell": {
+          "index": "detect-magic",
+          "name": "Individuazione del magico",
+          "url": "/api/2024/spells/detect-magic"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-high-elf",
+        "url": "/api/2024/subspecies/elven-lineage-high-elf",
+        "name": "Lignaggio elfico: Elfo alto"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-faerie-fire",
+    "url": "/api/2024/traits/lineage-spell-faerie-fire",
+    "name": "Luminescenza",
+    "description": "Il personaggio conosce l'incantesimo luminescenza.",
+    "spells": [
+      {
+        "spell": {
+          "index": "faerie-fire",
+          "name": "Luminescenza",
+          "url": "/api/2024/spells/faerie-fire"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-drow",
+        "url": "/api/2024/subspecies/elven-lineage-drow",
+        "name": "Lignaggio elfico: Drow"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-false-life",
+    "url": "/api/2024/traits/lineage-spell-false-life",
+    "name": "Vita falsata",
+    "description": "Il personaggio conosce l'incantesimo vita falsata.",
+    "spells": [
+      {
+        "spell": {
+          "index": "false-life",
+          "name": "Vita falsata",
+          "url": "/api/2024/spells/false-life"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-chthonic",
+        "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+        "name": "Retaggio immondo: Ctonio"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-fire-bolt",
+    "url": "/api/2024/traits/lineage-spell-fire-bolt",
+    "name": "Dardo di fuoco",
+    "description": "Il personaggio conosce l'incantesimo dardo di fuoco.",
+    "spells": [
+      {
+        "spell": {
+          "index": "fire-bolt",
+          "name": "Dardo di fuoco",
+          "url": "/api/2024/spells/fire-bolt"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-infernal",
+        "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+        "name": "Retaggio immondo: Infernale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-hellish-rebuke",
+    "url": "/api/2024/traits/lineage-spell-hellish-rebuke",
+    "name": "Intimorire infernale",
+    "description": "Il personaggio conosce l'incantesimo intimorire infernale.",
+    "spells": [
+      {
+        "spell": {
+          "index": "hellish-rebuke",
+          "name": "Intimorire infernale",
+          "url": "/api/2024/spells/hellish-rebuke"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-infernal",
+        "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+        "name": "Retaggio immondo: Infernale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-hold-person",
+    "url": "/api/2024/traits/lineage-spell-hold-person",
+    "name": "Blocca persone",
+    "description": "Il personaggio conosce l'incantesimo blocca persone.",
+    "spells": [
+      {
+        "spell": {
+          "index": "hold-person",
+          "name": "Blocca persone",
+          "url": "/api/2024/spells/hold-person"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-abyssal",
+        "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+        "name": "Retaggio immondo: Abissale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-longstrider",
+    "url": "/api/2024/traits/lineage-spell-longstrider",
+    "name": "Passo veloce",
+    "description": "Il personaggio impara l'incantesimo passo veloce.",
+    "spells": [
+      {
+        "spell": {
+          "index": "longstrider",
+          "name": "Passo veloce",
+          "url": "/api/2024/spells/longstrider"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-wood-elf",
+        "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+        "name": "Lignaggio elfico: Elfo dei boschi"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-mending",
+    "url": "/api/2024/traits/lineage-spell-mending",
+    "name": "Riparare",
+    "description": "Il personaggio conosce il trucchetto riparare.",
+    "spells": [
+      {
+        "spell": {
+          "index": "mending",
+          "name": "Riparare",
+          "url": "/api/2024/spells/mending"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "gnome",
+        "url": "/api/2024/species/gnome",
+        "name": "Gnomo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "gnomish-lineage-rock-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-rock-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle rocce"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-minor-illusion",
+    "url": "/api/2024/traits/lineage-spell-minor-illusion",
+    "name": "Illusione minore",
+    "description": "Il personaggio conosce l'incantesimo illusione minore.",
+    "spells": [
+      {
+        "spell": {
+          "index": "minor-illusion",
+          "name": "Illusione minore",
+          "url": "/api/2024/spells/minor-illusion"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "gnome",
+        "url": "/api/2024/species/gnome",
+        "name": "Gnomo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "gnomish-lineage-forest-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-forest-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle foreste"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-misty-step",
+    "url": "/api/2024/traits/lineage-spell-misty-step",
+    "name": "Passo velato",
+    "description": "Il personaggio conosce l'incantesimo passo velato.",
+    "spells": [
+      {
+        "spell": {
+          "index": "misty-step",
+          "name": "Passo velato",
+          "url": "/api/2024/spells/misty-step"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-high-elf",
+        "url": "/api/2024/subspecies/elven-lineage-high-elf",
+        "name": "Lignaggio elfico: Elfo alto"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-pass-without-trace",
+    "url": "/api/2024/traits/lineage-spell-pass-without-trace",
+    "name": "Passare senza tracce",
+    "description": "Il personaggio impara l'incantesimo passare senza tracce.",
+    "spells": [
+      {
+        "spell": {
+          "index": "pass-without-trace",
+          "name": "Passare senza tracce",
+          "url": "/api/2024/spells/pass-without-trace"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-wood-elf",
+        "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+        "name": "Lignaggio elfico: Elfo dei boschi"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-poison-spray",
+    "url": "/api/2024/traits/lineage-spell-poison-spray",
+    "name": "Spruzzo velenoso",
+    "description": "Il personaggio conosce l'incantesimo spruzzo velenoso.",
+    "spells": [
+      {
+        "spell": {
+          "index": "poison-spray",
+          "name": "Spruzzo velenoso",
+          "url": "/api/2024/spells/poison-spray"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-abyssal",
+        "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+        "name": "Retaggio immondo: Abissale"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-ray-of-enfeeblement",
+    "url": "/api/2024/traits/lineage-spell-ray-of-enfeeblement",
+    "name": "Raggio di affaticamento",
+    "description": "Il personaggio conosce l'incantesimo raggio di affaticamento.",
+    "spells": [
+      {
+        "spell": {
+          "index": "ray-of-enfeeblement",
+          "name": "Raggio di affaticamento",
+          "url": "/api/2024/spells/ray-of-enfeeblement"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-chthonic",
+        "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+        "name": "Retaggio immondo: Ctonio"
+      }
+    ]
+  },
+  {
+    "index": "lineage-spell-ray-of-sickness",
+    "url": "/api/2024/traits/lineage-spell-ray-of-sickness",
+    "name": "Raggio di infermità",
+    "description": "Il personaggio conosce l'incantesimo raggio di infermità.",
+    "spells": [
+      {
+        "spell": {
+          "index": "ray-of-sickness",
+          "name": "Raggio di infermità",
+          "url": "/api/2024/spells/ray-of-sickness"
+        }
+      }
+    ],
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-abyssal",
+        "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+        "name": "Retaggio immondo: Abissale"
+      }
+    ]
+  },
+  {
+    "index": "luck",
+    "url": "/api/2024/traits/luck",
+    "name": "Fortuna",
+    "description": "Quando effettui una prova con d20 e ottieni 1, puoi ritirare il dado e devi utilizzare il nuovo risultato.",
+    "species": [
+      {
+        "index": "halfling",
+        "url": "/api/2024/species/halfling",
+        "name": "Halfling"
+      }
+    ]
+  },
+  {
+    "index": "naturally-stealthy",
+    "url": "/api/2024/traits/naturally-stealthy",
+    "name": "Furtività innata",
+    "description": "Può effettuare l'azione di Nascondersi anche se è oscurato solo da una singola creatura, purché questa sia più grande di lui di almeno una taglia.",
+    "species": [
+      {
+        "index": "halfling",
+        "url": "/api/2024/species/halfling",
+        "name": "Halfling"
+      }
+    ]
+  },
+  {
+    "index": "otherworldly-presence",
+    "url": "/api/2024/traits/otherworldly-presence",
+    "name": "Presenza ultraterrena",
+    "description": "Conosce il trucchetto taumaturgia. Quando lo lancia sfruttando questo tratto, l'incantesimo utilizza la stessa caratteristica da incantatore del tratto Retaggio immondo.",
+    "species": [
+      {
+        "index": "tiefling",
+        "url": "/api/2024/species/tiefling",
+        "name": "Tiefling"
+      }
+    ]
+  },
+  {
+    "index": "powerful-build",
+    "url": "/api/2024/traits/powerful-build",
+    "name": "Costituzione robusta",
+    "description": "Ha vantaggio a qualsiasi prova di caratteristica effettuata per non essere afferrato. Inoltre, la capacità di trasporto del personaggio è quella di una taglia superiore.",
+    "species": [
+      {
+        "index": "goliath",
+        "url": "/api/2024/species/goliath",
+        "name": "Goliath"
+      }
+    ]
+  },
+  {
+    "index": "relentless-endurance",
+    "url": "/api/2024/traits/relentless-endurance",
+    "name": "Resistenza implacabile",
+    "description": "Quando scende a 0 punti ferita ma non viene ucciso sul colpo, può decidere di rimanere a 1 punto ferita. Dopo averlo usato, non può riutilizzare questo tratto prima di aver completato un riposo lungo.",
+    "species": [
+      {
+        "index": "orc",
+        "url": "/api/2024/species/orc",
+        "name": "Orco"
+      }
+    ]
+  },
+  {
+    "index": "resourceful",
+    "url": "/api/2024/traits/resourceful",
+    "name": "Intraprendente",
+    "description": "Ottiene Ispirazione eroica ogni volta che completa un riposo lungo.",
+    "species": [
+      {
+        "index": "human",
+        "url": "/api/2024/species/human",
+        "name": "Umano"
+      }
+    ]
+  },
+  {
+    "index": "skillful",
+    "url": "/api/2024/traits/skillful",
+    "name": "Pluriabilità",
+    "description": "Acquisisce competenza in un'abilità a sua scelta.",
+    "proficiency_choices": {
+      "desc": "Scegli un'abilità.",
+      "choose": 1,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "acrobatics",
+              "name": "Acrobazia",
+              "url": "/api/2024/skills/acrobatics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "animal-handling",
+              "name": "Addestrare animali",
+              "url": "/api/2024/skills/animal-handling"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "arcana",
+              "name": "Arcano",
+              "url": "/api/2024/skills/arcana"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "athletics",
+              "name": "Atletica",
+              "url": "/api/2024/skills/athletics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "deception",
+              "name": "Inganno",
+              "url": "/api/2024/skills/deception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "history",
+              "name": "Storia",
+              "url": "/api/2024/skills/history"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "insight",
+              "name": "Intuizione",
+              "url": "/api/2024/skills/insight"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "intimidation",
+              "name": "Intimidire",
+              "url": "/api/2024/skills/intimidation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "investigation",
+              "name": "Indagare",
+              "url": "/api/2024/skills/investigation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "medicine",
+              "name": "Medicina",
+              "url": "/api/2024/skills/medicine"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "nature",
+              "name": "Natura",
+              "url": "/api/2024/skills/nature"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "perception",
+              "name": "Percezione",
+              "url": "/api/2024/skills/perception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "performance",
+              "name": "Intrattenere",
+              "url": "/api/2024/skills/performance"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "persuasion",
+              "name": "Persuasione",
+              "url": "/api/2024/skills/persuasion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "religion",
+              "name": "Religione",
+              "url": "/api/2024/skills/religion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "sleight-of-hand",
+              "name": "Rapidità di mano",
+              "url": "/api/2024/skills/sleight-of-hand"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "stealth",
+              "name": "Furtività",
+              "url": "/api/2024/skills/stealth"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "survival",
+              "name": "Sopravvivenza",
+              "url": "/api/2024/skills/survival"
+            }
+          }
+        ]
+      }
+    },
+    "species": [
+      {
+        "index": "human",
+        "url": "/api/2024/species/human",
+        "name": "Umano"
+      }
+    ]
+  },
+  {
+    "index": "stonecunning",
+    "url": "/api/2024/traits/stonecunning",
+    "name": "Esperto minatore",
+    "description": "Come azione bonus, il personaggio ottiene percezione tellurica con un raggio di 18 metri per 10 minuti. Per poterla utilizzare, deve trovarsi su una superficie di pietra o toccarla. La pietra deve essere naturale o lavorata. Il personaggio può utilizzare questa azione bonus un numero di volte pari al valore del suo bonus di competenza, recuperando tutti gli utilizzi spesi quando completa un riposo lungo.",
+    "species": [
+      {
+        "index": "dwarf",
+        "url": "/api/2024/species/dwarf",
+        "name": "Nano"
+      }
+    ]
+  },
+  {
+    "index": "trance",
+    "url": "/api/2024/traits/trance",
+    "name": "Trance",
+    "description": "Non ha bisogno di dormire e la magia non può farlo addormentare. Può completare un riposo lungo in 4 ore rimanendo in uno stato di trance meditativa, durante il quale resta cosciente.",
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ]
+  },
+  {
+    "index": "versatile",
+    "url": "/api/2024/traits/versatile",
+    "name": "Versatile",
+    "description": "Ottiene un talento Origini a sua scelta (vedi capitolo \"Talenti\"). È consigliato il talento Abile.",
+    "species": [
+      {
+        "index": "human",
+        "url": "/api/2024/species/human",
+        "name": "Umano"
+      }
+    ]
+  },
+  {
+    "index": "wood-elf-speed-increase",
+    "url": "/api/2024/traits/wood-elf-speed-increase",
+    "name": "Elfo dei boschi: Aumento della velocità di movimento",
+    "description": "La velocità del personaggio aumenta a 10,5 metri.",
+    "speed": 35,
+    "species": [
+      {
+        "index": "elf",
+        "url": "/api/2024/species/elf",
+        "name": "Elfo"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-wood-elf",
+        "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+        "name": "Lignaggio elfico: Elfo dei boschi"
+      }
+    ]
+  }
+]
