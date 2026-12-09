@@ -1,0 +1,411 @@
+[
+  {
+    "index": "dragonborn",
+    "url": "/api/2024/species/dragonborn",
+    "name": "Dragonide",
+    "type": "Humanoid",
+    "size": "Media",
+    "speed": 30,
+    "subspecies": [
+      {
+        "index": "draconic-ancestor-black",
+        "url": "/api/2024/subspecies/draconic-ancestor-black",
+        "name": "Antenato draconico: Nero"
+      },
+      {
+        "index": "draconic-ancestor-blue",
+        "url": "/api/2024/subspecies/draconic-ancestor-blue",
+        "name": "Antenato draconico: Blu"
+      },
+      {
+        "index": "draconic-ancestor-brass",
+        "url": "/api/2024/subspecies/draconic-ancestor-brass",
+        "name": "Antenato draconico: Ottone"
+      },
+      {
+        "index": "draconic-ancestor-bronze",
+        "url": "/api/2024/subspecies/draconic-ancestor-bronze",
+        "name": "Antenato draconico: Bronzo"
+      },
+      {
+        "index": "draconic-ancestor-copper",
+        "url": "/api/2024/subspecies/draconic-ancestor-copper",
+        "name": "Antenato draconico: Rame"
+      },
+      {
+        "index": "draconic-ancestor-gold",
+        "url": "/api/2024/subspecies/draconic-ancestor-gold",
+        "name": "Antenato draconico: Oro"
+      },
+      {
+        "index": "draconic-ancestor-green",
+        "url": "/api/2024/subspecies/draconic-ancestor-green",
+        "name": "Antenato draconico: Verde"
+      },
+      {
+        "index": "draconic-ancestor-red",
+        "url": "/api/2024/subspecies/draconic-ancestor-red",
+        "name": "Antenato draconico: Rosso"
+      },
+      {
+        "index": "draconic-ancestor-silver",
+        "url": "/api/2024/subspecies/draconic-ancestor-silver",
+        "name": "Antenato draconico: Argento"
+      },
+      {
+        "index": "draconic-ancestor-white",
+        "url": "/api/2024/subspecies/draconic-ancestor-white",
+        "name": "Antenato draconico: Bianco"
+      }
+    ],
+    "traits": [
+      {
+        "index": "draconic-ancestry",
+        "url": "/api/2024/traits/draconic-ancestry",
+        "name": "Discendenza draconica"
+      },
+      {
+        "index": "darkvision-60",
+        "url": "/api/2024/traits/darkvision-60",
+        "name": "Scurovisione (18 metri)"
+      },
+      {
+        "index": "draconic-flight",
+        "url": "/api/2024/traits/draconic-flight",
+        "name": "Volo draconico"
+      }
+    ]
+  },
+  {
+    "index": "dwarf",
+    "url": "/api/2024/species/dwarf",
+    "name": "Nano",
+    "type": "Humanoid",
+    "size": "Media",
+    "speed": 30,
+    "traits": [
+      {
+        "index": "darkvision-120",
+        "url": "/api/2024/traits/darkvision-120",
+        "name": "Scurovisione (36 metri)"
+      },
+      {
+        "index": "dwarven-resilience",
+        "url": "/api/2024/traits/dwarven-resilience",
+        "name": "Resilienza nanica"
+      },
+      {
+        "index": "dwarven-toughness",
+        "url": "/api/2024/traits/dwarven-toughness",
+        "name": "Robustezza nanica"
+      },
+      {
+        "index": "stonecunning",
+        "url": "/api/2024/traits/stonecunning",
+        "name": "Esperto minatore"
+      }
+    ]
+  },
+  {
+    "index": "elf",
+    "url": "/api/2024/species/elf",
+    "name": "Elfo",
+    "type": "Humanoid",
+    "size": "Media",
+    "speed": 30,
+    "traits": [
+      {
+        "index": "darkvision-60",
+        "url": "/api/2024/traits/darkvision-60",
+        "name": "Scurovisione (18 metri)"
+      },
+      {
+        "index": "elven-lineage",
+        "url": "/api/2024/traits/elven-lineage",
+        "name": "Lignaggio elfico"
+      },
+      {
+        "index": "fey-ancestry",
+        "url": "/api/2024/traits/fey-ancestry",
+        "name": "Retaggio fatato"
+      },
+      {
+        "index": "keen-senses",
+        "url": "/api/2024/traits/keen-senses",
+        "name": "Sensi acuti"
+      },
+      {
+        "index": "trance",
+        "url": "/api/2024/traits/trance",
+        "name": "Trance"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "elven-lineage-drow",
+        "url": "/api/2024/subspecies/elven-lineage-drow",
+        "name": "Lignaggio elfico: Drow"
+      },
+      {
+        "index": "elven-lineage-high-elf",
+        "url": "/api/2024/subspecies/elven-lineage-high-elf",
+        "name": "Lignaggio elfico: Elfo alto"
+      },
+      {
+        "index": "elven-lineage-wood-elf",
+        "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+        "name": "Lignaggio elfico: Elfo dei boschi"
+      }
+    ]
+  },
+  {
+    "index": "gnome",
+    "url": "/api/2024/species/gnome",
+    "name": "Gnomo",
+    "type": "Humanoid",
+    "size": "Piccola",
+    "speed": 30,
+    "traits": [
+      {
+        "index": "darkvision-60",
+        "url": "/api/2024/traits/darkvision-60",
+        "name": "Scurovisione (18 metri)"
+      },
+      {
+        "index": "gnomish-cunning",
+        "url": "/api/2024/traits/gnomish-cunning",
+        "name": "Astuzia gnomesca"
+      },
+      {
+        "index": "gnomish-lineage",
+        "url": "/api/2024/traits/gnomish-lineage",
+        "name": "Lignaggio gnomesco"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "gnomish-lineage-forest-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-forest-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle foreste"
+      },
+      {
+        "index": "gnomish-lineage-rock-gnome",
+        "url": "/api/2024/subspecies/gnomish-lineage-rock-gnome",
+        "name": "Lignaggio gnomesco: Gnomo delle rocce"
+      }
+    ]
+  },
+  {
+    "index": "goliath",
+    "url": "/api/2024/species/goliath",
+    "name": "Goliath",
+    "type": "Humanoid",
+    "size": "Media",
+    "speed": 35,
+    "traits": [
+      {
+        "index": "giant-ancestry",
+        "url": "/api/2024/traits/giant-ancestry",
+        "name": "Discendenza gigantica"
+      },
+      {
+        "index": "large-form",
+        "url": "/api/2024/traits/large-form",
+        "name": "Forma Grande"
+      },
+      {
+        "index": "powerful-build",
+        "url": "/api/2024/traits/powerful-build",
+        "name": "Costituzione robusta"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "giant-ancestry-clouds-jaunt",
+        "url": "/api/2024/subspecies/giant-ancestry-clouds-jaunt",
+        "name": "Discendenza gigantica: Salta-nuvole"
+      },
+      {
+        "index": "giant-ancestry-fires-burn",
+        "url": "/api/2024/subspecies/giant-ancestry-fires-burn",
+        "name": "Discendenza gigantica: Fuoco bruciante"
+      },
+      {
+        "index": "giant-ancestry-frosts-chill",
+        "url": "/api/2024/subspecies/giant-ancestry-frosts-chill",
+        "name": "Discendenza gigantica: Brivido gelante"
+      },
+      {
+        "index": "giant-ancestry-hills-tumble",
+        "url": "/api/2024/subspecies/giant-ancestry-hills-tumble",
+        "name": "Discendenza gigantica: Forza della collina"
+      },
+      {
+        "index": "giant-ancestry-stones-endurance",
+        "url": "/api/2024/subspecies/giant-ancestry-stones-endurance",
+        "name": "Discendenza gigantica: Resistenza della pietra"
+      },
+      {
+        "index": "giant-ancestry-storms-thunder",
+        "url": "/api/2024/subspecies/giant-ancestry-storms-thunder",
+        "name": "Discendenza gigantica: Tuono tempestoso"
+      }
+    ]
+  },
+  {
+    "index": "halfling",
+    "url": "/api/2024/species/halfling",
+    "name": "Halfling",
+    "type": "Humanoid",
+    "size": "Piccola",
+    "speed": 30,
+    "traits": [
+      {
+        "index": "brave",
+        "url": "/api/2024/traits/brave",
+        "name": "Coraggioso"
+      },
+      {
+        "index": "halfling-nimbleness",
+        "url": "/api/2024/traits/halfling-nimbleness",
+        "name": "Agilità halfling"
+      },
+      {
+        "index": "luck",
+        "url": "/api/2024/traits/luck",
+        "name": "Fortuna"
+      },
+      {
+        "index": "naturally-stealthy",
+        "url": "/api/2024/traits/naturally-stealthy",
+        "name": "Furtività innata"
+      }
+    ]
+  },
+  {
+    "index": "human",
+    "url": "/api/2024/species/human",
+    "name": "Umano",
+    "type": "Humanoid",
+    "size_options": {
+      "desc": "Scegli una taglia quando selezioni questa specie.",
+      "choose": 1,
+      "type": "size_categories",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "size",
+            "size": "Piccola"
+          },
+          {
+            "option_type": "size",
+            "size": "Media"
+          }
+        ]
+      }
+    },
+    "speed": 30,
+    "traits": [
+      {
+        "index": "resourceful",
+        "url": "/api/2024/traits/resourceful",
+        "name": "Intraprendente"
+      },
+      {
+        "index": "skillful",
+        "url": "/api/2024/traits/skillful",
+        "name": "Pluriabilità"
+      },
+      {
+        "index": "versatile",
+        "url": "/api/2024/traits/versatile",
+        "name": "Versatile"
+      }
+    ]
+  },
+  {
+    "index": "orc",
+    "url": "/api/2024/species/orc",
+    "name": "Orco",
+    "type": "Humanoid",
+    "size": "Media",
+    "speed": 30,
+    "traits": [
+      {
+        "index": "adrenaline-rush",
+        "url": "/api/2024/traits/adrenaline-rush",
+        "name": "Scarica di adrenalina"
+      },
+      {
+        "index": "darkvision-120",
+        "url": "/api/2024/traits/darkvision-120",
+        "name": "Scurovisione (36 metri)"
+      },
+      {
+        "index": "relentless-endurance",
+        "url": "/api/2024/traits/relentless-endurance",
+        "name": "Resistenza implacabile"
+      }
+    ]
+  },
+  {
+    "index": "tiefling",
+    "url": "/api/2024/species/tiefling",
+    "name": "Tiefling",
+    "type": "Humanoid",
+    "size_options": {
+      "desc": "Scegli una taglia quando selezioni questa specie.",
+      "choose": 1,
+      "type": "size_categories",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "size",
+            "size": "Piccola"
+          },
+          {
+            "option_type": "size",
+            "size": "Media"
+          }
+        ]
+      }
+    },
+    "speed": 30,
+    "traits": [
+      {
+        "index": "darkvision-60",
+        "url": "/api/2024/traits/darkvision-60",
+        "name": "Scurovisione (18 metri)"
+      },
+      {
+        "index": "fiendish-legacy",
+        "url": "/api/2024/traits/fiendish-legacy",
+        "name": "Retaggio immondo"
+      },
+      {
+        "index": "otherworldly-presence",
+        "url": "/api/2024/traits/otherworldly-presence",
+        "name": "Presenza ultraterrena"
+      }
+    ],
+    "subspecies": [
+      {
+        "index": "fiendish-legacy-abyssal",
+        "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+        "name": "Retaggio immondo: Abissale"
+      },
+      {
+        "index": "fiendish-legacy-chthonic",
+        "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+        "name": "Retaggio immondo: Ctonio"
+      },
+      {
+        "index": "fiendish-legacy-infernal",
+        "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+        "name": "Retaggio immondo: Infernale"
+      }
+    ]
+  }
+]
