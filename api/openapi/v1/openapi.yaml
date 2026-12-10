@@ -1,6 +1,7 @@
 openapi: 3.2.1
 info:
   title: Fifth Edition API
+  description: Catalog endpoints negotiate English or Italian using Accept-Language. English is the default. Use the same language when continuing a paginated request.
   version: "1.0"
 servers:
   - url: /v1

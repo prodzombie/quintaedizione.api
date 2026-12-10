@@ -4,7 +4,13 @@ A REST API for Dungeons & Dragons 5th Edition, written in Go.
 
 ## 1. Setup and local development
 
-### Requirements
+#### Catalog languages
+
+All HTTP and gRPC catalog reads support English and Italian for the configured SRD edition. Send the HTTP header `Accept-Language: it` or the gRPC metadata entry `accept-language: it`. Regional and weighted preferences are supported. Requests without a supported preference use English.
+
+Use the same language on subsequent pages. Names and their sort order depend on the language. Resource slugs are identical across languages.
+
+## Requirements
 
 - Go 1.25 or later
 - Podman and a Compose provider
@@ -18,7 +24,7 @@ cp .env.example .env
 # 2. Start MongoDB
 make docker-up
 
-# 3. Import the English SRD data
+# 3. Import the English and Italian SRD data
 MONGODB_URI=mongodb://127.0.0.1:27017 MONGODB_DATABASE=quintaedizione go run ./cmd/import-srd
 
 # 4. Start the API
