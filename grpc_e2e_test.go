@@ -114,3 +114,23 @@ func newCatalogGRPCClientForEdition(t *testing.T, edition string) (context.Conte
 
 	return metadata.AppendToOutgoingContext(ctx, "x-api-key", apiKey), connection
 }
+
+func TestGRPCCatalogLanguage(t *testing.T) {
+	api.clearCollections(t)
+	for lang, name := range map[string]string{"en": "Wizard", "it": "Mago"} {
+		api.insertLocalizedDocument(t, "classes", "wizard", lang, bson.M{"slug": "wizard", "name": name})
+	}
+	ctx, conn := newCatalogGRPCClient(t)
+	client := classesv1.NewClassesServiceClient(conn)
+	for _, tc := range []struct{ header, want string }{{"en;q=0.4,it-IT", "Mago"}, {"fr", "Wizard"}, {"it", "Mago"}} {
+		request := metadata.AppendToOutgoingContext(ctx, "accept-language", tc.header)
+		list, err := client.ListClasses(request, &classesv1.ListClassesRequest{})
+		if err != nil || len(list.GetItems()) != 1 || list.GetItems()[0].GetName() != tc.want {
+			t.Fatalf("ListClasses(%q) = %v, %v", tc.header, list, err)
+		}
+		detail, err := client.GetClass(request, &classesv1.GetClassRequest{Slug: "wizard"})
+		if err != nil || detail.GetClass().GetName() != tc.want {
+			t.Fatalf("GetClass(%q) = %v, %v", tc.header, detail, err)
+		}
+	}
+}
