@@ -95,7 +95,8 @@ func (h *Handler) ListSubclasses(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	filter, err := shared.NewListFilterFromRequest(r)
+	page, err := platformhttp.ParseCursorListFilter(r)
+	filter := page.ListFilter
 	if err != nil {
 		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
 		return
