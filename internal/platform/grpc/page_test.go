@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 	"google.golang.org/grpc/codes"
@@ -65,5 +66,19 @@ func TestCatalogPageSize(t *testing.T) {
 		if err != nil && status.Code(ReadError(err, "spells", "")) != codes.InvalidArgument {
 			t.Errorf("pageLimit(%d) returned %v, want invalid argument", tc.size, err)
 		}
+	}
+}
+
+func TestContinuationRequiresOriginalLanguage(t *testing.T) {
+	reader := NewPageReader("spells", "5e", func(context.Context, shared.CursorListFilter, url.Values) ([]platformmongo.Summary, bool, error) {
+		return []platformmongo.Summary{{Name: "Luce", Slug: "light"}}, true, nil
+	})
+	italian := cataloglanguage.WithLanguage(t.Context(), "it")
+	_, token, err := reader(italian, 1, "", nil)
+	if err != nil || token == "" {
+		t.Fatalf("first page token = %q, err = %v", token, err)
+	}
+	if _, _, err := reader(t.Context(), 1, token, nil); err == nil {
+		t.Fatal("English request accepted an Italian continuation")
 	}
 }
