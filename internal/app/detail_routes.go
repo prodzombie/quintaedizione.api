@@ -2,6 +2,7 @@ package app
 
 import (
 	"github.com/go-chi/chi/v5"
+	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
@@ -52,7 +53,7 @@ import (
 func (a *App) mountCatalogRoutes(r chi.Router, db *mongo.Database, edition string) {
 	mount := func(collection string, routes chi.Router, predicate platformmongo.ListPredicate) {
 		routes.Get("/", listSummaries(db.Collection(collection), edition, predicate))
-		r.Mount("/"+collection, routes)
+		r.With(platformhttp.CatalogLanguage).Mount("/"+collection, routes)
 	}
 
 	damagetypesHandler := damagetypesin.NewHandler(a.deps.DamageTypesService)

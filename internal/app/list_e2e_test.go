@@ -47,6 +47,7 @@ func listApp(t *testing.T, edition string) (*mongo.Database, http.Handler) {
 func seedSummary(t *testing.T, db *mongo.Database, resource, edition, language, slug, name string) {
 	t.Helper()
 	_, err := db.Collection(resource).InsertOne(t.Context(), bson.M{
+		"_id":     uuid.NewString(),
 		"edition": edition, "language": language, "slug": slug,
 		"data": bson.M{"slug": slug, "name": name, "description": "Detail only"},
 	})
@@ -161,5 +162,33 @@ func TestCatalogCursorContinuesAcrossTiedNames(t *testing.T) {
 		path := "/v1/spells?$limit=2&sort=" + tc.sort
 		checkList(t, router, path, 200, `{"items":`+tc.first+`,"next_cursor":"`+cursor+`"}`)
 		checkList(t, router, path+"&$after="+cursor, 200, `{"items":`+tc.second+`}`)
+	}
+}
+
+func TestCatalogListsUseRequestedLanguage(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		db, router := listApp(t, edition)
+		resources := []string{"ability-scores", "alignments", "backgrounds", "classes", "conditions", "damage-types", "equipment", "feats", "languages", "magic-items", "monsters", "proficiencies", "skills", "spells"}
+		if edition == "5e" {
+			resources = append(resources, "races", "rules")
+		} else {
+			resources = append(resources, "species", "poisons")
+		}
+		for _, resource := range resources {
+			t.Run(edition+"/"+resource, func(t *testing.T) {
+				seedSummary(t, db, resource, edition, "en", "sample", "English")
+				seedSummary(t, db, resource, edition, "it", "sample", "Italiano")
+				for _, tc := range []struct{ header, want string }{{"it-IT", "Italiano"}, {"", "English"}, {"it", "Italiano"}} {
+					req := httptest.NewRequest(http.MethodGet, "/v1/"+resource, nil)
+					req.Header.Set("Accept-Language", tc.header)
+					w := httptest.NewRecorder()
+					router.ServeHTTP(w, req)
+					var page struct{ Items []platformmongo.Summary }
+					if err := json.Unmarshal(w.Body.Bytes(), &page); err != nil || w.Code != 200 || len(page.Items) != 1 || page.Items[0].Name != tc.want {
+						t.Fatalf("language %q: %d %s", tc.header, w.Code, w.Body.String())
+					}
+				}
+			})
+		}
 	}
 }

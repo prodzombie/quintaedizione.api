@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -28,6 +29,7 @@ func NewHandler(service ClassesService) *Handler {
 
 func (h *Handler) Routes() chi.Router {
 	r := chi.NewRouter()
+	r.Use(platformhttp.CatalogLanguage)
 
 	r.Get("/", h.ListClasses)
 	r.Get("/{class_slug}", h.GetClass)
@@ -76,7 +78,7 @@ func (h *Handler) GetClass(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	lang := platformhttp.PreferredLanguage(w, r)
+	lang := cataloglanguage.FromContext(r.Context())
 	class, err := h.service.GetClassDetail(r.Context(), id, lang)
 	if err != nil {
 		shared.WriteError(w, err)

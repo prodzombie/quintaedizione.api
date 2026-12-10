@@ -82,7 +82,7 @@ func (r *MongoRepository) List(ctx context.Context, filter classes.ClassesListFi
 		return result, false, nil
 	}
 
-	query := platformmongo.ListQuery(r.edition, filter.ListFilter)
+	query := platformmongo.ListQuery(ctx, r.edition, filter.ListFilter)
 	if filter.SavingThrow != "" {
 		query = append(query, bson.E{Key: "data.saving_throws.slug", Value: filter.SavingThrow})
 	}
@@ -103,7 +103,7 @@ func (r *MongoRepository) ListSubclasses(ctx context.Context, classID string, fi
 		return result, 0, nil
 	}
 
-	query := append(platformmongo.ListQuery(r.edition, filter), bson.E{Key: "data.class.slug", Value: classID})
+	query := append(platformmongo.ListQuery(ctx, r.edition, filter), bson.E{Key: "data.class.slug", Value: classID})
 	total, err := r.subclasses.CountDocuments(ctx, query)
 	if err != nil {
 		return nil, 0, fmt.Errorf("count subclasses from MongoDB: %w", err)
