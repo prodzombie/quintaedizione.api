@@ -34,7 +34,11 @@ func (s *Service) ListClasses(ctx context.Context, filter ClassesListFilter) ([]
 }
 
 func (s *Service) GetClass(ctx context.Context, id string) (*Class, error) {
-	class, err := s.repo.GetByID(ctx, id)
+	return s.getClass(ctx, id, "en")
+}
+
+func (s *Service) getClass(ctx context.Context, id, language string) (*Class, error) {
+	class, err := s.repo.GetByID(ctx, id, language)
 	if err != nil {
 		s.logger.Error("failed to get class", "id", id, "error", err)
 		return nil, shared.NewInternalError(err)
@@ -46,7 +50,7 @@ func (s *Service) GetClass(ctx context.Context, id string) (*Class, error) {
 }
 
 func (s *Service) verifyClassExists(ctx context.Context, classID string) error {
-	class, err := s.repo.GetByID(ctx, classID)
+	class, err := s.repo.GetByID(ctx, classID, "en")
 	if err != nil {
 		s.logger.Error("failed to verify class existence", "id", classID, "error", err)
 		return shared.NewInternalError(err)

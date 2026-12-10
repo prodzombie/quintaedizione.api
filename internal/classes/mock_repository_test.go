@@ -21,14 +21,14 @@ func (m *MockRepository) List(ctx context.Context, filter ClassesListFilter) ([]
 	return nil, false, nil
 }
 
-func (m *MockRepository) GetByID(ctx context.Context, id string) (*Class, error) {
+func (m *MockRepository) GetByID(ctx context.Context, id, language string) (*Class, error) {
 	if m.GetByIDFunc != nil {
 		return m.GetByIDFunc(ctx, id)
 	}
 	return nil, nil
 }
 
-func (m *MockRepository) LoadClassProgression(ctx context.Context, classID string) (ClassProgressionSource, error) {
+func (m *MockRepository) LoadClassProgression(ctx context.Context, classID, language string) (ClassProgressionSource, error) {
 	if m.LoadClassProgressionFunc != nil {
 		return m.LoadClassProgressionFunc(ctx, classID)
 	}

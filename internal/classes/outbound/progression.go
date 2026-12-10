@@ -37,10 +37,10 @@ type mongoFeatureData struct {
 	Description5e []string `bson:"desc"`
 }
 
-func (r *MongoRepository) LoadClassProgression(ctx context.Context, classID string) (classes.ClassProgressionSource, error) {
+func (r *MongoRepository) LoadClassProgression(ctx context.Context, classID, language string) (classes.ClassProgressionSource, error) {
 	filter := bson.D{
 		{Key: "edition", Value: r.edition},
-		{Key: "language", Value: "en"},
+		{Key: "language", Value: language},
 		{Key: "data.class.slug", Value: classID},
 	}
 	result, err := r.loadLevels(ctx, filter, filter)

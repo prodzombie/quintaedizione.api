@@ -13,7 +13,7 @@ import (
 
 type ClassesService interface {
 	ListClasses(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error)
-	GetClassDetail(ctx context.Context, id string) (*classes.Class, error)
+	GetClassDetail(ctx context.Context, id, language string) (*classes.Class, error)
 	ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error)
 	GetSubclass(ctx context.Context, classID, subclassID string) (*classes.Subclass, error)
 }
@@ -76,7 +76,7 @@ func (h *Handler) GetClass(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	class, err := h.service.GetClassDetail(r.Context(), id)
+	class, err := h.service.GetClassDetail(r.Context(), id, "en")
 	if err != nil {
 		shared.WriteError(w, err)
 		return

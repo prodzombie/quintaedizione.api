@@ -28,7 +28,7 @@ func (m *mockService) ListClasses(ctx context.Context, filter classes.ClassesLis
 	return nil, false, nil
 }
 
-func (m *mockService) GetClassDetail(ctx context.Context, id string) (*classes.Class, error) {
+func (m *mockService) GetClassDetail(ctx context.Context, id, language string) (*classes.Class, error) {
 	if m.getClassFunc != nil {
 		return m.getClassFunc(ctx, id)
 	}

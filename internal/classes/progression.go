@@ -60,12 +60,12 @@ func (row LevelReferences) Resolve(features map[string]Feature) (Level, error) {
 	return level, nil
 }
 
-func (s *Service) GetClassDetail(ctx context.Context, id string) (*Class, error) {
-	class, err := s.GetClass(ctx, id)
+func (s *Service) GetClassDetail(ctx context.Context, id, language string) (*Class, error) {
+	class, err := s.getClass(ctx, id, language)
 	if err != nil {
 		return nil, err
 	}
-	source, err := s.repo.LoadClassProgression(ctx, id)
+	source, err := s.repo.LoadClassProgression(ctx, id, language)
 	if err != nil {
 		s.logger.Error("failed to load class progression", "id", id, "error", err)
 		return nil, shared.NewInternalError(err)
