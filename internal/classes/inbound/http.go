@@ -3,8 +3,10 @@ package inbound
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
+	"golang.org/x/text/language"
 
 	"github.com/prodzombie/quintaedizione.api/internal/classes"
 	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
@@ -69,6 +71,9 @@ func (h *Handler) ListClasses(w http.ResponseWriter, r *http.Request) {
 	shared.WriteJSON(w, http.StatusOK, response)
 }
 
+var classLanguages = []language.Tag{language.English, language.Italian}
+var classLanguageMatcher = language.NewMatcher(classLanguages)
+
 func (h *Handler) GetClass(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "class_slug")
 	if err := shared.ValidateID("class_slug", id); err != nil {
@@ -76,7 +81,8 @@ func (h *Handler) GetClass(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	class, err := h.service.GetClassDetail(r.Context(), id, "en")
+	_, index := language.MatchStrings(classLanguageMatcher, strings.Join(r.Header.Values("Accept-Language"), ","))
+	class, err := h.service.GetClassDetail(r.Context(), id, classLanguages[index].String())
 	if err != nil {
 		shared.WriteError(w, err)
 		return

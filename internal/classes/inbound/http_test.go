@@ -16,7 +16,7 @@ import (
 
 type mockService struct {
 	listClassesFunc    func(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error)
-	getClassFunc       func(ctx context.Context, id string) (*classes.Class, error)
+	getClassFunc       func(ctx context.Context, id, language string) (*classes.Class, error)
 	listSubclassesFunc func(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error)
 	getSubclassFunc    func(ctx context.Context, classID, subclassID string) (*classes.Subclass, error)
 }
@@ -30,7 +30,7 @@ func (m *mockService) ListClasses(ctx context.Context, filter classes.ClassesLis
 
 func (m *mockService) GetClassDetail(ctx context.Context, id, language string) (*classes.Class, error) {
 	if m.getClassFunc != nil {
-		return m.getClassFunc(ctx, id)
+		return m.getClassFunc(ctx, id, language)
 	}
 	return nil, nil
 }
@@ -226,7 +226,7 @@ func TestHandler_GetClass(t *testing.T) {
 
 	t.Run("returns event grants and shared feature definitions", func(t *testing.T) {
 		svc := &mockService{
-			getClassFunc: func(_ context.Context, id string) (*classes.Class, error) {
+			getClassFunc: func(_ context.Context, id, _ string) (*classes.Class, error) {
 				return &classes.Class{
 					Slug: id, Name: "Barbarian", HitDie: 12,
 					Events: []classes.ClassEvent{{
@@ -329,7 +329,7 @@ func TestHandler_GetClass(t *testing.T) {
 
 	t.Run("returns starting skill proficiency IDs and choices", func(t *testing.T) {
 		svc := &mockService{
-			getClassFunc: func(_ context.Context, id string) (*classes.Class, error) {
+			getClassFunc: func(_ context.Context, id, _ string) (*classes.Class, error) {
 				return &classes.Class{
 					Slug: id, Name: "Barbarian", HitDie: 12,
 					Events: []classes.ClassEvent{{Type: classes.StartingClassEvent,
@@ -365,7 +365,7 @@ func TestHandler_GetClass(t *testing.T) {
 
 	t.Run("success", func(t *testing.T) {
 		svc := &mockService{
-			getClassFunc: func(_ context.Context, id string) (*classes.Class, error) {
+			getClassFunc: func(_ context.Context, id, _ string) (*classes.Class, error) {
 				if id == "barbarian" {
 					return &classes.Class{Slug: "barbarian", Name: "Barbarian", HitDie: 12}, nil
 				}
@@ -398,7 +398,7 @@ func TestHandler_GetClass(t *testing.T) {
 
 	t.Run("not found", func(t *testing.T) {
 		svc := &mockService{
-			getClassFunc: func(_ context.Context, id string) (*classes.Class, error) {
+			getClassFunc: func(_ context.Context, id, _ string) (*classes.Class, error) {
 				return nil, classes.ErrClassNotFound(id)
 			},
 		}
@@ -601,4 +601,25 @@ func TestHandler_GetSubclass(t *testing.T) {
 			t.Errorf("expected status 404, got %d", rec.Code)
 		}
 	})
+}
+
+func TestClassDetailLanguage(t *testing.T) {
+	for _, tc := range []struct{ header, want string }{
+		{"", "en"}, {"en", "en"}, {"it", "it"}, {"en;q=0.5, it-IT", "it"}, {"fr", "en"},
+	} {
+		t.Run(tc.header, func(t *testing.T) {
+			var got string
+			svc := &mockService{getClassFunc: func(_ context.Context, slug, lang string) (*classes.Class, error) {
+				got = lang
+				return &classes.Class{Slug: slug, Progression: &classes.Progression{}}, nil
+			}}
+			req := httptest.NewRequest(http.MethodGet, "/barbarian", nil)
+			req.Header.Set("Accept-Language", tc.header)
+			w := httptest.NewRecorder()
+			NewHandler(svc).Routes().ServeHTTP(w, req)
+			if w.Code != http.StatusOK || got != tc.want {
+				t.Errorf("status %d, language %q; want 200, %q", w.Code, got, tc.want)
+			}
+		})
+	}
 }
