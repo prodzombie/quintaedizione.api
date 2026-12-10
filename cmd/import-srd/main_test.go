@@ -60,7 +60,7 @@ func TestImportCanBeRerun(t *testing.T) {
 		t.Fatal(err)
 	}
 	legacyCreatedAt := time.Date(2026, time.December, 6, 0, 0, 0, 0, time.UTC)
-	metadata := platformmongo.Metadata{SourceRevision: sourceRevision, CreatedAt: legacyCreatedAt, UpdatedAt: legacyCreatedAt}
+	metadata := platformmongo.Metadata{SourceRevision: englishSourceRevision, CreatedAt: legacyCreatedAt, UpdatedAt: legacyCreatedAt}
 	if _, err := classes.InsertMany(ctx, []bson.M{
 		{
 			"_id": legacyID.String(), "edition": legacyKey.Edition, "language": legacyKey.Language,
@@ -116,6 +116,13 @@ func TestImportCanBeRerun(t *testing.T) {
 			record, err := classes.FindOne(ctx, key).Raw()
 			if err != nil {
 				t.Fatalf("find %s barbarian: %v", language, err)
+			}
+			wantRevision := englishSourceRevision
+			if language == "it" {
+				wantRevision = "a7b88b0cd4f6424624cf5046c96755652985a27a2d405e30948e44b1f5e1f718"
+			}
+			if got := record.Lookup("metadata", "sourceRevision").StringValue(); got != wantRevision {
+				t.Fatalf("%s source revision = %q, want %q", language, got, wantRevision)
 			}
 			if got := record.Lookup("data", "name").StringValue(); got != want {
 				t.Fatalf("%s barbarian name = %q, want %q", language, got, want)
