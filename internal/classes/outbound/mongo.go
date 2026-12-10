@@ -9,6 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"github.com/prodzombie/quintaedizione.api/internal/classes"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
@@ -131,7 +132,7 @@ func (r *MongoRepository) ListSubclasses(ctx context.Context, classID string, fi
 }
 
 func (r *MongoRepository) GetSubclassByID(ctx context.Context, classID, subclassID string) (*classes.Subclass, error) {
-	scope := bson.D{{Key: "edition", Value: r.edition}, {Key: "language", Value: "en"}, {Key: "data.class.slug", Value: classID}}
+	scope := bson.D{{Key: "edition", Value: r.edition}, {Key: "language", Value: cataloglanguage.FromContext(ctx)}, {Key: "data.class.slug", Value: classID}}
 	filter := append(scope, bson.E{Key: "slug", Value: subclassID})
 	var record platformmongo.Envelope[mongoSubclassData]
 	err := r.subclasses.FindOne(ctx, filter).Decode(&record)

@@ -51,7 +51,7 @@ func (s *Service) getClass(ctx context.Context, id, language string) (*Class, er
 }
 
 func (s *Service) verifyClassExists(ctx context.Context, classID string) error {
-	class, err := s.repo.GetByID(ctx, classID, "en")
+	class, err := s.repo.GetByID(ctx, classID, cataloglanguage.FromContext(ctx))
 	if err != nil {
 		s.logger.Error("failed to verify class existence", "id", classID, "error", err)
 		return shared.NewInternalError(err)

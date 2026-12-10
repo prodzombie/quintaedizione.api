@@ -134,3 +134,18 @@ func TestGRPCCatalogLanguage(t *testing.T) {
 		}
 	}
 }
+
+func TestGRPCSubclassUsesLocalizedParentAndChild(t *testing.T) {
+	api.clearCollections(t)
+	api.insertLocalizedDocument(t, "classes", "wizard", "it", bson.M{"slug": "wizard", "name": "Mago"})
+	api.insertLocalizedDocument(t, "subclasses", "evoker", "it", bson.M{
+		"slug": "evoker", "name": "Invocatore", "class": bson.M{"slug": "wizard"},
+	})
+	ctx, conn := newCatalogGRPCClient(t)
+	ctx = metadata.AppendToOutgoingContext(ctx, "accept-language", "it")
+	client := classesv1.NewClassesServiceClient(conn)
+	detail, err := client.GetSubclass(ctx, &classesv1.GetSubclassRequest{ClassSlug: "wizard", Slug: "evoker"})
+	if err != nil || detail.GetSubclass().GetName() != "Invocatore" {
+		t.Fatalf("GetSubclass = %v, %v", detail, err)
+	}
+}
