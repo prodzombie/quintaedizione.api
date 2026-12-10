@@ -10,7 +10,7 @@ type MockRepository struct {
 	ListFunc                 func(ctx context.Context, filter ClassesListFilter) ([]Class, bool, error)
 	GetByIDFunc              func(ctx context.Context, id string) (*Class, error)
 	LoadClassProgressionFunc func(ctx context.Context, classID string) (ClassProgressionSource, error)
-	ListSubclassesFunc       func(ctx context.Context, classID string, filter shared.ListFilter) ([]Subclass, int, error)
+	ListSubclassesFunc       func(ctx context.Context, classID string, filter shared.CursorListFilter) ([]Subclass, bool, error)
 	GetSubclassByIDFunc      func(ctx context.Context, classID, subclassID string) (*Subclass, error)
 }
 
@@ -35,11 +35,11 @@ func (m *MockRepository) LoadClassProgression(ctx context.Context, classID, lang
 	return ClassProgressionSource{}, nil
 }
 
-func (m *MockRepository) ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]Subclass, int, error) {
+func (m *MockRepository) ListSubclasses(ctx context.Context, classID string, filter shared.CursorListFilter) ([]Subclass, bool, error) {
 	if m.ListSubclassesFunc != nil {
 		return m.ListSubclassesFunc(ctx, classID, filter)
 	}
-	return nil, 0, nil
+	return nil, false, nil
 }
 
 func (m *MockRepository) GetSubclassByID(ctx context.Context, classID, subclassID string) (*Subclass, error) {

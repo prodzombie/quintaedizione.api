@@ -62,18 +62,18 @@ func (s *Service) verifyClassExists(ctx context.Context, classID string) error {
 	return nil
 }
 
-func (s *Service) ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]Subclass, int, error) {
+func (s *Service) ListSubclasses(ctx context.Context, classID string, filter shared.CursorListFilter) ([]Subclass, bool, error) {
 	if err := s.verifyClassExists(ctx, classID); err != nil {
-		return nil, 0, err
+		return nil, false, err
 	}
 
-	subclasses, total, err := s.repo.ListSubclasses(ctx, classID, filter)
+	subclasses, hasMore, err := s.repo.ListSubclasses(ctx, classID, filter)
 	if err != nil {
 		s.logger.Error("failed to list subclasses", "classID", classID, "error", err)
-		return nil, 0, shared.NewInternalError(err)
+		return nil, false, shared.NewInternalError(err)
 	}
 
-	return subclasses, total, nil
+	return subclasses, hasMore, nil
 }
 
 func (s *Service) GetSubclass(ctx context.Context, classID, subclassID string) (*Subclass, error) {

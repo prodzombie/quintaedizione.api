@@ -61,13 +61,13 @@ func BenchmarkService_ListSubclasses(b *testing.B) {
 		GetByIDFunc: func(_ context.Context, _ string) (*Class, error) {
 			return parentClass, nil
 		},
-		ListSubclassesFunc: func(_ context.Context, _ string, _ shared.ListFilter) ([]Subclass, int, error) {
-			return benchSubclasses, len(benchSubclasses), nil
+		ListSubclassesFunc: func(_ context.Context, _ string, _ shared.CursorListFilter) ([]Subclass, bool, error) {
+			return benchSubclasses, false, nil
 		},
 	}
 	svc := NewService(repo, newTestLogger())
 	ctx := context.Background()
-	filter := shared.ListFilter{Limit: 20, Offset: 0}
+	filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: 20}}
 
 	for b.Loop() {
 		_, _, _ = svc.ListSubclasses(ctx, "barbarian", filter)

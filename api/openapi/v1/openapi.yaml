@@ -136,9 +136,9 @@ paths:
         - name: $limit
           in: query
           schema: {type: integer, minimum: 1, maximum: 100, default: 20}
-        - name: $offset
+        - name: $after
           in: query
-          schema: {type: integer, minimum: 0, default: 0}
+          schema: {type: string}
       responses:
         "200":
           description: Page of subclasses
@@ -146,10 +146,9 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [page, number_of_items, subclasses]
+                required: [subclasses]
                 properties:
-                  page: {type: integer, minimum: 1}
-                  number_of_items: {type: integer, minimum: 0}
+                  next_cursor: {type: string}
                   subclasses:
                     type: array
                     items: {$ref: "#/components/schemas/Subclass"}
