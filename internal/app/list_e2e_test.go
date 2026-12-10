@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -222,5 +223,22 @@ func TestHTTPContinuationRequiresOriginalLanguage(t *testing.T) {
 				t.Errorf("Italian continuation = %d %s", next.Code, next.Body.String())
 			}
 		})
+	}
+}
+
+func TestCatalogLanguagePreflight(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	cfg := &config.Config{}
+	cfg.CORS.AllowedOrigins = []string{"https://example.test"}
+	cfg.CORS.AllowedMethods = []string{"GET"}
+	router := newApp(client, cfg, slog.Default()).Router()
+	req := httptest.NewRequest(http.MethodOptions, "/v1/spells", nil)
+	req.Header.Set("Origin", "https://example.test")
+	req.Header.Set("Access-Control-Request-Method", "GET")
+	req.Header.Set("Access-Control-Request-Headers", "accept-language")
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+	if !strings.EqualFold(w.Header().Get("Access-Control-Allow-Headers"), "Accept-Language") {
+		t.Errorf("allowed headers = %q", w.Header().Get("Access-Control-Allow-Headers"))
 	}
 }

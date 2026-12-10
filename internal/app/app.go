@@ -64,7 +64,7 @@ func (a *App) setupRoutes() {
 	r.Use(cors.Handler(cors.Options{
 		AllowedOrigins:   a.deps.Config.CORS.AllowedOrigins,
 		AllowedMethods:   a.deps.Config.CORS.AllowedMethods,
-		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-API-Key"},
+		AllowedHeaders:   []string{"Accept", "Accept-Language", "Authorization", "Content-Type", "X-API-Key"},
 		ExposedHeaders:   []string{"Link"},
 		AllowCredentials: false,
 		MaxAge:           a.deps.Config.CORS.MaxAge,
