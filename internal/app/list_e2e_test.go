@@ -192,3 +192,35 @@ func TestCatalogListsUseRequestedLanguage(t *testing.T) {
 		}
 	}
 }
+
+func TestHTTPContinuationRequiresOriginalLanguage(t *testing.T) {
+	db, router := listApp(t, "5e")
+	for _, resource := range []string{"spells", "classes"} {
+		t.Run(resource, func(t *testing.T) {
+			seedSummary(t, db, resource, "5e", "it", "a", "Alfa")
+			seedSummary(t, db, resource, "5e", "it", "b", "Beta")
+			path := "/v1/" + resource + "?$limit=1"
+			req := httptest.NewRequest(http.MethodGet, path, nil)
+			req.Header.Set("Accept-Language", "it")
+			first := httptest.NewRecorder()
+			router.ServeHTTP(first, req)
+			var page platformhttp.Page[platformmongo.Summary]
+			if err := json.Unmarshal(first.Body.Bytes(), &page); err != nil || page.NextCursor == "" {
+				t.Fatalf("first page = %s", first.Body.String())
+			}
+			path += "&$after=" + page.NextCursor
+			next := httptest.NewRecorder()
+			router.ServeHTTP(next, httptest.NewRequest(http.MethodGet, path, nil))
+			if next.Code != http.StatusBadRequest {
+				t.Errorf("English request with Italian cursor returned %d", next.Code)
+			}
+			req = httptest.NewRequest(http.MethodGet, path, nil)
+			req.Header.Set("Accept-Language", "it")
+			next = httptest.NewRecorder()
+			router.ServeHTTP(next, req)
+			if err := json.Unmarshal(next.Body.Bytes(), &page); err != nil || next.Code != 200 || len(page.Items) != 1 || page.Items[0].Slug != "b" {
+				t.Errorf("Italian continuation = %d %s", next.Code, next.Body.String())
+			}
+		})
+	}
+}

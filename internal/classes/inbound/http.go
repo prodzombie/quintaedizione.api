@@ -66,7 +66,7 @@ func (h *Handler) ListClasses(w http.ResponseWriter, r *http.Request) {
 	response := classListResponse{Items: items}
 	if hasMore {
 		last := classes[len(classes)-1]
-		response.NextCursor = (platformhttp.Cursor{Name: last.Name, ID: last.Slug}).Encode()
+		response.NextCursor = (platformhttp.Cursor{Name: last.Name, ID: last.Slug}).EncodeForRequest(r.Context())
 	}
 	shared.WriteJSON(w, http.StatusOK, response)
 }

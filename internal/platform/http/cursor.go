@@ -1,19 +1,22 @@
 package http
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"strings"
 
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
 
 // Cursor is the position of the last item in a list ordered by name and ID.
 type Cursor struct {
-	Name string `json:"name"`
-	ID   string `json:"id"`
+	Name     string `json:"name"`
+	ID       string `json:"id"`
+	Language string `json:"language,omitempty"`
 }
 
 func ParseCursorListFilter(r *http.Request) (shared.CursorListFilter, error) {
@@ -31,9 +34,26 @@ func ParseCursorListFilter(r *http.Request) (shared.CursorListFilter, error) {
 		if err != nil {
 			return filter, err
 		}
+		if cursor.Language != cursorLanguage(r.Context()) {
+			return filter, errors.New("$after belongs to a different language")
+		}
 		filter.After = &shared.ListPosition{Name: cursor.Name, ID: cursor.ID}
 	}
 	return filter, nil
+}
+
+// EncodeForRequest keeps older English cursors valid.
+func (c Cursor) EncodeForRequest(ctx context.Context) string {
+	c.Language = cursorLanguage(ctx)
+	return c.Encode()
+}
+
+func cursorLanguage(ctx context.Context) string {
+	lang := cataloglanguage.FromContext(ctx)
+	if lang == "en" {
+		return ""
+	}
+	return lang
 }
 
 func (c Cursor) Encode() string {
