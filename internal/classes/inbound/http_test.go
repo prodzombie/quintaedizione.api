@@ -623,3 +623,14 @@ func TestClassDetailLanguage(t *testing.T) {
 		})
 	}
 }
+
+func TestClassDetailVariesByLanguage(t *testing.T) {
+	svc := &mockService{getClassFunc: func(_ context.Context, slug, _ string) (*classes.Class, error) {
+		return &classes.Class{Slug: slug, Progression: &classes.Progression{}}, nil
+	}}
+	w := httptest.NewRecorder()
+	NewHandler(svc).Routes().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/barbarian", nil))
+	if got := w.Header().Get("Vary"); got != "Accept-Language" {
+		t.Errorf("Vary = %q, want Accept-Language", got)
+	}
+}

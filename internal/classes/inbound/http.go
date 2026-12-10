@@ -81,6 +81,7 @@ func (h *Handler) GetClass(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.Header().Add("Vary", "Accept-Language")
 	_, index := language.MatchStrings(classLanguageMatcher, strings.Join(r.Header.Values("Accept-Language"), ","))
 	class, err := h.service.GetClassDetail(r.Context(), id, classLanguages[index].String())
 	if err != nil {
