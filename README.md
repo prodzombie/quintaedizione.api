@@ -225,8 +225,7 @@ available for the edition, such as `primary_ability`, `spellcasting`, and
 | `source` | string, repeatable | Filter by reference source (up to 10 values) |
 | `sort` | string | Sort order: `asc` or `desc` |
 | `$limit` | integer | Items per page (1–100, default 20) |
-| `$after` | string | Cursor for top-level resource lists |
-| `$offset` | integer | Offset for the subclass list |
+| `$after` | string | Cursor from the previous page |
 
 Domain filters combine with name, source, sorting and pagination. Different
 keys must all match. Repeating a spell level selects any of those levels.
@@ -257,11 +256,10 @@ curl --get 'http://localhost:8080/v1/classes' \
   --data-urlencode 'source=DND 2014'
 ```
 
-Top-level lists sort by name and break ties by slug in the same direction.
-The `/v1/classes` response contains classes in `items`. To continue any top-level list, pass
+Lists sort by name and break ties by slug in the same direction.
+The `/v1/classes` response contains classes in `items`. To continue a list, pass
 `next_cursor` as `$after` in the next request with the same filters and sort
-order. The final page omits `next_cursor`. Subclass list responses contain
-`page`, `number_of_items`, and `subclasses`.
+order. The final page omits `next_cursor`. Subclass list responses contain the entries in `subclasses`.
 
 ### gRPC
 

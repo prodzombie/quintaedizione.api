@@ -523,7 +523,6 @@ type subclassPayload struct {
 }
 
 type subclassListPayload struct {
-	Total      int               `json:"number_of_items"`
 	Subclasses []subclassPayload `json:"subclasses"`
 }
 
@@ -537,9 +536,6 @@ func TestE2E_ListSubclasses(t *testing.T) {
 		var result subclassListPayload
 		api.get(t, "/v1/classes/barbarian/subclasses", http.StatusOK, &result)
 
-		if result.Total != 2 {
-			t.Errorf("expected 2 elements, got %d", result.Total)
-		}
 		if len(result.Subclasses) != 2 {
 			t.Errorf("expected 2 subclasses, got %d", len(result.Subclasses))
 		}
@@ -561,8 +557,8 @@ func TestE2E_ListSubclasses(t *testing.T) {
 		var result subclassListPayload
 		api.get(t, "/v1/classes/barbarian/subclasses?name=ber", http.StatusOK, &result)
 
-		if result.Total != 1 {
-			t.Errorf("expected 1 element, got %d", result.Total)
+		if len(result.Subclasses) != 1 {
+			t.Fatalf("expected 1 element, got %d", len(result.Subclasses))
 		}
 		if result.Subclasses[0].Slug != "berserker" {
 			t.Errorf("expected 'berserker', got '%s'", result.Subclasses[0].Slug)
@@ -668,5 +664,52 @@ func TestE2E_ListClassesCursor(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestE2E_SubclassCursor(t *testing.T) {
+	api.clearCollections(t)
+	api.insertClass(t, "fighter", "Fighter", 10)
+	api.insertSubclass(t, "c", "Twin", "fighter")
+	api.insertSubclass(t, "a", "First", "fighter")
+	api.insertSubclass(t, "b", "Twin", "fighter")
+	api.insertSubclass(t, "other", "Other", "wizard")
+
+	const path = "/v1/classes/fighter/subclasses?$limit=2"
+	read := func(path string, want ...string) string {
+		t.Helper()
+		var page map[string]json.RawMessage
+		api.get(t, path, http.StatusOK, &page)
+		var items []subclassPayload
+		if err := json.Unmarshal(page["subclasses"], &items); err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, item := range items {
+			got = append(got, item.Slug)
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("got subclasses %v, want %v", got, want)
+		}
+		for _, key := range []string{"page", "number_of_items"} {
+			if _, ok := page[key]; ok {
+				t.Errorf("unexpected response field %q", key)
+			}
+		}
+		if raw, ok := page["next_cursor"]; ok {
+			var cursor string
+			if err := json.Unmarshal(raw, &cursor); err != nil || cursor == "" {
+				t.Fatalf("invalid next_cursor %s", raw)
+			}
+			return cursor
+		}
+		return ""
+	}
+	cursor := read(path, "a", "b")
+	if cursor == "" {
+		t.Fatal("missing continuation after first two subclasses")
+	}
+	if next := read(path+"&$after="+cursor, "c"); next != "" {
+		t.Fatalf("unexpected continuation on final page: %q", next)
 	}
 }

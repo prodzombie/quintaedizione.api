@@ -75,9 +75,8 @@ the class repository with `outbound.NewMongoRepository(db, edition)`, then wires
 
 - **JSON tags**: English `snake_case`. **BSON tags** describe imported SRD fields
   in the outbound adapter.
-- **Class lists** use `$after` and an optional `next_cursor` encoded by
-  `internal/platform/http`. Subclass lists expose `page` and
-  `number_of_items` through `shared.PaginationMeta`.
+- **Class and subclass lists** use `$after` and an optional `next_cursor` encoded by
+  `internal/platform/http`.
 - **Repository lookups** return `nil` (not an error) when an entity is not
   found; the service converts this to `NewNotFoundError`.
 - **Service constructors** accept a nil-safe logger and fall back to a discard

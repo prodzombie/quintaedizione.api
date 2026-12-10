@@ -38,8 +38,8 @@ func setupBenchHandler() http.Handler {
 		getClassFunc: func(_ context.Context, _, _ string) (*classes.Class, error) {
 			return &benchClasses[0], nil
 		},
-		listSubclassesFunc: func(_ context.Context, _ string, _ shared.ListFilter) ([]classes.Subclass, int, error) {
-			return benchSubclasses, len(benchSubclasses), nil
+		listSubclassesFunc: func(_ context.Context, _ string, _ shared.CursorListFilter) ([]classes.Subclass, bool, error) {
+			return benchSubclasses, false, nil
 		},
 		getSubclassFunc: func(_ context.Context, _, _ string) (*classes.Subclass, error) {
 			return &benchSubclasses[0], nil

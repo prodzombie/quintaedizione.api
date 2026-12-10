@@ -15,9 +15,8 @@ type classListItemResponse struct {
 }
 
 type ListSubclassesResponse struct {
-	Page          int                      `json:"page"`
-	NumberOfItems int                      `json:"number_of_items"`
-	Subclasses    []subclassDetailResponse `json:"subclasses"`
+	NextCursor string                   `json:"next_cursor,omitempty"`
+	Subclasses []subclassDetailResponse `json:"subclasses"`
 }
 
 type classDetailResponse struct {

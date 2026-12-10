@@ -15,7 +15,7 @@ import (
 type ClassesService interface {
 	ListClasses(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error)
 	GetClassDetail(ctx context.Context, id, language string) (*classes.Class, error)
-	ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error)
+	ListSubclasses(ctx context.Context, classID string, filter shared.CursorListFilter) ([]classes.Subclass, bool, error)
 	GetSubclass(ctx context.Context, classID, subclassID string) (*classes.Subclass, error)
 }
 
@@ -95,13 +95,13 @@ func (h *Handler) ListSubclasses(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	filter, err := shared.NewListFilterFromRequest(r)
+	filter, err := platformhttp.ParseCursorListFilter(r)
 	if err != nil {
 		shared.WriteError(w, shared.NewBadRequestError(err.Error(), err))
 		return
 	}
 
-	subclasses, total, err := h.service.ListSubclasses(r.Context(), classID, filter)
+	subclasses, hasMore, err := h.service.ListSubclasses(r.Context(), classID, filter)
 	if err != nil {
 		shared.WriteError(w, err)
 		return
@@ -111,9 +111,12 @@ func (h *Handler) ListSubclasses(w http.ResponseWriter, r *http.Request) {
 	for _, subclass := range subclasses {
 		items = append(items, subclassResponse(subclass))
 	}
-	shared.WriteJSON(w, http.StatusOK, ListSubclassesResponse{
-		Page: filter.Page(), NumberOfItems: total, Subclasses: items,
-	})
+	response := ListSubclassesResponse{Subclasses: items}
+	if hasMore {
+		last := subclasses[len(subclasses)-1]
+		response.NextCursor = (platformhttp.Cursor{Name: last.Name, ID: last.Slug}).EncodeForRequest(r.Context())
+	}
+	shared.WriteJSON(w, http.StatusOK, response)
 }
 
 func (h *Handler) GetSubclass(w http.ResponseWriter, r *http.Request) {

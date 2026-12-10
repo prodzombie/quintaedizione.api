@@ -108,3 +108,12 @@ func TestHandler_GetSubclass_InvalidIDs(t *testing.T) {
 		}
 	})
 }
+
+func TestSubclassListRejectsOffset(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/barbarian/subclasses?$offset=20", nil)
+	rec := httptest.NewRecorder()
+	NewHandler(&mockService{}).Routes().ServeHTTP(rec, req)
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for offset, got %d", rec.Code)
+	}
+}

@@ -17,7 +17,7 @@ import (
 type mockService struct {
 	listClassesFunc    func(ctx context.Context, filter classes.ClassesListFilter) ([]classes.Class, bool, error)
 	getClassFunc       func(ctx context.Context, id, language string) (*classes.Class, error)
-	listSubclassesFunc func(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error)
+	listSubclassesFunc func(ctx context.Context, classID string, filter shared.CursorListFilter) ([]classes.Subclass, bool, error)
 	getSubclassFunc    func(ctx context.Context, classID, subclassID string) (*classes.Subclass, error)
 }
 
@@ -35,11 +35,11 @@ func (m *mockService) GetClassDetail(ctx context.Context, id, language string) (
 	return nil, nil
 }
 
-func (m *mockService) ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error) {
+func (m *mockService) ListSubclasses(ctx context.Context, classID string, filter shared.CursorListFilter) ([]classes.Subclass, bool, error) {
 	if m.listSubclassesFunc != nil {
 		return m.listSubclassesFunc(ctx, classID, filter)
 	}
-	return nil, 0, nil
+	return nil, false, nil
 }
 
 func (m *mockService) GetSubclass(ctx context.Context, classID, subclassID string) (*classes.Subclass, error) {
@@ -468,13 +468,13 @@ func TestSubclassResponse_PreservesEditionSpecificDescriptionShape(t *testing.T)
 func TestHandler_ListSubclasses(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		svc := &mockService{
-			listSubclassesFunc: func(_ context.Context, classID string, _ shared.ListFilter) ([]classes.Subclass, int, error) {
+			listSubclassesFunc: func(_ context.Context, classID string, _ shared.CursorListFilter) ([]classes.Subclass, bool, error) {
 				if classID == "barbarian" {
 					return []classes.Subclass{
 						{Slug: "berserker", Name: "Berserker"},
-					}, 1, nil
+					}, false, nil
 				}
-				return nil, 0, nil
+				return nil, false, nil
 			},
 		}
 
@@ -496,15 +496,15 @@ func TestHandler_ListSubclasses(t *testing.T) {
 			t.Fatalf("failed to decode response: %v", err)
 		}
 
-		if response.NumberOfItems != 1 {
-			t.Errorf("expected 1 element, got %d", response.NumberOfItems)
+		if len(response.Subclasses) != 1 {
+			t.Errorf("expected 1 element, got %d", len(response.Subclasses))
 		}
 	})
 
 	t.Run("parent not found", func(t *testing.T) {
 		svc := &mockService{
-			listSubclassesFunc: func(_ context.Context, classID string, _ shared.ListFilter) ([]classes.Subclass, int, error) {
-				return nil, 0, classes.ErrClassNotFound(classID)
+			listSubclassesFunc: func(_ context.Context, classID string, _ shared.CursorListFilter) ([]classes.Subclass, bool, error) {
+				return nil, false, classes.ErrClassNotFound(classID)
 			},
 		}
 

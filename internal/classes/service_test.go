@@ -527,24 +527,24 @@ func TestService_ListSubclasses(t *testing.T) {
 				}
 				return nil, nil
 			},
-			ListSubclassesFunc: func(_ context.Context, classID string, _ shared.ListFilter) ([]Subclass, int, error) {
+			ListSubclassesFunc: func(_ context.Context, classID string, _ shared.CursorListFilter) ([]Subclass, bool, error) {
 				if classID == "barbarian" {
-					return expectedSubclasses, 2, nil
+					return expectedSubclasses, true, nil
 				}
-				return nil, 0, nil
+				return nil, false, nil
 			},
 		}
 
 		service := NewService(repo, logger)
-		filter := shared.ListFilter{Limit: 20, Offset: 0}
+		filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: 20}}
 
-		result, total, err := service.ListSubclasses(ctx, "barbarian", filter)
+		result, hasMore, err := service.ListSubclasses(ctx, "barbarian", filter)
 
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
-		if total != 2 {
-			t.Errorf("expected 2 elements, got %d", total)
+		if !hasMore {
+			t.Error("expected another page")
 		}
 		if len(result) != 2 {
 			t.Errorf("expected 2 subclasses, got %d", len(result))
@@ -559,7 +559,7 @@ func TestService_ListSubclasses(t *testing.T) {
 		}
 
 		service := NewService(repo, logger)
-		filter := shared.ListFilter{Limit: 20, Offset: 0}
+		filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: 20}}
 
 		_, _, err := service.ListSubclasses(ctx, "nonexistent", filter)
 
@@ -583,7 +583,7 @@ func TestService_ListSubclasses(t *testing.T) {
 		}
 
 		service := NewService(repo, logger)
-		filter := shared.ListFilter{Limit: 20, Offset: 0}
+		filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: 20}}
 
 		_, _, err := service.ListSubclasses(ctx, "barbarian", filter)
 
@@ -606,13 +606,13 @@ func TestService_ListSubclasses(t *testing.T) {
 			GetByIDFunc: func(_ context.Context, _ string) (*Class, error) {
 				return parentClass, nil
 			},
-			ListSubclassesFunc: func(_ context.Context, _ string, _ shared.ListFilter) ([]Subclass, int, error) {
-				return nil, 0, errors.New("database error")
+			ListSubclassesFunc: func(_ context.Context, _ string, _ shared.CursorListFilter) ([]Subclass, bool, error) {
+				return nil, false, errors.New("database error")
 			},
 		}
 
 		service := NewService(repo, logger)
-		filter := shared.ListFilter{Limit: 20, Offset: 0}
+		filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: 20}}
 
 		_, _, err := service.ListSubclasses(ctx, "barbarian", filter)
 

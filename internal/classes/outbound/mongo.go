@@ -7,7 +7,6 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
-	"go.mongodb.org/mongo-driver/v2/mongo/options"
 
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"github.com/prodzombie/quintaedizione.api/internal/classes"
@@ -98,37 +97,21 @@ func (r *MongoRepository) List(ctx context.Context, filter classes.ClassesListFi
 	return result, hasMore, nil
 }
 
-func (r *MongoRepository) ListSubclasses(ctx context.Context, classID string, filter shared.ListFilter) ([]classes.Subclass, int, error) {
+func (r *MongoRepository) ListSubclasses(ctx context.Context, classID string, filter shared.CursorListFilter) ([]classes.Subclass, bool, error) {
 	result := make([]classes.Subclass, 0)
 	if !platformmongo.IncludesSource(r.edition, filter.Sources) {
-		return result, 0, nil
+		return result, false, nil
 	}
 
-	query := append(platformmongo.ListQuery(ctx, r.edition, filter), bson.E{Key: "data.class.slug", Value: classID})
-	total, err := r.subclasses.CountDocuments(ctx, query)
+	query := append(platformmongo.ListQuery(ctx, r.edition, filter.ListFilter), bson.E{Key: "data.class.slug", Value: classID})
+	records, hasMore, err := platformmongo.FindPage[platformmongo.Envelope[mongoSubclassData]](ctx, r.subclasses, query, filter, nil)
 	if err != nil {
-		return nil, 0, fmt.Errorf("count subclasses from MongoDB: %w", err)
-	}
-	direction := 1
-	if filter.Sort == shared.SortDesc {
-		direction = -1
-	}
-	opts := options.Find().
-		SetSort(bson.D{{Key: "data.name", Value: direction}, {Key: "slug", Value: direction}}).
-		SetSkip(int64(filter.Offset)).
-		SetLimit(int64(filter.Limit))
-	cursor, err := r.subclasses.Find(ctx, query, opts)
-	if err != nil {
-		return nil, 0, fmt.Errorf("list subclasses from MongoDB: %w", err)
-	}
-	var records []platformmongo.Envelope[mongoSubclassData]
-	if err := cursor.All(ctx, &records); err != nil {
-		return nil, 0, fmt.Errorf("decode MongoDB subclasses: %w", err)
+		return nil, false, fmt.Errorf("list subclasses from MongoDB: %w", err)
 	}
 	for _, record := range records {
 		result = append(result, decodeSubclass(record))
 	}
-	return result, int(total), nil
+	return result, hasMore, nil
 }
 
 func (r *MongoRepository) GetSubclassByID(ctx context.Context, classID, subclassID string) (*classes.Subclass, error) {
