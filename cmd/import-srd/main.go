@@ -24,8 +24,9 @@ import (
 
 const englishSourceRevision = "75565106d205109da2e37d3a173f27946b15e75f"
 
-// SHA-256 of the Italian SRD 5.2.1 PDF linked in data/srd/README.md.
-const italianSourceRevision = "a7b88b0cd4f6424624cf5046c96755652985a27a2d405e30948e44b1f5e1f718"
+// SHA-256 of the Italian SRD PDFs linked in data/srd/README.md.
+const italian2014SourceRevision = "2ef143b8abeae9558d30b405ea48e2ee9b5d700dd11cd955e6117e61cbddd3f7"
+const italian2024SourceRevision = "a7b88b0cd4f6424624cf5046c96755652985a27a2d405e30948e44b1f5e1f718"
 
 type sourceDataset struct {
 	edition  string
@@ -62,8 +63,9 @@ func run(ctx context.Context, uri, database string, source fs.FS) error {
 func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
 	for _, dataset := range []sourceDataset{
 		{"5e", "en", englishSourceRevision},
+		{"5e", "it", italian2014SourceRevision},
 		{"5.5e", "en", englishSourceRevision},
-		{"5.5e", "it", italianSourceRevision},
+		{"5.5e", "it", italian2024SourceRevision},
 	} {
 		paths, err := fs.Glob(source, path.Join(dataset.edition, dataset.language, "5e-SRD-*.json"))
 		if err != nil {

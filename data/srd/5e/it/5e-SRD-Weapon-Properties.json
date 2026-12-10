@@ -1,0 +1,89 @@
+[
+  {
+    "index": "ammunition",
+    "name": "Munizioni",
+    "desc": [
+      "Un personaggio può effettuare un attacco a distanza usando un'arma dotata della proprietà munizioni solo se possiede delle munizioni da lanciare. Ogni volta che attacca con l'arma, consuma una delle sue munizioni. Estrarre la munizione da una faretra, una custodia o un altro contenitore è considerato parte dell'attacco (il personaggio avrà bisogno di una mano libera per caricare un'arma a una mano).",
+      "Alla fine della battaglia, il personaggio può recuperare metà delle munizioni consumate impiegando un minuto a setacciare il campo di battaglia. Se il personaggio usa un'arma dotata della proprietà munizioni per effettuare un attacco in mischia, considera quell'arma come un'arma improvvisata (vedi \"Armi Improvvisate\" più avanti). Una fionda deve essere caricata per infliggere danni quando viene usata in questo modo."
+    ],
+    "url": "/api/2014/weapon-properties/ammunition"
+  },
+  {
+    "index": "finesse",
+    "name": "Accurata",
+    "desc": [
+      "Quando un personaggio effettua un attacco con un'arma accurata, può scegliere se usare il modificatore di Forza o di Destrezza per il tiro per colpire e il tiro per i danni. Deve usare lo stesso modificatore per entrambi i tiri."
+    ],
+    "url": "/api/2014/weapon-properties/finesse"
+  },
+  {
+    "index": "heavy",
+    "name": "Pesante",
+    "desc": [
+      "Le creature di taglia Piccola subiscono svantaggio ai tiri per colpire con le armi pesanti. La taglia e la stazza di un'arma pesante sono eccessive affinché una creatura Piccola possa usarla con efficacia."
+    ],
+    "url": "/api/2014/weapon-properties/heavy"
+  },
+  {
+    "index": "light",
+    "name": "Leggera",
+    "desc": [
+      "Un'arma leggera è piccola e facile da maneggiare, cosa che la rende ideale per combattere con due armi."
+    ],
+    "url": "/api/2014/weapon-properties/light"
+  },
+  {
+    "index": "loading",
+    "name": "Ricarica",
+    "desc": [
+      "Dato che ricaricare quest'arma richiede del tempo, un personaggio può scagliare una sola munizione con essa quando usa un'azione, un'azione bonus o una reazione per fare fuoco, a prescindere dal numero di attacchi che può effettuare normalmente."
+    ],
+    "url": "/api/2014/weapon-properties/loading"
+  },
+  {
+    "index": "reach",
+    "name": "Portata",
+    "desc": [
+      "Quest'arma aggiunge 1,5 metri alla portata del personaggio che la usa per attaccare o per determinare la portata dei suoi attacchi di opportunità."
+    ],
+    "url": "/api/2014/weapon-properties/reach"
+  },
+  {
+    "index": "special",
+    "name": "Speciale",
+    "desc": [
+      "Un'arma con la proprietà speciale prevede alcune regole insolite che ne governano l'utilizzo, spiegate nella descrizione dell'arma stessa (vedi \"Armi speciali\", più avanti in questa sezione)."
+    ],
+    "url": "/api/2014/weapon-properties/special"
+  },
+  {
+    "index": "thrown",
+    "name": "Lancio",
+    "desc": [
+      "Se un'arma possiede la proprietà da lancio, il personaggio può lanciarla per effettuare un attacco a distanza. Se l'arma è un'arma da mischia, il personaggio applica al tiro per colpire e al tiro per i danni lo stesso modificatore di caratteristica che userebbe per un attacco in mischia effettuato con quell'arma. Per esempio, se lancia un'ascia, usa la sua Forza, ma se lancia un pugnale può usare la sua Forza o la sua Destrezza, dal momento che il pugnale possiede la proprietà accurata."
+    ],
+    "url": "/api/2014/weapon-properties/thrown"
+  },
+  {
+    "index": "two-handed",
+    "name": "Due mani",
+    "desc": ["Quest'arma richiede di essere impugnata a due mani quando il personaggio la usa per attaccare."],
+    "url": "/api/2014/weapon-properties/two-handed"
+  },
+  {
+    "index": "versatile",
+    "name": "Versatile",
+    "desc": [
+      "Quest'arma può essere usata a una o due mani. La proprietà è accompagnata da un valore in danni indicato tra parentesi (i danni che l'arma infligge quando viene impugnata a due mani per effettuare un attacco in mischia)."
+    ],
+    "url": "/api/2014/weapon-properties/versatile"
+  },
+  {
+    "index": "monk",
+    "name": "Monaco",
+    "desc": [
+      "I monaci ottengono diversi benefici quando sono senz'armi o impugnano soltanto armi da monaco, purché non indossino armature né impugnino scudi."
+    ],
+    "url": "/api/2014/weapon-properties/monk"
+  }
+]

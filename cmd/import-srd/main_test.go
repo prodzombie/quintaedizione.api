@@ -128,7 +128,7 @@ func TestImportCanBeRerun(t *testing.T) {
 				t.Fatalf("%s barbarian name = %q, want %q", language, got, want)
 			}
 		}
-		for _, dataset := range []string{"5e/en", "5.5e/en", "5.5e/it"} {
+		for _, dataset := range []string{"5e/en", "5e/it", "5.5e/en", "5.5e/it"} {
 			edition, language, _ := strings.Cut(dataset, "/")
 			paths, err := fs.Glob(source, dataset+"/*.json")
 			if err != nil || len(paths) == 0 {
@@ -141,6 +141,7 @@ func TestImportCanBeRerun(t *testing.T) {
 				}
 				var records []struct {
 					Slug string `json:"index"`
+					Name string `json:"name"`
 				}
 				if err := json.Unmarshal(content, &records); err != nil {
 					t.Fatal(err)
@@ -163,6 +164,15 @@ func TestImportCanBeRerun(t *testing.T) {
 				data, err := bson.MarshalExtJSON(raw.Lookup("data").Document(), false, false)
 				if err != nil {
 					t.Fatal(err)
+				}
+				if edition == "5e" && language == "it" {
+					const revision = "2ef143b8abeae9558d30b405ea48e2ee9b5d700dd11cd955e6117e61cbddd3f7"
+					if got := raw.Lookup("metadata", "sourceRevision").StringValue(); got != revision {
+						t.Fatalf("%s source revision = %q, want %q", filename, got, revision)
+					}
+					if records[0].Name != "" && raw.Lookup("data", "name").StringValue() != records[0].Name {
+						t.Fatalf("%s did not import the Italian name %q", filename, records[0].Name)
+					}
 				}
 				if bytes.Contains(data, []byte(`"url":`)) {
 					t.Fatalf("%s still contains a URL field", filename)

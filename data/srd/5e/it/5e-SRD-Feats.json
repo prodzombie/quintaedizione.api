@@ -1,0 +1,22 @@
+[
+  {
+    "index": "grappler",
+    "name": "Lottatore",
+    "prerequisites": [
+      {
+        "ability_score": {
+          "index": "str",
+          "name": "FOR",
+          "url": "/api/2014/ability-scores/str"
+        },
+        "minimum_score": 13
+      }
+    ],
+    "desc": [
+      "Hai sviluppato le abilità necessarie per farti valere nella lotta corpo a corpo. Ottieni i seguenti benefici:",
+      "- Hai vantaggio ai tiri per colpire contro una creatura con cui stai lottando.",
+      "- Puoi usare la tua azione per tentare di immobilizzare una creatura che hai afferrato. Per farlo, effettua un'altra prova di lotta. Se riesci, tu e la creatura siete entrambi trattenuti fino alla fine della lotta."
+    ],
+    "url": "/api/2014/feats/grappler"
+  }
+]

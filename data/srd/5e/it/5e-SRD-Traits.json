@@ -1,0 +1,1735 @@
+[
+  {
+    "index": "darkvision",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      },
+      {
+        "index": "elf",
+        "name": "Elfo",
+        "url": "/api/2014/races/elf"
+      },
+      {
+        "index": "gnome",
+        "name": "Gnomo",
+        "url": "/api/2014/races/gnome"
+      },
+      {
+        "index": "half-elf",
+        "name": "Mezzelfo",
+        "url": "/api/2014/races/half-elf"
+      },
+      {
+        "index": "half-orc",
+        "name": "Mezzorco",
+        "url": "/api/2014/races/half-orc"
+      },
+      {
+        "index": "tiefling",
+        "name": "Tiefling",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Scurovisione",
+    "desc": [
+      "Benefici di una vista superiore nell’oscurità e nelle condizioni di luce fioca. In condizioni di luce fioca, puoi vedere entro 18 metri da te come se ti trovassi in condizioni di luce intensa e nell’oscurità come se ti trovassi in presenza di luce fioca. Nell’oscurità non sei in grado di discernere i colori, ma solo le tonalità di grigio."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/darkvision"
+  },
+  {
+    "index": "dwarven-resilience",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Resilienza nanica",
+    "desc": [
+      "Disponi di vantaggio ai tiri salvezza contro il veleno e di resistenza ai danni da veleno."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/dwarven-resilience"
+  },
+  {
+    "index": "dwarven-combat-training",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Addestramento da combattimento nanico",
+    "desc": [
+      "Hai competenza nelle asce, nelle asce da battaglia, nei martelli leggeri e nei martelli da guerra."
+    ],
+    "proficiencies": [
+      {
+        "index": "battleaxes",
+        "name": "Asce da battaglia",
+        "url": "/api/2014/proficiencies/battleaxes"
+      },
+      {
+        "index": "handaxes",
+        "name": "Asce",
+        "url": "/api/2014/proficiencies/handaxes"
+      },
+      {
+        "index": "light-hammers",
+        "name": "Martelli leggeri",
+        "url": "/api/2014/proficiencies/light-hammers"
+      },
+      {
+        "index": "warhammers",
+        "name": "Martelli da guerra",
+        "url": "/api/2014/proficiencies/warhammers"
+      }
+    ],
+    "url": "/api/2014/traits/dwarven-combat-training"
+  },
+  {
+    "index": "tool-proficiency",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Competenza negli strumenti",
+    "desc": [
+      "Ottieni competenza in un gruppo di strumenti da artigiano a tua scelta: strumenti da fabbro, scorte da birraio o strumenti da costruttore."
+    ],
+    "proficiencies": [],
+    "proficiency_choices": {
+      "choose": 1,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "smiths-tools",
+              "name": "Strumenti da fabbro",
+              "url": "/api/2014/proficiencies/smiths-tools"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "brewers-supplies",
+              "name": "Scorte da birraio",
+              "url": "/api/2014/proficiencies/brewers-supplies"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "masons-tools",
+              "name": "Strumenti da muratore",
+              "url": "/api/2014/proficiencies/masons-tools"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/tool-proficiency"
+  },
+  {
+    "index": "stonecunning",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Esperto minatore",
+    "desc": [
+      "Ogni volta che effettui una prova di Intelligenza (Storia) relativa all’origine di una struttura in pietra, sei considerato competente nell’abilità Storia e aggiungi il doppio del tuo bonus di competenza alla prova anziché il tuo normale bonus di competenza."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/stonecunning"
+  },
+  {
+    "index": "dwarven-toughness",
+    "races": [],
+    "subraces": [
+      {
+        "index": "hill-dwarf",
+        "name": "Nano delle colline",
+        "url": "/api/2014/subraces/hill-dwarf"
+      }
+    ],
+    "name": "Robustezza nanica",
+    "desc": [
+      "Il tuo massimo dei punti ferita aumenta di 1 e aumenta di 1 ogni volta che acquisisci un livello."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/dwarven-toughness"
+  },
+  {
+    "index": "keen-senses",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Elfo",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Sensi acuti",
+    "desc": [
+      "Hai competenza nell’abilità Percezione."
+    ],
+    "proficiencies": [
+      {
+        "index": "skill-perception",
+        "name": "Abilità: Percezione",
+        "url": "/api/2014/proficiencies/skill-perception"
+      }
+    ],
+    "url": "/api/2014/traits/keen-senses"
+  },
+  {
+    "index": "fey-ancestry",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Elfo",
+        "url": "/api/2014/races/elf"
+      },
+      {
+        "index": "half-elf",
+        "name": "Mezzelfo",
+        "url": "/api/2014/races/half-elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Retaggio fatato",
+    "desc": [
+      "Disponi di vantaggio ai tiri salvezza per non essere affascinato e non puoi essere addormentato tramite la magia."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/fey-ancestry"
+  },
+  {
+    "index": "trance",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Elfo",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Trance",
+    "desc": [
+      "Gli elfi non hanno bisogno di dormire. Anziché dormire, meditano profondamente per 4 ore al giorno, rimanendo semicoscienti. (Il termine in Comune per tale meditazione è “trance”.) Durante la meditazione possono sognare in un certo senso; questi sogni sono in realtà esercizi mentali che anni di pratica hanno reso automatici. Dopo aver riposato in questo modo, ottieni gli stessi benefici che un umano ottiene da 8 ore di sonno."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/trance"
+  },
+  {
+    "index": "elf-weapon-training",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Addestramento nelle armi elfiche",
+    "desc": [
+      "Hai competenza nelle spade lunghe, nelle spade corte, negli archi corti e negli archi lunghi."
+    ],
+    "proficiencies": [
+      {
+        "index": "longswords",
+        "name": "Spade lunghe",
+        "url": "/api/2014/proficiencies/longswords"
+      },
+      {
+        "index": "shortswords",
+        "name": "Spade corte",
+        "url": "/api/2014/proficiencies/shortswords"
+      },
+      {
+        "index": "shortbows",
+        "name": "Archi corti",
+        "url": "/api/2014/proficiencies/shortbows"
+      },
+      {
+        "index": "longbows",
+        "name": "Archi lunghi",
+        "url": "/api/2014/proficiencies/longbows"
+      }
+    ],
+    "url": "/api/2014/traits/elf-weapon-training"
+  },
+  {
+    "index": "high-elf-cantrip",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Trucchetto",
+    "desc": [
+      "Conosci un trucchetto a tua scelta dalla lista degli incantesimi da mago. La caratteristica da incantatore per questo trucchetto è Intelligenza."
+    ],
+    "proficiencies": [],
+    "trait_specific": {
+      "spell_options": {
+        "choose": 1,
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "light",
+                "name": "Luce",
+                "url": "/api/2014/spells/light"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "mage-hand",
+                "name": "Mano magica",
+                "url": "/api/2014/spells/mage-hand"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "mending",
+                "name": "Riparare",
+                "url": "/api/2014/spells/mending"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "message",
+                "name": "Messaggio",
+                "url": "/api/2014/spells/message"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "minor-illusion",
+                "name": "Illusione minore",
+                "url": "/api/2014/spells/minor-illusion"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "acid-splash",
+                "name": "Fiotto acido",
+                "url": "/api/2014/spells/acid-splash"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "prestidigitation",
+                "name": "Prestidigitazione",
+                "url": "/api/2014/spells/prestidigitation"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "ray-of-frost",
+                "name": "Raggio di gelo",
+                "url": "/api/2014/spells/ray-of-frost"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "shocking-grasp",
+                "name": "Stretta folgorante",
+                "url": "/api/2014/spells/shocking-grasp"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "true-strike",
+                "name": "Colpo accurato",
+                "url": "/api/2014/spells/true-strike"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "chill-touch",
+                "name": "Tocco gelido",
+                "url": "/api/2014/spells/chill-touch"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "dancing-lights",
+                "name": "Luci danzanti",
+                "url": "/api/2014/spells/dancing-lights"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "fire-bolt",
+                "name": "Dardo di fuoco",
+                "url": "/api/2014/spells/fire-bolt"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "poison-spray",
+                "name": "Spruzzo velenoso",
+                "url": "/api/2014/spells/poison-spray"
+              }
+            }
+          ]
+        },
+        "type": "spell"
+      }
+    },
+    "url": "/api/2014/traits/high-elf-cantrip"
+  },
+  {
+    "index": "extra-language",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Linguaggio extra",
+    "desc": [
+      "Sai parlare, leggere e scrivere in un linguaggio extra a tua scelta."
+    ],
+    "proficiencies": [],
+    "language_options": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "dwarvish",
+              "name": "Nanico",
+              "url": "/api/2014/languages/dwarvish"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "giant",
+              "name": "Gigante",
+              "url": "/api/2014/languages/giant"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "gnomish",
+              "name": "Gnomesco",
+              "url": "/api/2014/languages/gnomish"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "goblin",
+              "name": "Goblin",
+              "url": "/api/2014/languages/goblin"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "halfling",
+              "name": "Halfling",
+              "url": "/api/2014/languages/halfling"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "orc",
+              "name": "Orchesco",
+              "url": "/api/2014/languages/orc"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "abyssal",
+              "name": "Abissale",
+              "url": "/api/2014/languages/abyssal"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "celestial",
+              "name": "Celestiale",
+              "url": "/api/2014/languages/celestial"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "draconic",
+              "name": "Draconico",
+              "url": "/api/2014/languages/draconic"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "deep-speech",
+              "name": "Gergo delle profondità",
+              "url": "/api/2014/languages/deep-speech"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "infernal",
+              "name": "Infernale",
+              "url": "/api/2014/languages/infernal"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "primordial",
+              "name": "Primordiale",
+              "url": "/api/2014/languages/primordial"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "sylvan",
+              "name": "Silvano",
+              "url": "/api/2014/languages/sylvan"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "undercommon",
+              "name": "Sottocomune",
+              "url": "/api/2014/languages/undercommon"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/extra-language"
+  },
+  {
+    "index": "lucky",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Halfling",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Fortunato",
+    "desc": [
+      "Quando ottieni 1 con un d20 a un tiro per colpire, a una prova di caratteristica o a un tiro salvezza, puoi ripetere il tiro del dado e devi usare il nuovo risultato."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/lucky"
+  },
+  {
+    "index": "brave",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Halfling",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Coraggioso",
+    "desc": [
+      "Disponi di vantaggio ai tiri salvezza per non essere spaventato."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/brave"
+  },
+  {
+    "index": "halfling-nimbleness",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Halfling",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Agilità halfling",
+    "desc": [
+      "Puoi muoverti attraverso gli spazi di qualsiasi creatura di taglia più grande della tua."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/halfling-nimbleness"
+  },
+  {
+    "index": "naturally-stealthy",
+    "races": [],
+    "subraces": [
+      {
+        "index": "lightfoot-halfling",
+        "name": "Halfling piedelesto",
+        "url": "/api/2014/subraces/lightfoot-halfling"
+      }
+    ],
+    "name": "Furtività innata",
+    "desc": [
+      "Puoi tentare di nasconderti anche se sei oscurato solo da una singola creatura, purché questa sia più grande di te di almeno una taglia."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/naturally-stealthy"
+  },
+  {
+    "index": "draconic-ancestry",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "proficiencies": [],
+    "trait_specific": {
+      "subtrait_options": {
+        "choose": 1,
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-black",
+                "name": "Discendenza draconica (Nero)",
+                "url": "/api/2014/traits/draconic-ancestry-black"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-blue",
+                "name": "Discendenza draconica (Blu)",
+                "url": "/api/2014/traits/draconic-ancestry-blue"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-brass",
+                "name": "Discendenza draconica (Ottone)",
+                "url": "/api/2014/traits/draconic-ancestry-brass"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-bronze",
+                "name": "Discendenza draconica (Bronzo)",
+                "url": "/api/2014/traits/draconic-ancestry-bronze"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-copper",
+                "name": "Discendenza draconica (Rame)",
+                "url": "/api/2014/traits/draconic-ancestry-copper"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-gold",
+                "name": "Discendenza draconica (Oro)",
+                "url": "/api/2014/traits/draconic-ancestry-gold"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-green",
+                "name": "Discendenza draconica (Verde)",
+                "url": "/api/2014/traits/draconic-ancestry-green"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-red",
+                "name": "Discendenza draconica (Rosso)",
+                "url": "/api/2014/traits/draconic-ancestry-red"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-silver",
+                "name": "Discendenza draconica (Argento)",
+                "url": "/api/2014/traits/draconic-ancestry-silver"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-white",
+                "name": "Discendenza draconica (Bianco)",
+                "url": "/api/2014/traits/draconic-ancestry-white"
+              }
+            }
+          ]
+        },
+        "type": "trait"
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry"
+  },
+  {
+    "index": "draconic-ancestry-black",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Nero)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "acid",
+        "name": "Acido",
+        "url": "/api/2014/damage-types/acid"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "acid",
+              "name": "Acido",
+              "url": "/api/2014/damage-types/acid"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-black"
+  },
+  {
+    "index": "draconic-ancestry-blue",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Blu)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "lightning",
+        "name": "Fulmine",
+        "url": "/api/2014/damage-types/lightning"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "lightning",
+              "name": "Fulmine",
+              "url": "/api/2014/damage-types/lightning"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-blue"
+  },
+  {
+    "index": "draconic-ancestry-brass",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Ottone)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Fuoco",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Fuoco",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-brass"
+  },
+  {
+    "index": "draconic-ancestry-bronze",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Bronzo)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "lightning",
+        "name": "Fulmine",
+        "url": "/api/2014/damage-types/lightning"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "lightning",
+              "name": "Fulmine",
+              "url": "/api/2014/damage-types/lightning"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-bronze"
+  },
+  {
+    "index": "draconic-ancestry-copper",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Rame)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "acid",
+        "name": "Acido",
+        "url": "/api/2014/damage-types/acid"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "acid",
+              "name": "Acido",
+              "url": "/api/2014/damage-types/acid"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-copper"
+  },
+  {
+    "index": "draconic-ancestry-gold",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Oro)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Fuoco",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Fuoco",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-gold"
+  },
+  {
+    "index": "draconic-ancestry-green",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Verde)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "poison",
+        "name": "Veleno",
+        "url": "/api/2014/damage-types/poison"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "COS",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "poison",
+              "name": "Veleno",
+              "url": "/api/2014/damage-types/poison"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-green"
+  },
+  {
+    "index": "draconic-ancestry-red",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Rosso)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Fuoco",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "DES",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Fuoco",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-red"
+  },
+  {
+    "index": "draconic-ancestry-silver",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Argento)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "cold",
+        "name": "Freddo",
+        "url": "/api/2014/damage-types/cold"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "COS",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "cold",
+              "name": "Freddo",
+              "url": "/api/2014/damage-types/cold"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-silver"
+  },
+  {
+    "index": "draconic-ancestry-white",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Discendenza draconica (Bianco)",
+    "desc": [
+      "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Discendenza draconica",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "cold",
+        "name": "Freddo",
+        "url": "/api/2014/damage-types/cold"
+      },
+      "breath_weapon": {
+        "name": "Soffio",
+        "desc": "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione. Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello. Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "COS",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "cold",
+              "name": "Freddo",
+              "url": "/api/2014/damage-types/cold"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-white"
+  },
+  {
+    "index": "breath-weapon",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Soffio",
+    "desc": [
+      "Puoi usare la tua azione per esalare un soffio di energia distruttiva. La tua discendenza draconica determina la dimensione, la forma e il tipo di danno dell’esalazione.",
+      "Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello.",
+      "Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/breath-weapon"
+  },
+  {
+    "index": "damage-resistance",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Dragonide",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Resistenza ai danni",
+    "desc": [
+      "Disponi di resistenza ai danni del tipo associato alla tua discendenza draconica."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/damage-resistance"
+  },
+  {
+    "index": "gnome-cunning",
+    "races": [
+      {
+        "index": "gnome",
+        "name": "Gnomo",
+        "url": "/api/2014/races/gnome"
+      }
+    ],
+    "subraces": [],
+    "name": "Astuzia gnomesca",
+    "desc": [
+      "Disponi di vantaggio a tutti i tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/gnome-cunning"
+  },
+  {
+    "index": "artificers-lore",
+    "races": [],
+    "subraces": [
+      {
+        "index": "rock-gnome",
+        "name": "Gnomo delle rocce",
+        "url": "/api/2014/subraces/rock-gnome"
+      }
+    ],
+    "name": "Conoscenze dell’artefice",
+    "desc": [
+      "Ogni volta che effettui una prova di Intelligenza (Storia) relativa a oggetti magici, alchemici o dispositivi tecnologici, puoi aggiungere il doppio del tuo bonus di competenza anziché qualsiasi bonus di competenza che applichi normalmente."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/artificers-lore"
+  },
+  {
+    "index": "tinker",
+    "races": [],
+    "subraces": [
+      {
+        "index": "rock-gnome",
+        "name": "Gnomo delle rocce",
+        "url": "/api/2014/subraces/rock-gnome"
+      }
+    ],
+    "name": "Inventore",
+    "desc": [
+      "Hai competenza negli strumenti da artigiano (strumenti da inventore). Usandoli, puoi impiegare 1 ora e materiali per un valore di 10 mo per costruire un congegno meccanico Minuscolo (CA 5, 1 punto ferita). Il congegno cessa di funzionare dopo 24 ore (a meno che tu non impieghi 1 ora per ripararlo e mantenerlo in funzione) oppure quando usi la tua azione per smantellarlo; in quel momento puoi recuperare i materiali usati per crearlo. Puoi avere fino a tre congegni attivi contemporaneamente.",
+      "Quando crei un congegno, scegli una delle seguenti opzioni:",
+      "Giocattolo a molla: questo giocattolo meccanico ha la forma di un animale, un mostro o un individuo, come per esempio una rana, un topo, un uccello, un drago o un soldato. Quando viene posizionato per terra, si sposta di 1,5 metri a ogni tuo turno, in una direzione casuale. Emette i tipici suoni della creatura che rappresenta.",
+      "Accendifuoco: questo congegno produce una fiamma in miniatura che puoi usare per accendere una candela, una torcia o un fuoco da campo. Per utilizzarlo è richiesta un’azione.",
+      "Carillon: una volta aperto, emette un’unica melodia a un volume moderato. Smette di suonare quando arriva alla fine della melodia o quando viene richiuso."
+    ],
+    "proficiencies": [
+      {
+        "index": "tinkers-tools",
+        "name": "Strumenti da inventore",
+        "url": "/api/2014/proficiencies/tinkers-tools"
+      }
+    ],
+    "url": "/api/2014/traits/tinker"
+  },
+  {
+    "index": "skill-versatility",
+    "races": [
+      {
+        "index": "half-elf",
+        "name": "Mezzelfo",
+        "url": "/api/2014/races/half-elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Versatilità nelle abilità",
+    "desc": [
+      "Ottieni competenza in due abilità a tua scelta."
+    ],
+    "proficiencies": [],
+    "proficiency_choices": {
+      "choose": 2,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-acrobatics",
+              "name": "Abilità: Acrobazia",
+              "url": "/api/2014/proficiencies/skill-acrobatics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-animal-handling",
+              "name": "Abilità: Addestrare animali",
+              "url": "/api/2014/proficiencies/skill-animal-handling"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-arcana",
+              "name": "Abilità: Arcano",
+              "url": "/api/2014/proficiencies/skill-arcana"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-athletics",
+              "name": "Abilità: Atletica",
+              "url": "/api/2014/proficiencies/skill-athletics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-deception",
+              "name": "Abilità: Inganno",
+              "url": "/api/2014/proficiencies/skill-deception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-history",
+              "name": "Abilità: Storia",
+              "url": "/api/2014/proficiencies/skill-history"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-insight",
+              "name": "Abilità: Intuizione",
+              "url": "/api/2014/proficiencies/skill-insight"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-intimidation",
+              "name": "Abilità: Intimidire",
+              "url": "/api/2014/proficiencies/skill-intimidation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-investigation",
+              "name": "Abilità: Indagare",
+              "url": "/api/2014/proficiencies/skill-investigation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-medicine",
+              "name": "Abilità: Medicina",
+              "url": "/api/2014/proficiencies/skill-medicine"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-nature",
+              "name": "Abilità: Natura",
+              "url": "/api/2014/proficiencies/skill-nature"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-perception",
+              "name": "Abilità: Percezione",
+              "url": "/api/2014/proficiencies/skill-perception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-performance",
+              "name": "Abilità: Intrattenere",
+              "url": "/api/2014/proficiencies/skill-performance"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-persuasion",
+              "name": "Abilità: Persuasione",
+              "url": "/api/2014/proficiencies/skill-persuasion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-religion",
+              "name": "Abilità: Religione",
+              "url": "/api/2014/proficiencies/skill-religion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-sleight-of-hand",
+              "name": "Abilità: Rapidità di mano",
+              "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-stealth",
+              "name": "Abilità: Furtività",
+              "url": "/api/2014/proficiencies/skill-stealth"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-survival",
+              "name": "Abilità: Sopravvivenza",
+              "url": "/api/2014/proficiencies/skill-survival"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/skill-versatility"
+  },
+  {
+    "index": "menacing",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Mezzorco",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Minaccioso",
+    "desc": [
+      "Ottieni competenza nell’abilità Intimidire."
+    ],
+    "proficiencies": [
+      {
+        "index": "skill-intimidation",
+        "name": "Abilità: Intimidire",
+        "url": "/api/2014/proficiencies/skill-intimidation"
+      }
+    ],
+    "url": "/api/2014/traits/menacing"
+  },
+  {
+    "index": "relentless-endurance",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Mezzorco",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Resistenza implacabile",
+    "desc": [
+      "Quando scendi a 0 punti ferita ma non vieni ucciso sul colpo, puoi decidere di rimanere a 1 punto ferita. Non puoi più utilizzare questa capacità finché non completi un riposo lungo."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/relentless-endurance"
+  },
+  {
+    "index": "savage-attacks",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Mezzorco",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Attacchi selvaggi",
+    "desc": [
+      "Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare un dado dell’arma aggiuntivo e aggiungerlo ai danni extra del colpo critico."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/savage-attacks"
+  },
+  {
+    "index": "hellish-resistance",
+    "races": [
+      {
+        "index": "tiefling",
+        "name": "Tiefling",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Resistenza infernale",
+    "desc": [
+      "Hai resistenza ai danni da fuoco."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/hellish-resistance"
+  },
+  {
+    "index": "infernal-legacy",
+    "races": [
+      {
+        "index": "tiefling",
+        "name": "Tiefling",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Eredità infernale",
+    "desc": [
+      "Conosci il trucchetto taumaturgia. Quando raggiungi il 3° livello, puoi lanciare l’incantesimo intimorire infernale come incantesimo di 2° livello una volta con questo tratto e recuperare la capacità di farlo quando completi un riposo lungo. Quando raggiungi il 5° livello, puoi lanciare l’incantesimo oscurità una volta con questo tratto e recuperare la capacità di farlo quando completi un riposo lungo. La caratteristica da incantatore per questi incantesimi è Carisma."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/infernal-legacy"
+  }
+]
