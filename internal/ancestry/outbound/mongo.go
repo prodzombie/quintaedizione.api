@@ -3,6 +3,7 @@ package outbound
 import (
 	"context"
 	"errors"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -29,7 +30,7 @@ func NewMongoRepository(db *mongo.Database, edition string) *MongoRepository {
 }
 
 func (r *MongoRepository) Find(ctx context.Context, slug string) (*ancestry.Parent, error) {
-	filter := bson.M{"edition": r.edition, "language": "en", "slug": slug}
+	filter := bson.M{"edition": r.edition, "language": cataloglanguage.FromContext(ctx), "slug": slug}
 	var document struct {
 		Data ancestry.Parent `bson:"data"`
 	}
@@ -43,7 +44,7 @@ func (r *MongoRepository) Find(ctx context.Context, slug string) (*ancestry.Pare
 }
 
 func (r *MongoRepository) FindChildren(ctx context.Context, slugs []string) (map[string]ancestry.Child, error) {
-	filter := bson.M{"edition": r.edition, "language": "en", "slug": bson.M{"$in": slugs}}
+	filter := bson.M{"edition": r.edition, "language": cataloglanguage.FromContext(ctx), "slug": bson.M{"$in": slugs}}
 	cursor, err := r.children.Find(ctx, filter)
 	if err != nil {
 		return nil, err

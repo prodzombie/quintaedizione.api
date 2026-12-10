@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -24,7 +25,7 @@ func NewMongoRepository(db *mongo.Database, edition string) *MongoRepository {
 }
 
 func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*spells.Spell, error) {
-	key := platformmongo.DocumentKey{Edition: r.edition, Language: "en", Slug: slug}
+	key := platformmongo.DocumentKey{Edition: r.edition, Language: cataloglanguage.FromContext(ctx), Slug: slug}
 	var record platformmongo.Envelope[bson.M]
 	err := r.collection.FindOne(ctx, key).Decode(&record)
 	if errors.Is(err, mongo.ErrNoDocuments) {

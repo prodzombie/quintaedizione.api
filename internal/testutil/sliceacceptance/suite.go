@@ -47,6 +47,16 @@ func Run(t *testing.T, router Router) {
 // RunFile replays a slice's frozen fixture through the supplied HTTP router.
 func RunFile(t *testing.T, client *mongo.Client, path string, router Router) {
 	t.Helper()
+	RunFileInLanguage(t, client, path, router, "en")
+}
+
+// RunFileInLanguage serves the fixture in the selected language with a decoy in the other.
+func RunFileInLanguage(t *testing.T, client *mongo.Client, path string, router Router, language string) {
+	otherLanguage := "en"
+	if language == "en" {
+		otherLanguage = "it"
+	}
+	t.Helper()
 	content, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
@@ -67,31 +77,36 @@ func RunFile(t *testing.T, client *mongo.Client, path string, router Router) {
 			})
 			for _, r := range c.Seed {
 				if r.Edition != "" {
-					put(t, db, r.Edition, "en", r, false)
+					put(t, db, r.Edition, language, r, false)
 					continue
 				}
 				other := "5e"
 				if c.Edition == other {
 					other = "5.5e"
 				}
-				put(t, db, other, "en", r, true)
-				put(t, db, c.Edition, "it", r, true)
-				put(t, db, c.Edition, "en", r, false)
+				put(t, db, other, language, r, true)
+				put(t, db, c.Edition, otherLanguage, r, true)
+				put(t, db, c.Edition, language, r, false)
 			}
 			handler := router(db, c.Edition)
+			request := func() *http.Request {
+				req := httptest.NewRequest(http.MethodGet, c.Path, nil)
+				req.Header.Set("Accept-Language", language)
+				return req
+			}
 			if len(c.Replace) > 0 {
 				// Warm the reader before changing a child document.
 				first := httptest.NewRecorder()
-				handler.ServeHTTP(first, httptest.NewRequest(http.MethodGet, c.Path, nil))
+				handler.ServeHTTP(first, request())
 				if first.Code != http.StatusOK {
 					t.Fatalf("initial GET %s returned %d", c.Path, first.Code)
 				}
 			}
 			for _, r := range c.Replace {
-				put(t, db, c.Edition, "en", r, false)
+				put(t, db, c.Edition, language, r, false)
 			}
 			res := httptest.NewRecorder()
-			handler.ServeHTTP(res, httptest.NewRequest(http.MethodGet, c.Path, nil))
+			handler.ServeHTTP(res, request())
 			if res.Code != c.Status {
 				t.Fatalf("GET %s: got %d, want %d", c.Path, res.Code, c.Status)
 			}

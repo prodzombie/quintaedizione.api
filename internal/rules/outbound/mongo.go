@@ -3,6 +3,7 @@ package outbound
 import (
 	"context"
 	"errors"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
@@ -29,7 +30,7 @@ type document struct {
 }
 
 func (r *MongoRepository) GetBySlug(ctx context.Context, slug string) (*rules.Rule, error) {
-	key := platformmongo.DocumentKey{Edition: r.edition, Language: "en", Slug: slug}
+	key := platformmongo.DocumentKey{Edition: r.edition, Language: cataloglanguage.FromContext(ctx), Slug: slug}
 	var record platformmongo.Envelope[document]
 	err := r.collection.FindOne(ctx, key).Decode(&record)
 	if errors.Is(err, mongo.ErrNoDocuments) {
