@@ -2,6 +2,7 @@ package mongo
 
 import (
 	"context"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"regexp"
 	"slices"
 
@@ -25,7 +26,7 @@ func ListSummaries(ctx context.Context, collection *mongo.Collection, edition st
 	if !IncludesSource(edition, filter.Sources) {
 		return []Summary{}, false, nil
 	}
-	query := ListQuery(edition, filter.ListFilter)
+	query := ListQuery(ctx, edition, filter.ListFilter)
 	if len(predicate) > 0 {
 		// Isolate domain alternatives from the cursor's top-level $or.
 		query = append(query, bson.E{Key: "$and", Value: bson.A{predicate}})
@@ -41,8 +42,8 @@ func IncludesSource(edition string, sources []string) bool {
 	return len(sources) == 0 || slices.Contains(sources, source)
 }
 
-func ListQuery(edition string, filter shared.ListFilter) bson.D {
-	query := bson.D{{Key: "edition", Value: edition}, {Key: "language", Value: "en"}}
+func ListQuery(ctx context.Context, edition string, filter shared.ListFilter) bson.D {
+	query := bson.D{{Key: "edition", Value: edition}, {Key: "language", Value: cataloglanguage.FromContext(ctx)}}
 	if filter.Name != nil {
 		query = append(query, bson.E{Key: "data.name", Value: bson.Regex{Pattern: regexp.QuoteMeta(*filter.Name), Options: "i"}})
 	}

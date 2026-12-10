@@ -3,6 +3,7 @@ package outbound
 import (
 	"context"
 	"errors"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -28,7 +29,7 @@ func (r *MongoRepository) FindSkill(ctx context.Context, slug string) (*abilitie
 }
 
 func (r *MongoRepository) find(ctx context.Context, collection, slug string) (*abilities.Detail, error) {
-	filter := bson.M{"edition": r.edition, "language": "en", "slug": slug}
+	filter := bson.M{"edition": r.edition, "language": cataloglanguage.FromContext(ctx), "slug": slug}
 	var document struct {
 		Data struct {
 			Detail            abilities.Detail `bson:",inline"`

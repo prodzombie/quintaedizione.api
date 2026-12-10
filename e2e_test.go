@@ -124,12 +124,17 @@ func (a *testAPI) clearCollections(t *testing.T) {
 
 func (a *testAPI) insertDocument(t *testing.T, collection, slug string, data bson.M) {
 	t.Helper()
+	a.insertLocalizedDocument(t, collection, slug, "en", data)
+}
+
+func (a *testAPI) insertLocalizedDocument(t *testing.T, collection, slug, lang string, data bson.M) {
+	t.Helper()
 	id, err := uuid.NewV7()
 	if err != nil {
 		t.Fatal(err)
 	}
 	_, err = a.db.Collection(collection).InsertOne(t.Context(), platformmongo.Envelope[bson.M]{
-		ID: id.String(), DocumentKey: platformmongo.DocumentKey{Edition: testEdition, Language: "en", Slug: slug},
+		ID: id.String(), DocumentKey: platformmongo.DocumentKey{Edition: testEdition, Language: lang, Slug: slug},
 		Data: data,
 	})
 	if err != nil {

@@ -35,10 +35,13 @@ func TestPublishedDetails(t *testing.T) {
 	} {
 		t.Run(pkg, func(t *testing.T) {
 			path := filepath.Join("..", pkg, "testdata", "detail.json")
-			sliceacceptance.RunFile(t, client, path, func(db *mongo.Database, edition string) http.Handler {
+			router := func(db *mongo.Database, edition string) http.Handler {
 				cfg := &config.Config{Database: config.DatabaseConfig{Name: db.Name(), Edition: edition}}
 				return newApp(db.Client(), cfg, slog.Default()).Router()
-			})
+			}
+			for _, lang := range []string{"en", "it"} {
+				t.Run(lang, func(t *testing.T) { sliceacceptance.RunFileInLanguage(t, client, path, router, lang) })
+			}
 		})
 	}
 }

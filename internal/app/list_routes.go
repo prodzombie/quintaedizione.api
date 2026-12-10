@@ -34,7 +34,7 @@ func listSummaries(collection *mongo.Collection, edition string, parse platformm
 		page := platformhttp.Page[platformmongo.Summary]{Items: items}
 		if more {
 			last := items[len(items)-1]
-			page.NextCursor = (platformhttp.Cursor{Name: last.Name, ID: last.Slug}).Encode()
+			page.NextCursor = (platformhttp.Cursor{Name: last.Name, ID: last.Slug}).EncodeForRequest(r.Context())
 		}
 		shared.WriteJSON(w, http.StatusOK, page)
 	}

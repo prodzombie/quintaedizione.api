@@ -2,6 +2,7 @@ package classes
 
 import (
 	"context"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"io"
 	"log/slog"
 
@@ -34,7 +35,7 @@ func (s *Service) ListClasses(ctx context.Context, filter ClassesListFilter) ([]
 }
 
 func (s *Service) GetClass(ctx context.Context, id string) (*Class, error) {
-	return s.getClass(ctx, id, "en")
+	return s.getClass(ctx, id, cataloglanguage.FromContext(ctx))
 }
 
 func (s *Service) getClass(ctx context.Context, id, language string) (*Class, error) {
@@ -50,7 +51,7 @@ func (s *Service) getClass(ctx context.Context, id, language string) (*Class, er
 }
 
 func (s *Service) verifyClassExists(ctx context.Context, classID string) error {
-	class, err := s.repo.GetByID(ctx, classID, "en")
+	class, err := s.repo.GetByID(ctx, classID, cataloglanguage.FromContext(ctx))
 	if err != nil {
 		s.logger.Error("failed to verify class existence", "id", classID, "error", err)
 		return shared.NewInternalError(err)

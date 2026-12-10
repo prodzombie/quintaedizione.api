@@ -3,6 +3,7 @@ package grpc
 import (
 	"context"
 	"crypto/subtle"
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	"strings"
 
 	"google.golang.org/grpc"
@@ -29,7 +30,8 @@ func NewServer(apiKey string) *Server {
 					return nil, status.Error(codes.Unauthenticated, "missing or invalid API key")
 				}
 			}
-			return handler(ctx, req)
+			lang := cataloglanguage.Match(metadata.ValueFromIncomingContext(ctx, "accept-language"))
+			return handler(cataloglanguage.WithLanguage(ctx, lang), req)
 		},
 	))
 	healthServer := health.NewServer()

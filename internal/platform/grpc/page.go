@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/url"
 
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	"github.com/prodzombie/quintaedizione.api/internal/shared"
 )
@@ -28,7 +29,12 @@ func NewPageReader(resource, edition string, fetch func(context.Context, shared.
 			return nil, "", err
 		}
 		filter := shared.CursorListFilter{ListFilter: shared.ListFilter{Limit: limit, Sort: shared.SortAsc}}
-		scope := sha256.Sum256([]byte("v1:name,slug:asc\x00" + resource + "\x00" + edition + "\x00" + args.Encode()))
+		scopeKey := "v1:name,slug:asc\x00" + resource + "\x00" + edition + "\x00" + args.Encode()
+		// Preserve continuation tokens issued before additional languages were supported.
+		if lang := cataloglanguage.FromContext(ctx); lang != "en" {
+			scopeKey += "\x00" + lang
+		}
+		scope := sha256.Sum256([]byte(scopeKey))
 		query := base64.RawURLEncoding.EncodeToString(scope[:])
 		if token != "" {
 			var cursor pageCursor
