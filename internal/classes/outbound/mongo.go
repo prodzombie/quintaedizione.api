@@ -61,8 +61,8 @@ func decodeSubclass(record platformmongo.Envelope[mongoSubclassData]) classes.Su
 	}
 }
 
-func (r *MongoRepository) GetByID(ctx context.Context, id string) (*classes.Class, error) {
-	filter := platformmongo.DocumentKey{Edition: r.edition, Language: "en", Slug: id}
+func (r *MongoRepository) GetByID(ctx context.Context, id, language string) (*classes.Class, error) {
+	filter := platformmongo.DocumentKey{Edition: r.edition, Language: language, Slug: id}
 	var record platformmongo.Envelope[mongoClassData]
 	err := r.classes.FindOne(ctx, filter).Decode(&record)
 	if errors.Is(err, mongo.ErrNoDocuments) {

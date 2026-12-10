@@ -1,0 +1,114 @@
+[
+  {
+    "index": "assassins-blood",
+    "name": "Sangue dell'assassino",
+    "url": "/api/2024/poisons/assassins-blood",
+    "cost": 150,
+    "type": "ingested",
+    "description": "Una creatura vittima del veleno sangue dell'assassino deve effettuare un tiro salvezza su Costituzione con CD 10. In caso di fallimento, la creatura subisce 6 (1d12) danni da veleno ed è avvelenata per 24 ore. In caso di successo, subisce soltanto la metà di quei danni."
+  },
+  {
+    "index": "burnt-othur-fumes",
+    "name": "Fumi di othur bruciato",
+    "url": "/api/2024/poisons/burnt-othur-fumes",
+    "cost": 500,
+    "type": "inhaled",
+    "description": "Una creatura vittima del veleno fumi di othur bruciato deve superare un tiro salvezza su Costituzione con CD 13, altrimenti subisce 10 (3d6) danni da veleno e deve ripetere il tiro salvezza all'inizio di ogni suo turno. A ogni successivo tiro salvezza fallito, subisce 3 (1d6) danni da veleno. Dopo tre tiri salvezza superati, gli effetti del veleno terminano."
+  },
+  {
+    "index": "crawler-mucus",
+    "name": "Muco di vermeiena",
+    "url": "/api/2024/poisons/crawler-mucus",
+    "cost": 200,
+    "type": "contact",
+    "description": "Una creatura colpita dal veleno muco di vermeiena deve superare un tiro salvezza su Costituzione con CD 13, altrimenti sarà avvelenata per 1 minuto e paralizzata finché la condizione permane. La creatura ripete il tiro salvezza alla fine di ogni suo turno e, se lo supera, l'effetto svanisce."
+  },
+  {
+    "index": "essence-of-ether",
+    "name": "Essenza di etere",
+    "url": "/api/2024/poisons/essence-of-ether",
+    "cost": 300,
+    "type": "inhaled",
+    "description": "Una creatura colpita dal veleno essenza di etere deve superare un tiro salvezza su Costituzione con CD 15, altrimenti sarà avvelenata per 8 ore e priva di sensi finché la condizione permane. La creatura si risveglia se subisce danni o se un'altra creatura usa un'azione per svegliarla scuotendola."
+  },
+  {
+    "index": "malice",
+    "name": "Malizia",
+    "url": "/api/2024/poisons/malice",
+    "cost": 250,
+    "type": "inhaled",
+    "description": "Una creatura colpita dal veleno malizia deve superare un tiro salvezza su Costituzione con CD 15, altrimenti sarà avvelenata per 1 ora e accecata finché la condizione permane."
+  },
+  {
+    "index": "midnight-tears",
+    "name": "Lacrime di mezzanotte",
+    "url": "/api/2024/poisons/midnight-tears",
+    "cost": 1500,
+    "type": "ingested",
+    "description": "Una creatura che ingerisce il veleno lacrime di mezzanotte non ne subisce gli effetti fino allo scoccare della mezzanotte. Il veleno è neutralizzato da qualsiasi effetto ponga fine alla condizione avvelenato. Se non viene neutralizzato prima dello scoccare della mezzanotte, la creature effettua un tiro salvezza su Costituzione con CD 17, subendo 31 (9d6) danni da veleno in caso di fallimento o la metà in caso di successo."
+  },
+  {
+    "index": "oil-of-taggit",
+    "name": "Olio di taggit",
+    "url": "/api/2024/poisons/oil-of-taggit",
+    "cost": 400,
+    "type": "contact",
+    "description": "Una creatura colpita dal veleno olio di taggit deve superare un tiro salvezza su Costituzione con CD 13, altrimenti sarà avvelenata per 24 ore e priva di sensi finché la condizione permane. La creatura si risveglia se subisce danni."
+  },
+  {
+    "index": "pale-tincture",
+    "name": "Tintura pallida",
+    "url": "/api/2024/poisons/pale-tincture",
+    "cost": 250,
+    "type": "ingested",
+    "description": "Una creatura vittima del veleno tintura pallida deve superare un tiro salvezza su Costituzione con CD 16, altrimenti subirà 3 (1d6) danni da veleno e sarà avvelenata. La creatura avvelenata ripete il tiro salvezza ogni 24 ore, subendo 3 (1d6) danni da veleno se lo fallisce. Finché la creatura rimane avvelenata, i danni inflitti dal veleno non possono essere curati in alcun modo. La creatura non è più avvelenata dopo aver superato sette tiri salvezza contro il veleno."
+  },
+  {
+    "index": "purple-worm-poison",
+    "name": "Veleno di verme purpureo",
+    "url": "/api/2024/poisons/purple-worm-poison",
+    "cost": 2000,
+    "type": "injury",
+    "description": "Una creatura vittima del veleno di verme purpureo effettua un tiro salvezza su Costituzione con CD 21, subendo 35 (10d6) danni da veleno in caso di fallimento, o la metà dei danni in caso di successo."
+  },
+  {
+    "index": "serpent-venom",
+    "name": "Veleno di serpente",
+    "url": "/api/2024/poisons/serpent-venom",
+    "cost": 200,
+    "type": "injury",
+    "description": "Una creatura vittima del veleno di serpente deve effettuare un tiro salvezza su Costituzione con CD 11 e subisce 10 (3d6) danni da veleno in caso di fallimento, o la metà dei danni in caso di successo."
+  },
+  {
+    "index": "spiders-sting",
+    "name": "Morso di ragno",
+    "url": "/api/2024/poisons/spiders-sting",
+    "cost": 200,
+    "type": "injury",
+    "description": "Una creatura colpita dal veleno morso di ragno deve superare un tiro salvezza su Costituzione con CD 13, altrimenti sarà avvelenata per 1 ora. Se fallisce il tiro salvezza con uno scarto di 5 o più, sarà anche priva di sensi finché la condizione permane. La creatura si risveglia se subisce danni o se un'altra creatura usa un'azione per svegliarla scuotendola."
+  },
+  {
+    "index": "torpor",
+    "name": "Torpore",
+    "url": "/api/2024/poisons/torpor",
+    "cost": 600,
+    "type": "ingested",
+    "description": "Una creatura colpita dal veleno torpore deve superare un tiro salvezza su Costituzione con CD 15, altrimenti sarà avvelenata per 4d6 ore e la sua velocità sarà dimezzata finché la condizione permane."
+  },
+  {
+    "index": "truth-serum",
+    "name": "Siero della verità",
+    "url": "/api/2024/poisons/truth-serum",
+    "cost": 150,
+    "type": "ingested",
+    "description": "Una creatura colpita dal veleno siero della verità deve superare un tiro salvezza su Costituzione con CD 11, altrimenti sarà avvelenata per 1 ora e non potrà volontariamente dire menzogne finché la condizione permane."
+  },
+  {
+    "index": "wyvern-poison",
+    "name": "Veleno di viverna",
+    "url": "/api/2024/poisons/wyvern-poison",
+    "cost": 1200,
+    "type": "injury",
+    "description": "Una creatura vittima del veleno di viverna effettua un tiro salvezza su Costituzione con CD 14, subendo 24 (7d6) danni da veleno in caso di fallimento, o la metà dei danni in caso di successo."
+  }
+]

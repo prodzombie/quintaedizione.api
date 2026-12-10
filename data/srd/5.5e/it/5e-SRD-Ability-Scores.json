@@ -1,0 +1,145 @@
+[
+  {
+    "index": "str",
+    "name": "FOR",
+    "full_name": "Forza",
+    "description": "Potenza fisica",
+    "skills": [
+      {
+        "name": "Atletica",
+        "index": "athletics",
+        "url": "/api/2024/skills/athletics"
+      }
+    ],
+    "url": "/api/2024/ability-scores/str"
+  },
+  {
+    "index": "dex",
+    "name": "DES",
+    "full_name": "Destrezza",
+    "description": "Agilità, riflessi ed equilibrio",
+    "skills": [
+      {
+        "name": "Acrobazia",
+        "index": "acrobatics",
+        "url": "/api/2024/skills/acrobatics"
+      },
+      {
+        "name": "Rapidità di mano",
+        "index": "sleight-of-hand",
+        "url": "/api/2024/skills/sleight-of-hand"
+      },
+      {
+        "name": "Furtività",
+        "index": "stealth",
+        "url": "/api/2024/skills/stealth"
+      }
+    ],
+    "url": "/api/2024/ability-scores/dex"
+  },
+  {
+    "index": "con",
+    "name": "COS",
+    "full_name": "Costituzione",
+    "description": "Salute e resistenza fisica",
+    "skills": [],
+    "url": "/api/2024/ability-scores/con"
+  },
+  {
+    "index": "int",
+    "name": "INT",
+    "full_name": "Intelligenza",
+    "description": "Ragionamento e memoria",
+    "skills": [
+      {
+        "name": "Arcano",
+        "index": "arcana",
+        "url": "/api/2024/skills/arcana"
+      },
+      {
+        "name": "Storia",
+        "index": "history",
+        "url": "/api/2024/skills/history"
+      },
+      {
+        "name": "Indagare",
+        "index": "investigation",
+        "url": "/api/2024/skills/investigation"
+      },
+      {
+        "name": "Natura",
+        "index": "nature",
+        "url": "/api/2024/skills/nature"
+      },
+      {
+        "name": "Religione",
+        "index": "religion",
+        "url": "/api/2024/skills/religion"
+      }
+    ],
+    "url": "/api/2024/ability-scores/int"
+  },
+  {
+    "index": "wis",
+    "name": "SAG",
+    "full_name": "Saggezza",
+    "description": "Percezione e fortezza mentale",
+    "skills": [
+      {
+        "name": "Addestrare animali",
+        "index": "animal-handling",
+        "url": "/api/2024/skills/animal-handling"
+      },
+      {
+        "name": "Intuizione",
+        "index": "insight",
+        "url": "/api/2024/skills/insight"
+      },
+      {
+        "name": "Medicina",
+        "index": "medicine",
+        "url": "/api/2024/skills/medicine"
+      },
+      {
+        "name": "Percezione",
+        "index": "perception",
+        "url": "/api/2024/skills/perception"
+      },
+      {
+        "name": "Sopravvivenza",
+        "index": "survival",
+        "url": "/api/2024/skills/survival"
+      }
+    ],
+    "url": "/api/2024/ability-scores/wis"
+  },
+  {
+    "index": "cha",
+    "name": "CAR",
+    "full_name": "Carisma",
+    "description": "Disinvoltura, padronanza di sé e fascino",
+    "skills": [
+      {
+        "name": "Inganno",
+        "index": "deception",
+        "url": "/api/2024/skills/deception"
+      },
+      {
+        "name": "Intimidire",
+        "index": "intimidation",
+        "url": "/api/2024/skills/intimidation"
+      },
+      {
+        "name": "Intrattenere",
+        "index": "performance",
+        "url": "/api/2024/skills/performance"
+      },
+      {
+        "name": "Persuasione",
+        "index": "persuasion",
+        "url": "/api/2024/skills/persuasion"
+      }
+    ],
+    "url": "/api/2024/ability-scores/cha"
+  }
+]

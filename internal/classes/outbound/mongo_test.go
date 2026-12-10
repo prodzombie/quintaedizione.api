@@ -316,7 +316,7 @@ func TestMongoRepositoryGetByIDSelectsEdition(t *testing.T) {
 	}
 
 	repo := NewMongoRepository(db, "5.5e")
-	got, err := repo.GetByID(ctx, slug)
+	got, err := repo.GetByID(ctx, slug, "en")
 	if err != nil {
 		t.Fatal(err)
 	}

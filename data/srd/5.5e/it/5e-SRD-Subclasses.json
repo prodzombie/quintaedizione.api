@@ -1,0 +1,460 @@
+[
+  {
+    "index": "path-of-the-berserker",
+    "url": "/api/2024/subclasses/path-of-the-berserker",
+    "name": "Cammino del berserker",
+    "class": {
+      "index": "barbarian",
+      "url": "/api/2024/classes/barbarian",
+      "name": "Barbaro"
+    },
+    "summary": "Incanala l'ira in furia violenta",
+    "description": "L'ira dei barbari che percorrono il Cammino del berserker è diretta principalmente verso la violenza. È un cammino di furia indiscriminata in cui i barbari si esaltano nel caos della battaglia, lasciando che l'ira si impadronisca di loro e li renda più forti.",
+    "features": [
+      {
+        "name": "Frenesia",
+        "level": 3,
+        "description": "Se il personaggio usa Attacco irruento mentre è in preda all'ira, infligge danni extra al primo bersaglio che colpisce nel suo turno con un attacco basato sulla Forza. Per determinare i danni extra, il personaggio tira un numero di d6 pari al suo bonus Danni dell'ira e li somma. I danni sono dello stesso tipo dell'arma o del colpo senz'armi che il personaggio ha utilizzato per l'attacco."
+      },
+      {
+        "name": "Ira incontenibile",
+        "level": 6,
+        "description": "Il barbaro non può essere affascinato o spaventato mentre è in ira. Se è affascinato o spaventato quando entra in ira, quella condizione ha fine."
+      },
+      {
+        "name": "Ritorsione",
+        "level": 10,
+        "description": "Quando il barbaro subisce danni da una creatura che si trova entro 1,5 metri da sé, può usare la sua reazione per effettuare un attacco in mischia contro quella creatura, utilizzando un'arma o un colpo senz'armi."
+      },
+      {
+        "name": "Presenza intimidatoria",
+        "level": 14,
+        "description": "Come azione bonus, il barbaro può incutere terrore con la sua presenza minacciosa e il suo potere primordiale. Quando lo fa, ogni creatura a scelta del personaggio in un'emanazione del raggio di 9 metri di cui il personaggio è il punto di origine deve effettuare un tiro salvezza su Saggezza (CD pari a 8 + il modificatore di Forza del barbaro + il bonus di competenza). Se lo fallisce, la creatura è spaventata per 1 minuto. Alla fine del turno di ogni creatura spaventata, la creatura ripete il tiro salvezza e, se lo supera, l'effetto svanisce. Dopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo un utilizzo dell'ira (nessuna azione richiesta)."
+      }
+    ]
+  },
+  {
+    "index": "college-of-lore",
+    "url": "/api/2024/subclasses/college-of-lore",
+    "name": "Collegio della Sapienza",
+    "class": {
+      "index": "bard",
+      "url": "/api/2024/classes/bard",
+      "name": "Bardo"
+    },
+    "summary": "Scandaglia le profondità della conoscenza magica",
+    "description": "I bardi del Collegio della Sapienza accumulano incantesimi e segreti da varie fonti, come tomi accademici, riti mistici e racconti della tradizione contadina. I membri del collegio si riuniscono nelle biblioteche e nelle università per condividere la loro sapienza con gli altri. Si incontrano anche in occasione di feste popolari e ricevimenti di stato, dove possono denunciare casi di corruzione, smascherare bugie e farsi beffe dei più pomposi esponenti delle autorità.",
+    "features": [
+      {
+        "name": "Competenze bonus",
+        "level": 3,
+        "description": "Il bardo acquisisce competenza in tre abilità a scelta."
+      },
+      {
+        "name": "Parole taglienti",
+        "level": 3,
+        "description": "Il bardo impara a fare buon uso del suo ingegno per distrarre, confondere e fiaccare la determinazione e la competenza altrui in maniera soprannaturale. Quando una creatura che il bardo è in grado di vedere situata entro 18 metri da sé effettua un tiro per i danni, o supera una prova di caratteristica o un tiro per colpire, il bardo può usare una reazione per spendere un utilizzo di Ispirazione bardica; il bardo tira il dado di Ispirazione bardica e sottrae il numero ottenuto dal tiro della creatura, riducendo il danno o trasformando potenzialmente il successo in un fallimento."
+      },
+      {
+        "name": "Scoperte magiche",
+        "level": 6,
+        "description": "Il bardo apprende due incantesimi a scelta che possono far parte della lista degli incantesimi del chierico, del druido o del mago o di una loro combinazione (vedi la sezione di ciascuna classe per i rispettivi incantesimi). L'incantesimo scelto deve essere un trucchetto o un incantesimo per il quale il personaggio dispone di slot incantesimo, come indicato nella tabella Privilegi del bardo. Gli incantesimi scelti sono sempre considerati preparati e ogni volta che il personaggio ottiene un livello da bardo può sostituire uno degli incantesimi con un altro che soddisfi questi requisiti."
+      },
+      {
+        "name": "Abilità impareggiabile",
+        "level": 14,
+        "description": "Quando un bardo effettua una prova di caratteristica o un tiro per colpire e fallisce, può spendere un utilizzo di Ispirazione bardica; se lo fa, tira un dado di Ispirazione bardica e aggiunge il risultato ottenuto al d20, trasformando potenzialmente il fallimento in un successo. In caso di fallimento, l'Ispirazione bardica non viene consumata."
+      }
+    ]
+  },
+  {
+    "index": "life-domain",
+    "url": "/api/2024/subclasses/life-domain",
+    "name": "Dominio della Vita",
+    "class": {
+      "index": "cleric",
+      "url": "/api/2024/classes/cleric",
+      "name": "Chierico"
+    },
+    "summary": "Allevia le ferite del mondo",
+    "description": "Il Dominio della Vita si concentra sull'energia positiva che aiuta a sostenere ogni essere vivente del multiverso. I chierici che attingono a questo dominio sono maestri della guarigione e usano la forza vitale per curare molte ferite. L'esistenza stessa si basa sull'energia positiva associata a questo dominio, rendendolo adatto a pressoché qualsiasi tradizione religiosa. Questo dominio è associato in particolare alle divinità dell'agricoltura, agli dèi della guarigione o della resistenza e agli dèi della casa e della comunità. La magia di questo dominio viene cercata anche dagli ordini religiosi dei guaritori.",
+    "features": [
+      {
+        "name": "Discepolo della vita",
+        "level": 3,
+        "description": "Quando un incantesimo lanciato dal chierico con uno slot incantesimo ripristina i punti ferita di una creatura, quella creatura recupera un ammontare di punti ferita aggiuntivi nel turno in cui l'incantesimo viene lanciato. I punti ferita aggiuntivi sono pari a 2 più il livello dello slot incantesimo."
+      },
+      {
+        "name": "Incantesimi del Dominio della Vita",
+        "level": 3,
+        "description": "La connessione con questo dominio divino permette al chierico di avere sempre pronti alcuni incantesimi. Quando il chierico raggiunge un livello specificato nella tabella Incantesimi del Dominio della Vita, gli incantesimi lì elencati sono considerati come preparati.\n\n**Incantesimi del Dominio della Vita**\n\n| Livello da chierico | Incantesimi preparati |\n| --- | --- |\n| 3 | Aiuto, benedizione, cura ferite e ristorare inferiore |\n| 5 | Parola guaritrice di massa e rinascita |\n| 7 | Aura di vita e interdizione alla morte |\n| 9 | Ristorare superiore e cura ferite di massa |"
+      },
+      {
+        "name": "Preservare vita",
+        "level": 3,
+        "description": "Come azione di Magia, il chierico brandisce il suo simbolo sacro e spende un utilizzo di Incanalare divinità per evocare un flusso di energia curativa che può ripristinare un numero di punti ferita pari a cinque volte il suo livello da chierico. Il personaggio sceglie delle creature sanguinanti entro 9 metri da sé (incluso se stesso) e divide quei punti ferita tra loro. Questo privilegio può ripristinare un ammontare di punti ferita di una creatura che la riporti a non più della metà dei suoi punti ferita massimi."
+      },
+      {
+        "name": "Guaritore benedetto",
+        "level": 6,
+        "description": "Gli incantesimi curativi che il chierico lancia sugli altri guariscono anche il chierico stesso. Subito dopo aver lanciato un incantesimo con uno slot incantesimo che ripristina i punti ferita di una o più creature diverse da se stesso, il chierico recupera punti ferita pari a 2 più il livello dello slot incantesimo."
+      },
+      {
+        "name": "Guarigione suprema",
+        "level": 17,
+        "description": "Quando il chierico sta per lanciare normalmente uno o più dadi per ripristinare i punti ferita di una creatura con un incantesimo o con Incanalare divinità, anziché tirare quei dadi per la guarigione, usa il numero più alto possibile per ogni dado. Ad esempio, invece di ripristinare 2d6 punti ferita di una creatura con un incantesimo, un chierico ne ripristina 12."
+      }
+    ]
+  },
+  {
+    "index": "circle-of-the-land",
+    "url": "/api/2024/subclasses/circle-of-the-land",
+    "name": "Circolo della Terra",
+    "class": {
+      "index": "druid",
+      "url": "/api/2024/classes/druid",
+      "name": "Druido"
+    },
+    "summary": "Celebra la connessione con il mondo naturale",
+    "description": "Il Circolo della Terra è composto da mistici e sapienti che preservano i riti e le conoscenze dei tempi antichi. Questi druidi si incontrano all'interno di circoli sacri di alberi o monoliti, per rivelarsi in Druidico i segreti primordiali che hanno appreso. I più saggi membri del circolo presiedono come sommi sacerdoti delle comunità.",
+    "features": [
+      {
+        "name": "Incantesimi del Circolo della Terra",
+        "level": 3,
+        "description": "Al termine di un riposo lungo, il druido sceglie un tipo di terra: arida, polare, temperata o tropicale. Consulta la tabella qui di seguito corrispondente al tipo di terra scelto; gli incantesimi elencati per il livello da druido attuale e per i livelli inferiori si considerano preparati.\n\n**Terra arida**\n\n| Livello da druido | Incantesimi del Circolo |\n| --- | --- |\n| 3 | Dardo di fuoco, mani brucianti, sfocatura |\n| 5 | Palla di fuoco |\n| 7 | Inaridire |\n| 9 | Muro di pietra |\n\n**Terra polare**\n\n| Livello da druido | Incantesimi del Circolo |\n| --- | --- |\n| 3 | Blocca persone, nube di nebbia, raggio di gelo |\n| 5 | Tempesta di nevischio |\n| 7 | Tempesta di ghiaccio |\n| 9 | Cono di freddo |\n\n**Terra temperata**\n\n| Livello da druido | Incantesimi del Circolo |\n| --- | --- |\n| 3 | Passo velato, sonno e stretta folgorante |\n| 5 | Fulmine |\n| 7 | Libertà di movimento |\n| 9 | Traslazione arborea |\n\n**Terra tropicale**\n\n| Livello da druido | Incantesimi del Circolo |\n| --- | --- |\n| 3 | Fiotto acido, raggio di infermità, ragnatela |\n| 5 | Nube maleodorante |\n| 7 | Metamorfosi |\n| 9 | Piaga degli insetti |"
+      },
+      {
+        "name": "Ausilio dalla terra",
+        "level": 3,
+        "description": "Come azione di Magia, può spendere un utilizzo di Forma selvatica e scegliere un punto entro 18 metri da sé. Per un istante, in una sfera del raggio di 3 metri centrata su quel punto appaiono fiori che donano vitalità e spine che risucchiano la vita. Ogni creatura nella sfera a scelta del druido deve effettuare un tiro salvezza su Costituzione contro la CD del tiro salvezza sul suo incantesimo. La creatura subisce 2d6 danni necrotici in caso di fallimento, o la metà in caso di successo. Una creatura a scelta del druido in quell'area recupera 2d6 punti ferita. I danni e la guarigione del personaggio aumentano di 1d6 quando raggiunge il 10º (3d6) e il 14º (4d6) livello da druido."
+      },
+      {
+        "name": "Recupero naturale",
+        "level": 6,
+        "description": "Il druido può lanciare uno degli incantesimi di 1º livello o superiore che ha preparato con il privilegio Incantesimi del Circolo senza spendere uno slot incantesimo; deve completare un riposo lungo prima di poterlo fare di nuovo. Inoltre, quando completa un riposo breve, sceglie quali slot incantesimo spesi desidera recuperare. Questi slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da druido (arrotondato per eccesso) e nessuno slot può essere di livello superiore al 6º. Per esempio, se il personaggio è un druido di 6º livello, può recuperare slot incantesimo per un valore totale di tre livelli. Il druido può recuperare uno slot incantesimo di 3º livello, uno slot incantesimo di 2º livello e uno di 1º livello, o tre slot incantesimo di 1º livello. Dopo aver recuperato gli slot incantesimo con questo privilegio, il druido non può farlo di nuovo prima di aver completato un riposo lungo."
+      },
+      {
+        "name": "Interdizione della Natura",
+        "level": 10,
+        "description": "Il druido è immune alla condizione avvelenato ed è dotato di resistenza a un tipo di danno associato alla terra che ha scelto per il privilegio Incantesimi del Circolo, come indicato nella tabella Interdizione della Natura.\n\n**Interdizione della Natura**\n\n| Tipo di terra | Resistenza | Tipo di terra | Resistenza |\n| --- | --- | --- | --- |\n| Arida | Fuoco | Temperata | Fulmine |\n| Polare | Freddo | Tropicale | Veleno |"
+      },
+      {
+        "name": "Rifugio della Natura",
+        "level": 14,
+        "description": "Come azione di Magia, il druido può spendere un utilizzo della sua Forma selvatica per far apparire alberi e viticci spettrali in un cubo con spigolo di 4,5 metri in un punto del terreno entro 36 metri da sé. La vegetazione permane per 1 minuto, o finché il druido non è incapacitato o morto. Mentre si trovano in quell'area, il druido e i suoi alleati ottengono mezza copertura, e gli alleati ottengono la resistenza conferita da Interdizione della Natura. Come azione bonus, il druido può muovere il cubo fino a 18 metri sul terreno entro 36 metri da sé."
+      }
+    ]
+  },
+  {
+    "index": "champion",
+    "url": "/api/2024/subclasses/champion",
+    "name": "Campione",
+    "class": {
+      "index": "fighter",
+      "url": "/api/2024/classes/fighter",
+      "name": "Guerriero"
+    },
+    "summary": "Raggiungi l'eccellenza fisica nel combattimento",
+    "description": "Il campione si concentra sullo sviluppo delle abilità marziali in un'incessante ricerca della vittoria. Unisce un rigoroso addestramento a una condizione fisica eccellente per infliggere colpi devastanti, resistere ai pericoli e ottenere la gloria. Che si tratti di gare atletiche o di battaglie sanguinose, i campioni lottano per la corona del vincitore.",
+    "features": [
+      {
+        "name": "Critico migliorato",
+        "level": 3,
+        "description": "I tiri per colpire con armi e con colpi senz'armi possono mettere a segno un colpo critico con un risultato di 19 o 20 al tiro del d20."
+      },
+      {
+        "name": "Atleta straordinario",
+        "level": 3,
+        "description": "Grazie alle sue doti atletiche, il guerriero dispone di vantaggio ai tiri per l'iniziativa e alle prove di Forza (Atletica). Inoltre, subito dopo aver messo a segno un colpo critico, può muoversi fino a metà della propria velocità senza provocare attacchi di opportunità."
+      },
+      {
+        "name": "Stile di combattimento aggiuntivo",
+        "level": 7,
+        "description": "Il guerriero può scegliere un altro talento Stile di combattimento."
+      },
+      {
+        "name": "Guerriero eroico",
+        "level": 10,
+        "description": "Il brivido della battaglia conduce il guerriero verso la vittoria. Durante il combattimento, può concedere a se stesso Ispirazione eroica ogni volta che inizia il turno senza di essa."
+      },
+      {
+        "name": "Critico superiore",
+        "level": 15,
+        "description": "I tiri per colpire con armi e con colpi senz'armi possono mettere a segno un colpo critico con un risultato di 18–20 al tiro del d20."
+      },
+      {
+        "name": "Sopravvissuto",
+        "level": 18,
+        "description": "Il guerriero giunge all'apice della sua resilienza in battaglia, ottenendo i seguenti benefici.\n\n**Sfuggire alla morte.** Dispone di vantaggio ai tiri salvezza contro morte. Inoltre, quando ottiene 18–20 a un tiro salvezza contro morte, possiede il beneficio di ottenere un 20.\n\n**Incoraggiamento eroico.** All'inizio di ogni suo turno, il guerriero recupera punti ferita pari a 5 più il suo modificatore di Costituzione se è sanguinante e possiede almeno 1 punto ferita."
+      }
+    ]
+  },
+  {
+    "index": "warrior-of-the-open-hand",
+    "url": "/api/2024/subclasses/warrior-of-the-open-hand",
+    "name": "Guerriero della Mano Aperta",
+    "class": {
+      "index": "monk",
+      "url": "/api/2024/classes/monk",
+      "name": "Monaco"
+    },
+    "summary": "Padroneggia le tecniche di combattimento senz'armi",
+    "description": "I Guerrieri della Mano Aperta sono i maestri del combattimento senz'armi. Apprendono tecniche speciali per spingere e sbilanciare i loro avversari e manipolano la propria energia per proteggersi dai danni.",
+    "features": [
+      {
+        "name": "Tecnica della mano aperta",
+        "level": 3,
+        "description": "Ogni volta che il monaco colpisce una creatura con un attacco concessogli dalla sua Raffica di colpi, può imporre a quel bersaglio uno degli effetti seguenti:\n\n**Disorientamento.** Il bersaglio non può effettuare attacchi di opportunità fino all'inizio del suo turno successivo.\n\n**Spinta.** Il bersaglio deve effettuare un tiro salvezza su Forza. Se lo fallisce, il monaco spinge il bersaglio via da sé fino a un massimo di 4,5 metri.\n\n**Rovesciamento.** Il bersaglio deve superare un tiro salvezza su Destrezza, altrimenti cade a terra prono."
+      },
+      {
+        "name": "Integrità del corpo",
+        "level": 6,
+        "description": "Il monaco ottiene la capacità di curarsi. Come azione bonus, può tirare il dado di Arti marziali. In questo modo, recupera un numero di punti ferita pari al risultato ottenuto più il suo modificatore di Saggezza (minimo di 1 punto ferita recuperato). Il personaggio può utilizzare questo privilegio un numero di volte pari al valore del suo modificatore di Saggezza (minimo una volta) e recupera tutti gli utilizzi consumati quando completa un riposo lungo."
+      },
+      {
+        "name": "Passo lesto",
+        "level": 11,
+        "description": "Quando il monaco effettua un'azione bonus diversa da Passo del vento, può usare anche Passo del vento subito dopo l'azione bonus."
+      },
+      {
+        "name": "Palmo tremante",
+        "level": 17,
+        "description": "Il monaco ottiene la capacità di scatenare vibrazioni letali nel corpo di un altro. Quando il monaco colpisce una creatura con un colpo senz'armi, può spendere 4 punti concentrazione per dare il via a queste vibrazioni impercettibili, che durano un numero di giorni pari al suo livello da monaco. Le vibrazioni sono innocue, a meno che il monaco non effettui un'azione per interromperle. In alternativa, quando effettua l'azione di Attacco nel proprio turno, può rinunciare a uno degli attacchi per porre fine alle vibrazioni. Per farlo, il monaco e il bersaglio devono trovarsi sullo stesso piano di esistenza. Quando il monaco pone fine alle vibrazioni, il bersaglio deve effettuare un tiro salvezza su Costituzione; subisce 10d12 danni da forza in caso di fallimento, o la metà dei danni in caso di successo. Il monaco può tenere soltanto una creatura alla volta sotto l'effetto di questo privilegio. Le vibrazioni possono essere interrotte senza provocare danni (nessuna azione richiesta)."
+      }
+    ]
+  },
+  {
+    "index": "oath-of-devotion",
+    "url": "/api/2024/subclasses/oath-of-devotion",
+    "name": "Giuramento di devozione",
+    "class": {
+      "index": "paladin",
+      "url": "/api/2024/classes/paladin",
+      "name": "Paladino"
+    },
+    "summary": "Tieni fede agli ideali di giustizia e ordine",
+    "description": "Il Giuramento di devozione vincola i paladini agli ideali di giustizia e ordine, avvicinandoli all'archetipo del \"cavaliere senza macchia e senza paura\". Si considerano modelli esemplari di condotta e alcuni di loro, nel bene e nel male, applicano gli stessi parametri al resto del mondo. Molti di coloro che prestano questo giuramento sono devoti agli dèi della legalità e del bene, e usano i dettami delle loro divinità come misura della propria devozione. Altri, invece, prendono gli angeli come esempi dei propri ideali e integrano immagini di ali angeliche nei propri elmi o stemmi. Condividono i seguenti dettami: • Che la tua parola sia vincolante come una promessa. • Proteggi i deboli e non aver mai paura di agire. • Che le tue onorevoli gesta siano da esempio per gli altri.",
+    "features": [
+      {
+        "name": "Incantesimi del Giuramento di devozione",
+        "level": 3,
+        "description": "La magia del giuramento del paladino gli consente di avere sempre pronti determinati incantesimi. Una volta raggiunto un livello specificato nella tabella Incantesimi del Giuramento di devozione, gli incantesimi lì elencati saranno sempre considerati come preparati.\n\n**Incantesimi del Giuramento di devozione**\n\n| Livello da paladino | Incantesimi |\n| --- | --- |\n| 3 | Protezione dal bene e dal male, scudo della fede |\n| 5 | Aiuto, zona di verità |\n| 9 | Faro di speranza, dissolvi magie |\n| 13 | Libertà di movimento, guardiano della fede |\n| 17 | Comunione, colpo infuocato |"
+      },
+      {
+        "name": "Arma consacrata",
+        "level": 3,
+        "description": "Quando il paladino effettua l'azione di Attacco, può consumare uno degli usi di Incanalare divinità per infondere energia positiva nell'arma da mischia che impugna. Per 10 minuti o fino al prossimo utilizzo del privilegio, il paladino aggiunge il suo modificatore di Carisma ai tiri per colpire eseguiti con quell'arma (fino a un bonus minimo di +1) e, ogni volta che colpisce, può infliggere danni normali o radiosi. Inoltre, l'arma emette luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Questo effetto può essere interrotto in anticipo (nessuna azione richiesta). L'effetto termina se il paladino non ha più con sé l'arma interessata."
+      },
+      {
+        "name": "Aura di devozione",
+        "level": 7,
+        "description": "Il paladino e i suoi alleati non possono essere affascinati finché si trovano all'interno dell'Aura di protezione. Se un alleato affascinato entra nel suo raggio d'influenza, non subirà più quell'effetto finché sarà al suo interno."
+      },
+      {
+        "name": "Punizione protettiva",
+        "level": 15,
+        "description": "La punizione magica del paladino ora emana energia protettiva. Ogni volta che utilizza *punizione* *divina*, il paladino e i suoi alleati ottengono mezza copertura finché sono nell'Aura di protezione. Questo beneficio rimane attivo fino all'inizio del suo turno successivo."
+      },
+      {
+        "name": "Nube sacra",
+        "level": 20,
+        "description": "Come azione bonus, il paladino può infondere la sua Aura di protezione con del potere sacro, conferendo i benefici sottostanti per 10 minuti o finché non vengono interrotti (nessuna azione richiesta). Dopo aver utilizzato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo. Tuttavia, è possibile ripristinarne l'uso consumando uno slot incantesimo di 5º livello (nessuna azione richiesta).\n\n**Danni radiosi.** Se un nemico comincia il suo turno all'interno dell'aura, subisce danni radiosi pari al modificatore di Carisma più il bonus di competenza del paladino.\n\n**Luce del sole.** L'aura rifulge di luce intensa, ovvero la luce solare.\n\n**Sentinella sacra.** Se costretto a effettuare dei tiri salvezza da un immondo o un non morto, il paladino dispone di vantaggio."
+      }
+    ]
+  },
+  {
+    "index": "hunter",
+    "url": "/api/2024/subclasses/hunter",
+    "name": "Cacciatore",
+    "class": {
+      "index": "ranger",
+      "url": "/api/2024/classes/ranger",
+      "name": "Ranger"
+    },
+    "summary": "Proteggi la natura e le persone dalla distruzione",
+    "description": "Bracchi la preda sia nelle terre selvagge che in ogni altro luogo, utilizzando le tue abilità di cacciatore per proteggere la natura e le persone dalle forze che intendono distruggerle.",
+    "features": [
+      {
+        "name": "Sapienza del cacciatore",
+        "level": 3,
+        "description": "Il cacciatore può fare appello alle forze della natura per scoprire punti di forza e debolezza della propria preda. Se una creatura ha su di sé il *marchio del* *cacciatore* del personaggio, questi saprà se il bersaglio ha immunità, resistenze e vulnerabilità, e quali sono."
+      },
+      {
+        "name": "Preda del cacciatore",
+        "level": 3,
+        "description": "Il ranger ottiene una delle seguenti opzioni di privilegio a scelta. Ogni volta che completa un riposo breve o lungo, può sostituire l'opzione selezionata con l'altra.\n\n**Devastatore dell'orda.** Una volta per turno quando il ranger effettua un attacco con un'arma, può sferrare un altro attacco con la stessa arma contro una creatura diversa che sia entro 1,5 metri dal bersaglio originale e a portata dell'arma, e che non abbia già attaccato nel corso del turno corrente.\n\n**Sterminatore di colossi.** La tenacia del ranger scoraggia anche i nemici più resilienti. Quando colpisce una creatura con un'arma, questa infligge 1d8 danni aggiuntivi al bersaglio se gli mancano dei punti ferita. Può infliggere questi danni extra solo una volta per turno."
+      },
+      {
+        "name": "Tattiche difensive",
+        "level": 7,
+        "description": "Il ranger ottiene una delle seguenti opzioni di privilegio a scelta. Ogni volta che completa un riposo breve o lungo, può sostituire l'opzione selezionata con l'altra.\n\n**Difesa dal multiattacco.** Se una creatura colpisce il ranger con un tiro per colpire subirà svantaggio a tutti gli altri tiri per colpire effettuati contro il ranger durante il turno.\n\n**Sfuggire all'orda.** Gli attacchi di opportunità effettuati contro il personaggio subiscono svantaggio."
+      },
+      {
+        "name": "Preda del cacciatore superiore",
+        "level": 11,
+        "description": "Una volta per turno, quando il ranger infligge danni a una creatura su cui è posto il suo *marchio del cac **ciatore*, può infliggere i danni aggiuntivi dell'incantesimo anche a una creatura nel suo campo visivo che si trovi entro 9 metri dal primo bersaglio."
+      },
+      {
+        "name": "Difesa del cacciatore superiore",
+        "level": 15,
+        "description": "Quando il ranger subisce danni, può utilizzare una reazione per ottenere resistenza a quel danno e ad altri dello stesso tipo fino al termine del turno in corso."
+      }
+    ]
+  },
+  {
+    "index": "thief",
+    "url": "/api/2024/subclasses/thief",
+    "name": "Furfante",
+    "class": {
+      "index": "rogue",
+      "url": "/api/2024/classes/rogue",
+      "name": "Ladro"
+    },
+    "summary": "Vai a caccia di tesori nei panni di un autentico avventuriero",
+    "description": "Grazie alle capacità da scassinatore, cacciatore di tesori ed esploratore, il personaggio ormai rappresenta l'avventuriero per antonomasia. Oltre a vantare agilità e furtività migliorate, ottiene abilità utili per addentrarsi in rovine inesplorate e acquisire il massimo beneficio dagli oggetti magici al loro interno.",
+    "features": [
+      {
+        "name": "Mani veloci",
+        "level": 3,
+        "description": "Come azione bonus, puoi scegliere una delle opzioni elencate di seguito.\n\n**Rapidità di mano.** Il ladro effettua una prova di Destrezza (Rapidità di mano) per scassinare una serratura, disattivare una trappola con gli arnesi da scasso o borseggiare qualcuno.\n\n**Usare un oggetto.** Puoi effettuare l'azione di Utilizzo o di Magia per utilizzare un oggetto magico che richiede una di quelle azioni."
+      },
+      {
+        "name": "Lavoro al secondo piano",
+        "level": 3,
+        "description": "Grazie a un duro addestramento, riesci ad arrivare in luoghi particolarmente difficili da raggiungere, ottenendo i seguenti benefici.\n\n**Scalatore.** Il personaggio ottiene una velocità di scalata pari alla propria velocità.\n\n**Saltatore.** Il ladro può determinare la distanza dei suoi salti usando il modificatore di Destrezza anziché quello di Forza."
+      },
+      {
+        "name": "Furtività suprema",
+        "level": 9,
+        "description": "Il ladro ottiene la seguente opzione per il Colpo astuto.\n\n**Attacco nascosto (costo: 1d6).** Se il ladro è invisibile per via dell'azione Nascondersi, l'attacco non interrompe tale condizione se termina il turno dietro a tre quarti di copertura o a una copertura totale."
+      },
+      {
+        "name": "Usare oggetto magico",
+        "level": 13,
+        "description": "Il ladro ha imparato a trarre il massimo dall'utilizzo degli oggetti magici, ottenendo i seguenti benefici.\n\n**Cariche.** Quando il ladro usa la proprietà di un oggetto magico che ne consuma delle cariche, tira 1d6. Se il risultato è 6, la proprietà viene utilizzata senza consumare cariche.\n\n**Pergamene.** Il ladro può utilizzare qualunque *pergamena magica* sfruttando Intelligenza come caratteristica da incantatore. Se l'incantesimo è un trucchetto o un incantesimo di 1º livello, può lanciarlo senza effettuare alcuna prova. Invece, se la pergamena contiene un incantesimo di livello superiore, deve prima superare una prova di Intelligenza (Arcano) (CD 10 più il livello dell'incantesimo). Se la prova viene superata, lancerà l'incantesimo. In caso di fallimento, la pergamena si disintegra.\n\n**Sintonia.** Il ladro può entrare in sintonia con un massimo di quattro oggetti magici contemporaneamente."
+      },
+      {
+        "name": "Riflessi da furfante",
+        "level": 17,
+        "description": "Il ladro è diventato abile nel tendere imboscate e sfuggire rapidamente alle situazioni di pericolo. Per questo, può effettuare due turni durante il primo round di ogni combattimento. Effettua il suo primo turno alla sua normale iniziativa e il secondo turno alla sua iniziativa meno 10."
+      }
+    ]
+  },
+  {
+    "index": "draconic-sorcery",
+    "url": "/api/2024/subclasses/draconic-sorcery",
+    "name": "Stregoneria draconica",
+    "class": {
+      "index": "sorcerer",
+      "url": "/api/2024/classes/sorcerer",
+      "name": "Stregone"
+    },
+    "summary": "Lasciati inebriare dalla magia dei draghi",
+    "description": "La magia innata dello stregone proviene dal dono di un drago. Potrebbe averla ereditata da un drago antico che, prossimo alla morte, ha conferito il proprio potere magico a lui o a un suo antenato, o magari l'ha assorbito da un luogo pregno di energia draconica o da uno dei tesori di queste creature. Oppure uno dei suoi antenati era un drago.",
+    "features": [
+      {
+        "name": "Resilienza draconica",
+        "level": 3,
+        "description": "La magia nel corpo dello stregone fa sì che il suo corpo mostri i tratti fisici del proprio dono draconico. I punti ferita massimi del personaggio salgono di 3 e aumentano di nuovo di 1 ogni volta che acquisisce un livello da stregone. Inoltre, alcune parti del suo corpo sono ricoperte da scaglie di drago. Se non indossa armatura, la Classe Armatura base corrisponde a 10 più i modificatori di Destrezza e Carisma."
+      },
+      {
+        "name": "Incantesimi draconici",
+        "level": 3,
+        "description": "Quando lo stregone raggiunge un livello specificato nella tabella Incantesimi draconici, gli incantesimi lì elencati sono considerati come preparati.\n\n**Incantesimi draconici**\n\n| Livello da stregone | Incantesimi |\n| --- | --- |\n| 3 | Alterare se stesso, globo cromatico, comando, soffio del drago |\n| 5 | Paura, volare |\n| 7 | Occhio arcano, charme sui mostri |\n| 9 | Conoscenza delle leggende, richiama drago |"
+      },
+      {
+        "name": "Affinità elementale",
+        "level": 6,
+        "description": "Grazie alla sua magia draconica, lo stregone ha affinità con un tipo di danno associato ai draghi e può sceglierne uno fra quelli seguenti: acido, freddo, fulmine, fuoco o veleno. Lo stregone è dotato di resistenza al tipo di danno selezionato e, quando lancia un incantesimo di quell'elemento, può aggiungere il proprio modificatore di Carisma a un tiro per i danni per quell'incantesimo."
+      },
+      {
+        "name": "Ali di drago",
+        "level": 14,
+        "description": "Come azione bonus, lo stregone può far apparire delle ali draconiche sulla sua schiena per 1 ora o finché non le fa scomparire (nessuna azione richiesta). Per tutta la durata dell'abilità, il personaggio ha velocità di volo di 18 metri. Dopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo 3 punti stregoneria (nessuna azione richiesta)."
+      },
+      {
+        "name": "Seguace draconico",
+        "level": 18,
+        "description": "Lo stregone può lanciare *richiama drago* senza usare una componente materiale. Inoltre, può anche lanciarlo una volta senza consumare uno slot incantesimo e recupera l'abilità di lanciarlo in questo modo dopo aver completato un riposo lungo. Ogni volta che lo stregone lancia l'incantesimo, può modificarlo in modo che non richieda concentrazione. Così facendo, per quel lancio la durata dell'incantesimo diventa di 1 minuto."
+      }
+    ]
+  },
+  {
+    "index": "fiend-patron",
+    "url": "/api/2024/subclasses/fiend-patron",
+    "name": "Patrono immondo",
+    "class": {
+      "index": "warlock",
+      "url": "/api/2024/classes/warlock",
+      "name": "Warlock"
+    },
+    "summary": "Stringi un patto con i Piani Inferiori",
+    "description": "Grazie al patto stretto, il warlock attinge i suoi poteri dai Piani Inferiori, ovvero i regni della perdizione. Potrebbe aver stipulato un accordo con un signore dei demoni, un arcidiavolo o un altro immondo particolarmente potente. Il patrono ha obiettivi malvagi, come la corruzione o la distruzione di tutto (incluso il warlock stesso) e il percorso del personaggio sarà plasmato dalla misura in cui si batterà per sabotarli.",
+    "features": [
+      {
+        "name": "Benedizione dell'oscuro",
+        "level": 3,
+        "description": "Quando il personaggio fa scendere un nemico a 0 punti ferita, ottiene una quantità di punti ferita temporanei pari al modificatore di Carisma più il proprio livello da warlock (minimo 1 punto ferita temporaneo). Questo beneficio viene ottenuto anche nel caso in cui un nemico entro 3 metri dal warlock sia ridotto a 0 punti ferita da qualcun altro."
+      },
+      {
+        "name": "Incantesimi immondi",
+        "level": 3,
+        "description": "La magia del patrono consente al warlock di avere sempre pronti determinati incantesimi. Una volta raggiunto un livello specificato nella tabella Incantesimi immondi, gli incantesimi lì elencati saranno sempre considerati come preparati.\n\n**Incantesimi immondi**\n\n| Livello da warlock | Incantesimi |\n| --- | --- |\n| 3 | Comando, mani brucianti, raggio rovente, suggestione |\n| 5 | Nube maleodorante, palla di fuoco |\n| 7 | Muro di fuoco, scudo di fuoco |\n| 9 | Costrizione, piaga degli insetti |"
+      },
+      {
+        "name": "Fortuna dell'Oscuro",
+        "level": 6,
+        "description": "Il warlock può appellarsi al proprio patrono immondo per alterare il fato in suo favore. Quando effettua una prova di caratteristica o un tiro salvezza, può utilizzare questo privilegio per aggiungere 1d10 al suo tiro. Può farlo dopo avere visto il tiro, ma prima che qualsiasi effetto del tiro sia applicato. Questo privilegio è utilizzabile un numero di volte pari al modificatore di Carisma del personaggio (minimo una volta), ma non più di una volta per ogni tiro. Tutti gli utilizzi spesi vengono recuperati quando il personaggio completa un riposo lungo."
+      },
+      {
+        "name": "Resilienza immonda",
+        "level": 10,
+        "description": "Ogni volta che il personaggio completa un riposo breve o lungo, è possibile scegliere un tipo di danno (tranne forza). Così facendo, ottiene resistenza a quel tipo di danno finché non ne sceglie uno diverso tramite questo privilegio."
+      },
+      {
+        "name": "Scagliare all'Inferno",
+        "level": 14,
+        "description": "Una volta per turno, quando il warlock colpisce una creatura con un tiro per colpire, può tentare di trasferire istantaneamente il bersaglio nei Piani Inferiori. Quest'ultimo deve superare un tiro salvezza su Carisma contro la CD del tiro salvezza sull'incantesimo del personaggio, altrimenti scomparirà e piomberà in un luogo raccapricciante. Se il bersaglio non è un immondo, subisce 8d10 danni psichici ed è incapacitato fino alla fine del turno successivo del personaggio, quando tornerà nello spazio precedentemente occupato o in quello libero più vicino. Dopo aver usato questo privilegio, il personaggio non può riutilizzarlo prima di aver completato un riposo lungo; può ignorare questo limite spendendo uno slot incantesimo della Magia del patto (nessuna azione richiesta)."
+      }
+    ]
+  },
+  {
+    "index": "evoker",
+    "url": "/api/2024/subclasses/evoker",
+    "name": "Invocatore",
+    "class": {
+      "index": "wizard",
+      "url": "/api/2024/classes/wizard",
+      "name": "Mago"
+    },
+    "summary": "Crea effetti elementali esplosivi",
+    "description": "Un invocatore concentra i suoi studi sulle magie che generano potenti effetti elementali come un freddo pungente, una fiamma incandescente, un rombo di tuono, un fulmine crepitante o un acido sfrigolante. Alcuni invocatori prestano servizio nelle forze militari come unità di artiglieria in grado di colpire gli eserciti nemici da lontano. Altri usano i loro poteri per proteggere il prossimo, mentre altri ancora li sfruttano per il proprio tornaconto personale.",
+    "features": [
+      {
+        "name": "Invocatore sapiente",
+        "level": 3,
+        "description": "Scegli due incantesimi da mago della scuola di Invocazione che non siano di livello superiore al 2º, e aggiungili gratuitamente al libro degli incantesimi del mago. Inoltre, ogni volta che il personaggio ottiene accesso a un nuovo livello di slot incantesimo in questa classe, puoi aggiungere gratuitamente al libro un ulteriore incantesimo da mago della scuola di Invocazione. L'incantesimo scelto deve essere di un livello di cui possiede degli slot incantesimo."
+      },
+      {
+        "name": "Trucchetto potente",
+        "level": 3,
+        "description": "I trucchetti del mago che infliggono danni possono influenzare perfino le creature che altrimenti eviterebbero il grosso dell'effetto. Quando il personaggio lancia un trucchetto contro una creatura e la manca con il tiro per colpire o questa supera il tiro salvezza contro il trucchetto, il bersaglio subisce metà dei danni (se applicabile), ma non gli vengono inflitti eventuali effetti aggiuntivi."
+      },
+      {
+        "name": "Plasmare incantesimi",
+        "level": 6,
+        "description": "Il mago è in grado di creare delle sacche di relativa sicurezza all'interno degli effetti delle sue invocazioni. Quando il mago lancia un incantesimo di Invocazione che influenza le altre creature nel suo campo visivo, può scegliere un numero di quelle creature pari a 1 più il livello dell'incantesimo. Le creature scelte superano automaticamente i loro tiri salvezza contro l'incantesimo e non subiscono alcun danno se normalmente subirebbero la metà dei danni in caso di tiro salvezza superato."
+      },
+      {
+        "name": "Invocazione potente",
+        "level": 10,
+        "description": "Quando il mago lancio un incantesimo della scuola di Invocazione, può aggiungere a un tiro per i danni il suo modificatore di Intelligenza."
+      },
+      {
+        "name": "Saturazione magica",
+        "level": 14,
+        "description": "Il mago può aumentare il potere dei suoi incantesimi. Quando lancia un incantesimo con uno slot di livello da 1 a 5 che infligge danni, con quell'incantesimo può infliggere il massimo dei danni nel turno in cui lo lancia. La prima volta che lo fa, il mago non subisce alcun effetto avverso. Se però utilizza questo privilegio di nuovo prima di avere completato un riposo lungo, subisce 2d12 danni necrotici per ogni livello dell'incantesimo in questione, subito dopo averlo lanciato. Questi danni ignorano le varie forme di resistenza e immunità. Ogni volta che utilizza di nuovo questo privilegio prima di aver completato un riposo lungo, i danni necrotici per livello dell'incantesimo aumentano di 1d12."
+      }
+    ]
+  }
+]

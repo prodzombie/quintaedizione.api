@@ -22,7 +22,16 @@ import (
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 )
 
-const sourceRevision = "75565106d205109da2e37d3a173f27946b15e75f"
+const englishSourceRevision = "75565106d205109da2e37d3a173f27946b15e75f"
+
+// SHA-256 of the Italian SRD 5.2.1 PDF linked in data/srd/README.md.
+const italianSourceRevision = "a7b88b0cd4f6424624cf5046c96755652985a27a2d405e30948e44b1f5e1f718"
+
+type sourceDataset struct {
+	edition  string
+	language string
+	revision string
+}
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -51,17 +60,21 @@ func run(ctx context.Context, uri, database string, source fs.FS) error {
 }
 
 func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
-	for _, edition := range []string{"5e", "5.5e"} {
-		paths, err := fs.Glob(source, edition+"/en/5e-SRD-*.json")
+	for _, dataset := range []sourceDataset{
+		{"5e", "en", englishSourceRevision},
+		{"5.5e", "en", englishSourceRevision},
+		{"5.5e", "it", italianSourceRevision},
+	} {
+		paths, err := fs.Glob(source, path.Join(dataset.edition, dataset.language, "5e-SRD-*.json"))
 		if err != nil {
 			return err
 		}
 		if len(paths) == 0 {
-			return fmt.Errorf("no English SRD files found for %s", edition)
+			return fmt.Errorf("no SRD files found for %s/%s", dataset.edition, dataset.language)
 		}
 		for _, filename := range paths {
 			name := strings.TrimSuffix(strings.TrimPrefix(path.Base(filename), "5e-SRD-"), ".json")
-			if err := importCollection(ctx, source, filename, edition, db.Collection(strings.ToLower(name))); err != nil {
+			if err := importCollection(ctx, source, filename, dataset, db.Collection(strings.ToLower(name))); err != nil {
 				return fmt.Errorf("import %s: %w", filename, err)
 			}
 		}
@@ -69,7 +82,7 @@ func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
 	return nil
 }
 
-func importCollection(ctx context.Context, source fs.FS, filename, edition string, collection *mongo.Collection) error {
+func importCollection(ctx context.Context, source fs.FS, filename string, dataset sourceDataset, collection *mongo.Collection) error {
 	content, err := fs.ReadFile(source, filename)
 	if err != nil {
 		return err
@@ -102,19 +115,19 @@ func importCollection(ctx context.Context, source fs.FS, filename, edition strin
 		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
 		unchanged := bson.M{"$and": bson.A{
 			bson.M{"$eq": bson.A{"$data", dataLiteral}},
-			bson.M{"$eq": bson.A{"$metadata.sourceRevision", sourceRevision}},
+			bson.M{"$eq": bson.A{"$metadata.sourceRevision", dataset.revision}},
 		}}
 		update := mongo.Pipeline{bson.D{{Key: "$set", Value: bson.M{
 			"_id":  bson.M{"$ifNull": bson.A{"$_id", id.String()}},
 			"data": dataLiteral,
 			"metadata": bson.M{
-				"sourceRevision": sourceRevision,
+				"sourceRevision": dataset.revision,
 				"createdAt":      bson.M{"$ifNull": bson.A{"$metadata.createdAt", "$$NOW"}},
 				"updatedAt":      bson.M{"$cond": bson.A{unchanged, "$metadata.updatedAt", "$$NOW"}},
 			},
 		}}}}
 		models = append(models, mongo.NewUpdateOneModel().
-			SetFilter(platformmongo.DocumentKey{Edition: edition, Language: "en", Slug: identity.Slug}).
+			SetFilter(platformmongo.DocumentKey{Edition: dataset.edition, Language: dataset.language, Slug: identity.Slug}).
 			SetUpdate(update).
 			SetUpsert(true))
 	}

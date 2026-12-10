@@ -18,7 +18,7 @@ type subclassListRepo struct {
 	t *testing.T
 }
 
-func (r subclassListRepo) GetByID(ctx context.Context, slug string) (*classes.Class, error) {
+func (r subclassListRepo) GetByID(ctx context.Context, slug, language string) (*classes.Class, error) {
 	if ctx != r.t.Context() || slug != "barbarian" {
 		r.t.Fatal("incorrect parent", slug)
 	}
@@ -47,7 +47,7 @@ type subclassListErrorRepo struct {
 	err error
 }
 
-func (r subclassListErrorRepo) GetByID(context.Context, string) (*classes.Class, error) {
+func (r subclassListErrorRepo) GetByID(context.Context, string, string) (*classes.Class, error) {
 	return nil, r.err
 }
 func TestListSubclassesReadStatus(t *testing.T) {

@@ -60,7 +60,7 @@ func TestImportCanBeRerun(t *testing.T) {
 		t.Fatal(err)
 	}
 	legacyCreatedAt := time.Date(2026, time.December, 6, 0, 0, 0, 0, time.UTC)
-	metadata := platformmongo.Metadata{SourceRevision: sourceRevision, CreatedAt: legacyCreatedAt, UpdatedAt: legacyCreatedAt}
+	metadata := platformmongo.Metadata{SourceRevision: englishSourceRevision, CreatedAt: legacyCreatedAt, UpdatedAt: legacyCreatedAt}
 	if _, err := classes.InsertMany(ctx, []bson.M{
 		{
 			"_id": legacyID.String(), "edition": legacyKey.Edition, "language": legacyKey.Language,
@@ -111,8 +111,26 @@ func TestImportCanBeRerun(t *testing.T) {
 		if err != nil || len(references) != 1 || references[0].Document().Lookup("slug").StringValue() != "magia-selvaggia" {
 			t.Fatalf("legacy class references were not migrated: %s (%v)", unlisted, err)
 		}
-		for _, edition := range []string{"5e", "5.5e"} {
-			paths, err := fs.Glob(source, edition+"/en/*.json")
+		for language, want := range map[string]string{"en": "Barbarian", "it": "Barbaro"} {
+			key := platformmongo.DocumentKey{Edition: "5.5e", Language: language, Slug: "barbarian"}
+			record, err := classes.FindOne(ctx, key).Raw()
+			if err != nil {
+				t.Fatalf("find %s barbarian: %v", language, err)
+			}
+			wantRevision := englishSourceRevision
+			if language == "it" {
+				wantRevision = "a7b88b0cd4f6424624cf5046c96755652985a27a2d405e30948e44b1f5e1f718"
+			}
+			if got := record.Lookup("metadata", "sourceRevision").StringValue(); got != wantRevision {
+				t.Fatalf("%s source revision = %q, want %q", language, got, wantRevision)
+			}
+			if got := record.Lookup("data", "name").StringValue(); got != want {
+				t.Fatalf("%s barbarian name = %q, want %q", language, got, want)
+			}
+		}
+		for _, dataset := range []string{"5e/en", "5.5e/en", "5.5e/it"} {
+			edition, language, _ := strings.Cut(dataset, "/")
+			paths, err := fs.Glob(source, dataset+"/*.json")
 			if err != nil || len(paths) == 0 {
 				t.Fatalf("find %s datasets: %v", edition, err)
 			}
@@ -129,7 +147,10 @@ func TestImportCanBeRerun(t *testing.T) {
 				}
 				name := strings.ToLower(strings.TrimSuffix(strings.TrimPrefix(path.Base(filename), "5e-SRD-"), ".json"))
 				collection := db.Collection(name)
-				filter := bson.M{"edition": edition, "language": "en"}
+				filter := bson.M{"edition": edition, "language": language}
+				if edition == "5.5e" && language == "it" && name == "classes" {
+					filter["_id"] = bson.M{"$ne": "stregone"}
+				}
 				count, err := collection.CountDocuments(ctx, filter)
 				if err != nil || count != int64(len(records)) {
 					t.Fatalf("run %d %s %s count = %d, want %d, error = %v", attempt, edition, name, count, len(records), err)
@@ -157,7 +178,7 @@ func TestImportCanBeRerun(t *testing.T) {
 				if err != nil || id.Version() != 7 {
 					t.Fatalf("%s has invalid UUIDv7 %q", filename, doc.ID)
 				}
-				key := platformmongo.DocumentKey{Edition: edition, Language: "en", Slug: records[0].Slug}
+				key := platformmongo.DocumentKey{Edition: edition, Language: language, Slug: records[0].Slug}
 				if doc.DocumentKey != key || doc.Data.Slug != key.Slug || doc.Metadata.SourceRevision == "" ||
 					doc.Metadata.CreatedAt.IsZero() || doc.Metadata.UpdatedAt.IsZero() {
 					t.Fatalf("%s has incomplete source data or metadata: %+v", filename, doc)

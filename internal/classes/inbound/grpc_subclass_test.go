@@ -15,7 +15,7 @@ type subclassRepo struct {
 	t *testing.T
 }
 
-func (r subclassRepo) GetByID(ctx context.Context, slug string) (*classes.Class, error) {
+func (r subclassRepo) GetByID(ctx context.Context, slug, language string) (*classes.Class, error) {
 	if ctx != r.t.Context() || slug != "barbarian" {
 		r.t.Fatal("incorrect parent lookup", slug)
 	}
@@ -47,7 +47,7 @@ type subclassErrorRepo struct {
 	err error
 }
 
-func (r subclassErrorRepo) GetByID(context.Context, string) (*classes.Class, error) {
+func (r subclassErrorRepo) GetByID(context.Context, string, string) (*classes.Class, error) {
 	return &classes.Class{Slug: "barbarian"}, nil
 }
 func (r subclassErrorRepo) GetSubclassByID(context.Context, string, string) (*classes.Subclass, error) {

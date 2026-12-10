@@ -191,7 +191,7 @@ func TestService_GetClassDetailIncludesProgression(t *testing.T) {
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "barbarian")
+	class, err := service.GetClassDetail(context.Background(), "barbarian", "en")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -244,7 +244,7 @@ func TestService_GetClassDetailBuildsStartingClassEvent(t *testing.T) {
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "barbarian")
+	class, err := service.GetClassDetail(context.Background(), "barbarian", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -305,7 +305,7 @@ func TestService_GetClassDetailPreservesNestedMonkProficiencyChoices(t *testing.
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "monk")
+	class, err := service.GetClassDetail(context.Background(), "monk", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -341,7 +341,7 @@ func TestService_GetClassDetailBuildsMulticlassEntryEvent(t *testing.T) {
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "fighter")
+	class, err := service.GetClassDetail(context.Background(), "fighter", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -376,7 +376,7 @@ func TestService_GetClassDetailBuildsLevelEventsWithSubclassEligibility(t *testi
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "barbarian")
+	class, err := service.GetClassDetail(context.Background(), "barbarian", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -415,7 +415,7 @@ func TestService_GetClassDetailScales2024RageForBarbarianLevel(t *testing.T) {
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "barbarian")
+	class, err := service.GetClassDetail(context.Background(), "barbarian", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -454,7 +454,7 @@ func TestService_GetClassDetailRepresents2014UnlimitedRage(t *testing.T) {
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "barbarian")
+	class, err := service.GetClassDetail(context.Background(), "barbarian", "en")
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
@@ -493,7 +493,7 @@ func TestService_GetClassDetailIncludesStartingSkillProficiencyEvents(t *testing
 		},
 	}, newTestLogger())
 
-	class, err := service.GetClassDetail(context.Background(), "bard")
+	class, err := service.GetClassDetail(context.Background(), "bard", "en")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

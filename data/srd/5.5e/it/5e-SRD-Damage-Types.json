@@ -1,0 +1,80 @@
+[
+  {
+    "index": "acid",
+    "name": "Acido",
+    "description": "Liquidi corrosivi, enzimi digestivi",
+    "url": "/api/2024/damage-types/acid"
+  },
+  {
+    "index": "bludgeoning",
+    "name": "Contundente",
+    "description": "Oggetti contundenti, stritolamento, caduta",
+    "url": "/api/2024/damage-types/bludgeoning"
+  },
+  {
+    "index": "cold",
+    "name": "Freddo",
+    "description": "Acqua gelata, getti ghiacciati",
+    "url": "/api/2024/damage-types/cold"
+  },
+  {
+    "index": "fire",
+    "name": "Fuoco",
+    "description": "Fiamme, calore insopportabile",
+    "url": "/api/2024/damage-types/fire"
+  },
+  {
+    "index": "force",
+    "name": "Forza",
+    "description": "Pura energia magica",
+    "url": "/api/2024/damage-types/force"
+  },
+  {
+    "index": "lightning",
+    "name": "Fulmine",
+    "description": "Elettricità",
+    "url": "/api/2024/damage-types/lightning"
+  },
+  {
+    "index": "necrotic",
+    "name": "Necrotico",
+    "description": "Energia in grado di risucchiare la vita",
+    "url": "/api/2024/damage-types/necrotic"
+  },
+  {
+    "index": "piercing",
+    "name": "Perforante",
+    "description": "Zanne, oggetti perforanti",
+    "url": "/api/2024/damage-types/piercing"
+  },
+  {
+    "index": "poison",
+    "name": "Veleno",
+    "description": "Gas tossico, veleno",
+    "url": "/api/2024/damage-types/poison"
+  },
+  {
+    "index": "psychic",
+    "name": "Psichico",
+    "description": "Energia in grado di spezzare la mente",
+    "url": "/api/2024/damage-types/psychic"
+  },
+  {
+    "index": "radiant",
+    "name": "Radioso",
+    "description": "Energia sacra, radiazione incandescente",
+    "url": "/api/2024/damage-types/radiant"
+  },
+  {
+    "index": "slashing",
+    "name": "Tagliente",
+    "description": "Artigli, oggetti taglienti",
+    "url": "/api/2024/damage-types/slashing"
+  },
+  {
+    "index": "thunder",
+    "name": "Tuono",
+    "description": "Suono concussivo",
+    "url": "/api/2024/damage-types/thunder"
+  }
+]
