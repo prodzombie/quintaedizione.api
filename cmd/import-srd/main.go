@@ -51,17 +51,21 @@ func run(ctx context.Context, uri, database string, source fs.FS) error {
 }
 
 func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
-	for _, edition := range []string{"5e", "5.5e"} {
-		paths, err := fs.Glob(source, edition+"/en/5e-SRD-*.json")
+	for _, dataset := range []struct{ edition, language string }{
+		{"5e", "en"},
+		{"5.5e", "en"},
+		{"5.5e", "it"},
+	} {
+		paths, err := fs.Glob(source, path.Join(dataset.edition, dataset.language, "5e-SRD-*.json"))
 		if err != nil {
 			return err
 		}
 		if len(paths) == 0 {
-			return fmt.Errorf("no English SRD files found for %s", edition)
+			return fmt.Errorf("no SRD files found for %s/%s", dataset.edition, dataset.language)
 		}
 		for _, filename := range paths {
 			name := strings.TrimSuffix(strings.TrimPrefix(path.Base(filename), "5e-SRD-"), ".json")
-			if err := importCollection(ctx, source, filename, edition, db.Collection(strings.ToLower(name))); err != nil {
+			if err := importCollection(ctx, source, filename, dataset.edition, dataset.language, db.Collection(strings.ToLower(name))); err != nil {
 				return fmt.Errorf("import %s: %w", filename, err)
 			}
 		}
@@ -69,7 +73,7 @@ func importSRD(ctx context.Context, source fs.FS, db *mongo.Database) error {
 	return nil
 }
 
-func importCollection(ctx context.Context, source fs.FS, filename, edition string, collection *mongo.Collection) error {
+func importCollection(ctx context.Context, source fs.FS, filename, edition, language string, collection *mongo.Collection) error {
 	content, err := fs.ReadFile(source, filename)
 	if err != nil {
 		return err
@@ -114,7 +118,7 @@ func importCollection(ctx context.Context, source fs.FS, filename, edition strin
 			},
 		}}}}
 		models = append(models, mongo.NewUpdateOneModel().
-			SetFilter(platformmongo.DocumentKey{Edition: edition, Language: "en", Slug: identity.Slug}).
+			SetFilter(platformmongo.DocumentKey{Edition: edition, Language: language, Slug: identity.Slug}).
 			SetUpdate(update).
 			SetUpsert(true))
 	}

@@ -1,6 +1,6 @@
-# English SRD data
+# SRD data
 
-These JSON files are copied verbatim from [5e-bits/5e-srd-api at revision
+The English JSON files are copied verbatim from [5e-bits/5e-srd-api at revision
 `75565106d205109da2e37d3a173f27946b15e75f`](https://github.com/5e-bits/5e-srd-api/tree/75565106d205109da2e37d3a173f27946b15e75f/packages/5e-database).
 
 | Local directory | Upstream directory |
@@ -19,3 +19,9 @@ the [System Reference Document 5.2.1
 The SRDs are licensed under the [Creative Commons Attribution 4.0
 International License](https://creativecommons.org/licenses/by/4.0/legalcode).
 The upstream project converted and organized the source material as JSON.
+
+## Italian SRD data
+
+The files in `5.5e/it/` adapt the [Italian SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf) to the English JSON structure and identifiers.
+
+Quest'opera include materiale tratto dal System Reference Document 5.2.1 ("SRD 5.2.1") di Wizards of the Coast LLC, disponibile all'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.

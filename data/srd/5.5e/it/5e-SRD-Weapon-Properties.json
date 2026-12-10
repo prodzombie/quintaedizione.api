@@ -1,0 +1,62 @@
+[
+  {
+    "index": "ammunition",
+    "name": "Munizioni",
+    "description": "Il personaggio può effettuare un attacco a distanza usando un'arma dotata della proprietà Munizioni solo se possiede delle munizioni da utilizzare. La tipologia di munizioni richiesta è specificata insieme alla gittata dell'arma. Ogni attacco consuma una certa quantità di munizioni. Estrarre la munizione è considerato parte dell'attacco (il personaggio ha bisogno di una mano libera per caricare un'arma a una mano). Dopo un combattimento, il personaggio può impiegare 1 minuto per recuperare metà delle munizioni (arrotondate per difetto) utilizzate nel combattimento. Il resto è considerato irrecuperabile.",
+    "url": "/api/2024/weapon-properties/ammunition"
+  },
+  {
+    "index": "finesse",
+    "name": "Accurata",
+    "description": "Quando un personaggio effettua un attacco con un'arma accurata, può scegliere se usare il modificatore di Forza o di Destrezza per il tiro per colpire e il tiro per i danni. Deve usare lo stesso modificatore per entrambi i tiri.",
+    "url": "/api/2024/weapon-properties/finesse"
+  },
+  {
+    "index": "heavy",
+    "name": "Pesante",
+    "description": "Il personaggio ha svantaggio ai tiri per colpire se utilizza un'arma pesante da mischia e il suo punteggio di Forza è inferiore a 13 o se usa un'arma pesante a distanza e il suo punteggio di Destrezza è inferiore a 13.",
+    "url": "/api/2024/weapon-properties/heavy"
+  },
+  {
+    "index": "light",
+    "name": "Leggera",
+    "description": "Quando il personaggio utilizza un'azione di Attacco nel suo turno per attaccare con un'arma leggera, durante lo stesso turno può sferrare un attacco extra come azione bonus. Tuttavia, deve essere eseguito con un'arma leggera diversa e non puoi sommarci il modificatore di caratteristica del personaggio, a meno che non sia di valore negativo. Per esempio, il personaggio può attaccare con una spada corta in una mano e un pugnale in un'altra utilizzando l'azione di Attacco e l'azione bonus, ma non può aggiungere il suo modificatore di Forza o Destrezza al tiro per i danni dell'azione bonus, a meno che non sia di valore negativo.",
+    "url": "/api/2024/weapon-properties/light"
+  },
+  {
+    "index": "loading",
+    "name": "Ricarica",
+    "description": "Il personaggio può scagliare una sola munizione da un'arma con la proprietà ricarica quando usa un'azione, un'azione bonus o una reazione per fare fuoco, a prescindere dal numero di attacchi che potrebbe normalmente effettuare.",
+    "url": "/api/2024/weapon-properties/loading"
+  },
+  {
+    "index": "range",
+    "name": "Gittata",
+    "description": "Un'arma a distanza presenta una gittata scritta tra parentesi dopo la proprietà munizioni o lancio. La gittata riporta due numeri. Il primo è la gittata normale dell'arma in metri, il secondo è la gittata lunga dell'arma. Quando un personaggio attacca un bersaglio oltre la gittata normale, subisce svantaggio al tiro per colpire. Non è possibile attaccare un bersaglio oltre la gittata lunga.",
+    "url": "/api/2024/weapon-properties/range"
+  },
+  {
+    "index": "reach",
+    "name": "Portata",
+    "description": "Aggiunge 1,5 metri alla portata del personaggio quando la usa per attaccare e per determinare la portata di possibili attacchi di opportunità.",
+    "url": "/api/2024/weapon-properties/reach"
+  },
+  {
+    "index": "thrown",
+    "name": "Lancio",
+    "description": "Se un'arma possiede la proprietà da lancio, il personaggio può lanciarla per effettuare un attacco a distanza ed estrarla come parte dell'attacco. Se è un'arma da mischia, il personaggio applica al tiro per colpire e al tiro per i danni lo stesso modificatore di caratteristica che userebbe per un attacco in mischia effettuato con quell'arma.",
+    "url": "/api/2024/weapon-properties/thrown"
+  },
+  {
+    "index": "two-handed",
+    "name": "A due mani",
+    "description": "Quest'arma richiede di essere impugnata a due mani quando il personaggio la usa per attaccare.",
+    "url": "/api/2024/weapon-properties/two-handed"
+  },
+  {
+    "index": "versatile",
+    "name": "Versatile",
+    "description": "Un'arma versatile può essere usata a una o due mani. Insieme alla proprietà viene visualizzato un valore del danno tra parentesi: questo è il danno inflitto dall'arma se utilizzata a due mani per eseguire un attacco in mischia.",
+    "url": "/api/2024/weapon-properties/versatile"
+  }
+]

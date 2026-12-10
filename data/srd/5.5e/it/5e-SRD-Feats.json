@@ -1,0 +1,192 @@
+[
+  {
+    "index": "alert",
+    "name": "Allerta",
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Competenza in iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il bonus di competenza del personaggio al risultato del tiro. \n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare il risultato ottenuto con quello di un alleato consenziente durante il medesimo combattimento. Se il tuo personaggio o il suo alleato è incapacitato, non è possibile eseguire lo scambio.",
+    "type": "origin",
+    "url": "/api/2024/feats/alert"
+  },
+  {
+    "index": "magic-initiate",
+    "name": "Iniziato alla magia",
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Due trucchetti.** Il personaggio apprende due trucchetti a scelta tratti dalla lista degli incantesimi da chierico, druido o mago. La caratteristica da incantatore per gli incantesimi di questo talento può essere Intelligenza, Saggezza o Carisma (scegli la caratteristica quando ottieni questo talento). \n**Incantesimo di 1º livello.** Scegli un incantesimo di 1º livello dalla stessa lista da cui hai selezionato i trucchetti forniti da questo talento. Tale incantesimo è sempre considerato come preparato. Il personaggio può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione. \n**Cambio incantesimo.** Quando il personaggio ottiene un nuovo livello, puoi sostituire uno degli incantesimi scelti per questo talento con un altro dello stesso livello dalla lista prescelta.",
+    "repeatable": "Questo talento è ottenibile più di una volta, ma devi scegliere una lista degli incantesimi diversa a ogni selezione.",
+    "type": "origin",
+    "url": "/api/2024/feats/magic-initiate"
+  },
+  {
+    "index": "savage-attacker",
+    "name": "Aggressore selvaggio",
+    "description": "Il personaggio si è allenato per sferrare colpi particolarmente letali. Una volta per turno, quando colpisce un bersaglio con un'arma, puoi tirare due volte per i danni dell'arma e scegliere il risultato che preferisci.",
+    "type": "origin",
+    "url": "/api/2024/feats/savage-attacker"
+  },
+  {
+    "index": "skilled",
+    "name": "Abile",
+    "description": "Il personaggio ottiene competenza in una combinazione di tre abilità o strumenti a scelta.",
+    "repeatable": "Questo talento è ottenibile più di una volta.",
+    "type": "origin",
+    "url": "/api/2024/feats/skilled"
+  },
+  {
+    "index": "ability-score-improvement",
+    "name": "Aumento dei punteggi di caratteristica",
+    "type": "general",
+    "prerequisites": {
+      "minimum_level": 4
+    },
+    "description": "Aumenta un punteggio di caratteristica a sua scelta di 2, oppure aumenta due punteggi di caratteristica di 1. Questo talento non può incrementare un punteggio di caratteristica oltre il 20.",
+    "repeatable": "Questo talento è ottenibile più di una volta.",
+    "url": "/api/2024/feats/ability-score-improvement"
+  },
+  {
+    "index": "grappler",
+    "name": "Lottatore",
+    "type": "general",
+    "prerequisites": {
+      "minimum_level": 4
+    },
+    "prerequisite_options": {
+      "desc": "Forza o Destrezza 13+",
+      "type": "ability-scores",
+      "choose": 1,
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "score_prerequisite",
+            "ability_score": {
+              "index": "str",
+              "name": "FOR",
+              "url": "/api/2024/ability-scores/str"
+            },
+            "minimum_score": 13
+          },
+          {
+            "option_type": "score_prerequisite",
+            "ability_score": {
+              "index": "dex",
+              "name": "DES",
+              "url": "/api/2024/ability-scores/dex"
+            },
+            "minimum_score": 13
+          }
+        ]
+      }
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 20. \n**Colpisci e afferra.** Quando il personaggio colpisce una creatura con un colpo senz'armi come parte di un'azione di Attacco nel proprio turno, può usare sia l'opzione Danni che Presa. Questo beneficio è utilizzabile una sola volta per turno. \n**Attacco con vantaggio.** Dispone di vantaggio ai tiri per colpire contro le creature che ha afferrato. \n**Lottatore rapido.** Il personaggio non deve spendere alcun movimento extra se sposta una creatura che ha afferrato che sia della sua stessa categoria di taglia o inferiore.",
+    "url": "/api/2024/feats/grappler"
+  },
+  {
+    "index": "archery",
+    "name": "Tiro",
+    "type": "fighting-style",
+    "prerequisites": {
+      "feature_named": "Stile di combattimento"
+    },
+    "description": "Il personaggio ottiene un bonus di +2 ai tiri per colpire che effettua con le armi a distanza.",
+    "url": "/api/2024/feats/archery"
+  },
+  {
+    "index": "defense",
+    "name": "Difesa",
+    "type": "fighting-style",
+    "prerequisites": {
+      "feature_named": "Stile di combattimento"
+    },
+    "description": "Finché il personaggio indossa un'armatura leggera, media o pesante, ottiene un +1 alla Classe Armatura.",
+    "url": "/api/2024/feats/defense"
+  },
+  {
+    "index": "great-weapon-fighting",
+    "name": "Combattere con armi possenti",
+    "type": "fighting-style",
+    "prerequisites": {
+      "feature_named": "Stile di combattimento"
+    },
+    "description": "Quando tiri per i danni per un attacco effettuato con un'arma da mischia che il personaggio impugna a due mani, se il risultato ottenuto è 1 o 2, puoi invece considerarlo come un 3. L'arma deve possedere la proprietà a due mani o versatile affinché ottenga questo beneficio.",
+    "url": "/api/2024/feats/great-weapon-fighting"
+  },
+  {
+    "index": "two-weapon-fighting",
+    "name": "Combattere con due armi",
+    "type": "fighting-style",
+    "prerequisites": {
+      "feature_named": "Stile di combattimento"
+    },
+    "description": "Quando il personaggio effettua un attacco extra come risultato dell'uso di un'arma leggera, puoi aggiungere il suo modificatore di caratteristica al danno di quell'attacco a patto che non sia già stato aggiunto in altro modo.",
+    "url": "/api/2024/feats/two-weapon-fighting"
+  },
+  {
+    "index": "boon-of-combat-prowess",
+    "name": "Dono delle abilità di combattimento",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30. \n**Mira impareggiabile.** Quando il tiro per colpire del personaggio non va a segno, è possibile colpire comunque il bersaglio. Una volta sfruttato questo beneficio, non può essere riutilizzato fino all'inizio del turno successivo del personaggio.",
+    "url": "/api/2024/feats/boon-of-combat-prowess"
+  },
+  {
+    "index": "boon-of-dimensional-travel",
+    "name": "Dono del viaggio dimensionale",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30. \n**Passi fulminei.** Subito dopo che il personaggio effettua un'azione di Attacco o Magia, può teletrasportarsi di massimo 9 metri in uno spazio libero che è in grado di vedere.",
+    "url": "/api/2024/feats/boon-of-dimensional-travel"
+  },
+  {
+    "index": "boon-of-fate",
+    "name": "Dono del fato",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30. \n**Fato migliorato.** Quando il personaggio o un'altra creatura entro 18 metri da sé supera o fallisce una prova con d20, può tirare 2d4 e applicare il risultato ottenuto come bonus o penalità a tale prova con d20. Una volta utilizzato questo beneficio, non può più utilizzarlo finché non tira per l'iniziativa o non completa un riposo breve o lungo.",
+    "url": "/api/2024/feats/boon-of-fate"
+  },
+  {
+    "index": "boon-of-irresistible-offense",
+    "name": "Dono dell'offensiva irresistibile",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 30. \n**Ignora difese.** I danni contundenti, perforanti e taglienti inflitti dal personaggio ignorano sempre la resistenza. \n**Colpo soverchiante.** Quando tira per colpire con il d20 e ottiene un 20, il personaggio può infliggere una quantità di danni extra al bersaglio pari al punteggio di caratteristica incrementato da questo talento. Il danno aggiuntivo è dello stesso tipo di quello dell'attacco.",
+    "url": "/api/2024/feats/boon-of-irresistible-offense"
+  },
+  {
+    "index": "boon-of-spell-recall",
+    "name": "Dono del richiamo degli incantesimi",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19,
+      "feature_named": "Stile di combattimento"
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Intelligenza, Saggezza o Carisma aumenta di 1, fino a un massimo di 30. \n**Lancio libero.** Quando lancia un incantesimo con uno slot di livello da 1 a 4, tira 1d4. Se il risultato corrisponde al livello dello slot, questo non verrà consumato.",
+    "url": "/api/2024/feats/boon-of-spell-recall"
+  },
+  {
+    "index": "boon-of-the-night-spirit",
+    "name": "Dono dello spirito notturno",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30. \n**Fusione con le ombre.** Finché si trova in un'area di oscurità o luce fioca, può diventare invisibile come azione bonus. Tale condizione termina subito dopo che il personaggio effettua un'azione, un'azione bonus o una reazione. \n**Forma d'ombra.** Finché si trova in un'area di oscurità o luce fioca, ha resistenza a tutti i tipi di danno, tranne quelli psichici e radiosi.",
+    "url": "/api/2024/feats/boon-of-the-night-spirit"
+  },
+  {
+    "index": "boon-of-truesight",
+    "name": "Dono della vista pura",
+    "type": "epic-boon",
+    "prerequisites": {
+      "minimum_level": 19
+    },
+    "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30. \n**Vista pura.** Il personaggio ottiene vista pura con un raggio di 18 metri.",
+    "url": "/api/2024/feats/boon-of-truesight"
+  }
+]

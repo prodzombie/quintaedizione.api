@@ -1,0 +1,72 @@
+[
+  {
+    "index": "lawful-good",
+    "name": "Legale buono",
+    "abbreviation": "LB",
+    "description": "Le creature legali buone agiranno sicuramente nel modo considerato giusto dalla società. Chi combatte le ingiustizie e protegge gli innocenti senza esitazione è probabilmente legale buono.",
+    "url": "/api/2024/alignments/lawful-good"
+  },
+  {
+    "index": "neutral-good",
+    "name": "Neutrale buono",
+    "abbreviation": "NB",
+    "description": "Le creature neutrali buone fanno del loro meglio, agendo secondo le regole ma senza sentirsi vincolate da esse. Una persona gentile che aiuta gli altri in base alle necessità è probabilmente neutrale buona.",
+    "url": "/api/2024/alignments/neutral-good"
+  },
+  {
+    "index": "chaotic-good",
+    "name": "Caotico buono",
+    "abbreviation": "CB",
+    "description": "Le creature caotiche buone agiscono in base ai dettami della loro coscienza, senza curarsi troppo delle aspettative del prossimo. Un ribelle che scaccia gli esattori delle tasse di un crudele barone e usa il denaro rubato per aiutare i poveri è probabilmente caotico buono.",
+    "url": "/api/2024/alignments/chaotic-good"
+  },
+  {
+    "index": "lawful-neutral",
+    "name": "Legale neutrale",
+    "abbreviation": "LN",
+    "description": "I personaggi legali neutrali agiscono in base a quanto richiesto dalla legge, dalla tradizione o dai codici personali. Chi segue una condotta di vita disciplinata e non si lascia influenzare né dalle richieste dei bisognosi né dalle tentazioni del male è probabilmente legale neutrale.",
+    "url": "/api/2024/alignments/lawful-neutral"
+  },
+  {
+    "index": "neutral",
+    "name": "Neutrale",
+    "abbreviation": "N",
+    "description": "I personaggi neutrali puri preferiscono tenersi alla larga dalle questioni morali e non si schierano, facendo ciò che sembra loro la cosa migliore di volta in volta. Chi si annoia con il dibattito morale è probabilmente neutrale.",
+    "url": "/api/2024/alignments/neutral"
+  },
+  {
+    "index": "chaotic-neutral",
+    "name": "Caotico neutrale",
+    "abbreviation": "CN",
+    "description": "Le creature caotiche neutrali si lasciano guidare dai loro capricci e antepongono la loro libertà personale a ogni altra cosa. Un furfante che vaga per la terra vivendo di espedienti è probabilmente caotico neutrale.",
+    "url": "/api/2024/alignments/chaotic-neutral"
+  },
+  {
+    "index": "lawful-evil",
+    "name": "Legale malvagio",
+    "abbreviation": "LM",
+    "description": "Le creature legali malvagie si impossessano metodicamente di ciò che vogliono, entro i limiti di un codice di tradizioni, di fedeltà o di ordine. Un aristocratico che sfrutta i cittadini mentre trama per il potere è probabilmente legale malvagio.",
+    "url": "/api/2024/alignments/lawful-evil"
+  },
+  {
+    "index": "neutral-evil",
+    "name": "Neutrale malvagio",
+    "abbreviation": "NM",
+    "description": "Neutrale malvagio è l'allineamento di coloro che non si preoccupano dei danni che causano nel perseguire i propri desideri. Un criminale che rapina e uccide a suo piacimento è probabilmente neutrale malvagio.",
+    "url": "/api/2024/alignments/neutral-evil"
+  },
+  {
+    "index": "chaotic-evil",
+    "name": "Caotico malvagio",
+    "abbreviation": "CM",
+    "description": "Le creature caotiche malvagie agiscono con violenza arbitraria, spronate dall'odio o dalla sete di sangue. Un cattivo che persegue piani di vendetta e distruzione è probabilmente caotico malvagio.",
+    "url": "/api/2024/alignments/chaotic-evil"
+  },
+  {
+    "index": "unaligned",
+    "name": "Senza allineamento",
+    "abbreviation": "SA",
+    "description": "La maggior parte delle creature prive di una mente razionale è anche priva di allineamento ed è definita senza allineamento. Gli squali, per esempio, sono predatori feroci, ma non sono malvagi; sono senza allineamento.",
+    "url": "/api/2024/alignments/unaligned"
+  }
+]

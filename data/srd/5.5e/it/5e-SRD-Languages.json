@@ -1,0 +1,135 @@
+[
+  {
+    "index": "common",
+    "name": "Comune",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/common"
+  },
+  {
+    "index": "common-sign-language",
+    "name": "Lingua dei segni comune",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/common-sign-language"
+  },
+  {
+    "index": "draconic",
+    "name": "Draconico",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/draconic"
+  },
+  {
+    "index": "dwarvish",
+    "name": "Nanico",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/dwarvish"
+  },
+  {
+    "index": "elvish",
+    "name": "Elfico",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/elvish"
+  },
+  {
+    "index": "giant",
+    "name": "Gigante",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/giant"
+  },
+  {
+    "index": "gnomish",
+    "name": "Gnomesco",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/gnomish"
+  },
+  {
+    "index": "goblin",
+    "name": "Goblin",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/goblin"
+  },
+  {
+    "index": "halfling",
+    "name": "Halfling",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/halfling"
+  },
+  {
+    "index": "orc",
+    "name": "Orchesco",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/orc"
+  },
+  {
+    "index": "abyssal",
+    "name": "Abissale",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/abyssal"
+  },
+  {
+    "index": "celestial",
+    "name": "Celestiale",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/celestial"
+  },
+  {
+    "index": "deep-speech",
+    "name": "Gergo delle profondità",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/deep-speech"
+  },
+  {
+    "index": "druidic",
+    "name": "Druidico",
+    "is_rare": false,
+    "note": "",
+    "url": "/api/2024/languages/druidic"
+  },
+  {
+    "index": "infernal",
+    "name": "Infernale",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/infernal"
+  },
+  {
+    "index": "primordial",
+    "name": "Primordiale",
+    "is_rare": true,
+    "note": "Il Primordiale include i dialetti Aquan, Auran, Ignan e Terran. Le creature che parlano dialetti diversi di una stessa lingua sono in grado di comunicare tra loro.",
+    "url": "/api/2024/languages/primordial"
+  },
+  {
+    "index": "sylvan",
+    "name": "Silvano",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/sylvan"
+  },
+  {
+    "index": "thieves-cant",
+    "name": "Gergo ladresco",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/thieves-cant"
+  },
+  {
+    "index": "undercommon",
+    "name": "Sottocomune",
+    "is_rare": true,
+    "note": "",
+    "url": "/api/2024/languages/undercommon"
+  }
+]
