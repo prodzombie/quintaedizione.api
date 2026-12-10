@@ -1,0 +1,65 @@
+[
+    {
+        "index": "lawful-good",
+        "name": "Legale Buono",
+        "abbreviation": "LB",
+        "desc": "Le creature legali buone (LB) agiranno sicuramente nel modo considerato giusto dalla società. I draghi d'oro, i paladini e la maggior parte dei nani sono creature legali buone.",
+        "url": "/api/2014/alignments/lawful-good"
+    },
+    {
+        "index": "neutral-good",
+        "name": "Neutrale Buono",
+        "abbreviation": "NB",
+        "desc": "I personaggi neutrali buoni (NB) fanno del loro meglio per aiutare gli altri in base alle necessità. Molti celestiali, alcuni giganti delle nuvole e la maggior parte degli gnomi sono creature neutrali buone.",
+        "url": "/api/2014/alignments/neutral-good"
+    },
+    {
+        "index": "chaotic-good",
+        "name": "Caotico Buono",
+        "abbreviation": "CB",
+        "desc": "Le creature caotiche buone (CB) agiscono in base ai dettami della loro coscienza, senza curarsi troppo delle aspettative del prossimo. I draghi di rame, gli unicorni e molti elfi sono creature caotiche buone.",
+        "url": "/api/2014/alignments/chaotic-good"
+    },
+    {
+        "index": "lawful-neutral",
+        "name": "Legale Neutrale",
+        "abbreviation": "LN",
+        "desc": "I personaggi legali neutrali (LN) agiscono in base a quanto richiesto dalla legge, dalla tradizione o dai codici personali. Molti monaci e alcuni maghi sono legali neutrali.",
+        "url": "/api/2014/alignments/lawful-neutral"
+    },
+    {
+        "index": "neutral",
+        "name": "Neutrale Puro",
+        "abbreviation": "N",
+        "desc": "I personaggi neutrali puri (N) preferiscono tenersi alla larga dalle questioni morali e non si schierano, facendo ciò che sembra loro la cosa migliore di volta in volta. I lucertoloidi, molti druidi e molti umani sono neutrali.",
+        "url": "/api/2014/alignments/neutral"
+    },
+    {
+        "index": "chaotic-neutral",
+        "name": "Caotico Neutrale",
+        "abbreviation": "CN",
+        "desc": "Le creature caotiche neutrali (CN) si lasciano guidare dai loro capricci e antepongono la loro libertà personale a ogni altra cosa. Molti barbari e ladri, e alcuni bardi, sono caotici neutrali.",
+        "url": "/api/2014/alignments/chaotic-neutral"
+    },
+    {
+        "index": "lawful-evil",
+        "name": "Legale Malvagio",
+        "abbreviation": "LM",
+        "desc": "Le creature legali malvagie (LM) si impossessano metodicamente di ciò che vogliono, entro i limiti di un codice di tradizioni, di fedeltà o di ordine. I diavoli, i draghi blu e gli hobgoblin sono creature legali malvagie.",
+        "url": "/api/2014/alignments/lawful-evil"
+    },
+    {
+        "index": "neutral-evil",
+        "name": "Neutrale Malvagio",
+        "abbreviation": "NM",
+        "desc": "I personaggi neutrali malvagi (NM) fanno tutto ciò che pensano di poter fare senza subire ripercussioni, privi di qualsiasi remora o compassione. Molti drow, alcuni giganti delle nuvole e goblin sono neutrali malvagi.",
+        "url": "/api/2014/alignments/neutral-evil"
+    },
+    {
+        "index": "chaotic-evil",
+        "name": "Caotico Malvagio",
+        "abbreviation": "CM",
+        "desc": "Le creature caotiche malvagie (CM) agiscono con violenza arbitraria, spronate dall'avidità, dall'odio o dalla sete di sangue. I demoni, i draghi rossi e gli orchi sono caotici malvagi.",
+        "url": "/api/2014/alignments/chaotic-evil"
+    }
+]

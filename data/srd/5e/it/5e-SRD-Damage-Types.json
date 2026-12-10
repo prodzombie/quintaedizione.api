@@ -1,0 +1,15 @@
+[
+  {"index":"acid","name":"Acido","desc":["Lo spruzzo corrosivo del soffio di un drago nero e gli enzimi corrosivi secreti da un protoplasma nero infliggono danni da acido."],"url":"/api/2014/damage-types/acid"},
+  {"index":"bludgeoning","name":"Contundente","desc":["Gli attacchi basati su un violento impatto (martelli, cadute, stritolamenti e così via) infliggono danni contundenti."],"url":"/api/2014/damage-types/bludgeoning"},
+  {"index":"cold","name":"Freddo","desc":["Il gelo infernale emanato dalla lancia di un diavolo del ghiaccio e il gelido soffio di un drago bianco infliggono danni da freddo."],"url":"/api/2014/damage-types/cold"},
+  {"index":"fire","name":"Fuoco","desc":["I draghi rossi sputano fuoco e molti incantesimi evocano fiamme che infliggono danni da fuoco."],"url":"/api/2014/damage-types/fire"},
+  {"index":"force","name":"Forza","desc":["La forza è energia magica allo stato puro, concentrata in una forma al fine di infliggere danni. Molti effetti che infliggono danni da forza sono incantesimi, tra cui arma spirituale e dardo incantato."],"url":"/api/2014/damage-types/force"},
+  {"index":"lightning","name":"Fulmine","desc":["Un incantesimo fulmine e il soffio di un drago blu infliggono danni da fulmine."],"url":"/api/2014/damage-types/lightning"},
+  {"index":"necrotic","name":"Necrotico","desc":["I danni necrotici, inflitti da certi non morti e da incantesimi come tocco gelido, fanno avvizzire la materia e a volte anche l'anima."],"url":"/api/2014/damage-types/necrotic"},
+  {"index":"piercing","name":"Perforante","desc":["Gli attacchi acuminati o impalanti, come quelli di una lancia o delle zanne di un mostro, infliggono danni perforanti."],"url":"/api/2014/damage-types/piercing"},
+  {"index":"poison","name":"Veleno","desc":["I pungiglioni velenosi e il soffio gassoso tossico esalato da un drago verde infliggono danni da veleno."],"url":"/api/2014/damage-types/poison"},
+  {"index":"psychic","name":"Psichico","desc":["Le capacità mentali, come la deflagrazione psionica di un mind flayer, infliggono danni psichici."],"url":"/api/2014/damage-types/psychic"},
+  {"index":"radiant","name":"Radioso","desc":["I danni radiosi inferti dall'incantesimo colpo infuocato di un chierico o dall'arma punitiva di un angelo bruciano la carne come se fossero incandescenti e sovraccaricano lo spirito di energia."],"url":"/api/2014/damage-types/radiant"},
+  {"index":"slashing","name":"Tagliente","desc":["Le spade, le asce e gli artigli dei mostri infliggono danni taglienti."],"url":"/api/2014/damage-types/slashing"},
+  {"index":"thunder","name":"Tuono","desc":["Un'esplosione sonora concussiva, come l'effetto dell'incantesimo onda tonante, infligge danni da tuono."],"url":"/api/2014/damage-types/thunder"}
+]

@@ -1,0 +1,2041 @@
+[
+  {
+    "index": "light-armor",
+    "type": "Armor",
+    "name": "Armature leggere",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "warlock",
+        "name": "Warlock",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/light-armor",
+    "reference": {
+      "index": "light-armor",
+      "name": "Armature leggere",
+      "url": "/api/2014/equipment-categories/light-armor"
+    }
+  },
+  {
+    "index": "medium-armor",
+    "type": "Armor",
+    "name": "Armature medie",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/medium-armor",
+    "reference": {
+      "index": "medium-armor",
+      "name": "Armature medie",
+      "url": "/api/2014/equipment-categories/medium-armor"
+    }
+  },
+  {
+    "index": "heavy-armor",
+    "type": "Armor",
+    "name": "Armature pesanti",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/heavy-armor",
+    "reference": {
+      "index": "heavy-armor",
+      "name": "Armature pesanti",
+      "url": "/api/2014/equipment-categories/heavy-armor"
+    }
+  },
+  {
+    "index": "all-armor",
+    "type": "Armor",
+    "name": "Tutte le armature",
+    "classes": [
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/all-armor",
+    "reference": {
+      "index": "armor",
+      "name": "Armature",
+      "url": "/api/2014/equipment-categories/armor"
+    }
+  },
+  {
+    "index": "padded-armor",
+    "type": "Armor",
+    "name": "Armatura imbottita",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/padded-armor",
+    "reference": {
+      "index": "padded-armor",
+      "name": "Imbottita",
+      "url": "/api/2014/equipment/padded-armor"
+    }
+  },
+  {
+    "index": "leather-armor",
+    "type": "Armor",
+    "name": "Armatura di cuoio",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/leather-armor",
+    "reference": {
+      "index": "leather-armor",
+      "name": "Cuoio",
+      "url": "/api/2014/equipment/leather-armor"
+    }
+  },
+  {
+    "index": "studded-leather-armor",
+    "type": "Armor",
+    "name": "Armatura di cuoio borchiato",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/studded-leather-armor",
+    "reference": {
+      "index": "studded-leather-armor",
+      "name": "Cuoio borchiato",
+      "url": "/api/2014/equipment/studded-leather-armor"
+    }
+  },
+  {
+    "index": "hide-armor",
+    "type": "Armor",
+    "name": "Armatura di pelle",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/hide-armor",
+    "reference": {
+      "index": "hide-armor",
+      "name": "Pelle",
+      "url": "/api/2014/equipment/hide-armor"
+    }
+  },
+  {
+    "index": "chain-shirt",
+    "type": "Armor",
+    "name": "Corazza di maglia",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/chain-shirt",
+    "reference": {
+      "index": "chain-shirt",
+      "name": "Giaco di maglia",
+      "url": "/api/2014/equipment/chain-shirt"
+    }
+  },
+  {
+    "index": "scale-mail",
+    "type": "Armor",
+    "name": "Corazza a scaglie",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/scale-mail",
+    "reference": {
+      "index": "scale-mail",
+      "name": "Corazza a scaglie",
+      "url": "/api/2014/equipment/scale-mail"
+    }
+  },
+  {
+    "index": "breastplate",
+    "type": "Armor",
+    "name": "Corazza di piastre",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/breastplate",
+    "reference": {
+      "index": "breastplate",
+      "name": "Corazza di piastre",
+      "url": "/api/2014/equipment/breastplate"
+    }
+  },
+  {
+    "index": "half-plate-armor",
+    "type": "Armor",
+    "name": "Mezza armatura",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/half-plate-armor",
+    "reference": {
+      "index": "half-plate-armor",
+      "name": "Mezza armatura",
+      "url": "/api/2014/equipment/half-plate-armor"
+    }
+  },
+  {
+    "index": "ring-mail",
+    "type": "Armor",
+    "name": "Corazza ad anelli",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/ring-mail",
+    "reference": {
+      "index": "ring-mail",
+      "name": "Corazza ad anelli",
+      "url": "/api/2014/equipment/ring-mail"
+    }
+  },
+  {
+    "index": "chain-mail",
+    "type": "Armor",
+    "name": "Cotta di maglia",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/chain-mail",
+    "reference": {
+      "index": "chain-mail",
+      "name": "Cotta di maglia",
+      "url": "/api/2014/equipment/chain-mail"
+    }
+  },
+  {
+    "index": "splint-armor",
+    "type": "Armor",
+    "name": "Corazza a strisce",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/splint-armor",
+    "reference": {
+      "index": "splint-armor",
+      "name": "Corazza a strisce",
+      "url": "/api/2014/equipment/splint-armor"
+    }
+  },
+  {
+    "index": "plate-armor",
+    "type": "Armor",
+    "name": "Armatura a piastre",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/plate-armor",
+    "reference": {
+      "index": "plate-armor",
+      "name": "Armatura a piastre",
+      "url": "/api/2014/equipment/plate-armor"
+    }
+  },
+  {
+    "index": "shields",
+    "type": "Armor",
+    "name": "Scudi",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/shields",
+    "reference": {
+      "index": "shield",
+      "name": "Scudo",
+      "url": "/api/2014/equipment/shield"
+    }
+  },
+  {
+    "index": "simple-weapons",
+    "type": "Weapons",
+    "name": "Armi semplici",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "monk",
+        "name": "Monaco",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "warlock",
+        "name": "Warlock",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/simple-weapons",
+    "reference": {
+      "index": "simple-weapons",
+      "name": "Armi semplici",
+      "url": "/api/2014/equipment-categories/simple-weapons"
+    }
+  },
+  {
+    "index": "martial-weapons",
+    "type": "Weapons",
+    "name": "Armi da guerra",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/martial-weapons",
+    "reference": {
+      "index": "martial-weapons",
+      "name": "Armi da guerra",
+      "url": "/api/2014/equipment-categories/martial-weapons"
+    }
+  },
+  {
+    "index": "clubs",
+    "type": "Weapons",
+    "name": "Randelli",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/clubs",
+    "reference": {
+      "index": "club",
+      "name": "Randello",
+      "url": "/api/2014/equipment/club"
+    }
+  },
+  {
+    "index": "daggers",
+    "type": "Weapons",
+    "name": "Pugnali",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/daggers",
+    "reference": {
+      "index": "dagger",
+      "name": "Pugnale",
+      "url": "/api/2014/equipment/dagger"
+    }
+  },
+  {
+    "index": "greatclubs",
+    "type": "Weapons",
+    "name": "Randelli pesanti",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greatclubs",
+    "reference": {
+      "index": "greatclub",
+      "name": "Randello pesante",
+      "url": "/api/2014/equipment/greatclub"
+    }
+  },
+  {
+    "index": "handaxes",
+    "type": "Weapons",
+    "name": "Asce",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/handaxes",
+    "reference": {
+      "index": "handaxe",
+      "name": "Ascia",
+      "url": "/api/2014/equipment/handaxe"
+    }
+  },
+  {
+    "index": "javelins",
+    "type": "Weapons",
+    "name": "Giavellotti",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/javelins",
+    "reference": {
+      "index": "javelin",
+      "name": "Giavellotto",
+      "url": "/api/2014/equipment/javelin"
+    }
+  },
+  {
+    "index": "light-hammers",
+    "type": "Weapons",
+    "name": "Martelli leggeri",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/light-hammers",
+    "reference": {
+      "index": "light-hammer",
+      "name": "Martello leggero",
+      "url": "/api/2014/equipment/light-hammer"
+    }
+  },
+  {
+    "index": "maces",
+    "type": "Weapons",
+    "name": "Mazze",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/maces",
+    "reference": {
+      "index": "mace",
+      "name": "Mazza",
+      "url": "/api/2014/equipment/mace"
+    }
+  },
+  {
+    "index": "quarterstaffs",
+    "type": "Weapons",
+    "name": "Bastoni ferrati",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/quarterstaffs",
+    "reference": {
+      "index": "quarterstaff",
+      "name": "Bastone ferrato",
+      "url": "/api/2014/equipment/quarterstaff"
+    }
+  },
+  {
+    "index": "sickles",
+    "type": "Weapons",
+    "name": "Falcetti",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/sickles",
+    "reference": {
+      "index": "sickle",
+      "name": "Falcetto",
+      "url": "/api/2014/equipment/sickle"
+    }
+  },
+  {
+    "index": "spears",
+    "type": "Weapons",
+    "name": "Lance",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/spears",
+    "reference": {
+      "index": "spear",
+      "name": "Lancia",
+      "url": "/api/2014/equipment/spear"
+    }
+  },
+  {
+    "index": "crossbows-light",
+    "type": "Weapons",
+    "name": "Balestre leggere",
+    "classes": [
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/crossbows-light",
+    "reference": {
+      "index": "crossbow-light",
+      "name": "Balestra leggera",
+      "url": "/api/2014/equipment/crossbow-light"
+    }
+  },
+  {
+    "index": "darts",
+    "type": "Weapons",
+    "name": "Dardi",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/darts",
+    "reference": {
+      "index": "dart",
+      "name": "Dardo",
+      "url": "/api/2014/equipment/dart"
+    }
+  },
+  {
+    "index": "shortbows",
+    "type": "Weapons",
+    "name": "Archi corti",
+    "classes": [],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/shortbows",
+    "reference": {
+      "index": "shortbow",
+      "name": "Arco corto",
+      "url": "/api/2014/equipment/shortbow"
+    }
+  },
+  {
+    "index": "slings",
+    "type": "Weapons",
+    "name": "Fionde",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/slings",
+    "reference": {
+      "index": "sling",
+      "name": "Fionda",
+      "url": "/api/2014/equipment/sling"
+    }
+  },
+  {
+    "index": "battleaxes",
+    "type": "Weapons",
+    "name": "Asce da battaglia",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/battleaxes",
+    "reference": {
+      "index": "battleaxe",
+      "name": "Ascia da battaglia",
+      "url": "/api/2014/equipment/battleaxe"
+    }
+  },
+  {
+    "index": "flails",
+    "type": "Weapons",
+    "name": "Flagelli",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/flails",
+    "reference": {
+      "index": "flail",
+      "name": "Mazzafrusto",
+      "url": "/api/2014/equipment/flail"
+    }
+  },
+  {
+    "index": "glaives",
+    "type": "Weapons",
+    "name": "Falcioni",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/glaives",
+    "reference": {
+      "index": "glaive",
+      "name": "Falcione",
+      "url": "/api/2014/equipment/glaive"
+    }
+  },
+  {
+    "index": "greataxes",
+    "type": "Weapons",
+    "name": "Asce bipenni",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greataxes",
+    "reference": {
+      "index": "greataxe",
+      "name": "Ascia bipenne",
+      "url": "/api/2014/equipment/greataxe"
+    }
+  },
+  {
+    "index": "greatswords",
+    "type": "Weapons",
+    "name": "Spadoni",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greatswords",
+    "reference": {
+      "index": "greatsword",
+      "name": "Spadone",
+      "url": "/api/2014/equipment/greatsword"
+    }
+  },
+  {
+    "index": "halberds",
+    "type": "Weapons",
+    "name": "Alabarde",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/halberds",
+    "reference": {
+      "index": "halberd",
+      "name": "Alabarda",
+      "url": "/api/2014/equipment/halberd"
+    }
+  },
+  {
+    "index": "lances",
+    "type": "Weapons",
+    "name": "Lance da cavaliere",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lances",
+    "reference": {
+      "index": "lance",
+      "name": "Lancia da cavaliere",
+      "url": "/api/2014/equipment/lance"
+    }
+  },
+  {
+    "index": "longswords",
+    "type": "Weapons",
+    "name": "Spade lunghe",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/longswords",
+    "reference": {
+      "index": "longsword",
+      "name": "Spada lunga",
+      "url": "/api/2014/equipment/longsword"
+    }
+  },
+  {
+    "index": "mauls",
+    "type": "Weapons",
+    "name": "Magli",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/mauls",
+    "reference": {
+      "index": "maul",
+      "name": "Maglio",
+      "url": "/api/2014/equipment/maul"
+    }
+  },
+  {
+    "index": "morningstars",
+    "type": "Weapons",
+    "name": "Mazzafruste",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/morningstars",
+    "reference": {
+      "index": "morningstar",
+      "name": "Mazza chiodata",
+      "url": "/api/2014/equipment/morningstar"
+    }
+  },
+  {
+    "index": "pikes",
+    "type": "Weapons",
+    "name": "Picche",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/pikes",
+    "reference": {
+      "index": "pike",
+      "name": "Picca",
+      "url": "/api/2014/equipment/pike"
+    }
+  },
+  {
+    "index": "rapiers",
+    "type": "Weapons",
+    "name": "Stocchi",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/rapiers",
+    "reference": {
+      "index": "rapier",
+      "name": "Stocco",
+      "url": "/api/2014/equipment/rapier"
+    }
+  },
+  {
+    "index": "scimitars",
+    "type": "Weapons",
+    "name": "Scimitarre",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/scimitars",
+    "reference": {
+      "index": "scimitar",
+      "name": "Scimitarra",
+      "url": "/api/2014/equipment/scimitar"
+    }
+  },
+  {
+    "index": "shortswords",
+    "type": "Weapons",
+    "name": "Spade corte",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "monk",
+        "name": "Monaco",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/shortswords",
+    "reference": {
+      "index": "shortsword",
+      "name": "Spada corta",
+      "url": "/api/2014/equipment/shortsword"
+    }
+  },
+  {
+    "index": "tridents",
+    "type": "Weapons",
+    "name": "Tridenti",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/tridents",
+    "reference": {
+      "index": "trident",
+      "name": "Tridente",
+      "url": "/api/2014/equipment/trident"
+    }
+  },
+  {
+    "index": "war-picks",
+    "type": "Weapons",
+    "name": "Picconi da guerra",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/war-picks",
+    "reference": {
+      "index": "war-pick",
+      "name": "Piccone da guerra",
+      "url": "/api/2014/equipment/war-pick"
+    }
+  },
+  {
+    "index": "warhammers",
+    "type": "Weapons",
+    "name": "Martelli da guerra",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Nano",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/warhammers",
+    "reference": {
+      "index": "warhammer",
+      "name": "Martello da guerra",
+      "url": "/api/2014/equipment/warhammer"
+    }
+  },
+  {
+    "index": "whips",
+    "type": "Weapons",
+    "name": "Fruste",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/whips",
+    "reference": {
+      "index": "whip",
+      "name": "Frusta",
+      "url": "/api/2014/equipment/whip"
+    }
+  },
+  {
+    "index": "blowguns",
+    "type": "Weapons",
+    "name": "Cerbottane",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/blowguns",
+    "reference": {
+      "index": "blowgun",
+      "name": "Cerbottana",
+      "url": "/api/2014/equipment/blowgun"
+    }
+  },
+  {
+    "index": "hand-crossbows",
+    "type": "Weapons",
+    "name": "Balestre a mano",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/hand-crossbows",
+    "reference": {
+      "index": "crossbow-hand",
+      "name": "Balestra a mano",
+      "url": "/api/2014/equipment/crossbow-hand"
+    }
+  },
+  {
+    "index": "crossbows-heavy",
+    "type": "Weapons",
+    "name": "Balestre pesanti",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/crossbows-heavy",
+    "reference": {
+      "index": "crossbow-heavy",
+      "name": "Balestra pesante",
+      "url": "/api/2014/equipment/crossbow-heavy"
+    }
+  },
+  {
+    "index": "longbows",
+    "type": "Weapons",
+    "name": "Archi lunghi",
+    "classes": [],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Elfo alto",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/longbows",
+    "reference": {
+      "index": "longbow",
+      "name": "Arco lungo",
+      "url": "/api/2014/equipment/longbow"
+    }
+  },
+  {
+    "index": "nets",
+    "type": "Weapons",
+    "name": "Reti",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/nets",
+    "reference": {
+      "index": "net",
+      "name": "Rete",
+      "url": "/api/2014/equipment/net"
+    }
+  },
+  {
+    "index": "alchemists-supplies",
+    "type": "Artisan's Tools",
+    "name": "Scorte da alchimista",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/alchemists-supplies",
+    "reference": {
+      "index": "alchemists-supplies",
+      "name": "Strumenti da alchimista",
+      "url": "/api/2014/equipment/alchemists-supplies"
+    }
+  },
+  {
+    "index": "brewers-supplies",
+    "type": "Artisan's Tools",
+    "name": "Scorte da birraio",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/brewers-supplies",
+    "reference": {
+      "index": "brewers-supplies",
+      "name": "Strumenti da birraio",
+      "url": "/api/2014/equipment/brewers-supplies"
+    }
+  },
+  {
+    "index": "calligraphers-supplies",
+    "type": "Artisan's Tools",
+    "name": "Scorte da calligrafo",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/calligraphers-supplies",
+    "reference": {
+      "index": "calligraphers-supplies",
+      "name": "Strumenti da calligrafo",
+      "url": "/api/2014/equipment/calligraphers-supplies"
+    }
+  },
+  {
+    "index": "carpenters-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da falegname",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/carpenters-tools",
+    "reference": {
+      "index": "carpenters-tools",
+      "name": "Strumenti da falegname",
+      "url": "/api/2014/equipment/carpenters-tools"
+    }
+  },
+  {
+    "index": "cartographers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da cartografo",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cartographers-tools",
+    "reference": {
+      "index": "cartographers-tools",
+      "name": "Strumenti da cartografo",
+      "url": "/api/2014/equipment/cartographers-tools"
+    }
+  },
+  {
+    "index": "cobblers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da calzolaio",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cobblers-tools",
+    "reference": {
+      "index": "cobblers-tools",
+      "name": "Strumenti da calzolaio",
+      "url": "/api/2014/equipment/cobblers-tools"
+    }
+  },
+  {
+    "index": "cooks-utensils",
+    "type": "Artisan's Tools",
+    "name": "Utensili da cuoco",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cooks-utensils",
+    "reference": {
+      "index": "cooks-utensils",
+      "name": "Utensili da cuoco",
+      "url": "/api/2014/equipment/cooks-utensils"
+    }
+  },
+  {
+    "index": "glassblowers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da soffiatore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/glassblowers-tools",
+    "reference": {
+      "index": "glassblowers-tools",
+      "name": "Strumenti da soffiatore",
+      "url": "/api/2014/equipment/glassblowers-tools"
+    }
+  },
+  {
+    "index": "jewelers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da gioielliere",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/jewelers-tools",
+    "reference": {
+      "index": "jewelers-tools",
+      "name": "Strumenti da gioielliere",
+      "url": "/api/2014/equipment/jewelers-tools"
+    }
+  },
+  {
+    "index": "leatherworkers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da conciatore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/leatherworkers-tools",
+    "reference": {
+      "index": "leatherworkers-tools",
+      "name": "Strumenti da conciatore",
+      "url": "/api/2014/equipment/leatherworkers-tools"
+    }
+  },
+  {
+    "index": "masons-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da muratore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/masons-tools",
+    "reference": {
+      "index": "masons-tools",
+      "name": "Strumenti da muratore",
+      "url": "/api/2014/equipment/masons-tools"
+    }
+  },
+  {
+    "index": "painters-supplies",
+    "type": "Artisan's Tools",
+    "name": "Scorte da pittore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/painters-supplies",
+    "reference": {
+      "index": "painters-supplies",
+      "name": "Strumenti da pittore",
+      "url": "/api/2014/equipment/painters-supplies"
+    }
+  },
+  {
+    "index": "potters-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da vasaio",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/potters-tools",
+    "reference": {
+      "index": "potters-tools",
+      "name": "Strumenti da vasaio",
+      "url": "/api/2014/equipment/potters-tools"
+    }
+  },
+  {
+    "index": "smiths-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da fabbro",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/smiths-tools",
+    "reference": {
+      "index": "smiths-tools",
+      "name": "Strumenti da fabbro",
+      "url": "/api/2014/equipment/smiths-tools"
+    }
+  },
+  {
+    "index": "tinkers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da inventore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/tinkers-tools",
+    "reference": {
+      "index": "tinkers-tools",
+      "name": "Strumenti da inventore",
+      "url": "/api/2014/equipment/tinkers-tools"
+    }
+  },
+  {
+    "index": "weavers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da tessitore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/weavers-tools",
+    "reference": {
+      "index": "weavers-tools",
+      "name": "Strumenti da tessitore",
+      "url": "/api/2014/equipment/weavers-tools"
+    }
+  },
+  {
+    "index": "woodcarvers-tools",
+    "type": "Artisan's Tools",
+    "name": "Strumenti da intagliatore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/woodcarvers-tools",
+    "reference": {
+      "index": "woodcarvers-tools",
+      "name": "Strumenti da intagliatore",
+      "url": "/api/2014/equipment/woodcarvers-tools"
+    }
+  },
+  {
+    "index": "disguise-kit",
+    "type": "Artisan's Tools",
+    "name": "Trucchi per il camuffamento",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/disguise-kit",
+    "reference": {
+      "index": "disguise-kit",
+      "name": "Trucchi per il camuffamento",
+      "url": "/api/2014/equipment/disguise-kit"
+    }
+  },
+  {
+    "index": "forgery-kit",
+    "type": "Artisan's Tools",
+    "name": "Arnesi da falsario",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/forgery-kit",
+    "reference": {
+      "index": "forgery-kit",
+      "name": "Arnesi da falsario",
+      "url": "/api/2014/equipment/forgery-kit"
+    }
+  },
+  {
+    "index": "dice-set",
+    "type": "Gaming Sets",
+    "name": "Dadi",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/dice-set",
+    "reference": {
+      "index": "dice-set",
+      "name": "Set da gioco",
+      "url": "/api/2014/equipment/dice-set"
+    }
+  },
+  {
+    "index": "playing-card-set",
+    "type": "Gaming Sets",
+    "name": "Carte da gioco",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/playing-card-set",
+    "reference": {
+      "index": "playing-card-set",
+      "name": "Set da gioco",
+      "url": "/api/2014/equipment/playing-card-set"
+    }
+  },
+  {
+    "index": "bagpipes",
+    "type": "Musical Instruments",
+    "name": "Cornamusa",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/bagpipes",
+    "reference": {
+      "index": "bagpipes",
+      "name": "Cornamusa",
+      "url": "/api/2014/equipment/bagpipes"
+    }
+  },
+  {
+    "index": "drum",
+    "type": "Musical Instruments",
+    "name": "Tamburo",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/drum",
+    "reference": {
+      "index": "drum",
+      "name": "Tamburo",
+      "url": "/api/2014/equipment/drum"
+    }
+  },
+  {
+    "index": "dulcimer",
+    "type": "Musical Instruments",
+    "name": "Dulcimer",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/dulcimer",
+    "reference": {
+      "index": "dulcimer",
+      "name": "Dulcimer",
+      "url": "/api/2014/equipment/dulcimer"
+    }
+  },
+  {
+    "index": "flute",
+    "type": "Musical Instruments",
+    "name": "Flauto",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/flute",
+    "reference": {
+      "index": "flute",
+      "name": "Flauto",
+      "url": "/api/2014/equipment/flute"
+    }
+  },
+  {
+    "index": "lute",
+    "type": "Musical Instruments",
+    "name": "Liuto",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lute",
+    "reference": {
+      "index": "lute",
+      "name": "Liuto",
+      "url": "/api/2014/equipment/lute"
+    }
+  },
+  {
+    "index": "lyre",
+    "type": "Musical Instruments",
+    "name": "Lira",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lyre",
+    "reference": {
+      "index": "lyre",
+      "name": "Lira",
+      "url": "/api/2014/equipment/lyre"
+    }
+  },
+  {
+    "index": "horn",
+    "type": "Musical Instruments",
+    "name": "Corno",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/horn",
+    "reference": {
+      "index": "horn",
+      "name": "Corno",
+      "url": "/api/2014/equipment/horn"
+    }
+  },
+  {
+    "index": "pan-flute",
+    "type": "Musical Instruments",
+    "name": "Flauto di Pan",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/pan-flute",
+    "reference": {
+      "index": "pan-flute",
+      "name": "Flauto di Pan",
+      "url": "/api/2014/equipment/pan-flute"
+    }
+  },
+  {
+    "index": "shawm",
+    "type": "Musical Instruments",
+    "name": "Ciaramella",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/shawm",
+    "reference": {
+      "index": "shawm",
+      "name": "Ciaramella",
+      "url": "/api/2014/equipment/shawm"
+    }
+  },
+  {
+    "index": "viol",
+    "type": "Musical Instruments",
+    "name": "Viola",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/viol",
+    "reference": {
+      "index": "viol",
+      "name": "Viola",
+      "url": "/api/2014/equipment/viol"
+    }
+  },
+  {
+    "index": "herbalism-kit",
+    "type": "Other",
+    "name": "Borsa da erborista",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/herbalism-kit",
+    "reference": {
+      "index": "herbalism-kit",
+      "name": "Borsa da erborista",
+      "url": "/api/2014/equipment/herbalism-kit"
+    }
+  },
+  {
+    "index": "navigators-tools",
+    "type": "Other",
+    "name": "Strumenti da navigatore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/navigators-tools",
+    "reference": {
+      "index": "navigators-tools",
+      "name": "Strumenti da navigatore",
+      "url": "/api/2014/equipment/navigators-tools"
+    }
+  },
+  {
+    "index": "poisoners-kit",
+    "type": "Other",
+    "name": "Sostanze da avvelenatore",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/poisoners-kit",
+    "reference": {
+      "index": "poisoners-kit",
+      "name": "Sostanze da avvelenatore",
+      "url": "/api/2014/equipment/poisoners-kit"
+    }
+  },
+  {
+    "index": "thieves-tools",
+    "type": "Other",
+    "name": "Arnesi da scasso",
+    "classes": [
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/thieves-tools",
+    "reference": {
+      "index": "thieves-tools",
+      "name": "Arnesi da scasso",
+      "url": "/api/2014/equipment/thieves-tools"
+    }
+  },
+  {
+    "index": "land-vehicles",
+    "type": "Vehicles",
+    "name": "Veicoli terrestri",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/land-vehicles",
+    "reference": {
+      "index": "land-vehicles",
+      "name": "Veicoli terrestri",
+      "url": "/api/2014/equipment-categories/land-vehicles"
+    }
+  },
+  {
+    "index": "water-vehicles",
+    "type": "Vehicles",
+    "name": "Veicoli acquatici",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/water-vehicles",
+    "reference": {
+      "index": "waterborne-vehicles",
+      "name": "Veicoli acquatici",
+      "url": "/api/2014/equipment-categories/waterborne-vehicles"
+    }
+  },
+  {
+    "index": "saving-throw-str",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: FOR",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "monk",
+        "name": "Monaco",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-str",
+    "reference": {
+      "index": "str",
+      "name": "FOR",
+      "url": "/api/2014/ability-scores/str"
+    }
+  },
+  {
+    "index": "saving-throw-dex",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: DES",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "monk",
+        "name": "Monaco",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "ranger",
+        "name": "Ranger",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-dex",
+    "reference": {
+      "index": "dex",
+      "name": "DES",
+      "url": "/api/2014/ability-scores/dex"
+    }
+  },
+  {
+    "index": "saving-throw-con",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: COS",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Barbaro",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Guerriero",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-con",
+    "reference": {
+      "index": "con",
+      "name": "COS",
+      "url": "/api/2014/ability-scores/con"
+    }
+  },
+  {
+    "index": "saving-throw-int",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: INT",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "rogue",
+        "name": "Ladro",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-int",
+    "reference": {
+      "index": "int",
+      "name": "INT",
+      "url": "/api/2014/ability-scores/int"
+    }
+  },
+  {
+    "index": "saving-throw-wis",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: SAG",
+    "classes": [
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Druido",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "warlock",
+        "name": "Warlock",
+        "url": "/api/2014/classes/warlock"
+      },
+      {
+        "index": "wizard",
+        "name": "Mago",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-wis",
+    "reference": {
+      "index": "wis",
+      "name": "SAG",
+      "url": "/api/2014/ability-scores/wis"
+    }
+  },
+  {
+    "index": "saving-throw-cha",
+    "type": "Saving Throws",
+    "name": "Tiro salvezza: CAR",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Bardo",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Chierico",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "paladin",
+        "name": "Paladino",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Stregone",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "warlock",
+        "name": "Warlock",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-cha",
+    "reference": {
+      "index": "cha",
+      "name": "CAR",
+      "url": "/api/2014/ability-scores/cha"
+    }
+  },
+  {
+    "index": "skill-acrobatics",
+    "type": "Skills",
+    "name": "Abilità: Acrobazia",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-acrobatics",
+    "reference": {
+      "index": "acrobatics",
+      "name": "Acrobazia",
+      "url": "/api/2014/skills/acrobatics"
+    }
+  },
+  {
+    "index": "skill-animal-handling",
+    "type": "Skills",
+    "name": "Abilità: Addestrare animali",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-animal-handling",
+    "reference": {
+      "index": "animal-handling",
+      "name": "Addestrare Animali",
+      "url": "/api/2014/skills/animal-handling"
+    }
+  },
+  {
+    "index": "skill-arcana",
+    "type": "Skills",
+    "name": "Abilità: Arcano",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-arcana",
+    "reference": {
+      "index": "arcana",
+      "name": "Arcano",
+      "url": "/api/2014/skills/arcana"
+    }
+  },
+  {
+    "index": "skill-athletics",
+    "type": "Skills",
+    "name": "Abilità: Atletica",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-athletics",
+    "reference": {
+      "index": "athletics",
+      "name": "Atletica",
+      "url": "/api/2014/skills/athletics"
+    }
+  },
+  {
+    "index": "skill-deception",
+    "type": "Skills",
+    "name": "Abilità: Inganno",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-deception",
+    "reference": {
+      "index": "deception",
+      "name": "Inganno",
+      "url": "/api/2014/skills/deception"
+    }
+  },
+  {
+    "index": "skill-history",
+    "type": "Skills",
+    "name": "Abilità: Storia",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-history",
+    "reference": {
+      "index": "history",
+      "name": "Storia",
+      "url": "/api/2014/skills/history"
+    }
+  },
+  {
+    "index": "skill-insight",
+    "type": "Skills",
+    "name": "Abilità: Intuizione",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-insight",
+    "reference": {
+      "index": "insight",
+      "name": "Intuizione",
+      "url": "/api/2014/skills/insight"
+    }
+  },
+  {
+    "index": "skill-intimidation",
+    "type": "Skills",
+    "name": "Abilità: Intimidire",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-intimidation",
+    "reference": {
+      "index": "intimidation",
+      "name": "Intimidire",
+      "url": "/api/2014/skills/intimidation"
+    }
+  },
+  {
+    "index": "skill-investigation",
+    "type": "Skills",
+    "name": "Abilità: Indagare",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-investigation",
+    "reference": {
+      "index": "investigation",
+      "name": "Indagare",
+      "url": "/api/2014/skills/investigation"
+    }
+  },
+  {
+    "index": "skill-medicine",
+    "type": "Skills",
+    "name": "Abilità: Medicina",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-medicine",
+    "reference": {
+      "index": "medicine",
+      "name": "Medicina",
+      "url": "/api/2014/skills/medicine"
+    }
+  },
+  {
+    "index": "skill-nature",
+    "type": "Skills",
+    "name": "Abilità: Natura",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-nature",
+    "reference": {
+      "index": "nature",
+      "name": "Natura",
+      "url": "/api/2014/skills/nature"
+    }
+  },
+  {
+    "index": "skill-perception",
+    "type": "Skills",
+    "name": "Abilità: Percezione",
+    "classes": [],
+    "races": [
+      {
+        "index": "elf",
+        "name": "Elfo",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/skill-perception",
+    "reference": {
+      "index": "perception",
+      "name": "Percezione",
+      "url": "/api/2014/skills/perception"
+    }
+  },
+  {
+    "index": "skill-performance",
+    "type": "Skills",
+    "name": "Abilità: Intrattenere",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-performance",
+    "reference": {
+      "index": "performance",
+      "name": "Intrattenere",
+      "url": "/api/2014/skills/performance"
+    }
+  },
+  {
+    "index": "skill-persuasion",
+    "type": "Skills",
+    "name": "Abilità: Persuasione",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-persuasion",
+    "reference": {
+      "index": "persuasion",
+      "name": "Persuasione",
+      "url": "/api/2014/skills/persuasion"
+    }
+  },
+  {
+    "index": "skill-religion",
+    "type": "Skills",
+    "name": "Abilità: Religione",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-religion",
+    "reference": {
+      "index": "religion",
+      "name": "Religione",
+      "url": "/api/2014/skills/religion"
+    }
+  },
+  {
+    "index": "skill-sleight-of-hand",
+    "type": "Skills",
+    "name": "Abilità: Rapidità di mano",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-sleight-of-hand",
+    "reference": {
+      "index": "sleight-of-hand",
+      "name": "Rapidità di Mano",
+      "url": "/api/2014/skills/sleight-of-hand"
+    }
+  },
+  {
+    "index": "skill-stealth",
+    "type": "Skills",
+    "name": "Abilità: Furtività",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-stealth",
+    "reference": {
+      "index": "stealth",
+      "name": "Furtività",
+      "url": "/api/2014/skills/stealth"
+    }
+  },
+  {
+    "index": "skill-survival",
+    "type": "Skills",
+    "name": "Abilità: Sopravvivenza",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-survival",
+    "reference": {
+      "index": "survival",
+      "name": "Sopravvivenza",
+      "url": "/api/2014/skills/survival"
+    }
+  }
+]

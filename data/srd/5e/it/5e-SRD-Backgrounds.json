@@ -1,0 +1,342 @@
+[
+  {
+    "index": "acolyte",
+    "name": "Accolito",
+    "starting_proficiencies": [
+      {
+        "index": "skill-insight",
+        "name": "Abilità: Intuizione",
+        "url": "/api/2014/proficiencies/skill-insight"
+      },
+      {
+        "index": "skill-religion",
+        "name": "Abilità: Religione",
+        "url": "/api/2014/proficiencies/skill-religion"
+      }
+    ],
+    "language_options": {
+      "choose": 2,
+      "type": "languages",
+      "from": {
+        "option_set_type": "resource_list",
+        "resource_list_url": "/api/2014/languages"
+      }
+    },
+    "starting_equipment": [
+      {
+        "equipment": {
+          "index": "clothes-common",
+          "name": "Abito comune",
+          "url": "/api/2014/equipment/clothes-common"
+        },
+        "quantity": 1
+      },
+      {
+        "equipment": {
+          "index": "pouch",
+          "name": "Borsa",
+          "url": "/api/2014/equipment/pouch"
+        },
+        "quantity": 1
+      }
+    ],
+    "starting_gold": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "starting_equipment_options": [
+      {
+        "choose": 1,
+        "type": "equipment",
+        "from": {
+          "option_set_type": "equipment_category",
+          "equipment_category": {
+            "index": "holy-symbols",
+            "name": "Simboli sacri",
+            "url": "/api/2014/equipment-categories/holy-symbols"
+          }
+        }
+      }
+    ],
+    "feature": {
+      "name": "Rifugio dei Fedeli",
+      "desc": [
+        "Come accolito, godi del rispetto di coloro che condividono la tua fede e puoi celebrare le cerimonie religiose della tua divinità. Tu e i tuoi compagni di avventura potete aspettarvi di ricevere cure e guarigioni gratuite presso un tempio, un santuario o un'altra presenza stabile della tua fede, anche se dovrai fornire le eventuali componenti materiali richieste per gli incantesimi. Coloro che condividono la tua religione sosterranno (soltanto) te, offrendoti uno stile di vita modesto.",
+        "Potresti anche avere legami con un tempio specifico dedicato alla divinità o al pantheon che hai scelto e avere una dimora presso quel tempio. Potrebbe trattarsi del tempio dove prestavi servizio in passato, se sei rimasto in buoni rapporti con i fedeli del posto, oppure di un tempio dove hai trovato una nuova casa. Finché ti trovi nei pressi del tuo tempio, puoi chiedere aiuto ai sacerdoti, purché quell'aiuto non comporti pericoli e tu goda di una buona reputazione presso il tempio."
+      ]
+    },
+    "personality_traits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "Venero un particolare eroe della mia fede e mi ispiro continuamente alle sue gesta e al suo esempio."
+          },
+          {
+            "option_type": "string",
+            "string": "Riesco a trovare punti in comune perfino tra acerrimi nemici, fraternizzando con loro e adoperandosi sempre per una soluzione pacifica."
+          },
+          {
+            "option_type": "string",
+            "string": "Vedo presagi in ogni evento e gesto. Gli dèi cercano di parlare ai mortali: dobbiamo soltanto imparare ad ascoltarli."
+          },
+          {
+            "option_type": "string",
+            "string": "Nulla riesce a minare il mio ottimismo."
+          },
+          {
+            "option_type": "string",
+            "string": "Cito (non necessariamente con esattezza) i testi sacri e i proverbi pressoché in ogni situazione."
+          },
+          {
+            "option_type": "string",
+            "string": "Sono tollerante (o intollerante) nei confronti delle altre fedi e rispetto (o disprezzo) il culto degli altri dèi."
+          },
+          {
+            "option_type": "string",
+            "string": "Frequentando gli alti funzionari del mio tempio, ho goduto dei piaceri del buon cibo e del buon vino e mi sono inserito nell’alta società. La povertà mi mette a disagio."
+          },
+          {
+            "option_type": "string",
+            "string": "Ho passato così tanto tempo all’interno del tempio che ho poca esperienza pratica nell’interagire con gli altri nel mondo esterno."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "ideal",
+            "desc": "Tradizione. Le antiche tradizioni di preghiera e sacrificio devono essere conservate e sostenute.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Legale Buono",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Legale Neutrale",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Legale Malvagio",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Carità. Cerco sempre di aiutare i bisognosi e non esito a sacrificarmi personalmente.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Legale Buono",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "neutral-good",
+                "name": "Neutrale Buono",
+                "url": "/api/2014/alignments/neutral-good"
+              },
+              {
+                "index": "chaotic-good",
+                "name": "Caotico Buono",
+                "url": "/api/2014/alignments/chaotic-good"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Cambiamento. Devo contribuire alla diffusione dei mutamenti che gli dèi operano costantemente nel mondo.",
+            "alignments": [
+              {
+                "index": "chaotic-good",
+                "name": "Caotico Buono",
+                "url": "/api/2014/alignments/chaotic-good"
+              },
+              {
+                "index": "chaotic-neutral",
+                "name": "Caotico Neutrale",
+                "url": "/api/2014/alignments/chaotic-neutral"
+              },
+              {
+                "index": "chaotic-evil",
+                "name": "Caotico Malvagio",
+                "url": "/api/2014/alignments/chaotic-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Potere. Spero di riuscire un giorno a raggiungere le posizioni più elevate della gerarchia della mia chiesa.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Legale Buono",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Legale Neutrale",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Legale Malvagio",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Fede. Sono profondamente convinto che la mia divinità guidi le mie scelte. Credo quindi che, se mi impegnerò a fondo, le cose non potranno che andare bene.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Legale Buono",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Legale Neutrale",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Legale Malvagio",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Ambizione. Cerco di dimostrarmi degno del favore della mia divinità e intervengo per correggere le azioni che vanno contro i suoi insegnamenti.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Legale Buono",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "neutral-good",
+                "name": "Neutrale Buono",
+                "url": "/api/2014/alignments/neutral-good"
+              },
+              {
+                "index": "chaotic-good",
+                "name": "Caotico Buono",
+                "url": "/api/2014/alignments/chaotic-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Legale Neutrale",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "neutral",
+                "name": "Neutrale Puro",
+                "url": "/api/2014/alignments/neutral"
+              },
+              {
+                "index": "chaotic-neutral",
+                "name": "Caotico Neutrale",
+                "url": "/api/2014/alignments/chaotic-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Legale Malvagio",
+                "url": "/api/2014/alignments/lawful-evil"
+              },
+              {
+                "index": "neutral-evil",
+                "name": "Neutrale Malvagio",
+                "url": "/api/2014/alignments/neutral-evil"
+              },
+              {
+                "index": "chaotic-evil",
+                "name": "Caotico Malvagio",
+                "url": "/api/2014/alignments/chaotic-evil"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "Morirei pur di recuperare un’antica reliquia della mia fede perduta da molto tempo."
+          },
+          {
+            "option_type": "string",
+            "string": "Cerco vendetta contro i corrotti ministri del mio tempio che mi accusarono di eresia."
+          },
+          {
+            "option_type": "string",
+            "string": "Devo la vita al sacerdote che mi accolse alla morte dei miei genitori."
+          },
+          {
+            "option_type": "string",
+            "string": "Tutto ciò che faccio, lo faccio per la gente comune."
+          },
+          {
+            "option_type": "string",
+            "string": "Farò qualunque cosa pur di proteggere il tempio in cui ho servito."
+          },
+          {
+            "option_type": "string",
+            "string": "Cerco di proteggere un testo sacro che i miei nemici considerano eretico e cercano di distruggere."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "Giudico gli altri con durezza e me stesso ancora più severamente."
+          },
+          {
+            "option_type": "string",
+            "string": "Ripongo troppa fiducia in coloro che detengono il potere nella gerarchia del mio tempio."
+          },
+          {
+            "option_type": "string",
+            "string": "La mia devozione a volte mi porta a fidarmi ciecamente di chi professa fede nel mio dio."
+          },
+          {
+            "option_type": "string",
+            "string": "Sono inflessibile nel mio modo di pensare."
+          },
+          {
+            "option_type": "string",
+            "string": "Diffido degli estranei e mi aspetto il peggio da loro."
+          },
+          {
+            "option_type": "string",
+            "string": "Quando scelgo un obiettivo, ne divento ossessionato a scapito di ogni altra cosa nella mia vita."
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/backgrounds/acolyte"
+  }
+]

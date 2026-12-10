@@ -1,0 +1,163 @@
+[
+  {
+    "index": "str",
+    "name": "FOR",
+    "full_name": "Forza",
+    "desc": [
+      "La Forza misura la potenza del corpo, l'addestramento fisico e l'efficacia con cui un personaggio è in grado di esercitare la propria potenza fisica.",
+      "Una prova di Forza può rappresentare ogni tentativo di sollevare, spingere, tirare o spezzare qualcosa, di farsi strada attraverso uno spazio o di applicare in altri modi la forza bruta a una situazione. L'abilità Atletica rappresenta una maggiore prestanza in certi tipi di prove di Forza."
+    ],
+    "skills": [
+      {
+        "name": "Atletica",
+        "index": "athletics",
+        "url": "/api/2014/skills/athletics"
+      }
+    ],
+    "url": "/api/2014/ability-scores/str"
+  },
+  {
+    "index": "dex",
+    "name": "DES",
+    "full_name": "Destrezza",
+    "desc": [
+      "La Destrezza misura l'agilità, i riflessi e l'equilibrio.",
+      "Una prova di Destrezza può rappresentare ogni tentativo di muoversi agilmente, silenziosamente o rapidamente, oppure di evitare di cadere quando ci si muove su una superficie precaria. Le abilità Acrobazia, Furtività e Rapidità di Mano rappresentano una maggiore bravura in certi tipi di prove di Destrezza."
+    ],
+    "skills": [
+      {
+        "name": "Acrobazia",
+        "index": "acrobatics",
+        "url": "/api/2014/skills/acrobatics"
+      },
+      {
+        "name": "Rapidità di Mano",
+        "index": "sleight-of-hand",
+        "url": "/api/2014/skills/sleight-of-hand"
+      },
+      {
+        "name": "Furtività",
+        "index": "stealth",
+        "url": "/api/2014/skills/stealth"
+      }
+    ],
+    "url": "/api/2014/ability-scores/dex"
+  },
+  {
+    "index": "con",
+    "name": "COS",
+    "full_name": "Costituzione",
+    "desc": [
+      "La Costituzione misura la salute, la resistenza fisica e l'energia vitale del personaggio.",
+      "Le prove di Costituzione sono rare: nessuna abilità viene applicata a queste prove, in quanto la resistenza rappresentata da questa caratteristica è principalmente una dote passiva e non richiede uno sforzo specifico da parte di un personaggio o di un mostro."
+    ],
+    "skills": [],
+    "url": "/api/2014/ability-scores/con"
+  },
+  {
+    "index": "int",
+    "name": "INT",
+    "full_name": "Intelligenza",
+    "desc": [
+      "L'Intelligenza misura l'acume mentale, la precisione della memoria e le capacità logiche.",
+      "Una prova di Intelligenza entra in gioco quando un personaggio ricorre alla logica, all'istruzione, alla memoria o al ragionamento deduttivo. Le abilità Arcano, Storia, Indagare, Natura e Religione rappresentano una preparazione superiore in certi tipi di prove di Intelligenza."
+    ],
+    "skills": [
+      {
+        "name": "Arcano",
+        "index": "arcana",
+        "url": "/api/2014/skills/arcana"
+      },
+      {
+        "name": "Storia",
+        "index": "history",
+        "url": "/api/2014/skills/history"
+      },
+      {
+        "name": "Indagare",
+        "index": "investigation",
+        "url": "/api/2014/skills/investigation"
+      },
+      {
+        "name": "Natura",
+        "index": "nature",
+        "url": "/api/2014/skills/nature"
+      },
+      {
+        "name": "Religione",
+        "index": "religion",
+        "url": "/api/2014/skills/religion"
+      }
+    ],
+    "url": "/api/2014/ability-scores/int"
+  },
+  {
+    "index": "wis",
+    "name": "SAG",
+    "full_name": "Saggezza",
+    "desc": [
+      "La Saggezza rappresenta la percezione, l'intuizione e il grado di sintonia del personaggio con il mondo circostante.",
+      "Una prova di Saggezza rappresenta un tentativo di interpretare il linguaggio corporeo o le emozioni di qualcuno, notare qualcosa nell'ambiente o prendersi cura di una persona ferita. Le abilità Addestrare Animali, Intuizione, Medicina, Percezione e Sopravvivenza rappresentano una maggiore sensibilità in certi tipi di prove di Saggezza."
+    ],
+    "skills": [
+      {
+        "name": "Addestrare Animali",
+        "index": "animal-handling",
+        "url": "/api/2014/skills/animal-handling"
+      },
+      {
+        "name": "Intuizione",
+        "index": "insight",
+        "url": "/api/2014/skills/insight"
+      },
+      {
+        "name": "Medicina",
+        "index": "medicine",
+        "url": "/api/2014/skills/medicine"
+      },
+      {
+        "name": "Percezione",
+        "index": "perception",
+        "url": "/api/2014/skills/perception"
+      },
+      {
+        "name": "Sopravvivenza",
+        "index": "survival",
+        "url": "/api/2014/skills/survival"
+      }
+    ],
+    "url": "/api/2014/ability-scores/wis"
+  },
+  {
+    "index": "cha",
+    "name": "CAR",
+    "full_name": "Carisma",
+    "desc": [
+      "Il Carisma misura la capacità del personaggio di interagire con successo con gli altri. Include fattori come la sua sicurezza e la sua eloquenza e può rappresentare una personalità accattivante o imperiosa.",
+      "Un personaggio può effettuare una prova di Carisma quando cerca di influenzare o intrattenere gli altri, quando tenta di fare bella figura con qualcuno o di raccontare una bugia convincente, o quando deve destreggiarsi in una situazione sociale spinosa. Le abilità Inganno, Intimidire, Intrattenere e Persuasione rappresentano una maggiore disinvoltura in certi tipi di prove di Carisma."
+    ],
+    "skills": [
+      {
+        "name": "Inganno",
+        "index": "deception",
+        "url": "/api/2014/skills/deception"
+      },
+      {
+        "name": "Intimidire",
+        "index": "intimidation",
+        "url": "/api/2014/skills/intimidation"
+      },
+      {
+        "name": "Intrattenere",
+        "index": "performance",
+        "url": "/api/2014/skills/performance"
+      },
+      {
+        "name": "Persuasione",
+        "index": "persuasion",
+        "url": "/api/2014/skills/persuasion"
+      }
+    ],
+    "url": "/api/2014/ability-scores/cha"
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "index": "hill-dwarf",
+    "name": "Nano delle colline",
+    "race": {
+      "index": "dwarf",
+      "name": "Nano",
+      "url": "/api/2014/races/dwarf"
+    },
+    "desc": "Un nano delle colline è dotato di sensi acuti, di una profonda intuizione e di una straordinaria resilienza.",
+    "ability_bonuses": [
+      {
+        "ability_score": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "bonus": 1
+      }
+    ],
+    "racial_traits": [
+      {
+        "index": "dwarven-toughness",
+        "name": "Robustezza nanica",
+        "url": "/api/2014/traits/dwarven-toughness"
+      }
+    ],
+    "url": "/api/2014/subraces/hill-dwarf"
+  },
+  {
+    "index": "high-elf",
+    "name": "Elfo alto",
+    "race": {
+      "index": "elf",
+      "name": "Elfo",
+      "url": "/api/2014/races/elf"
+    },
+    "desc": "Un elfo alto è dotato di una mente brillante e della padronanza di alcune forme basilari di magia. In molti mondi fantasy esistono due tipologie di elfi alti. Uno, che si considera superiore alle altre razze e anche agli altri elfi, è altezzoso e si tiene a distanza da tutti gli altri. L'altro tipo è più diffuso e più amichevole, e i suoi membri si mescolano più facilmente agli umani e alle altre razze.",
+    "ability_bonuses": [
+      {
+        "ability_score": {
+          "index": "int",
+          "name": "INT",
+          "url": "/api/2014/ability-scores/int"
+        },
+        "bonus": 1
+      }
+    ],
+    "racial_traits": [
+      {
+        "index": "elf-weapon-training",
+        "name": "Addestramento nelle armi elfiche",
+        "url": "/api/2014/traits/elf-weapon-training"
+      },
+      {
+        "index": "high-elf-cantrip",
+        "name": "Trucchetto",
+        "url": "/api/2014/traits/high-elf-cantrip"
+      },
+      {
+        "index": "extra-language",
+        "name": "Linguaggio extra",
+        "url": "/api/2014/traits/extra-language"
+      }
+    ],
+    "url": "/api/2014/subraces/high-elf"
+  },
+  {
+    "index": "lightfoot-halfling",
+    "name": "Halfling piedelesto",
+    "race": {
+      "index": "halfling",
+      "name": "Halfling",
+      "url": "/api/2014/races/halfling"
+    },
+    "desc": "Un halfling piedelesto è abile nel non farsi notare e può perfino usare le altre persone come copertura. Tende a essere sempre gentile e ad andare d'accordo con gli altri. I piedelesto sono la varietà di halfling che più ama viaggiare e spesso dimorano presso altre razze o conducono una vita da nomadi.",
+    "ability_bonuses": [
+      {
+        "ability_score": {
+          "index": "cha",
+          "name": "CAR",
+          "url": "/api/2014/ability-scores/cha"
+        },
+        "bonus": 1
+      }
+    ],
+    "racial_traits": [
+      {
+        "index": "naturally-stealthy",
+        "name": "Furtività innata",
+        "url": "/api/2014/traits/naturally-stealthy"
+      }
+    ],
+    "url": "/api/2014/subraces/lightfoot-halfling"
+  },
+  {
+    "index": "rock-gnome",
+    "name": "Gnomo delle rocce",
+    "race": {
+      "index": "gnome",
+      "name": "Gnomo",
+      "url": "/api/2014/races/gnome"
+    },
+    "desc": "Uno gnomo delle rocce è dotato di una creatività innata e di una resistenza superiore a quella degli altri gnomi.",
+    "ability_bonuses": [
+      {
+        "ability_score": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "bonus": 1
+      }
+    ],
+    "racial_traits": [
+      {
+        "index": "artificers-lore",
+        "name": "Conoscenze dell’artefice",
+        "url": "/api/2014/traits/artificers-lore"
+      },
+      {
+        "index": "tinker",
+        "name": "Inventore",
+        "url": "/api/2014/traits/tinker"
+      }
+    ],
+    "url": "/api/2014/subraces/rock-gnome"
+  }
+]

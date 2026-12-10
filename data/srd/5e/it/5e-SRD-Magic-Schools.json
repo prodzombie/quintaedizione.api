@@ -1,0 +1,50 @@
+[
+  {
+    "index": "abjuration",
+    "name": "Abiurazione",
+    "desc": "Gli incantesimi di abiurazione sono di natura protettiva, anche se alcuni possono essere usati a scopo offensivo. Creano barriere magiche, annullano effetti dannosi, infliggono danni agli intrusi o bandiscono creature su altri piani di esistenza.",
+    "url": "/api/2014/magic-schools/abjuration"
+  },
+  {
+    "index": "conjuration",
+    "name": "Evocazione",
+    "desc": "Gli incantesimi di evocazione trasportano oggetti e creature da un luogo all'altro. Alcuni evocano creature o oggetti al fianco dell'incantatore, mentre altri gli permettono di teletrasportarsi altrove. Alcuni incantesimi di evocazione creano oggetti o effetti dal nulla.",
+    "url": "/api/2014/magic-schools/conjuration"
+  },
+  {
+    "index": "divination",
+    "name": "Divinazione",
+    "desc": "Gli incantesimi di divinazione rivelano informazioni: segreti dimenticati da tempo, fugaci immagini del futuro, l'ubicazione di cose nascoste, la verità dietro le illusioni o visioni di persone o luoghi distanti.",
+    "url": "/api/2014/magic-schools/divination"
+  },
+  {
+    "index": "enchantment",
+    "name": "Ammaliamento",
+    "desc": "Gli incantesimi di ammaliamento agiscono sulla mente degli altri, influenzandone o controllandone il comportamento. Possono fare in modo che i nemici vedano l'incantatore come un amico, costringere le creature ad adottare una certa condotta o persino controllarle come burattini.",
+    "url": "/api/2014/magic-schools/enchantment"
+  },
+  {
+    "index": "evocation",
+    "name": "Invocazione",
+    "desc": "Gli incantesimi di invocazione manipolano l'energia magica per produrre l'effetto desiderato. Alcuni invocano esplosioni di fuoco o fulmini, mentre altri incanalano energia positiva per guarire le ferite.",
+    "url": "/api/2014/magic-schools/evocation"
+  },
+  {
+    "index": "illusion",
+    "name": "Illusione",
+    "desc": "Gli incantesimi di illusione ingannano i sensi o la mente. Inducono le persone a vedere cose che non ci sono, a non notare ciò che c'è, a udire rumori fantasma o a ricordare cose mai accadute. Alcune illusioni creano immagini fantasma visibili a qualsiasi creatura, ma le più insidiose imprimono un'immagine direttamente nella mente di una creatura.",
+    "url": "/api/2014/magic-schools/illusion"
+  },
+  {
+    "index": "necromancy",
+    "name": "Necromanzia",
+    "desc": "Gli incantesimi di necromanzia manipolano le energie della vita e della morte. Possono concedere una riserva supplementare di forza vitale, assorbire l'energia vitale di un'altra creatura, creare un non morto o persino riportare in vita i morti.",
+    "url": "/api/2014/magic-schools/necromancy"
+  },
+  {
+    "index": "transmutation",
+    "name": "Trasmutazione",
+    "desc": "Gli incantesimi di trasmutazione alterano le proprietà di una creatura, di un oggetto o dell'ambiente. Possono trasformare un nemico in una creatura innocua, rafforzare un alleato, muovere un oggetto al comando dell'incantatore o potenziare le capacità curative innate di una creatura, permettendole di guarire rapidamente da una ferita.",
+    "url": "/api/2014/magic-schools/transmutation"
+  }
+]
