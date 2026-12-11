@@ -35,6 +35,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 			"slug": "fire-acolyte", "name": "Acolyte",
 			"feature": bson.M{"name": "Fire Adept", "desc": bson.A{"The adept commands fuoco."}},
 		},
+	}, {
+		collection: "alignments", slug: "chaotic-good", name: "Chaotic Good", path: "/v1/alignments/chaotic-good",
+		data: bson.M{"slug": "chaotic-good", "name": "Chaotic Good", "abbreviation": "CG", "desc": "Difende chi fugge dal fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
