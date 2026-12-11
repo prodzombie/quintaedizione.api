@@ -30,7 +30,7 @@ type MonsterDetail struct {
 	Reactions             *[]Action     `bson:"reactions,omitempty" json:"reactions,omitempty"`
 	Gear                  string        `bson:"gear,omitempty" json:"gear,omitempty"`
 	Forms                 *[]Reference  `bson:"forms,omitempty" json:"forms,omitempty"`
-	Description           string        `bson:"description,omitempty" json:"description,omitempty"`
+	Description           Paragraphs    `bson:"description,omitempty" json:"description,omitempty"`
 	Image                 string        `bson:"image,omitempty" json:"image,omitempty"`
 }
 
@@ -79,7 +79,7 @@ type ArmorClass struct {
 	Armor       []Reference `bson:"armor,omitempty" json:"armor,omitempty"`
 	Condition   *Reference  `bson:"condition,omitempty" json:"condition,omitempty"`
 	Spell       *Reference  `bson:"spell,omitempty" json:"spell,omitempty"`
-	Description string      `bson:"description,omitempty" json:"description,omitempty"`
+	Description Paragraphs  `bson:"description,omitempty" json:"description,omitempty"`
 }
 
 type Reference struct {
@@ -90,7 +90,7 @@ type Reference struct {
 
 type Action struct {
 	Name            string           `bson:"name" json:"name"`
-	Description     string           `bson:"description" json:"description"`
+	Description     Paragraphs       `bson:"description" json:"description"`
 	MultiattackType string           `bson:"multiattack_type,omitempty" json:"multiattack_type,omitempty"`
 	Actions         []ActionCount    `bson:"actions,omitempty" json:"actions,omitempty"`
 	ActionOptions   *ActionOptions   `bson:"action_options,omitempty" json:"action_options,omitempty"`
@@ -110,7 +110,7 @@ type ActionCount struct {
 }
 
 type ActionOptions struct {
-	Description string     `bson:"description,omitempty" json:"description,omitempty"`
+	Description Paragraphs `bson:"description,omitempty" json:"description,omitempty"`
 	Choose      int32      `bson:"choose" json:"choose"`
 	Type        string     `bson:"type" json:"type"`
 	From        *OptionSet `bson:"from,omitempty" json:"from,omitempty"`
@@ -123,7 +123,7 @@ type OptionSet struct {
 
 type ActionOption struct {
 	OptionType  string           `bson:"option_type" json:"option_type"`
-	Description string           `bson:"description,omitempty" json:"description,omitempty"`
+	Description Paragraphs       `bson:"description,omitempty" json:"description,omitempty"`
 	ActionName  string           `bson:"action_name,omitempty" json:"action_name,omitempty"`
 	Count       string           `bson:"count,omitempty" json:"count,omitempty"`
 	Type        string           `bson:"type,omitempty" json:"type,omitempty"`

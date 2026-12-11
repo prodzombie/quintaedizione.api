@@ -878,7 +878,7 @@ components:
         damage_immunities: {type: array, items: {type: string}}
         damage_resistances: {type: array, items: {type: string}}
         damage_vulnerabilities: {type: array, items: {type: string}}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         forms: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         gear: {type: string}
         hit_points:
@@ -913,13 +913,13 @@ components:
         armor: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         condition: {$ref: "#/components/schemas/SRDReference"}
         spell: {$ref: "#/components/schemas/SRDReference"}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
     MonsterAction:
       type: object
       required: [name]
       properties:
         name: {type: string}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         multiattack_type: {type: string}
         actions: {type: array, items: {$ref: "#/components/schemas/MonsterActionCount"}}
         action_options: {$ref: "#/components/schemas/MonsterActionOptions"}
@@ -939,7 +939,7 @@ components:
     MonsterActionOptions:
       type: object
       properties:
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         choose: {type: integer}
         type: {type: string}
         from: {$ref: "#/components/schemas/MonsterOptionSet"}
@@ -952,7 +952,7 @@ components:
       type: object
       properties:
         option_type: {type: string}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         action_name: {type: string}
         count: {type: string}
         type: {type: string}

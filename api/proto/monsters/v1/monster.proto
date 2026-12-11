@@ -51,7 +51,8 @@ message Monster {
   repeated MonsterAction reactions = 34;
   optional string gear = 35;
   repeated catalog.v1.Reference forms = 36;
-  optional string description = 37;
+  reserved 37;
+  repeated string description = 41;
   optional string image = 38;
 }
 
@@ -61,7 +62,8 @@ message ArmorClass {
   repeated catalog.v1.Reference armor = 3;
   catalog.v1.Reference condition = 4;
   catalog.v1.Reference spell = 5;
-  string description = 6;
+  reserved 6;
+  repeated string description = 7;
 }
 
 
@@ -89,7 +91,8 @@ message MonsterProficiency {
 
 message MonsterAction {
   string name = 1;
-  string description = 2;
+  reserved 2;
+  repeated string description = 13;
   string multiattack_type = 3;
   repeated MonsterActionCount actions = 4;
   MonsterActionOptions action_options = 5;
@@ -109,7 +112,8 @@ message MonsterActionCount {
 }
 
 message MonsterActionOptions {
-  optional string description = 1;
+  reserved 1;
+  repeated string description = 5;
   int32 choose = 2;
   string type = 3;
   MonsterOptionSet from = 4;
@@ -127,7 +131,8 @@ message MonsterActionOption {
   optional string type = 4;
   optional string name = 5;
   repeated MonsterActionOption items = 6;
-  optional string description = 7;
+  reserved 7;
+  repeated string description = 13;
   repeated MonsterDamage damage = 8;
   MonsterDC dc = 9;
   optional string damage_dice = 10;

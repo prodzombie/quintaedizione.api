@@ -49,3 +49,14 @@ func TestCatalogMoneyContract(t *testing.T) {
 	checkDetailValue(t, "EquipmentDetail", "cost", "equipment.v1.Equipment", "Money", "catalog.v1.Money")
 	checkDetailValue(t, "BackgroundStartingEquipment", "money", "backgrounds.v1.StartingEquipment", "Money", "catalog.v1.Money")
 }
+
+func TestMonsterDescriptionContract(t *testing.T) {
+	message, err := protoregistry.GlobalFiles.FindDescriptorByName("monsters.v1.Monster")
+	if err != nil {
+		t.Fatal(err)
+	}
+	field := message.(protoreflect.MessageDescriptor).Fields().ByName("description")
+	if field.Cardinality() != protoreflect.Repeated || field.Kind() != protoreflect.StringKind {
+		t.Fatal("Monster.description must be ordered paragraphs")
+	}
+}

@@ -219,7 +219,7 @@ func TestDecodeNestedOptionDamageAndSpellcastingPresence(t *testing.T) {
 		t.Fatal(err)
 	}
 	action := (*got.Actions)[0]
-	if action.ActionOptions.From.Options[0].Description != "Choose a pair." || action.ActionOptions.From.Options[0].Items[0].Description != "A claw attack." {
+	if action.ActionOptions.From.Options[0].Description[0] != "Choose a pair." || action.ActionOptions.From.Options[0].Items[0].Description[0] != "A claw attack." {
 		t.Fatalf("option descriptions = %+v, want parent and child descriptions", action.ActionOptions.From.Options)
 	}
 	if action.Damage[0].Choose != 1 || action.Damage[0].Type != "damage" || action.Damage[0].From == nil || action.Damage[0].From.Options[0].DamageDice != "1d8" || action.Damage[0].DC.DCValue == nil || *action.Damage[0].DC.DCValue != 13 {
@@ -299,9 +299,27 @@ func TestTypedMonsterCoversEveryPublishedSourceRecord(t *testing.T) {
 				delete(expected, ability)
 			}
 			expected["ability_scores"] = scores
+			expectMonsterParagraphs(expected)
 			if path := firstMonsterDifference(expected, actual, ""); path != "" {
 				t.Fatalf("%s %s differs at %s", filename, slug, path)
 			}
+		}
+	}
+}
+
+func expectMonsterParagraphs(value any) {
+	switch fields := value.(type) {
+	case map[string]any:
+		for key, child := range fields {
+			if text, ok := child.(string); key == "description" && ok {
+				fields[key] = []any{text}
+			} else {
+				expectMonsterParagraphs(child)
+			}
+		}
+	case []any:
+		for _, child := range fields {
+			expectMonsterParagraphs(child)
 		}
 	}
 }

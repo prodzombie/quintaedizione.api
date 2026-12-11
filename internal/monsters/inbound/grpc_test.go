@@ -91,7 +91,7 @@ func TestGetMonsterTypedStatBlock(t *testing.T) {
 	emptyComponents := []string{}
 	xpInLair := int64(1000)
 	actions := []monsters.Action{{
-		Name: "Multiattack", Description: "The monster attacks.",
+		Name: "Multiattack", Description: monsters.Paragraphs{"The monster attacks."},
 		Actions:       []monsters.ActionCount{{ActionName: "Tentacle", Count: "2", Type: "melee"}},
 		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: &monsters.OptionSet{OptionSetType: "options_array", Options: []monsters.ActionOption{{OptionType: "action", ActionName: "Bite", Count: "1", Type: "melee"}}}},
 		AttackBonus:   &attackBonus,
