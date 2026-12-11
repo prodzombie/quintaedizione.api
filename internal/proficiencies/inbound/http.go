@@ -38,5 +38,5 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 		shared.WriteError(w, err)
 		return
 	}
-	shared.WriteJSON(w, http.StatusOK, detail)
+	shared.WriteJSON(w, http.StatusOK, detail.Detail())
 }

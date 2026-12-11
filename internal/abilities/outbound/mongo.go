@@ -46,7 +46,7 @@ func (r *MongoRepository) find(ctx context.Context, collection, slug string) (*a
 	if r.edition == "5e" {
 		document.Data.Detail.Description = document.Data.LegacyDescription
 	} else {
-		document.Data.Detail.Description = document.Data.Description
+		document.Data.Detail.Description = []string{document.Data.Description}
 	}
 	return &document.Data.Detail, nil
 }

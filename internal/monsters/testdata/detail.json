@@ -215,19 +215,23 @@
           "value": 17
         }
       ],
-      "hit_points": 135,
-      "hit_dice": "18d10",
-      "hit_points_roll": "18d10+36",
+      "hit_points": {
+        "value": 135,
+        "dice": "18d10",
+        "roll": "18d10+36"
+      },
       "speed": {
         "walk": "10 ft.",
         "swim": "40 ft."
       },
-      "strength": 21,
-      "dexterity": 9,
-      "constitution": 15,
-      "intelligence": 18,
-      "wisdom": 15,
-      "charisma": 18,
+      "ability_scores": {
+        "strength": 21,
+        "dexterity": 9,
+        "constitution": 15,
+        "intelligence": 18,
+        "wisdom": 15,
+        "charisma": 18
+      },
       "proficiencies": [
         {
           "value": 6,
@@ -280,11 +284,15 @@
       "special_abilities": [
         {
           "name": "Amphibious",
-          "description": "The aboleth can breathe air and water."
+          "description": [
+            "The aboleth can breathe air and water."
+          ]
         },
         {
           "name": "Mucous Cloud",
-          "description": "While underwater, the aboleth is surrounded by transformative mucus. A creature that touches the aboleth or that hits it with a melee attack while within 5 ft. of it must make a DC 14 Constitution saving throw. On a failure, the creature is diseased for 1d4 hours. The diseased creature can breathe only underwater.",
+          "description": [
+            "While underwater, the aboleth is surrounded by transformative mucus. A creature that touches the aboleth or that hits it with a melee attack while within 5 ft. of it must make a DC 14 Constitution saving throw. On a failure, the creature is diseased for 1d4 hours. The diseased creature can breathe only underwater."
+          ],
           "dc": {
             "dc_type": {
               "slug": "con",
@@ -296,14 +304,18 @@
         },
         {
           "name": "Probing Telepathy",
-          "description": "If a creature communicates telepathically with the aboleth, the aboleth learns the creature's greatest desires if the aboleth can see the creature."
+          "description": [
+            "If a creature communicates telepathically with the aboleth, the aboleth learns the creature's greatest desires if the aboleth can see the creature."
+          ]
         }
       ],
       "actions": [
         {
           "name": "Multiattack",
           "multiattack_type": "actions",
-          "description": "The aboleth makes three tentacle attacks.",
+          "description": [
+            "The aboleth makes three tentacle attacks."
+          ],
           "actions": [
             {
               "action_name": "Tentacle",
@@ -314,7 +326,9 @@
         },
         {
           "name": "Tentacle",
-          "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or become diseased. The disease has no effect for 1 minute and can be removed by any magic that cures disease. After 1 minute, the diseased creature's skin becomes translucent and slimy, the creature can't regain hit points unless it is underwater, and the disease can be removed only by heal or another disease-curing spell of 6th level or higher. When the creature is outside a body of water, it takes 6 (1d12) acid damage every 10 minutes unless moisture is applied to the skin before 10 minutes have passed.",
+          "description": [
+            "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or become diseased. The disease has no effect for 1 minute and can be removed by any magic that cures disease. After 1 minute, the diseased creature's skin becomes translucent and slimy, the creature can't regain hit points unless it is underwater, and the disease can be removed only by heal or another disease-curing spell of 6th level or higher. When the creature is outside a body of water, it takes 6 (1d12) acid damage every 10 minutes unless moisture is applied to the skin before 10 minutes have passed."
+          ],
           "attack_bonus": 9,
           "dc": {
             "dc_type": {
@@ -343,7 +357,9 @@
         },
         {
           "name": "Tail",
-          "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage.",
+          "description": [
+            "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage."
+          ],
           "attack_bonus": 9,
           "damage": [
             {
@@ -357,7 +373,9 @@
         },
         {
           "name": "Enslave",
-          "description": "The aboleth targets one creature it can see within 30 ft. of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth's control and can't take reactions, and the aboleth and the target can communicate telepathically with each other over any distance.\nWhenever the charmed target takes damage, the target can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth.",
+          "description": [
+            "The aboleth targets one creature it can see within 30 ft. of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth's control and can't take reactions, and the aboleth and the target can communicate telepathically with each other over any distance.\nWhenever the charmed target takes damage, the target can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth."
+          ],
           "usage": {
             "type": "per day",
             "times": 3
@@ -375,15 +393,21 @@
       "legendary_actions": [
         {
           "name": "Detect",
-          "description": "The aboleth makes a Wisdom (Perception) check."
+          "description": [
+            "The aboleth makes a Wisdom (Perception) check."
+          ]
         },
         {
           "name": "Tail Swipe",
-          "description": "The aboleth makes one tail attack."
+          "description": [
+            "The aboleth makes one tail attack."
+          ]
         },
         {
           "name": "Psychic Drain (Costs 2 Actions)",
-          "description": "One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points equal to the damage the creature takes.",
+          "description": [
+            "One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points equal to the damage the creature takes."
+          ],
           "damage": [
             {
               "damage_type": {
@@ -896,18 +920,23 @@
           "value": 17
         }
       ],
-      "hit_points": 150,
-      "hit_dice": "20d10",
+      "hit_points": {
+        "value": 150,
+        "dice": "20d10",
+        "roll": "20d10 + 40"
+      },
       "speed": {
         "walk": "10 ft.",
         "swim": "40 ft."
       },
-      "strength": 21,
-      "dexterity": 9,
-      "constitution": 15,
-      "intelligence": 18,
-      "wisdom": 15,
-      "charisma": 18,
+      "ability_scores": {
+        "strength": 21,
+        "dexterity": 9,
+        "constitution": 15,
+        "intelligence": 18,
+        "wisdom": 15,
+        "charisma": 18
+      },
       "damage_resistances": [],
       "damage_vulnerabilities": [],
       "damage_immunities": [],
@@ -921,15 +950,21 @@
       "special_abilities": [
         {
           "name": "Amphibious",
-          "description": "The aboleth can breathe air and water."
+          "description": [
+            "The aboleth can breathe air and water."
+          ]
         },
         {
           "name": "Eldritch Restoration",
-          "description": "If destroyed, the aboleth gains a new body in 5d10 days, reviving with all its Hit Points in the Far Realm or another location chosen by the GM."
+          "description": [
+            "If destroyed, the aboleth gains a new body in 5d10 days, reviving with all its Hit Points in the Far Realm or another location chosen by the GM."
+          ]
         },
         {
           "name": "Legendary Resistance",
-          "description": "If the aboleth fails a saving throw, it can choose to succeed instead.",
+          "description": [
+            "If the aboleth fails a saving throw, it can choose to succeed instead."
+          ],
           "usage": {
             "type": "per day",
             "times": 3,
@@ -938,7 +973,9 @@
         },
         {
           "name": "Mucus Cloud",
-          "description": "While underwater, the aboleth is surrounded by mucus. Constitution Saving Throw: DC 14, each creature in a 5-foot Emanation originating from the aboleth at the end of the aboleth’s turn. Failure: The target is cursed. Until the curse ends, the target’s skin becomes slimy, the target can breathe air and water, and it can’t regain Hit Points unless it is underwater. While the cursed creature is outside a body of water, the creature takes 6 (1d12) Acid damage at the end of every 10 minutes unless moisture is applied to its skin before those minutes have passed.",
+          "description": [
+            "While underwater, the aboleth is surrounded by mucus. Constitution Saving Throw: DC 14, each creature in a 5-foot Emanation originating from the aboleth at the end of the aboleth’s turn. Failure: The target is cursed. Until the curse ends, the target’s skin becomes slimy, the target can breathe air and water, and it can’t regain Hit Points unless it is underwater. While the cursed creature is outside a body of water, the creature takes 6 (1d12) Acid damage at the end of every 10 minutes unless moisture is applied to its skin before those minutes have passed."
+          ],
           "damage": [
             {
               "damage_type": {
@@ -959,13 +996,17 @@
         },
         {
           "name": "Probing Telepathy",
-          "description": "If a creature the aboleth can see communicates telepathically with the aboleth, the aboleth learns the creature’s greatest desires."
+          "description": [
+            "If a creature the aboleth can see communicates telepathically with the aboleth, the aboleth learns the creature’s greatest desires."
+          ]
         }
       ],
       "actions": [
         {
           "name": "Multiattack",
-          "description": "The aboleth makes two Tentacle attacks and uses either Consume Memories or Dominate Mind if available.",
+          "description": [
+            "The aboleth makes two Tentacle attacks and uses either Consume Memories or Dominate Mind if available."
+          ],
           "multiattack_type": "actions",
           "actions": [
             {
@@ -998,7 +1039,9 @@
         },
         {
           "name": "Tentacle",
-          "description": "Melee Attack Roll: +9, reach 15 ft. Hit: 12 (2d6 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of four tentacles.",
+          "description": [
+            "Melee Attack Roll: +9, reach 15 ft. Hit: 12 (2d6 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of four tentacles."
+          ],
           "damage": [
             {
               "damage_type": {
@@ -1020,7 +1063,9 @@
         },
         {
           "name": "Consume Memories",
-          "description": "Intelligence Saving Throw: DC 16, one creature within 30 feet that is Charmed or Grappled by the aboleth. Failure: 10 (3d6) Psychic damage. Success: Half damage. Failure or Success: The aboleth gains the target’s memories if the target is a Humanoid and is reduced to 0 Hit Points by this action.",
+          "description": [
+            "Intelligence Saving Throw: DC 16, one creature within 30 feet that is Charmed or Grappled by the aboleth. Failure: 10 (3d6) Psychic damage. Success: Half damage. Failure or Success: The aboleth gains the target’s memories if the target is a Humanoid and is reduced to 0 Hit Points by this action."
+          ],
           "damage": [
             {
               "damage_type": {
@@ -1041,7 +1086,9 @@
         },
         {
           "name": "Dominate Mind",
-          "description": "Wisdom Saving Throw: DC 16, one creature the aboleth can see within 30 feet. Failure: The target has the Charmed condition until the aboleth dies or is on a different plane of existence from the target. While Charmed, the target acts as an ally to the aboleth and is under its control while within 60 feet of it. In addition, the aboleth and the target can communicate telepathically with each other over any distance. The target repeats the save whenever it takes damage as well as after every 24 hours it spends at least 1 mile away from the aboleth, ending the effect on itself on a success.",
+          "description": [
+            "Wisdom Saving Throw: DC 16, one creature the aboleth can see within 30 feet. Failure: The target has the Charmed condition until the aboleth dies or is on a different plane of existence from the target. While Charmed, the target acts as an ally to the aboleth and is under its control while within 60 feet of it. In addition, the aboleth and the target can communicate telepathically with each other over any distance. The target repeats the save whenever it takes damage as well as after every 24 hours it spends at least 1 mile away from the aboleth, ending the effect on itself on a success."
+          ],
           "dc": {
             "dc_type": {
               "slug": "wis",
@@ -1059,16 +1106,19 @@
       "legendary_actions": [
         {
           "name": "Lash",
-          "description": "The aboleth makes one Tentacle attack."
+          "description": [
+            "The aboleth makes one Tentacle attack."
+          ]
         },
         {
           "name": "Psychic Drain",
-          "description": "If the aboleth has at least one creature Charmed or Grappled, it uses Consume Memories and regains 5 (1d10) Hit Points."
+          "description": [
+            "If the aboleth has at least one creature Charmed or Grappled, it uses Consume Memories and regains 5 (1d10) Hit Points."
+          ]
         }
       ],
       "slug": "aboleth",
       "image": "/api/images/monsters/aboleth.png",
-      "hit_points_roll": "20d10 + 40",
       "proficiencies": [
         {
           "value": 3,

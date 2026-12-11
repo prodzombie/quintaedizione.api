@@ -21,7 +21,7 @@ func TestGetDamageTypeReturnsDetails(t *testing.T) {
 			t.Fatalf("lookup received context %v, slug %q", c, slug)
 		}
 		field := "Corrosive liquids, digestive enzymes"
-		return &damagetypes.DamageType{Slug: "acid", Name: "Acid", Text: &field}, nil
+		return &damagetypes.DamageType{Slug: "acid", Name: "Acid", Description: []string{field}}, nil
 	})
 	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetDamageType(ctx, &damagetypesv1.GetDamageTypeRequest{Slug: "acid"})
@@ -29,7 +29,7 @@ func TestGetDamageTypeReturnsDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetDamageType()
-	if got.GetSlug() != "acid" || got.GetName() != "Acid" || got.GetDescription() != "Corrosive liquids, digestive enzymes" {
+	if got.GetSlug() != "acid" || got.GetName() != "Acid" || len(got.GetDescription()) != 1 || got.GetDescription()[0] != "Corrosive liquids, digestive enzymes" {
 		t.Fatalf("unexpected details: %v", got)
 	}
 }

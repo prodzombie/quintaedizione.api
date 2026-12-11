@@ -2,11 +2,67 @@ syntax = "proto3";
 
 package spells.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1";
 
 message Spell {
   string slug = 1;
   string name = 2;
-  string range = 3;
-  string school_slug = 4;
+  reserved 3, 4;
+  optional int32 level = 5;
+  catalog.v1.Reference school = 6;
+  repeated string description = 7;
+  repeated string higher_level = 8;
+  repeated catalog.v1.Reference classes = 9;
+  repeated catalog.v1.Reference subclasses = 10;
+  Casting casting = 11;
+  Targeting targeting = 12;
+  Duration duration = 13;
+  Effects effects = 14;
+}
+
+message Casting {
+  optional string time = 1;
+  optional bool ritual = 2;
+  Components components = 3;
+}
+
+message Components {
+  repeated string codes = 1;
+  optional string material = 2;
+}
+
+message Targeting {
+  optional string range = 1;
+  Area area_of_effect = 2;
+}
+
+message Area {
+  string type = 1;
+  int32 size = 2;
+}
+
+message Duration {
+  optional string text = 1;
+  optional bool concentration = 2;
+}
+
+message Effects {
+  optional string attack_type = 1;
+  Save saving_throw = 2;
+  repeated Damage damage = 3;
+  map<string, string> heal_at_slot_level = 4;
+}
+
+message Save {
+  catalog.v1.Reference dc_type = 1;
+  optional string dc_success = 2;
+  optional string description = 3;
+}
+
+message Damage {
+  catalog.v1.Reference damage_type = 1;
+  map<string, string> damage_at_slot_level = 2;
+  map<string, string> damage_at_character_level = 3;
 }

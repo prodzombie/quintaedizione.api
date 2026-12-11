@@ -38,5 +38,9 @@ func (h *GRPCHandler) GetMagicItem(ctx context.Context, req *pb.GetMagicItemRequ
 		return nil, platformgrpc.ReadError(err, "magic item", req.GetSlug())
 	}
 
-	return &pb.GetMagicItemResponse{MagicItem: &pb.MagicItem{Slug: record.Slug, Name: record.Name, RarityName: record.Rarity.Name}}, nil
+	item := &pb.MagicItem{}
+	if err := platformgrpc.DecodeDetail(record, item); err != nil {
+		return nil, platformgrpc.ReadError(err, "magic item", req.GetSlug())
+	}
+	return &pb.GetMagicItemResponse{MagicItem: item}, nil
 }

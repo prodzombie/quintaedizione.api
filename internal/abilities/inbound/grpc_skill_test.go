@@ -20,7 +20,7 @@ func (r skillRepo) FindSkill(ctx context.Context, slug string) (*abilities.Detai
 		r.t.Fatal("unexpected lookup", slug)
 	}
 
-	return &abilities.Detail{Slug: slug, Name: "Athletics", AbilityScore: &abilities.Reference{Slug: "str", Name: "STR"}}, nil
+	return &abilities.Detail{Slug: slug, Name: "Athletics", Description: []string{"Physical exertion."}, AbilityScore: &abilities.Reference{Slug: "str", Name: "STR"}}, nil
 }
 
 func TestGetSkillDetail(t *testing.T) {
@@ -31,7 +31,7 @@ func TestGetSkillDetail(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetSkill()
-	if detail.GetSlug() != "athletics" || detail.GetName() != "Athletics" || detail.GetAbilityScore().GetSlug() != "str" || detail.GetAbilityScore().GetName() != "STR" {
+	if len(detail.GetDescription()) != 1 || detail.GetDescription()[0] != "Physical exertion." || detail.GetSlug() != "athletics" || detail.GetName() != "Athletics" || detail.GetAbilityScore().GetSlug() != "str" || detail.GetAbilityScore().GetName() != "STR" {
 		t.Fatalf("GetSkill returned %v", detail)
 	}
 }

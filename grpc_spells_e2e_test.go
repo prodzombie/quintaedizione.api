@@ -59,7 +59,7 @@ func TestE2E_GRPCGetSpell(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetSpell()
-	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetRange() != "90 feet" || detail.GetSchoolSlug() != "evocation" {
+	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetTargeting().GetRange() != "90 feet" || detail.GetSchool().GetSlug() != "evocation" {
 		t.Fatalf("GetSpell = %v, want Acid Arrow with range %q", detail, "90 feet")
 	}
 }

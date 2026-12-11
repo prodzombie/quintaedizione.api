@@ -7,6 +7,7 @@
 package magicitemsv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,12 +23,18 @@ const (
 )
 
 type MagicItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	RarityName    string                 `protobuf:"bytes,3,opt,name=rarity_name,json=rarityName,proto3" json:"rarity_name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Slug              string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name              string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Rarity            *Rarity                `protobuf:"bytes,10,opt,name=rarity,proto3" json:"rarity,omitempty"`
+	EquipmentCategory *v1.Reference          `protobuf:"bytes,4,opt,name=equipment_category,json=equipmentCategory,proto3" json:"equipment_category,omitempty"`
+	Description       []string               `protobuf:"bytes,5,rep,name=description,proto3" json:"description,omitempty"`
+	Image             *string                `protobuf:"bytes,6,opt,name=image,proto3,oneof" json:"image,omitempty"`
+	Variants          *Variants              `protobuf:"bytes,7,opt,name=variants,proto3" json:"variants,omitempty"`
+	Attunement        *Attunement            `protobuf:"bytes,8,opt,name=attunement,proto3" json:"attunement,omitempty"`
+	LimitedTo         *string                `protobuf:"bytes,9,opt,name=limited_to,json=limitedTo,proto3,oneof" json:"limited_to,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *MagicItem) Reset() {
@@ -74,9 +81,199 @@ func (x *MagicItem) GetName() string {
 	return ""
 }
 
-func (x *MagicItem) GetRarityName() string {
+func (x *MagicItem) GetRarity() *Rarity {
 	if x != nil {
-		return x.RarityName
+		return x.Rarity
+	}
+	return nil
+}
+
+func (x *MagicItem) GetEquipmentCategory() *v1.Reference {
+	if x != nil {
+		return x.EquipmentCategory
+	}
+	return nil
+}
+
+func (x *MagicItem) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *MagicItem) GetImage() string {
+	if x != nil && x.Image != nil {
+		return *x.Image
+	}
+	return ""
+}
+
+func (x *MagicItem) GetVariants() *Variants {
+	if x != nil {
+		return x.Variants
+	}
+	return nil
+}
+
+func (x *MagicItem) GetAttunement() *Attunement {
+	if x != nil {
+		return x.Attunement
+	}
+	return nil
+}
+
+func (x *MagicItem) GetLimitedTo() string {
+	if x != nil && x.LimitedTo != nil {
+		return *x.LimitedTo
+	}
+	return ""
+}
+
+type Rarity struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Rarity) Reset() {
+	*x = Rarity{}
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Rarity) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Rarity) ProtoMessage() {}
+
+func (x *Rarity) ProtoReflect() protoreflect.Message {
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Rarity.ProtoReflect.Descriptor instead.
+func (*Rarity) Descriptor() ([]byte, []int) {
+	return file_magicitems_v1_magic_item_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Rarity) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type Variants struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	IsVariant     bool                   `protobuf:"varint,1,opt,name=is_variant,json=isVariant,proto3" json:"is_variant,omitempty"`
+	Entries       []*v1.Reference        `protobuf:"bytes,2,rep,name=entries,proto3" json:"entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Variants) Reset() {
+	*x = Variants{}
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Variants) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Variants) ProtoMessage() {}
+
+func (x *Variants) ProtoReflect() protoreflect.Message {
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Variants.ProtoReflect.Descriptor instead.
+func (*Variants) Descriptor() ([]byte, []int) {
+	return file_magicitems_v1_magic_item_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Variants) GetIsVariant() bool {
+	if x != nil {
+		return x.IsVariant
+	}
+	return false
+}
+
+func (x *Variants) GetEntries() []*v1.Reference {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+type Attunement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Required      bool                   `protobuf:"varint,1,opt,name=required,proto3" json:"required,omitempty"`
+	Restriction   *string                `protobuf:"bytes,2,opt,name=restriction,proto3,oneof" json:"restriction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Attunement) Reset() {
+	*x = Attunement{}
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Attunement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Attunement) ProtoMessage() {}
+
+func (x *Attunement) ProtoReflect() protoreflect.Message {
+	mi := &file_magicitems_v1_magic_item_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Attunement.ProtoReflect.Descriptor instead.
+func (*Attunement) Descriptor() ([]byte, []int) {
+	return file_magicitems_v1_magic_item_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Attunement) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *Attunement) GetRestriction() string {
+	if x != nil && x.Restriction != nil {
+		return *x.Restriction
 	}
 	return ""
 }
@@ -85,12 +282,34 @@ var File_magicitems_v1_magic_item_proto protoreflect.FileDescriptor
 
 const file_magicitems_v1_magic_item_proto_rawDesc = "" +
 	"\n" +
-	"\x1emagicitems/v1/magic_item.proto\x12\rmagicitems.v1\"T\n" +
+	"\x1emagicitems/v1/magic_item.proto\x12\rmagicitems.v1\x1a\x1acatalog/v1/reference.proto\"\x98\x03\n" +
 	"\tMagicItem\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
-	"\vrarity_name\x18\x03 \x01(\tR\n" +
-	"rarityNameBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12-\n" +
+	"\x06rarity\x18\n" +
+	" \x01(\v2\x15.magicitems.v1.RarityR\x06rarity\x12D\n" +
+	"\x12equipment_category\x18\x04 \x01(\v2\x15.catalog.v1.ReferenceR\x11equipmentCategory\x12 \n" +
+	"\vdescription\x18\x05 \x03(\tR\vdescription\x12\x19\n" +
+	"\x05image\x18\x06 \x01(\tH\x00R\x05image\x88\x01\x01\x123\n" +
+	"\bvariants\x18\a \x01(\v2\x17.magicitems.v1.VariantsR\bvariants\x129\n" +
+	"\n" +
+	"attunement\x18\b \x01(\v2\x19.magicitems.v1.AttunementR\n" +
+	"attunement\x12\"\n" +
+	"\n" +
+	"limited_to\x18\t \x01(\tH\x01R\tlimitedTo\x88\x01\x01B\b\n" +
+	"\x06_imageB\r\n" +
+	"\v_limited_toJ\x04\b\x03\x10\x04\"\x1c\n" +
+	"\x06Rarity\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"Z\n" +
+	"\bVariants\x12\x1d\n" +
+	"\n" +
+	"is_variant\x18\x01 \x01(\bR\tisVariant\x12/\n" +
+	"\aentries\x18\x02 \x03(\v2\x15.catalog.v1.ReferenceR\aentries\"_\n" +
+	"\n" +
+	"Attunement\x12\x1a\n" +
+	"\brequired\x18\x01 \x01(\bR\brequired\x12%\n" +
+	"\vrestriction\x18\x02 \x01(\tH\x00R\vrestriction\x88\x01\x01B\x0e\n" +
+	"\f_restrictionBOZMgithub.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1b\x06proto3"
 
 var (
 	file_magicitems_v1_magic_item_proto_rawDescOnce sync.Once
@@ -104,16 +323,25 @@ func file_magicitems_v1_magic_item_proto_rawDescGZIP() []byte {
 	return file_magicitems_v1_magic_item_proto_rawDescData
 }
 
-var file_magicitems_v1_magic_item_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_magicitems_v1_magic_item_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_magicitems_v1_magic_item_proto_goTypes = []any{
-	(*MagicItem)(nil), // 0: magicitems.v1.MagicItem
+	(*MagicItem)(nil),    // 0: magicitems.v1.MagicItem
+	(*Rarity)(nil),       // 1: magicitems.v1.Rarity
+	(*Variants)(nil),     // 2: magicitems.v1.Variants
+	(*Attunement)(nil),   // 3: magicitems.v1.Attunement
+	(*v1.Reference)(nil), // 4: catalog.v1.Reference
 }
 var file_magicitems_v1_magic_item_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: magicitems.v1.MagicItem.rarity:type_name -> magicitems.v1.Rarity
+	4, // 1: magicitems.v1.MagicItem.equipment_category:type_name -> catalog.v1.Reference
+	2, // 2: magicitems.v1.MagicItem.variants:type_name -> magicitems.v1.Variants
+	3, // 3: magicitems.v1.MagicItem.attunement:type_name -> magicitems.v1.Attunement
+	4, // 4: magicitems.v1.Variants.entries:type_name -> catalog.v1.Reference
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_magicitems_v1_magic_item_proto_init() }
@@ -121,13 +349,15 @@ func file_magicitems_v1_magic_item_proto_init() {
 	if File_magicitems_v1_magic_item_proto != nil {
 		return
 	}
+	file_magicitems_v1_magic_item_proto_msgTypes[0].OneofWrappers = []any{}
+	file_magicitems_v1_magic_item_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_magicitems_v1_magic_item_proto_rawDesc), len(file_magicitems_v1_magic_item_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

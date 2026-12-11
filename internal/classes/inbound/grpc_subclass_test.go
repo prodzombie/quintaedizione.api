@@ -37,7 +37,7 @@ func TestGetSubclassDetail(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetSubclass()
-	if detail.GetSlug() != "path-of-the-berserker" || detail.GetName() != "Path of the Berserker" || detail.GetFlavor() != "Primal Path" {
+	if detail.GetSlug() != "path-of-the-berserker" || detail.GetName() != "Path of the Berserker" || detail.GetFlavor() != "Primal Path" || detail.GetProgression() == nil {
 		t.Fatalf("GetSubclass returned %v", detail)
 	}
 }

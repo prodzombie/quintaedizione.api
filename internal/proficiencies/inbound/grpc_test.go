@@ -27,7 +27,7 @@ func TestGetProficiency(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := resp.GetProficiency()
-	if detail.GetSlug() != "light-armor" || detail.GetName() != "Light Armor" || detail.GetReferenceSlug() != "light-armor" {
+	if detail.GetSlug() != "light-armor" || detail.GetName() != "Light Armor" || detail.GetSubject().GetReference().GetSlug() != "light-armor" {
 		t.Fatalf("GetProficiency = %v, want Light Armor with reference_slug %q", detail, "light-armor")
 	}
 }

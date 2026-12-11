@@ -21,7 +21,7 @@ func TestGetConditionReturnsDetails(t *testing.T) {
 			t.Fatalf("lookup received context %v, slug %q", c, slug)
 		}
 		field := "Can't see."
-		return &conditions.Condition{Slug: "blinded", Name: "Blinded", Text: &field}, nil
+		return &conditions.Condition{Slug: "blinded", Name: "Blinded", Description: []string{field}}, nil
 	})
 	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetCondition(ctx, &conditionsv1.GetConditionRequest{Slug: "blinded"})
@@ -29,7 +29,7 @@ func TestGetConditionReturnsDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetCondition()
-	if got.GetSlug() != "blinded" || got.GetName() != "Blinded" || got.GetDescription() != "Can't see." {
+	if got.GetSlug() != "blinded" || got.GetName() != "Blinded" || len(got.GetDescription()) != 1 || got.GetDescription()[0] != "Can't see." {
 		t.Fatalf("unexpected details: %v", got)
 	}
 }

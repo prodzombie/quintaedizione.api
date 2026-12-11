@@ -20,7 +20,7 @@ func (r alignmentRepo) GetBySlug(ctx context.Context, slug string) (*alignments.
 		r.t.Fatal("unexpected lookup", slug)
 	}
 
-	return &alignments.Alignment{Slug: slug, Name: "Lawful Good", Abbreviation: "LG", Description: "Lawful Good creatures endeavor to do the right thing as expected by society."}, nil
+	return &alignments.Alignment{Slug: slug, Name: "Lawful Good", Abbreviation: "LG", Description: []string{"Lawful Good creatures endeavor to do the right thing as expected by society."}}, nil
 }
 
 func TestGetAlignmentDetail(t *testing.T) {
@@ -31,7 +31,7 @@ func TestGetAlignmentDetail(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetAlignment()
-	if detail.GetSlug() != "lawful-good" || detail.GetName() != "Lawful Good" || detail.GetAbbreviation() != "LG" || detail.GetDescription() != "Lawful Good creatures endeavor to do the right thing as expected by society." {
+	if detail.GetSlug() != "lawful-good" || detail.GetName() != "Lawful Good" || detail.GetAbbreviation() != "LG" || len(detail.GetDescription()) != 1 || detail.GetDescription()[0] != "Lawful Good creatures endeavor to do the right thing as expected by society." {
 		t.Fatalf("GetAlignment returned %v", detail)
 	}
 }

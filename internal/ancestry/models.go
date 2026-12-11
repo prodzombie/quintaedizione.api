@@ -25,7 +25,7 @@ type Child struct {
 	Name           string          `json:"name" bson:"name"`
 	Race           *Reference      `json:"race,omitempty" bson:"race,omitempty"`
 	Species        *Reference      `json:"species,omitempty" bson:"species,omitempty"`
-	Description    *string         `json:"description,omitempty" bson:"desc"`
+	Description    []string        `json:"description,omitempty" bson:"-"`
 	AbilityBonuses *[]AbilityBonus `json:"ability_bonuses,omitempty" bson:"ability_bonuses,omitempty"`
 	RacialTraits   *[]Reference    `json:"racial_traits,omitempty" bson:"racial_traits,omitempty"`
 	DamageType     *Reference      `json:"damage_type,omitempty" bson:"damage_type,omitempty"`

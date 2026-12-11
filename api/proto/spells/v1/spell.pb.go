@@ -7,6 +7,7 @@
 package spellsv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -25,8 +26,16 @@ type Spell struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Range         string                 `protobuf:"bytes,3,opt,name=range,proto3" json:"range,omitempty"`
-	SchoolSlug    string                 `protobuf:"bytes,4,opt,name=school_slug,json=schoolSlug,proto3" json:"school_slug,omitempty"`
+	Level         *int32                 `protobuf:"varint,5,opt,name=level,proto3,oneof" json:"level,omitempty"`
+	School        *v1.Reference          `protobuf:"bytes,6,opt,name=school,proto3" json:"school,omitempty"`
+	Description   []string               `protobuf:"bytes,7,rep,name=description,proto3" json:"description,omitempty"`
+	HigherLevel   []string               `protobuf:"bytes,8,rep,name=higher_level,json=higherLevel,proto3" json:"higher_level,omitempty"`
+	Classes       []*v1.Reference        `protobuf:"bytes,9,rep,name=classes,proto3" json:"classes,omitempty"`
+	Subclasses    []*v1.Reference        `protobuf:"bytes,10,rep,name=subclasses,proto3" json:"subclasses,omitempty"`
+	Casting       *Casting               `protobuf:"bytes,11,opt,name=casting,proto3" json:"casting,omitempty"`
+	Targeting     *Targeting             `protobuf:"bytes,12,opt,name=targeting,proto3" json:"targeting,omitempty"`
+	Duration      *Duration              `protobuf:"bytes,13,opt,name=duration,proto3" json:"duration,omitempty"`
+	Effects       *Effects               `protobuf:"bytes,14,opt,name=effects,proto3" json:"effects,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -75,31 +84,607 @@ func (x *Spell) GetName() string {
 	return ""
 }
 
-func (x *Spell) GetRange() string {
+func (x *Spell) GetLevel() int32 {
+	if x != nil && x.Level != nil {
+		return *x.Level
+	}
+	return 0
+}
+
+func (x *Spell) GetSchool() *v1.Reference {
 	if x != nil {
-		return x.Range
+		return x.School
+	}
+	return nil
+}
+
+func (x *Spell) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *Spell) GetHigherLevel() []string {
+	if x != nil {
+		return x.HigherLevel
+	}
+	return nil
+}
+
+func (x *Spell) GetClasses() []*v1.Reference {
+	if x != nil {
+		return x.Classes
+	}
+	return nil
+}
+
+func (x *Spell) GetSubclasses() []*v1.Reference {
+	if x != nil {
+		return x.Subclasses
+	}
+	return nil
+}
+
+func (x *Spell) GetCasting() *Casting {
+	if x != nil {
+		return x.Casting
+	}
+	return nil
+}
+
+func (x *Spell) GetTargeting() *Targeting {
+	if x != nil {
+		return x.Targeting
+	}
+	return nil
+}
+
+func (x *Spell) GetDuration() *Duration {
+	if x != nil {
+		return x.Duration
+	}
+	return nil
+}
+
+func (x *Spell) GetEffects() *Effects {
+	if x != nil {
+		return x.Effects
+	}
+	return nil
+}
+
+type Casting struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Time          *string                `protobuf:"bytes,1,opt,name=time,proto3,oneof" json:"time,omitempty"`
+	Ritual        *bool                  `protobuf:"varint,2,opt,name=ritual,proto3,oneof" json:"ritual,omitempty"`
+	Components    *Components            `protobuf:"bytes,3,opt,name=components,proto3" json:"components,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Casting) Reset() {
+	*x = Casting{}
+	mi := &file_spells_v1_spell_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Casting) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Casting) ProtoMessage() {}
+
+func (x *Casting) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Casting.ProtoReflect.Descriptor instead.
+func (*Casting) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Casting) GetTime() string {
+	if x != nil && x.Time != nil {
+		return *x.Time
 	}
 	return ""
 }
 
-func (x *Spell) GetSchoolSlug() string {
+func (x *Casting) GetRitual() bool {
+	if x != nil && x.Ritual != nil {
+		return *x.Ritual
+	}
+	return false
+}
+
+func (x *Casting) GetComponents() *Components {
 	if x != nil {
-		return x.SchoolSlug
+		return x.Components
+	}
+	return nil
+}
+
+type Components struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Codes         []string               `protobuf:"bytes,1,rep,name=codes,proto3" json:"codes,omitempty"`
+	Material      *string                `protobuf:"bytes,2,opt,name=material,proto3,oneof" json:"material,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Components) Reset() {
+	*x = Components{}
+	mi := &file_spells_v1_spell_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Components) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Components) ProtoMessage() {}
+
+func (x *Components) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Components.ProtoReflect.Descriptor instead.
+func (*Components) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Components) GetCodes() []string {
+	if x != nil {
+		return x.Codes
+	}
+	return nil
+}
+
+func (x *Components) GetMaterial() string {
+	if x != nil && x.Material != nil {
+		return *x.Material
 	}
 	return ""
+}
+
+type Targeting struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Range         *string                `protobuf:"bytes,1,opt,name=range,proto3,oneof" json:"range,omitempty"`
+	AreaOfEffect  *Area                  `protobuf:"bytes,2,opt,name=area_of_effect,json=areaOfEffect,proto3" json:"area_of_effect,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Targeting) Reset() {
+	*x = Targeting{}
+	mi := &file_spells_v1_spell_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Targeting) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Targeting) ProtoMessage() {}
+
+func (x *Targeting) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Targeting.ProtoReflect.Descriptor instead.
+func (*Targeting) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Targeting) GetRange() string {
+	if x != nil && x.Range != nil {
+		return *x.Range
+	}
+	return ""
+}
+
+func (x *Targeting) GetAreaOfEffect() *Area {
+	if x != nil {
+		return x.AreaOfEffect
+	}
+	return nil
+}
+
+type Area struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Size          int32                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Area) Reset() {
+	*x = Area{}
+	mi := &file_spells_v1_spell_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Area) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Area) ProtoMessage() {}
+
+func (x *Area) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Area.ProtoReflect.Descriptor instead.
+func (*Area) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Area) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Area) GetSize() int32 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+type Duration struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          *string                `protobuf:"bytes,1,opt,name=text,proto3,oneof" json:"text,omitempty"`
+	Concentration *bool                  `protobuf:"varint,2,opt,name=concentration,proto3,oneof" json:"concentration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Duration) Reset() {
+	*x = Duration{}
+	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Duration) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Duration) ProtoMessage() {}
+
+func (x *Duration) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Duration.ProtoReflect.Descriptor instead.
+func (*Duration) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Duration) GetText() string {
+	if x != nil && x.Text != nil {
+		return *x.Text
+	}
+	return ""
+}
+
+func (x *Duration) GetConcentration() bool {
+	if x != nil && x.Concentration != nil {
+		return *x.Concentration
+	}
+	return false
+}
+
+type Effects struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AttackType      *string                `protobuf:"bytes,1,opt,name=attack_type,json=attackType,proto3,oneof" json:"attack_type,omitempty"`
+	SavingThrow     *Save                  `protobuf:"bytes,2,opt,name=saving_throw,json=savingThrow,proto3" json:"saving_throw,omitempty"`
+	Damage          []*Damage              `protobuf:"bytes,3,rep,name=damage,proto3" json:"damage,omitempty"`
+	HealAtSlotLevel map[string]string      `protobuf:"bytes,4,rep,name=heal_at_slot_level,json=healAtSlotLevel,proto3" json:"heal_at_slot_level,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Effects) Reset() {
+	*x = Effects{}
+	mi := &file_spells_v1_spell_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Effects) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Effects) ProtoMessage() {}
+
+func (x *Effects) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Effects.ProtoReflect.Descriptor instead.
+func (*Effects) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Effects) GetAttackType() string {
+	if x != nil && x.AttackType != nil {
+		return *x.AttackType
+	}
+	return ""
+}
+
+func (x *Effects) GetSavingThrow() *Save {
+	if x != nil {
+		return x.SavingThrow
+	}
+	return nil
+}
+
+func (x *Effects) GetDamage() []*Damage {
+	if x != nil {
+		return x.Damage
+	}
+	return nil
+}
+
+func (x *Effects) GetHealAtSlotLevel() map[string]string {
+	if x != nil {
+		return x.HealAtSlotLevel
+	}
+	return nil
+}
+
+type Save struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DcType        *v1.Reference          `protobuf:"bytes,1,opt,name=dc_type,json=dcType,proto3" json:"dc_type,omitempty"`
+	DcSuccess     *string                `protobuf:"bytes,2,opt,name=dc_success,json=dcSuccess,proto3,oneof" json:"dc_success,omitempty"`
+	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Save) Reset() {
+	*x = Save{}
+	mi := &file_spells_v1_spell_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Save) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Save) ProtoMessage() {}
+
+func (x *Save) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Save.ProtoReflect.Descriptor instead.
+func (*Save) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Save) GetDcType() *v1.Reference {
+	if x != nil {
+		return x.DcType
+	}
+	return nil
+}
+
+func (x *Save) GetDcSuccess() string {
+	if x != nil && x.DcSuccess != nil {
+		return *x.DcSuccess
+	}
+	return ""
+}
+
+func (x *Save) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+type Damage struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	DamageType             *v1.Reference          `protobuf:"bytes,1,opt,name=damage_type,json=damageType,proto3" json:"damage_type,omitempty"`
+	DamageAtSlotLevel      map[string]string      `protobuf:"bytes,2,rep,name=damage_at_slot_level,json=damageAtSlotLevel,proto3" json:"damage_at_slot_level,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DamageAtCharacterLevel map[string]string      `protobuf:"bytes,3,rep,name=damage_at_character_level,json=damageAtCharacterLevel,proto3" json:"damage_at_character_level,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Damage) Reset() {
+	*x = Damage{}
+	mi := &file_spells_v1_spell_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Damage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Damage) ProtoMessage() {}
+
+func (x *Damage) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Damage.ProtoReflect.Descriptor instead.
+func (*Damage) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Damage) GetDamageType() *v1.Reference {
+	if x != nil {
+		return x.DamageType
+	}
+	return nil
+}
+
+func (x *Damage) GetDamageAtSlotLevel() map[string]string {
+	if x != nil {
+		return x.DamageAtSlotLevel
+	}
+	return nil
+}
+
+func (x *Damage) GetDamageAtCharacterLevel() map[string]string {
+	if x != nil {
+		return x.DamageAtCharacterLevel
+	}
+	return nil
 }
 
 var File_spells_v1_spell_proto protoreflect.FileDescriptor
 
 const file_spells_v1_spell_proto_rawDesc = "" +
 	"\n" +
-	"\x15spells/v1/spell.proto\x12\tspells.v1\"f\n" +
+	"\x15spells/v1/spell.proto\x12\tspells.v1\x1a\x1acatalog/v1/reference.proto\"\xfd\x03\n" +
 	"\x05Spell\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05range\x18\x03 \x01(\tR\x05range\x12\x1f\n" +
-	"\vschool_slug\x18\x04 \x01(\tR\n" +
-	"schoolSlugBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
+	"\x05level\x18\x05 \x01(\x05H\x00R\x05level\x88\x01\x01\x12-\n" +
+	"\x06school\x18\x06 \x01(\v2\x15.catalog.v1.ReferenceR\x06school\x12 \n" +
+	"\vdescription\x18\a \x03(\tR\vdescription\x12!\n" +
+	"\fhigher_level\x18\b \x03(\tR\vhigherLevel\x12/\n" +
+	"\aclasses\x18\t \x03(\v2\x15.catalog.v1.ReferenceR\aclasses\x125\n" +
+	"\n" +
+	"subclasses\x18\n" +
+	" \x03(\v2\x15.catalog.v1.ReferenceR\n" +
+	"subclasses\x12,\n" +
+	"\acasting\x18\v \x01(\v2\x12.spells.v1.CastingR\acasting\x122\n" +
+	"\ttargeting\x18\f \x01(\v2\x14.spells.v1.TargetingR\ttargeting\x12/\n" +
+	"\bduration\x18\r \x01(\v2\x13.spells.v1.DurationR\bduration\x12,\n" +
+	"\aeffects\x18\x0e \x01(\v2\x12.spells.v1.EffectsR\aeffectsB\b\n" +
+	"\x06_levelJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05\"\x8a\x01\n" +
+	"\aCasting\x12\x17\n" +
+	"\x04time\x18\x01 \x01(\tH\x00R\x04time\x88\x01\x01\x12\x1b\n" +
+	"\x06ritual\x18\x02 \x01(\bH\x01R\x06ritual\x88\x01\x01\x125\n" +
+	"\n" +
+	"components\x18\x03 \x01(\v2\x15.spells.v1.ComponentsR\n" +
+	"componentsB\a\n" +
+	"\x05_timeB\t\n" +
+	"\a_ritual\"P\n" +
+	"\n" +
+	"Components\x12\x14\n" +
+	"\x05codes\x18\x01 \x03(\tR\x05codes\x12\x1f\n" +
+	"\bmaterial\x18\x02 \x01(\tH\x00R\bmaterial\x88\x01\x01B\v\n" +
+	"\t_material\"g\n" +
+	"\tTargeting\x12\x19\n" +
+	"\x05range\x18\x01 \x01(\tH\x00R\x05range\x88\x01\x01\x125\n" +
+	"\x0earea_of_effect\x18\x02 \x01(\v2\x0f.spells.v1.AreaR\fareaOfEffectB\b\n" +
+	"\x06_range\".\n" +
+	"\x04Area\x12\x12\n" +
+	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
+	"\x04size\x18\x02 \x01(\x05R\x04size\"i\n" +
+	"\bDuration\x12\x17\n" +
+	"\x04text\x18\x01 \x01(\tH\x00R\x04text\x88\x01\x01\x12)\n" +
+	"\rconcentration\x18\x02 \x01(\bH\x01R\rconcentration\x88\x01\x01B\a\n" +
+	"\x05_textB\x10\n" +
+	"\x0e_concentration\"\xb8\x02\n" +
+	"\aEffects\x12$\n" +
+	"\vattack_type\x18\x01 \x01(\tH\x00R\n" +
+	"attackType\x88\x01\x01\x122\n" +
+	"\fsaving_throw\x18\x02 \x01(\v2\x0f.spells.v1.SaveR\vsavingThrow\x12)\n" +
+	"\x06damage\x18\x03 \x03(\v2\x11.spells.v1.DamageR\x06damage\x12T\n" +
+	"\x12heal_at_slot_level\x18\x04 \x03(\v2'.spells.v1.Effects.HealAtSlotLevelEntryR\x0fhealAtSlotLevel\x1aB\n" +
+	"\x14HealAtSlotLevelEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x0e\n" +
+	"\f_attack_type\"\xa0\x01\n" +
+	"\x04Save\x12.\n" +
+	"\adc_type\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x06dcType\x12\"\n" +
+	"\n" +
+	"dc_success\x18\x02 \x01(\tH\x00R\tdcSuccess\x88\x01\x01\x12%\n" +
+	"\vdescription\x18\x03 \x01(\tH\x01R\vdescription\x88\x01\x01B\r\n" +
+	"\v_dc_successB\x0e\n" +
+	"\f_description\"\x96\x03\n" +
+	"\x06Damage\x126\n" +
+	"\vdamage_type\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\n" +
+	"damageType\x12Y\n" +
+	"\x14damage_at_slot_level\x18\x02 \x03(\v2(.spells.v1.Damage.DamageAtSlotLevelEntryR\x11damageAtSlotLevel\x12h\n" +
+	"\x19damage_at_character_level\x18\x03 \x03(\v2-.spells.v1.Damage.DamageAtCharacterLevelEntryR\x16damageAtCharacterLevel\x1aD\n" +
+	"\x16DamageAtSlotLevelEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aI\n" +
+	"\x1bDamageAtCharacterLevelEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01BGZEgithub.com/prodzombie/quintaedizione.api/api/proto/spells/v1;spellsv1b\x06proto3"
 
 var (
 	file_spells_v1_spell_proto_rawDescOnce sync.Once
@@ -113,16 +698,44 @@ func file_spells_v1_spell_proto_rawDescGZIP() []byte {
 	return file_spells_v1_spell_proto_rawDescData
 }
 
-var file_spells_v1_spell_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_spells_v1_spell_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_spells_v1_spell_proto_goTypes = []any{
-	(*Spell)(nil), // 0: spells.v1.Spell
+	(*Spell)(nil),        // 0: spells.v1.Spell
+	(*Casting)(nil),      // 1: spells.v1.Casting
+	(*Components)(nil),   // 2: spells.v1.Components
+	(*Targeting)(nil),    // 3: spells.v1.Targeting
+	(*Area)(nil),         // 4: spells.v1.Area
+	(*Duration)(nil),     // 5: spells.v1.Duration
+	(*Effects)(nil),      // 6: spells.v1.Effects
+	(*Save)(nil),         // 7: spells.v1.Save
+	(*Damage)(nil),       // 8: spells.v1.Damage
+	nil,                  // 9: spells.v1.Effects.HealAtSlotLevelEntry
+	nil,                  // 10: spells.v1.Damage.DamageAtSlotLevelEntry
+	nil,                  // 11: spells.v1.Damage.DamageAtCharacterLevelEntry
+	(*v1.Reference)(nil), // 12: catalog.v1.Reference
 }
 var file_spells_v1_spell_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	12, // 0: spells.v1.Spell.school:type_name -> catalog.v1.Reference
+	12, // 1: spells.v1.Spell.classes:type_name -> catalog.v1.Reference
+	12, // 2: spells.v1.Spell.subclasses:type_name -> catalog.v1.Reference
+	1,  // 3: spells.v1.Spell.casting:type_name -> spells.v1.Casting
+	3,  // 4: spells.v1.Spell.targeting:type_name -> spells.v1.Targeting
+	5,  // 5: spells.v1.Spell.duration:type_name -> spells.v1.Duration
+	6,  // 6: spells.v1.Spell.effects:type_name -> spells.v1.Effects
+	2,  // 7: spells.v1.Casting.components:type_name -> spells.v1.Components
+	4,  // 8: spells.v1.Targeting.area_of_effect:type_name -> spells.v1.Area
+	7,  // 9: spells.v1.Effects.saving_throw:type_name -> spells.v1.Save
+	8,  // 10: spells.v1.Effects.damage:type_name -> spells.v1.Damage
+	9,  // 11: spells.v1.Effects.heal_at_slot_level:type_name -> spells.v1.Effects.HealAtSlotLevelEntry
+	12, // 12: spells.v1.Save.dc_type:type_name -> catalog.v1.Reference
+	12, // 13: spells.v1.Damage.damage_type:type_name -> catalog.v1.Reference
+	10, // 14: spells.v1.Damage.damage_at_slot_level:type_name -> spells.v1.Damage.DamageAtSlotLevelEntry
+	11, // 15: spells.v1.Damage.damage_at_character_level:type_name -> spells.v1.Damage.DamageAtCharacterLevelEntry
+	16, // [16:16] is the sub-list for method output_type
+	16, // [16:16] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_spells_v1_spell_proto_init() }
@@ -130,13 +743,20 @@ func file_spells_v1_spell_proto_init() {
 	if File_spells_v1_spell_proto != nil {
 		return
 	}
+	file_spells_v1_spell_proto_msgTypes[0].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[1].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[2].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[3].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[5].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[6].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spells_v1_spell_proto_rawDesc), len(file_spells_v1_spell_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

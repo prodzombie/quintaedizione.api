@@ -1,15 +1,17 @@
 package feats
 
 type Feat struct {
-	Slug string `json:"slug" bson:"slug"`
-	Name string `json:"name" bson:"name"`
-	// Description is an array in 5e and a string in 5.5e.
-	Description any     `json:"description" bson:"-"`
-	Type        *string `json:"type,omitempty" bson:"type,omitempty"`
-	Repeatable  *string `json:"repeatable,omitempty" bson:"repeatable,omitempty"`
-	// Prerequisites holds a list of LegacyPrerequisite or a Prerequisite.
-	Prerequisites       any                  `json:"prerequisites,omitempty" bson:"-"`
-	PrerequisiteOptions *PrerequisiteOptions `json:"prerequisite_options,omitempty" bson:"prerequisite_options,omitempty"`
+	Slug          string        `json:"slug" bson:"slug"`
+	Name          string        `json:"name" bson:"name"`
+	Description   []string      `json:"description" bson:"-"`
+	Type          *string       `json:"type,omitempty" bson:"type,omitempty"`
+	Repeatable    *string       `json:"repeatable,omitempty" bson:"repeatable,omitempty"`
+	Prerequisites *Requirements `json:"prerequisites,omitempty" bson:"-"`
+}
+
+type Requirements struct {
+	Required *[]Prerequisite      `json:"required,omitempty"`
+	Options  *PrerequisiteOptions `json:"options,omitempty"`
 }
 
 type Reference struct {
@@ -17,14 +19,11 @@ type Reference struct {
 	Name string `json:"name" bson:"name"`
 }
 
-type LegacyPrerequisite struct {
-	AbilityScore Reference `json:"ability_score" bson:"ability_score"`
-	MinimumScore int       `json:"minimum_score" bson:"minimum_score"`
-}
-
 type Prerequisite struct {
-	MinimumLevel *int    `json:"minimum_level,omitempty" bson:"minimum_level,omitempty"`
-	FeatureNamed *string `json:"feature_named,omitempty" bson:"feature_named,omitempty"`
+	AbilityScore *Reference `json:"ability_score,omitempty" bson:"ability_score,omitempty"`
+	MinimumScore *int       `json:"minimum_score,omitempty" bson:"minimum_score,omitempty"`
+	MinimumLevel *int       `json:"minimum_level,omitempty" bson:"minimum_level,omitempty"`
+	FeatureNamed *string    `json:"feature_named,omitempty" bson:"feature_named,omitempty"`
 }
 
 type PrerequisiteOptions struct {

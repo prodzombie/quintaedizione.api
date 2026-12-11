@@ -256,6 +256,13 @@ Keep the same filters when following a cursor.
 | Monsters | `/v1/monsters?type=beast&min_cr=0.25&max_cr=0.5` (inclusive bounds) |
 | Rules and languages | `/v1/rules?parent=combat`, `/v1/languages?rare=false` |
 
+Monster detail responses retain the imported stat block keys. Classification
+and challenge rating are available as `type` and `challenge_rating`; rewards
+use `xp`. Armor, defenses, movement, senses, and action groups use typed
+objects. Edition-specific fields such as 2014 `subtype` and 2024 `gear` or
+`xp_in_lair` are omitted when absent. Action option sets and spellcasting
+entries are described in the served OpenAPI schema.
+
 A record with a missing field does not match that filter. For example, both
 rarity filters return an empty language list in 5e, whose records lack the
 5.5e rarity flag.

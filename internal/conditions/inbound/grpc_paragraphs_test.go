@@ -15,13 +15,13 @@ func TestGetConditionPreservesLegacyParagraphs(t *testing.T) {
 		"- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
 	}
 	service := detailFunc(func(context.Context, string) (*conditions.Condition, error) {
-		return &conditions.Condition{Paragraphs: paragraphs}, nil
+		return &conditions.Condition{Description: paragraphs}, nil
 	})
 	response, err := NewGRPCHandler(service, nil).GetCondition(t.Context(), &conditionsv1.GetConditionRequest{Slug: "blinded"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := response.GetCondition().GetDescriptionParagraphs(); !slices.Equal(got, paragraphs) {
+	if got := response.GetCondition().GetDescription(); !slices.Equal(got, paragraphs) {
 		t.Fatalf("paragraphs = %v, want %v", got, paragraphs)
 	}
 }

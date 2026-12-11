@@ -30,15 +30,17 @@
     "want": {
       "slug": "grappler",
       "name": "Grappler",
-      "prerequisites": [
-        {
-          "ability_score": {
-            "slug": "str",
-            "name": "STR"
-          },
-          "minimum_score": 13
-        }
-      ],
+      "prerequisites": {
+        "required": [
+          {
+            "ability_score": {
+              "slug": "str",
+              "name": "STR"
+            },
+            "minimum_score": 13
+          }
+        ]
+      },
       "description": [
         "You’ve developed the Skills necessary to hold your own in close--quarters Grappling. You gain the following benefits:",
         "- You have advantage on Attack Rolls against a creature you are Grappling.",
@@ -136,7 +138,9 @@
     "want": {
       "slug": "alert",
       "name": "Alert",
-      "description": "You gain the following benefits.\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition.",
+      "description": [
+        "You gain the following benefits.\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition."
+      ],
       "type": "origin"
     }
   },
@@ -165,9 +169,15 @@
       "name": "Ability Score Improvement",
       "type": "general",
       "prerequisites": {
-        "minimum_level": 4
+        "required": [
+          {
+            "minimum_level": 4
+          }
+        ]
       },
-      "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+      "description": [
+        "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20."
+      ],
       "repeatable": "You can take this feat more than once."
     }
   },
@@ -221,35 +231,41 @@
       "name": "Grappler",
       "type": "general",
       "prerequisites": {
-        "minimum_level": 4
-      },
-      "prerequisite_options": {
-        "description": "Strength or Dexterity 13+",
-        "type": "ability-scores",
-        "choose": 1,
-        "from": {
-          "option_set_type": "options_array",
-          "options": [
-            {
-              "option_type": "score_prerequisite",
-              "ability_score": {
-                "slug": "str",
-                "name": "STR"
+        "required": [
+          {
+            "minimum_level": 4
+          }
+        ],
+        "options": {
+          "description": "Strength or Dexterity 13+",
+          "type": "ability-scores",
+          "choose": 1,
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "score_prerequisite",
+                "ability_score": {
+                  "slug": "str",
+                  "name": "STR"
+                },
+                "minimum_score": 13
               },
-              "minimum_score": 13
-            },
-            {
-              "option_type": "score_prerequisite",
-              "ability_score": {
-                "slug": "dex",
-                "name": "DEX"
-              },
-              "minimum_score": 13
-            }
-          ]
+              {
+                "option_type": "score_prerequisite",
+                "ability_score": {
+                  "slug": "dex",
+                  "name": "DEX"
+                },
+                "minimum_score": 13
+              }
+            ]
+          }
         }
       },
-      "description": "You gain the following benefits.\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n**Fast Wrestler.** You don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+      "description": [
+        "You gain the following benefits.\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n**Fast Wrestler.** You don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+      ]
     }
   }
 ]

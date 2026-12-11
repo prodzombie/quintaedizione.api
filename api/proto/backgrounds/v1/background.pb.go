@@ -7,6 +7,7 @@
 package backgroundsv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,12 +23,14 @@ const (
 )
 
 type Background struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Feat          *FeatReference         `protobuf:"bytes,3,opt,name=feat,proto3" json:"feat,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Slug              string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name              string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Benefits          *Benefits              `protobuf:"bytes,6,opt,name=benefits,proto3" json:"benefits,omitempty"`
+	StartingEquipment *StartingEquipment     `protobuf:"bytes,4,opt,name=starting_equipment,json=startingEquipment,proto3" json:"starting_equipment,omitempty"`
+	Characteristics   *Characteristics       `protobuf:"bytes,5,opt,name=characteristics,proto3" json:"characteristics,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Background) Reset() {
@@ -74,23 +77,678 @@ func (x *Background) GetName() string {
 	return ""
 }
 
-func (x *Background) GetFeat() *FeatReference {
+func (x *Background) GetBenefits() *Benefits {
+	if x != nil {
+		return x.Benefits
+	}
+	return nil
+}
+
+func (x *Background) GetStartingEquipment() *StartingEquipment {
+	if x != nil {
+		return x.StartingEquipment
+	}
+	return nil
+}
+
+func (x *Background) GetCharacteristics() *Characteristics {
+	if x != nil {
+		return x.Characteristics
+	}
+	return nil
+}
+
+type Benefits struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	StartingProficiencies []*v1.Reference        `protobuf:"bytes,1,rep,name=starting_proficiencies,json=startingProficiencies,proto3" json:"starting_proficiencies,omitempty"`
+	LanguageOptions       *Choice                `protobuf:"bytes,2,opt,name=language_options,json=languageOptions,proto3" json:"language_options,omitempty"`
+	Feature               *Feature               `protobuf:"bytes,3,opt,name=feature,proto3" json:"feature,omitempty"`
+	AbilityScores         []*v1.Reference        `protobuf:"bytes,4,rep,name=ability_scores,json=abilityScores,proto3" json:"ability_scores,omitempty"`
+	Feat                  *v1.Reference          `protobuf:"bytes,5,opt,name=feat,proto3" json:"feat,omitempty"`
+	Proficiencies         []*v1.Reference        `protobuf:"bytes,6,rep,name=proficiencies,proto3" json:"proficiencies,omitempty"`
+	ProficiencyChoices    []*Choice              `protobuf:"bytes,7,rep,name=proficiency_choices,json=proficiencyChoices,proto3" json:"proficiency_choices,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *Benefits) Reset() {
+	*x = Benefits{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Benefits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Benefits) ProtoMessage() {}
+
+func (x *Benefits) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Benefits.ProtoReflect.Descriptor instead.
+func (*Benefits) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Benefits) GetStartingProficiencies() []*v1.Reference {
+	if x != nil {
+		return x.StartingProficiencies
+	}
+	return nil
+}
+
+func (x *Benefits) GetLanguageOptions() *Choice {
+	if x != nil {
+		return x.LanguageOptions
+	}
+	return nil
+}
+
+func (x *Benefits) GetFeature() *Feature {
+	if x != nil {
+		return x.Feature
+	}
+	return nil
+}
+
+func (x *Benefits) GetAbilityScores() []*v1.Reference {
+	if x != nil {
+		return x.AbilityScores
+	}
+	return nil
+}
+
+func (x *Benefits) GetFeat() *v1.Reference {
 	if x != nil {
 		return x.Feat
 	}
 	return nil
 }
 
+func (x *Benefits) GetProficiencies() []*v1.Reference {
+	if x != nil {
+		return x.Proficiencies
+	}
+	return nil
+}
+
+func (x *Benefits) GetProficiencyChoices() []*Choice {
+	if x != nil {
+		return x.ProficiencyChoices
+	}
+	return nil
+}
+
+type Feature struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Description   []string               `protobuf:"bytes,2,rep,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Feature) Reset() {
+	*x = Feature{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Feature) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Feature) ProtoMessage() {}
+
+func (x *Feature) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Feature.ProtoReflect.Descriptor instead.
+func (*Feature) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Feature) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Feature) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+type StartingEquipment struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Items           []*Item                `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Money           *v1.Money              `protobuf:"bytes,2,opt,name=money,proto3" json:"money,omitempty"`
+	StartingOptions []*Choice              `protobuf:"bytes,3,rep,name=starting_options,json=startingOptions,proto3" json:"starting_options,omitempty"`
+	Options         []*Choice              `protobuf:"bytes,4,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StartingEquipment) Reset() {
+	*x = StartingEquipment{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartingEquipment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartingEquipment) ProtoMessage() {}
+
+func (x *StartingEquipment) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartingEquipment.ProtoReflect.Descriptor instead.
+func (*StartingEquipment) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *StartingEquipment) GetItems() []*Item {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *StartingEquipment) GetMoney() *v1.Money {
+	if x != nil {
+		return x.Money
+	}
+	return nil
+}
+
+func (x *StartingEquipment) GetStartingOptions() []*Choice {
+	if x != nil {
+		return x.StartingOptions
+	}
+	return nil
+}
+
+func (x *StartingEquipment) GetOptions() []*Choice {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Item struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Equipment     *v1.Reference          `protobuf:"bytes,1,opt,name=equipment,proto3" json:"equipment,omitempty"`
+	Quantity      int32                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Item) Reset() {
+	*x = Item{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Item) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Item) ProtoMessage() {}
+
+func (x *Item) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Item.ProtoReflect.Descriptor instead.
+func (*Item) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Item) GetEquipment() *v1.Reference {
+	if x != nil {
+		return x.Equipment
+	}
+	return nil
+}
+
+func (x *Item) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+type Characteristics struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PersonalityTraits *Choice                `protobuf:"bytes,1,opt,name=personality_traits,json=personalityTraits,proto3" json:"personality_traits,omitempty"`
+	Ideals            *Choice                `protobuf:"bytes,2,opt,name=ideals,proto3" json:"ideals,omitempty"`
+	Bonds             *Choice                `protobuf:"bytes,3,opt,name=bonds,proto3" json:"bonds,omitempty"`
+	Flaws             *Choice                `protobuf:"bytes,4,opt,name=flaws,proto3" json:"flaws,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *Characteristics) Reset() {
+	*x = Characteristics{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Characteristics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Characteristics) ProtoMessage() {}
+
+func (x *Characteristics) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Characteristics.ProtoReflect.Descriptor instead.
+func (*Characteristics) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Characteristics) GetPersonalityTraits() *Choice {
+	if x != nil {
+		return x.PersonalityTraits
+	}
+	return nil
+}
+
+func (x *Characteristics) GetIdeals() *Choice {
+	if x != nil {
+		return x.Ideals
+	}
+	return nil
+}
+
+func (x *Characteristics) GetBonds() *Choice {
+	if x != nil {
+		return x.Bonds
+	}
+	return nil
+}
+
+func (x *Characteristics) GetFlaws() *Choice {
+	if x != nil {
+		return x.Flaws
+	}
+	return nil
+}
+
+type Choice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Description   *string                `protobuf:"bytes,1,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Choose        int32                  `protobuf:"varint,2,opt,name=choose,proto3" json:"choose,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	From          *OptionSet             `protobuf:"bytes,4,opt,name=from,proto3" json:"from,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Choice) Reset() {
+	*x = Choice{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Choice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Choice) ProtoMessage() {}
+
+func (x *Choice) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Choice.ProtoReflect.Descriptor instead.
+func (*Choice) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Choice) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *Choice) GetChoose() int32 {
+	if x != nil {
+		return x.Choose
+	}
+	return 0
+}
+
+func (x *Choice) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Choice) GetFrom() *OptionSet {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+type OptionSet struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	OptionSetType     string                 `protobuf:"bytes,1,opt,name=option_set_type,json=optionSetType,proto3" json:"option_set_type,omitempty"`
+	EquipmentCategory *v1.Reference          `protobuf:"bytes,2,opt,name=equipment_category,json=equipmentCategory,proto3" json:"equipment_category,omitempty"`
+	ResourceListUrl   *string                `protobuf:"bytes,3,opt,name=resource_list_url,json=resourceListUrl,proto3,oneof" json:"resource_list_url,omitempty"`
+	Options           []*Option              `protobuf:"bytes,4,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *OptionSet) Reset() {
+	*x = OptionSet{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OptionSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OptionSet) ProtoMessage() {}
+
+func (x *OptionSet) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OptionSet.ProtoReflect.Descriptor instead.
+func (*OptionSet) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *OptionSet) GetOptionSetType() string {
+	if x != nil {
+		return x.OptionSetType
+	}
+	return ""
+}
+
+func (x *OptionSet) GetEquipmentCategory() *v1.Reference {
+	if x != nil {
+		return x.EquipmentCategory
+	}
+	return nil
+}
+
+func (x *OptionSet) GetResourceListUrl() string {
+	if x != nil && x.ResourceListUrl != nil {
+		return *x.ResourceListUrl
+	}
+	return ""
+}
+
+func (x *OptionSet) GetOptions() []*Option {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Option struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionType    string                 `protobuf:"bytes,1,opt,name=option_type,json=optionType,proto3" json:"option_type,omitempty"`
+	Description   *string                `protobuf:"bytes,2,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Alignments    []*v1.Reference        `protobuf:"bytes,3,rep,name=alignments,proto3" json:"alignments,omitempty"`
+	Choice        *Choice                `protobuf:"bytes,4,opt,name=choice,proto3" json:"choice,omitempty"`
+	Count         *int32                 `protobuf:"varint,5,opt,name=count,proto3,oneof" json:"count,omitempty"`
+	Item          *v1.Reference          `protobuf:"bytes,6,opt,name=item,proto3" json:"item,omitempty"`
+	Items         []*Option              `protobuf:"bytes,7,rep,name=items,proto3" json:"items,omitempty"`
+	Of            *v1.Reference          `protobuf:"bytes,8,opt,name=of,proto3" json:"of,omitempty"`
+	String_       *string                `protobuf:"bytes,9,opt,name=string,proto3,oneof" json:"string,omitempty"`
+	Unit          *string                `protobuf:"bytes,10,opt,name=unit,proto3,oneof" json:"unit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Option) Reset() {
+	*x = Option{}
+	mi := &file_backgrounds_v1_background_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Option) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Option) ProtoMessage() {}
+
+func (x *Option) ProtoReflect() protoreflect.Message {
+	mi := &file_backgrounds_v1_background_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Option.ProtoReflect.Descriptor instead.
+func (*Option) Descriptor() ([]byte, []int) {
+	return file_backgrounds_v1_background_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Option) GetOptionType() string {
+	if x != nil {
+		return x.OptionType
+	}
+	return ""
+}
+
+func (x *Option) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *Option) GetAlignments() []*v1.Reference {
+	if x != nil {
+		return x.Alignments
+	}
+	return nil
+}
+
+func (x *Option) GetChoice() *Choice {
+	if x != nil {
+		return x.Choice
+	}
+	return nil
+}
+
+func (x *Option) GetCount() int32 {
+	if x != nil && x.Count != nil {
+		return *x.Count
+	}
+	return 0
+}
+
+func (x *Option) GetItem() *v1.Reference {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *Option) GetItems() []*Option {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *Option) GetOf() *v1.Reference {
+	if x != nil {
+		return x.Of
+	}
+	return nil
+}
+
+func (x *Option) GetString_() string {
+	if x != nil && x.String_ != nil {
+		return *x.String_
+	}
+	return ""
+}
+
+func (x *Option) GetUnit() string {
+	if x != nil && x.Unit != nil {
+		return *x.Unit
+	}
+	return ""
+}
+
 var File_backgrounds_v1_background_proto protoreflect.FileDescriptor
 
 const file_backgrounds_v1_background_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbackgrounds/v1/background.proto\x12\x0ebackgrounds.v1\x1a#backgrounds/v1/feat_reference.proto\"g\n" +
+	"\x1fbackgrounds/v1/background.proto\x12\x0ebackgrounds.v1\x1a\x16catalog/v1/money.proto\x1a\x1acatalog/v1/reference.proto\"\x8d\x02\n" +
 	"\n" +
 	"Background\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x121\n" +
-	"\x04feat\x18\x03 \x01(\v2\x1d.backgrounds.v1.FeatReferenceR\x04featBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x124\n" +
+	"\bbenefits\x18\x06 \x01(\v2\x18.backgrounds.v1.BenefitsR\bbenefits\x12P\n" +
+	"\x12starting_equipment\x18\x04 \x01(\v2!.backgrounds.v1.StartingEquipmentR\x11startingEquipment\x12I\n" +
+	"\x0fcharacteristics\x18\x05 \x01(\v2\x1f.backgrounds.v1.CharacteristicsR\x0fcharacteristicsJ\x04\b\x03\x10\x04\"\xbd\x03\n" +
+	"\bBenefits\x12L\n" +
+	"\x16starting_proficiencies\x18\x01 \x03(\v2\x15.catalog.v1.ReferenceR\x15startingProficiencies\x12A\n" +
+	"\x10language_options\x18\x02 \x01(\v2\x16.backgrounds.v1.ChoiceR\x0flanguageOptions\x121\n" +
+	"\afeature\x18\x03 \x01(\v2\x17.backgrounds.v1.FeatureR\afeature\x12<\n" +
+	"\x0eability_scores\x18\x04 \x03(\v2\x15.catalog.v1.ReferenceR\rabilityScores\x12)\n" +
+	"\x04feat\x18\x05 \x01(\v2\x15.catalog.v1.ReferenceR\x04feat\x12;\n" +
+	"\rproficiencies\x18\x06 \x03(\v2\x15.catalog.v1.ReferenceR\rproficiencies\x12G\n" +
+	"\x13proficiency_choices\x18\a \x03(\v2\x16.backgrounds.v1.ChoiceR\x12proficiencyChoices\"?\n" +
+	"\aFeature\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x02 \x03(\tR\vdescription\"\xdd\x01\n" +
+	"\x11StartingEquipment\x12*\n" +
+	"\x05items\x18\x01 \x03(\v2\x14.backgrounds.v1.ItemR\x05items\x12'\n" +
+	"\x05money\x18\x02 \x01(\v2\x11.catalog.v1.MoneyR\x05money\x12A\n" +
+	"\x10starting_options\x18\x03 \x03(\v2\x16.backgrounds.v1.ChoiceR\x0fstartingOptions\x120\n" +
+	"\aoptions\x18\x04 \x03(\v2\x16.backgrounds.v1.ChoiceR\aoptions\"W\n" +
+	"\x04Item\x123\n" +
+	"\tequipment\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\tequipment\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x05R\bquantity\"\xe4\x01\n" +
+	"\x0fCharacteristics\x12E\n" +
+	"\x12personality_traits\x18\x01 \x01(\v2\x16.backgrounds.v1.ChoiceR\x11personalityTraits\x12.\n" +
+	"\x06ideals\x18\x02 \x01(\v2\x16.backgrounds.v1.ChoiceR\x06ideals\x12,\n" +
+	"\x05bonds\x18\x03 \x01(\v2\x16.backgrounds.v1.ChoiceR\x05bonds\x12,\n" +
+	"\x05flaws\x18\x04 \x01(\v2\x16.backgrounds.v1.ChoiceR\x05flaws\"\x9a\x01\n" +
+	"\x06Choice\x12%\n" +
+	"\vdescription\x18\x01 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x16\n" +
+	"\x06choose\x18\x02 \x01(\x05R\x06choose\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12-\n" +
+	"\x04from\x18\x04 \x01(\v2\x19.backgrounds.v1.OptionSetR\x04fromB\x0e\n" +
+	"\f_description\"\xf2\x01\n" +
+	"\tOptionSet\x12&\n" +
+	"\x0foption_set_type\x18\x01 \x01(\tR\roptionSetType\x12D\n" +
+	"\x12equipment_category\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\x11equipmentCategory\x12/\n" +
+	"\x11resource_list_url\x18\x03 \x01(\tH\x00R\x0fresourceListUrl\x88\x01\x01\x120\n" +
+	"\aoptions\x18\x04 \x03(\v2\x16.backgrounds.v1.OptionR\aoptionsB\x14\n" +
+	"\x12_resource_list_url\"\xb6\x03\n" +
+	"\x06Option\x12\x1f\n" +
+	"\voption_type\x18\x01 \x01(\tR\n" +
+	"optionType\x12%\n" +
+	"\vdescription\x18\x02 \x01(\tH\x00R\vdescription\x88\x01\x01\x125\n" +
+	"\n" +
+	"alignments\x18\x03 \x03(\v2\x15.catalog.v1.ReferenceR\n" +
+	"alignments\x12.\n" +
+	"\x06choice\x18\x04 \x01(\v2\x16.backgrounds.v1.ChoiceR\x06choice\x12\x19\n" +
+	"\x05count\x18\x05 \x01(\x05H\x01R\x05count\x88\x01\x01\x12)\n" +
+	"\x04item\x18\x06 \x01(\v2\x15.catalog.v1.ReferenceR\x04item\x12,\n" +
+	"\x05items\x18\a \x03(\v2\x16.backgrounds.v1.OptionR\x05items\x12%\n" +
+	"\x02of\x18\b \x01(\v2\x15.catalog.v1.ReferenceR\x02of\x12\x1b\n" +
+	"\x06string\x18\t \x01(\tH\x02R\x06string\x88\x01\x01\x12\x17\n" +
+	"\x04unit\x18\n" +
+	" \x01(\tH\x03R\x04unit\x88\x01\x01B\x0e\n" +
+	"\f_descriptionB\b\n" +
+	"\x06_countB\t\n" +
+	"\a_stringB\a\n" +
+	"\x05_unitBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
 
 var (
 	file_backgrounds_v1_background_proto_rawDescOnce sync.Once
@@ -104,18 +762,53 @@ func file_backgrounds_v1_background_proto_rawDescGZIP() []byte {
 	return file_backgrounds_v1_background_proto_rawDescData
 }
 
-var file_backgrounds_v1_background_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_backgrounds_v1_background_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_backgrounds_v1_background_proto_goTypes = []any{
-	(*Background)(nil),    // 0: backgrounds.v1.Background
-	(*FeatReference)(nil), // 1: backgrounds.v1.FeatReference
+	(*Background)(nil),        // 0: backgrounds.v1.Background
+	(*Benefits)(nil),          // 1: backgrounds.v1.Benefits
+	(*Feature)(nil),           // 2: backgrounds.v1.Feature
+	(*StartingEquipment)(nil), // 3: backgrounds.v1.StartingEquipment
+	(*Item)(nil),              // 4: backgrounds.v1.Item
+	(*Characteristics)(nil),   // 5: backgrounds.v1.Characteristics
+	(*Choice)(nil),            // 6: backgrounds.v1.Choice
+	(*OptionSet)(nil),         // 7: backgrounds.v1.OptionSet
+	(*Option)(nil),            // 8: backgrounds.v1.Option
+	(*v1.Reference)(nil),      // 9: catalog.v1.Reference
+	(*v1.Money)(nil),          // 10: catalog.v1.Money
 }
 var file_backgrounds_v1_background_proto_depIdxs = []int32{
-	1, // 0: backgrounds.v1.Background.feat:type_name -> backgrounds.v1.FeatReference
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1,  // 0: backgrounds.v1.Background.benefits:type_name -> backgrounds.v1.Benefits
+	3,  // 1: backgrounds.v1.Background.starting_equipment:type_name -> backgrounds.v1.StartingEquipment
+	5,  // 2: backgrounds.v1.Background.characteristics:type_name -> backgrounds.v1.Characteristics
+	9,  // 3: backgrounds.v1.Benefits.starting_proficiencies:type_name -> catalog.v1.Reference
+	6,  // 4: backgrounds.v1.Benefits.language_options:type_name -> backgrounds.v1.Choice
+	2,  // 5: backgrounds.v1.Benefits.feature:type_name -> backgrounds.v1.Feature
+	9,  // 6: backgrounds.v1.Benefits.ability_scores:type_name -> catalog.v1.Reference
+	9,  // 7: backgrounds.v1.Benefits.feat:type_name -> catalog.v1.Reference
+	9,  // 8: backgrounds.v1.Benefits.proficiencies:type_name -> catalog.v1.Reference
+	6,  // 9: backgrounds.v1.Benefits.proficiency_choices:type_name -> backgrounds.v1.Choice
+	4,  // 10: backgrounds.v1.StartingEquipment.items:type_name -> backgrounds.v1.Item
+	10, // 11: backgrounds.v1.StartingEquipment.money:type_name -> catalog.v1.Money
+	6,  // 12: backgrounds.v1.StartingEquipment.starting_options:type_name -> backgrounds.v1.Choice
+	6,  // 13: backgrounds.v1.StartingEquipment.options:type_name -> backgrounds.v1.Choice
+	9,  // 14: backgrounds.v1.Item.equipment:type_name -> catalog.v1.Reference
+	6,  // 15: backgrounds.v1.Characteristics.personality_traits:type_name -> backgrounds.v1.Choice
+	6,  // 16: backgrounds.v1.Characteristics.ideals:type_name -> backgrounds.v1.Choice
+	6,  // 17: backgrounds.v1.Characteristics.bonds:type_name -> backgrounds.v1.Choice
+	6,  // 18: backgrounds.v1.Characteristics.flaws:type_name -> backgrounds.v1.Choice
+	7,  // 19: backgrounds.v1.Choice.from:type_name -> backgrounds.v1.OptionSet
+	9,  // 20: backgrounds.v1.OptionSet.equipment_category:type_name -> catalog.v1.Reference
+	8,  // 21: backgrounds.v1.OptionSet.options:type_name -> backgrounds.v1.Option
+	9,  // 22: backgrounds.v1.Option.alignments:type_name -> catalog.v1.Reference
+	6,  // 23: backgrounds.v1.Option.choice:type_name -> backgrounds.v1.Choice
+	9,  // 24: backgrounds.v1.Option.item:type_name -> catalog.v1.Reference
+	8,  // 25: backgrounds.v1.Option.items:type_name -> backgrounds.v1.Option
+	9,  // 26: backgrounds.v1.Option.of:type_name -> catalog.v1.Reference
+	27, // [27:27] is the sub-list for method output_type
+	27, // [27:27] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_backgrounds_v1_background_proto_init() }
@@ -123,14 +816,16 @@ func file_backgrounds_v1_background_proto_init() {
 	if File_backgrounds_v1_background_proto != nil {
 		return
 	}
-	file_backgrounds_v1_feat_reference_proto_init()
+	file_backgrounds_v1_background_proto_msgTypes[6].OneofWrappers = []any{}
+	file_backgrounds_v1_background_proto_msgTypes[7].OneofWrappers = []any{}
+	file_backgrounds_v1_background_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_backgrounds_v1_background_proto_rawDesc), len(file_backgrounds_v1_background_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

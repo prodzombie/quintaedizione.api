@@ -39,7 +39,7 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*poisons.Po
 		Name:        record.Data.Name,
 		Cost:        record.Data.Cost,
 		Type:        record.Data.Type,
-		Description: record.Data.Description,
+		Description: []string{record.Data.Description},
 	}
 	return &result, nil
 }

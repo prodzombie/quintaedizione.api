@@ -7,6 +7,7 @@
 package abilitiesv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -25,7 +26,8 @@ type Skill struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	AbilityScore  *AbilityReference      `protobuf:"bytes,3,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	AbilityScore  *v1.Reference          `protobuf:"bytes,3,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	Description   []string               `protobuf:"bytes,4,rep,name=description,proto3" json:"description,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,9 +76,16 @@ func (x *Skill) GetName() string {
 	return ""
 }
 
-func (x *Skill) GetAbilityScore() *AbilityReference {
+func (x *Skill) GetAbilityScore() *v1.Reference {
 	if x != nil {
 		return x.AbilityScore
+	}
+	return nil
+}
+
+func (x *Skill) GetDescription() []string {
+	if x != nil {
+		return x.Description
 	}
 	return nil
 }
@@ -85,11 +94,12 @@ var File_abilities_v1_skill_proto protoreflect.FileDescriptor
 
 const file_abilities_v1_skill_proto_rawDesc = "" +
 	"\n" +
-	"\x18abilities/v1/skill.proto\x12\fabilities.v1\x1a$abilities/v1/ability_reference.proto\"t\n" +
+	"\x18abilities/v1/skill.proto\x12\fabilities.v1\x1a\x1acatalog/v1/reference.proto\"\x8d\x01\n" +
 	"\x05Skill\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12C\n" +
-	"\rability_score\x18\x03 \x01(\v2\x1e.abilities.v1.AbilityReferenceR\fabilityScoreBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12:\n" +
+	"\rability_score\x18\x03 \x01(\v2\x15.catalog.v1.ReferenceR\fabilityScore\x12 \n" +
+	"\vdescription\x18\x04 \x03(\tR\vdescriptionBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1b\x06proto3"
 
 var (
 	file_abilities_v1_skill_proto_rawDescOnce sync.Once
@@ -105,11 +115,11 @@ func file_abilities_v1_skill_proto_rawDescGZIP() []byte {
 
 var file_abilities_v1_skill_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_abilities_v1_skill_proto_goTypes = []any{
-	(*Skill)(nil),            // 0: abilities.v1.Skill
-	(*AbilityReference)(nil), // 1: abilities.v1.AbilityReference
+	(*Skill)(nil),        // 0: abilities.v1.Skill
+	(*v1.Reference)(nil), // 1: catalog.v1.Reference
 }
 var file_abilities_v1_skill_proto_depIdxs = []int32{
-	1, // 0: abilities.v1.Skill.ability_score:type_name -> abilities.v1.AbilityReference
+	1, // 0: abilities.v1.Skill.ability_score:type_name -> catalog.v1.Reference
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -122,7 +132,6 @@ func file_abilities_v1_skill_proto_init() {
 	if File_abilities_v1_skill_proto != nil {
 		return
 	}
-	file_abilities_v1_ability_reference_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

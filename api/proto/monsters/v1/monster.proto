@@ -2,11 +2,189 @@ syntax = "proto3";
 
 package monsters.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
 
 message Monster {
   string slug = 1;
   string name = 2;
   string size = 3;
-  string swim_speed = 4;
+  reserved 4;
+  string type = 5;
+  double challenge_rating = 6;
+  int64 xp = 7;
+  repeated ArmorClass armor_class = 8;
+  repeated string damage_resistances = 9;
+  repeated string damage_vulnerabilities = 10;
+  repeated string damage_immunities = 11;
+  repeated catalog.v1.Reference condition_immunities = 12;
+  string alignment = 13;
+  optional string subtype = 14;
+  message HitPoints {
+    int32 value = 1;
+    string dice = 2;
+    optional string roll = 3;
+  }
+  reserved 15 to 17;
+  HitPoints hit_points = 39;
+  MonsterSpeed speed = 18;
+  message AbilityScores {
+    int32 strength = 1;
+    int32 dexterity = 2;
+    int32 constitution = 3;
+    int32 intelligence = 4;
+    int32 wisdom = 5;
+    int32 charisma = 6;
+  }
+  reserved 19 to 24;
+  AbilityScores ability_scores = 40;
+  repeated MonsterProficiency proficiencies = 25;
+  MonsterSenses senses = 26;
+  string languages = 27;
+  int32 proficiency_bonus = 28;
+  optional int64 xp_in_lair = 29;
+  repeated MonsterAction special_abilities = 30;
+  repeated MonsterAction actions = 31;
+  repeated MonsterAction legendary_actions = 32;
+  repeated MonsterAction bonus_actions = 33;
+  repeated MonsterAction reactions = 34;
+  optional string gear = 35;
+  repeated catalog.v1.Reference forms = 36;
+  reserved 37;
+  repeated string description = 41;
+  optional string image = 38;
+}
+
+message ArmorClass {
+  string type = 1;
+  int32 value = 2;
+  repeated catalog.v1.Reference armor = 3;
+  catalog.v1.Reference condition = 4;
+  catalog.v1.Reference spell = 5;
+  reserved 6;
+  repeated string description = 7;
+}
+
+
+message MonsterSpeed {
+  string walk = 1;
+  string burrow = 2;
+  string climb = 3;
+  string fly = 4;
+  bool hover = 5;
+  string swim = 6;
+}
+
+message MonsterSenses {
+  string blindsight = 1;
+  string darkvision = 2;
+  string tremorsense = 3;
+  string truesight = 4;
+  int32 passive_perception = 5;
+}
+
+message MonsterProficiency {
+  int32 value = 1;
+  catalog.v1.Reference proficiency = 2;
+}
+
+message MonsterAction {
+  string name = 1;
+  reserved 2;
+  repeated string description = 13;
+  string multiattack_type = 3;
+  repeated MonsterActionCount actions = 4;
+  MonsterActionOptions action_options = 5;
+  MonsterActionOptions options = 6;
+  optional int32 attack_bonus = 7;
+  repeated MonsterAttack attacks = 8;
+  repeated MonsterDamage damage = 9;
+  MonsterDC dc = 10;
+  MonsterUsage usage = 11;
+  MonsterSpellcasting spellcasting = 12;
+}
+
+message MonsterActionCount {
+  string action_name = 1;
+  string count = 2;
+  string type = 3;
+}
+
+message MonsterActionOptions {
+  reserved 1;
+  repeated string description = 5;
+  int32 choose = 2;
+  string type = 3;
+  MonsterOptionSet from = 4;
+}
+
+message MonsterOptionSet {
+  string option_set_type = 1;
+  repeated MonsterActionOption options = 2;
+}
+
+message MonsterActionOption {
+  string option_type = 1;
+  optional string action_name = 2;
+  optional string count = 3;
+  optional string type = 4;
+  optional string name = 5;
+  repeated MonsterActionOption items = 6;
+  reserved 7;
+  repeated string description = 13;
+  repeated MonsterDamage damage = 8;
+  MonsterDC dc = 9;
+  optional string damage_dice = 10;
+  catalog.v1.Reference damage_type = 11;
+  optional string notes = 12;
+}
+
+message MonsterAttack {
+  string name = 1;
+  repeated MonsterDamage damage = 2;
+  MonsterDC dc = 3;
+}
+
+message MonsterDamage {
+  optional string damage_dice = 1;
+  catalog.v1.Reference damage_type = 2;
+  int32 choose = 3;
+  optional string type = 4;
+  MonsterOptionSet from = 5;
+  MonsterDC dc = 6;
+}
+
+message MonsterDC {
+  catalog.v1.Reference dc_type = 1;
+  optional int32 dc_value = 2;
+  string success_type = 3;
+}
+
+message MonsterUsage {
+  string type = 1;
+  optional string dice = 2;
+  int32 min_value = 3;
+  int32 times = 4;
+  int32 times_in_lair = 5;
+  repeated string rest_types = 6;
+}
+
+message MonsterSpellcasting {
+  catalog.v1.Reference ability = 1;
+  int32 dc = 2;
+  optional int32 modifier = 3;
+  int32 level = 4;
+  string school = 5;
+  map<string, int32> slots = 6;
+  repeated string components_required = 7;
+  repeated MonsterSpellcastingSpell spells = 8;
+}
+
+message MonsterSpellcastingSpell {
+  optional string slug = 1;
+  string name = 2;
+  int32 level = 3;
+  optional string notes = 4;
+  MonsterUsage usage = 5;
 }

@@ -37,9 +37,9 @@ func (h *GRPCHandler) GetRule(ctx context.Context, req *pb.GetRuleRequest) (*pb.
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "rule", req.GetSlug())
 	}
-	var parent string
-	if record.Parent != nil {
-		parent = record.Parent.Slug
+	detail := &pb.Rule{}
+	if err := platformgrpc.DecodeDetail(record, detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "rule", req.GetSlug())
 	}
-	return &pb.GetRuleResponse{Rule: &pb.Rule{Slug: record.Slug, Name: record.Name, ParentSlug: parent}}, nil
+	return &pb.GetRuleResponse{Rule: detail}, nil
 }

@@ -134,7 +134,9 @@
       "slug": "str",
       "name": "STR",
       "full_name": "Strength",
-      "description": "Physical might",
+      "description": [
+        "Physical might"
+      ],
       "skills": [
         {
           "name": "Athletics",
@@ -262,7 +264,9 @@
     "want": {
       "slug": "athletics",
       "name": "Athletics",
-      "description": "Jump farther than normal, stay afloat in rough water, or break something.",
+      "description": [
+        "Jump farther than normal, stay afloat in rough water, or break something."
+      ],
       "ability_score": {
         "slug": "str",
         "name": "STR"

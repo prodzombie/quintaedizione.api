@@ -2,12 +2,13 @@ syntax = "proto3";
 
 package abilities.v1;
 
-import "abilities/v1/ability_reference.proto";
+import "catalog/v1/reference.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1;abilitiesv1";
 
 message Skill {
   string slug = 1;
   string name = 2;
-  AbilityReference ability_score = 3;
+  catalog.v1.Reference ability_score = 3;
+  repeated string description = 4;
 }

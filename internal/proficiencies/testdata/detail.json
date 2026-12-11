@@ -4,6 +4,7 @@
     "edition": "5e",
     "path": "/v1/proficiencies/light-armor",
     "seed": [
+      {"collection": "equipment-categories", "data": {"slug": "light-armor", "name": "Light Armor"}},
       {
         "collection": "proficiencies",
         "data": {
@@ -53,40 +54,45 @@
       "slug": "light-armor",
       "type": "Armor",
       "name": "Light Armor",
-      "classes": [
-        {
-          "slug": "barbarian",
-          "name": "Barbarian"
-        },
-        {
-          "slug": "bard",
-          "name": "Bard"
-        },
-        {
-          "slug": "cleric",
-          "name": "Cleric"
-        },
-        {
-          "slug": "druid",
-          "name": "Druid"
-        },
-        {
-          "slug": "ranger",
-          "name": "Ranger"
-        },
-        {
-          "slug": "rogue",
-          "name": "Rogue"
-        },
-        {
-          "slug": "warlock",
-          "name": "Warlock"
+      "granted_by": {
+        "classes": [
+          {
+            "slug": "barbarian",
+            "name": "Barbarian"
+          },
+          {
+            "slug": "bard",
+            "name": "Bard"
+          },
+          {
+            "slug": "cleric",
+            "name": "Cleric"
+          },
+          {
+            "slug": "druid",
+            "name": "Druid"
+          },
+          {
+            "slug": "ranger",
+            "name": "Ranger"
+          },
+          {
+            "slug": "rogue",
+            "name": "Rogue"
+          },
+          {
+            "slug": "warlock",
+            "name": "Warlock"
+          }
+        ],
+        "races": []
+      },
+      "subject": {
+        "kind": "equipment-categories",
+        "reference": {
+          "slug": "light-armor",
+          "name": "Light Armor"
         }
-      ],
-      "races": [],
-      "reference": {
-        "slug": "light-armor",
-        "name": "Light Armor"
       }
     }
   },
@@ -127,6 +133,7 @@
     "edition": "5.5e",
     "path": "/v1/proficiencies/light-armor",
     "seed": [
+      {"collection": "equipment-categories", "data": {"slug": "light-armor", "name": "Light Armor"}},
       {
         "collection": "proficiencies",
         "data": {
@@ -188,6 +195,7 @@
     "edition": "5.5e",
     "path": "/v1/proficiencies/light-armor",
     "seed": [
+      {"collection": "equipment-categories", "data": {"slug": "light-armor", "name": "Light Armor"}},
       {
         "collection": "proficiencies",
         "data": {
@@ -245,48 +253,53 @@
       "slug": "light-armor",
       "type": "Armor",
       "name": "Light Armor",
-      "classes": [
-        {
-          "slug": "barbarian",
-          "name": "Barbarian"
-        },
-        {
-          "slug": "bard",
-          "name": "Bard"
-        },
-        {
-          "slug": "cleric",
-          "name": "Cleric"
-        },
-        {
-          "slug": "druid",
-          "name": "Druid"
-        },
-        {
-          "slug": "fighter",
-          "name": "Fighter"
-        },
-        {
-          "slug": "paladin",
-          "name": "Paladin"
-        },
-        {
-          "slug": "ranger",
-          "name": "Ranger"
-        },
-        {
-          "slug": "rogue",
-          "name": "Rogue"
-        },
-        {
-          "slug": "warlock",
-          "name": "Warlock"
+      "granted_by": {
+        "classes": [
+          {
+            "slug": "barbarian",
+            "name": "Barbarian"
+          },
+          {
+            "slug": "bard",
+            "name": "Bard"
+          },
+          {
+            "slug": "cleric",
+            "name": "Cleric"
+          },
+          {
+            "slug": "druid",
+            "name": "Druid"
+          },
+          {
+            "slug": "fighter",
+            "name": "Fighter"
+          },
+          {
+            "slug": "paladin",
+            "name": "Paladin"
+          },
+          {
+            "slug": "ranger",
+            "name": "Ranger"
+          },
+          {
+            "slug": "rogue",
+            "name": "Rogue"
+          },
+          {
+            "slug": "warlock",
+            "name": "Warlock"
+          }
+        ],
+        "backgrounds": []
+      },
+      "subject": {
+        "kind": "equipment-categories",
+        "reference": {
+          "slug": "light-armor",
+          "name": "Light Armor"
         }
-      ],
-      "backgrounds": [],
-      "reference": {
-        "slug": "light-armor",
-        "name": "Light Armor"
       }
     }
   }

@@ -54,15 +54,20 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					t.Fatalf("class detail: HTTP %d: %s", rec.Code, rec.Body.String())
 				}
 				var detail struct {
-					Events []struct {
-						Type     string
-						Level    int
-						Subclass string `json:"subclass_slug"`
-						Grants   struct {
-							Features []string `json:"feature_ids"`
+					Progression struct {
+						Events []struct {
+							Type     string
+							Level    int
+							Subclass string `json:"subclass_slug"`
+							Grants   struct {
+								Features []string `json:"feature_ids"`
+							}
+						}
+						Features []struct {
+							Slug, Name  string
+							Description []string
 						}
 					}
-					Features []struct{ Slug, Name, Description string }
 				}
 				if err := json.Unmarshal(rec.Body.Bytes(), &detail); err != nil {
 					t.Fatal(err)
@@ -73,7 +78,7 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					want = tc.feature2024
 				}
 				granted := false
-				for _, event := range detail.Events {
+				for _, event := range detail.Progression.Events {
 					if event.Type == "class_level" && event.Level == 1 && event.Subclass == "" && slices.Contains(event.Grants.Features, want) {
 						granted = true
 					}
@@ -81,10 +86,10 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 				if !granted {
 					t.Fatalf("base class level 1 did not grant %q", want)
 				}
-				definitions := make(map[string]int, len(detail.Features))
-				for _, feature := range detail.Features {
+				definitions := make(map[string]int, len(detail.Progression.Features))
+				for _, feature := range detail.Progression.Features {
 					definitions[feature.Slug]++
-					if feature.Name == "" || feature.Description == "" {
+					if feature.Name == "" || len(feature.Description) == 0 {
 						t.Errorf("incomplete feature definition for %q", feature.Slug)
 					}
 				}
@@ -94,7 +99,7 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 
 				entryEvents := map[string]int{"starting_class": 0, "multiclass_entry": 0}
 				baseLevels := make([]int, 21)
-				for _, event := range detail.Events {
+				for _, event := range detail.Progression.Events {
 					switch event.Type {
 					case "starting_class", "multiclass_entry":
 						entryEvents[event.Type]++
@@ -125,17 +130,20 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					}
 				}
 				t.Run("subclass progression", func(t *testing.T) {
-					type feature struct{ Slug, Name, Description string }
+					type feature struct {
+						Slug, Name  string
+						Description []string
+					}
 					type level struct {
 						Level    int
 						Features []feature
 					}
 					byID := make(map[string]feature)
-					for _, f := range detail.Features {
+					for _, f := range detail.Progression.Features {
 						byID[f.Slug] = f
 					}
 					want := make(map[string][]level)
-					for _, event := range detail.Events {
+					for _, event := range detail.Progression.Events {
 						if event.Subclass == "" {
 							continue
 						}
@@ -151,15 +159,15 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					for slug, levels := range want {
 						rec := httptest.NewRecorder()
 						handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/"+tc.class+"/subclasses/"+slug, nil))
-						var got struct{ Levels []level }
+						var got struct{ Progression struct{ Levels []level } }
 						if rec.Code != http.StatusOK {
 							t.Fatalf("%s: HTTP %d", slug, rec.Code)
 						}
 						if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
 							t.Fatal(err)
 						}
-						if !reflect.DeepEqual(got.Levels, levels) {
-							t.Errorf("%s: subclass levels differ from parent grants (got %d levels, want %d)", slug, len(got.Levels), len(levels))
+						if !reflect.DeepEqual(got.Progression.Levels, levels) {
+							t.Errorf("%s: subclass levels differ from parent grants (got %d levels, want %d)", slug, len(got.Progression.Levels), len(levels))
 						}
 					}
 				})

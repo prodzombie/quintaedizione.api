@@ -2,10 +2,21 @@ syntax = "proto3";
 
 package proficiencies.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1";
 
 message Proficiency {
   string slug = 1;
   string name = 2;
-  string reference_slug = 3;
+  reserved 3;
+  string type = 6;
+  catalog.v1.TypedReference subject = 4;
+  Grantors granted_by = 5;
+}
+
+message Grantors {
+  repeated catalog.v1.Reference classes = 1;
+  repeated catalog.v1.Reference races = 2;
+  repeated catalog.v1.Reference backgrounds = 3;
 }

@@ -114,6 +114,43 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 		if err != nil {
 			return err
 		}
+		if collection.Name() == "proficiencies" {
+			var subject struct {
+				Reference struct{ URL string }
+			}
+			if err := json.Unmarshal(record, &subject); err != nil {
+				return err
+			}
+			if subject.Reference.URL != "" {
+				data = append(data, bson.E{Key: "subject_kind", Value: path.Base(path.Dir(subject.Reference.URL))})
+			}
+		}
+		if collection.Name() == "equipment-categories" {
+			for _, field := range data {
+				if field.Key != "equipment" {
+					continue
+				}
+				members, ok := field.Value.(bson.A)
+				if !ok {
+					return fmt.Errorf("%s: expected equipment array", identity.Slug)
+				}
+				for _, member := range members {
+					ref, ok := member.(bson.D)
+					if !ok {
+						return fmt.Errorf("%s: expected equipment reference", identity.Slug)
+					}
+					for i, entry := range ref {
+						if entry.Key == "url" {
+							url, ok := entry.Value.(string)
+							if !ok {
+								return fmt.Errorf("%s: invalid equipment reference URL", identity.Slug)
+							}
+							ref[i] = bson.E{Key: "kind", Value: path.Base(path.Dir(url))}
+						}
+					}
+				}
+			}
+		}
 		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
 		unchanged := bson.M{"$and": bson.A{
 			bson.M{"$eq": bson.A{"$data", dataLiteral}},

@@ -24,24 +24,29 @@ var File_equipment_v1_equipment_service_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_service_proto_rawDesc = "" +
 	"\n" +
-	"$equipment/v1/equipment_service.proto\x12\fequipment.v1\x1a(equipment/v1/get_equipment_request.proto\x1a)equipment/v1/get_equipment_response.proto\x1a)equipment/v1/list_equipment_request.proto\x1a*equipment/v1/list_equipment_response.proto2\xc3\x01\n" +
-	"\x10EquipmentService\x12U\n" +
+	"$equipment/v1/equipment_service.proto\x12\fequipment.v1\x1a%equipment/v1/equipment_category.proto\x1a(equipment/v1/get_equipment_request.proto\x1a)equipment/v1/get_equipment_response.proto\x1a)equipment/v1/list_equipment_request.proto\x1a*equipment/v1/list_equipment_response.proto2\xb2\x02\n" +
+	"\x10EquipmentService\x12m\n" +
+	"\x14GetEquipmentCategory\x12).equipment.v1.GetEquipmentCategoryRequest\x1a*.equipment.v1.GetEquipmentCategoryResponse\x12U\n" +
 	"\fGetEquipment\x12!.equipment.v1.GetEquipmentRequest\x1a\".equipment.v1.GetEquipmentResponse\x12X\n" +
 	"\rListEquipment\x12\".equipment.v1.ListEquipmentRequest\x1a#.equipment.v1.ListEquipmentResponseBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var file_equipment_v1_equipment_service_proto_goTypes = []any{
-	(*GetEquipmentRequest)(nil),   // 0: equipment.v1.GetEquipmentRequest
-	(*ListEquipmentRequest)(nil),  // 1: equipment.v1.ListEquipmentRequest
-	(*GetEquipmentResponse)(nil),  // 2: equipment.v1.GetEquipmentResponse
-	(*ListEquipmentResponse)(nil), // 3: equipment.v1.ListEquipmentResponse
+	(*GetEquipmentCategoryRequest)(nil),  // 0: equipment.v1.GetEquipmentCategoryRequest
+	(*GetEquipmentRequest)(nil),          // 1: equipment.v1.GetEquipmentRequest
+	(*ListEquipmentRequest)(nil),         // 2: equipment.v1.ListEquipmentRequest
+	(*GetEquipmentCategoryResponse)(nil), // 3: equipment.v1.GetEquipmentCategoryResponse
+	(*GetEquipmentResponse)(nil),         // 4: equipment.v1.GetEquipmentResponse
+	(*ListEquipmentResponse)(nil),        // 5: equipment.v1.ListEquipmentResponse
 }
 var file_equipment_v1_equipment_service_proto_depIdxs = []int32{
-	0, // 0: equipment.v1.EquipmentService.GetEquipment:input_type -> equipment.v1.GetEquipmentRequest
-	1, // 1: equipment.v1.EquipmentService.ListEquipment:input_type -> equipment.v1.ListEquipmentRequest
-	2, // 2: equipment.v1.EquipmentService.GetEquipment:output_type -> equipment.v1.GetEquipmentResponse
-	3, // 3: equipment.v1.EquipmentService.ListEquipment:output_type -> equipment.v1.ListEquipmentResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: equipment.v1.EquipmentService.GetEquipmentCategory:input_type -> equipment.v1.GetEquipmentCategoryRequest
+	1, // 1: equipment.v1.EquipmentService.GetEquipment:input_type -> equipment.v1.GetEquipmentRequest
+	2, // 2: equipment.v1.EquipmentService.ListEquipment:input_type -> equipment.v1.ListEquipmentRequest
+	3, // 3: equipment.v1.EquipmentService.GetEquipmentCategory:output_type -> equipment.v1.GetEquipmentCategoryResponse
+	4, // 4: equipment.v1.EquipmentService.GetEquipment:output_type -> equipment.v1.GetEquipmentResponse
+	5, // 5: equipment.v1.EquipmentService.ListEquipment:output_type -> equipment.v1.ListEquipmentResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -52,6 +57,7 @@ func file_equipment_v1_equipment_service_proto_init() {
 	if File_equipment_v1_equipment_service_proto != nil {
 		return
 	}
+	file_equipment_v1_equipment_category_proto_init()
 	file_equipment_v1_get_equipment_request_proto_init()
 	file_equipment_v1_get_equipment_response_proto_init()
 	file_equipment_v1_list_equipment_request_proto_init()

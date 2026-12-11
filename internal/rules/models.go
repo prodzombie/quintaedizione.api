@@ -8,7 +8,11 @@ type Reference struct {
 type Rule struct {
 	Slug        string      `json:"slug"`
 	Name        string      `json:"name"`
-	Description *string     `json:"description,omitempty"`
-	Parent      *Reference  `json:"parent,omitempty"`
-	Children    []Reference `json:"children,omitempty"`
+	Description []string    `json:"description,omitempty"`
+	Navigation  *Navigation `json:"navigation,omitempty"`
+}
+
+type Navigation struct {
+	Parent   *Reference   `json:"parent,omitempty"`
+	Children *[]Reference `json:"children,omitempty"`
 }

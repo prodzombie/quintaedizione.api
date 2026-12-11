@@ -88,34 +88,36 @@
           "name": "Simple Melee Weapons"
         }
       ],
-      "weapon_category": "Simple",
-      "weapon_range": "Melee",
-      "category_range": "Simple Melee",
       "cost": {
         "quantity": 1,
         "unit": "sp"
       },
-      "damage": {
-        "damage_dice": "1d4",
-        "damage_type": {
-          "slug": "bludgeoning",
-          "name": "Bludgeoning"
-        }
-      },
-      "range": {
-        "normal": 5
-      },
       "weight": 2,
-      "properties": [
-        {
-          "slug": "light",
-          "name": "Light"
+      "weapon": {
+        "weapon_category": "Simple",
+        "weapon_range": "Melee",
+        "category_range": "Simple Melee",
+        "damage": {
+          "damage_dice": "1d4",
+          "damage_type": {
+            "slug": "bludgeoning",
+            "name": "Bludgeoning"
+          }
         },
-        {
-          "slug": "monk",
-          "name": "Monk"
-        }
-      ]
+        "range": {
+          "normal": 5
+        },
+        "properties": [
+          {
+            "slug": "light",
+            "name": "Light"
+          },
+          {
+            "slug": "monk",
+            "name": "Monk"
+          }
+        ]
+      }
     }
   },
   {
@@ -317,36 +319,38 @@
           "name": "Martial Melee Weapons"
         }
       ],
-      "weapon_category": "Martial",
-      "weapon_range": "Melee",
-      "category_range": "Martial Melee",
       "cost": {
         "quantity": 10,
         "unit": "gp"
       },
-      "damage": {
-        "damage_dice": "1d8",
-        "damage_type": {
-          "slug": "slashing",
-          "name": "Slashing"
-        }
-      },
-      "range": {
-        "normal": 5
-      },
       "weight": 4,
-      "properties": [
-        {
-          "slug": "versatile",
-          "name": "Versatile"
-        }
-      ],
-      "two_handed_damage": {
-        "damage_dice": "1d10",
-        "damage_type": {
-          "slug": "slashing",
-          "name": "Slashing"
-        }
+      "weapon": {
+        "weapon_category": "Martial",
+        "weapon_range": "Melee",
+        "category_range": "Martial Melee",
+        "damage": {
+          "damage_dice": "1d8",
+          "damage_type": {
+            "slug": "slashing",
+            "name": "Slashing"
+          }
+        },
+        "two_handed_damage": {
+          "damage_dice": "1d10",
+          "damage_type": {
+            "slug": "slashing",
+            "name": "Slashing"
+          }
+        },
+        "range": {
+          "normal": 5
+        },
+        "properties": [
+          {
+            "slug": "versatile",
+            "name": "Versatile"
+          }
+        ]
       }
     }
   },
@@ -454,7 +458,9 @@
         "quantity": 2,
         "unit": "gp"
       },
-      "description": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+      "description": [
+        "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+      ],
       "weight": 5
     }
   },
@@ -547,32 +553,34 @@
         "quantity": 10,
         "unit": "gp"
       },
-      "damage": {
-        "damage_dice": "1d8",
-        "damage_type": {
-          "slug": "slashing",
-          "name": "Slashing"
-        }
-      },
-      "range": {
-        "normal": 5
-      },
       "weight": 4,
-      "properties": [
-        {
-          "slug": "versatile",
-          "name": "Versatile"
-        }
-      ],
-      "mastery": {
-        "slug": "topple",
-        "name": "Topple"
-      },
-      "two_handed_damage": {
-        "damage_dice": "1d10",
-        "damage_type": {
-          "slug": "slashing",
-          "name": "Slashing"
+      "weapon": {
+        "damage": {
+          "damage_dice": "1d8",
+          "damage_type": {
+            "slug": "slashing",
+            "name": "Slashing"
+          }
+        },
+        "two_handed_damage": {
+          "damage_dice": "1d10",
+          "damage_type": {
+            "slug": "slashing",
+            "name": "Slashing"
+          }
+        },
+        "range": {
+          "normal": 5
+        },
+        "properties": [
+          {
+            "slug": "versatile",
+            "name": "Versatile"
+          }
+        ],
+        "mastery": {
+          "slug": "topple",
+          "name": "Topple"
         }
       }
     }
@@ -659,27 +667,29 @@
         "quantity": 1,
         "unit": "sp"
       },
-      "damage": {
-        "damage_dice": "1d4",
-        "damage_type": {
-          "slug": "bludgeoning",
-          "name": "Bludgeoning"
+      "weight": 2,
+      "weapon": {
+        "damage": {
+          "damage_dice": "1d4",
+          "damage_type": {
+            "slug": "bludgeoning",
+            "name": "Bludgeoning"
+          }
+        },
+        "range": {
+          "normal": 5
+        },
+        "properties": [
+          {
+            "slug": "light",
+            "name": "Light"
+          }
+        ],
+        "mastery": {
+          "slug": "slow",
+          "name": "Slow"
         }
-      },
-      "range": {
-        "normal": 5
-      },
-      "properties": [
-        {
-          "slug": "light",
-          "name": "Light"
-        }
-      ],
-      "mastery": {
-        "slug": "slow",
-        "name": "Slow"
-      },
-      "weight": 2
+      }
     }
   }
 ]

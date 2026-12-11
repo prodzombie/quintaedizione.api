@@ -170,7 +170,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if _, exists := response["multi_classing"]; exists {
 			t.Error("class detail repeats multiclass rules outside the entry event")
 		}
-		entry := response["events"].([]any)[1].(map[string]any)
+		entry := response["progression"].(map[string]any)["events"].([]any)[1].(map[string]any)
 		if entry["type"] != classes.MulticlassEntryEvent {
 			t.Fatalf("event type = %v, want multiclass_entry", entry["type"])
 		}
@@ -185,13 +185,13 @@ func TestHandler_GetClass(t *testing.T) {
 	t.Run("uses one feature definition referenced by level events", func(t *testing.T) {
 		class := classes.Class{
 			Slug: "barbarian", Name: "Barbarian", HitDie: 12,
-			FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+			FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 			Events: []classes.ClassEvent{{Type: classes.ClassLevelEvent, Level: 1, Grants: classes.ClassEventGrants{
 				FeatureIDs: []string{"rage"},
 			}}},
 			Progression: &classes.Progression{
-				Levels:     []classes.Level{{Number: 1, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}}}},
-				Subclasses: []classes.Subclass{{Slug: "berserker", Name: "Berserker", Levels: []classes.Level{{Number: 3, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}}}}}},
+				Levels:     []classes.Level{{Number: 1, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}}}},
+				Subclasses: []classes.Subclass{{Slug: "berserker", Name: "Berserker", Levels: []classes.Level{{Number: 3, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}}}}}},
 			},
 		}
 		body, err := json.Marshal(classDetail(class))
@@ -205,8 +205,8 @@ func TestHandler_GetClass(t *testing.T) {
 		if _, exists := response["creation"]; exists {
 			t.Error("class detail duplicates starting skill lists in creation")
 		}
-		features := response["features"].([]any)
-		if len(features) != 1 || features[0].(map[string]any)["description"] != "Enter a rage." {
+		features := response["progression"].(map[string]any)["features"].([]any)
+		if len(features) != 1 || !reflect.DeepEqual(features[0].(map[string]any)["description"], []any{"Enter a rage."}) {
 			t.Errorf("feature definitions = %v, want one full definition", features)
 		}
 		progression := response["progression"].(map[string]any)
@@ -217,7 +217,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if _, exists := subclasses[0].(map[string]any)["levels"]; exists {
 			t.Error("subclass detail repeats features that already have shared definitions")
 		}
-		event := response["events"].([]any)[0].(map[string]any)
+		event := response["progression"].(map[string]any)["events"].([]any)[0].(map[string]any)
 		grants := event["grants"].(map[string]any)
 		if !reflect.DeepEqual(grants["feature_ids"], []any{"rage"}) {
 			t.Errorf("level event feature references = %v, want [rage]", grants["feature_ids"])
@@ -234,7 +234,7 @@ func TestHandler_GetClass(t *testing.T) {
 						Grants:  classes.ClassEventGrants{SkillProficiencies: []string{"athletics"}},
 						Choices: []classes.ClassEventChoice{{Pool: "skills", Count: 2, EligibleIDs: []string{"perception", "survival"}}},
 					}},
-					FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+					FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 				}, nil
 			},
 		}
@@ -249,7 +249,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("decode class response: %v", err)
 		}
-		events := response["events"].([]any)
+		events := response["progression"].(map[string]any)["events"].([]any)
 		event := events[0].(map[string]any)
 		if event["type"] != "starting_class" {
 			t.Errorf("event type = %v, want starting_class", event["type"])
@@ -258,7 +258,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if !reflect.DeepEqual(grants["skill_proficiencies"], []any{"athletics"}) {
 			t.Errorf("granted skill proficiencies = %v, want [athletics]", grants["skill_proficiencies"])
 		}
-		if got := response["features"].([]any)[0].(map[string]any)["slug"]; got != "rage" {
+		if got := response["progression"].(map[string]any)["features"].([]any)[0].(map[string]any)["slug"]; got != "rage" {
 			t.Errorf("feature definition ID = %v, want rage", got)
 		}
 	})
@@ -277,7 +277,7 @@ func TestHandler_GetClass(t *testing.T) {
 			},
 			Events: []classes.ClassEvent{
 				{Type: classes.StartingClassEvent, Grants: classes.ClassEventGrants{
-					SkillProficiencies: []string{"athletics"}, SavingThrows: []string{"str"},
+					SkillProficiencies: []string{"athletics"}, SavingThrows: savingThrows,
 				}},
 				{Type: classes.MulticlassEntryEvent, Eligibility: &classes.ClassEligibility{
 					Prerequisites: []classes.MultiClassPrerequisite{{AbilityScore: classes.Reference{Slug: "str", Name: "STR"}, MinimumScore: 13}},
@@ -294,18 +294,18 @@ func TestHandler_GetClass(t *testing.T) {
 		if err := json.Unmarshal(body, &got); err != nil {
 			t.Fatalf("decode class response: %v", err)
 		}
-		event := got["events"].([]any)[0].(map[string]any)
+		event := got["progression"].(map[string]any)["events"].([]any)[0].(map[string]any)
 		grants := event["grants"].(map[string]any)
 		if !reflect.DeepEqual(grants["skill_proficiencies"], []any{"athletics"}) {
 			t.Errorf("starting event skills = %v, want [athletics]", grants["skill_proficiencies"])
 		}
-		if !reflect.DeepEqual(grants["saving_throws"], []any{"str"}) {
+		if !reflect.DeepEqual(grants["saving_throws"], []any{map[string]any{"slug": "str", "name": "STR"}}) {
 			t.Errorf("event saving throws = %v, want [str]", grants["saving_throws"])
 		}
 		if _, ok := got["multi_classing"]; ok {
 			t.Error("multiclass rules should be represented only on the entry event")
 		}
-		entryEligibility := got["events"].([]any)[1].(map[string]any)["eligibility"].(map[string]any)
+		entryEligibility := got["progression"].(map[string]any)["events"].([]any)[1].(map[string]any)["eligibility"].(map[string]any)
 		if len(entryEligibility["prerequisites"].([]any)) != 1 {
 			t.Errorf("multiclass eligibility = %v, want the STR prerequisite", entryEligibility)
 		}
@@ -321,7 +321,7 @@ func TestHandler_GetClass(t *testing.T) {
 			t.Fatalf("decode class response: %v", err)
 		}
 		for _, key := range []string{"features", "events"} {
-			if got := response[key]; !reflect.DeepEqual(got, []any{}) {
+			if got := response["progression"].(map[string]any)[key]; !reflect.DeepEqual(got, []any{}) {
 				t.Errorf("%s = %v, want an empty array", key, got)
 			}
 		}
@@ -351,7 +351,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
 			t.Fatalf("failed to decode response: %v", err)
 		}
-		event := response["events"].([]any)[0].(map[string]any)
+		event := response["progression"].(map[string]any)["events"].([]any)[0].(map[string]any)
 		grants := event["grants"].(map[string]any)
 		if got := grants["skill_proficiencies"]; !reflect.DeepEqual(got, []any{"athletics"}) {
 			t.Errorf("starting skill proficiencies = %v, want [athletics]", got)

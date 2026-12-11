@@ -37,8 +37,10 @@
       "rarity": {
         "name": "Uncommon"
       },
-      "variants": [],
-      "variant": false,
+      "variants": {
+        "is_variant": false,
+        "entries": []
+      },
       "description": [
         "Armor (medium or heavy, but not hide), uncommon",
         "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any critical hit against you becomes a normal hit."
@@ -168,21 +170,23 @@
       "rarity": {
         "name": "Varies"
       },
-      "variants": [
-        {
-          "slug": "ammunition-1",
-          "name": "Ammunition, +1"
-        },
-        {
-          "slug": "ammunition-2",
-          "name": "Ammunition, +2"
-        },
-        {
-          "slug": "ammunition-3",
-          "name": "Ammunition, +3"
-        }
-      ],
-      "variant": false,
+      "variants": {
+        "is_variant": false,
+        "entries": [
+          {
+            "slug": "ammunition-1",
+            "name": "Ammunition, +1"
+          },
+          {
+            "slug": "ammunition-2",
+            "name": "Ammunition, +2"
+          },
+          {
+            "slug": "ammunition-3",
+            "name": "Ammunition, +3"
+          }
+        ]
+      },
       "description": [
         "Weapon (any ammunition), uncommon (+1), rare (+2), or very rare (+3)",
         "You have a bonus to attack and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical."
@@ -227,9 +231,13 @@
         "slug": "armor",
         "name": "Armor"
       },
-      "variants": [],
-      "variant": false,
-      "attunement": false,
+      "variants": {
+        "is_variant": false,
+        "entries": []
+      },
+      "attunement": {
+        "required": false
+      },
       "rarity": {
         "name": "Uncommon"
       },
@@ -290,22 +298,26 @@
         "slug": "weapons",
         "name": "Weapons"
       },
-      "variants": [
-        {
-          "slug": "ammunition-1",
-          "name": "Ammunition, +1"
-        },
-        {
-          "slug": "ammunition-2",
-          "name": "Ammunition, +2"
-        },
-        {
-          "slug": "ammunition-3",
-          "name": "Ammunition, +3"
-        }
-      ],
-      "variant": false,
-      "attunement": false,
+      "variants": {
+        "is_variant": false,
+        "entries": [
+          {
+            "slug": "ammunition-1",
+            "name": "Ammunition, +1"
+          },
+          {
+            "slug": "ammunition-2",
+            "name": "Ammunition, +2"
+          },
+          {
+            "slug": "ammunition-3",
+            "name": "Ammunition, +3"
+          }
+        ]
+      },
+      "attunement": {
+        "required": false
+      },
       "rarity": {
         "name": "Uncommon (+1), Rare (+2), or Very Rare (+3)"
       },

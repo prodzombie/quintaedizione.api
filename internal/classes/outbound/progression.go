@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"maps"
 	"slices"
-	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -89,9 +88,9 @@ func (r *MongoRepository) loadLevels(ctx context.Context, levelFilter, featureFi
 	}
 	result.Features = make(map[string]classes.Feature, len(features))
 	for _, feature := range features {
-		description := feature.Data.Description
+		description := []string{feature.Data.Description}
 		if r.edition == "5e" {
-			description = strings.Join(feature.Data.Description5e, "\n\n")
+			description = feature.Data.Description5e
 		}
 		result.Features[feature.Slug] = classes.Feature{
 			ID: feature.Slug, Name: feature.Data.Name, Description: description,

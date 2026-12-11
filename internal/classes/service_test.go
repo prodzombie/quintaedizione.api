@@ -252,11 +252,11 @@ func TestService_GetClassDetailBuildsStartingClassEvent(t *testing.T) {
 		t.Fatalf("events = %+v, want one starting_class event", class.Events)
 	}
 	grants := class.Events[0].Grants
-	if len(grants.SavingThrows) != 2 || grants.SavingThrows[0] != "str" || grants.SavingThrows[1] != "con" {
+	if len(grants.SavingThrows) != 2 || grants.SavingThrows[0].Slug != "str" || grants.SavingThrows[1].Slug != "con" {
 		t.Errorf("saving throws = %v, want [str con]", grants.SavingThrows)
 	}
-	if len(grants.Proficiencies) != 1 || grants.Proficiencies[0].Slug != "martial-weapons" {
-		t.Errorf("non-skill proficiencies = %v, want [martial-weapons] without duplicated save/skill", grants.Proficiencies)
+	if !reflect.DeepEqual(grants.Proficiencies, proficiencies) {
+		t.Errorf("proficiencies = %v, want ordered source references", grants.Proficiencies)
 	}
 	if len(grants.SkillProficiencies) != 1 || grants.SkillProficiencies[0] != "athletics" {
 		t.Errorf("automatic skill proficiencies = %v, want [athletics]", grants.SkillProficiencies)
@@ -370,7 +370,7 @@ func TestService_GetClassDetailBuildsLevelEventsWithSubclassEligibility(t *testi
 				},
 				Subclasses: []Subclass{{Slug: "berserker", Name: "Berserker"}},
 				Features: map[string]Feature{
-					"rage": {ID: "rage", Name: "Rage", Description: "Enter a rage."},
+					"rage": {ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}},
 				},
 			}, nil
 		},
@@ -380,7 +380,7 @@ func TestService_GetClassDetailBuildsLevelEventsWithSubclassEligibility(t *testi
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
-	if len(class.FeatureDefinitions) != 1 || class.FeatureDefinitions[0].ID != "rage" || class.FeatureDefinitions[0].Description != "Enter a rage." {
+	if len(class.FeatureDefinitions) != 1 || class.FeatureDefinitions[0].ID != "rage" || !reflect.DeepEqual(class.FeatureDefinitions[0].Description, []string{"Enter a rage."}) {
 		t.Fatalf("feature definitions = %+v, want one full rage definition", class.FeatureDefinitions)
 	}
 	if len(class.Events) != 3 {
@@ -409,7 +409,7 @@ func TestService_GetClassDetailScales2024RageForBarbarianLevel(t *testing.T) {
 					{Number: 2, RageCount: &uses, RageDamageBonus: &damage},
 				},
 				Features: map[string]Feature{
-					"barbarian-rage": {ID: "barbarian-rage", Name: "Rage", Description: "Enter a rage."},
+					"barbarian-rage": {ID: "barbarian-rage", Name: "Rage", Description: []string{"Enter a rage."}},
 				},
 			}, nil
 		},
@@ -449,7 +449,7 @@ func TestService_GetClassDetailRepresents2014UnlimitedRage(t *testing.T) {
 					{Number: 2, RageCount: &uses, RageDamageBonus: &damage},
 					{Number: 20, RageCount: &unlimitedUses, RageDamageBonus: &level20Damage},
 				},
-				Features: map[string]Feature{"rage": {ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+				Features: map[string]Feature{"rage": {ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 			}, nil
 		},
 	}, newTestLogger())

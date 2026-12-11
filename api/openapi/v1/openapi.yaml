@@ -341,6 +341,26 @@ paths:
         "401": {$ref: "#/components/responses/Error"}
         "404": {$ref: "#/components/responses/Error"}
         "500": {$ref: "#/components/responses/Error"}
+  /equipment-categories/{category_slug}:
+    get:
+      operationId: getEquipmentCategory
+      summary: Get a localized equipment category and its ordered members
+      security: [{ApiKey: []}]
+      parameters:
+        - name: category_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Category for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/EquipmentCategory"}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /equipment/{equipment_slug}:
     get:
       operationId: getEquipment
@@ -812,264 +832,687 @@ components:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        description: {type: array, items: {type: string}}
     ConditionDetail:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        description: {type: array, items: {type: string}}
     AlignmentDetail:
       type: object
       required: [slug, name]
       properties:
-        abbreviation: {type: string}
-        description: {type: string}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        abbreviation: {type: string}
+        description: {type: array, items: {type: string}}
     LanguageDetail:
       type: object
       required: [slug, name]
       properties:
-        description: {type: string}
-        is_rare: {type: boolean}
-        name: {type: string}
-        note: {type: string}
-        script: {type: string}
         slug: {type: string}
+        name: {type: string}
+        is_rare: {type: boolean}
         type: {type: string}
+        script: {type: string}
         typical_speakers: {type: array, items: {type: string}}
+        description: {type: array, items: {type: string}}
+        note: {type: string}
     RuleDetail:
       type: object
       required: [slug, name]
       properties:
-        children: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        description: {type: string}
-        name: {type: string}
-        parent: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
+        description: {type: array, items: {type: string}}
+        navigation: {$ref: "#/components/schemas/RuleNavigation"}
+    RuleNavigation:
+      type: object
+      properties:
+        parent: {$ref: "#/components/schemas/SRDReference"}
+        children: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     MonsterDetail:
       type: object
-      required: [slug, name]
+      required: [slug, name, hit_points, ability_scores]
       properties:
-        actions: {type: array, items: {type: object}}
+        ability_scores:
+          type: object
+          required: [strength, dexterity, constitution, intelligence, wisdom, charisma]
+          properties:
+            strength: {type: integer, format: int32}
+            dexterity: {type: integer, format: int32}
+            constitution: {type: integer, format: int32}
+            intelligence: {type: integer, format: int32}
+            wisdom: {type: integer, format: int32}
+            charisma: {type: integer, format: int32}
+        actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         alignment: {type: string}
-        armor_class: {type: array, items: {type: object}}
-        bonus_actions: {type: array, items: {type: object}}
+        armor_class: {type: array, items: {$ref: "#/components/schemas/MonsterArmorClass"}}
+        bonus_actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         challenge_rating: {type: number}
-        charisma: {type: integer}
         condition_immunities: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        constitution: {type: integer}
         damage_immunities: {type: array, items: {type: string}}
         damage_resistances: {type: array, items: {type: string}}
         damage_vulnerabilities: {type: array, items: {type: string}}
-        description: {type: string}
-        dexterity: {type: integer}
+        description: {type: array, items: {type: string}}
         forms: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         gear: {type: string}
-        hit_dice: {type: string}
-        hit_points: {type: integer}
-        hit_points_roll: {type: string}
+        hit_points:
+          type: object
+          required: [value, dice]
+          properties:
+            value: {type: integer, format: int32}
+            dice: {type: string}
+            roll: {type: string}
         image: {type: string}
-        intelligence: {type: integer}
         languages: {type: string}
-        legendary_actions: {type: array, items: {type: object}}
+        legendary_actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         name: {type: string}
-        proficiencies: {type: array, items: {type: object}}
+        proficiencies: {type: array, items: {$ref: "#/components/schemas/MonsterProficiency"}}
         proficiency_bonus: {type: integer}
-        reactions: {type: array, items: {type: object}}
-        senses: {type: object}
+        reactions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
+        senses: {$ref: "#/components/schemas/MonsterSenses"}
         size: {type: string}
         slug: {type: string}
-        special_abilities: {type: array, items: {type: object}}
-        speed: {type: object}
-        strength: {type: integer}
+        special_abilities: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
+        speed: {$ref: "#/components/schemas/MonsterSpeed"}
         subtype: {type: string}
         type: {type: string}
-        wisdom: {type: integer}
         xp: {type: integer}
         xp_in_lair: {type: integer}
+    MonsterArmorClass:
+      type: object
+      required: [value]
+      properties:
+        type: {type: string}
+        value: {type: integer}
+        armor: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        condition: {$ref: "#/components/schemas/SRDReference"}
+        spell: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+    MonsterAction:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string}
+        description: {type: array, items: {type: string}}
+        multiattack_type: {type: string}
+        actions: {type: array, items: {$ref: "#/components/schemas/MonsterActionCount"}}
+        action_options: {$ref: "#/components/schemas/MonsterActionOptions"}
+        options: {$ref: "#/components/schemas/MonsterActionOptions"}
+        attack_bonus: {type: integer}
+        attacks: {type: array, items: {$ref: "#/components/schemas/MonsterAttack"}}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+        usage: {$ref: "#/components/schemas/MonsterUsage"}
+        spellcasting: {$ref: "#/components/schemas/MonsterSpellcasting"}
+    MonsterActionCount:
+      type: object
+      properties:
+        action_name: {type: string}
+        count: {type: string}
+        type: {type: string}
+    MonsterActionOptions:
+      type: object
+      properties:
+        description: {type: array, items: {type: string}}
+        choose: {type: integer}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/MonsterOptionSet"}
+    MonsterOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/MonsterActionOption"}}
+    MonsterActionOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        description: {type: array, items: {type: string}}
+        action_name: {type: string}
+        count: {type: string}
+        type: {type: string}
+        name: {type: string}
+        items: {type: array, items: {$ref: "#/components/schemas/MonsterActionOption"}}
+        damage_dice: {type: string}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        notes: {type: string}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+    MonsterAttack:
+      type: object
+      properties:
+        name: {type: string}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+    MonsterDamage:
+      type: object
+      properties:
+        damage_dice: {type: string}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        choose: {type: integer}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/MonsterOptionSet"}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+    MonsterDC:
+      type: object
+      properties:
+        dc_type: {$ref: "#/components/schemas/SRDReference"}
+        dc_value: {type: integer}
+        success_type: {type: string}
+    MonsterUsage:
+      type: object
+      properties:
+        type: {type: string}
+        dice: {type: string}
+        min_value: {type: integer}
+        times: {type: integer}
+        times_in_lair: {type: integer}
+        rest_types: {type: array, items: {type: string}}
+    MonsterSpellcasting:
+      type: object
+      properties:
+        ability: {$ref: "#/components/schemas/SRDReference"}
+        dc: {type: integer}
+        modifier: {type: integer}
+        level: {type: integer}
+        school: {type: string}
+        slots: {type: object, additionalProperties: {type: integer}}
+        components_required: {type: array, items: {type: string}}
+        spells: {type: array, items: {$ref: "#/components/schemas/MonsterSpellcastingSpell"}}
+    MonsterSpellcastingSpell:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        level: {type: integer}
+        notes: {type: string}
+        usage: {$ref: "#/components/schemas/MonsterUsage"}
+    MonsterProficiency:
+      type: object
+      properties:
+        value: {type: integer}
+        proficiency: {$ref: "#/components/schemas/SRDReference"}
+    MonsterSpeed:
+      type: object
+      properties:
+        walk: {type: string}
+        burrow: {type: string}
+        climb: {type: string}
+        fly: {type: string}
+        hover: {type: boolean}
+        swim: {type: string}
+    MonsterSenses:
+      type: object
+      properties:
+        blindsight: {type: string}
+        darkvision: {type: string}
+        tremorsense: {type: string}
+        truesight: {type: string}
+        passive_perception: {type: integer}
     SpellDetail:
       type: object
       required: [slug, name]
       properties:
-        area_of_effect: {type: object}
-        attack_type: {type: string}
-        casting_time: {type: string}
-        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        components: {type: array, items: {type: string}}
-        concentration: {type: boolean}
-        damage: {type: [array, object], items: {type: object}}
-        dc: {type: object}
-        description: {type: [array, string], items: {type: string}}
-        duration: {type: string}
-        heal_at_slot_level: {type: object}
-        higher_level: {type: [array, string], items: {type: string}}
-        level: {type: integer}
-        material: {type: string}
-        name: {type: string}
-        range: {type: string}
-        ritual: {type: boolean}
-        school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
+        level: {type: integer, format: int32}
+        school: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        higher_level: {type: array, items: {type: string}}
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        casting: {$ref: "#/components/schemas/SpellCasting"}
+        targeting: {$ref: "#/components/schemas/SpellTargeting"}
+        duration: {$ref: "#/components/schemas/SpellDuration"}
+        effects: {$ref: "#/components/schemas/SpellEffects"}
+    SpellCasting:
+      type: object
+      properties:
+        time: {type: string}
+        ritual: {type: boolean}
+        components: {$ref: "#/components/schemas/SpellComponents"}
+    SpellComponents:
+      type: object
+      properties:
+        codes: {type: array, items: {type: string}}
+        material: {type: string}
+    SpellTargeting:
+      type: object
+      properties:
+        range: {type: string}
+        area_of_effect: {$ref: "#/components/schemas/SpellArea"}
+    SpellArea:
+      type: object
+      properties:
+        type: {type: string}
+        size: {type: integer, format: int32}
+    SpellDuration:
+      type: object
+      properties:
+        text: {type: string}
+        concentration: {type: boolean}
+    SpellEffects:
+      type: object
+      properties:
+        attack_type: {type: string}
+        saving_throw: {$ref: "#/components/schemas/SpellSave"}
+        damage: {type: array, items: {$ref: "#/components/schemas/SpellDamage"}}
+        heal_at_slot_level: {type: object, additionalProperties: {type: string}}
+    SpellSave:
+      type: object
+      properties:
+        dc_type: {$ref: "#/components/schemas/SRDReference"}
+        dc_success: {type: string}
+        description: {type: string}
+    SpellDamage:
+      type: object
+      properties:
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        damage_at_slot_level: {type: object, additionalProperties: {type: string}}
+        damage_at_character_level: {type: object, additionalProperties: {type: string}}
     PoisonDetail:
       type: object
       required: [slug, name]
       properties:
-        cost: {type: integer}
-        description: {type: string}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        cost: {type: integer, format: int64}
+        description: {type: array, items: {type: string}}
     MagicItemDetail:
       type: object
       required: [slug, name]
       properties:
-        attunement: {type: boolean}
-        description: {type: array, items: {type: string}}
-        equipment_category: {$ref: "#/components/schemas/SRDReference"}
-        image: {type: string}
-        limited_to: {type: string}
-        name: {type: string}
-        rarity: {type: object}
         slug: {type: string}
-        variant: {type: boolean}
-        variants: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        rarity: {$ref: "#/components/schemas/MagicItemRarity"}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        image: {type: string}
+        variants: {$ref: "#/components/schemas/MagicItemVariants"}
+        attunement: {$ref: "#/components/schemas/MagicItemAttunement"}
+        limited_to: {type: string}
+    MagicItemRarity:
+      type: object
+      properties:
+        name: {type: string}
+    MagicItemVariants:
+      type: object
+      properties:
+        is_variant: {type: boolean}
+        entries: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    MagicItemAttunement:
+      type: object
+      properties:
+        required: {type: boolean}
+        restriction: {type: string}
     EquipmentDetail:
       type: object
       required: [slug, name]
       properties:
-        ability: {$ref: "#/components/schemas/SRDReference"}
-        ammunition: {$ref: "#/components/schemas/SRDReference"}
-        armor_category: {type: string}
-        armor_class: {type: object}
-        capacity: {type: string}
-        category_range: {type: string}
-        contents: {type: array, items: {type: object}}
-        cost: {type: object}
-        craft: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        damage: {type: object}
-        description: {type: [array, string], items: {type: string}}
-        doff_time: {type: string}
-        don_time: {type: string}
-        equipment_categories: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        equipment_category: {$ref: "#/components/schemas/SRDReference"}
-        gear_category: {$ref: "#/components/schemas/SRDReference"}
-        image: {type: string}
-        mastery: {$ref: "#/components/schemas/SRDReference"}
-        name: {type: string}
-        notes: {type: array, items: {type: string}}
-        properties: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        quantity: {type: integer}
-        range: {type: object}
         slug: {type: string}
+        name: {type: string}
+        cost: {$ref: "#/components/schemas/Money"}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        equipment_categories: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        gear_category: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        weight: {type: number}
+        quantity: {type: integer, format: int32}
+        image: {type: string}
+        notes: {type: array, items: {type: string}}
         special: {type: array, items: {type: string}}
-        speed: {type: object}
-        stealth_disadvantage: {type: boolean}
-        storage: {$ref: "#/components/schemas/SRDReference"}
-        str_minimum: {type: integer}
-        throw_range: {type: object}
-        tool_category: {type: string}
-        two_handed_damage: {type: object}
-        utilize: {type: array, items: {type: object}}
-        vehicle_category: {type: string}
+        weapon: {$ref: "#/components/schemas/EquipmentWeapon"}
+        armor: {$ref: "#/components/schemas/EquipmentArmor"}
+        tool: {$ref: "#/components/schemas/EquipmentTool"}
+        vehicle: {$ref: "#/components/schemas/EquipmentVehicle"}
+        container: {$ref: "#/components/schemas/EquipmentContainer"}
+    EquipmentWeapon:
+      type: object
+      properties:
         weapon_category: {type: string}
         weapon_range: {type: string}
-        weight: {type: number}
+        category_range: {type: string}
+        damage: {$ref: "#/components/schemas/EquipmentDamage"}
+        two_handed_damage: {$ref: "#/components/schemas/EquipmentDamage"}
+        range: {$ref: "#/components/schemas/EquipmentRange"}
+        throw_range: {$ref: "#/components/schemas/EquipmentRange"}
+        properties: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        mastery: {$ref: "#/components/schemas/SRDReference"}
+        ammunition: {$ref: "#/components/schemas/SRDReference"}
+    EquipmentDamage:
+      type: object
+      properties:
+        damage_dice: {type: string}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+    EquipmentRange:
+      type: object
+      properties:
+        normal: {type: integer, format: int32}
+        long: {type: integer, format: int32}
+    EquipmentArmor:
+      type: object
+      properties:
+        armor_category: {type: string}
+        armor_class: {$ref: "#/components/schemas/EquipmentArmorClass"}
+        str_minimum: {type: integer, format: int32}
+        stealth_disadvantage: {type: boolean}
+        don_time: {type: string}
+        doff_time: {type: string}
+    EquipmentArmorClass:
+      type: object
+      properties:
+        base: {type: integer, format: int32}
+        dex_bonus: {type: boolean}
+        max_bonus: {type: integer, format: int32}
+    EquipmentTool:
+      type: object
+      properties:
+        tool_category: {type: string}
+        ability: {$ref: "#/components/schemas/SRDReference"}
+        craft: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        utilize: {type: array, items: {$ref: "#/components/schemas/EquipmentUse"}}
+    EquipmentUse:
+      type: object
+      properties:
+        name: {type: string}
+        dc: {$ref: "#/components/schemas/EquipmentDifficulty"}
+    EquipmentDifficulty:
+      type: object
+      properties:
+        dc_type: {$ref: "#/components/schemas/SRDReference"}
+        dc_value: {type: integer, format: int32}
+        success_type: {type: string}
+    EquipmentVehicle:
+      type: object
+      properties:
+        vehicle_category: {type: string}
+        speed: {$ref: "#/components/schemas/EquipmentSpeed"}
+        capacity: {type: string}
+    EquipmentSpeed:
+      type: object
+      properties:
+        quantity: {type: number}
+        unit: {type: string}
+    EquipmentContainer:
+      type: object
+      properties:
+        storage: {$ref: "#/components/schemas/SRDReference"}
+        contents: {type: array, items: {$ref: "#/components/schemas/EquipmentContent"}}
+    EquipmentContent:
+      type: object
+      properties:
+        item: {$ref: "#/components/schemas/SRDReference"}
+        quantity: {type: integer, format: int32}
+    Money:
+      type: object
+      properties:
+        quantity: {type: integer, format: int64}
+        unit: {type: string}
     ProficiencyDetail:
       type: object
       required: [slug, name]
       properties:
-        backgrounds: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        name: {type: string}
-        races: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        reference: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        subject: {$ref: "#/components/schemas/TypedReference"}
+        granted_by: {$ref: "#/components/schemas/ProficiencyGrantors"}
+    EquipmentCategory:
+      type: object
+      required: [slug, name, equipment]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        equipment: {type: array, items: {$ref: "#/components/schemas/TypedReference"}}
+    TypedReference:
+      type: object
+      properties:
+        kind: {type: string}
+        reference: {$ref: "#/components/schemas/SRDReference"}
+    ProficiencyGrantors:
+      type: object
+      properties:
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        races: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        backgrounds: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     AbilityScoreDetail:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        full_name: {type: string}
-        name: {type: string}
-        skills: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         slug: {type: string}
+        name: {type: string}
+        full_name: {type: string}
+        description: {type: array, items: {type: string}}
+        skills: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     SkillDetail:
       type: object
       required: [slug, name]
       properties:
-        ability_score: {$ref: "#/components/schemas/SRDReference"}
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
     FeatDetail:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
-        prerequisite_options: {type: object}
-        prerequisites: {type: [array, object], items: {type: object}}
-        repeatable: {type: string}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        description: {type: array, items: {type: string}}
+        repeatable: {type: string}
+        prerequisites: {$ref: "#/components/schemas/FeatPrerequisites"}
+    FeatPrerequisites:
+      type: object
+      properties:
+        required: {type: array, items: {$ref: "#/components/schemas/FeatRequirement"}}
+        options: {$ref: "#/components/schemas/FeatOptions"}
+    FeatRequirement:
+      type: object
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer, format: int32}
+        minimum_level: {type: integer, format: int32}
+        feature_named: {type: string}
+    FeatOptions:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/FeatOptionSet"}
+    FeatOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/FeatOption"}}
+    FeatOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer, format: int32}
     RaceDetail:
       type: object
       required: [slug, name]
       properties:
-        ability_bonus_options: {type: object}
-        ability_bonuses: {type: array, items: {type: object}}
+        slug: {type: string}
+        name: {type: string}
+        speed: {type: integer, format: int32}
+        characteristics: {$ref: "#/components/schemas/RaceCharacteristics"}
+        ability_bonuses: {$ref: "#/components/schemas/RaceBonuses"}
+        languages: {$ref: "#/components/schemas/RaceLanguages"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        subraces: {type: array, items: {$ref: "#/components/schemas/RaceSubrace"}}
+    RaceCharacteristics:
+      type: object
+      properties:
         age: {type: string}
         alignment: {type: string}
-        language_desc: {type: string}
-        language_options: {type: object}
-        languages: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        name: {type: string}
         size: {type: string}
         size_description: {type: string}
+    RaceBonuses:
+      type: object
+      properties:
+        granted: {type: array, items: {$ref: "#/components/schemas/RaceAbilityBonus"}}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+    RaceAbilityBonus:
+      type: object
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        bonus: {type: integer, format: int32}
+    RaceLanguages:
+      type: object
+      properties:
+        granted: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+        description: {type: string}
+    RaceChoice:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/RaceOptionSet"}
+    RaceOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/RaceOption"}}
+    RaceOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        item: {$ref: "#/components/schemas/SRDReference"}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        bonus: {type: integer, format: int32}
+        size: {type: string}
+    RaceSubrace:
+      type: object
+      properties:
         slug: {type: string}
-        speed: {type: integer}
-        subraces: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
-        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        detail: {$ref: "#/components/schemas/RaceSubraceDetail"}
+    RaceSubraceDetail:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        race: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        ability_bonuses: {type: array, items: {$ref: "#/components/schemas/RaceAbilityBonus"}}
+        racial_traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     SpeciesDetail:
       type: object
       required: [slug, name]
       properties:
-        name: {type: string}
-        size: {type: string}
-        size_options: {type: object}
         slug: {type: string}
-        speed: {type: integer}
-        subspecies: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
-        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        speed: {type: integer, format: int32}
         type: {type: string}
+        size: {$ref: "#/components/schemas/SpeciesSize"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        subspecies: {type: array, items: {$ref: "#/components/schemas/SpeciesSubspecies"}}
+    SpeciesSize:
+      type: object
+      properties:
+        fixed: {type: string}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+    SpeciesSubspecies:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        detail: {$ref: "#/components/schemas/SpeciesSubspeciesDetail"}
+    SpeciesSubspeciesDetail:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        species: {$ref: "#/components/schemas/SRDReference"}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SpeciesTrait"}}
+    SpeciesTrait:
+      type: object
+      properties:
+        trait: {$ref: "#/components/schemas/SRDReference"}
+        level: {type: integer, format: int32}
     BackgroundDetail:
       type: object
       required: [slug, name]
       properties:
-        ability_scores: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        bonds: {type: object}
-        equipment_options: {type: array, items: {type: object}}
-        feat: {$ref: "#/components/schemas/SRDReference"}
-        feature: {type: object}
-        flaws: {type: object}
-        ideals: {type: object}
-        language_options: {type: object}
-        name: {type: string}
-        personality_traits: {type: object}
-        proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        proficiency_choices: {type: array, items: {type: object}}
         slug: {type: string}
-        starting_equipment: {type: array, items: {type: object}}
-        starting_equipment_options: {type: array, items: {type: object}}
-        starting_gold: {type: object}
+        name: {type: string}
+        benefits: {$ref: "#/components/schemas/BackgroundBenefits"}
+        starting_equipment: {$ref: "#/components/schemas/BackgroundStartingEquipment"}
+        characteristics: {$ref: "#/components/schemas/BackgroundCharacteristics"}
+    BackgroundBenefits:
+      type: object
+      properties:
         starting_proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        language_options: {$ref: "#/components/schemas/BackgroundChoice"}
+        feature: {$ref: "#/components/schemas/BackgroundFeature"}
+        ability_scores: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        feat: {$ref: "#/components/schemas/SRDReference"}
+        proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        proficiency_choices: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+    BackgroundFeature:
+      type: object
+      properties:
+        name: {type: string}
+        description: {type: array, items: {type: string}}
+    BackgroundStartingEquipment:
+      type: object
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/BackgroundItem"}}
+        money: {$ref: "#/components/schemas/Money"}
+        starting_options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+        options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+    BackgroundItem:
+      type: object
+      properties:
+        equipment: {$ref: "#/components/schemas/SRDReference"}
+        quantity: {type: integer, format: int32}
+    BackgroundCharacteristics:
+      type: object
+      properties:
+        personality_traits: {$ref: "#/components/schemas/BackgroundChoice"}
+        ideals: {$ref: "#/components/schemas/BackgroundChoice"}
+        bonds: {$ref: "#/components/schemas/BackgroundChoice"}
+        flaws: {$ref: "#/components/schemas/BackgroundChoice"}
+    BackgroundChoice:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/BackgroundOptionSet"}
+    BackgroundOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        resource_list_url: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/BackgroundOption"}}
+    BackgroundOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        description: {type: string}
+        alignments: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        choice: {$ref: "#/components/schemas/BackgroundChoice"}
+        count: {type: integer, format: int32}
+        item: {$ref: "#/components/schemas/SRDReference"}
+        items: {type: array, items: {$ref: "#/components/schemas/BackgroundOption"}}
+        of: {$ref: "#/components/schemas/SRDReference"}
+        string: {type: string}
+        unit: {type: string}
     Class:
       allOf:
         - $ref: "#/components/schemas/ClassFacts"
@@ -1108,24 +1551,27 @@ components:
           description: Present in the 5.5e edition.
           $ref: "#/components/schemas/PrimaryAbility"
     ClassDetail:
-      allOf:
-        - $ref: "#/components/schemas/ClassFacts"
-        - type: object
-          required: [events, features, progression]
-          properties:
-            events:
-              type: array
-              items: {$ref: "#/components/schemas/ClassEvent"}
-            features:
-              type: array
-              items: {$ref: "#/components/schemas/FeatureDefinition"}
-            progression:
-              type: object
-              required: [subclasses]
+      type: object
+      required: [slug, name, hit_die, progression]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        hit_die: {type: integer}
+        primary_ability: {$ref: "#/components/schemas/PrimaryAbility"}
+        spellcasting:
+          allOf:
+            - {$ref: "#/components/schemas/Spellcasting"}
+            - type: object
               properties:
-                subclasses:
-                  type: array
-                  items: {$ref: "#/components/schemas/Subclass"}
+                spells: {type: string}
+        progression:
+          type: object
+          required: [events, features, subclasses]
+          properties:
+            events: {type: array, items: {$ref: "#/components/schemas/ClassEvent"}}
+            features: {type: array, items: {$ref: "#/components/schemas/FeatureDefinition"}}
+            subclasses: {type: array, items: {$ref: "#/components/schemas/Subclass"}}
+            subclass_references: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     ClassEvent:
       type: object
       required: [type, grants, choices]
@@ -1146,7 +1592,7 @@ components:
       properties:
         saving_throws:
           type: array
-          items: {type: string}
+          items: {$ref: "#/components/schemas/SRDReference"}
         proficiencies:
           type: array
           items: {$ref: "#/components/schemas/SRDReference"}
@@ -1186,7 +1632,7 @@ components:
       properties:
         slug: {type: string}
         name: {type: string}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         resource: {$ref: "#/components/schemas/FeatureResource"}
         scales:
           type: array
@@ -1240,6 +1686,13 @@ components:
       type: object
       required: [option_type]
       properties:
+        prerequisites:
+          type: array
+          items:
+            type: object
+            properties:
+              type: {type: string}
+              proficiency: {$ref: "#/components/schemas/SRDReference"}
         option_type: {type: string}
         count: {type: integer}
         item: {$ref: "#/components/schemas/SRDReference"}
@@ -1288,8 +1741,8 @@ components:
                 items: {type: string}
     PrimaryAbility:
       type: object
-      required: [desc, ability_scores]
       properties:
+        ability_score_options: {$ref: "#/components/schemas/SRDChoice"}
         desc: {type: string}
         ability_scores:
           type: array
@@ -1300,23 +1753,30 @@ components:
       properties:
         slug: {type: string}
         name: {type: string}
+        note: {type: string}
     SubclassDetail:
-      allOf:
-        - $ref: "#/components/schemas/Subclass"
-        - type: object
-          required: [levels]
-          properties:
-            levels:
-              type: array
-              description: Subclass grants ordered by class level. Features retain their grant order within each level.
-              items:
-                type: object
-                required: [level, features]
-                properties:
-                  level: {type: integer}
-                  features:
-                    type: array
-                    items: {$ref: "#/components/schemas/FeatureDefinition"}
+      type: object
+      required: [slug, name]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        flavor: {type: string}
+        class: {$ref: "#/components/schemas/SRDReference"}
+        summary: {type: string}
+        description: {type: array, items: {type: string}}
+        spells: {$ref: "#/components/schemas/Subclass/properties/spells"}
+        subclass_levels: {type: string}
+        features: {$ref: "#/components/schemas/Subclass/properties/features"}
+        progression: {$ref: "#/components/schemas/SubclassProgression"}
+    SubclassProgression:
+      type: object
+      properties:
+        levels: {type: array, items: {$ref: "#/components/schemas/SubclassLevel"}}
+    SubclassLevel:
+      type: object
+      properties:
+        level: {type: integer, format: int32}
+        features: {type: array, items: {$ref: "#/components/schemas/FeatureDefinition"}}
     Subclass:
       type: object
       required: [slug, name]

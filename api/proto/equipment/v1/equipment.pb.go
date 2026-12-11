@@ -7,6 +7,7 @@
 package equipmentv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,12 +23,26 @@ const (
 )
 
 type Equipment struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Cost          *Cost                  `protobuf:"bytes,3,opt,name=cost,proto3" json:"cost,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Slug                string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Cost                *v1.Money              `protobuf:"bytes,3,opt,name=cost,proto3" json:"cost,omitempty"`
+	EquipmentCategory   *v1.Reference          `protobuf:"bytes,4,opt,name=equipment_category,json=equipmentCategory,proto3" json:"equipment_category,omitempty"`
+	EquipmentCategories []*v1.Reference        `protobuf:"bytes,5,rep,name=equipment_categories,json=equipmentCategories,proto3" json:"equipment_categories,omitempty"`
+	GearCategory        *v1.Reference          `protobuf:"bytes,6,opt,name=gear_category,json=gearCategory,proto3" json:"gear_category,omitempty"`
+	Description         []string               `protobuf:"bytes,7,rep,name=description,proto3" json:"description,omitempty"`
+	Weight              *float64               `protobuf:"fixed64,8,opt,name=weight,proto3,oneof" json:"weight,omitempty"`
+	Quantity            *int32                 `protobuf:"varint,9,opt,name=quantity,proto3,oneof" json:"quantity,omitempty"`
+	Image               *string                `protobuf:"bytes,10,opt,name=image,proto3,oneof" json:"image,omitempty"`
+	Notes               []string               `protobuf:"bytes,11,rep,name=notes,proto3" json:"notes,omitempty"`
+	Special             []string               `protobuf:"bytes,12,rep,name=special,proto3" json:"special,omitempty"`
+	Weapon              *Weapon                `protobuf:"bytes,13,opt,name=weapon,proto3" json:"weapon,omitempty"`
+	Armor               *Armor                 `protobuf:"bytes,14,opt,name=armor,proto3" json:"armor,omitempty"`
+	Tool                *Tool                  `protobuf:"bytes,15,opt,name=tool,proto3" json:"tool,omitempty"`
+	Vehicle             *Vehicle               `protobuf:"bytes,16,opt,name=vehicle,proto3" json:"vehicle,omitempty"`
+	Container           *Container             `protobuf:"bytes,17,opt,name=container,proto3" json:"container,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Equipment) Reset() {
@@ -74,22 +89,981 @@ func (x *Equipment) GetName() string {
 	return ""
 }
 
-func (x *Equipment) GetCost() *Cost {
+func (x *Equipment) GetCost() *v1.Money {
 	if x != nil {
 		return x.Cost
 	}
 	return nil
 }
 
+func (x *Equipment) GetEquipmentCategory() *v1.Reference {
+	if x != nil {
+		return x.EquipmentCategory
+	}
+	return nil
+}
+
+func (x *Equipment) GetEquipmentCategories() []*v1.Reference {
+	if x != nil {
+		return x.EquipmentCategories
+	}
+	return nil
+}
+
+func (x *Equipment) GetGearCategory() *v1.Reference {
+	if x != nil {
+		return x.GearCategory
+	}
+	return nil
+}
+
+func (x *Equipment) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *Equipment) GetWeight() float64 {
+	if x != nil && x.Weight != nil {
+		return *x.Weight
+	}
+	return 0
+}
+
+func (x *Equipment) GetQuantity() int32 {
+	if x != nil && x.Quantity != nil {
+		return *x.Quantity
+	}
+	return 0
+}
+
+func (x *Equipment) GetImage() string {
+	if x != nil && x.Image != nil {
+		return *x.Image
+	}
+	return ""
+}
+
+func (x *Equipment) GetNotes() []string {
+	if x != nil {
+		return x.Notes
+	}
+	return nil
+}
+
+func (x *Equipment) GetSpecial() []string {
+	if x != nil {
+		return x.Special
+	}
+	return nil
+}
+
+func (x *Equipment) GetWeapon() *Weapon {
+	if x != nil {
+		return x.Weapon
+	}
+	return nil
+}
+
+func (x *Equipment) GetArmor() *Armor {
+	if x != nil {
+		return x.Armor
+	}
+	return nil
+}
+
+func (x *Equipment) GetTool() *Tool {
+	if x != nil {
+		return x.Tool
+	}
+	return nil
+}
+
+func (x *Equipment) GetVehicle() *Vehicle {
+	if x != nil {
+		return x.Vehicle
+	}
+	return nil
+}
+
+func (x *Equipment) GetContainer() *Container {
+	if x != nil {
+		return x.Container
+	}
+	return nil
+}
+
+type Weapon struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	WeaponCategory  *string                `protobuf:"bytes,1,opt,name=weapon_category,json=weaponCategory,proto3,oneof" json:"weapon_category,omitempty"`
+	WeaponRange     *string                `protobuf:"bytes,2,opt,name=weapon_range,json=weaponRange,proto3,oneof" json:"weapon_range,omitempty"`
+	CategoryRange   *string                `protobuf:"bytes,3,opt,name=category_range,json=categoryRange,proto3,oneof" json:"category_range,omitempty"`
+	Damage          *Damage                `protobuf:"bytes,4,opt,name=damage,proto3" json:"damage,omitempty"`
+	TwoHandedDamage *Damage                `protobuf:"bytes,5,opt,name=two_handed_damage,json=twoHandedDamage,proto3" json:"two_handed_damage,omitempty"`
+	Range           *Range                 `protobuf:"bytes,6,opt,name=range,proto3" json:"range,omitempty"`
+	ThrowRange      *Range                 `protobuf:"bytes,7,opt,name=throw_range,json=throwRange,proto3" json:"throw_range,omitempty"`
+	Properties      []*v1.Reference        `protobuf:"bytes,8,rep,name=properties,proto3" json:"properties,omitempty"`
+	Mastery         *v1.Reference          `protobuf:"bytes,9,opt,name=mastery,proto3" json:"mastery,omitempty"`
+	Ammunition      *v1.Reference          `protobuf:"bytes,10,opt,name=ammunition,proto3" json:"ammunition,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Weapon) Reset() {
+	*x = Weapon{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Weapon) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Weapon) ProtoMessage() {}
+
+func (x *Weapon) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Weapon.ProtoReflect.Descriptor instead.
+func (*Weapon) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Weapon) GetWeaponCategory() string {
+	if x != nil && x.WeaponCategory != nil {
+		return *x.WeaponCategory
+	}
+	return ""
+}
+
+func (x *Weapon) GetWeaponRange() string {
+	if x != nil && x.WeaponRange != nil {
+		return *x.WeaponRange
+	}
+	return ""
+}
+
+func (x *Weapon) GetCategoryRange() string {
+	if x != nil && x.CategoryRange != nil {
+		return *x.CategoryRange
+	}
+	return ""
+}
+
+func (x *Weapon) GetDamage() *Damage {
+	if x != nil {
+		return x.Damage
+	}
+	return nil
+}
+
+func (x *Weapon) GetTwoHandedDamage() *Damage {
+	if x != nil {
+		return x.TwoHandedDamage
+	}
+	return nil
+}
+
+func (x *Weapon) GetRange() *Range {
+	if x != nil {
+		return x.Range
+	}
+	return nil
+}
+
+func (x *Weapon) GetThrowRange() *Range {
+	if x != nil {
+		return x.ThrowRange
+	}
+	return nil
+}
+
+func (x *Weapon) GetProperties() []*v1.Reference {
+	if x != nil {
+		return x.Properties
+	}
+	return nil
+}
+
+func (x *Weapon) GetMastery() *v1.Reference {
+	if x != nil {
+		return x.Mastery
+	}
+	return nil
+}
+
+func (x *Weapon) GetAmmunition() *v1.Reference {
+	if x != nil {
+		return x.Ammunition
+	}
+	return nil
+}
+
+type Damage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DamageDice    string                 `protobuf:"bytes,1,opt,name=damage_dice,json=damageDice,proto3" json:"damage_dice,omitempty"`
+	DamageType    *v1.Reference          `protobuf:"bytes,2,opt,name=damage_type,json=damageType,proto3" json:"damage_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Damage) Reset() {
+	*x = Damage{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Damage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Damage) ProtoMessage() {}
+
+func (x *Damage) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Damage.ProtoReflect.Descriptor instead.
+func (*Damage) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Damage) GetDamageDice() string {
+	if x != nil {
+		return x.DamageDice
+	}
+	return ""
+}
+
+func (x *Damage) GetDamageType() *v1.Reference {
+	if x != nil {
+		return x.DamageType
+	}
+	return nil
+}
+
+type Range struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Normal        int32                  `protobuf:"varint,1,opt,name=normal,proto3" json:"normal,omitempty"`
+	Long          *int32                 `protobuf:"varint,2,opt,name=long,proto3,oneof" json:"long,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Range) Reset() {
+	*x = Range{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Range) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Range) ProtoMessage() {}
+
+func (x *Range) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Range.ProtoReflect.Descriptor instead.
+func (*Range) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Range) GetNormal() int32 {
+	if x != nil {
+		return x.Normal
+	}
+	return 0
+}
+
+func (x *Range) GetLong() int32 {
+	if x != nil && x.Long != nil {
+		return *x.Long
+	}
+	return 0
+}
+
+type Armor struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	ArmorCategory       *string                `protobuf:"bytes,1,opt,name=armor_category,json=armorCategory,proto3,oneof" json:"armor_category,omitempty"`
+	ArmorClass          *ArmorClass            `protobuf:"bytes,2,opt,name=armor_class,json=armorClass,proto3" json:"armor_class,omitempty"`
+	StrMinimum          *int32                 `protobuf:"varint,3,opt,name=str_minimum,json=strMinimum,proto3,oneof" json:"str_minimum,omitempty"`
+	StealthDisadvantage *bool                  `protobuf:"varint,4,opt,name=stealth_disadvantage,json=stealthDisadvantage,proto3,oneof" json:"stealth_disadvantage,omitempty"`
+	DonTime             *string                `protobuf:"bytes,5,opt,name=don_time,json=donTime,proto3,oneof" json:"don_time,omitempty"`
+	DoffTime            *string                `protobuf:"bytes,6,opt,name=doff_time,json=doffTime,proto3,oneof" json:"doff_time,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *Armor) Reset() {
+	*x = Armor{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Armor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Armor) ProtoMessage() {}
+
+func (x *Armor) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Armor.ProtoReflect.Descriptor instead.
+func (*Armor) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Armor) GetArmorCategory() string {
+	if x != nil && x.ArmorCategory != nil {
+		return *x.ArmorCategory
+	}
+	return ""
+}
+
+func (x *Armor) GetArmorClass() *ArmorClass {
+	if x != nil {
+		return x.ArmorClass
+	}
+	return nil
+}
+
+func (x *Armor) GetStrMinimum() int32 {
+	if x != nil && x.StrMinimum != nil {
+		return *x.StrMinimum
+	}
+	return 0
+}
+
+func (x *Armor) GetStealthDisadvantage() bool {
+	if x != nil && x.StealthDisadvantage != nil {
+		return *x.StealthDisadvantage
+	}
+	return false
+}
+
+func (x *Armor) GetDonTime() string {
+	if x != nil && x.DonTime != nil {
+		return *x.DonTime
+	}
+	return ""
+}
+
+func (x *Armor) GetDoffTime() string {
+	if x != nil && x.DoffTime != nil {
+		return *x.DoffTime
+	}
+	return ""
+}
+
+type ArmorClass struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Base          int32                  `protobuf:"varint,1,opt,name=base,proto3" json:"base,omitempty"`
+	DexBonus      *bool                  `protobuf:"varint,2,opt,name=dex_bonus,json=dexBonus,proto3,oneof" json:"dex_bonus,omitempty"`
+	MaxBonus      *int32                 `protobuf:"varint,3,opt,name=max_bonus,json=maxBonus,proto3,oneof" json:"max_bonus,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArmorClass) Reset() {
+	*x = ArmorClass{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArmorClass) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArmorClass) ProtoMessage() {}
+
+func (x *ArmorClass) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArmorClass.ProtoReflect.Descriptor instead.
+func (*ArmorClass) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ArmorClass) GetBase() int32 {
+	if x != nil {
+		return x.Base
+	}
+	return 0
+}
+
+func (x *ArmorClass) GetDexBonus() bool {
+	if x != nil && x.DexBonus != nil {
+		return *x.DexBonus
+	}
+	return false
+}
+
+func (x *ArmorClass) GetMaxBonus() int32 {
+	if x != nil && x.MaxBonus != nil {
+		return *x.MaxBonus
+	}
+	return 0
+}
+
+type Tool struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ToolCategory  *string                `protobuf:"bytes,1,opt,name=tool_category,json=toolCategory,proto3,oneof" json:"tool_category,omitempty"`
+	Ability       *v1.Reference          `protobuf:"bytes,2,opt,name=ability,proto3" json:"ability,omitempty"`
+	Craft         []*v1.Reference        `protobuf:"bytes,3,rep,name=craft,proto3" json:"craft,omitempty"`
+	Utilize       []*Use                 `protobuf:"bytes,4,rep,name=utilize,proto3" json:"utilize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Tool) Reset() {
+	*x = Tool{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Tool) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Tool) ProtoMessage() {}
+
+func (x *Tool) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Tool.ProtoReflect.Descriptor instead.
+func (*Tool) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Tool) GetToolCategory() string {
+	if x != nil && x.ToolCategory != nil {
+		return *x.ToolCategory
+	}
+	return ""
+}
+
+func (x *Tool) GetAbility() *v1.Reference {
+	if x != nil {
+		return x.Ability
+	}
+	return nil
+}
+
+func (x *Tool) GetCraft() []*v1.Reference {
+	if x != nil {
+		return x.Craft
+	}
+	return nil
+}
+
+func (x *Tool) GetUtilize() []*Use {
+	if x != nil {
+		return x.Utilize
+	}
+	return nil
+}
+
+type Use struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Dc            *Difficulty            `protobuf:"bytes,2,opt,name=dc,proto3" json:"dc,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Use) Reset() {
+	*x = Use{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Use) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Use) ProtoMessage() {}
+
+func (x *Use) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Use.ProtoReflect.Descriptor instead.
+func (*Use) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Use) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Use) GetDc() *Difficulty {
+	if x != nil {
+		return x.Dc
+	}
+	return nil
+}
+
+type Difficulty struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DcType        *v1.Reference          `protobuf:"bytes,1,opt,name=dc_type,json=dcType,proto3" json:"dc_type,omitempty"`
+	DcValue       int32                  `protobuf:"varint,2,opt,name=dc_value,json=dcValue,proto3" json:"dc_value,omitempty"`
+	SuccessType   *string                `protobuf:"bytes,3,opt,name=success_type,json=successType,proto3,oneof" json:"success_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Difficulty) Reset() {
+	*x = Difficulty{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Difficulty) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Difficulty) ProtoMessage() {}
+
+func (x *Difficulty) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Difficulty.ProtoReflect.Descriptor instead.
+func (*Difficulty) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Difficulty) GetDcType() *v1.Reference {
+	if x != nil {
+		return x.DcType
+	}
+	return nil
+}
+
+func (x *Difficulty) GetDcValue() int32 {
+	if x != nil {
+		return x.DcValue
+	}
+	return 0
+}
+
+func (x *Difficulty) GetSuccessType() string {
+	if x != nil && x.SuccessType != nil {
+		return *x.SuccessType
+	}
+	return ""
+}
+
+type Vehicle struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	VehicleCategory *string                `protobuf:"bytes,1,opt,name=vehicle_category,json=vehicleCategory,proto3,oneof" json:"vehicle_category,omitempty"`
+	Speed           *Speed                 `protobuf:"bytes,2,opt,name=speed,proto3" json:"speed,omitempty"`
+	Capacity        *string                `protobuf:"bytes,3,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Vehicle) Reset() {
+	*x = Vehicle{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Vehicle) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Vehicle) ProtoMessage() {}
+
+func (x *Vehicle) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Vehicle.ProtoReflect.Descriptor instead.
+func (*Vehicle) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Vehicle) GetVehicleCategory() string {
+	if x != nil && x.VehicleCategory != nil {
+		return *x.VehicleCategory
+	}
+	return ""
+}
+
+func (x *Vehicle) GetSpeed() *Speed {
+	if x != nil {
+		return x.Speed
+	}
+	return nil
+}
+
+func (x *Vehicle) GetCapacity() string {
+	if x != nil && x.Capacity != nil {
+		return *x.Capacity
+	}
+	return ""
+}
+
+type Speed struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Quantity      float64                `protobuf:"fixed64,1,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	Unit          string                 `protobuf:"bytes,2,opt,name=unit,proto3" json:"unit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Speed) Reset() {
+	*x = Speed{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Speed) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Speed) ProtoMessage() {}
+
+func (x *Speed) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Speed.ProtoReflect.Descriptor instead.
+func (*Speed) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *Speed) GetQuantity() float64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *Speed) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+type Container struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Storage       *v1.Reference          `protobuf:"bytes,1,opt,name=storage,proto3" json:"storage,omitempty"`
+	Contents      []*Content             `protobuf:"bytes,2,rep,name=contents,proto3" json:"contents,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Container) Reset() {
+	*x = Container{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Container) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Container) ProtoMessage() {}
+
+func (x *Container) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Container.ProtoReflect.Descriptor instead.
+func (*Container) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *Container) GetStorage() *v1.Reference {
+	if x != nil {
+		return x.Storage
+	}
+	return nil
+}
+
+func (x *Container) GetContents() []*Content {
+	if x != nil {
+		return x.Contents
+	}
+	return nil
+}
+
+type Content struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          *v1.Reference          `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	Quantity      int32                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Content) Reset() {
+	*x = Content{}
+	mi := &file_equipment_v1_equipment_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Content) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Content) ProtoMessage() {}
+
+func (x *Content) ProtoReflect() protoreflect.Message {
+	mi := &file_equipment_v1_equipment_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Content.ProtoReflect.Descriptor instead.
+func (*Content) Descriptor() ([]byte, []int) {
+	return file_equipment_v1_equipment_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *Content) GetItem() *v1.Reference {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *Content) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
 var File_equipment_v1_equipment_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_proto_rawDesc = "" +
 	"\n" +
-	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x17equipment/v1/cost.proto\"[\n" +
+	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x1acatalog/v1/reference.proto\x1a\x16catalog/v1/money.proto\"\xdc\x05\n" +
 	"\tEquipment\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
-	"\x04cost\x18\x03 \x01(\v2\x12.equipment.v1.CostR\x04costBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
+	"\x04cost\x18\x03 \x01(\v2\x11.catalog.v1.MoneyR\x04cost\x12D\n" +
+	"\x12equipment_category\x18\x04 \x01(\v2\x15.catalog.v1.ReferenceR\x11equipmentCategory\x12H\n" +
+	"\x14equipment_categories\x18\x05 \x03(\v2\x15.catalog.v1.ReferenceR\x13equipmentCategories\x12:\n" +
+	"\rgear_category\x18\x06 \x01(\v2\x15.catalog.v1.ReferenceR\fgearCategory\x12 \n" +
+	"\vdescription\x18\a \x03(\tR\vdescription\x12\x1b\n" +
+	"\x06weight\x18\b \x01(\x01H\x00R\x06weight\x88\x01\x01\x12\x1f\n" +
+	"\bquantity\x18\t \x01(\x05H\x01R\bquantity\x88\x01\x01\x12\x19\n" +
+	"\x05image\x18\n" +
+	" \x01(\tH\x02R\x05image\x88\x01\x01\x12\x14\n" +
+	"\x05notes\x18\v \x03(\tR\x05notes\x12\x18\n" +
+	"\aspecial\x18\f \x03(\tR\aspecial\x12,\n" +
+	"\x06weapon\x18\r \x01(\v2\x14.equipment.v1.WeaponR\x06weapon\x12)\n" +
+	"\x05armor\x18\x0e \x01(\v2\x13.equipment.v1.ArmorR\x05armor\x12&\n" +
+	"\x04tool\x18\x0f \x01(\v2\x12.equipment.v1.ToolR\x04tool\x12/\n" +
+	"\avehicle\x18\x10 \x01(\v2\x15.equipment.v1.VehicleR\avehicle\x125\n" +
+	"\tcontainer\x18\x11 \x01(\v2\x17.equipment.v1.ContainerR\tcontainerB\t\n" +
+	"\a_weightB\v\n" +
+	"\t_quantityB\b\n" +
+	"\x06_image\"\xb2\x04\n" +
+	"\x06Weapon\x12,\n" +
+	"\x0fweapon_category\x18\x01 \x01(\tH\x00R\x0eweaponCategory\x88\x01\x01\x12&\n" +
+	"\fweapon_range\x18\x02 \x01(\tH\x01R\vweaponRange\x88\x01\x01\x12*\n" +
+	"\x0ecategory_range\x18\x03 \x01(\tH\x02R\rcategoryRange\x88\x01\x01\x12,\n" +
+	"\x06damage\x18\x04 \x01(\v2\x14.equipment.v1.DamageR\x06damage\x12@\n" +
+	"\x11two_handed_damage\x18\x05 \x01(\v2\x14.equipment.v1.DamageR\x0ftwoHandedDamage\x12)\n" +
+	"\x05range\x18\x06 \x01(\v2\x13.equipment.v1.RangeR\x05range\x124\n" +
+	"\vthrow_range\x18\a \x01(\v2\x13.equipment.v1.RangeR\n" +
+	"throwRange\x125\n" +
+	"\n" +
+	"properties\x18\b \x03(\v2\x15.catalog.v1.ReferenceR\n" +
+	"properties\x12/\n" +
+	"\amastery\x18\t \x01(\v2\x15.catalog.v1.ReferenceR\amastery\x125\n" +
+	"\n" +
+	"ammunition\x18\n" +
+	" \x01(\v2\x15.catalog.v1.ReferenceR\n" +
+	"ammunitionB\x12\n" +
+	"\x10_weapon_categoryB\x0f\n" +
+	"\r_weapon_rangeB\x11\n" +
+	"\x0f_category_range\"a\n" +
+	"\x06Damage\x12\x1f\n" +
+	"\vdamage_dice\x18\x01 \x01(\tR\n" +
+	"damageDice\x126\n" +
+	"\vdamage_type\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\n" +
+	"damageType\"A\n" +
+	"\x05Range\x12\x16\n" +
+	"\x06normal\x18\x01 \x01(\x05R\x06normal\x12\x17\n" +
+	"\x04long\x18\x02 \x01(\x05H\x00R\x04long\x88\x01\x01B\a\n" +
+	"\x05_long\"\xe5\x02\n" +
+	"\x05Armor\x12*\n" +
+	"\x0earmor_category\x18\x01 \x01(\tH\x00R\rarmorCategory\x88\x01\x01\x129\n" +
+	"\varmor_class\x18\x02 \x01(\v2\x18.equipment.v1.ArmorClassR\n" +
+	"armorClass\x12$\n" +
+	"\vstr_minimum\x18\x03 \x01(\x05H\x01R\n" +
+	"strMinimum\x88\x01\x01\x126\n" +
+	"\x14stealth_disadvantage\x18\x04 \x01(\bH\x02R\x13stealthDisadvantage\x88\x01\x01\x12\x1e\n" +
+	"\bdon_time\x18\x05 \x01(\tH\x03R\adonTime\x88\x01\x01\x12 \n" +
+	"\tdoff_time\x18\x06 \x01(\tH\x04R\bdoffTime\x88\x01\x01B\x11\n" +
+	"\x0f_armor_categoryB\x0e\n" +
+	"\f_str_minimumB\x17\n" +
+	"\x15_stealth_disadvantageB\v\n" +
+	"\t_don_timeB\f\n" +
+	"\n" +
+	"_doff_time\"\x80\x01\n" +
+	"\n" +
+	"ArmorClass\x12\x12\n" +
+	"\x04base\x18\x01 \x01(\x05R\x04base\x12 \n" +
+	"\tdex_bonus\x18\x02 \x01(\bH\x00R\bdexBonus\x88\x01\x01\x12 \n" +
+	"\tmax_bonus\x18\x03 \x01(\x05H\x01R\bmaxBonus\x88\x01\x01B\f\n" +
+	"\n" +
+	"_dex_bonusB\f\n" +
+	"\n" +
+	"_max_bonus\"\xcd\x01\n" +
+	"\x04Tool\x12(\n" +
+	"\rtool_category\x18\x01 \x01(\tH\x00R\ftoolCategory\x88\x01\x01\x12/\n" +
+	"\aability\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\aability\x12+\n" +
+	"\x05craft\x18\x03 \x03(\v2\x15.catalog.v1.ReferenceR\x05craft\x12+\n" +
+	"\autilize\x18\x04 \x03(\v2\x11.equipment.v1.UseR\autilizeB\x10\n" +
+	"\x0e_tool_category\"C\n" +
+	"\x03Use\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12(\n" +
+	"\x02dc\x18\x02 \x01(\v2\x18.equipment.v1.DifficultyR\x02dc\"\x90\x01\n" +
+	"\n" +
+	"Difficulty\x12.\n" +
+	"\adc_type\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x06dcType\x12\x19\n" +
+	"\bdc_value\x18\x02 \x01(\x05R\adcValue\x12&\n" +
+	"\fsuccess_type\x18\x03 \x01(\tH\x00R\vsuccessType\x88\x01\x01B\x0f\n" +
+	"\r_success_type\"\xa7\x01\n" +
+	"\aVehicle\x12.\n" +
+	"\x10vehicle_category\x18\x01 \x01(\tH\x00R\x0fvehicleCategory\x88\x01\x01\x12)\n" +
+	"\x05speed\x18\x02 \x01(\v2\x13.equipment.v1.SpeedR\x05speed\x12\x1f\n" +
+	"\bcapacity\x18\x03 \x01(\tH\x01R\bcapacity\x88\x01\x01B\x13\n" +
+	"\x11_vehicle_categoryB\v\n" +
+	"\t_capacity\"7\n" +
+	"\x05Speed\x12\x1a\n" +
+	"\bquantity\x18\x01 \x01(\x01R\bquantity\x12\x12\n" +
+	"\x04unit\x18\x02 \x01(\tR\x04unit\"o\n" +
+	"\tContainer\x12/\n" +
+	"\astorage\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\astorage\x121\n" +
+	"\bcontents\x18\x02 \x03(\v2\x15.equipment.v1.ContentR\bcontents\"P\n" +
+	"\aContent\x12)\n" +
+	"\x04item\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x04item\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x05R\bquantityBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1b\x06proto3"
 
 var (
 	file_equipment_v1_equipment_proto_rawDescOnce sync.Once
@@ -103,18 +1077,57 @@ func file_equipment_v1_equipment_proto_rawDescGZIP() []byte {
 	return file_equipment_v1_equipment_proto_rawDescData
 }
 
-var file_equipment_v1_equipment_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_equipment_v1_equipment_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_equipment_v1_equipment_proto_goTypes = []any{
-	(*Equipment)(nil), // 0: equipment.v1.Equipment
-	(*Cost)(nil),      // 1: equipment.v1.Cost
+	(*Equipment)(nil),    // 0: equipment.v1.Equipment
+	(*Weapon)(nil),       // 1: equipment.v1.Weapon
+	(*Damage)(nil),       // 2: equipment.v1.Damage
+	(*Range)(nil),        // 3: equipment.v1.Range
+	(*Armor)(nil),        // 4: equipment.v1.Armor
+	(*ArmorClass)(nil),   // 5: equipment.v1.ArmorClass
+	(*Tool)(nil),         // 6: equipment.v1.Tool
+	(*Use)(nil),          // 7: equipment.v1.Use
+	(*Difficulty)(nil),   // 8: equipment.v1.Difficulty
+	(*Vehicle)(nil),      // 9: equipment.v1.Vehicle
+	(*Speed)(nil),        // 10: equipment.v1.Speed
+	(*Container)(nil),    // 11: equipment.v1.Container
+	(*Content)(nil),      // 12: equipment.v1.Content
+	(*v1.Money)(nil),     // 13: catalog.v1.Money
+	(*v1.Reference)(nil), // 14: catalog.v1.Reference
 }
 var file_equipment_v1_equipment_proto_depIdxs = []int32{
-	1, // 0: equipment.v1.Equipment.cost:type_name -> equipment.v1.Cost
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	13, // 0: equipment.v1.Equipment.cost:type_name -> catalog.v1.Money
+	14, // 1: equipment.v1.Equipment.equipment_category:type_name -> catalog.v1.Reference
+	14, // 2: equipment.v1.Equipment.equipment_categories:type_name -> catalog.v1.Reference
+	14, // 3: equipment.v1.Equipment.gear_category:type_name -> catalog.v1.Reference
+	1,  // 4: equipment.v1.Equipment.weapon:type_name -> equipment.v1.Weapon
+	4,  // 5: equipment.v1.Equipment.armor:type_name -> equipment.v1.Armor
+	6,  // 6: equipment.v1.Equipment.tool:type_name -> equipment.v1.Tool
+	9,  // 7: equipment.v1.Equipment.vehicle:type_name -> equipment.v1.Vehicle
+	11, // 8: equipment.v1.Equipment.container:type_name -> equipment.v1.Container
+	2,  // 9: equipment.v1.Weapon.damage:type_name -> equipment.v1.Damage
+	2,  // 10: equipment.v1.Weapon.two_handed_damage:type_name -> equipment.v1.Damage
+	3,  // 11: equipment.v1.Weapon.range:type_name -> equipment.v1.Range
+	3,  // 12: equipment.v1.Weapon.throw_range:type_name -> equipment.v1.Range
+	14, // 13: equipment.v1.Weapon.properties:type_name -> catalog.v1.Reference
+	14, // 14: equipment.v1.Weapon.mastery:type_name -> catalog.v1.Reference
+	14, // 15: equipment.v1.Weapon.ammunition:type_name -> catalog.v1.Reference
+	14, // 16: equipment.v1.Damage.damage_type:type_name -> catalog.v1.Reference
+	5,  // 17: equipment.v1.Armor.armor_class:type_name -> equipment.v1.ArmorClass
+	14, // 18: equipment.v1.Tool.ability:type_name -> catalog.v1.Reference
+	14, // 19: equipment.v1.Tool.craft:type_name -> catalog.v1.Reference
+	7,  // 20: equipment.v1.Tool.utilize:type_name -> equipment.v1.Use
+	8,  // 21: equipment.v1.Use.dc:type_name -> equipment.v1.Difficulty
+	14, // 22: equipment.v1.Difficulty.dc_type:type_name -> catalog.v1.Reference
+	10, // 23: equipment.v1.Vehicle.speed:type_name -> equipment.v1.Speed
+	14, // 24: equipment.v1.Container.storage:type_name -> catalog.v1.Reference
+	12, // 25: equipment.v1.Container.contents:type_name -> equipment.v1.Content
+	14, // 26: equipment.v1.Content.item:type_name -> catalog.v1.Reference
+	27, // [27:27] is the sub-list for method output_type
+	27, // [27:27] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_equipment_v1_equipment_proto_init() }
@@ -122,14 +1135,21 @@ func file_equipment_v1_equipment_proto_init() {
 	if File_equipment_v1_equipment_proto != nil {
 		return
 	}
-	file_equipment_v1_cost_proto_init()
+	file_equipment_v1_equipment_proto_msgTypes[0].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[1].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[3].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[4].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[5].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[6].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[8].OneofWrappers = []any{}
+	file_equipment_v1_equipment_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_equipment_v1_equipment_proto_rawDesc), len(file_equipment_v1_equipment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

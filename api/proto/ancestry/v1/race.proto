@@ -2,10 +2,75 @@ syntax = "proto3";
 
 package ancestry.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
 
 message Race {
   string slug = 1;
   string name = 2;
   int32 speed = 3;
+  Characteristics characteristics = 4;
+  Bonuses ability_bonuses = 5;
+  Languages languages = 6;
+  repeated catalog.v1.Reference traits = 7;
+  repeated Subrace subraces = 8;
+}
+
+message Characteristics {
+  optional string age = 1;
+  optional string alignment = 2;
+  optional string size = 3;
+  optional string size_description = 4;
+}
+
+message Bonuses {
+  repeated AbilityBonus granted = 1;
+  Choice options = 2;
+}
+
+message AbilityBonus {
+  catalog.v1.Reference ability_score = 1;
+  int32 bonus = 2;
+}
+
+message Languages {
+  repeated catalog.v1.Reference granted = 1;
+  Choice options = 2;
+  optional string description = 3;
+}
+
+message Choice {
+  optional string description = 1;
+  int32 choose = 2;
+  string type = 3;
+  OptionSet from = 4;
+}
+
+message OptionSet {
+  string option_set_type = 1;
+  repeated Option options = 2;
+}
+
+message Option {
+  string option_type = 1;
+  catalog.v1.Reference item = 2;
+  catalog.v1.Reference ability_score = 3;
+  optional int32 bonus = 4;
+  optional string size = 5;
+}
+
+message Subrace {
+  string slug = 1;
+  string name = 2;
+  SubraceDetail detail = 3;
+}
+
+message SubraceDetail {
+  string slug = 1;
+  string name = 2;
+  catalog.v1.Reference race = 3;
+  repeated string description = 4;
+  repeated AbilityBonus ability_bonuses = 5;
+  repeated catalog.v1.Reference racial_traits = 6;
 }

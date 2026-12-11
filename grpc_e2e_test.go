@@ -52,9 +52,8 @@ func TestE2E_GRPCGetClass(t *testing.T) {
 	if class.GetSlug() != "barbarian" || class.GetName() != "Barbarian" || class.GetHitDie() != 12 {
 		t.Fatalf("GetClass returned %v, want Barbarian with hit die 12", class)
 	}
-	refs := class.GetSubclasses()
-	if len(refs) != 1 || refs[0].GetSlug() != subclass || refs[0].GetName() != "Path of the Berserker" ||
-		refs[0].GetUrl() != "" {
+	refs := class.GetProgression().GetSubclassReferences()
+	if len(refs) != 1 || refs[0].GetSlug() != subclass || refs[0].GetName() != "Path of the Berserker" {
 		t.Fatalf("GetClass subclass references = %v, want %q", refs, subclass)
 	}
 	if _, err := client.GetClass(authenticated, &classesv1.GetClassRequest{}); status.Code(err) != codes.InvalidArgument {

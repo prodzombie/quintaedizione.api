@@ -102,7 +102,9 @@
     "want": {
       "slug": "acid",
       "name": "Acid",
-      "description": "Corrosive liquids, digestive enzymes"
+      "description": [
+        "Corrosive liquids, digestive enzymes"
+      ]
     }
   }
 ]

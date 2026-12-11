@@ -22,9 +22,9 @@ func (h *GRPCHandler) GetBackground(ctx context.Context, req *pb.GetBackgroundRe
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "background", req.GetSlug())
 	}
-	detail := &pb.Background{Slug: record.Slug, Name: record.Name}
-	if ref := record.Feat; ref != nil {
-		detail.Feat = &pb.FeatReference{Slug: ref.Slug, Name: ref.Name}
+	detail := &pb.Background{}
+	if err := platformgrpc.DecodeDetail(record.Detail(), detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "background", req.GetSlug())
 	}
 	return &pb.GetBackgroundResponse{Background: detail}, nil
 }

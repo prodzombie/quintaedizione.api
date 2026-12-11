@@ -85,6 +85,7 @@ func (a *App) mountCatalogRoutes(r chi.Router, db *mongo.Database, edition strin
 
 	equipmentHandler := equipmentin.NewHandler(a.deps.EquipmentService)
 	mount("equipment", equipmentHandler.Routes(), equipmentout.ListPredicate)
+	r.With(platformhttp.CatalogLanguage).Get("/equipment-categories/{category_slug}", equipmentin.CategoryDetail(a.deps.EquipmentCategories))
 
 	proficienciesHandler := proficienciesin.NewHandler(a.deps.ProficienciesService)
 	mount("proficiencies", proficienciesHandler.Routes(), proficienciesout.ListPredicate)

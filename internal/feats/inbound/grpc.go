@@ -38,5 +38,9 @@ func (h *GRPCHandler) GetFeat(ctx context.Context, request *featsv1.GetFeatReque
 		return nil, platformgrpc.ReadError(err, "feat", request.GetSlug())
 	}
 
-	return &featsv1.GetFeatResponse{Feat: &featsv1.Feat{Slug: record.Slug, Name: record.Name, Type: record.Type}}, nil
+	detail := &featsv1.Feat{}
+	if err := platformgrpc.DecodeDetail(record, detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "feat", request.GetSlug())
+	}
+	return &featsv1.GetFeatResponse{Feat: detail}, nil
 }
