@@ -12,6 +12,7 @@ type Entry struct {
 	Name        string
 	Description string
 	Language    string
+	Edition     string
 }
 
 type Segment struct {
@@ -36,9 +37,13 @@ type indexedEntry struct {
 }
 
 func New(entries []Entry, language string) *Query {
+	return NewForEdition(entries, language, "")
+}
+
+func NewForEdition(entries []Entry, language, edition string) *Query {
 	projection := make([]indexedEntry, 0, len(entries))
 	for _, entry := range entries {
-		if entry.Language == language {
+		if entry.Language == language && (edition == "" || entry.Edition == edition) {
 			projection = append(projection, indexedEntry{
 				entry:      entry,
 				foldedName: strings.ToLower(entry.Name),

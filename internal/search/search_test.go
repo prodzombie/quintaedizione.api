@@ -104,3 +104,11 @@ func TestFindCapsResultsAtTwenty(t *testing.T) {
 		t.Fatalf("first page identities = %q and %q, want spell-00 through spell-19", got[0].ID, got[19].ID)
 	}
 }
+
+func TestSearchUsesConfiguredEdition(t *testing.T) {
+	search := NewForEdition([]Entry{{Type: "spell", ID: "old-spell", Name: "Old Spell", Description: "fuoco", Language: "it", Edition: "5e"}}, "it", "5.5e")
+
+	if got := search.Find("uoc"); len(got) != 0 {
+		t.Fatalf("Find(uoc) in 5.5e = %#v, want no results", got)
+	}
+}
