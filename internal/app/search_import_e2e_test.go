@@ -28,6 +28,8 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		name       string
 		path       string
 		parentSlug string
+		edition    string
+		language   string
 		data       bson.M
 	}
 	fixtures := []fixture{{
@@ -79,24 +81,52 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "species", slug: "emberkin", name: "Emberkin", path: "/v1/species/emberkin",
 		data: bson.M{"slug": "emberkin", "name": "Emberkin", "speed": 30, "desc": "Nato dalle ceneri del fuoco."},
+	}, {
+		collection: "races", slug: "fireborn", name: "Fireborn", path: "/v1/races/fireborn", edition: "5e", language: "en",
+		data: bson.M{"slug": "fireborn", "name": "Fireborn", "speed": 30, "desc": "Forged in the heart of fuoco."},
 	}}
 	for _, fixture := range fixtures {
+		edition, language := fixture.edition, fixture.language
+		if edition == "" {
+			edition = "5.5e"
+		}
+		if language == "" {
+			language = "it"
+		}
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
-			"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": fixture.slug, "data": fixture.data,
+			"_id": uuid.NewString(), "edition": edition, "language": language, "slug": fixture.slug, "data": fixture.data,
 		})
 		if err != nil {
 			t.Fatal(err)
 		}
 	}
 
-	cfg := &config.Config{Database: config.DatabaseConfig{Name: db.Name(), Edition: "5.5e"}}
-	router := newApp(client, cfg, slog.Default()).Router()
-	entries, err := searchout.NewMongoRepository(db).Load(t.Context(), "5.5e", "it")
-	if err != nil {
-		t.Fatalf("load imported catalog: %v", err)
-	}
-	results := searchquery.NewForEdition(entries, "it", "5.5e").Find("uoc")
+	routers := make(map[string]http.Handler)
 	for _, fixture := range fixtures {
+		edition := fixture.edition
+		if edition == "" {
+			edition = "5.5e"
+		}
+		if _, ok := routers[edition]; !ok {
+			cfg := &config.Config{Database: config.DatabaseConfig{Name: db.Name(), Edition: edition}}
+			routers[edition] = newApp(client, cfg, slog.Default()).Router()
+		}
+	}
+
+	for _, fixture := range fixtures {
+		edition, language := fixture.edition, fixture.language
+		if edition == "" {
+			edition = "5.5e"
+		}
+		if language == "" {
+			language = "it"
+		}
+		entries, err := searchout.NewMongoRepository(db).Load(t.Context(), edition, language)
+		if err != nil {
+			t.Errorf("load imported catalog for %s/%s: %v", edition, language, err)
+			continue
+		}
+		results := searchquery.NewForEdition(entries, language, edition).Find("uoc")
 		found := false
 		for _, result := range results {
 			if result.Type == fixture.collection && result.ID == fixture.slug && result.Name == fixture.name && result.ClassSlug == fixture.parentSlug {
@@ -109,9 +139,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 			continue
 		}
 		request := httptest.NewRequest(http.MethodGet, fixture.path, nil)
-		request.Header.Set("Accept-Language", "it")
+		request.Header.Set("Accept-Language", language)
 		response := httptest.NewRecorder()
-		router.ServeHTTP(response, request)
+		routers[edition].ServeHTTP(response, request)
 		if response.Code != http.StatusOK {
 			t.Errorf("detail GET %s returned %d, want 200: %s", fixture.path, response.Code, response.Body.String())
 		}
