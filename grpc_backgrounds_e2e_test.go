@@ -17,7 +17,7 @@ func TestE2E_GRPCBackgroundDetail(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetBackground()
-	if detail.GetSlug() != "acolyte" || detail.GetName() != "Acolyte" || detail.GetFeat().GetSlug() != "magic-initiate" {
+	if detail.GetSlug() != "acolyte" || detail.GetName() != "Acolyte" || detail.GetBenefits().GetFeat().GetSlug() != "magic-initiate" {
 		t.Fatalf("GetBackground returned %v", detail)
 	}
 }

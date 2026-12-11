@@ -1302,23 +1302,77 @@ components:
       type: object
       required: [slug, name]
       properties:
-        ability_scores: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        bonds: {type: object}
-        equipment_options: {type: array, items: {type: object}}
-        feat: {$ref: "#/components/schemas/SRDReference"}
-        feature: {type: object}
-        flaws: {type: object}
-        ideals: {type: object}
-        language_options: {type: object}
-        name: {type: string}
-        personality_traits: {type: object}
-        proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        proficiency_choices: {type: array, items: {type: object}}
         slug: {type: string}
-        starting_equipment: {type: array, items: {type: object}}
-        starting_equipment_options: {type: array, items: {type: object}}
-        starting_gold: {type: object}
+        name: {type: string}
+        benefits: {$ref: "#/components/schemas/BackgroundBenefits"}
+        starting_equipment: {$ref: "#/components/schemas/BackgroundStartingEquipment"}
+        characteristics: {$ref: "#/components/schemas/BackgroundCharacteristics"}
+    BackgroundBenefits:
+      type: object
+      properties:
         starting_proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        language_options: {$ref: "#/components/schemas/BackgroundChoice"}
+        feature: {$ref: "#/components/schemas/BackgroundFeature"}
+        ability_scores: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        feat: {$ref: "#/components/schemas/SRDReference"}
+        proficiencies: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        proficiency_choices: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+    BackgroundFeature:
+      type: object
+      properties:
+        name: {type: string}
+        description: {type: array, items: {type: string}}
+    BackgroundStartingEquipment:
+      type: object
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/BackgroundItem"}}
+        money: {$ref: "#/components/schemas/BackgroundMoney"}
+        starting_options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+        options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
+    BackgroundItem:
+      type: object
+      properties:
+        equipment: {$ref: "#/components/schemas/SRDReference"}
+        quantity: {type: integer, format: int32}
+    BackgroundMoney:
+      type: object
+      properties:
+        quantity: {type: integer, format: int32}
+        unit: {type: string}
+    BackgroundCharacteristics:
+      type: object
+      properties:
+        personality_traits: {$ref: "#/components/schemas/BackgroundChoice"}
+        ideals: {$ref: "#/components/schemas/BackgroundChoice"}
+        bonds: {$ref: "#/components/schemas/BackgroundChoice"}
+        flaws: {$ref: "#/components/schemas/BackgroundChoice"}
+    BackgroundChoice:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/BackgroundOptionSet"}
+    BackgroundOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        resource_list_url: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/BackgroundOption"}}
+    BackgroundOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        description: {type: string}
+        alignments: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        choice: {$ref: "#/components/schemas/BackgroundChoice"}
+        count: {type: integer, format: int32}
+        item: {$ref: "#/components/schemas/SRDReference"}
+        items: {type: array, items: {$ref: "#/components/schemas/BackgroundOption"}}
+        of: {$ref: "#/components/schemas/SRDReference"}
+        string: {type: string}
+        unit: {type: string}
     Class:
       allOf:
         - $ref: "#/components/schemas/ClassFacts"

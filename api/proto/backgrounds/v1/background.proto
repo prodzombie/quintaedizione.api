@@ -2,12 +2,81 @@ syntax = "proto3";
 
 package backgrounds.v1;
 
-import "backgrounds/v1/feat_reference.proto";
+import "catalog/v1/reference.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
 
 message Background {
   string slug = 1;
   string name = 2;
-  FeatReference feat = 3;
+  reserved 3;
+  Benefits benefits = 6;
+  StartingEquipment starting_equipment = 4;
+  Characteristics characteristics = 5;
+}
+
+message Benefits {
+  repeated catalog.v1.Reference starting_proficiencies = 1;
+  Choice language_options = 2;
+  Feature feature = 3;
+  repeated catalog.v1.Reference ability_scores = 4;
+  catalog.v1.Reference feat = 5;
+  repeated catalog.v1.Reference proficiencies = 6;
+  repeated Choice proficiency_choices = 7;
+}
+
+message Feature {
+  string name = 1;
+  repeated string description = 2;
+}
+
+message StartingEquipment {
+  repeated Item items = 1;
+  Money money = 2;
+  repeated Choice starting_options = 3;
+  repeated Choice options = 4;
+}
+
+message Item {
+  catalog.v1.Reference equipment = 1;
+  int32 quantity = 2;
+}
+
+message Money {
+  int32 quantity = 1;
+  string unit = 2;
+}
+
+message Characteristics {
+  Choice personality_traits = 1;
+  Choice ideals = 2;
+  Choice bonds = 3;
+  Choice flaws = 4;
+}
+
+message Choice {
+  optional string description = 1;
+  int32 choose = 2;
+  string type = 3;
+  OptionSet from = 4;
+}
+
+message OptionSet {
+  string option_set_type = 1;
+  catalog.v1.Reference equipment_category = 2;
+  optional string resource_list_url = 3;
+  repeated Option options = 4;
+}
+
+message Option {
+  string option_type = 1;
+  optional string description = 2;
+  repeated catalog.v1.Reference alignments = 3;
+  Choice choice = 4;
+  optional int32 count = 5;
+  catalog.v1.Reference item = 6;
+  repeated Option items = 7;
+  catalog.v1.Reference of = 8;
+  optional string string = 9;
+  optional string unit = 10;
 }
