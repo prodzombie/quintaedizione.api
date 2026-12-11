@@ -2,6 +2,7 @@ package search
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
@@ -11,6 +12,28 @@ type loaderFunc func(context.Context, string, string) ([]Entry, error)
 
 func (f loaderFunc) Load(ctx context.Context, edition, language string) ([]Entry, error) {
 	return f(ctx, edition, language)
+}
+
+func TestServiceRetriesFailedProjectionLoad(t *testing.T) {
+	loads := 0
+	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) {
+		loads++
+		if loads == 1 {
+			return nil, errors.New("temporary read failure")
+		}
+		return []Entry{{Type: "spells", ID: "palla-di-fuoco", Name: "Palla di fuoco", Language: "en", Edition: "5.5e"}}, nil
+	}))
+	ctx := cataloglanguage.WithLanguage(context.Background(), "en")
+
+	if _, err := service.Find(ctx, "uoc"); err == nil {
+		t.Fatal("first Find succeeded, want the load error")
+	}
+	if results, err := service.Find(ctx, "uoc"); err != nil || len(results) != 1 {
+		t.Fatalf("retry Find(uoc) = %#v, %v; want one result", results, err)
+	}
+	if loads != 2 {
+		t.Fatalf("projection loaded %d times, want a retry", loads)
+	}
 }
 
 func TestServiceLoadsLocalizedProjectionOnce(t *testing.T) {
