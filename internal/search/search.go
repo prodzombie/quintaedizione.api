@@ -11,6 +11,7 @@ type Entry struct {
 	ID          string
 	Name        string
 	Description string
+	Language    string
 }
 
 type Segment struct {
@@ -25,11 +26,12 @@ type Result struct {
 
 // Query searches the supplied catalog entries.
 type Query struct {
-	entries []Entry
+	entries  []Entry
+	language string
 }
 
-func New(entries []Entry) *Query {
-	return &Query{entries: entries}
+func New(entries []Entry, language string) *Query {
+	return &Query{entries: entries, language: language}
 }
 
 // Find returns entries whose names contain the fragment, ignoring case.
@@ -37,6 +39,9 @@ func (q *Query) Find(fragment string) []Result {
 	var matches []Result
 	fragment = strings.ToLower(fragment)
 	for _, entry := range q.entries {
+		if entry.Language != q.language {
+			continue
+		}
 		nameMatch := strings.Contains(strings.ToLower(entry.Name), fragment)
 		if nameMatch || strings.Contains(strings.ToLower(entry.Description), fragment) {
 			result := Result{Entry: entry}

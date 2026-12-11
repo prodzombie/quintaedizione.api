@@ -6,7 +6,7 @@ import (
 )
 
 func TestFindFragmentInsideSpellName(t *testing.T) {
-	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco"}})
+	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco", Language: "en"}}, "en")
 
 	got := search.Find("uoc")
 	if len(got) != 1 || got[0].Name != "Palla di fuoco" {
@@ -15,7 +15,7 @@ func TestFindFragmentInsideSpellName(t *testing.T) {
 }
 
 func TestFindFragmentInsideDescription(t *testing.T) {
-	search := New([]Entry{{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "It is wreathed in fuoco."}})
+	search := New([]Entry{{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "It is wreathed in fuoco.", Language: "en"}}, "en")
 
 	got := search.Find("uoc")
 	if len(got) != 1 || got[0].ID != "fire-elemental" {
@@ -25,9 +25,9 @@ func TestFindFragmentInsideDescription(t *testing.T) {
 
 func TestRankNameMatchesBeforeDescriptionMatches(t *testing.T) {
 	search := New([]Entry{
-		{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "It is wreathed in fuoco."},
-		{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco"},
-	})
+		{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "It is wreathed in fuoco.", Language: "en"},
+		{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco", Language: "en"},
+	}, "en")
 
 	got := search.Find("uoc")
 	if len(got) != 2 || got[0].ID != "palla-di-fuoco" || got[1].ID != "fire-elemental" {
@@ -36,7 +36,7 @@ func TestRankNameMatchesBeforeDescriptionMatches(t *testing.T) {
 }
 
 func TestEntryMatchingNameAndDescriptionAppearsOnce(t *testing.T) {
-	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco", Description: "A burst of fuoco."}})
+	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco", Description: "A burst of fuoco.", Language: "en"}}, "en")
 
 	got := search.Find("uoc")
 	if len(got) != 1 || got[0].ID != "palla-di-fuoco" {
@@ -46,7 +46,7 @@ func TestEntryMatchingNameAndDescriptionAppearsOnce(t *testing.T) {
 
 func TestDescriptionMatchIncludesHighlightedExcerpt(t *testing.T) {
 	description := "È una creatura antica. " + strings.Repeat("La sua armatura è resistente. ", 8) + "Il suo corpo è fatto di fuoco e luce. " + strings.Repeat("Cammina lentamente. ", 8)
-	search := New([]Entry{{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: description}})
+	search := New([]Entry{{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: description, Language: "en"}}, "en")
 
 	got := search.Find("uoc")
 	if len(got) != 1 {
@@ -65,5 +65,16 @@ func TestDescriptionMatchIncludesHighlightedExcerpt(t *testing.T) {
 	}
 	if strings.Join(highlighted, "") != "uoc" {
 		t.Fatalf("highlighted text = %q, want uoc", strings.Join(highlighted, ""))
+	}
+}
+
+func TestSearchUsesRequestedLanguage(t *testing.T) {
+	search := New([]Entry{
+		{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "Creatura di fuoco.", Language: "it"},
+		{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "A creature of fire.", Language: "en"},
+	}, "en")
+
+	if got := search.Find("fuoc"); len(got) != 0 {
+		t.Fatalf("Find(fuoc) in English = %#v, want no results", got)
 	}
 }
