@@ -66,3 +66,32 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 		t.Fatalf("actions = %+v, want typed actions and options", got.Actions)
 	}
 }
+
+func TestDecodeTypedMonsterStatBlockAndEditionFields(t *testing.T) {
+	data, err := bson.Marshal(bson.M{
+		"alignment": "neutral", "hit_points": int32(52), "hit_dice": "7d8 + 21",
+		"speed":    bson.M{"walk": "30 ft.", "fly": "60 ft.", "hover": true},
+		"strength": int32(16), "dexterity": int32(14), "constitution": int32(16),
+		"intelligence": int32(8), "wisdom": int32(12), "charisma": int32(10),
+		"senses":    bson.M{"darkvision": "60 ft.", "passive_perception": int32(13)},
+		"languages": "Common", "proficiency_bonus": int32(3), "xp": int32(700),
+		"xp_in_lair": int32(1000), "gear": "spear", "subtype": "shapechanger",
+		"proficiencies": bson.A{}, "special_abilities": bson.A{}, "legendary_actions": bson.A{},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got MonsterDetail
+	if err := bson.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.Alignment != "neutral" || got.HitPoints != 52 || got.Speed.Walk != "30 ft." || got.Speed.Fly != "60 ft." || !got.Speed.Hover {
+		t.Fatalf("combat stats = %+v, want typed HP and movement", got)
+	}
+	if got.Strength != 16 || got.Senses.Darkvision != "60 ft." || got.Senses.PassivePerception != 13 || got.ProficiencyBonus != 3 || got.XP != 700 {
+		t.Fatalf("attributes = %+v, want typed abilities, senses, proficiency and XP", got)
+	}
+	if got.XPInLair == nil || *got.XPInLair != 1000 || got.Gear != "spear" || got.Subtype == nil || *got.Subtype != "shapechanger" || got.SpecialAbilities == nil || got.LegendaryActions == nil {
+		t.Fatalf("edition fields = %+v, want optional edition data and present empty lists", got)
+	}
+}
