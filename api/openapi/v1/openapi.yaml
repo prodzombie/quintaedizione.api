@@ -939,11 +939,17 @@ components:
       type: object
       properties:
         option_type: {type: string}
+        description: {type: string}
         action_name: {type: string}
         count: {type: string}
         type: {type: string}
         name: {type: string}
         items: {type: array, items: {$ref: "#/components/schemas/MonsterActionOption"}}
+        damage_dice: {type: string}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        notes: {type: string}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
     MonsterAttack:
       type: object
       properties:
@@ -955,6 +961,10 @@ components:
       properties:
         damage_dice: {type: string}
         damage_type: {$ref: "#/components/schemas/SRDReference"}
+        choose: {type: integer}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/MonsterOptionSet"}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
     MonsterDC:
       type: object
       properties:
