@@ -39,12 +39,7 @@ type Monster struct {
 	Subtype               *string                `protobuf:"bytes,14,opt,name=subtype,proto3,oneof" json:"subtype,omitempty"`
 	HitPoints             *Monster_HitPoints     `protobuf:"bytes,39,opt,name=hit_points,json=hitPoints,proto3" json:"hit_points,omitempty"`
 	Speed                 *MonsterSpeed          `protobuf:"bytes,18,opt,name=speed,proto3" json:"speed,omitempty"`
-	Strength              int32                  `protobuf:"varint,19,opt,name=strength,proto3" json:"strength,omitempty"`
-	Dexterity             int32                  `protobuf:"varint,20,opt,name=dexterity,proto3" json:"dexterity,omitempty"`
-	Constitution          int32                  `protobuf:"varint,21,opt,name=constitution,proto3" json:"constitution,omitempty"`
-	Intelligence          int32                  `protobuf:"varint,22,opt,name=intelligence,proto3" json:"intelligence,omitempty"`
-	Wisdom                int32                  `protobuf:"varint,23,opt,name=wisdom,proto3" json:"wisdom,omitempty"`
-	Charisma              int32                  `protobuf:"varint,24,opt,name=charisma,proto3" json:"charisma,omitempty"`
+	AbilityScores         *Monster_AbilityScores `protobuf:"bytes,40,opt,name=ability_scores,json=abilityScores,proto3" json:"ability_scores,omitempty"`
 	Proficiencies         []*MonsterProficiency  `protobuf:"bytes,25,rep,name=proficiencies,proto3" json:"proficiencies,omitempty"`
 	Senses                *MonsterSenses         `protobuf:"bytes,26,opt,name=senses,proto3" json:"senses,omitempty"`
 	Languages             string                 `protobuf:"bytes,27,opt,name=languages,proto3" json:"languages,omitempty"`
@@ -205,46 +200,11 @@ func (x *Monster) GetSpeed() *MonsterSpeed {
 	return nil
 }
 
-func (x *Monster) GetStrength() int32 {
+func (x *Monster) GetAbilityScores() *Monster_AbilityScores {
 	if x != nil {
-		return x.Strength
+		return x.AbilityScores
 	}
-	return 0
-}
-
-func (x *Monster) GetDexterity() int32 {
-	if x != nil {
-		return x.Dexterity
-	}
-	return 0
-}
-
-func (x *Monster) GetConstitution() int32 {
-	if x != nil {
-		return x.Constitution
-	}
-	return 0
-}
-
-func (x *Monster) GetIntelligence() int32 {
-	if x != nil {
-		return x.Intelligence
-	}
-	return 0
-}
-
-func (x *Monster) GetWisdom() int32 {
-	if x != nil {
-		return x.Wisdom
-	}
-	return 0
-}
-
-func (x *Monster) GetCharisma() int32 {
-	if x != nil {
-		return x.Charisma
-	}
-	return 0
+	return nil
 }
 
 func (x *Monster) GetProficiencies() []*MonsterProficiency {
@@ -1669,11 +1629,95 @@ func (x *Monster_HitPoints) GetRoll() string {
 	return ""
 }
 
+type Monster_AbilityScores struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Strength      int32                  `protobuf:"varint,1,opt,name=strength,proto3" json:"strength,omitempty"`
+	Dexterity     int32                  `protobuf:"varint,2,opt,name=dexterity,proto3" json:"dexterity,omitempty"`
+	Constitution  int32                  `protobuf:"varint,3,opt,name=constitution,proto3" json:"constitution,omitempty"`
+	Intelligence  int32                  `protobuf:"varint,4,opt,name=intelligence,proto3" json:"intelligence,omitempty"`
+	Wisdom        int32                  `protobuf:"varint,5,opt,name=wisdom,proto3" json:"wisdom,omitempty"`
+	Charisma      int32                  `protobuf:"varint,6,opt,name=charisma,proto3" json:"charisma,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Monster_AbilityScores) Reset() {
+	*x = Monster_AbilityScores{}
+	mi := &file_monsters_v1_monster_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Monster_AbilityScores) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Monster_AbilityScores) ProtoMessage() {}
+
+func (x *Monster_AbilityScores) ProtoReflect() protoreflect.Message {
+	mi := &file_monsters_v1_monster_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Monster_AbilityScores.ProtoReflect.Descriptor instead.
+func (*Monster_AbilityScores) Descriptor() ([]byte, []int) {
+	return file_monsters_v1_monster_proto_rawDescGZIP(), []int{0, 1}
+}
+
+func (x *Monster_AbilityScores) GetStrength() int32 {
+	if x != nil {
+		return x.Strength
+	}
+	return 0
+}
+
+func (x *Monster_AbilityScores) GetDexterity() int32 {
+	if x != nil {
+		return x.Dexterity
+	}
+	return 0
+}
+
+func (x *Monster_AbilityScores) GetConstitution() int32 {
+	if x != nil {
+		return x.Constitution
+	}
+	return 0
+}
+
+func (x *Monster_AbilityScores) GetIntelligence() int32 {
+	if x != nil {
+		return x.Intelligence
+	}
+	return 0
+}
+
+func (x *Monster_AbilityScores) GetWisdom() int32 {
+	if x != nil {
+		return x.Wisdom
+	}
+	return 0
+}
+
+func (x *Monster_AbilityScores) GetCharisma() int32 {
+	if x != nil {
+		return x.Charisma
+	}
+	return 0
+}
+
 var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\x80\r\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xe3\r\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -1694,13 +1738,8 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\asubtype\x18\x0e \x01(\tH\x00R\asubtype\x88\x01\x01\x12=\n" +
 	"\n" +
 	"hit_points\x18' \x01(\v2\x1e.monsters.v1.Monster.HitPointsR\thitPoints\x12/\n" +
-	"\x05speed\x18\x12 \x01(\v2\x19.monsters.v1.MonsterSpeedR\x05speed\x12\x1a\n" +
-	"\bstrength\x18\x13 \x01(\x05R\bstrength\x12\x1c\n" +
-	"\tdexterity\x18\x14 \x01(\x05R\tdexterity\x12\"\n" +
-	"\fconstitution\x18\x15 \x01(\x05R\fconstitution\x12\"\n" +
-	"\fintelligence\x18\x16 \x01(\x05R\fintelligence\x12\x16\n" +
-	"\x06wisdom\x18\x17 \x01(\x05R\x06wisdom\x12\x1a\n" +
-	"\bcharisma\x18\x18 \x01(\x05R\bcharisma\x12E\n" +
+	"\x05speed\x18\x12 \x01(\v2\x19.monsters.v1.MonsterSpeedR\x05speed\x12I\n" +
+	"\x0eability_scores\x18( \x01(\v2\".monsters.v1.Monster.AbilityScoresR\rabilityScores\x12E\n" +
 	"\rproficiencies\x18\x19 \x03(\v2\x1f.monsters.v1.MonsterProficiencyR\rproficiencies\x122\n" +
 	"\x06senses\x18\x1a \x01(\v2\x1a.monsters.v1.MonsterSensesR\x06senses\x12\x1c\n" +
 	"\tlanguages\x18\x1b \x01(\tR\tlanguages\x12+\n" +
@@ -1720,13 +1759,20 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x05value\x18\x01 \x01(\x05R\x05value\x12\x12\n" +
 	"\x04dice\x18\x02 \x01(\tR\x04dice\x12\x17\n" +
 	"\x04roll\x18\x03 \x01(\tH\x00R\x04roll\x88\x01\x01B\a\n" +
-	"\x05_rollB\n" +
+	"\x05_roll\x1a\xc5\x01\n" +
+	"\rAbilityScores\x12\x1a\n" +
+	"\bstrength\x18\x01 \x01(\x05R\bstrength\x12\x1c\n" +
+	"\tdexterity\x18\x02 \x01(\x05R\tdexterity\x12\"\n" +
+	"\fconstitution\x18\x03 \x01(\x05R\fconstitution\x12\"\n" +
+	"\fintelligence\x18\x04 \x01(\x05R\fintelligence\x12\x16\n" +
+	"\x06wisdom\x18\x05 \x01(\x05R\x06wisdom\x12\x1a\n" +
+	"\bcharisma\x18\x06 \x01(\x05R\bcharismaB\n" +
 	"\n" +
 	"\b_subtypeB\r\n" +
 	"\v_xp_in_lairB\a\n" +
 	"\x05_gearB\x0e\n" +
 	"\f_descriptionB\b\n" +
-	"\x06_imageJ\x04\b\x0f\x10\x12\"\xea\x01\n" +
+	"\x06_imageJ\x04\b\x0f\x10\x12J\x04\b\x13\x10\x19\"\xea\x01\n" +
 	"\n" +
 	"ArmorClass\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
@@ -1878,7 +1924,7 @@ func file_monsters_v1_monster_proto_rawDescGZIP() []byte {
 	return file_monsters_v1_monster_proto_rawDescData
 }
 
-var file_monsters_v1_monster_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_monsters_v1_monster_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_monsters_v1_monster_proto_goTypes = []any{
 	(*Monster)(nil),                  // 0: monsters.v1.Monster
 	(*ArmorClass)(nil),               // 1: monsters.v1.ArmorClass
@@ -1898,54 +1944,56 @@ var file_monsters_v1_monster_proto_goTypes = []any{
 	(*MonsterSpellcasting)(nil),      // 15: monsters.v1.MonsterSpellcasting
 	(*MonsterSpellcastingSpell)(nil), // 16: monsters.v1.MonsterSpellcastingSpell
 	(*Monster_HitPoints)(nil),        // 17: monsters.v1.Monster.HitPoints
-	nil,                              // 18: monsters.v1.MonsterSpellcasting.SlotsEntry
+	(*Monster_AbilityScores)(nil),    // 18: monsters.v1.Monster.AbilityScores
+	nil,                              // 19: monsters.v1.MonsterSpellcasting.SlotsEntry
 }
 var file_monsters_v1_monster_proto_depIdxs = []int32{
 	1,  // 0: monsters.v1.Monster.armor_class:type_name -> monsters.v1.ArmorClass
 	2,  // 1: monsters.v1.Monster.condition_immunities:type_name -> monsters.v1.Reference
 	17, // 2: monsters.v1.Monster.hit_points:type_name -> monsters.v1.Monster.HitPoints
 	3,  // 3: monsters.v1.Monster.speed:type_name -> monsters.v1.MonsterSpeed
-	5,  // 4: monsters.v1.Monster.proficiencies:type_name -> monsters.v1.MonsterProficiency
-	4,  // 5: monsters.v1.Monster.senses:type_name -> monsters.v1.MonsterSenses
-	6,  // 6: monsters.v1.Monster.special_abilities:type_name -> monsters.v1.MonsterAction
-	6,  // 7: monsters.v1.Monster.actions:type_name -> monsters.v1.MonsterAction
-	6,  // 8: monsters.v1.Monster.legendary_actions:type_name -> monsters.v1.MonsterAction
-	6,  // 9: monsters.v1.Monster.bonus_actions:type_name -> monsters.v1.MonsterAction
-	6,  // 10: monsters.v1.Monster.reactions:type_name -> monsters.v1.MonsterAction
-	2,  // 11: monsters.v1.Monster.forms:type_name -> monsters.v1.Reference
-	2,  // 12: monsters.v1.ArmorClass.armor:type_name -> monsters.v1.Reference
-	2,  // 13: monsters.v1.ArmorClass.condition:type_name -> monsters.v1.Reference
-	2,  // 14: monsters.v1.ArmorClass.spell:type_name -> monsters.v1.Reference
-	2,  // 15: monsters.v1.MonsterProficiency.proficiency:type_name -> monsters.v1.Reference
-	7,  // 16: monsters.v1.MonsterAction.actions:type_name -> monsters.v1.MonsterActionCount
-	8,  // 17: monsters.v1.MonsterAction.action_options:type_name -> monsters.v1.MonsterActionOptions
-	8,  // 18: monsters.v1.MonsterAction.options:type_name -> monsters.v1.MonsterActionOptions
-	11, // 19: monsters.v1.MonsterAction.attacks:type_name -> monsters.v1.MonsterAttack
-	12, // 20: monsters.v1.MonsterAction.damage:type_name -> monsters.v1.MonsterDamage
-	13, // 21: monsters.v1.MonsterAction.dc:type_name -> monsters.v1.MonsterDC
-	14, // 22: monsters.v1.MonsterAction.usage:type_name -> monsters.v1.MonsterUsage
-	15, // 23: monsters.v1.MonsterAction.spellcasting:type_name -> monsters.v1.MonsterSpellcasting
-	9,  // 24: monsters.v1.MonsterActionOptions.from:type_name -> monsters.v1.MonsterOptionSet
-	10, // 25: monsters.v1.MonsterOptionSet.options:type_name -> monsters.v1.MonsterActionOption
-	10, // 26: monsters.v1.MonsterActionOption.items:type_name -> monsters.v1.MonsterActionOption
-	12, // 27: monsters.v1.MonsterActionOption.damage:type_name -> monsters.v1.MonsterDamage
-	13, // 28: monsters.v1.MonsterActionOption.dc:type_name -> monsters.v1.MonsterDC
-	2,  // 29: monsters.v1.MonsterActionOption.damage_type:type_name -> monsters.v1.Reference
-	12, // 30: monsters.v1.MonsterAttack.damage:type_name -> monsters.v1.MonsterDamage
-	13, // 31: monsters.v1.MonsterAttack.dc:type_name -> monsters.v1.MonsterDC
-	2,  // 32: monsters.v1.MonsterDamage.damage_type:type_name -> monsters.v1.Reference
-	9,  // 33: monsters.v1.MonsterDamage.from:type_name -> monsters.v1.MonsterOptionSet
-	13, // 34: monsters.v1.MonsterDamage.dc:type_name -> monsters.v1.MonsterDC
-	2,  // 35: monsters.v1.MonsterDC.dc_type:type_name -> monsters.v1.Reference
-	2,  // 36: monsters.v1.MonsterSpellcasting.ability:type_name -> monsters.v1.Reference
-	18, // 37: monsters.v1.MonsterSpellcasting.slots:type_name -> monsters.v1.MonsterSpellcasting.SlotsEntry
-	16, // 38: monsters.v1.MonsterSpellcasting.spells:type_name -> monsters.v1.MonsterSpellcastingSpell
-	14, // 39: monsters.v1.MonsterSpellcastingSpell.usage:type_name -> monsters.v1.MonsterUsage
-	40, // [40:40] is the sub-list for method output_type
-	40, // [40:40] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	18, // 4: monsters.v1.Monster.ability_scores:type_name -> monsters.v1.Monster.AbilityScores
+	5,  // 5: monsters.v1.Monster.proficiencies:type_name -> monsters.v1.MonsterProficiency
+	4,  // 6: monsters.v1.Monster.senses:type_name -> monsters.v1.MonsterSenses
+	6,  // 7: monsters.v1.Monster.special_abilities:type_name -> monsters.v1.MonsterAction
+	6,  // 8: monsters.v1.Monster.actions:type_name -> monsters.v1.MonsterAction
+	6,  // 9: monsters.v1.Monster.legendary_actions:type_name -> monsters.v1.MonsterAction
+	6,  // 10: monsters.v1.Monster.bonus_actions:type_name -> monsters.v1.MonsterAction
+	6,  // 11: monsters.v1.Monster.reactions:type_name -> monsters.v1.MonsterAction
+	2,  // 12: monsters.v1.Monster.forms:type_name -> monsters.v1.Reference
+	2,  // 13: monsters.v1.ArmorClass.armor:type_name -> monsters.v1.Reference
+	2,  // 14: monsters.v1.ArmorClass.condition:type_name -> monsters.v1.Reference
+	2,  // 15: monsters.v1.ArmorClass.spell:type_name -> monsters.v1.Reference
+	2,  // 16: monsters.v1.MonsterProficiency.proficiency:type_name -> monsters.v1.Reference
+	7,  // 17: monsters.v1.MonsterAction.actions:type_name -> monsters.v1.MonsterActionCount
+	8,  // 18: monsters.v1.MonsterAction.action_options:type_name -> monsters.v1.MonsterActionOptions
+	8,  // 19: monsters.v1.MonsterAction.options:type_name -> monsters.v1.MonsterActionOptions
+	11, // 20: monsters.v1.MonsterAction.attacks:type_name -> monsters.v1.MonsterAttack
+	12, // 21: monsters.v1.MonsterAction.damage:type_name -> monsters.v1.MonsterDamage
+	13, // 22: monsters.v1.MonsterAction.dc:type_name -> monsters.v1.MonsterDC
+	14, // 23: monsters.v1.MonsterAction.usage:type_name -> monsters.v1.MonsterUsage
+	15, // 24: monsters.v1.MonsterAction.spellcasting:type_name -> monsters.v1.MonsterSpellcasting
+	9,  // 25: monsters.v1.MonsterActionOptions.from:type_name -> monsters.v1.MonsterOptionSet
+	10, // 26: monsters.v1.MonsterOptionSet.options:type_name -> monsters.v1.MonsterActionOption
+	10, // 27: monsters.v1.MonsterActionOption.items:type_name -> monsters.v1.MonsterActionOption
+	12, // 28: monsters.v1.MonsterActionOption.damage:type_name -> monsters.v1.MonsterDamage
+	13, // 29: monsters.v1.MonsterActionOption.dc:type_name -> monsters.v1.MonsterDC
+	2,  // 30: monsters.v1.MonsterActionOption.damage_type:type_name -> monsters.v1.Reference
+	12, // 31: monsters.v1.MonsterAttack.damage:type_name -> monsters.v1.MonsterDamage
+	13, // 32: monsters.v1.MonsterAttack.dc:type_name -> monsters.v1.MonsterDC
+	2,  // 33: monsters.v1.MonsterDamage.damage_type:type_name -> monsters.v1.Reference
+	9,  // 34: monsters.v1.MonsterDamage.from:type_name -> monsters.v1.MonsterOptionSet
+	13, // 35: monsters.v1.MonsterDamage.dc:type_name -> monsters.v1.MonsterDC
+	2,  // 36: monsters.v1.MonsterDC.dc_type:type_name -> monsters.v1.Reference
+	2,  // 37: monsters.v1.MonsterSpellcasting.ability:type_name -> monsters.v1.Reference
+	19, // 38: monsters.v1.MonsterSpellcasting.slots:type_name -> monsters.v1.MonsterSpellcasting.SlotsEntry
+	16, // 39: monsters.v1.MonsterSpellcasting.spells:type_name -> monsters.v1.MonsterSpellcastingSpell
+	14, // 40: monsters.v1.MonsterSpellcastingSpell.usage:type_name -> monsters.v1.MonsterUsage
+	41, // [41:41] is the sub-list for method output_type
+	41, // [41:41] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_monsters_v1_monster_proto_init() }
@@ -1970,7 +2018,7 @@ func file_monsters_v1_monster_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_monsters_v1_monster_proto_rawDesc), len(file_monsters_v1_monster_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

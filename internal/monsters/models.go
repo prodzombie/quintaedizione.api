@@ -12,12 +12,7 @@ type MonsterDetail struct {
 	ArmorClass            []ArmorClass  `bson:"armor_class" json:"armor_class"`
 	HitPoints             HitPoints     `bson:",inline" json:"hit_points"`
 	Speed                 Speed         `bson:"speed" json:"speed"`
-	Strength              int32         `bson:"strength" json:"strength"`
-	Dexterity             int32         `bson:"dexterity" json:"dexterity"`
-	Constitution          int32         `bson:"constitution" json:"constitution"`
-	Intelligence          int32         `bson:"intelligence" json:"intelligence"`
-	Wisdom                int32         `bson:"wisdom" json:"wisdom"`
-	Charisma              int32         `bson:"charisma" json:"charisma"`
+	AbilityScores         AbilityScores `bson:",inline" json:"ability_scores"`
 	Proficiencies         []Proficiency `bson:"proficiencies" json:"proficiencies"`
 	DamageResistances     []string      `bson:"damage_resistances" json:"damage_resistances"`
 	DamageVulnerabilities []string      `bson:"damage_vulnerabilities" json:"damage_vulnerabilities"`
@@ -40,6 +35,15 @@ type MonsterDetail struct {
 }
 
 type Monster = MonsterDetail
+
+type AbilityScores struct {
+	Strength     int32 `bson:"strength" json:"strength"`
+	Dexterity    int32 `bson:"dexterity" json:"dexterity"`
+	Constitution int32 `bson:"constitution" json:"constitution"`
+	Intelligence int32 `bson:"intelligence" json:"intelligence"`
+	Wisdom       int32 `bson:"wisdom" json:"wisdom"`
+	Charisma     int32 `bson:"charisma" json:"charisma"`
+}
 
 type HitPoints struct {
 	Value int32   `bson:"hit_points" json:"value"`

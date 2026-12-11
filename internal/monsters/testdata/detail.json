@@ -224,12 +224,14 @@
         "walk": "10 ft.",
         "swim": "40 ft."
       },
-      "strength": 21,
-      "dexterity": 9,
-      "constitution": 15,
-      "intelligence": 18,
-      "wisdom": 15,
-      "charisma": 18,
+      "ability_scores": {
+        "strength": 21,
+        "dexterity": 9,
+        "constitution": 15,
+        "intelligence": 18,
+        "wisdom": 15,
+        "charisma": 18
+      },
       "proficiencies": [
         {
           "value": 6,
@@ -907,12 +909,14 @@
         "walk": "10 ft.",
         "swim": "40 ft."
       },
-      "strength": 21,
-      "dexterity": 9,
-      "constitution": 15,
-      "intelligence": 18,
-      "wisdom": 15,
-      "charisma": 18,
+      "ability_scores": {
+        "strength": 21,
+        "dexterity": 9,
+        "constitution": 15,
+        "intelligence": 18,
+        "wisdom": 15,
+        "charisma": 18
+      },
       "damage_resistances": [],
       "damage_vulnerabilities": [],
       "damage_immunities": [],

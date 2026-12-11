@@ -27,12 +27,16 @@ message Monster {
   reserved 15 to 17;
   HitPoints hit_points = 39;
   MonsterSpeed speed = 18;
-  int32 strength = 19;
-  int32 dexterity = 20;
-  int32 constitution = 21;
-  int32 intelligence = 22;
-  int32 wisdom = 23;
-  int32 charisma = 24;
+  message AbilityScores {
+    int32 strength = 1;
+    int32 dexterity = 2;
+    int32 constitution = 3;
+    int32 intelligence = 4;
+    int32 wisdom = 5;
+    int32 charisma = 6;
+  }
+  reserved 19 to 24;
+  AbilityScores ability_scores = 40;
   repeated MonsterProficiency proficiencies = 25;
   MonsterSenses senses = 26;
   string languages = 27;

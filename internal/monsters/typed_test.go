@@ -94,7 +94,7 @@ func TestDecodeTypedMonsterStatBlockAndEditionFields(t *testing.T) {
 	if got.Alignment != "neutral" || got.HitPoints.Value != 52 || got.Speed.Walk != "30 ft." || got.Speed.Fly != "60 ft." || !got.Speed.Hover {
 		t.Fatalf("combat stats = %+v, want typed HP and movement", got)
 	}
-	if got.Strength != 16 || got.Senses.Darkvision != "60 ft." || got.Senses.PassivePerception != 13 || got.ProficiencyBonus != 3 || got.XP != 700 {
+	if got.AbilityScores.Strength != 16 || got.Senses.Darkvision != "60 ft." || got.Senses.PassivePerception != 13 || got.ProficiencyBonus != 3 || got.XP != 700 {
 		t.Fatalf("attributes = %+v, want typed abilities, senses, proficiency and XP", got)
 	}
 	if got.XPInLair == nil || *got.XPInLair != 1000 || got.Gear != "spear" || got.Subtype == nil || *got.Subtype != "shapechanger" || got.SpecialAbilities == nil || got.LegendaryActions == nil {
@@ -293,6 +293,12 @@ func TestTypedMonsterCoversEveryPublishedSourceRecord(t *testing.T) {
 			expected["hit_points"] = hp
 			delete(expected, "hit_dice")
 			delete(expected, "hit_points_roll")
+			scores := make(map[string]any)
+			for _, ability := range []string{"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"} {
+				scores[ability] = expected[ability]
+				delete(expected, ability)
+			}
+			expected["ability_scores"] = scores
 			if path := firstMonsterDifference(expected, actual, ""); path != "" {
 				t.Fatalf("%s %s differs at %s", filename, slug, path)
 			}
