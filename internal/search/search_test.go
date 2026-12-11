@@ -1,6 +1,9 @@
 package search
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestFindFragmentInsideSpellName(t *testing.T) {
 	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco"}})
@@ -38,5 +41,29 @@ func TestEntryMatchingNameAndDescriptionAppearsOnce(t *testing.T) {
 	got := search.Find("uoc")
 	if len(got) != 1 || got[0].ID != "palla-di-fuoco" {
 		t.Fatalf("Find(uoc) = %#v, want the spell exactly once", got)
+	}
+}
+
+func TestDescriptionMatchIncludesHighlightedExcerpt(t *testing.T) {
+	description := "È una creatura antica. " + strings.Repeat("La sua armatura è resistente. ", 8) + "Il suo corpo è fatto di fuoco e luce. " + strings.Repeat("Cammina lentamente. ", 8)
+	search := New([]Entry{{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: description}})
+
+	got := search.Find("uoc")
+	if len(got) != 1 {
+		t.Fatalf("Find(uoc) returned %d results, want 1", len(got))
+	}
+	var excerpt strings.Builder
+	var highlighted []string
+	for _, segment := range got[0].Excerpt {
+		excerpt.WriteString(segment.Text)
+		if segment.Match {
+			highlighted = append(highlighted, segment.Text)
+		}
+	}
+	if !strings.Contains(description, excerpt.String()) || len([]rune(excerpt.String())) > 80 {
+		t.Fatalf("excerpt = %q, want a short passage from the source", excerpt.String())
+	}
+	if strings.Join(highlighted, "") != "uoc" {
+		t.Fatalf("highlighted text = %q, want uoc", strings.Join(highlighted, ""))
 	}
 }
