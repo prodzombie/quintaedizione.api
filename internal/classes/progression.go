@@ -112,7 +112,7 @@ func (s *Service) GetClassDetail(ctx context.Context, id, language string) (*Cla
 		class.Events = append(class.Events, ClassEvent{
 			Type: ClassLevelEvent, Level: row.Number, SubclassSlug: row.SubclassID,
 			Grants: ClassEventGrants{
-				SavingThrows: []string{}, Proficiencies: []Reference{}, SkillProficiencies: []string{},
+				SavingThrows: []Reference{}, Proficiencies: []Reference{}, SkillProficiencies: []string{},
 				Equipment: []StartingItem{}, FeatureIDs: append([]string{}, row.FeatureIDs...),
 			}, Choices: []ClassEventChoice{},
 		})
@@ -158,8 +158,8 @@ func addFeatureScales(feature *Feature, levels []LevelReferences) {
 
 func startingClassEvent(class *Class) ClassEvent {
 	grants := ClassEventGrants{
-		SavingThrows:       referenceIDs(class.SavingThrows),
-		Proficiencies:      startingProficiencies(class.Proficiencies),
+		SavingThrows:       valueOrEmpty(class.SavingThrows),
+		Proficiencies:      valueOrEmpty(class.Proficiencies),
 		SkillProficiencies: skillProficiencyIDs(class.Proficiencies),
 		Equipment:          append([]StartingItem{}, valueOrEmpty(class.StartingEquipment)...),
 		FeatureIDs:         []string{},
@@ -187,8 +187,8 @@ func multiclassEntryEvent(multiclassing *MultiClassing) ClassEvent {
 	return ClassEvent{
 		Type: MulticlassEntryEvent,
 		Grants: ClassEventGrants{
-			SavingThrows:       []string{},
-			Proficiencies:      startingProficiencies(multiclassing.Proficiencies),
+			SavingThrows:       []Reference{},
+			Proficiencies:      valueOrEmpty(multiclassing.Proficiencies),
 			SkillProficiencies: skillIDs,
 			Equipment:          []StartingItem{},
 			FeatureIDs:         []string{},
@@ -198,29 +198,6 @@ func multiclassEntryEvent(multiclassing *MultiClassing) ClassEvent {
 			Prerequisites: prerequisites, PrerequisiteOptions: multiclassing.PrerequisiteOptions,
 		},
 	}
-}
-
-func referenceIDs(references *[]Reference) []string {
-	ids := make([]string, 0)
-	if references != nil {
-		for _, reference := range *references {
-			ids = append(ids, reference.Slug)
-		}
-	}
-	return ids
-}
-
-func startingProficiencies(references *[]Reference) []Reference {
-	proficiencies := make([]Reference, 0)
-	if references != nil {
-		for _, reference := range *references {
-			if strings.HasPrefix(reference.Slug, "skill-") || strings.HasPrefix(reference.Slug, "saving-throw-") {
-				continue
-			}
-			proficiencies = append(proficiencies, reference)
-		}
-	}
-	return proficiencies
 }
 
 func startingProficiencyChoices(source *[]Choice) []ClassEventChoice {
@@ -248,7 +225,7 @@ func startingProficiencyChoices(source *[]Choice) []ClassEventChoice {
 		pool := "proficiencies"
 		if allSkills && len(eligibleIDs) > 0 {
 			pool = "skill_proficiencies"
-			choices = append(choices, ClassEventChoice{Pool: pool, Count: choice.Choose, EligibleIDs: eligibleIDs})
+			choices = append(choices, ClassEventChoice{Pool: pool, Count: choice.Choose, EligibleIDs: eligibleIDs, Source: choicePointer(choice)})
 			continue
 		}
 		choices = append(choices, ClassEventChoice{Pool: pool, Count: choice.Choose, EligibleIDs: []string{}, Source: choicePointer(choice)})

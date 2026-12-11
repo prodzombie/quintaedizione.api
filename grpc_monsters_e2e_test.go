@@ -64,7 +64,7 @@ func TestE2E_GRPCGetMonster(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetMonster()
-	if detail.GetSlug() != "aboleth" || detail.GetName() != "Aboleth" || detail.GetSize() != "Large" || detail.GetSwimSpeed() != "40 ft." {
+	if detail.GetSlug() != "aboleth" || detail.GetName() != "Aboleth" || detail.GetSize() != "Large" || detail.GetSpeed().GetSwim() != "40 ft." {
 		t.Fatalf("GetMonster = %v, want Aboleth with size %q", detail, "Large")
 	}
 }
@@ -117,7 +117,6 @@ func TestE2E_MonsterHTTPAndGRPCParity(t *testing.T) {
 		t.Fatal(err)
 	}
 	grpcMonster := response.GetMonster()
-	httpMessage.SwimSpeed = grpcMonster.GetSwimSpeed()
 	if !proto.Equal(httpMessage, grpcMonster) {
 		t.Fatalf("HTTP Monster and gRPC Monster differ:\nHTTP: %v\ngRPC: %v", httpMessage, grpcMonster)
 	}

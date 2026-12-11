@@ -27,7 +27,6 @@ type Monster struct {
 	Slug                  string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name                  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Size                  string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
-	SwimSpeed             string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
 	Type                  string                 `protobuf:"bytes,5,opt,name=type,proto3" json:"type,omitempty"`
 	ChallengeRating       float64                `protobuf:"fixed64,6,opt,name=challenge_rating,json=challengeRating,proto3" json:"challenge_rating,omitempty"`
 	Xp                    int64                  `protobuf:"varint,7,opt,name=xp,proto3" json:"xp,omitempty"`
@@ -106,13 +105,6 @@ func (x *Monster) GetName() string {
 func (x *Monster) GetSize() string {
 	if x != nil {
 		return x.Size
-	}
-	return ""
-}
-
-func (x *Monster) GetSwimSpeed() string {
-	if x != nil {
-		return x.SwimSpeed
 	}
 	return ""
 }
@@ -1658,13 +1650,11 @@ var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\x1a\x1acatalog/v1/reference.proto\"\xe1\r\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\x1a\x1acatalog/v1/reference.proto\"\xc8\r\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04size\x18\x03 \x01(\tR\x04size\x12\x1d\n" +
-	"\n" +
-	"swim_speed\x18\x04 \x01(\tR\tswimSpeed\x12\x12\n" +
+	"\x04size\x18\x03 \x01(\tR\x04size\x12\x12\n" +
 	"\x04type\x18\x05 \x01(\tR\x04type\x12)\n" +
 	"\x10challenge_rating\x18\x06 \x01(\x01R\x0fchallengeRating\x12\x0e\n" +
 	"\x02xp\x18\a \x01(\x03R\x02xp\x128\n" +
@@ -1713,7 +1703,7 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\v_xp_in_lairB\a\n" +
 	"\x05_gearB\x0e\n" +
 	"\f_descriptionB\b\n" +
-	"\x06_imageJ\x04\b\x0f\x10\x12J\x04\b\x13\x10\x19\"\xe7\x01\n" +
+	"\x06_imageJ\x04\b\x04\x10\x05J\x04\b\x0f\x10\x12J\x04\b\x13\x10\x19\"\xe7\x01\n" +
 	"\n" +
 	"ArmorClass\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +

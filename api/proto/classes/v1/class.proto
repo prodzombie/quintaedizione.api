@@ -76,7 +76,8 @@ message ClassEvent {
 }
 
 message Grants {
-  repeated string saving_throws = 1;
+  reserved 1;
+  repeated catalog.v1.Reference saving_throws = 6;
   repeated catalog.v1.Reference proficiencies = 2;
   repeated string skill_proficiencies = 3;
   repeated StartingItem equipment = 4;

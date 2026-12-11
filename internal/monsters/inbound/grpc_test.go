@@ -21,7 +21,7 @@ func TestMonsterSwimSpeed(t *testing.T) {
 			return &monsters.Monster{Speed: monsters.Speed{Swim: "40 ft."}}, nil
 		}), nil)
 		response, err := h.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "aboleth"})
-		if err != nil || response.GetMonster().GetSwimSpeed() != "40 ft." {
+		if err != nil || response.GetMonster().GetSpeed().GetSwim() != "40 ft." {
 			t.Fatalf("GetMonster(%T) = %v, %v; want swim_speed %q", nested, response, err, "40 ft.")
 		}
 	}

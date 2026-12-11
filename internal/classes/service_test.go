@@ -252,11 +252,11 @@ func TestService_GetClassDetailBuildsStartingClassEvent(t *testing.T) {
 		t.Fatalf("events = %+v, want one starting_class event", class.Events)
 	}
 	grants := class.Events[0].Grants
-	if len(grants.SavingThrows) != 2 || grants.SavingThrows[0] != "str" || grants.SavingThrows[1] != "con" {
+	if len(grants.SavingThrows) != 2 || grants.SavingThrows[0].Slug != "str" || grants.SavingThrows[1].Slug != "con" {
 		t.Errorf("saving throws = %v, want [str con]", grants.SavingThrows)
 	}
-	if len(grants.Proficiencies) != 1 || grants.Proficiencies[0].Slug != "martial-weapons" {
-		t.Errorf("non-skill proficiencies = %v, want [martial-weapons] without duplicated save/skill", grants.Proficiencies)
+	if !reflect.DeepEqual(grants.Proficiencies, proficiencies) {
+		t.Errorf("proficiencies = %v, want ordered source references", grants.Proficiencies)
 	}
 	if len(grants.SkillProficiencies) != 1 || grants.SkillProficiencies[0] != "athletics" {
 		t.Errorf("automatic skill proficiencies = %v, want [athletics]", grants.SkillProficiencies)

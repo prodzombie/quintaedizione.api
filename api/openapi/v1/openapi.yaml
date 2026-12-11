@@ -1565,7 +1565,7 @@ components:
       properties:
         saving_throws:
           type: array
-          items: {type: string}
+          items: {$ref: "#/components/schemas/SRDReference"}
         proficiencies:
           type: array
           items: {$ref: "#/components/schemas/SRDReference"}

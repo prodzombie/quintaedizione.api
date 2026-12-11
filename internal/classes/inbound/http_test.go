@@ -277,7 +277,7 @@ func TestHandler_GetClass(t *testing.T) {
 			},
 			Events: []classes.ClassEvent{
 				{Type: classes.StartingClassEvent, Grants: classes.ClassEventGrants{
-					SkillProficiencies: []string{"athletics"}, SavingThrows: []string{"str"},
+					SkillProficiencies: []string{"athletics"}, SavingThrows: savingThrows,
 				}},
 				{Type: classes.MulticlassEntryEvent, Eligibility: &classes.ClassEligibility{
 					Prerequisites: []classes.MultiClassPrerequisite{{AbilityScore: classes.Reference{Slug: "str", Name: "STR"}, MinimumScore: 13}},
@@ -299,7 +299,7 @@ func TestHandler_GetClass(t *testing.T) {
 		if !reflect.DeepEqual(grants["skill_proficiencies"], []any{"athletics"}) {
 			t.Errorf("starting event skills = %v, want [athletics]", grants["skill_proficiencies"])
 		}
-		if !reflect.DeepEqual(grants["saving_throws"], []any{"str"}) {
+		if !reflect.DeepEqual(grants["saving_throws"], []any{map[string]any{"slug": "str", "name": "STR"}}) {
 			t.Errorf("event saving throws = %v, want [str]", grants["saving_throws"])
 		}
 		if _, ok := got["multi_classing"]; ok {

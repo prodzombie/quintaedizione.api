@@ -102,7 +102,7 @@ func classDetail(class classes.Class) classDetailResponse {
 
 func eventGrants(grants classes.ClassEventGrants) classes.ClassEventGrants {
 	return classes.ClassEventGrants{
-		SavingThrows:       append([]string{}, grants.SavingThrows...),
+		SavingThrows:       append([]classes.Reference{}, grants.SavingThrows...),
 		Proficiencies:      append([]classes.Reference{}, grants.Proficiencies...),
 		SkillProficiencies: append([]string{}, grants.SkillProficiencies...),
 		Equipment:          append([]classes.StartingItem{}, grants.Equipment...),

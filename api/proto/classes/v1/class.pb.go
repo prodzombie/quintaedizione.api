@@ -688,7 +688,7 @@ func (x *ClassEvent) GetEligibility() *Eligibility {
 
 type Grants struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
-	SavingThrows       []string               `protobuf:"bytes,1,rep,name=saving_throws,json=savingThrows,proto3" json:"saving_throws,omitempty"`
+	SavingThrows       []*v1.Reference        `protobuf:"bytes,6,rep,name=saving_throws,json=savingThrows,proto3" json:"saving_throws,omitempty"`
 	Proficiencies      []*v1.Reference        `protobuf:"bytes,2,rep,name=proficiencies,proto3" json:"proficiencies,omitempty"`
 	SkillProficiencies []string               `protobuf:"bytes,3,rep,name=skill_proficiencies,json=skillProficiencies,proto3" json:"skill_proficiencies,omitempty"`
 	Equipment          []*StartingItem        `protobuf:"bytes,4,rep,name=equipment,proto3" json:"equipment,omitempty"`
@@ -727,7 +727,7 @@ func (*Grants) Descriptor() ([]byte, []int) {
 	return file_classes_v1_class_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *Grants) GetSavingThrows() []string {
+func (x *Grants) GetSavingThrows() []*v1.Reference {
 	if x != nil {
 		return x.SavingThrows
 	}
@@ -1634,14 +1634,14 @@ const file_classes_v1_class_proto_rawDesc = "" +
 	"\achoices\x18\x05 \x03(\v2\x17.classes.v1.EventChoiceR\achoices\x129\n" +
 	"\veligibility\x18\x06 \x01(\v2\x17.classes.v1.EligibilityR\veligibilityB\b\n" +
 	"\x06_levelB\x10\n" +
-	"\x0e_subclass_slug\"\xf4\x01\n" +
-	"\x06Grants\x12#\n" +
-	"\rsaving_throws\x18\x01 \x03(\tR\fsavingThrows\x12;\n" +
+	"\x0e_subclass_slug\"\x91\x02\n" +
+	"\x06Grants\x12:\n" +
+	"\rsaving_throws\x18\x06 \x03(\v2\x15.catalog.v1.ReferenceR\fsavingThrows\x12;\n" +
 	"\rproficiencies\x18\x02 \x03(\v2\x15.catalog.v1.ReferenceR\rproficiencies\x12/\n" +
 	"\x13skill_proficiencies\x18\x03 \x03(\tR\x12skillProficiencies\x126\n" +
 	"\tequipment\x18\x04 \x03(\v2\x18.classes.v1.StartingItemR\tequipment\x12\x1f\n" +
 	"\vfeature_ids\x18\x05 \x03(\tR\n" +
-	"featureIds\"_\n" +
+	"featureIdsJ\x04\b\x01\x10\x02\"_\n" +
 	"\fStartingItem\x123\n" +
 	"\tequipment\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\tequipment\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x05R\bquantity\"\x86\x01\n" +
@@ -1770,33 +1770,34 @@ var file_classes_v1_class_proto_depIdxs = []int32{
 	10, // 14: classes.v1.ClassEvent.grants:type_name -> classes.v1.Grants
 	12, // 15: classes.v1.ClassEvent.choices:type_name -> classes.v1.EventChoice
 	16, // 16: classes.v1.ClassEvent.eligibility:type_name -> classes.v1.Eligibility
-	23, // 17: classes.v1.Grants.proficiencies:type_name -> catalog.v1.Reference
-	11, // 18: classes.v1.Grants.equipment:type_name -> classes.v1.StartingItem
-	23, // 19: classes.v1.StartingItem.equipment:type_name -> catalog.v1.Reference
-	13, // 20: classes.v1.EventChoice.source:type_name -> classes.v1.Choice
-	14, // 21: classes.v1.Choice.from:type_name -> classes.v1.OptionSet
-	15, // 22: classes.v1.OptionSet.options:type_name -> classes.v1.Option
-	23, // 23: classes.v1.OptionSet.equipment_category:type_name -> catalog.v1.Reference
-	17, // 24: classes.v1.Option.prerequisites:type_name -> classes.v1.OptionPrerequisite
-	23, // 25: classes.v1.Option.item:type_name -> catalog.v1.Reference
-	23, // 26: classes.v1.Option.of:type_name -> catalog.v1.Reference
-	13, // 27: classes.v1.Option.choice:type_name -> classes.v1.Choice
-	15, // 28: classes.v1.Option.items:type_name -> classes.v1.Option
-	23, // 29: classes.v1.Option.ability_score:type_name -> catalog.v1.Reference
-	18, // 30: classes.v1.Eligibility.prerequisites:type_name -> classes.v1.Prerequisite
-	13, // 31: classes.v1.Eligibility.prerequisite_options:type_name -> classes.v1.Choice
-	23, // 32: classes.v1.OptionPrerequisite.proficiency:type_name -> catalog.v1.Reference
-	23, // 33: classes.v1.Prerequisite.ability_score:type_name -> catalog.v1.Reference
-	23, // 34: classes.v1.SubclassEntry.class:type_name -> catalog.v1.Reference
-	20, // 35: classes.v1.SubclassEntry.spells:type_name -> classes.v1.SubclassSpell
-	22, // 36: classes.v1.SubclassEntry.features:type_name -> classes.v1.SubclassFeature
-	21, // 37: classes.v1.SubclassSpell.prerequisites:type_name -> classes.v1.SpellPrerequisite
-	23, // 38: classes.v1.SubclassSpell.spell:type_name -> catalog.v1.Reference
-	39, // [39:39] is the sub-list for method output_type
-	39, // [39:39] is the sub-list for method input_type
-	39, // [39:39] is the sub-list for extension type_name
-	39, // [39:39] is the sub-list for extension extendee
-	0,  // [0:39] is the sub-list for field type_name
+	23, // 17: classes.v1.Grants.saving_throws:type_name -> catalog.v1.Reference
+	23, // 18: classes.v1.Grants.proficiencies:type_name -> catalog.v1.Reference
+	11, // 19: classes.v1.Grants.equipment:type_name -> classes.v1.StartingItem
+	23, // 20: classes.v1.StartingItem.equipment:type_name -> catalog.v1.Reference
+	13, // 21: classes.v1.EventChoice.source:type_name -> classes.v1.Choice
+	14, // 22: classes.v1.Choice.from:type_name -> classes.v1.OptionSet
+	15, // 23: classes.v1.OptionSet.options:type_name -> classes.v1.Option
+	23, // 24: classes.v1.OptionSet.equipment_category:type_name -> catalog.v1.Reference
+	17, // 25: classes.v1.Option.prerequisites:type_name -> classes.v1.OptionPrerequisite
+	23, // 26: classes.v1.Option.item:type_name -> catalog.v1.Reference
+	23, // 27: classes.v1.Option.of:type_name -> catalog.v1.Reference
+	13, // 28: classes.v1.Option.choice:type_name -> classes.v1.Choice
+	15, // 29: classes.v1.Option.items:type_name -> classes.v1.Option
+	23, // 30: classes.v1.Option.ability_score:type_name -> catalog.v1.Reference
+	18, // 31: classes.v1.Eligibility.prerequisites:type_name -> classes.v1.Prerequisite
+	13, // 32: classes.v1.Eligibility.prerequisite_options:type_name -> classes.v1.Choice
+	23, // 33: classes.v1.OptionPrerequisite.proficiency:type_name -> catalog.v1.Reference
+	23, // 34: classes.v1.Prerequisite.ability_score:type_name -> catalog.v1.Reference
+	23, // 35: classes.v1.SubclassEntry.class:type_name -> catalog.v1.Reference
+	20, // 36: classes.v1.SubclassEntry.spells:type_name -> classes.v1.SubclassSpell
+	22, // 37: classes.v1.SubclassEntry.features:type_name -> classes.v1.SubclassFeature
+	21, // 38: classes.v1.SubclassSpell.prerequisites:type_name -> classes.v1.SpellPrerequisite
+	23, // 39: classes.v1.SubclassSpell.spell:type_name -> catalog.v1.Reference
+	40, // [40:40] is the sub-list for method output_type
+	40, // [40:40] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_classes_v1_class_proto_init() }

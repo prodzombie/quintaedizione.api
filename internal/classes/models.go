@@ -32,7 +32,7 @@ type ClassEligibility struct {
 }
 
 type ClassEventGrants struct {
-	SavingThrows       []string       `json:"saving_throws"`
+	SavingThrows       []Reference    `json:"saving_throws"`
 	Proficiencies      []Reference    `json:"proficiencies"`
 	SkillProficiencies []string       `json:"skill_proficiencies"`
 	Equipment          []StartingItem `json:"equipment"`

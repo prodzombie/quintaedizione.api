@@ -47,6 +47,5 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	if err := (protojson.UnmarshalOptions{}).Unmarshal(data, monster); err != nil {
 		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
-	monster.SwimSpeed = record.Speed.Swim
 	return &pb.GetMonsterResponse{Monster: monster}, nil
 }

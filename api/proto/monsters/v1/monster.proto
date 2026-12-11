@@ -10,7 +10,7 @@ message Monster {
   string slug = 1;
   string name = 2;
   string size = 3;
-  string swim_speed = 4;
+  reserved 4;
   string type = 5;
   double challenge_rating = 6;
   int64 xp = 7;

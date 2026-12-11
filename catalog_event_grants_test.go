@@ -16,7 +16,7 @@ type catalogEventChoice struct {
 type catalogEvent struct {
 	Type   string `json:"type"`
 	Grants struct {
-		SavingThrows []string `json:"saving_throws"`
+		SavingThrows []struct{ Slug string } `json:"saving_throws"`
 	} `json:"grants"`
 	Choices     []catalogEventChoice `json:"choices"`
 	Eligibility *struct {
@@ -81,7 +81,11 @@ func assertSelectedClassEventGrants(t *testing.T, body []byte, edition, class st
 		"fighter": {[]string{"str", "con"}, "skill_proficiencies", 2, "", []string{"str", "dex"}},
 	}
 	want := expectedByClass[class]
-	if !slices.Equal(starting.Grants.SavingThrows, want.saves) {
+	var saves []string
+	for _, ability := range starting.Grants.SavingThrows {
+		saves = append(saves, ability.Slug)
+	}
+	if !slices.Equal(saves, want.saves) {
 		t.Errorf("starting_class saving throws = %v, want %v", starting.Grants.SavingThrows, want.saves)
 	}
 	if !hasEventChoice(starting.Choices, want.choicePool, want.choiceCount) {
