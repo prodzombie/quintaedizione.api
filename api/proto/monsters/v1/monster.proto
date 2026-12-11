@@ -17,6 +17,32 @@ message Monster {
   repeated string damage_vulnerabilities = 10;
   repeated string damage_immunities = 11;
   repeated Reference condition_immunities = 12;
+  string alignment = 13;
+  optional string subtype = 14;
+  int32 hit_points = 15;
+  string hit_dice = 16;
+  optional string hit_points_roll = 17;
+  MonsterSpeed speed = 18;
+  int32 strength = 19;
+  int32 dexterity = 20;
+  int32 constitution = 21;
+  int32 intelligence = 22;
+  int32 wisdom = 23;
+  int32 charisma = 24;
+  repeated MonsterProficiency proficiencies = 25;
+  MonsterSenses senses = 26;
+  string languages = 27;
+  int32 proficiency_bonus = 28;
+  optional int64 xp_in_lair = 29;
+  repeated MonsterAction special_abilities = 30;
+  repeated MonsterAction actions = 31;
+  repeated MonsterAction legendary_actions = 32;
+  repeated MonsterAction bonus_actions = 33;
+  repeated MonsterAction reactions = 34;
+  optional string gear = 35;
+  repeated Reference forms = 36;
+  optional string description = 37;
+  optional string image = 38;
 }
 
 message ArmorClass {
@@ -31,5 +57,114 @@ message ArmorClass {
 message Reference {
   string slug = 1;
   string name = 2;
-  string url = 3;
+  optional string note = 3;
+}
+
+message MonsterSpeed {
+  string walk = 1;
+  string burrow = 2;
+  string climb = 3;
+  string fly = 4;
+  bool hover = 5;
+  string swim = 6;
+}
+
+message MonsterSenses {
+  string blindsight = 1;
+  string darkvision = 2;
+  string tremorsense = 3;
+  string truesight = 4;
+  int32 passive_perception = 5;
+}
+
+message MonsterProficiency {
+  int32 value = 1;
+  Reference proficiency = 2;
+}
+
+message MonsterAction {
+  string name = 1;
+  string description = 2;
+  string multiattack_type = 3;
+  repeated MonsterActionCount actions = 4;
+  MonsterActionOptions action_options = 5;
+  MonsterActionOptions options = 6;
+  optional int32 attack_bonus = 7;
+  repeated MonsterAttack attacks = 8;
+  repeated MonsterDamage damage = 9;
+  MonsterDC dc = 10;
+  MonsterUsage usage = 11;
+  MonsterSpellcasting spellcasting = 12;
+}
+
+message MonsterActionCount {
+  string action_name = 1;
+  string count = 2;
+  string type = 3;
+}
+
+message MonsterActionOptions {
+  optional string description = 1;
+  int32 choose = 2;
+  string type = 3;
+  MonsterOptionSet from = 4;
+}
+
+message MonsterOptionSet {
+  string option_set_type = 1;
+  repeated MonsterActionOption options = 2;
+}
+
+message MonsterActionOption {
+  string option_type = 1;
+  optional string action_name = 2;
+  optional string count = 3;
+  optional string type = 4;
+  optional string name = 5;
+  repeated MonsterActionOption items = 6;
+}
+
+message MonsterAttack {
+  string name = 1;
+  repeated MonsterDamage damage = 2;
+  MonsterDC dc = 3;
+}
+
+message MonsterDamage {
+  optional string damage_dice = 1;
+  Reference damage_type = 2;
+}
+
+message MonsterDC {
+  Reference dc_type = 1;
+  int32 dc_value = 2;
+  string success_type = 3;
+}
+
+message MonsterUsage {
+  string type = 1;
+  optional string dice = 2;
+  int32 min_value = 3;
+  int32 times = 4;
+  int32 times_in_lair = 5;
+  repeated string rest_types = 6;
+}
+
+message MonsterSpellcasting {
+  Reference ability = 1;
+  int32 dc = 2;
+  int32 modifier = 3;
+  int32 level = 4;
+  string school = 5;
+  map<string, int32> slots = 6;
+  repeated string components_required = 7;
+  repeated MonsterSpellcastingSpell spells = 8;
+}
+
+message MonsterSpellcastingSpell {
+  optional string slug = 1;
+  string name = 2;
+  int32 level = 3;
+  optional string notes = 4;
+  MonsterUsage usage = 5;
 }

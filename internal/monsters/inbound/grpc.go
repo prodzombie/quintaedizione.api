@@ -2,10 +2,11 @@ package inbound
 
 import (
 	"context"
+	"encoding/json"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
-	"github.com/prodzombie/quintaedizione.api/internal/monsters"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 type GRPCHandler struct {
@@ -38,35 +39,14 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
-	armorClass := make([]*pb.ArmorClass, 0, len(record.ArmorClass))
-	for _, armor := range record.ArmorClass {
-		armorReferences := toReferences(armor.Armor)
-		armorClass = append(armorClass, &pb.ArmorClass{
-			Type: armor.Type, Value: armor.Value, Armor: armorReferences,
-			Condition: toReference(armor.Condition), Spell: toReference(armor.Spell), Description: armor.Description,
-		})
+	data, err := json.Marshal(record)
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
-	return &pb.GetMonsterResponse{Monster: &pb.Monster{
-		Slug: record.Slug, Name: record.Name, Size: record.Size,
-		SwimSpeed: record.Speed.Swim, Type: record.Type,
-		ChallengeRating: record.ChallengeRating, Xp: record.XP,
-		ArmorClass: armorClass, DamageResistances: record.DamageResistances,
-		DamageVulnerabilities: record.DamageVulnerabilities, DamageImmunities: record.DamageImmunities,
-		ConditionImmunities: toReferences(record.ConditionImmunities),
-	}}, nil
-}
-
-func toReference(reference *monsters.Reference) *pb.Reference {
-	if reference == nil {
-		return nil
+	monster := &pb.Monster{}
+	if err := (protojson.UnmarshalOptions{}).Unmarshal(data, monster); err != nil {
+		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
-	return &pb.Reference{Slug: reference.Slug, Name: reference.Name}
-}
-
-func toReferences(references []monsters.Reference) []*pb.Reference {
-	result := make([]*pb.Reference, 0, len(references))
-	for i := range references {
-		result = append(result, toReference(&references[i]))
-	}
-	return result
+	monster.SwimSpeed = record.Speed.Swim
+	return &pb.GetMonsterResponse{Monster: monster}, nil
 }

@@ -79,7 +79,38 @@ func TestGetMonsterDefenses(t *testing.T) {
 	if len(got.GetArmorClass()) != 2 || got.GetArmorClass()[0].GetType() != "natural" || got.GetArmorClass()[1].GetArmor()[0].GetSlug() != "plate" {
 		t.Fatalf("armor class = %v, want both edition shapes", got.GetArmorClass())
 	}
-	if len(got.GetDamageResistances()) != 2 || got.GetDamageResistances()[0] != "fire" || got.DamageImmunities == nil || len(got.GetDamageImmunities()) != 0 {
-		t.Fatalf("defenses = %v / %v, want values and present empty list", got.GetDamageResistances(), got.DamageImmunities)
+	if len(got.GetDamageResistances()) != 2 || got.GetDamageResistances()[0] != "fire" || len(got.GetDamageImmunities()) != 0 || len(got.GetConditionImmunities()) != 1 || got.GetConditionImmunities()[0].GetNote() != "while raging" {
+		t.Fatalf("defenses = %v / %v / %v, want resistance values, empty immunity list and condition note", got.GetDamageResistances(), got.GetDamageImmunities(), got.GetConditionImmunities())
+	}
+}
+
+func TestGetMonsterTypedStatBlock(t *testing.T) {
+	attackBonus := int32(9)
+	xpInLair := int64(1000)
+	actions := []monsters.Action{{
+		Name: "Multiattack", Description: "The monster attacks.",
+		Actions:       []monsters.ActionCount{{ActionName: "Tentacle", Count: "2", Type: "melee"}},
+		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: monsters.OptionSet{OptionSetType: "options_array", Options: []monsters.ActionOption{{OptionType: "action", ActionName: "Bite", Count: "1", Type: "melee"}}}},
+		AttackBonus:   &attackBonus,
+		Damage:        []monsters.Damage{{DamageDice: "2d6+5", DamageType: &monsters.Reference{Slug: "bludgeoning", Name: "Bludgeoning"}}},
+		DC:            &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: 14, SuccessType: "none"},
+	}}
+	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
+		return &monsters.Monster{
+			Slug: "aboleth", Name: "Aboleth", Size: "Large", Type: "aberration", ChallengeRating: 10, XP: 5900,
+			Speed:   monsters.Speed{Walk: "10 ft.", Swim: "40 ft."},
+			Actions: &actions, XPInLair: &xpInLair,
+		}, nil
+	}), nil)
+	response, err := handler.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "aboleth"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := response.GetMonster()
+	if got.GetSpeed().GetWalk() != "10 ft." || got.GetSpeed().GetSwim() != "40 ft." || got.GetXpInLair() != 1000 {
+		t.Fatalf("movement/reward = %v, want walk/swim speeds and lair XP", got)
+	}
+	if len(got.GetActions()) != 1 || got.GetActions()[0].GetActionOptions().GetFrom().GetOptions()[0].GetActionName() != "Bite" || got.GetActions()[0].GetDamage()[0].GetDamageType().GetSlug() != "bludgeoning" || got.GetActions()[0].GetDc().GetDcValue() != 14 {
+		t.Fatalf("typed actions = %v, want nested options, damage and DC", got.GetActions())
 	}
 }
