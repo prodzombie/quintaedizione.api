@@ -38,5 +38,9 @@ func (h *GRPCHandler) GetProficiency(ctx context.Context, req *pb.GetProficiency
 		return nil, platformgrpc.ReadError(err, "proficiency", req.GetSlug())
 	}
 
-	return &pb.GetProficiencyResponse{Proficiency: &pb.Proficiency{Slug: record.Slug, Name: record.Name, ReferenceSlug: record.Reference.Slug}}, nil
+	detail := &pb.Proficiency{}
+	if err := platformgrpc.DecodeDetail(record.Detail(), detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "proficiency", req.GetSlug())
+	}
+	return &pb.GetProficiencyResponse{Proficiency: detail}, nil
 }

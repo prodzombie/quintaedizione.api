@@ -7,6 +7,7 @@
 package proficienciesv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -25,7 +26,9 @@ type Proficiency struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ReferenceSlug string                 `protobuf:"bytes,3,opt,name=reference_slug,json=referenceSlug,proto3" json:"reference_slug,omitempty"`
+	Type          string                 `protobuf:"bytes,6,opt,name=type,proto3" json:"type,omitempty"`
+	Subject       *Subject               `protobuf:"bytes,4,opt,name=subject,proto3" json:"subject,omitempty"`
+	GrantedBy     *Grantors              `protobuf:"bytes,5,opt,name=granted_by,json=grantedBy,proto3" json:"granted_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,22 +77,158 @@ func (x *Proficiency) GetName() string {
 	return ""
 }
 
-func (x *Proficiency) GetReferenceSlug() string {
+func (x *Proficiency) GetType() string {
 	if x != nil {
-		return x.ReferenceSlug
+		return x.Type
 	}
 	return ""
+}
+
+func (x *Proficiency) GetSubject() *Subject {
+	if x != nil {
+		return x.Subject
+	}
+	return nil
+}
+
+func (x *Proficiency) GetGrantedBy() *Grantors {
+	if x != nil {
+		return x.GrantedBy
+	}
+	return nil
+}
+
+type Subject struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Reference     *v1.Reference          `protobuf:"bytes,2,opt,name=reference,proto3" json:"reference,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Subject) Reset() {
+	*x = Subject{}
+	mi := &file_proficiencies_v1_proficiency_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Subject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Subject) ProtoMessage() {}
+
+func (x *Subject) ProtoReflect() protoreflect.Message {
+	mi := &file_proficiencies_v1_proficiency_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Subject.ProtoReflect.Descriptor instead.
+func (*Subject) Descriptor() ([]byte, []int) {
+	return file_proficiencies_v1_proficiency_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Subject) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *Subject) GetReference() *v1.Reference {
+	if x != nil {
+		return x.Reference
+	}
+	return nil
+}
+
+type Grantors struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Classes       []*v1.Reference        `protobuf:"bytes,1,rep,name=classes,proto3" json:"classes,omitempty"`
+	Races         []*v1.Reference        `protobuf:"bytes,2,rep,name=races,proto3" json:"races,omitempty"`
+	Backgrounds   []*v1.Reference        `protobuf:"bytes,3,rep,name=backgrounds,proto3" json:"backgrounds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Grantors) Reset() {
+	*x = Grantors{}
+	mi := &file_proficiencies_v1_proficiency_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Grantors) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Grantors) ProtoMessage() {}
+
+func (x *Grantors) ProtoReflect() protoreflect.Message {
+	mi := &file_proficiencies_v1_proficiency_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Grantors.ProtoReflect.Descriptor instead.
+func (*Grantors) Descriptor() ([]byte, []int) {
+	return file_proficiencies_v1_proficiency_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Grantors) GetClasses() []*v1.Reference {
+	if x != nil {
+		return x.Classes
+	}
+	return nil
+}
+
+func (x *Grantors) GetRaces() []*v1.Reference {
+	if x != nil {
+		return x.Races
+	}
+	return nil
+}
+
+func (x *Grantors) GetBackgrounds() []*v1.Reference {
+	if x != nil {
+		return x.Backgrounds
+	}
+	return nil
 }
 
 var File_proficiencies_v1_proficiency_proto protoreflect.FileDescriptor
 
 const file_proficiencies_v1_proficiency_proto_rawDesc = "" +
 	"\n" +
-	"\"proficiencies/v1/proficiency.proto\x12\x10proficiencies.v1\"\\\n" +
+	"\"proficiencies/v1/proficiency.proto\x12\x10proficiencies.v1\x1a\x1acatalog/v1/reference.proto\"\xbf\x01\n" +
 	"\vProficiency\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\x0ereference_slug\x18\x03 \x01(\tR\rreferenceSlugBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04type\x18\x06 \x01(\tR\x04type\x123\n" +
+	"\asubject\x18\x04 \x01(\v2\x19.proficiencies.v1.SubjectR\asubject\x129\n" +
+	"\n" +
+	"granted_by\x18\x05 \x01(\v2\x1a.proficiencies.v1.GrantorsR\tgrantedByJ\x04\b\x03\x10\x04\"R\n" +
+	"\aSubject\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x123\n" +
+	"\treference\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\treference\"\xa1\x01\n" +
+	"\bGrantors\x12/\n" +
+	"\aclasses\x18\x01 \x03(\v2\x15.catalog.v1.ReferenceR\aclasses\x12+\n" +
+	"\x05races\x18\x02 \x03(\v2\x15.catalog.v1.ReferenceR\x05races\x127\n" +
+	"\vbackgrounds\x18\x03 \x03(\v2\x15.catalog.v1.ReferenceR\vbackgroundsBUZSgithub.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1;proficienciesv1b\x06proto3"
 
 var (
 	file_proficiencies_v1_proficiency_proto_rawDescOnce sync.Once
@@ -103,16 +242,25 @@ func file_proficiencies_v1_proficiency_proto_rawDescGZIP() []byte {
 	return file_proficiencies_v1_proficiency_proto_rawDescData
 }
 
-var file_proficiencies_v1_proficiency_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_proficiencies_v1_proficiency_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_proficiencies_v1_proficiency_proto_goTypes = []any{
-	(*Proficiency)(nil), // 0: proficiencies.v1.Proficiency
+	(*Proficiency)(nil),  // 0: proficiencies.v1.Proficiency
+	(*Subject)(nil),      // 1: proficiencies.v1.Subject
+	(*Grantors)(nil),     // 2: proficiencies.v1.Grantors
+	(*v1.Reference)(nil), // 3: catalog.v1.Reference
 }
 var file_proficiencies_v1_proficiency_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: proficiencies.v1.Proficiency.subject:type_name -> proficiencies.v1.Subject
+	2, // 1: proficiencies.v1.Proficiency.granted_by:type_name -> proficiencies.v1.Grantors
+	3, // 2: proficiencies.v1.Subject.reference:type_name -> catalog.v1.Reference
+	3, // 3: proficiencies.v1.Grantors.classes:type_name -> catalog.v1.Reference
+	3, // 4: proficiencies.v1.Grantors.races:type_name -> catalog.v1.Reference
+	3, // 5: proficiencies.v1.Grantors.backgrounds:type_name -> catalog.v1.Reference
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_proficiencies_v1_proficiency_proto_init() }
@@ -126,7 +274,7 @@ func file_proficiencies_v1_proficiency_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proficiencies_v1_proficiency_proto_rawDesc), len(file_proficiencies_v1_proficiency_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

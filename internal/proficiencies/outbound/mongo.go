@@ -31,5 +31,19 @@ func (r *MongoRepository) Find(ctx context.Context, slug string) (*proficiencies
 		}
 		return nil, err
 	}
+	if document.Data.SubjectKind == "" && document.Data.Reference.Slug != "" {
+		filter["slug"] = document.Data.Reference.Slug
+		for _, kind := range []string{"skills", "ability-scores", "equipment", "equipment-categories"} {
+			err := r.collection.Database().Collection(kind).FindOne(ctx, filter).Err()
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				continue
+			}
+			if err != nil {
+				return nil, err
+			}
+			document.Data.SubjectKind = kind
+			break
+		}
+	}
 	return &document.Data, nil
 }

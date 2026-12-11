@@ -114,6 +114,17 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 		if err != nil {
 			return err
 		}
+		if collection.Name() == "proficiencies" {
+			var subject struct {
+				Reference struct{ URL string }
+			}
+			if err := json.Unmarshal(record, &subject); err != nil {
+				return err
+			}
+			if subject.Reference.URL != "" {
+				data = append(data, bson.E{Key: "subject_kind", Value: path.Base(path.Dir(subject.Reference.URL))})
+			}
+		}
 		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
 		unchanged := bson.M{"$and": bson.A{
 			bson.M{"$eq": bson.A{"$data", dataLiteral}},

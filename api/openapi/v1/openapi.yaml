@@ -1233,13 +1233,22 @@ components:
       type: object
       required: [slug, name]
       properties:
-        backgrounds: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        name: {type: string}
-        races: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        reference: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        subject: {$ref: "#/components/schemas/ProficiencySubject"}
+        granted_by: {$ref: "#/components/schemas/ProficiencyGrantors"}
+    ProficiencySubject:
+      type: object
+      properties:
+        kind: {type: string}
+        reference: {$ref: "#/components/schemas/SRDReference"}
+    ProficiencyGrantors:
+      type: object
+      properties:
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        races: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        backgrounds: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     AbilityScoreDetail:
       type: object
       required: [slug, name]
