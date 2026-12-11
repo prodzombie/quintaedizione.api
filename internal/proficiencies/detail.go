@@ -10,7 +10,7 @@ func (p Proficiency) Detail() map[string]any {
 	}
 	return map[string]any{
 		"slug": p.Slug, "name": p.Name, "type": p.Type,
-		"subject": map[string]any{"kind": p.SubjectKind, "reference": p.Reference},
+		"subject":    map[string]any{"kind": p.SubjectKind, "reference": p.Reference},
 		"granted_by": grants,
 	}
 }
