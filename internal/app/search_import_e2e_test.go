@@ -59,6 +59,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "monsters", slug: "flame-beast", name: "Flame Beast", path: "/v1/monsters/flame-beast",
 		data: bson.M{"slug": "flame-beast", "name": "Flame Beast", "description": "La bestia è nata dal fuoco."},
+	}, {
+		collection: "poisons", slug: "ember-venom", name: "Ember Venom", path: "/v1/poisons/ember-venom",
+		data: bson.M{"slug": "ember-venom", "name": "Ember Venom", "type": "injury", "cost": 25, "description": "Tossina preparata con cenere di fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
