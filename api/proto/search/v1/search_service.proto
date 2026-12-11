@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package search.v1;
+
+import "search/v1/search.proto";
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1";
+
+service SearchService {
+  rpc Search(SearchRequest) returns (SearchResponse);
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package search.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1";
+
+message SearchRequest {
+  string query = 1;
+}
+
+message SearchResult {
+  string resource_type = 1;
+  string slug = 2;
+  string class_slug = 3;
+  string name = 4;
+  string excerpt_before = 5;
+  string excerpt_match = 6;
+  string excerpt_after = 7;
+}
+
+message SearchResponse {
+  repeated SearchResult items = 1;
+}
