@@ -84,6 +84,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "races", slug: "fireborn", name: "Fireborn", path: "/v1/races/fireborn", edition: "5e", language: "en",
 		data: bson.M{"slug": "fireborn", "name": "Fireborn", "speed": 30, "desc": "Forged in the heart of fuoco."},
+	}, {
+		collection: "ability-scores", slug: "fire-sense", name: "Fire Sense", path: "/v1/ability-scores/fire-sense",
+		data: bson.M{"slug": "fire-sense", "name": "Fire Sense", "description": "A keen sense for fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		edition, language := fixture.edition, fixture.language
