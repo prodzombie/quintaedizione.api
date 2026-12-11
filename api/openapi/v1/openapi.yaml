@@ -15,9 +15,8 @@ paths:
       parameters:
         - name: q
           in: query
-          required: true
-          description: Literal fragment. The minimum length counts Unicode code points; shorter fragments return a successful empty items array.
-          schema: {type: string, minLength: 3}
+          description: Literal fragment. Only fragments of at least three Unicode code points are eligible; shorter or omitted fragments return a successful empty items array.
+          schema: {type: string}
       responses:
         "200":
           description: Ordered search results, or an empty items array when the fragment has fewer than three Unicode code points or no matches.

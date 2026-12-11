@@ -133,6 +133,14 @@ func TestSearchAcceptanceAcrossHTTPAndGRPC(t *testing.T) {
 			t.Errorf("gRPC Search(%q) returned %v, want empty", query, got)
 		}
 	}
+	omittedRequest := httptest.NewRequest(http.MethodGet, "/v1/search", nil)
+	omittedRequest.Header.Set("Accept-Language", "it")
+	omittedResponse := httptest.NewRecorder()
+	api.Router().ServeHTTP(omittedResponse, omittedRequest)
+	var omittedBody httpSearchBody
+	if omittedResponse.Code != http.StatusOK || json.Unmarshal(omittedResponse.Body.Bytes(), &omittedBody) != nil || len(omittedBody.Items) != 0 {
+		t.Errorf("HTTP search without q = %d %s, want HTTP 200 with no items", omittedResponse.Code, omittedResponse.Body.String())
+	}
 	if got := requestHTTP("piè", "it").Items; len(got) != 1 || got[0].Slug != "pie" {
 		t.Errorf("HTTP Search(pie) = %+v, want the accented spell", got)
 	}

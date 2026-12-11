@@ -146,8 +146,8 @@ Every top-level resource in this table also supports GET on its collection path.
 
 Search returns up to 20 results, with name matches before description matches.
 Description matches include excerpt segments, and the segment marked `match`
-contains the exact text to highlight. Fragments shorter than three Unicode code
-points return HTTP 200 with `{"items":[]}`. Responses vary by `Accept-Language`;
+contains the exact text to highlight. An omitted fragment or one shorter than
+three Unicode code points returns HTTP 200 with `{"items":[]}`. Responses vary by `Accept-Language`;
 the selected language uses the same negotiation rules as catalog detail reads.
 The gRPC equivalent is `search.v1.SearchService/Search`, with the selected
 language supplied as `accept-language` metadata.

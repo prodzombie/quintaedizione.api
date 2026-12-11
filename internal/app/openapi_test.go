@@ -115,8 +115,10 @@ func TestSwaggerDescribesSearchContract(t *testing.T) {
 	}
 	parameter, _ := parameters[0].(map[string]any)
 	schema, _ := parameter["schema"].(map[string]any)
-	if parameter["name"] != "q" || schema["minLength"] != 3 || !strings.Contains(parameter["description"].(string), "code points") {
-		t.Errorf("search query parameter = %v, want q with a three-code-point boundary", parameter)
+	description, _ := parameter["description"].(string)
+	_, hasMinimumLength := schema["minLength"]
+	if parameter["name"] != "q" || parameter["required"] == true || hasMinimumLength || !strings.Contains(description, "three Unicode code points") || !strings.Contains(description, "empty items array") {
+		t.Errorf("search query parameter = %v, want optional q with descriptive three-code-point eligibility", parameter)
 	}
 	responses, _ := operation["responses"].(map[string]any)
 	response200, _ := responses["200"].(map[string]any)
