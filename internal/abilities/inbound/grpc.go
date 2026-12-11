@@ -39,9 +39,9 @@ func (h *GRPCHandler) GetSkill(ctx context.Context, req *pb.GetSkillRequest) (*p
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "skill", req.GetSlug())
 	}
-	detail := &pb.Skill{Slug: record.Slug, Name: record.Name}
-	if ref := record.AbilityScore; ref != nil {
-		detail.AbilityScore = &pb.AbilityReference{Slug: ref.Slug, Name: ref.Name}
+	detail := &pb.Skill{}
+	if err := platformgrpc.DecodeDetail(record, detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "skill", req.GetSlug())
 	}
 	return &pb.GetSkillResponse{Skill: detail}, nil
 }

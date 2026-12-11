@@ -1262,10 +1262,10 @@ components:
       type: object
       required: [slug, name]
       properties:
-        ability_score: {$ref: "#/components/schemas/SRDReference"}
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
     FeatDetail:
       type: object
       required: [slug, name]
