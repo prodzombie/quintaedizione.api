@@ -38,6 +38,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "alignments", slug: "chaotic-good", name: "Chaotic Good", path: "/v1/alignments/chaotic-good",
 		data: bson.M{"slug": "chaotic-good", "name": "Chaotic Good", "abbreviation": "CG", "desc": "Difende chi fugge dal fuoco."},
+	}, {
+		collection: "conditions", slug: "burning", name: "Burning", path: "/v1/conditions/burning",
+		data: bson.M{"slug": "burning", "name": "Burning", "desc": bson.A{"Il bersaglio è avvolto dal fuoco."}, "description": "Il bersaglio è avvolto dal fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
