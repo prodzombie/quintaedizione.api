@@ -1,0 +1,75 @@
+//go:build e2e
+
+package app
+
+import (
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+
+	"github.com/google/uuid"
+	"go.mongodb.org/mongo-driver/v2/bson"
+
+	"github.com/prodzombie/quintaedizione.api/internal/config"
+	searchquery "github.com/prodzombie/quintaedizione.api/internal/search"
+	searchout "github.com/prodzombie/quintaedizione.api/internal/search/outbound"
+	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
+)
+
+func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	db := client.Database("search_import_test_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+
+	type fixture struct {
+		collection string
+		slug       string
+		name       string
+		path       string
+		data       bson.M
+	}
+	fixtures := []fixture{{
+		collection: "backgrounds", slug: "fire-acolyte", name: "Acolyte", path: "/v1/backgrounds/fire-acolyte",
+		data: bson.M{
+			"slug": "fire-acolyte", "name": "Acolyte",
+			"feature": bson.M{"name": "Fire Adept", "desc": bson.A{"The adept commands fuoco."}},
+		},
+	}}
+	for _, fixture := range fixtures {
+		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
+			"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": fixture.slug, "data": fixture.data,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	cfg := &config.Config{Database: config.DatabaseConfig{Name: db.Name(), Edition: "5.5e"}}
+	router := newApp(client, cfg, slog.Default()).Router()
+	entries, err := searchout.NewMongoRepository(db).Load(t.Context(), "5.5e", "it")
+	if err != nil {
+		t.Fatalf("load imported catalog: %v", err)
+	}
+	results := searchquery.NewForEdition(entries, "it", "5.5e").Find("uoc")
+	for _, fixture := range fixtures {
+		found := false
+		for _, result := range results {
+			if result.Type == fixture.collection && result.ID == fixture.slug && result.Name == fixture.name {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("search results %#v do not contain %s/%s", results, fixture.collection, fixture.slug)
+			continue
+		}
+		request := httptest.NewRequest(http.MethodGet, fixture.path, nil)
+		request.Header.Set("Accept-Language", "it")
+		response := httptest.NewRecorder()
+		router.ServeHTTP(response, request)
+		if response.Code != http.StatusOK {
+			t.Errorf("detail GET %s returned %d, want 200: %s", fixture.path, response.Code, response.Body.String())
+		}
+	}
+}
