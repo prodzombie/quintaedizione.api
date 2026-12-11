@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package monsters.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1";
 
 message Monster {
@@ -16,7 +18,7 @@ message Monster {
   repeated string damage_resistances = 9;
   repeated string damage_vulnerabilities = 10;
   repeated string damage_immunities = 11;
-  repeated Reference condition_immunities = 12;
+  repeated catalog.v1.Reference condition_immunities = 12;
   string alignment = 13;
   optional string subtype = 14;
   message HitPoints {
@@ -48,7 +50,7 @@ message Monster {
   repeated MonsterAction bonus_actions = 33;
   repeated MonsterAction reactions = 34;
   optional string gear = 35;
-  repeated Reference forms = 36;
+  repeated catalog.v1.Reference forms = 36;
   optional string description = 37;
   optional string image = 38;
 }
@@ -56,17 +58,12 @@ message Monster {
 message ArmorClass {
   string type = 1;
   int32 value = 2;
-  repeated Reference armor = 3;
-  Reference condition = 4;
-  Reference spell = 5;
+  repeated catalog.v1.Reference armor = 3;
+  catalog.v1.Reference condition = 4;
+  catalog.v1.Reference spell = 5;
   string description = 6;
 }
 
-message Reference {
-  string slug = 1;
-  string name = 2;
-  optional string note = 3;
-}
 
 message MonsterSpeed {
   string walk = 1;
@@ -87,7 +84,7 @@ message MonsterSenses {
 
 message MonsterProficiency {
   int32 value = 1;
-  Reference proficiency = 2;
+  catalog.v1.Reference proficiency = 2;
 }
 
 message MonsterAction {
@@ -134,7 +131,7 @@ message MonsterActionOption {
   repeated MonsterDamage damage = 8;
   MonsterDC dc = 9;
   optional string damage_dice = 10;
-  Reference damage_type = 11;
+  catalog.v1.Reference damage_type = 11;
   optional string notes = 12;
 }
 
@@ -146,7 +143,7 @@ message MonsterAttack {
 
 message MonsterDamage {
   optional string damage_dice = 1;
-  Reference damage_type = 2;
+  catalog.v1.Reference damage_type = 2;
   int32 choose = 3;
   optional string type = 4;
   MonsterOptionSet from = 5;
@@ -154,7 +151,7 @@ message MonsterDamage {
 }
 
 message MonsterDC {
-  Reference dc_type = 1;
+  catalog.v1.Reference dc_type = 1;
   optional int32 dc_value = 2;
   string success_type = 3;
 }
@@ -169,7 +166,7 @@ message MonsterUsage {
 }
 
 message MonsterSpellcasting {
-  Reference ability = 1;
+  catalog.v1.Reference ability = 1;
   int32 dc = 2;
   optional int32 modifier = 3;
   int32 level = 4;
