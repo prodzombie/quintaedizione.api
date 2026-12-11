@@ -14,10 +14,12 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	openapiv1 "github.com/prodzombie/quintaedizione.api/api/openapi/v1"
+	openapiv2 "github.com/prodzombie/quintaedizione.api/api/openapi/v2"
 	"github.com/prodzombie/quintaedizione.api/internal/classes/inbound"
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 	"github.com/prodzombie/quintaedizione.api/internal/health"
 	custommw "github.com/prodzombie/quintaedizione.api/internal/middleware"
+	monstersin "github.com/prodzombie/quintaedizione.api/internal/monsters/inbound"
 	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	searchin "github.com/prodzombie/quintaedizione.api/internal/search/inbound"
@@ -85,6 +87,7 @@ func (a *App) setupRoutes() {
 	r.Get("/health", healthHandler.ServeHTTP)
 	r.Get("/health/live", healthHandler.Liveness)
 	r.Get("/swagger", openapiv1.ServeOpenAPI)
+	r.Get("/v2/swagger", openapiv2.ServeOpenAPI)
 
 	// Protected API routes
 	r.Route("/v1", func(r chi.Router) {
@@ -96,6 +99,9 @@ func (a *App) setupRoutes() {
 		a.mountCatalogRoutes(r, a.client.Database(cfg.Name), cfg.Edition)
 		r.With(platformhttp.CatalogLanguage).Mount("/search", searchin.NewHTTPHandler(a.deps.SearchService).Routes())
 	})
+
+	r.With(custommw.APIKey(a.deps.Config.APIKey), platformhttp.CatalogLanguage).
+		Mount("/v2/monsters", monstersin.NewHandler(a.deps.MonstersService).VersionedRoutes())
 
 	a.router = r
 }

@@ -17,6 +17,7 @@ import (
 	languagesv1 "github.com/prodzombie/quintaedizione.api/api/proto/languages/v1"
 	magicitemsv1 "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1"
 	monstersv1 "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
+	monstersv2 "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v2"
 	poisonsv1 "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
 	proficienciesv1 "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1"
 	rulesv1 "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
@@ -58,6 +59,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages", nil)))
 	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items", nil)))
 	monstersv1.RegisterMonstersServiceServer(server, monstersin.NewGRPCHandler(a.deps.MonstersService, a.catalogList("monsters", nil)))
+	monstersv2.RegisterMonstersServiceServer(server, monstersin.NewVersionedGRPCHandler(a.deps.MonstersService))
 	poisonsv1.RegisterPoisonsServiceServer(server, poisonsin.NewGRPCHandler(a.deps.PoisonsService, a.catalogList("poisons", nil)))
 	proficienciesv1.RegisterProficienciesServiceServer(server, proficienciesin.NewGRPCHandler(a.deps.ProficienciesService, a.catalogList("proficiencies", nil)))
 	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules", nil)))

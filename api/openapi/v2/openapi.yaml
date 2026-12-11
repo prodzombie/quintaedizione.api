@@ -1,0 +1,77 @@
+openapi: 3.2.1
+info:
+  title: Fifth Edition API
+  description: Catalog endpoints negotiate English or Italian using Accept-Language. English is the default. Use the same language when continuing a paginated request.
+  version: "2.0"
+servers:
+  - url: /v2
+paths:
+  /monsters/{monster_slug}:
+    get:
+      operationId: getMonsterV2
+      summary: Get monsters detail
+      security: [{ApiKey: []}]
+      parameters:
+        - name: monster_slug
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 50, pattern: "^[A-Za-z0-9_-]+$"}
+      responses:
+        "200":
+          description: Detail for the configured edition
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/MonsterDetail"}
+        "400": {$ref: "/swagger#/components/responses/Error"}
+        "401": {$ref: "/swagger#/components/responses/Error"}
+        "404": {$ref: "/swagger#/components/responses/Error"}
+        "500": {$ref: "/swagger#/components/responses/Error"}
+components:
+  securitySchemes:
+    ApiKey: {$ref: "/swagger#/components/securitySchemes/ApiKey"}
+  schemas:
+    MonsterDetail:
+      type: object
+      required: [slug, name, hit_points]
+      properties:
+        actions: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterAction"}}
+        alignment: {type: string}
+        armor_class: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterArmorClass"}}
+        bonus_actions: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterAction"}}
+        challenge_rating: {type: number}
+        charisma: {type: integer}
+        condition_immunities: {type: array, items: {$ref: "/swagger#/components/schemas/SRDReference"}}
+        constitution: {type: integer}
+        damage_immunities: {type: array, items: {type: string}}
+        damage_resistances: {type: array, items: {type: string}}
+        damage_vulnerabilities: {type: array, items: {type: string}}
+        description: {type: string}
+        dexterity: {type: integer}
+        forms: {type: array, items: {$ref: "/swagger#/components/schemas/SRDReference"}}
+        gear: {type: string}
+        hit_points:
+          type: object
+          required: [value, dice]
+          properties:
+            value: {type: integer, format: int32}
+            dice: {type: string}
+            roll: {type: string}
+        image: {type: string}
+        intelligence: {type: integer}
+        languages: {type: string}
+        legendary_actions: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterAction"}}
+        name: {type: string}
+        proficiencies: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterProficiency"}}
+        proficiency_bonus: {type: integer}
+        reactions: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterAction"}}
+        senses: {$ref: "/swagger#/components/schemas/MonsterSenses"}
+        size: {type: string}
+        slug: {type: string}
+        special_abilities: {type: array, items: {$ref: "/swagger#/components/schemas/MonsterAction"}}
+        speed: {$ref: "/swagger#/components/schemas/MonsterSpeed"}
+        strength: {type: integer}
+        subtype: {type: string}
+        type: {type: string}
+        wisdom: {type: integer}
+        xp: {type: integer}
+        xp_in_lair: {type: integer}
