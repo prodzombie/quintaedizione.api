@@ -19,3 +19,15 @@ func TestFindFragmentInsideDescription(t *testing.T) {
 		t.Fatalf("Find(uoc) = %#v, want fire-elemental", got)
 	}
 }
+
+func TestRankNameMatchesBeforeDescriptionMatches(t *testing.T) {
+	search := New([]Entry{
+		{Type: "monster", ID: "fire-elemental", Name: "Elemental", Description: "It is wreathed in fuoco."},
+		{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco"},
+	})
+
+	got := search.Find("uoc")
+	if len(got) != 2 || got[0].ID != "palla-di-fuoco" || got[1].ID != "fire-elemental" {
+		t.Fatalf("Find(uoc) identities = %#v, want spell then monster", got)
+	}
+}
