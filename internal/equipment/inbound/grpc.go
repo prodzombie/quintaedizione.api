@@ -2,10 +2,11 @@ package inbound
 
 import (
 	"context"
+	"encoding/json"
 
 	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	"go.mongodb.org/mongo-driver/v2/bson"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 type GRPCHandler struct {
@@ -38,19 +39,13 @@ func (h *GRPCHandler) GetEquipment(ctx context.Context, request *equipmentv1.Get
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
 	}
-	data := *record
-	slug, _ := data["slug"].(string)
-	name, _ := data["name"].(string)
-	item := &equipmentv1.Equipment{Slug: slug, Name: name}
-	if cost := data["cost"]; cost != nil {
-		raw, err := bson.Marshal(cost)
-		if err != nil {
-			return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
-		}
-		item.Cost = &equipmentv1.Cost{}
-		if err := bson.Unmarshal(raw, item.Cost); err != nil {
-			return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
-		}
+	data, err := json.Marshal(record.Detail())
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
+	}
+	item := &equipmentv1.Equipment{}
+	if err := protojson.Unmarshal(data, item); err != nil {
+		return nil, platformgrpc.ReadError(err, "equipment", request.GetSlug())
 	}
 	return &equipmentv1.GetEquipmentResponse{Equipment: item}, nil
 }

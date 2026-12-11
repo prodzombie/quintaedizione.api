@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package equipment.v1;
 
+import "catalog/v1/reference.proto";
 import "equipment/v1/cost.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
@@ -10,4 +11,95 @@ message Equipment {
   string slug = 1;
   string name = 2;
   Cost cost = 3;
+  catalog.v1.Reference equipment_category = 4;
+  repeated catalog.v1.Reference equipment_categories = 5;
+  catalog.v1.Reference gear_category = 6;
+  repeated string description = 7;
+  optional double weight = 8;
+  optional int32 quantity = 9;
+  optional string image = 10;
+  repeated string notes = 11;
+  repeated string special = 12;
+  Weapon weapon = 13;
+  Armor armor = 14;
+  Tool tool = 15;
+  Vehicle vehicle = 16;
+  Container container = 17;
+}
+
+message Weapon {
+  optional string weapon_category = 1;
+  optional string weapon_range = 2;
+  optional string category_range = 3;
+  Damage damage = 4;
+  Damage two_handed_damage = 5;
+  Range range = 6;
+  Range throw_range = 7;
+  repeated catalog.v1.Reference properties = 8;
+  catalog.v1.Reference mastery = 9;
+  catalog.v1.Reference ammunition = 10;
+}
+
+message Damage {
+  string damage_dice = 1;
+  catalog.v1.Reference damage_type = 2;
+}
+
+message Range {
+  int32 normal = 1;
+  optional int32 long = 2;
+}
+
+message Armor {
+  optional string armor_category = 1;
+  ArmorClass armor_class = 2;
+  optional int32 str_minimum = 3;
+  optional bool stealth_disadvantage = 4;
+  optional string don_time = 5;
+  optional string doff_time = 6;
+}
+
+message ArmorClass {
+  int32 base = 1;
+  optional bool dex_bonus = 2;
+  optional int32 max_bonus = 3;
+}
+
+message Tool {
+  optional string tool_category = 1;
+  catalog.v1.Reference ability = 2;
+  repeated catalog.v1.Reference craft = 3;
+  repeated Use utilize = 4;
+}
+
+message Use {
+  string name = 1;
+  Difficulty dc = 2;
+}
+
+message Difficulty {
+  catalog.v1.Reference dc_type = 1;
+  int32 dc_value = 2;
+  optional string success_type = 3;
+}
+
+message Vehicle {
+  optional string vehicle_category = 1;
+  Speed speed = 2;
+  optional string capacity = 3;
+}
+
+message Speed {
+  double quantity = 1;
+  string unit = 2;
+}
+
+message Container {
+  catalog.v1.Reference storage = 1;
+  repeated Content contents = 2;
+}
+
+message Content {
+  catalog.v1.Reference item = 1;
+  int32 quantity = 2;
 }
