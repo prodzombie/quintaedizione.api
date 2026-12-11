@@ -3,6 +3,7 @@ package search
 import (
 	"sort"
 	"strings"
+	"unicode/utf8"
 )
 
 // Entry is one catalog record available to the shared search query.
@@ -81,7 +82,7 @@ func (q *Query) Find(fragment string) []Result {
 		if strings.Contains(indexed.foldedName, fragment) || !strings.Contains(indexed.foldedDesc, fragment) {
 			continue
 		}
-		matches = append(matches, Result{Entry: indexed.entry, Excerpt: descriptionExcerpt(indexed.entry.Description, fragment)})
+		matches = append(matches, Result{Entry: indexed.entry, Excerpt: descriptionExcerpt(indexed.entry.Description, indexed.foldedDesc, fragment)})
 		if len(matches) == pageSize {
 			break
 		}
@@ -89,21 +90,14 @@ func (q *Query) Find(fragment string) []Result {
 	return matches
 }
 
-func descriptionExcerpt(description, fragment string) []Segment {
-	runes := []rune(description)
-	fragmentRunes := []rune(fragment)
-	matchStart := -1
-	for i := 0; i+len(fragmentRunes) <= len(runes); i++ {
-		if strings.EqualFold(string(runes[i:i+len(fragmentRunes)]), fragment) {
-			matchStart = i
-			break
-		}
-	}
-	if matchStart < 0 {
+func descriptionExcerpt(description, foldedDescription, fragment string) []Segment {
+	matchByte := strings.Index(foldedDescription, fragment)
+	if matchByte < 0 {
 		return nil
 	}
-	startRune := matchStart
-	matchRunes := len(fragmentRunes)
+	runes := []rune(description)
+	startRune := utf8.RuneCountInString(foldedDescription[:matchByte])
+	matchRunes := utf8.RuneCountInString(fragment)
 	window := 80
 	if matchRunes > window {
 		window = matchRunes
