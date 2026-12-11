@@ -20,7 +20,7 @@ func TestE2E_GRPCGetDamageType(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetDamageType()
-	if got.GetSlug() != "acid" || got.GetName() != "Acid" || got.GetDescription() != "Corrosive liquids, digestive enzymes" {
+	if got.GetSlug() != "acid" || got.GetName() != "Acid" || len(got.GetDescription()) != 1 || got.GetDescription()[0] != "Corrosive liquids, digestive enzymes" {
 		t.Fatalf("GetDamageType returned %v", got)
 	}
 }

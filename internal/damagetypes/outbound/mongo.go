@@ -39,10 +39,13 @@ func (r *MongoRepository) GetBySlug(ctx context.Context, slug string) (*damagety
 		return nil, err
 	}
 
+	description := record.Data.Paragraphs
+	if record.Data.Text != nil {
+		description = []string{*record.Data.Text}
+	}
 	return &damagetypes.DamageType{
-		Slug:       record.Slug,
-		Name:       record.Data.Name,
-		Paragraphs: record.Data.Paragraphs,
-		Text:       record.Data.Text,
+		Slug:        record.Slug,
+		Name:        record.Data.Name,
+		Description: description,
 	}, nil
 }

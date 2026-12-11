@@ -42,15 +42,5 @@ func (h *Handler) getDetail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var description any = detail.Paragraphs
-	if detail.Text != nil {
-		description = *detail.Text
-	}
-	shared.WriteJSON(w, http.StatusOK, struct {
-		Slug        string `json:"slug"`
-		Name        string `json:"name"`
-		Description any    `json:"description"`
-	}{
-		Slug: detail.Slug, Name: detail.Name, Description: description,
-	})
+	shared.WriteJSON(w, http.StatusOK, detail)
 }

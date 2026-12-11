@@ -812,9 +812,9 @@ components:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        description: {type: array, items: {type: string}}
     ConditionDetail:
       type: object
       required: [slug, name]
