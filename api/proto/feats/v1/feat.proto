@@ -2,10 +2,45 @@ syntax = "proto3";
 
 package feats.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1";
 
 message Feat {
   string slug = 1;
   string name = 2;
   optional string type = 3;
+  repeated string description = 4;
+  optional string repeatable = 5;
+  Prerequisites prerequisites = 6;
+}
+
+message Prerequisites {
+  repeated Requirement required = 1;
+  Options options = 2;
+}
+
+message Requirement {
+  catalog.v1.Reference ability_score = 1;
+  optional int32 minimum_score = 2;
+  optional int32 minimum_level = 3;
+  optional string feature_named = 4;
+}
+
+message Options {
+  optional string description = 1;
+  int32 choose = 2;
+  string type = 3;
+  OptionSet from = 4;
+}
+
+message OptionSet {
+  string option_set_type = 1;
+  repeated Option options = 2;
+}
+
+message Option {
+  string option_type = 1;
+  catalog.v1.Reference ability_score = 2;
+  int32 minimum_score = 3;
 }

@@ -7,6 +7,7 @@
 package featsv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -26,6 +27,9 @@ type Feat struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Type          *string                `protobuf:"bytes,3,opt,name=type,proto3,oneof" json:"type,omitempty"`
+	Description   []string               `protobuf:"bytes,4,rep,name=description,proto3" json:"description,omitempty"`
+	Repeatable    *string                `protobuf:"bytes,5,opt,name=repeatable,proto3,oneof" json:"repeatable,omitempty"`
+	Prerequisites *Prerequisites         `protobuf:"bytes,6,opt,name=prerequisites,proto3" json:"prerequisites,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -81,16 +85,368 @@ func (x *Feat) GetType() string {
 	return ""
 }
 
+func (x *Feat) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *Feat) GetRepeatable() string {
+	if x != nil && x.Repeatable != nil {
+		return *x.Repeatable
+	}
+	return ""
+}
+
+func (x *Feat) GetPrerequisites() *Prerequisites {
+	if x != nil {
+		return x.Prerequisites
+	}
+	return nil
+}
+
+type Prerequisites struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Required      []*Requirement         `protobuf:"bytes,1,rep,name=required,proto3" json:"required,omitempty"`
+	Options       *Options               `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Prerequisites) Reset() {
+	*x = Prerequisites{}
+	mi := &file_feats_v1_feat_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Prerequisites) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Prerequisites) ProtoMessage() {}
+
+func (x *Prerequisites) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feat_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Prerequisites.ProtoReflect.Descriptor instead.
+func (*Prerequisites) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feat_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Prerequisites) GetRequired() []*Requirement {
+	if x != nil {
+		return x.Required
+	}
+	return nil
+}
+
+func (x *Prerequisites) GetOptions() *Options {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Requirement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AbilityScore  *v1.Reference          `protobuf:"bytes,1,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	MinimumScore  *int32                 `protobuf:"varint,2,opt,name=minimum_score,json=minimumScore,proto3,oneof" json:"minimum_score,omitempty"`
+	MinimumLevel  *int32                 `protobuf:"varint,3,opt,name=minimum_level,json=minimumLevel,proto3,oneof" json:"minimum_level,omitempty"`
+	FeatureNamed  *string                `protobuf:"bytes,4,opt,name=feature_named,json=featureNamed,proto3,oneof" json:"feature_named,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Requirement) Reset() {
+	*x = Requirement{}
+	mi := &file_feats_v1_feat_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Requirement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Requirement) ProtoMessage() {}
+
+func (x *Requirement) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feat_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Requirement.ProtoReflect.Descriptor instead.
+func (*Requirement) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feat_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Requirement) GetAbilityScore() *v1.Reference {
+	if x != nil {
+		return x.AbilityScore
+	}
+	return nil
+}
+
+func (x *Requirement) GetMinimumScore() int32 {
+	if x != nil && x.MinimumScore != nil {
+		return *x.MinimumScore
+	}
+	return 0
+}
+
+func (x *Requirement) GetMinimumLevel() int32 {
+	if x != nil && x.MinimumLevel != nil {
+		return *x.MinimumLevel
+	}
+	return 0
+}
+
+func (x *Requirement) GetFeatureNamed() string {
+	if x != nil && x.FeatureNamed != nil {
+		return *x.FeatureNamed
+	}
+	return ""
+}
+
+type Options struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Description   *string                `protobuf:"bytes,1,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Choose        int32                  `protobuf:"varint,2,opt,name=choose,proto3" json:"choose,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	From          *OptionSet             `protobuf:"bytes,4,opt,name=from,proto3" json:"from,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Options) Reset() {
+	*x = Options{}
+	mi := &file_feats_v1_feat_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Options) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Options) ProtoMessage() {}
+
+func (x *Options) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feat_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Options.ProtoReflect.Descriptor instead.
+func (*Options) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feat_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Options) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *Options) GetChoose() int32 {
+	if x != nil {
+		return x.Choose
+	}
+	return 0
+}
+
+func (x *Options) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Options) GetFrom() *OptionSet {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+type OptionSet struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionSetType string                 `protobuf:"bytes,1,opt,name=option_set_type,json=optionSetType,proto3" json:"option_set_type,omitempty"`
+	Options       []*Option              `protobuf:"bytes,2,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OptionSet) Reset() {
+	*x = OptionSet{}
+	mi := &file_feats_v1_feat_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OptionSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OptionSet) ProtoMessage() {}
+
+func (x *OptionSet) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feat_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OptionSet.ProtoReflect.Descriptor instead.
+func (*OptionSet) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feat_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *OptionSet) GetOptionSetType() string {
+	if x != nil {
+		return x.OptionSetType
+	}
+	return ""
+}
+
+func (x *OptionSet) GetOptions() []*Option {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Option struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionType    string                 `protobuf:"bytes,1,opt,name=option_type,json=optionType,proto3" json:"option_type,omitempty"`
+	AbilityScore  *v1.Reference          `protobuf:"bytes,2,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	MinimumScore  int32                  `protobuf:"varint,3,opt,name=minimum_score,json=minimumScore,proto3" json:"minimum_score,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Option) Reset() {
+	*x = Option{}
+	mi := &file_feats_v1_feat_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Option) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Option) ProtoMessage() {}
+
+func (x *Option) ProtoReflect() protoreflect.Message {
+	mi := &file_feats_v1_feat_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Option.ProtoReflect.Descriptor instead.
+func (*Option) Descriptor() ([]byte, []int) {
+	return file_feats_v1_feat_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Option) GetOptionType() string {
+	if x != nil {
+		return x.OptionType
+	}
+	return ""
+}
+
+func (x *Option) GetAbilityScore() *v1.Reference {
+	if x != nil {
+		return x.AbilityScore
+	}
+	return nil
+}
+
+func (x *Option) GetMinimumScore() int32 {
+	if x != nil {
+		return x.MinimumScore
+	}
+	return 0
+}
+
 var File_feats_v1_feat_proto protoreflect.FileDescriptor
 
 const file_feats_v1_feat_proto_rawDesc = "" +
 	"\n" +
-	"\x13feats/v1/feat.proto\x12\bfeats.v1\"P\n" +
+	"\x13feats/v1/feat.proto\x12\bfeats.v1\x1a\x1acatalog/v1/reference.proto\"\xe5\x01\n" +
 	"\x04Feat\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
-	"\x04type\x18\x03 \x01(\tH\x00R\x04type\x88\x01\x01B\a\n" +
-	"\x05_typeBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
+	"\x04type\x18\x03 \x01(\tH\x00R\x04type\x88\x01\x01\x12 \n" +
+	"\vdescription\x18\x04 \x03(\tR\vdescription\x12#\n" +
+	"\n" +
+	"repeatable\x18\x05 \x01(\tH\x01R\n" +
+	"repeatable\x88\x01\x01\x12=\n" +
+	"\rprerequisites\x18\x06 \x01(\v2\x17.feats.v1.PrerequisitesR\rprerequisitesB\a\n" +
+	"\x05_typeB\r\n" +
+	"\v_repeatable\"o\n" +
+	"\rPrerequisites\x121\n" +
+	"\brequired\x18\x01 \x03(\v2\x15.feats.v1.RequirementR\brequired\x12+\n" +
+	"\aoptions\x18\x02 \x01(\v2\x11.feats.v1.OptionsR\aoptions\"\xfd\x01\n" +
+	"\vRequirement\x12:\n" +
+	"\rability_score\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\fabilityScore\x12(\n" +
+	"\rminimum_score\x18\x02 \x01(\x05H\x00R\fminimumScore\x88\x01\x01\x12(\n" +
+	"\rminimum_level\x18\x03 \x01(\x05H\x01R\fminimumLevel\x88\x01\x01\x12(\n" +
+	"\rfeature_named\x18\x04 \x01(\tH\x02R\ffeatureNamed\x88\x01\x01B\x10\n" +
+	"\x0e_minimum_scoreB\x10\n" +
+	"\x0e_minimum_levelB\x10\n" +
+	"\x0e_feature_named\"\x95\x01\n" +
+	"\aOptions\x12%\n" +
+	"\vdescription\x18\x01 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x16\n" +
+	"\x06choose\x18\x02 \x01(\x05R\x06choose\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12'\n" +
+	"\x04from\x18\x04 \x01(\v2\x13.feats.v1.OptionSetR\x04fromB\x0e\n" +
+	"\f_description\"_\n" +
+	"\tOptionSet\x12&\n" +
+	"\x0foption_set_type\x18\x01 \x01(\tR\roptionSetType\x12*\n" +
+	"\aoptions\x18\x02 \x03(\v2\x10.feats.v1.OptionR\aoptions\"\x8a\x01\n" +
+	"\x06Option\x12\x1f\n" +
+	"\voption_type\x18\x01 \x01(\tR\n" +
+	"optionType\x12:\n" +
+	"\rability_score\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\fabilityScore\x12#\n" +
+	"\rminimum_score\x18\x03 \x01(\x05R\fminimumScoreBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/feats/v1;featsv1b\x06proto3"
 
 var (
 	file_feats_v1_feat_proto_rawDescOnce sync.Once
@@ -104,16 +460,29 @@ func file_feats_v1_feat_proto_rawDescGZIP() []byte {
 	return file_feats_v1_feat_proto_rawDescData
 }
 
-var file_feats_v1_feat_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_feats_v1_feat_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_feats_v1_feat_proto_goTypes = []any{
-	(*Feat)(nil), // 0: feats.v1.Feat
+	(*Feat)(nil),          // 0: feats.v1.Feat
+	(*Prerequisites)(nil), // 1: feats.v1.Prerequisites
+	(*Requirement)(nil),   // 2: feats.v1.Requirement
+	(*Options)(nil),       // 3: feats.v1.Options
+	(*OptionSet)(nil),     // 4: feats.v1.OptionSet
+	(*Option)(nil),        // 5: feats.v1.Option
+	(*v1.Reference)(nil),  // 6: catalog.v1.Reference
 }
 var file_feats_v1_feat_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: feats.v1.Feat.prerequisites:type_name -> feats.v1.Prerequisites
+	2, // 1: feats.v1.Prerequisites.required:type_name -> feats.v1.Requirement
+	3, // 2: feats.v1.Prerequisites.options:type_name -> feats.v1.Options
+	6, // 3: feats.v1.Requirement.ability_score:type_name -> catalog.v1.Reference
+	4, // 4: feats.v1.Options.from:type_name -> feats.v1.OptionSet
+	5, // 5: feats.v1.OptionSet.options:type_name -> feats.v1.Option
+	6, // 6: feats.v1.Option.ability_score:type_name -> catalog.v1.Reference
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_feats_v1_feat_proto_init() }
@@ -122,13 +491,15 @@ func file_feats_v1_feat_proto_init() {
 		return
 	}
 	file_feats_v1_feat_proto_msgTypes[0].OneofWrappers = []any{}
+	file_feats_v1_feat_proto_msgTypes[2].OneofWrappers = []any{}
+	file_feats_v1_feat_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_feats_v1_feat_proto_rawDesc), len(file_feats_v1_feat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

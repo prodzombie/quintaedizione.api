@@ -1261,13 +1261,42 @@ components:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        name: {type: string}
-        prerequisite_options: {type: object}
-        prerequisites: {type: [array, object], items: {type: object}}
-        repeatable: {type: string}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        description: {type: array, items: {type: string}}
+        repeatable: {type: string}
+        prerequisites: {$ref: "#/components/schemas/FeatPrerequisites"}
+    FeatPrerequisites:
+      type: object
+      properties:
+        required: {type: array, items: {$ref: "#/components/schemas/FeatRequirement"}}
+        options: {$ref: "#/components/schemas/FeatOptions"}
+    FeatRequirement:
+      type: object
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer, format: int32}
+        minimum_level: {type: integer, format: int32}
+        feature_named: {type: string}
+    FeatOptions:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/FeatOptionSet"}
+    FeatOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/FeatOption"}}
+    FeatOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        minimum_score: {type: integer, format: int32}
     RaceDetail:
       type: object
       required: [slug, name]
