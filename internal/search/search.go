@@ -22,8 +22,9 @@ func New(entries []Entry) *Query {
 // Find returns entries whose names contain the fragment, ignoring case.
 func (q *Query) Find(fragment string) []Entry {
 	var matches []Entry
+	fragment = strings.ToLower(fragment)
 	for _, entry := range q.entries {
-		if strings.Contains(strings.ToLower(entry.Name), strings.ToLower(fragment)) {
+		if strings.Contains(strings.ToLower(entry.Name), fragment) || strings.Contains(strings.ToLower(entry.Description), fragment) {
 			matches = append(matches, entry)
 		}
 	}
