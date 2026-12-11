@@ -53,6 +53,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "languages", slug: "ignian", name: "Ignian", path: "/v1/languages/ignian",
 		data: bson.M{"slug": "ignian", "name": "Ignian", "desc": "Parlato dagli spiriti del fuoco."},
+	}, {
+		collection: "magic-items", slug: "ember-ring", name: "Ember Ring", path: "/v1/magic-items/ember-ring",
+		data: bson.M{"slug": "ember-ring", "name": "Ember Ring", "desc": bson.A{"L'anello conserva il calore del fuoco."}},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
