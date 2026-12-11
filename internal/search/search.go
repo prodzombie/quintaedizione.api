@@ -18,8 +18,8 @@ type Entry struct {
 }
 
 type Segment struct {
-	Text  string
-	Match bool
+	Text  string `json:"text"`
+	Match bool   `json:"match"`
 }
 
 type Result struct {

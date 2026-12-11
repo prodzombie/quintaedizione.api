@@ -18,7 +18,9 @@ import (
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 	"github.com/prodzombie/quintaedizione.api/internal/health"
 	custommw "github.com/prodzombie/quintaedizione.api/internal/middleware"
+	platformhttp "github.com/prodzombie/quintaedizione.api/internal/platform/http"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+	searchin "github.com/prodzombie/quintaedizione.api/internal/search/inbound"
 )
 
 type App struct {
@@ -92,6 +94,7 @@ func (a *App) setupRoutes() {
 		r.Mount("/classes", classesHandler.Routes())
 		cfg := a.deps.Config.Database
 		a.mountCatalogRoutes(r, a.client.Database(cfg.Name), cfg.Edition)
+		r.With(platformhttp.CatalogLanguage).Mount("/search", searchin.NewHTTPHandler(a.deps.SearchService).Routes())
 	})
 
 	a.router = r

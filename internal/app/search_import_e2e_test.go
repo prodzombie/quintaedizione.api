@@ -3,6 +3,7 @@
 package app
 
 import (
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -91,6 +92,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		collection: "skills", slug: "fire-lore-skill", name: "Fire Lore", path: "/v1/skills/fire-lore-skill",
 		data:     bson.M{"slug": "fire-lore-skill", "name": "Fire Lore", "description": "Knowledge of fuoco and its creatures."},
 		language: "en",
+	}, {
+		collection: "spells", slug: "palla-di-fuoco", name: "Palla di fuoco", path: "/v1/spells/palla-di-fuoco",
+		data: bson.M{"slug": "palla-di-fuoco", "name": "Palla di fuoco", "desc": "Scaglia una sfera di fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		edition, language := fixture.edition, fixture.language
@@ -134,6 +138,48 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 			continue
 		}
 		results := searchquery.NewForEdition(entries, language, edition).Find("uoc")
+		searchRequest := httptest.NewRequest(http.MethodGet, "/v1/search?q=uoc", nil)
+		searchRequest.Header.Set("Accept-Language", language)
+		searchResponse := httptest.NewRecorder()
+		routers[edition].ServeHTTP(searchResponse, searchRequest)
+		if searchResponse.Code != http.StatusOK {
+			t.Errorf("search GET returned %d, want 200: %s", searchResponse.Code, searchResponse.Body.String())
+		} else {
+			var body struct {
+				Items []struct {
+					Type      string `json:"resource_type"`
+					Slug      string `json:"slug"`
+					ClassSlug string `json:"class_slug"`
+					Name      string `json:"name"`
+					Excerpt   []struct {
+						Text  string `json:"text"`
+						Match bool   `json:"match"`
+					} `json:"excerpt"`
+				} `json:"items"`
+			}
+			if err := json.Unmarshal(searchResponse.Body.Bytes(), &body); err != nil {
+				t.Errorf("decode search response: %v", err)
+			} else if len(body.Items) != len(results) {
+				t.Errorf("HTTP search returned %d items, query returned %d", len(body.Items), len(results))
+			} else {
+				for i, item := range body.Items {
+					want := results[i]
+					if item.Type != want.Type || item.Slug != want.ID || item.ClassSlug != want.ClassSlug || item.Name != want.Name {
+						t.Errorf("HTTP item %d = %+v, want %+v", i, item, want)
+						continue
+					}
+					if len(item.Excerpt) != len(want.Excerpt) {
+						t.Errorf("HTTP excerpt for %s has %d segments, want %d", item.Slug, len(item.Excerpt), len(want.Excerpt))
+						continue
+					}
+					for j, segment := range item.Excerpt {
+						if segment.Text != want.Excerpt[j].Text || segment.Match != want.Excerpt[j].Match {
+							t.Errorf("HTTP excerpt segment for %s = %+v, want %+v", item.Slug, segment, want.Excerpt[j])
+						}
+					}
+				}
+			}
+		}
 		found := false
 		for _, result := range results {
 			if result.Type == fixture.collection && result.ID == fixture.slug && result.Name == fixture.name && result.ClassSlug == fixture.parentSlug {
