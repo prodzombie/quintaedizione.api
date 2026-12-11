@@ -1659,6 +1659,13 @@ components:
       type: object
       required: [option_type]
       properties:
+        prerequisites:
+          type: array
+          items:
+            type: object
+            properties:
+              type: {type: string}
+              proficiency: {$ref: "#/components/schemas/SRDReference"}
         option_type: {type: string}
         count: {type: integer}
         item: {$ref: "#/components/schemas/SRDReference"}
@@ -1707,8 +1714,8 @@ components:
                 items: {type: string}
     PrimaryAbility:
       type: object
-      required: [desc, ability_scores]
       properties:
+        ability_score_options: {$ref: "#/components/schemas/SRDChoice"}
         desc: {type: string}
         ability_scores:
           type: array

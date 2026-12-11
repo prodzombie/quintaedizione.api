@@ -24,6 +24,7 @@ message ClassProgression {
 }
 
 message PrimaryAbility {
+  Choice ability_score_options = 3;
   optional string desc = 1;
   repeated catalog.v1.Reference ability_scores = 2;
 }
@@ -108,6 +109,7 @@ message OptionSet {
 }
 
 message Option {
+  repeated OptionPrerequisite prerequisites = 10;
   string option_type = 1;
   optional int32 count = 2;
   catalog.v1.Reference item = 3;
@@ -122,6 +124,11 @@ message Option {
 message Eligibility {
   repeated Prerequisite prerequisites = 1;
   Choice prerequisite_options = 2;
+}
+
+message OptionPrerequisite {
+  string type = 1;
+  catalog.v1.Reference proficiency = 2;
 }
 
 message Prerequisite {

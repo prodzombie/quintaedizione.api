@@ -78,15 +78,16 @@ type OptionSet struct {
 }
 
 type Option struct {
-	Type         string     `bson:"option_type" json:"option_type"`
-	Count        int        `bson:"count" json:"count,omitempty"`
-	Item         *Reference `bson:"item" json:"item,omitempty"`
-	Of           *Reference `bson:"of" json:"of,omitempty"`
-	Choice       *Choice    `bson:"choice" json:"choice,omitempty"`
-	Items        *[]Option  `bson:"items" json:"items,omitempty"`
-	Unit         string     `bson:"unit" json:"unit,omitempty"`
-	AbilityScore *Reference `bson:"ability_score" json:"ability_score,omitempty"`
-	MinimumScore int        `bson:"minimum_score" json:"minimum_score,omitempty"`
+	Prerequisites *[]OptionPrerequisite `bson:"prerequisites,omitempty" json:"prerequisites,omitempty"`
+	Type          string                `bson:"option_type" json:"option_type"`
+	Count         int                   `bson:"count" json:"count,omitempty"`
+	Item          *Reference            `bson:"item" json:"item,omitempty"`
+	Of            *Reference            `bson:"of" json:"of,omitempty"`
+	Choice        *Choice               `bson:"choice" json:"choice,omitempty"`
+	Items         *[]Option             `bson:"items" json:"items,omitempty"`
+	Unit          string                `bson:"unit" json:"unit,omitempty"`
+	AbilityScore  *Reference            `bson:"ability_score" json:"ability_score,omitempty"`
+	MinimumScore  int                   `bson:"minimum_score" json:"minimum_score,omitempty"`
 }
 
 type StartingItem struct {
@@ -94,7 +95,13 @@ type StartingItem struct {
 	Quantity  int       `bson:"quantity" json:"quantity"`
 }
 
+type OptionPrerequisite struct {
+	Type        string    `bson:"type" json:"type"`
+	Proficiency Reference `bson:"proficiency" json:"proficiency"`
+}
+
 type PrimaryAbility struct {
+	Options     *Choice      `bson:"ability_score_options,omitempty" json:"ability_score_options,omitempty"`
 	Description string       `bson:"desc" json:"desc"`
 	Abilities   *[]Reference `bson:"ability_scores" json:"ability_scores"`
 }
