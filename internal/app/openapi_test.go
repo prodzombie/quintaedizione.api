@@ -90,6 +90,65 @@ func TestSwaggerServesV1ClassContract(t *testing.T) {
 	})
 }
 
+func TestSwaggerDescribesSearchContract(t *testing.T) {
+	app := contractApp(t)
+	response := httptest.NewRecorder()
+	app.Router().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/swagger", nil))
+	var spec struct {
+		Paths map[string]struct {
+			Get map[string]any `yaml:"get"`
+		} `yaml:"paths"`
+		Components struct {
+			Schemas map[string]map[string]any `yaml:"schemas"`
+		} `yaml:"components"`
+	}
+	if err := yaml.Unmarshal(response.Body.Bytes(), &spec); err != nil {
+		t.Fatalf("parse published OpenAPI: %v", err)
+	}
+	operation := spec.Paths["/search"].Get
+	if operation == nil {
+		t.Fatal("published contract is missing GET /search")
+	}
+	parameters, _ := operation["parameters"].([]any)
+	if len(parameters) != 1 {
+		t.Fatalf("search parameters = %v, want only q", parameters)
+	}
+	parameter, _ := parameters[0].(map[string]any)
+	schema, _ := parameter["schema"].(map[string]any)
+	if parameter["name"] != "q" || schema["minLength"] != 3 || !strings.Contains(parameter["description"].(string), "code points") {
+		t.Errorf("search query parameter = %v, want q with a three-code-point boundary", parameter)
+	}
+	responses, _ := operation["responses"].(map[string]any)
+	response200, _ := responses["200"].(map[string]any)
+	if !strings.Contains(response200["description"].(string), "empty items") {
+		t.Errorf("200 description = %v, want the successful empty result behavior", response200["description"])
+	}
+	content, _ := response200["content"].(map[string]any)
+	jsonResponse, _ := content["application/json"].(map[string]any)
+	bodySchema, _ := jsonResponse["schema"].(map[string]any)
+	if bodySchema["$ref"] != "#/components/schemas/SearchResponse" {
+		t.Errorf("search response schema = %v, want SearchResponse", bodySchema)
+	}
+	searchResponse := spec.Components.Schemas["SearchResponse"]
+	if searchResponse == nil {
+		t.Fatal("OpenAPI is missing SearchResponse schema")
+	}
+	items := searchResponse["properties"].(map[string]any)["items"].(map[string]any)
+	if items["items"].(map[string]any)["$ref"] != "#/components/schemas/SearchResult" {
+		t.Errorf("items schema = %v, want SearchResult items", items)
+	}
+	result := spec.Components.Schemas["SearchResult"]
+	if result == nil {
+		t.Fatal("OpenAPI is missing SearchResult schema")
+	}
+	properties := result["properties"].(map[string]any)
+	for _, key := range []string{"resource_type", "slug", "class_slug", "name", "excerpt"} {
+		if _, ok := properties[key]; !ok {
+			t.Errorf("SearchResult is missing %q", key)
+		}
+	}
+}
+
 func TestPublishedDetailRoutesMatchProtectedRouter(t *testing.T) {
 	app := contractApp(t)
 	response := httptest.NewRecorder()
