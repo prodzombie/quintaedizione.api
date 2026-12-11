@@ -837,7 +837,6 @@ components:
         description: {type: string}
         is_rare: {type: boolean}
         name: {type: string}
-        note: {type: string}
         script: {type: string}
         slug: {type: string}
         type: {type: string}
@@ -855,10 +854,10 @@ components:
       type: object
       required: [slug, name]
       properties:
-        actions: {type: array, items: {type: object}}
+        actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         alignment: {type: string}
-        armor_class: {type: array, items: {type: object}}
-        bonus_actions: {type: array, items: {type: object}}
+        armor_class: {type: array, items: {$ref: "#/components/schemas/MonsterArmorClass"}}
+        bonus_actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         challenge_rating: {type: number}
         charisma: {type: integer}
         condition_immunities: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
@@ -876,22 +875,142 @@ components:
         image: {type: string}
         intelligence: {type: integer}
         languages: {type: string}
-        legendary_actions: {type: array, items: {type: object}}
+        legendary_actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         name: {type: string}
-        proficiencies: {type: array, items: {type: object}}
+        proficiencies: {type: array, items: {$ref: "#/components/schemas/MonsterProficiency"}}
         proficiency_bonus: {type: integer}
-        reactions: {type: array, items: {type: object}}
-        senses: {type: object}
+        reactions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
+        senses: {$ref: "#/components/schemas/MonsterSenses"}
         size: {type: string}
         slug: {type: string}
-        special_abilities: {type: array, items: {type: object}}
-        speed: {type: object}
+        special_abilities: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
+        speed: {$ref: "#/components/schemas/MonsterSpeed"}
         strength: {type: integer}
         subtype: {type: string}
         type: {type: string}
         wisdom: {type: integer}
         xp: {type: integer}
         xp_in_lair: {type: integer}
+    MonsterArmorClass:
+      type: object
+      required: [value]
+      properties:
+        type: {type: string}
+        value: {type: integer}
+        armor: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        condition: {$ref: "#/components/schemas/SRDReference"}
+        spell: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: string}
+    MonsterAction:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string}
+        description: {type: string}
+        multiattack_type: {type: string}
+        actions: {type: array, items: {$ref: "#/components/schemas/MonsterActionCount"}}
+        action_options: {$ref: "#/components/schemas/MonsterActionOptions"}
+        options: {$ref: "#/components/schemas/MonsterActionOptions"}
+        attack_bonus: {type: integer}
+        attacks: {type: array, items: {$ref: "#/components/schemas/MonsterAttack"}}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+        usage: {$ref: "#/components/schemas/MonsterUsage"}
+        spellcasting: {$ref: "#/components/schemas/MonsterSpellcasting"}
+    MonsterActionCount:
+      type: object
+      properties:
+        action_name: {type: string}
+        count: {type: string}
+        type: {type: string}
+    MonsterActionOptions:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/MonsterOptionSet"}
+    MonsterOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/MonsterActionOption"}}
+    MonsterActionOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        action_name: {type: string}
+        count: {type: string}
+        type: {type: string}
+        name: {type: string}
+        items: {type: array, items: {$ref: "#/components/schemas/MonsterActionOption"}}
+    MonsterAttack:
+      type: object
+      properties:
+        name: {type: string}
+        damage: {type: array, items: {$ref: "#/components/schemas/MonsterDamage"}}
+        dc: {$ref: "#/components/schemas/MonsterDC"}
+    MonsterDamage:
+      type: object
+      properties:
+        damage_dice: {type: string}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+    MonsterDC:
+      type: object
+      properties:
+        dc_type: {$ref: "#/components/schemas/SRDReference"}
+        dc_value: {type: integer}
+        success_type: {type: string}
+    MonsterUsage:
+      type: object
+      properties:
+        type: {type: string}
+        dice: {type: string}
+        min_value: {type: integer}
+        times: {type: integer}
+        times_in_lair: {type: integer}
+        rest_types: {type: array, items: {type: string}}
+    MonsterSpellcasting:
+      type: object
+      properties:
+        ability: {$ref: "#/components/schemas/SRDReference"}
+        dc: {type: integer}
+        modifier: {type: integer}
+        level: {type: integer}
+        school: {type: string}
+        slots: {type: object, additionalProperties: {type: integer}}
+        components_required: {type: array, items: {type: string}}
+        spells: {type: array, items: {$ref: "#/components/schemas/MonsterSpellcastingSpell"}}
+    MonsterSpellcastingSpell:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        level: {type: integer}
+        notes: {type: string}
+        usage: {$ref: "#/components/schemas/MonsterUsage"}
+    MonsterProficiency:
+      type: object
+      properties:
+        value: {type: integer}
+        proficiency: {$ref: "#/components/schemas/SRDReference"}
+    MonsterSpeed:
+      type: object
+      properties:
+        walk: {type: string}
+        burrow: {type: string}
+        climb: {type: string}
+        fly: {type: string}
+        hover: {type: boolean}
+        swim: {type: string}
+    MonsterSenses:
+      type: object
+      properties:
+        blindsight: {type: string}
+        darkvision: {type: string}
+        tremorsense: {type: string}
+        truesight: {type: string}
+        passive_perception: {type: integer}
     SpellDetail:
       type: object
       required: [slug, name]
@@ -1300,6 +1419,7 @@ components:
       properties:
         slug: {type: string}
         name: {type: string}
+        note: {type: string}
     SubclassDetail:
       allOf:
         - $ref: "#/components/schemas/Subclass"
