@@ -91,7 +91,7 @@ func TestDecodeTypedMonsterStatBlockAndEditionFields(t *testing.T) {
 	if err := bson.Unmarshal(data, &got); err != nil {
 		t.Fatal(err)
 	}
-	if got.Alignment != "neutral" || got.HitPoints != 52 || got.Speed.Walk != "30 ft." || got.Speed.Fly != "60 ft." || !got.Speed.Hover {
+	if got.Alignment != "neutral" || got.HitPoints.Value != 52 || got.Speed.Walk != "30 ft." || got.Speed.Fly != "60 ft." || !got.Speed.Hover {
 		t.Fatalf("combat stats = %+v, want typed HP and movement", got)
 	}
 	if got.Strength != 16 || got.Senses.Darkvision != "60 ft." || got.Senses.PassivePerception != 13 || got.ProficiencyBonus != 3 || got.XP != 700 {
@@ -278,13 +278,21 @@ func TestTypedMonsterCoversEveryPublishedSourceRecord(t *testing.T) {
 			if err != nil {
 				t.Fatalf("marshal typed monster %s: %v", slug, err)
 			}
-			var expected, actual any
+			var expected map[string]any
+			var actual any
 			if err := json.Unmarshal(encoded, &expected); err != nil {
 				t.Fatal(err)
 			}
 			if err := json.Unmarshal(actualJSON, &actual); err != nil {
 				t.Fatal(err)
 			}
+			hp := map[string]any{"value": expected["hit_points"], "dice": expected["hit_dice"]}
+			if roll, ok := expected["hit_points_roll"]; ok {
+				hp["roll"] = roll
+			}
+			expected["hit_points"] = hp
+			delete(expected, "hit_dice")
+			delete(expected, "hit_points_roll")
 			if path := firstMonsterDifference(expected, actual, ""); path != "" {
 				t.Fatalf("%s %s differs at %s", filename, slug, path)
 			}

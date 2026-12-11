@@ -215,9 +215,11 @@
           "value": 17
         }
       ],
-      "hit_points": 135,
-      "hit_dice": "18d10",
-      "hit_points_roll": "18d10+36",
+      "hit_points": {
+        "value": 135,
+        "dice": "18d10",
+        "roll": "18d10+36"
+      },
       "speed": {
         "walk": "10 ft.",
         "swim": "40 ft."
@@ -896,8 +898,11 @@
           "value": 17
         }
       ],
-      "hit_points": 150,
-      "hit_dice": "20d10",
+      "hit_points": {
+        "value": 150,
+        "dice": "20d10",
+        "roll": "20d10 + 40"
+      },
       "speed": {
         "walk": "10 ft.",
         "swim": "40 ft."
@@ -1068,7 +1073,6 @@
       ],
       "slug": "aboleth",
       "image": "/api/images/monsters/aboleth.png",
-      "hit_points_roll": "20d10 + 40",
       "proficiencies": [
         {
           "value": 3,

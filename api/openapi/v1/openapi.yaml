@@ -852,7 +852,7 @@ components:
         slug: {type: string}
     MonsterDetail:
       type: object
-      required: [slug, name]
+      required: [slug, name, hit_points]
       properties:
         actions: {type: array, items: {$ref: "#/components/schemas/MonsterAction"}}
         alignment: {type: string}
@@ -869,9 +869,13 @@ components:
         dexterity: {type: integer}
         forms: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         gear: {type: string}
-        hit_dice: {type: string}
-        hit_points: {type: integer}
-        hit_points_roll: {type: string}
+        hit_points:
+          type: object
+          required: [value, dice]
+          properties:
+            value: {type: integer, format: int32}
+            dice: {type: string}
+            roll: {type: string}
         image: {type: string}
         intelligence: {type: integer}
         languages: {type: string}

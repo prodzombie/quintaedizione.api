@@ -10,9 +10,7 @@ type MonsterDetail struct {
 	Alignment             string        `bson:"alignment" json:"alignment"`
 	ChallengeRating       float64       `bson:"challenge_rating" json:"challenge_rating"`
 	ArmorClass            []ArmorClass  `bson:"armor_class" json:"armor_class"`
-	HitPoints             int32         `bson:"hit_points" json:"hit_points"`
-	HitDice               string        `bson:"hit_dice" json:"hit_dice"`
-	HitPointsRoll         string        `bson:"hit_points_roll,omitempty" json:"hit_points_roll,omitempty"`
+	HitPoints             HitPoints     `bson:",inline" json:"hit_points"`
 	Speed                 Speed         `bson:"speed" json:"speed"`
 	Strength              int32         `bson:"strength" json:"strength"`
 	Dexterity             int32         `bson:"dexterity" json:"dexterity"`
@@ -42,6 +40,12 @@ type MonsterDetail struct {
 }
 
 type Monster = MonsterDetail
+
+type HitPoints struct {
+	Value int32   `bson:"hit_points" json:"value"`
+	Dice  string  `bson:"hit_dice" json:"dice"`
+	Roll  *string `bson:"hit_points_roll,omitempty" json:"roll,omitempty"`
+}
 
 type Speed struct {
 	Walk   string `bson:"walk,omitempty" json:"walk,omitempty"`

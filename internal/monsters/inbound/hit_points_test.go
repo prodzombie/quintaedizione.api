@@ -6,17 +6,21 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v2"
+	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/monsters"
 )
 
-func TestVersionedMonsterHitPoints(t *testing.T) {
+func TestMonsterHitPoints(t *testing.T) {
 	for _, roll := range []string{"2d8+2", ""} {
 		service := detailFunc(func(context.Context, string) (*monsters.Monster, error) {
-			return &monsters.Monster{Slug: "beast", HitPoints: 11, HitDice: "2d8", HitPointsRoll: roll}, nil
+			hp := monsters.HitPoints{Value: 11, Dice: "2d8"}
+			if roll != "" {
+				hp.Roll = &roll
+			}
+			return &monsters.Monster{Slug: "beast", HitPoints: hp}, nil
 		})
 		w := httptest.NewRecorder()
-		NewHandler(service).VersionedRoutes().ServeHTTP(w, httptest.NewRequest("GET", "/beast", nil))
+		NewHandler(service).Routes().ServeHTTP(w, httptest.NewRequest("GET", "/beast", nil))
 		var httpDetail struct {
 			Slug string
 			HP   struct {
@@ -30,7 +34,7 @@ func TestVersionedMonsterHitPoints(t *testing.T) {
 		if err := json.Unmarshal(w.Body.Bytes(), &httpDetail); err != nil {
 			t.Fatal(err)
 		}
-		resp, err := NewVersionedGRPCHandler(service).GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "beast"})
+		resp, err := NewGRPCHandler(service, nil).GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "beast"})
 		if err != nil {
 			t.Fatal(err)
 		}

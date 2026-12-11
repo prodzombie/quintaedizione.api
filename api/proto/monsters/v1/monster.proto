@@ -19,9 +19,13 @@ message Monster {
   repeated Reference condition_immunities = 12;
   string alignment = 13;
   optional string subtype = 14;
-  int32 hit_points = 15;
-  string hit_dice = 16;
-  optional string hit_points_roll = 17;
+  message HitPoints {
+    int32 value = 1;
+    string dice = 2;
+    optional string roll = 3;
+  }
+  reserved 15 to 17;
+  HitPoints hit_points = 39;
   MonsterSpeed speed = 18;
   int32 strength = 19;
   int32 dexterity = 20;
