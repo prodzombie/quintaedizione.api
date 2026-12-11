@@ -37,6 +37,10 @@ To update a database that has already been imported, repeat step 3 before
 starting this API version. The import replaces `index` with `slug` in documents
 and references while preserving existing UUIDs.
 
+Search builds an immutable in-memory projection the first time each language is
+queried. Restart the API after importing catalog changes so the search
+projection is rebuilt; a running process does not watch importer updates.
+
 ### Make commands
 
 | Command | Description |
@@ -119,6 +123,7 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/classes/{class_slug}` | Class detail and progression |
 | GET | `/v1/classes/{class_slug}/subclasses` | List subclasses |
 | GET | `/v1/classes/{class_slug}/subclasses/{subclass_slug}` | Subclass detail |
+| GET | `/v1/search?q={fragment}` | Search catalog names and descriptions |
 | GET | `/v1/damage-types/{damage_type_slug}` | Damage Type detail |
 | GET | `/v1/conditions/{condition_slug}` | Condition detail |
 | GET | `/v1/alignments/{alignment_slug}` | Alignment detail |
@@ -138,6 +143,14 @@ imported data. Classes, subclasses, and SRD references expose a `slug` field.
 | GET | `/v1/backgrounds/{background_slug}` | Background detail |
 
 Every top-level resource in this table also supports GET on its collection path.
+
+Search returns up to 20 results, with name matches before description matches.
+Description matches include excerpt segments, and the segment marked `match`
+contains the exact text to highlight. An omitted fragment or one shorter than
+three Unicode code points returns HTTP 200 with `{"items":[]}`. Responses vary by `Accept-Language`;
+the selected language uses the same negotiation rules as catalog detail reads.
+The gRPC equivalent is `search.v1.SearchService/Search`, with the selected
+language supplied as `accept-language` metadata.
 For example, `GET /v1/spells?$limit=2` returns spell summaries in `items`,
 each with a `slug` and `name`. Fetch the detail path for the full record.
 A collection with no matches in the configured edition returns `{"items":[]}`.

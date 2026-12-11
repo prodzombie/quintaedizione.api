@@ -20,6 +20,7 @@ import (
 	poisonsv1 "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
 	proficienciesv1 "github.com/prodzombie/quintaedizione.api/api/proto/proficiencies/v1"
 	rulesv1 "github.com/prodzombie/quintaedizione.api/api/proto/rules/v1"
+	searchv1 "github.com/prodzombie/quintaedizione.api/api/proto/search/v1"
 	spellsv1 "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	abilitiesin "github.com/prodzombie/quintaedizione.api/internal/abilities/inbound"
 	alignmentsin "github.com/prodzombie/quintaedizione.api/internal/alignments/inbound"
@@ -38,6 +39,7 @@ import (
 	poisonsin "github.com/prodzombie/quintaedizione.api/internal/poisons/inbound"
 	proficienciesin "github.com/prodzombie/quintaedizione.api/internal/proficiencies/inbound"
 	rulesin "github.com/prodzombie/quintaedizione.api/internal/rules/inbound"
+	searchin "github.com/prodzombie/quintaedizione.api/internal/search/inbound"
 	spellsin "github.com/prodzombie/quintaedizione.api/internal/spells/inbound"
 	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 )
@@ -60,6 +62,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	proficienciesv1.RegisterProficienciesServiceServer(server, proficienciesin.NewGRPCHandler(a.deps.ProficienciesService, a.catalogList("proficiencies", nil)))
 	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules", nil)))
 	spellsv1.RegisterSpellsServiceServer(server, spellsin.NewGRPCHandler(a.deps.SpellsService, a.catalogList("spells", spellsout.ListPredicate)))
+	searchv1.RegisterSearchServiceServer(server, searchin.NewGRPCHandler(a.deps.SearchService))
 	return server
 }
 

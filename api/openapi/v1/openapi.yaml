@@ -6,6 +6,29 @@ info:
 servers:
   - url: /v1
 paths:
+  /search:
+    get:
+      operationId: searchCatalog
+      summary: Search the configured catalog
+      description: Search localized names and descriptions across catalog resources. Name matches come first. The first 20 results are returned.
+      security: [{ApiKey: []}]
+      parameters:
+        - name: q
+          in: query
+          description: Literal fragment. Only fragments of at least three Unicode code points are eligible; shorter or omitted fragments return a successful empty items array.
+          schema: {type: string}
+      responses:
+        "200":
+          description: Ordered search results, or an empty items array when the fragment has fewer than three Unicode code points or no matches.
+          headers:
+            Vary:
+              description: Includes Accept-Language.
+              schema: {type: string}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SearchResponse"}
+        "401": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
   /classes:
     parameters:
       - name: saving_throw
@@ -760,6 +783,31 @@ components:
       in: header
       name: X-API-Key
   schemas:
+    SearchResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/SearchResult"}
+    SearchResult:
+      type: object
+      required: [resource_type, slug, name]
+      properties:
+        resource_type: {type: string, description: Catalog detail route prefix}
+        slug: {type: string}
+        class_slug: {type: string, description: Required with resource_type subclasses}
+        name: {type: string}
+        excerpt:
+          type: array
+          description: Present for description matches; match identifies the exact text to highlight.
+          items: {$ref: "#/components/schemas/SearchExcerptSegment"}
+    SearchExcerptSegment:
+      type: object
+      required: [text, match]
+      properties:
+        text: {type: string}
+        match: {type: boolean}
     DamageTypeDetail:
       type: object
       required: [slug, name]
