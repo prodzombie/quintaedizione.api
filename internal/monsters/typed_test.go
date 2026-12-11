@@ -2,6 +2,11 @@ package monsters
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"sort"
+	"strconv"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -63,7 +68,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 	if got.DamageResistances == nil || len(got.DamageResistances) != 2 || got.DamageImmunities == nil || len(got.DamageImmunities) != 0 {
 		t.Fatalf("defense lists = %+v / %+v, want values and present empty list", got.DamageResistances, got.DamageImmunities)
 	}
-	if got.Actions == nil || len(*got.Actions) != 1 || (*got.Actions)[0].Actions[0].ActionName != "Claw" || (*got.Actions)[0].ActionOptions == nil || (*got.Actions)[0].ActionOptions.From.Options[0].ActionName != "Bite" {
+	if got.Actions == nil || len(*got.Actions) != 1 || (*got.Actions)[0].Actions[0].ActionName != "Claw" || (*got.Actions)[0].ActionOptions == nil || (*got.Actions)[0].ActionOptions.From == nil || (*got.Actions)[0].ActionOptions.From.Options[0].ActionName != "Bite" {
 		t.Fatalf("actions = %+v, want typed actions and options", got.Actions)
 	}
 }
@@ -150,7 +155,7 @@ func TestDecodeTypedActionMechanicsAndOptionSets(t *testing.T) {
 	if action.Actions[0].ActionName != "Tentacle" || action.ActionOptions.From.OptionSetType != "options_array" || action.ActionOptions.From.Options[1].Items[0].ActionName != "Claws" {
 		t.Fatalf("multiattack options = %+v, want typed option set", action)
 	}
-	if action.Damage[0].DamageType.Slug != "bludgeoning" || action.DC.DCType.Slug != "str" || action.DC.DCValue != 14 || action.AttackBonus == nil || *action.AttackBonus != 9 {
+	if action.Damage[0].DamageType.Slug != "bludgeoning" || action.DC.DCType.Slug != "str" || action.DC.DCValue == nil || *action.DC.DCValue != 14 || action.AttackBonus == nil || *action.AttackBonus != 9 {
 		t.Fatalf("attack mechanics = %+v, want typed damage, DC and bonus", action)
 	}
 	if action.Spellcasting.School != "wizard" || action.Spellcasting.Spells[0].Slug != "mage-hand" || action.Spellcasting.Spells[0].Level != 0 || action.Spellcasting.Spells[0].Usage.Type != "at will" {
@@ -203,7 +208,7 @@ func TestDecodeNestedOptionDamageAndSpellcastingPresence(t *testing.T) {
 		"action_options": bson.M{"choose": int32(1), "type": "action", "from": bson.M{"option_set_type": "options_array", "options": bson.A{bson.M{
 			"option_type": "multiple", "description": "Choose a pair.", "items": bson.A{bson.M{"option_type": "action", "action_name": "Claw", "description": "A claw attack."}},
 		}}}},
-		"damage":       bson.A{bson.M{"choose": int32(1), "type": "damage", "from": bson.A{bson.M{"damage_dice": "1d8", "damage_type": bson.M{"slug": "slashing", "name": "Slashing"}}}, "dc": bson.M{"dc_type": bson.M{"slug": "dex", "name": "DEX"}, "dc_value": int32(13), "success_type": "half"}}},
+		"damage":       bson.A{bson.M{"choose": int32(1), "type": "damage", "from": bson.M{"option_set_type": "options_array", "options": bson.A{bson.M{"option_type": "damage", "damage_dice": "1d8", "damage_type": bson.M{"slug": "slashing", "name": "Slashing"}, "notes": "magical"}}}, "dc": bson.M{"dc_type": bson.M{"slug": "dex", "name": "DEX"}, "dc_value": int32(13), "success_type": "half"}}},
 		"spellcasting": bson.M{"modifier": int32(0), "components_required": bson.A{}},
 	}}})
 	if err != nil {
@@ -217,7 +222,7 @@ func TestDecodeNestedOptionDamageAndSpellcastingPresence(t *testing.T) {
 	if action.ActionOptions.From.Options[0].Description != "Choose a pair." || action.ActionOptions.From.Options[0].Items[0].Description != "A claw attack." {
 		t.Fatalf("option descriptions = %+v, want parent and child descriptions", action.ActionOptions.From.Options)
 	}
-	if action.Damage[0].Choose != 1 || action.Damage[0].Type != "damage" || action.Damage[0].From[0].DamageDice != "1d8" || action.Damage[0].DC.DCValue != 13 {
+	if action.Damage[0].Choose != 1 || action.Damage[0].Type != "damage" || action.Damage[0].From == nil || action.Damage[0].From.Options[0].DamageDice != "1d8" || action.Damage[0].DC.DCValue == nil || *action.Damage[0].DC.DCValue != 13 {
 		t.Fatalf("damage options = %+v, want choice, typed source damage and DC", action.Damage)
 	}
 	if action.Spellcasting.Modifier == nil || *action.Spellcasting.Modifier != 0 || action.Spellcasting.ComponentsRequired == nil || len(*action.Spellcasting.ComponentsRequired) != 0 {
@@ -235,4 +240,139 @@ func TestDecodeNestedOptionDamageAndSpellcastingPresence(t *testing.T) {
 	if components, ok := spellcasting["components_required"].([]any); !ok || len(components) != 0 || spellcasting["modifier"] != float64(0) {
 		t.Fatalf("JSON spellcasting shape = %v, want empty components and zero modifier", spellcasting)
 	}
+}
+
+func TestTypedMonsterCoversEveryPublishedSourceRecord(t *testing.T) {
+	files, err := filepath.Glob("../../data/srd/*/*/5e-SRD-Monsters.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(files) != 4 {
+		t.Fatalf("monster source files = %d, want four edition/language catalogs", len(files))
+	}
+	for _, filename := range files {
+		content, err := os.ReadFile(filename)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var records []map[string]any
+		if err := json.Unmarshal(content, &records); err != nil {
+			t.Fatalf("decode %s: %v", filename, err)
+		}
+		for _, source := range records {
+			slug, _ := source["index"].(string)
+			normalized := normalizeMonsterSource(source)
+			encoded, err := json.Marshal(normalized)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var bsonDocument bson.D
+			if err := bson.UnmarshalExtJSON(encoded, false, &bsonDocument); err != nil {
+				t.Fatalf("encode normalized source %s: %v", slug, err)
+			}
+			var got Monster
+			if err := bson.Unmarshal(mustBSONValue(t, bsonDocument), &got); err != nil {
+				t.Fatalf("decode typed monster %s: %v", slug, err)
+			}
+			actualJSON, err := json.Marshal(got)
+			if err != nil {
+				t.Fatalf("marshal typed monster %s: %v", slug, err)
+			}
+			var expected, actual any
+			if err := json.Unmarshal(encoded, &expected); err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(actualJSON, &actual); err != nil {
+				t.Fatal(err)
+			}
+			if path := firstMonsterDifference(expected, actual, ""); path != "" {
+				t.Fatalf("%s %s differs at %s", filename, slug, path)
+			}
+		}
+	}
+}
+
+func normalizeMonsterSource(value any) any {
+	switch fields := value.(type) {
+	case map[string]any:
+		result := make(map[string]any, len(fields))
+		for key, child := range fields {
+			if key == "url" || key == "class_levels" {
+				continue
+			}
+			if key == "index" {
+				key = "slug"
+			}
+			if key == "desc" {
+				key = "description"
+			}
+			result[key] = normalizeMonsterSource(child)
+		}
+		return result
+	case []any:
+		result := make([]any, len(fields))
+		for i, child := range fields {
+			result[i] = normalizeMonsterSource(child)
+		}
+		return result
+	default:
+		return value
+	}
+}
+
+func mustBSONValue(t *testing.T, document bson.D) []byte {
+	t.Helper()
+	encoded, err := bson.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return encoded
+}
+
+func firstMonsterDifference(expected, actual any, path string) string {
+	expectedMap, expectedIsMap := expected.(map[string]any)
+	actualMap, actualIsMap := actual.(map[string]any)
+	if expectedIsMap && actualIsMap {
+		keys := make([]string, 0, len(expectedMap)+len(actualMap))
+		seen := make(map[string]bool)
+		for key := range expectedMap {
+			seen[key] = true
+			keys = append(keys, key)
+		}
+		for key := range actualMap {
+			if !seen[key] {
+				keys = append(keys, key)
+			}
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			childPath := path + "." + key
+			expectedValue, expectedOK := expectedMap[key]
+			actualValue, actualOK := actualMap[key]
+			if !expectedOK || !actualOK {
+				return childPath
+			}
+			if difference := firstMonsterDifference(expectedValue, actualValue, childPath); difference != "" {
+				return difference
+			}
+		}
+		return ""
+	}
+	expectedArray, expectedIsArray := expected.([]any)
+	actualArray, actualIsArray := actual.([]any)
+	if expectedIsArray && actualIsArray {
+		if len(expectedArray) != len(actualArray) {
+			return path + " (length)"
+		}
+		for i := range expectedArray {
+			if difference := firstMonsterDifference(expectedArray[i], actualArray[i], path+"["+strconv.Itoa(i)+"]"); difference != "" {
+				return difference
+			}
+		}
+		return ""
+	}
+	if !reflect.DeepEqual(expected, actual) {
+		return path
+	}
+	return ""
 }

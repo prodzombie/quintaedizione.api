@@ -102,10 +102,10 @@ type ActionCount struct {
 }
 
 type ActionOptions struct {
-	Description string    `bson:"description,omitempty" json:"description,omitempty"`
-	Choose      int32     `bson:"choose" json:"choose"`
-	Type        string    `bson:"type" json:"type"`
-	From        OptionSet `bson:"from" json:"from"`
+	Description string     `bson:"description,omitempty" json:"description,omitempty"`
+	Choose      int32      `bson:"choose" json:"choose"`
+	Type        string     `bson:"type" json:"type"`
+	From        *OptionSet `bson:"from,omitempty" json:"from,omitempty"`
 }
 
 type OptionSet struct {
@@ -120,6 +120,9 @@ type ActionOption struct {
 	Count       string           `bson:"count,omitempty" json:"count,omitempty"`
 	Type        string           `bson:"type,omitempty" json:"type,omitempty"`
 	Name        string           `bson:"name,omitempty" json:"name,omitempty"`
+	DamageDice  string           `bson:"damage_dice,omitempty" json:"damage_dice,omitempty"`
+	DamageType  *Reference       `bson:"damage_type,omitempty" json:"damage_type,omitempty"`
+	Notes       string           `bson:"notes,omitempty" json:"notes,omitempty"`
 	Items       []ActionOption   `bson:"items,omitempty" json:"items,omitempty"`
 	Damage      []Damage         `bson:"damage,omitempty" json:"damage,omitempty"`
 	DC          *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
@@ -136,13 +139,13 @@ type Damage struct {
 	DamageType *Reference       `bson:"damage_type,omitempty" json:"damage_type,omitempty"`
 	Choose     int32            `bson:"choose,omitempty" json:"choose,omitempty"`
 	Type       string           `bson:"type,omitempty" json:"type,omitempty"`
-	From       []Damage         `bson:"from,omitempty" json:"from,omitempty"`
+	From       *OptionSet       `bson:"from,omitempty" json:"from,omitempty"`
 	DC         *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
 }
 
 type DifficultyClass struct {
 	DCType      *Reference `bson:"dc_type,omitempty" json:"dc_type,omitempty"`
-	DCValue     int32      `bson:"dc_value" json:"dc_value"`
+	DCValue     *int32     `bson:"dc_value,omitempty" json:"dc_value,omitempty"`
 	SuccessType string     `bson:"success_type" json:"success_type"`
 }
 

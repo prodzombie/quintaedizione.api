@@ -87,15 +87,16 @@ func TestGetMonsterDefenses(t *testing.T) {
 func TestGetMonsterTypedStatBlock(t *testing.T) {
 	attackBonus := int32(9)
 	zeroModifier := int32(0)
+	dcValue := int32(14)
 	emptyComponents := []string{}
 	xpInLair := int64(1000)
 	actions := []monsters.Action{{
 		Name: "Multiattack", Description: "The monster attacks.",
 		Actions:       []monsters.ActionCount{{ActionName: "Tentacle", Count: "2", Type: "melee"}},
-		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: monsters.OptionSet{OptionSetType: "options_array", Options: []monsters.ActionOption{{OptionType: "action", ActionName: "Bite", Count: "1", Type: "melee"}}}},
+		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: &monsters.OptionSet{OptionSetType: "options_array", Options: []monsters.ActionOption{{OptionType: "action", ActionName: "Bite", Count: "1", Type: "melee"}}}},
 		AttackBonus:   &attackBonus,
 		Damage:        []monsters.Damage{{DamageDice: "2d6+5", DamageType: &monsters.Reference{Slug: "bludgeoning", Name: "Bludgeoning"}}},
-		DC:            &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: 14, SuccessType: "none"},
+		DC:            &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: &dcValue, SuccessType: "none"},
 		Spellcasting:  &monsters.Spellcasting{Modifier: &zeroModifier, ComponentsRequired: &emptyComponents},
 	}}
 	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
