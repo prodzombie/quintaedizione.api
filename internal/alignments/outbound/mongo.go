@@ -48,6 +48,6 @@ func (r *MongoRepository) GetBySlug(ctx context.Context, slug string) (*alignmen
 		Slug:         record.Slug,
 		Name:         record.Data.Name,
 		Abbreviation: record.Data.Abbreviation,
-		Description:  description,
+		Description:  []string{description},
 	}, nil
 }

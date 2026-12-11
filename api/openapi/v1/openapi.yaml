@@ -826,10 +826,10 @@ components:
       type: object
       required: [slug, name]
       properties:
-        abbreviation: {type: string}
-        description: {type: string}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
+        abbreviation: {type: string}
+        description: {type: array, items: {type: string}}
     LanguageDetail:
       type: object
       required: [slug, name]

@@ -2,11 +2,13 @@ syntax = "proto3";
 
 package alignments.v1;
 
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1;alignmentsv1";
 
 message Alignment {
   string slug = 1;
   string name = 2;
   string abbreviation = 3;
-  string description = 4;
+  reserved 4;
+  repeated string description = 5;
 }

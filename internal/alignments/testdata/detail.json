@@ -19,7 +19,9 @@
       "slug": "lawful-good",
       "name": "Lawful Good",
       "abbreviation": "LG",
-      "description": "Lawful good (LG) creatures can be counted on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good."
+      "description": [
+        "Lawful good (LG) creatures can be counted on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good."
+      ]
     }
   },
   {
@@ -101,7 +103,9 @@
       "slug": "lawful-good",
       "name": "Lawful Good",
       "abbreviation": "LG",
-      "description": "Lawful Good creatures endeavor to do the right thing as expected by society. Someone who fights injustice and protects the innocent without hesitation is probably Lawful Good."
+      "description": [
+        "Lawful Good creatures endeavor to do the right thing as expected by society. Someone who fights injustice and protects the innocent without hesitation is probably Lawful Good."
+      ]
     }
   }
 ]
