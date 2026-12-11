@@ -47,6 +47,9 @@ func (r *MongoRepository) find(ctx context.Context, collection, slug string) (*a
 		document.Data.Detail.Description = document.Data.LegacyDescription
 	} else {
 		document.Data.Detail.Description = document.Data.Description
+		if collection == "ability-scores" {
+			document.Data.Detail.Description = []string{document.Data.Description}
+		}
 	}
 	return &document.Data.Detail, nil
 }

@@ -23,7 +23,10 @@ func (h *GRPCHandler) GetAbilityScore(ctx context.Context, req *pb.GetAbilitySco
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "ability score", req.GetSlug())
 	}
-	detail := &pb.AbilityScore{Slug: record.Slug, Name: record.Name, FullName: record.FullName}
+	detail := &pb.AbilityScore{}
+	if err := platformgrpc.DecodeDetail(record, detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "ability score", req.GetSlug())
+	}
 
 	return &pb.GetAbilityScoreResponse{AbilityScore: detail}, nil
 }

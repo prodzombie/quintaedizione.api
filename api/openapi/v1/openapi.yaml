@@ -1253,11 +1253,11 @@ components:
       type: object
       required: [slug, name]
       properties:
-        description: {type: [array, string], items: {type: string}}
-        full_name: {type: string}
-        name: {type: string}
-        skills: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         slug: {type: string}
+        name: {type: string}
+        full_name: {type: string}
+        description: {type: array, items: {type: string}}
+        skills: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     SkillDetail:
       type: object
       required: [slug, name]

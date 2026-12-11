@@ -134,7 +134,9 @@
       "slug": "str",
       "name": "STR",
       "full_name": "Strength",
-      "description": "Physical might",
+      "description": [
+        "Physical might"
+      ],
       "skills": [
         {
           "name": "Athletics",
