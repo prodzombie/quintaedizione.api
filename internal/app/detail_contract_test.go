@@ -44,3 +44,8 @@ func TestCatalogReferenceContract(t *testing.T) {
 	checkDetailValue(t, "SkillDetail", "ability_score", "abilities.v1.Skill", "SRDReference", "catalog.v1.Reference")
 	checkDetailValue(t, "MonsterDamage", "damage_type", "monsters.v1.MonsterDamage", "SRDReference", "catalog.v1.Reference")
 }
+
+func TestCatalogMoneyContract(t *testing.T) {
+	checkDetailValue(t, "EquipmentDetail", "cost", "equipment.v1.Equipment", "Money", "catalog.v1.Money")
+	checkDetailValue(t, "BackgroundStartingEquipment", "money", "backgrounds.v1.StartingEquipment", "Money", "catalog.v1.Money")
+}

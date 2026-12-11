@@ -26,7 +26,7 @@ type Equipment struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Slug                string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Cost                *Cost                  `protobuf:"bytes,3,opt,name=cost,proto3" json:"cost,omitempty"`
+	Cost                *v1.Money              `protobuf:"bytes,3,opt,name=cost,proto3" json:"cost,omitempty"`
 	EquipmentCategory   *v1.Reference          `protobuf:"bytes,4,opt,name=equipment_category,json=equipmentCategory,proto3" json:"equipment_category,omitempty"`
 	EquipmentCategories []*v1.Reference        `protobuf:"bytes,5,rep,name=equipment_categories,json=equipmentCategories,proto3" json:"equipment_categories,omitempty"`
 	GearCategory        *v1.Reference          `protobuf:"bytes,6,opt,name=gear_category,json=gearCategory,proto3" json:"gear_category,omitempty"`
@@ -89,7 +89,7 @@ func (x *Equipment) GetName() string {
 	return ""
 }
 
-func (x *Equipment) GetCost() *Cost {
+func (x *Equipment) GetCost() *v1.Money {
 	if x != nil {
 		return x.Cost
 	}
@@ -958,11 +958,11 @@ var File_equipment_v1_equipment_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_proto_rawDesc = "" +
 	"\n" +
-	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x1acatalog/v1/reference.proto\x1a\x17equipment/v1/cost.proto\"\xdd\x05\n" +
+	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x1acatalog/v1/reference.proto\x1a\x16catalog/v1/money.proto\"\xdc\x05\n" +
 	"\tEquipment\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
-	"\x04cost\x18\x03 \x01(\v2\x12.equipment.v1.CostR\x04cost\x12D\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
+	"\x04cost\x18\x03 \x01(\v2\x11.catalog.v1.MoneyR\x04cost\x12D\n" +
 	"\x12equipment_category\x18\x04 \x01(\v2\x15.catalog.v1.ReferenceR\x11equipmentCategory\x12H\n" +
 	"\x14equipment_categories\x18\x05 \x03(\v2\x15.catalog.v1.ReferenceR\x13equipmentCategories\x12:\n" +
 	"\rgear_category\x18\x06 \x01(\v2\x15.catalog.v1.ReferenceR\fgearCategory\x12 \n" +
@@ -1092,11 +1092,11 @@ var file_equipment_v1_equipment_proto_goTypes = []any{
 	(*Speed)(nil),        // 10: equipment.v1.Speed
 	(*Container)(nil),    // 11: equipment.v1.Container
 	(*Content)(nil),      // 12: equipment.v1.Content
-	(*Cost)(nil),         // 13: equipment.v1.Cost
+	(*v1.Money)(nil),     // 13: catalog.v1.Money
 	(*v1.Reference)(nil), // 14: catalog.v1.Reference
 }
 var file_equipment_v1_equipment_proto_depIdxs = []int32{
-	13, // 0: equipment.v1.Equipment.cost:type_name -> equipment.v1.Cost
+	13, // 0: equipment.v1.Equipment.cost:type_name -> catalog.v1.Money
 	14, // 1: equipment.v1.Equipment.equipment_category:type_name -> catalog.v1.Reference
 	14, // 2: equipment.v1.Equipment.equipment_categories:type_name -> catalog.v1.Reference
 	14, // 3: equipment.v1.Equipment.gear_category:type_name -> catalog.v1.Reference
@@ -1135,7 +1135,6 @@ func file_equipment_v1_equipment_proto_init() {
 	if File_equipment_v1_equipment_proto != nil {
 		return
 	}
-	file_equipment_v1_cost_proto_init()
 	file_equipment_v1_equipment_proto_msgTypes[0].OneofWrappers = []any{}
 	file_equipment_v1_equipment_proto_msgTypes[1].OneofWrappers = []any{}
 	file_equipment_v1_equipment_proto_msgTypes[3].OneofWrappers = []any{}

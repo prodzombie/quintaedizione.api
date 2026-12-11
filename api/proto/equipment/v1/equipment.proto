@@ -3,14 +3,14 @@ syntax = "proto3";
 package equipment.v1;
 
 import "catalog/v1/reference.proto";
-import "equipment/v1/cost.proto";
+import "catalog/v1/money.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1;equipmentv1";
 
 message Equipment {
   string slug = 1;
   string name = 2;
-  Cost cost = 3;
+  catalog.v1.Money cost = 3;
   catalog.v1.Reference equipment_category = 4;
   repeated catalog.v1.Reference equipment_categories = 5;
   catalog.v1.Reference gear_category = 6;

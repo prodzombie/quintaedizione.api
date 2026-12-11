@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package backgrounds.v1;
 
+import "catalog/v1/money.proto";
 import "catalog/v1/reference.proto";
 
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1";
@@ -32,7 +33,7 @@ message Feature {
 
 message StartingEquipment {
   repeated Item items = 1;
-  Money money = 2;
+  catalog.v1.Money money = 2;
   repeated Choice starting_options = 3;
   repeated Choice options = 4;
 }
@@ -42,10 +43,6 @@ message Item {
   int32 quantity = 2;
 }
 
-message Money {
-  int32 quantity = 1;
-  string unit = 2;
-}
 
 message Characteristics {
   Choice personality_traits = 1;

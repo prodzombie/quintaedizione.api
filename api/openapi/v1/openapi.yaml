@@ -1137,7 +1137,7 @@ components:
       properties:
         slug: {type: string}
         name: {type: string}
-        cost: {$ref: "#/components/schemas/EquipmentCost"}
+        cost: {$ref: "#/components/schemas/Money"}
         equipment_category: {$ref: "#/components/schemas/SRDReference"}
         equipment_categories: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         gear_category: {$ref: "#/components/schemas/SRDReference"}
@@ -1229,7 +1229,7 @@ components:
       properties:
         item: {$ref: "#/components/schemas/SRDReference"}
         quantity: {type: integer, format: int32}
-    EquipmentCost:
+    Money:
       type: object
       properties:
         quantity: {type: integer, format: int64}
@@ -1444,7 +1444,7 @@ components:
       type: object
       properties:
         items: {type: array, items: {$ref: "#/components/schemas/BackgroundItem"}}
-        money: {$ref: "#/components/schemas/BackgroundMoney"}
+        money: {$ref: "#/components/schemas/Money"}
         starting_options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
         options: {type: array, items: {$ref: "#/components/schemas/BackgroundChoice"}}
     BackgroundItem:
@@ -1452,11 +1452,6 @@ components:
       properties:
         equipment: {$ref: "#/components/schemas/SRDReference"}
         quantity: {type: integer, format: int32}
-    BackgroundMoney:
-      type: object
-      properties:
-        quantity: {type: integer, format: int32}
-        unit: {type: string}
     BackgroundCharacteristics:
       type: object
       properties:
