@@ -56,6 +56,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "magic-items", slug: "ember-ring", name: "Ember Ring", path: "/v1/magic-items/ember-ring",
 		data: bson.M{"slug": "ember-ring", "name": "Ember Ring", "desc": bson.A{"L'anello conserva il calore del fuoco."}},
+	}, {
+		collection: "monsters", slug: "flame-beast", name: "Flame Beast", path: "/v1/monsters/flame-beast",
+		data: bson.M{"slug": "flame-beast", "name": "Flame Beast", "description": "La bestia è nata dal fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
