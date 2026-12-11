@@ -58,3 +58,27 @@ func TestGetMonsterClassificationAndXP(t *testing.T) {
 		t.Fatalf("monster classification/reward = %v, want monstrosity CR 3 XP 700", got)
 	}
 }
+
+func TestGetMonsterDefenses(t *testing.T) {
+	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
+		return &monsters.Monster{
+			"armor_class": []any{
+				map[string]any{"type": "natural", "value": int32(17)},
+				map[string]any{"value": int32(18), "armor": map[string]any{"index": "plate", "name": "Plate", "url": "/api/2014/equipment/plate"}},
+			},
+			"damage_resistances": []any{"fire", "cold"},
+			"damage_immunities":  []any{},
+		}, nil
+	}), nil)
+	response, err := handler.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "owlbear"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := response.GetMonster()
+	if len(got.GetArmorClass()) != 2 || got.GetArmorClass()[0].GetType() != "natural" || got.GetArmorClass()[1].GetArmor().GetIndex() != "plate" {
+		t.Fatalf("armor class = %v, want both edition shapes", got.GetArmorClass())
+	}
+	if len(got.GetDamageResistances()) != 2 || got.GetDamageResistances()[0] != "fire" || got.DamageImmunities == nil || len(got.GetDamageImmunities()) != 0 {
+		t.Fatalf("defenses = %v / %v, want values and present empty list", got.GetDamageResistances(), got.DamageImmunities)
+	}
+}

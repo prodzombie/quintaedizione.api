@@ -4,8 +4,10 @@ import (
 	"context"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
+	"github.com/prodzombie/quintaedizione.api/internal/monsters"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type GRPCHandler struct {
@@ -42,11 +44,36 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	name, _ := (*record)["name"].(string)
 	size, _ := (*record)["size"].(string)
 	creatureType, _ := (*record)["type"].(string)
+	data, err := bson.Marshal(bson.M(*record))
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
+	}
+	var detail monsters.MonsterDetail
+	if err := bson.Unmarshal(data, &detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
+	}
+	armorClass := make([]*pb.ArmorClass, 0, len(detail.ArmorClass))
+	for _, armor := range detail.ArmorClass {
+		armorClass = append(armorClass, &pb.ArmorClass{
+			Type: armor.Type, Value: armor.Value, Armor: toReference(armor.Armor),
+			Condition: toReference(armor.Condition), Spell: toReference(armor.Spell), Description: armor.Description,
+		})
+	}
 	return &pb.GetMonsterResponse{Monster: &pb.Monster{
 		Slug: slug, Name: name, Size: size,
 		SwimSpeed: platformmongo.StringField((*record)["speed"], "swim"),
 		Type:      creatureType, ChallengeRating: numberField((*record)["challenge_rating"]), Xp: integerField((*record)["xp"]),
+		ArmorClass: armorClass, DamageResistances: detail.DamageResistances,
+		DamageVulnerabilities: detail.DamageVulnerabilities, DamageImmunities: detail.DamageImmunities,
+		ConditionImmunities: detail.ConditionImmunities,
 	}}, nil
+}
+
+func toReference(reference *monsters.Reference) *pb.Reference {
+	if reference == nil {
+		return nil
+	}
+	return &pb.Reference{Index: reference.Index, Name: reference.Name, Url: reference.URL}
 }
 
 func numberField(value any) float64 {

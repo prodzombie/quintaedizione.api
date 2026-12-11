@@ -22,16 +22,21 @@ const (
 )
 
 type Monster struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Slug            string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Size            string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
-	SwimSpeed       string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
-	Type            string                 `protobuf:"bytes,5,opt,name=type,proto3" json:"type,omitempty"`
-	ChallengeRating float64                `protobuf:"fixed64,6,opt,name=challenge_rating,json=challengeRating,proto3" json:"challenge_rating,omitempty"`
-	Xp              int64                  `protobuf:"varint,7,opt,name=xp,proto3" json:"xp,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Slug                  string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name                  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Size                  string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
+	SwimSpeed             string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
+	Type                  string                 `protobuf:"bytes,5,opt,name=type,proto3" json:"type,omitempty"`
+	ChallengeRating       float64                `protobuf:"fixed64,6,opt,name=challenge_rating,json=challengeRating,proto3" json:"challenge_rating,omitempty"`
+	Xp                    int64                  `protobuf:"varint,7,opt,name=xp,proto3" json:"xp,omitempty"`
+	ArmorClass            []*ArmorClass          `protobuf:"bytes,8,rep,name=armor_class,json=armorClass,proto3" json:"armor_class,omitempty"`
+	DamageResistances     []string               `protobuf:"bytes,9,rep,name=damage_resistances,json=damageResistances,proto3" json:"damage_resistances,omitempty"`
+	DamageVulnerabilities []string               `protobuf:"bytes,10,rep,name=damage_vulnerabilities,json=damageVulnerabilities,proto3" json:"damage_vulnerabilities,omitempty"`
+	DamageImmunities      []string               `protobuf:"bytes,11,rep,name=damage_immunities,json=damageImmunities,proto3" json:"damage_immunities,omitempty"`
+	ConditionImmunities   []string               `protobuf:"bytes,12,rep,name=condition_immunities,json=conditionImmunities,proto3" json:"condition_immunities,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *Monster) Reset() {
@@ -113,11 +118,190 @@ func (x *Monster) GetXp() int64 {
 	return 0
 }
 
+func (x *Monster) GetArmorClass() []*ArmorClass {
+	if x != nil {
+		return x.ArmorClass
+	}
+	return nil
+}
+
+func (x *Monster) GetDamageResistances() []string {
+	if x != nil {
+		return x.DamageResistances
+	}
+	return nil
+}
+
+func (x *Monster) GetDamageVulnerabilities() []string {
+	if x != nil {
+		return x.DamageVulnerabilities
+	}
+	return nil
+}
+
+func (x *Monster) GetDamageImmunities() []string {
+	if x != nil {
+		return x.DamageImmunities
+	}
+	return nil
+}
+
+func (x *Monster) GetConditionImmunities() []string {
+	if x != nil {
+		return x.ConditionImmunities
+	}
+	return nil
+}
+
+type ArmorClass struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Value         int32                  `protobuf:"varint,2,opt,name=value,proto3" json:"value,omitempty"`
+	Armor         *Reference             `protobuf:"bytes,3,opt,name=armor,proto3" json:"armor,omitempty"`
+	Condition     *Reference             `protobuf:"bytes,4,opt,name=condition,proto3" json:"condition,omitempty"`
+	Spell         *Reference             `protobuf:"bytes,5,opt,name=spell,proto3" json:"spell,omitempty"`
+	Description   string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArmorClass) Reset() {
+	*x = ArmorClass{}
+	mi := &file_monsters_v1_monster_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArmorClass) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArmorClass) ProtoMessage() {}
+
+func (x *ArmorClass) ProtoReflect() protoreflect.Message {
+	mi := &file_monsters_v1_monster_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArmorClass.ProtoReflect.Descriptor instead.
+func (*ArmorClass) Descriptor() ([]byte, []int) {
+	return file_monsters_v1_monster_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ArmorClass) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *ArmorClass) GetValue() int32 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+func (x *ArmorClass) GetArmor() *Reference {
+	if x != nil {
+		return x.Armor
+	}
+	return nil
+}
+
+func (x *ArmorClass) GetCondition() *Reference {
+	if x != nil {
+		return x.Condition
+	}
+	return nil
+}
+
+func (x *ArmorClass) GetSpell() *Reference {
+	if x != nil {
+		return x.Spell
+	}
+	return nil
+}
+
+func (x *ArmorClass) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+type Reference struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Index         string                 `protobuf:"bytes,1,opt,name=index,proto3" json:"index,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Reference) Reset() {
+	*x = Reference{}
+	mi := &file_monsters_v1_monster_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Reference) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Reference) ProtoMessage() {}
+
+func (x *Reference) ProtoReflect() protoreflect.Message {
+	mi := &file_monsters_v1_monster_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Reference.ProtoReflect.Descriptor instead.
+func (*Reference) Descriptor() ([]byte, []int) {
+	return file_monsters_v1_monster_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Reference) GetIndex() string {
+	if x != nil {
+		return x.Index
+	}
+	return ""
+}
+
+func (x *Reference) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Reference) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
 var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xb3\x01\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xb3\x03\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -126,7 +310,26 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"swim_speed\x18\x04 \x01(\tR\tswimSpeed\x12\x12\n" +
 	"\x04type\x18\x05 \x01(\tR\x04type\x12)\n" +
 	"\x10challenge_rating\x18\x06 \x01(\x01R\x0fchallengeRating\x12\x0e\n" +
-	"\x02xp\x18\a \x01(\x03R\x02xpBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
+	"\x02xp\x18\a \x01(\x03R\x02xp\x128\n" +
+	"\varmor_class\x18\b \x03(\v2\x17.monsters.v1.ArmorClassR\n" +
+	"armorClass\x12-\n" +
+	"\x12damage_resistances\x18\t \x03(\tR\x11damageResistances\x125\n" +
+	"\x16damage_vulnerabilities\x18\n" +
+	" \x03(\tR\x15damageVulnerabilities\x12+\n" +
+	"\x11damage_immunities\x18\v \x03(\tR\x10damageImmunities\x121\n" +
+	"\x14condition_immunities\x18\f \x03(\tR\x13conditionImmunities\"\xea\x01\n" +
+	"\n" +
+	"ArmorClass\x12\x12\n" +
+	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value\x12,\n" +
+	"\x05armor\x18\x03 \x01(\v2\x16.monsters.v1.ReferenceR\x05armor\x124\n" +
+	"\tcondition\x18\x04 \x01(\v2\x16.monsters.v1.ReferenceR\tcondition\x12,\n" +
+	"\x05spell\x18\x05 \x01(\v2\x16.monsters.v1.ReferenceR\x05spell\x12 \n" +
+	"\vdescription\x18\x06 \x01(\tR\vdescription\"G\n" +
+	"\tReference\x12\x14\n" +
+	"\x05index\x18\x01 \x01(\tR\x05index\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
+	"\x03url\x18\x03 \x01(\tR\x03urlBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
 var (
 	file_monsters_v1_monster_proto_rawDescOnce sync.Once
@@ -140,16 +343,22 @@ func file_monsters_v1_monster_proto_rawDescGZIP() []byte {
 	return file_monsters_v1_monster_proto_rawDescData
 }
 
-var file_monsters_v1_monster_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_monsters_v1_monster_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_monsters_v1_monster_proto_goTypes = []any{
-	(*Monster)(nil), // 0: monsters.v1.Monster
+	(*Monster)(nil),    // 0: monsters.v1.Monster
+	(*ArmorClass)(nil), // 1: monsters.v1.ArmorClass
+	(*Reference)(nil),  // 2: monsters.v1.Reference
 }
 var file_monsters_v1_monster_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: monsters.v1.Monster.armor_class:type_name -> monsters.v1.ArmorClass
+	2, // 1: monsters.v1.ArmorClass.armor:type_name -> monsters.v1.Reference
+	2, // 2: monsters.v1.ArmorClass.condition:type_name -> monsters.v1.Reference
+	2, // 3: monsters.v1.ArmorClass.spell:type_name -> monsters.v1.Reference
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_monsters_v1_monster_proto_init() }
@@ -163,7 +372,7 @@ func file_monsters_v1_monster_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_monsters_v1_monster_proto_rawDesc), len(file_monsters_v1_monster_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

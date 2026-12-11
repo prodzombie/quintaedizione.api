@@ -12,4 +12,24 @@ message Monster {
   string type = 5;
   double challenge_rating = 6;
   int64 xp = 7;
+  repeated ArmorClass armor_class = 8;
+  repeated string damage_resistances = 9;
+  repeated string damage_vulnerabilities = 10;
+  repeated string damage_immunities = 11;
+  repeated string condition_immunities = 12;
+}
+
+message ArmorClass {
+  string type = 1;
+  int32 value = 2;
+  Reference armor = 3;
+  Reference condition = 4;
+  Reference spell = 5;
+  string description = 6;
+}
+
+message Reference {
+  string index = 1;
+  string name = 2;
+  string url = 3;
 }

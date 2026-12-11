@@ -2,16 +2,18 @@ package monsters
 
 // MonsterDetail holds the stable typed fields used to classify a monster.
 type MonsterDetail struct {
-	Slug              string       `bson:"slug" json:"slug"`
-	Name              string       `bson:"name" json:"name"`
-	Size              string       `bson:"size" json:"size"`
-	Type              string       `bson:"type" json:"type"`
-	Subtype           *string      `bson:"subtype,omitempty" json:"subtype,omitempty"`
-	ChallengeRating   float64      `bson:"challenge_rating" json:"challenge_rating"`
-	ArmorClass        []ArmorClass `bson:"armor_class" json:"armor_class"`
-	DamageResistances []string     `bson:"damage_resistances" json:"damage_resistances"`
-	DamageImmunities  []string     `bson:"damage_immunities" json:"damage_immunities"`
-	Actions           []Action     `bson:"actions" json:"actions"`
+	Slug                  string       `bson:"slug" json:"slug"`
+	Name                  string       `bson:"name" json:"name"`
+	Size                  string       `bson:"size" json:"size"`
+	Type                  string       `bson:"type" json:"type"`
+	Subtype               *string      `bson:"subtype,omitempty" json:"subtype,omitempty"`
+	ChallengeRating       float64      `bson:"challenge_rating" json:"challenge_rating"`
+	ArmorClass            []ArmorClass `bson:"armor_class" json:"armor_class"`
+	DamageResistances     []string     `bson:"damage_resistances" json:"damage_resistances"`
+	DamageVulnerabilities []string     `bson:"damage_vulnerabilities" json:"damage_vulnerabilities"`
+	DamageImmunities      []string     `bson:"damage_immunities" json:"damage_immunities"`
+	ConditionImmunities   []string     `bson:"condition_immunities" json:"condition_immunities"`
+	Actions               []Action     `bson:"actions" json:"actions"`
 }
 
 type ArmorClass struct {
