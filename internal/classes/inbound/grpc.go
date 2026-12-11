@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/url"
 
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
+
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
 
 	"google.golang.org/grpc/codes"
@@ -17,6 +19,7 @@ import (
 )
 
 type classGetter interface {
+	GetClassDetail(context.Context, string, string) (*classes.Class, error)
 	GetSubclass(context.Context, string, string) (*classes.Subclass, error)
 	GetClass(ctx context.Context, id string) (*classes.Class, error)
 }
@@ -38,7 +41,7 @@ func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassR
 		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 
-	record, err := h.service.GetClass(ctx, slug)
+	record, err := h.service.GetClassDetail(ctx, slug, cataloglanguage.FromContext(ctx))
 	if err != nil {
 		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
 			return nil, status.FromContextError(err).Err()
@@ -50,17 +53,9 @@ func (h *GRPCHandler) GetClass(ctx context.Context, request *classesv1.GetClassR
 		return nil, status.Error(codes.Internal, "could not read class")
 	}
 
-	class := &classesv1.Class{
-		Slug:   record.Slug,
-		Name:   record.Name,
-		HitDie: int32(record.HitDie),
-	}
-	if record.Subclasses != nil {
-		for _, reference := range *record.Subclasses {
-			class.Subclasses = append(class.Subclasses, &classesv1.SubclassReference{
-				Slug: reference.Slug, Name: reference.Name,
-			})
-		}
+	class := &classesv1.Class{}
+	if err := platformgrpc.DecodeDetail(classDetail(*record), class); err != nil {
+		return nil, platformgrpc.ReadError(err, "class", slug)
 	}
 	return &classesv1.GetClassResponse{Class: class}, nil
 }

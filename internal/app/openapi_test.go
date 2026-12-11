@@ -212,9 +212,7 @@ func TestClassDetailContractDescribesEventsAndFeatureScales(t *testing.T) {
 		t.Fatalf("parse published OpenAPI: %v", err)
 	}
 	detail := spec.Components.Schemas["ClassDetail"]
-	allOf := detail["allOf"].([]any)
-	classDetail := allOf[1].(map[string]any)
-	detailProperties := classDetail["properties"].(map[string]any)
+	detailProperties := detail["properties"].(map[string]any)["progression"].(map[string]any)["properties"].(map[string]any)
 	for _, key := range []string{"events", "features"} {
 		if _, ok := detailProperties[key]; !ok {
 			t.Errorf("ClassDetail is missing %q", key)
@@ -252,11 +250,7 @@ func TestClassDetailContractDocumentsEventStateAndTypedRules(t *testing.T) {
 	}
 
 	detail := spec.Components.Schemas["ClassDetail"]
-	allOf := detail["allOf"].([]any)
-	properties := allOf[1].(map[string]any)["properties"].(map[string]any)
-	if allOf[0].(map[string]any)["$ref"] != "#/components/schemas/ClassFacts" {
-		t.Error("ClassDetail must inherit only class facts that remain on the detail response")
-	}
+	properties := detail["properties"].(map[string]any)["progression"].(map[string]any)["properties"].(map[string]any)
 	for _, key := range []string{"events", "features"} {
 		if _, ok := properties[key]; !ok {
 			t.Errorf("ClassDetail is missing %q", key)

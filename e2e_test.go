@@ -333,7 +333,10 @@ func TestE2E_GetClass(t *testing.T) {
 	api.insertSubclass(t, "totem", "Totem", "barbarian")
 
 	t.Run("existing class", func(t *testing.T) {
-		var result classPayload
+		var result struct {
+			classPayload
+			Progression struct{ Subclasses []subclassPayload }
+		}
 		api.get(t, "/v1/classes/barbarian", http.StatusOK, &result)
 
 		if result.Slug != "barbarian" {
@@ -345,8 +348,8 @@ func TestE2E_GetClass(t *testing.T) {
 		if result.HitDie != 12 {
 			t.Errorf("expected numeric hit_die 12, got %d", result.HitDie)
 		}
-		if len(result.Subclasses) != 2 {
-			t.Errorf("expected 2 subclass references, got %d", len(result.Subclasses))
+		if len(result.Progression.Subclasses) != 2 {
+			t.Errorf("expected 2 subclass references, got %d", len(result.Progression.Subclasses))
 		}
 	})
 
@@ -457,9 +460,9 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		} `json:"grants"`
 	}
 	var response struct {
-		Events      []event             `json:"events"`
-		Features    []featureDefinition `json:"features"`
 		Progression struct {
+			Events     []event             `json:"events"`
+			Features   []featureDefinition `json:"features"`
 			Subclasses []struct {
 				Slug           string          `json:"slug"`
 				InlineFeatures json.RawMessage `json:"features"`
@@ -467,11 +470,11 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		} `json:"progression"`
 	}
 	api.get(t, "/v1/classes/"+parent, http.StatusOK, &response)
-	if len(response.Features) != 4 {
-		t.Fatalf("feature definitions = %+v, want four unique definitions", response.Features)
+	if len(response.Progression.Features) != 4 {
+		t.Fatalf("feature definitions = %+v, want four unique definitions", response.Progression.Features)
 	}
-	featureBySlug := make(map[string]featureDefinition, len(response.Features))
-	for _, definition := range response.Features {
+	featureBySlug := make(map[string]featureDefinition, len(response.Progression.Features))
+	for _, definition := range response.Progression.Features {
 		featureBySlug[definition.Slug] = definition
 	}
 	for _, id := range []string{asi, frenzy, rage, danger} {
@@ -493,7 +496,7 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		t.Errorf("barbarian-level-2 Rage scale = %+v, want 2 uses, +2 damage, and no tracked current uses", barbarianLevelTwoScale)
 	}
 	var subclassLevelThree event
-	for _, grantEvent := range response.Events {
+	for _, grantEvent := range response.Progression.Events {
 		if grantEvent.Level == 3 && grantEvent.SubclassSlug == subclass {
 			subclassLevelThree = grantEvent
 		}
@@ -505,11 +508,11 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		t.Errorf("subclass summaries = %+v, want one summary without duplicate inline features", response.Progression.Subclasses)
 	}
 	levelTwoFound := false
-	for _, grantEvent := range response.Events {
+	for _, grantEvent := range response.Progression.Events {
 		levelTwoFound = levelTwoFound || (grantEvent.Type == "class_level" && grantEvent.Level == 2 && grantEvent.SubclassSlug == "")
 	}
 	if !levelTwoFound {
-		t.Errorf("events = %+v, missing barbarian class level 2 for a fighter 3 / barbarian 2 build", response.Events)
+		t.Errorf("events = %+v, missing barbarian class level 2 for a fighter 3 / barbarian 2 build", response.Progression.Events)
 	}
 }
 

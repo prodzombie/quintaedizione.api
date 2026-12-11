@@ -1357,24 +1357,27 @@ components:
           description: Present in the 5.5e edition.
           $ref: "#/components/schemas/PrimaryAbility"
     ClassDetail:
-      allOf:
-        - $ref: "#/components/schemas/ClassFacts"
-        - type: object
-          required: [events, features, progression]
-          properties:
-            events:
-              type: array
-              items: {$ref: "#/components/schemas/ClassEvent"}
-            features:
-              type: array
-              items: {$ref: "#/components/schemas/FeatureDefinition"}
-            progression:
-              type: object
-              required: [subclasses]
+      type: object
+      required: [slug, name, hit_die, progression]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        hit_die: {type: integer}
+        primary_ability: {$ref: "#/components/schemas/PrimaryAbility"}
+        spellcasting:
+          allOf:
+            - {$ref: "#/components/schemas/Spellcasting"}
+            - type: object
               properties:
-                subclasses:
-                  type: array
-                  items: {$ref: "#/components/schemas/Subclass"}
+                spells: {type: string}
+        progression:
+          type: object
+          required: [events, features, subclasses]
+          properties:
+            events: {type: array, items: {$ref: "#/components/schemas/ClassEvent"}}
+            features: {type: array, items: {$ref: "#/components/schemas/FeatureDefinition"}}
+            subclasses: {type: array, items: {$ref: "#/components/schemas/Subclass"}}
+            subclass_references: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     ClassEvent:
       type: object
       required: [type, grants, choices]

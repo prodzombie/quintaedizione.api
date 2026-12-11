@@ -46,14 +46,16 @@ func assertSelectedClassEventGrants(t *testing.T, body []byte, edition, class st
 		return
 	}
 	var detail struct {
-		Events []catalogEvent `json:"events"`
+		Progression struct {
+			Events []catalogEvent `json:"events"`
+		} `json:"progression"`
 	}
 	if err := json.Unmarshal(body, &detail); err != nil {
 		t.Fatalf("decode class events: %v", err)
 	}
 	var starting, multiclass *catalogEvent
-	for i := range detail.Events {
-		event := &detail.Events[i]
+	for i := range detail.Progression.Events {
+		event := &detail.Progression.Events[i]
 		switch event.Type {
 		case "starting_class":
 			starting = event
