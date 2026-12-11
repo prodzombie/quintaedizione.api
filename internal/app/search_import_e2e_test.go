@@ -199,4 +199,14 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 			t.Errorf("detail GET %s returned %d, want 200: %s", fixture.path, response.Code, response.Body.String())
 		}
 	}
+	request := httptest.NewRequest(http.MethodGet, "/v1/search?q=absent-fragment", nil)
+	request.Header.Set("Accept-Language", "it")
+	response := httptest.NewRecorder()
+	routers["5.5e"].ServeHTTP(response, request)
+	var empty struct {
+		Items []json.RawMessage `json:"items"`
+	}
+	if response.Code != http.StatusOK || json.Unmarshal(response.Body.Bytes(), &empty) != nil || empty.Items == nil || len(empty.Items) != 0 {
+		t.Fatalf("empty search response = %d %s, want HTTP 200 and an empty items array", response.Code, response.Body.String())
+	}
 }
