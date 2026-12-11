@@ -47,6 +47,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "equipment", slug: "fire-torch", name: "Torch", path: "/v1/equipment/fire-torch",
 		data: bson.M{"slug": "fire-torch", "name": "Torch", "desc": "La torcia illumina il fuoco."},
+	}, {
+		collection: "feats", slug: "fire-affinity", name: "Fire Affinity", path: "/v1/feats/fire-affinity",
+		data: bson.M{"slug": "fire-affinity", "name": "Fire Affinity", "description": "La creatura resiste al fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
