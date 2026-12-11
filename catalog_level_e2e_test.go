@@ -63,7 +63,10 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 								Features []string `json:"feature_ids"`
 							}
 						}
-						Features []struct{ Slug, Name, Description string }
+						Features []struct {
+							Slug, Name  string
+							Description []string
+						}
 					}
 				}
 				if err := json.Unmarshal(rec.Body.Bytes(), &detail); err != nil {
@@ -86,7 +89,7 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 				definitions := make(map[string]int, len(detail.Progression.Features))
 				for _, feature := range detail.Progression.Features {
 					definitions[feature.Slug]++
-					if feature.Name == "" || feature.Description == "" {
+					if feature.Name == "" || len(feature.Description) == 0 {
 						t.Errorf("incomplete feature definition for %q", feature.Slug)
 					}
 				}
@@ -127,7 +130,10 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					}
 				}
 				t.Run("subclass progression", func(t *testing.T) {
-					type feature struct{ Slug, Name, Description string }
+					type feature struct {
+						Slug, Name  string
+						Description []string
+					}
 					type level struct {
 						Level    int
 						Features []feature

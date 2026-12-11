@@ -52,7 +52,7 @@ type classProgressionResponse struct {
 type classFeatureResponse struct {
 	Slug        string                   `json:"slug"`
 	Name        string                   `json:"name"`
-	Description string                   `json:"description"`
+	Description []string                 `json:"description"`
 	Resource    *classes.FeatureResource `json:"resource,omitempty"`
 	Scales      []classes.FeatureScale   `json:"scales,omitempty"`
 }

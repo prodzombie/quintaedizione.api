@@ -44,7 +44,8 @@ message SpellcastingInfo {
 message FeatureDefinition {
   string slug = 1;
   string name = 2;
-  string description = 3;
+  reserved 3;
+  repeated string description = 6;
   FeatureResource resource = 4;
   repeated FeatureScale scales = 5;
 }

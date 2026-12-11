@@ -442,9 +442,9 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		Description string `json:"description"`
 	}
 	type featureDefinition struct {
-		Slug        string `json:"slug"`
-		Name        string `json:"name"`
-		Description string `json:"description"`
+		Slug        string   `json:"slug"`
+		Name        string   `json:"name"`
+		Description []string `json:"description"`
 		Resource    struct {
 			Name     string             `json:"name"`
 			Recovery []resourceRecovery `json:"recovery"`
@@ -483,7 +483,7 @@ func TestE2E_ClassDetailEventsResolveFeaturesAndRageScales(t *testing.T) {
 		}
 	}
 	rageDef := featureBySlug[rage]
-	if rageDef.Description != "Canonical Rage text" || rageDef.Resource.Name != "rage" || !reflect.DeepEqual(rageDef.Resource.Recovery, []resourceRecovery{{Rest: "short_rest", Amount: "one"}, {Rest: "long_rest", Amount: "all"}}) {
+	if !reflect.DeepEqual(rageDef.Description, []string{"Canonical Rage text"}) || rageDef.Resource.Name != "rage" || !reflect.DeepEqual(rageDef.Resource.Recovery, []resourceRecovery{{Rest: "short_rest", Amount: "one"}, {Rest: "long_rest", Amount: "all"}}) {
 		t.Errorf("2024 Rage resource = %+v, want canonical text and short/long rest recovery", rageDef)
 	}
 	var barbarianLevelTwoScale *scale

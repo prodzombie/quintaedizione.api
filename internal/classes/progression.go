@@ -12,7 +12,7 @@ import (
 type Feature struct {
 	ID          string
 	Name        string
-	Description string
+	Description []string
 	Resource    *FeatureResource
 	Scales      []FeatureScale
 }

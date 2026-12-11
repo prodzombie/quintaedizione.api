@@ -358,7 +358,7 @@ type FeatureDefinition struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Description   []string               `protobuf:"bytes,6,rep,name=description,proto3" json:"description,omitempty"`
 	Resource      *FeatureResource       `protobuf:"bytes,4,opt,name=resource,proto3" json:"resource,omitempty"`
 	Scales        []*FeatureScale        `protobuf:"bytes,5,rep,name=scales,proto3" json:"scales,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -409,11 +409,11 @@ func (x *FeatureDefinition) GetName() string {
 	return ""
 }
 
-func (x *FeatureDefinition) GetDescription() string {
+func (x *FeatureDefinition) GetDescription() []string {
 	if x != nil {
 		return x.Description
 	}
-	return ""
+	return nil
 }
 
 func (x *FeatureDefinition) GetResource() *FeatureResource {
@@ -1604,13 +1604,13 @@ const file_classes_v1_class_proto_rawDesc = "" +
 	"\a_spells\":\n" +
 	"\x10SpellcastingInfo\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04desc\x18\x02 \x03(\tR\x04desc\"\xc8\x01\n" +
+	"\x04desc\x18\x02 \x03(\tR\x04desc\"\xce\x01\n" +
 	"\x11FeatureDefinition\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x127\n" +
+	"\vdescription\x18\x06 \x03(\tR\vdescription\x127\n" +
 	"\bresource\x18\x04 \x01(\v2\x1b.classes.v1.FeatureResourceR\bresource\x120\n" +
-	"\x06scales\x18\x05 \x03(\v2\x18.classes.v1.FeatureScaleR\x06scales\"W\n" +
+	"\x06scales\x18\x05 \x03(\v2\x18.classes.v1.FeatureScaleR\x06scalesJ\x04\b\x03\x10\x04\"W\n" +
 	"\x0fFeatureResource\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x120\n" +
 	"\brecovery\x18\x02 \x03(\v2\x14.classes.v1.RecoveryR\brecovery\"6\n" +

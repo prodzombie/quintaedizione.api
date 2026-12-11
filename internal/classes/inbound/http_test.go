@@ -185,13 +185,13 @@ func TestHandler_GetClass(t *testing.T) {
 	t.Run("uses one feature definition referenced by level events", func(t *testing.T) {
 		class := classes.Class{
 			Slug: "barbarian", Name: "Barbarian", HitDie: 12,
-			FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+			FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 			Events: []classes.ClassEvent{{Type: classes.ClassLevelEvent, Level: 1, Grants: classes.ClassEventGrants{
 				FeatureIDs: []string{"rage"},
 			}}},
 			Progression: &classes.Progression{
-				Levels:     []classes.Level{{Number: 1, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}}}},
-				Subclasses: []classes.Subclass{{Slug: "berserker", Name: "Berserker", Levels: []classes.Level{{Number: 3, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}}}}}},
+				Levels:     []classes.Level{{Number: 1, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}}}},
+				Subclasses: []classes.Subclass{{Slug: "berserker", Name: "Berserker", Levels: []classes.Level{{Number: 3, Features: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}}}}}},
 			},
 		}
 		body, err := json.Marshal(classDetail(class))
@@ -206,7 +206,7 @@ func TestHandler_GetClass(t *testing.T) {
 			t.Error("class detail duplicates starting skill lists in creation")
 		}
 		features := response["progression"].(map[string]any)["features"].([]any)
-		if len(features) != 1 || features[0].(map[string]any)["description"] != "Enter a rage." {
+		if len(features) != 1 || !reflect.DeepEqual(features[0].(map[string]any)["description"], []any{"Enter a rage."}) {
 			t.Errorf("feature definitions = %v, want one full definition", features)
 		}
 		progression := response["progression"].(map[string]any)
@@ -234,7 +234,7 @@ func TestHandler_GetClass(t *testing.T) {
 						Grants:  classes.ClassEventGrants{SkillProficiencies: []string{"athletics"}},
 						Choices: []classes.ClassEventChoice{{Pool: "skills", Count: 2, EligibleIDs: []string{"perception", "survival"}}},
 					}},
-					FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+					FeatureDefinitions: []classes.Feature{{ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 				}, nil
 			},
 		}

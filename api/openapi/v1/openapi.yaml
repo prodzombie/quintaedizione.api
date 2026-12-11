@@ -1605,7 +1605,7 @@ components:
       properties:
         slug: {type: string}
         name: {type: string}
-        description: {type: string}
+        description: {type: array, items: {type: string}}
         resource: {$ref: "#/components/schemas/FeatureResource"}
         scales:
           type: array

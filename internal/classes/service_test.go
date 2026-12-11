@@ -370,7 +370,7 @@ func TestService_GetClassDetailBuildsLevelEventsWithSubclassEligibility(t *testi
 				},
 				Subclasses: []Subclass{{Slug: "berserker", Name: "Berserker"}},
 				Features: map[string]Feature{
-					"rage": {ID: "rage", Name: "Rage", Description: "Enter a rage."},
+					"rage": {ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}},
 				},
 			}, nil
 		},
@@ -380,7 +380,7 @@ func TestService_GetClassDetailBuildsLevelEventsWithSubclassEligibility(t *testi
 	if err != nil {
 		t.Fatalf("GetClassDetail: %v", err)
 	}
-	if len(class.FeatureDefinitions) != 1 || class.FeatureDefinitions[0].ID != "rage" || class.FeatureDefinitions[0].Description != "Enter a rage." {
+	if len(class.FeatureDefinitions) != 1 || class.FeatureDefinitions[0].ID != "rage" || !reflect.DeepEqual(class.FeatureDefinitions[0].Description, []string{"Enter a rage."}) {
 		t.Fatalf("feature definitions = %+v, want one full rage definition", class.FeatureDefinitions)
 	}
 	if len(class.Events) != 3 {
@@ -409,7 +409,7 @@ func TestService_GetClassDetailScales2024RageForBarbarianLevel(t *testing.T) {
 					{Number: 2, RageCount: &uses, RageDamageBonus: &damage},
 				},
 				Features: map[string]Feature{
-					"barbarian-rage": {ID: "barbarian-rage", Name: "Rage", Description: "Enter a rage."},
+					"barbarian-rage": {ID: "barbarian-rage", Name: "Rage", Description: []string{"Enter a rage."}},
 				},
 			}, nil
 		},
@@ -449,7 +449,7 @@ func TestService_GetClassDetailRepresents2014UnlimitedRage(t *testing.T) {
 					{Number: 2, RageCount: &uses, RageDamageBonus: &damage},
 					{Number: 20, RageCount: &unlimitedUses, RageDamageBonus: &level20Damage},
 				},
-				Features: map[string]Feature{"rage": {ID: "rage", Name: "Rage", Description: "Enter a rage."}},
+				Features: map[string]Feature{"rage": {ID: "rage", Name: "Rage", Description: []string{"Enter a rage."}}},
 			}, nil
 		},
 	}, newTestLogger())
