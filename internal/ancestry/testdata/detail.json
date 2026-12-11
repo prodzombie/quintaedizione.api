@@ -97,30 +97,6 @@
       "slug": "dwarf",
       "name": "Dwarf",
       "speed": 25,
-      "ability_bonuses": [
-        {
-          "ability_score": {
-            "slug": "con",
-            "name": "CON"
-          },
-          "bonus": 2
-        }
-      ],
-      "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
-      "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
-      "size": "Medium",
-      "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
-      "languages": [
-        {
-          "slug": "common",
-          "name": "Common"
-        },
-        {
-          "slug": "dwarvish",
-          "name": "Dwarvish"
-        }
-      ],
-      "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
       "traits": [
         {
           "slug": "darkvision",
@@ -154,7 +130,9 @@
               "slug": "dwarf",
               "name": "Dwarf"
             },
-            "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+            "description": [
+              "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience."
+            ],
             "ability_bonuses": [
               {
                 "ability_score": {
@@ -172,7 +150,37 @@
             ]
           }
         }
-      ]
+      ],
+      "characteristics": {
+        "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+        "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+        "size": "Medium",
+        "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium."
+      },
+      "ability_bonuses": {
+        "granted": [
+          {
+            "ability_score": {
+              "slug": "con",
+              "name": "CON"
+            },
+            "bonus": 2
+          }
+        ]
+      },
+      "languages": {
+        "granted": [
+          {
+            "slug": "common",
+            "name": "Common"
+          },
+          {
+            "slug": "dwarvish",
+            "name": "Dwarvish"
+          }
+        ],
+        "description": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak."
+      }
     }
   },
   {
@@ -273,30 +281,6 @@
       "slug": "dwarf",
       "name": "Dwarf",
       "speed": 25,
-      "ability_bonuses": [
-        {
-          "ability_score": {
-            "slug": "con",
-            "name": "CON"
-          },
-          "bonus": 2
-        }
-      ],
-      "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
-      "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
-      "size": "Medium",
-      "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
-      "languages": [
-        {
-          "slug": "common",
-          "name": "Common"
-        },
-        {
-          "slug": "dwarvish",
-          "name": "Dwarvish"
-        }
-      ],
-      "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
       "traits": [
         {
           "slug": "darkvision",
@@ -330,7 +314,9 @@
               "slug": "dwarf",
               "name": "Dwarf"
             },
-            "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+            "description": [
+              "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience."
+            ],
             "ability_bonuses": [
               {
                 "ability_score": {
@@ -348,7 +334,37 @@
             ]
           }
         }
-      ]
+      ],
+      "characteristics": {
+        "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+        "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.",
+        "size": "Medium",
+        "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium."
+      },
+      "ability_bonuses": {
+        "granted": [
+          {
+            "ability_score": {
+              "slug": "con",
+              "name": "CON"
+            },
+            "bonus": 2
+          }
+        ]
+      },
+      "languages": {
+        "granted": [
+          {
+            "slug": "common",
+            "name": "Common"
+          },
+          {
+            "slug": "dwarvish",
+            "name": "Dwarvish"
+          }
+        ],
+        "description": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak."
+      }
     },
     "replace": [
       {

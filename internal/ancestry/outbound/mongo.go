@@ -50,15 +50,22 @@ func (r *MongoRepository) FindChildren(ctx context.Context, slugs []string) (map
 		return nil, err
 	}
 	var documents []struct {
-		Slug string         `bson:"slug"`
-		Data ancestry.Child `bson:"data"`
+		Slug string `bson:"slug"`
+		Data struct {
+			ancestry.Child `bson:",inline"`
+			Description    *string `bson:"desc"`
+		} `bson:"data"`
 	}
 	if err := cursor.All(ctx, &documents); err != nil {
 		return nil, err
 	}
 	children := make(map[string]ancestry.Child, len(documents))
 	for _, document := range documents {
-		children[document.Slug] = document.Data
+		child := document.Data.Child
+		if document.Data.Description != nil {
+			child.Description = []string{*document.Data.Description}
+		}
+		children[document.Slug] = child
 	}
 	return children, nil
 }

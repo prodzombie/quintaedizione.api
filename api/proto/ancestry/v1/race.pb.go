@@ -7,6 +7,7 @@
 package ancestryv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,12 +23,17 @@ const (
 )
 
 type Race struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Speed         int32                  `protobuf:"varint,3,opt,name=speed,proto3" json:"speed,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Slug            string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Speed           int32                  `protobuf:"varint,3,opt,name=speed,proto3" json:"speed,omitempty"`
+	Characteristics *Characteristics       `protobuf:"bytes,4,opt,name=characteristics,proto3" json:"characteristics,omitempty"`
+	AbilityBonuses  *Bonuses               `protobuf:"bytes,5,opt,name=ability_bonuses,json=abilityBonuses,proto3" json:"ability_bonuses,omitempty"`
+	Languages       *Languages             `protobuf:"bytes,6,opt,name=languages,proto3" json:"languages,omitempty"`
+	Traits          []*v1.Reference        `protobuf:"bytes,7,rep,name=traits,proto3" json:"traits,omitempty"`
+	Subraces        []*Subrace             `protobuf:"bytes,8,rep,name=subraces,proto3" json:"subraces,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Race) Reset() {
@@ -81,15 +87,677 @@ func (x *Race) GetSpeed() int32 {
 	return 0
 }
 
+func (x *Race) GetCharacteristics() *Characteristics {
+	if x != nil {
+		return x.Characteristics
+	}
+	return nil
+}
+
+func (x *Race) GetAbilityBonuses() *Bonuses {
+	if x != nil {
+		return x.AbilityBonuses
+	}
+	return nil
+}
+
+func (x *Race) GetLanguages() *Languages {
+	if x != nil {
+		return x.Languages
+	}
+	return nil
+}
+
+func (x *Race) GetTraits() []*v1.Reference {
+	if x != nil {
+		return x.Traits
+	}
+	return nil
+}
+
+func (x *Race) GetSubraces() []*Subrace {
+	if x != nil {
+		return x.Subraces
+	}
+	return nil
+}
+
+type Characteristics struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Age             *string                `protobuf:"bytes,1,opt,name=age,proto3,oneof" json:"age,omitempty"`
+	Alignment       *string                `protobuf:"bytes,2,opt,name=alignment,proto3,oneof" json:"alignment,omitempty"`
+	Size            *string                `protobuf:"bytes,3,opt,name=size,proto3,oneof" json:"size,omitempty"`
+	SizeDescription *string                `protobuf:"bytes,4,opt,name=size_description,json=sizeDescription,proto3,oneof" json:"size_description,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Characteristics) Reset() {
+	*x = Characteristics{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Characteristics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Characteristics) ProtoMessage() {}
+
+func (x *Characteristics) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Characteristics.ProtoReflect.Descriptor instead.
+func (*Characteristics) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Characteristics) GetAge() string {
+	if x != nil && x.Age != nil {
+		return *x.Age
+	}
+	return ""
+}
+
+func (x *Characteristics) GetAlignment() string {
+	if x != nil && x.Alignment != nil {
+		return *x.Alignment
+	}
+	return ""
+}
+
+func (x *Characteristics) GetSize() string {
+	if x != nil && x.Size != nil {
+		return *x.Size
+	}
+	return ""
+}
+
+func (x *Characteristics) GetSizeDescription() string {
+	if x != nil && x.SizeDescription != nil {
+		return *x.SizeDescription
+	}
+	return ""
+}
+
+type Bonuses struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Granted       []*AbilityBonus        `protobuf:"bytes,1,rep,name=granted,proto3" json:"granted,omitempty"`
+	Options       *Choice                `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Bonuses) Reset() {
+	*x = Bonuses{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Bonuses) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Bonuses) ProtoMessage() {}
+
+func (x *Bonuses) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Bonuses.ProtoReflect.Descriptor instead.
+func (*Bonuses) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Bonuses) GetGranted() []*AbilityBonus {
+	if x != nil {
+		return x.Granted
+	}
+	return nil
+}
+
+func (x *Bonuses) GetOptions() *Choice {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type AbilityBonus struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AbilityScore  *v1.Reference          `protobuf:"bytes,1,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	Bonus         int32                  `protobuf:"varint,2,opt,name=bonus,proto3" json:"bonus,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AbilityBonus) Reset() {
+	*x = AbilityBonus{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AbilityBonus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AbilityBonus) ProtoMessage() {}
+
+func (x *AbilityBonus) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AbilityBonus.ProtoReflect.Descriptor instead.
+func (*AbilityBonus) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AbilityBonus) GetAbilityScore() *v1.Reference {
+	if x != nil {
+		return x.AbilityScore
+	}
+	return nil
+}
+
+func (x *AbilityBonus) GetBonus() int32 {
+	if x != nil {
+		return x.Bonus
+	}
+	return 0
+}
+
+type Languages struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Granted       []*v1.Reference        `protobuf:"bytes,1,rep,name=granted,proto3" json:"granted,omitempty"`
+	Options       *Choice                `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Languages) Reset() {
+	*x = Languages{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Languages) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Languages) ProtoMessage() {}
+
+func (x *Languages) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Languages.ProtoReflect.Descriptor instead.
+func (*Languages) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Languages) GetGranted() []*v1.Reference {
+	if x != nil {
+		return x.Granted
+	}
+	return nil
+}
+
+func (x *Languages) GetOptions() *Choice {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *Languages) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+type Choice struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Description   *string                `protobuf:"bytes,1,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Choose        int32                  `protobuf:"varint,2,opt,name=choose,proto3" json:"choose,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	From          *OptionSet             `protobuf:"bytes,4,opt,name=from,proto3" json:"from,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Choice) Reset() {
+	*x = Choice{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Choice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Choice) ProtoMessage() {}
+
+func (x *Choice) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Choice.ProtoReflect.Descriptor instead.
+func (*Choice) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Choice) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *Choice) GetChoose() int32 {
+	if x != nil {
+		return x.Choose
+	}
+	return 0
+}
+
+func (x *Choice) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Choice) GetFrom() *OptionSet {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+type OptionSet struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionSetType string                 `protobuf:"bytes,1,opt,name=option_set_type,json=optionSetType,proto3" json:"option_set_type,omitempty"`
+	Options       []*Option              `protobuf:"bytes,2,rep,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OptionSet) Reset() {
+	*x = OptionSet{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OptionSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OptionSet) ProtoMessage() {}
+
+func (x *OptionSet) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OptionSet.ProtoReflect.Descriptor instead.
+func (*OptionSet) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *OptionSet) GetOptionSetType() string {
+	if x != nil {
+		return x.OptionSetType
+	}
+	return ""
+}
+
+func (x *OptionSet) GetOptions() []*Option {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Option struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OptionType    string                 `protobuf:"bytes,1,opt,name=option_type,json=optionType,proto3" json:"option_type,omitempty"`
+	Item          *v1.Reference          `protobuf:"bytes,2,opt,name=item,proto3" json:"item,omitempty"`
+	AbilityScore  *v1.Reference          `protobuf:"bytes,3,opt,name=ability_score,json=abilityScore,proto3" json:"ability_score,omitempty"`
+	Bonus         *int32                 `protobuf:"varint,4,opt,name=bonus,proto3,oneof" json:"bonus,omitempty"`
+	Size          *string                `protobuf:"bytes,5,opt,name=size,proto3,oneof" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Option) Reset() {
+	*x = Option{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Option) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Option) ProtoMessage() {}
+
+func (x *Option) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Option.ProtoReflect.Descriptor instead.
+func (*Option) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Option) GetOptionType() string {
+	if x != nil {
+		return x.OptionType
+	}
+	return ""
+}
+
+func (x *Option) GetItem() *v1.Reference {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *Option) GetAbilityScore() *v1.Reference {
+	if x != nil {
+		return x.AbilityScore
+	}
+	return nil
+}
+
+func (x *Option) GetBonus() int32 {
+	if x != nil && x.Bonus != nil {
+		return *x.Bonus
+	}
+	return 0
+}
+
+func (x *Option) GetSize() string {
+	if x != nil && x.Size != nil {
+		return *x.Size
+	}
+	return ""
+}
+
+type Subrace struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Detail        *SubraceDetail         `protobuf:"bytes,3,opt,name=detail,proto3" json:"detail,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Subrace) Reset() {
+	*x = Subrace{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Subrace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Subrace) ProtoMessage() {}
+
+func (x *Subrace) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Subrace.ProtoReflect.Descriptor instead.
+func (*Subrace) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Subrace) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *Subrace) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Subrace) GetDetail() *SubraceDetail {
+	if x != nil {
+		return x.Detail
+	}
+	return nil
+}
+
+type SubraceDetail struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Slug           string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Race           *v1.Reference          `protobuf:"bytes,3,opt,name=race,proto3" json:"race,omitempty"`
+	Description    []string               `protobuf:"bytes,4,rep,name=description,proto3" json:"description,omitempty"`
+	AbilityBonuses []*AbilityBonus        `protobuf:"bytes,5,rep,name=ability_bonuses,json=abilityBonuses,proto3" json:"ability_bonuses,omitempty"`
+	RacialTraits   []*v1.Reference        `protobuf:"bytes,6,rep,name=racial_traits,json=racialTraits,proto3" json:"racial_traits,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SubraceDetail) Reset() {
+	*x = SubraceDetail{}
+	mi := &file_ancestry_v1_race_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubraceDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubraceDetail) ProtoMessage() {}
+
+func (x *SubraceDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_race_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubraceDetail.ProtoReflect.Descriptor instead.
+func (*SubraceDetail) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_race_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SubraceDetail) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *SubraceDetail) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SubraceDetail) GetRace() *v1.Reference {
+	if x != nil {
+		return x.Race
+	}
+	return nil
+}
+
+func (x *SubraceDetail) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *SubraceDetail) GetAbilityBonuses() []*AbilityBonus {
+	if x != nil {
+		return x.AbilityBonuses
+	}
+	return nil
+}
+
+func (x *SubraceDetail) GetRacialTraits() []*v1.Reference {
+	if x != nil {
+		return x.RacialTraits
+	}
+	return nil
+}
+
 var File_ancestry_v1_race_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_race_proto_rawDesc = "" +
 	"\n" +
-	"\x16ancestry/v1/race.proto\x12\vancestry.v1\"D\n" +
+	"\x16ancestry/v1/race.proto\x12\vancestry.v1\x1a\x1acatalog/v1/reference.proto\"\xe2\x02\n" +
 	"\x04Race\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05speed\x18\x03 \x01(\x05R\x05speedBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"\x05speed\x18\x03 \x01(\x05R\x05speed\x12F\n" +
+	"\x0fcharacteristics\x18\x04 \x01(\v2\x1c.ancestry.v1.CharacteristicsR\x0fcharacteristics\x12=\n" +
+	"\x0fability_bonuses\x18\x05 \x01(\v2\x14.ancestry.v1.BonusesR\x0eabilityBonuses\x124\n" +
+	"\tlanguages\x18\x06 \x01(\v2\x16.ancestry.v1.LanguagesR\tlanguages\x12-\n" +
+	"\x06traits\x18\a \x03(\v2\x15.catalog.v1.ReferenceR\x06traits\x120\n" +
+	"\bsubraces\x18\b \x03(\v2\x14.ancestry.v1.SubraceR\bsubraces\"\xc8\x01\n" +
+	"\x0fCharacteristics\x12\x15\n" +
+	"\x03age\x18\x01 \x01(\tH\x00R\x03age\x88\x01\x01\x12!\n" +
+	"\talignment\x18\x02 \x01(\tH\x01R\talignment\x88\x01\x01\x12\x17\n" +
+	"\x04size\x18\x03 \x01(\tH\x02R\x04size\x88\x01\x01\x12.\n" +
+	"\x10size_description\x18\x04 \x01(\tH\x03R\x0fsizeDescription\x88\x01\x01B\x06\n" +
+	"\x04_ageB\f\n" +
+	"\n" +
+	"_alignmentB\a\n" +
+	"\x05_sizeB\x13\n" +
+	"\x11_size_description\"m\n" +
+	"\aBonuses\x123\n" +
+	"\agranted\x18\x01 \x03(\v2\x19.ancestry.v1.AbilityBonusR\agranted\x12-\n" +
+	"\aoptions\x18\x02 \x01(\v2\x13.ancestry.v1.ChoiceR\aoptions\"`\n" +
+	"\fAbilityBonus\x12:\n" +
+	"\rability_score\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\fabilityScore\x12\x14\n" +
+	"\x05bonus\x18\x02 \x01(\x05R\x05bonus\"\xa2\x01\n" +
+	"\tLanguages\x12/\n" +
+	"\agranted\x18\x01 \x03(\v2\x15.catalog.v1.ReferenceR\agranted\x12-\n" +
+	"\aoptions\x18\x02 \x01(\v2\x13.ancestry.v1.ChoiceR\aoptions\x12%\n" +
+	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
+	"\f_description\"\x97\x01\n" +
+	"\x06Choice\x12%\n" +
+	"\vdescription\x18\x01 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x16\n" +
+	"\x06choose\x18\x02 \x01(\x05R\x06choose\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12*\n" +
+	"\x04from\x18\x04 \x01(\v2\x16.ancestry.v1.OptionSetR\x04fromB\x0e\n" +
+	"\f_description\"b\n" +
+	"\tOptionSet\x12&\n" +
+	"\x0foption_set_type\x18\x01 \x01(\tR\roptionSetType\x12-\n" +
+	"\aoptions\x18\x02 \x03(\v2\x13.ancestry.v1.OptionR\aoptions\"\xd7\x01\n" +
+	"\x06Option\x12\x1f\n" +
+	"\voption_type\x18\x01 \x01(\tR\n" +
+	"optionType\x12)\n" +
+	"\x04item\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\x04item\x12:\n" +
+	"\rability_score\x18\x03 \x01(\v2\x15.catalog.v1.ReferenceR\fabilityScore\x12\x19\n" +
+	"\x05bonus\x18\x04 \x01(\x05H\x00R\x05bonus\x88\x01\x01\x12\x17\n" +
+	"\x04size\x18\x05 \x01(\tH\x01R\x04size\x88\x01\x01B\b\n" +
+	"\x06_bonusB\a\n" +
+	"\x05_size\"e\n" +
+	"\aSubrace\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
+	"\x06detail\x18\x03 \x01(\v2\x1a.ancestry.v1.SubraceDetailR\x06detail\"\x84\x02\n" +
+	"\rSubraceDetail\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12)\n" +
+	"\x04race\x18\x03 \x01(\v2\x15.catalog.v1.ReferenceR\x04race\x12 \n" +
+	"\vdescription\x18\x04 \x03(\tR\vdescription\x12B\n" +
+	"\x0fability_bonuses\x18\x05 \x03(\v2\x19.ancestry.v1.AbilityBonusR\x0eabilityBonuses\x12:\n" +
+	"\rracial_traits\x18\x06 \x03(\v2\x15.catalog.v1.ReferenceR\fracialTraitsBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var (
 	file_ancestry_v1_race_proto_rawDescOnce sync.Once
@@ -103,16 +771,44 @@ func file_ancestry_v1_race_proto_rawDescGZIP() []byte {
 	return file_ancestry_v1_race_proto_rawDescData
 }
 
-var file_ancestry_v1_race_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_ancestry_v1_race_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_ancestry_v1_race_proto_goTypes = []any{
-	(*Race)(nil), // 0: ancestry.v1.Race
+	(*Race)(nil),            // 0: ancestry.v1.Race
+	(*Characteristics)(nil), // 1: ancestry.v1.Characteristics
+	(*Bonuses)(nil),         // 2: ancestry.v1.Bonuses
+	(*AbilityBonus)(nil),    // 3: ancestry.v1.AbilityBonus
+	(*Languages)(nil),       // 4: ancestry.v1.Languages
+	(*Choice)(nil),          // 5: ancestry.v1.Choice
+	(*OptionSet)(nil),       // 6: ancestry.v1.OptionSet
+	(*Option)(nil),          // 7: ancestry.v1.Option
+	(*Subrace)(nil),         // 8: ancestry.v1.Subrace
+	(*SubraceDetail)(nil),   // 9: ancestry.v1.SubraceDetail
+	(*v1.Reference)(nil),    // 10: catalog.v1.Reference
 }
 var file_ancestry_v1_race_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1,  // 0: ancestry.v1.Race.characteristics:type_name -> ancestry.v1.Characteristics
+	2,  // 1: ancestry.v1.Race.ability_bonuses:type_name -> ancestry.v1.Bonuses
+	4,  // 2: ancestry.v1.Race.languages:type_name -> ancestry.v1.Languages
+	10, // 3: ancestry.v1.Race.traits:type_name -> catalog.v1.Reference
+	8,  // 4: ancestry.v1.Race.subraces:type_name -> ancestry.v1.Subrace
+	3,  // 5: ancestry.v1.Bonuses.granted:type_name -> ancestry.v1.AbilityBonus
+	5,  // 6: ancestry.v1.Bonuses.options:type_name -> ancestry.v1.Choice
+	10, // 7: ancestry.v1.AbilityBonus.ability_score:type_name -> catalog.v1.Reference
+	10, // 8: ancestry.v1.Languages.granted:type_name -> catalog.v1.Reference
+	5,  // 9: ancestry.v1.Languages.options:type_name -> ancestry.v1.Choice
+	6,  // 10: ancestry.v1.Choice.from:type_name -> ancestry.v1.OptionSet
+	7,  // 11: ancestry.v1.OptionSet.options:type_name -> ancestry.v1.Option
+	10, // 12: ancestry.v1.Option.item:type_name -> catalog.v1.Reference
+	10, // 13: ancestry.v1.Option.ability_score:type_name -> catalog.v1.Reference
+	9,  // 14: ancestry.v1.Subrace.detail:type_name -> ancestry.v1.SubraceDetail
+	10, // 15: ancestry.v1.SubraceDetail.race:type_name -> catalog.v1.Reference
+	3,  // 16: ancestry.v1.SubraceDetail.ability_bonuses:type_name -> ancestry.v1.AbilityBonus
+	10, // 17: ancestry.v1.SubraceDetail.racial_traits:type_name -> catalog.v1.Reference
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_ancestry_v1_race_proto_init() }
@@ -120,13 +816,17 @@ func file_ancestry_v1_race_proto_init() {
 	if File_ancestry_v1_race_proto != nil {
 		return
 	}
+	file_ancestry_v1_race_proto_msgTypes[1].OneofWrappers = []any{}
+	file_ancestry_v1_race_proto_msgTypes[4].OneofWrappers = []any{}
+	file_ancestry_v1_race_proto_msgTypes[5].OneofWrappers = []any{}
+	file_ancestry_v1_race_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ancestry_v1_race_proto_rawDesc), len(file_ancestry_v1_race_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

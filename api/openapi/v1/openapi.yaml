@@ -1301,20 +1301,72 @@ components:
       type: object
       required: [slug, name]
       properties:
-        ability_bonus_options: {type: object}
-        ability_bonuses: {type: array, items: {type: object}}
+        slug: {type: string}
+        name: {type: string}
+        speed: {type: integer, format: int32}
+        characteristics: {$ref: "#/components/schemas/RaceCharacteristics"}
+        ability_bonuses: {$ref: "#/components/schemas/RaceBonuses"}
+        languages: {$ref: "#/components/schemas/RaceLanguages"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        subraces: {type: array, items: {$ref: "#/components/schemas/RaceSubrace"}}
+    RaceCharacteristics:
+      type: object
+      properties:
         age: {type: string}
         alignment: {type: string}
-        language_desc: {type: string}
-        language_options: {type: object}
-        languages: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        name: {type: string}
         size: {type: string}
         size_description: {type: string}
+    RaceBonuses:
+      type: object
+      properties:
+        granted: {type: array, items: {$ref: "#/components/schemas/RaceAbilityBonus"}}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+    RaceAbilityBonus:
+      type: object
+      properties:
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        bonus: {type: integer, format: int32}
+    RaceLanguages:
+      type: object
+      properties:
+        granted: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+        description: {type: string}
+    RaceChoice:
+      type: object
+      properties:
+        description: {type: string}
+        choose: {type: integer, format: int32}
+        type: {type: string}
+        from: {$ref: "#/components/schemas/RaceOptionSet"}
+    RaceOptionSet:
+      type: object
+      properties:
+        option_set_type: {type: string}
+        options: {type: array, items: {$ref: "#/components/schemas/RaceOption"}}
+    RaceOption:
+      type: object
+      properties:
+        option_type: {type: string}
+        item: {$ref: "#/components/schemas/SRDReference"}
+        ability_score: {$ref: "#/components/schemas/SRDReference"}
+        bonus: {type: integer, format: int32}
+        size: {type: string}
+    RaceSubrace:
+      type: object
+      properties:
         slug: {type: string}
-        speed: {type: integer}
-        subraces: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
-        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        detail: {$ref: "#/components/schemas/RaceSubraceDetail"}
+    RaceSubraceDetail:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        race: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        ability_bonuses: {type: array, items: {$ref: "#/components/schemas/RaceAbilityBonus"}}
+        racial_traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     SpeciesDetail:
       type: object
       required: [slug, name]

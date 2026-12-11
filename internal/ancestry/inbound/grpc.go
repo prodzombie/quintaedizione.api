@@ -36,7 +36,10 @@ func (h *GRPCHandler) GetRace(ctx context.Context, req *pb.GetRaceRequest) (*pb.
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "race", req.GetSlug())
 	}
-	detail := &pb.Race{Slug: record.Slug, Name: record.Name, Speed: int32(record.Speed)}
+	detail := &pb.Race{}
+	if err := platformgrpc.DecodeDetail(record.RaceDetail(), detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "race", req.GetSlug())
+	}
 
 	return &pb.GetRaceResponse{Race: detail}, nil
 }

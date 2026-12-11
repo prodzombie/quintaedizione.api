@@ -23,14 +23,14 @@ func NewHandler(service Service) *Handler {
 }
 
 func (h *Handler) RaceRoutes() chi.Router {
-	return detailRoutes("race_slug", h.service.GetRace)
+	return detailRoutes("race_slug", h.service.GetRace, (*ancestry.Parent).RaceDetail)
 }
 
 func (h *Handler) SpeciesRoutes() chi.Router {
-	return detailRoutes("species_slug", h.service.GetSpecies)
+	return detailRoutes("species_slug", h.service.GetSpecies, func(p *ancestry.Parent) any { return p })
 }
 
-func detailRoutes(param string, get func(context.Context, string) (*ancestry.Parent, error)) chi.Router {
+func detailRoutes(param string, get func(context.Context, string) (*ancestry.Parent, error), project func(*ancestry.Parent) any) chi.Router {
 	r := chi.NewRouter()
 	r.Get("/{"+param+"}", func(w http.ResponseWriter, r *http.Request) {
 		slug := chi.URLParam(r, param)
@@ -43,7 +43,7 @@ func detailRoutes(param string, get func(context.Context, string) (*ancestry.Par
 			shared.WriteError(w, err)
 			return
 		}
-		shared.WriteJSON(w, http.StatusOK, detail)
+		shared.WriteJSON(w, http.StatusOK, project(detail))
 	})
 	return r
 }
