@@ -81,10 +81,18 @@ type Reference struct {
 }
 
 type Action struct {
-	Name          string         `bson:"name" json:"name"`
-	Description   string         `bson:"description" json:"description"`
-	Actions       []ActionCount  `bson:"actions,omitempty" json:"actions,omitempty"`
-	ActionOptions *ActionOptions `bson:"action_options,omitempty" json:"action_options,omitempty"`
+	Name            string           `bson:"name" json:"name"`
+	Description     string           `bson:"description" json:"description"`
+	MultiattackType string           `bson:"multiattack_type,omitempty" json:"multiattack_type,omitempty"`
+	Actions         []ActionCount    `bson:"actions,omitempty" json:"actions,omitempty"`
+	ActionOptions   *ActionOptions   `bson:"action_options,omitempty" json:"action_options,omitempty"`
+	Options         *ActionOptions   `bson:"options,omitempty" json:"options,omitempty"`
+	AttackBonus     *int32           `bson:"attack_bonus,omitempty" json:"attack_bonus,omitempty"`
+	Attacks         []Attack         `bson:"attacks,omitempty" json:"attacks,omitempty"`
+	Damage          []Damage         `bson:"damage,omitempty" json:"damage,omitempty"`
+	DC              *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
+	Usage           *Usage           `bson:"usage,omitempty" json:"usage,omitempty"`
+	Spellcasting    *Spellcasting    `bson:"spellcasting,omitempty" json:"spellcasting,omitempty"`
 }
 
 type ActionCount struct {
@@ -94,7 +102,67 @@ type ActionCount struct {
 }
 
 type ActionOptions struct {
-	Choose int32         `bson:"choose" json:"choose"`
-	Type   string        `bson:"type" json:"type"`
-	From   []ActionCount `bson:"from" json:"from"`
+	Description string    `bson:"description,omitempty" json:"description,omitempty"`
+	Choose      int32     `bson:"choose" json:"choose"`
+	Type        string    `bson:"type" json:"type"`
+	From        OptionSet `bson:"from" json:"from"`
+}
+
+type OptionSet struct {
+	OptionSetType string         `bson:"option_set_type" json:"option_set_type"`
+	Options       []ActionOption `bson:"options" json:"options"`
+}
+
+type ActionOption struct {
+	OptionType string         `bson:"option_type" json:"option_type"`
+	ActionName string         `bson:"action_name,omitempty" json:"action_name,omitempty"`
+	Count      string         `bson:"count,omitempty" json:"count,omitempty"`
+	Type       string         `bson:"type,omitempty" json:"type,omitempty"`
+	Name       string         `bson:"name,omitempty" json:"name,omitempty"`
+	Items      []ActionOption `bson:"items,omitempty" json:"items,omitempty"`
+}
+
+type Attack struct {
+	Name   string           `bson:"name" json:"name"`
+	Damage []Damage         `bson:"damage,omitempty" json:"damage,omitempty"`
+	DC     *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
+}
+
+type Damage struct {
+	DamageDice string     `bson:"damage_dice,omitempty" json:"damage_dice,omitempty"`
+	DamageType *Reference `bson:"damage_type,omitempty" json:"damage_type,omitempty"`
+}
+
+type DifficultyClass struct {
+	DCType      *Reference `bson:"dc_type,omitempty" json:"dc_type,omitempty"`
+	DCValue     int32      `bson:"dc_value" json:"dc_value"`
+	SuccessType string     `bson:"success_type" json:"success_type"`
+}
+
+type Usage struct {
+	Type        string   `bson:"type" json:"type"`
+	Dice        string   `bson:"dice,omitempty" json:"dice,omitempty"`
+	MinValue    int32    `bson:"min_value,omitempty" json:"min_value,omitempty"`
+	Times       int32    `bson:"times,omitempty" json:"times,omitempty"`
+	TimesInLair int32    `bson:"times_in_lair,omitempty" json:"times_in_lair,omitempty"`
+	RestTypes   []string `bson:"rest_types,omitempty" json:"rest_types,omitempty"`
+}
+
+type Spellcasting struct {
+	Ability            *Reference          `bson:"ability,omitempty" json:"ability,omitempty"`
+	DC                 int32               `bson:"dc,omitempty" json:"dc,omitempty"`
+	Modifier           int32               `bson:"modifier,omitempty" json:"modifier,omitempty"`
+	Level              int32               `bson:"level,omitempty" json:"level,omitempty"`
+	School             string              `bson:"school,omitempty" json:"school,omitempty"`
+	Slots              map[string]int32    `bson:"slots,omitempty" json:"slots,omitempty"`
+	ComponentsRequired []string            `bson:"components_required,omitempty" json:"components_required,omitempty"`
+	Spells             []SpellcastingSpell `bson:"spells,omitempty" json:"spells,omitempty"`
+}
+
+type SpellcastingSpell struct {
+	Slug  string `bson:"slug,omitempty" json:"slug,omitempty"`
+	Name  string `bson:"name" json:"name"`
+	Level int32  `bson:"level" json:"level"`
+	Notes string `bson:"notes,omitempty" json:"notes,omitempty"`
+	Usage *Usage `bson:"usage,omitempty" json:"usage,omitempty"`
 }

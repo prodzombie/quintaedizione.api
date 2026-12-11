@@ -46,7 +46,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 		"actions": bson.A{bson.M{
 			"name": "Multiattack", "description": "The monster attacks.",
 			"actions":        bson.A{bson.M{"action_name": "Claw", "count": "2", "type": "melee"}},
-			"action_options": bson.M{"choose": 1, "type": "actions", "from": bson.A{bson.M{"action_name": "Bite", "count": "1", "type": "melee"}}},
+			"action_options": bson.M{"choose": 1, "type": "action", "from": bson.M{"option_set_type": "options_array", "options": bson.A{bson.M{"option_type": "action", "action_name": "Bite", "count": "1", "type": "melee"}}}},
 		}},
 	})
 	if err != nil {
@@ -62,7 +62,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 	if got.DamageResistances == nil || len(got.DamageResistances) != 2 || got.DamageImmunities == nil || len(got.DamageImmunities) != 0 {
 		t.Fatalf("defense lists = %+v / %+v, want values and present empty list", got.DamageResistances, got.DamageImmunities)
 	}
-	if len(got.Actions) != 1 || got.Actions[0].Actions[0].ActionName != "Claw" || got.Actions[0].ActionOptions == nil || got.Actions[0].ActionOptions.From[0].ActionName != "Bite" {
+	if len(got.Actions) != 1 || got.Actions[0].Actions[0].ActionName != "Claw" || got.Actions[0].ActionOptions == nil || got.Actions[0].ActionOptions.From.Options[0].ActionName != "Bite" {
 		t.Fatalf("actions = %+v, want typed actions and options", got.Actions)
 	}
 }
@@ -114,5 +114,42 @@ func TestMonsterUsesTypedImportedModel(t *testing.T) {
 	}
 	if len(got.ArmorClass) != 1 || got.ArmorClass[0].Armor[0].Slug != "hide-armor" || len(got.ConditionImmunities) != 1 || got.ConditionImmunities[0].Note != "while raging" {
 		t.Fatalf("normalized references = %+v / %+v, want typed reference arrays", got.ArmorClass, got.ConditionImmunities)
+	}
+}
+
+func TestDecodeTypedActionMechanicsAndOptionSets(t *testing.T) {
+	data, err := bson.Marshal(bson.M{"actions": bson.A{bson.M{
+		"name": "Multiattack", "description": "The monster attacks.", "multiattack_type": "actions",
+		"actions": bson.A{bson.M{"action_name": "Tentacle", "count": "2", "type": "melee"}},
+		"action_options": bson.M{"choose": int32(1), "type": "action", "from": bson.M{
+			"option_set_type": "options_array", "options": bson.A{
+				bson.M{"option_type": "action", "action_name": "Consume Memories", "count": "1", "type": "special"},
+				bson.M{"option_type": "multiple", "items": bson.A{
+					bson.M{"option_type": "action", "action_name": "Claws", "count": "1", "type": "melee"},
+					bson.M{"option_type": "action", "action_name": "Tail", "count": "1", "type": "melee"},
+				}},
+			},
+		}},
+		"damage":       bson.A{bson.M{"damage_type": bson.M{"slug": "bludgeoning", "name": "Bludgeoning"}, "damage_dice": "2d6+5"}},
+		"dc":           bson.M{"dc_type": bson.M{"slug": "str", "name": "STR"}, "dc_value": int32(14), "success_type": "none"},
+		"attack_bonus": int32(9),
+		"spellcasting": bson.M{"ability": bson.M{"slug": "int", "name": "INT"}, "dc": int32(14), "modifier": int32(6), "level": int32(10), "school": "wizard", "slots": bson.M{"1": int32(4)}, "components_required": bson.A{"V"}, "spells": bson.A{bson.M{"slug": "mage-hand", "name": "Mage Hand", "level": int32(0), "notes": "at will", "usage": bson.M{"type": "at will"}}}},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got Monster
+	if err := bson.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	action := got.Actions[0]
+	if action.Actions[0].ActionName != "Tentacle" || action.ActionOptions.From.OptionSetType != "options_array" || action.ActionOptions.From.Options[1].Items[0].ActionName != "Claws" {
+		t.Fatalf("multiattack options = %+v, want typed option set", action)
+	}
+	if action.Damage[0].DamageType.Slug != "bludgeoning" || action.DC.DCType.Slug != "str" || action.DC.DCValue != 14 || action.AttackBonus == nil || *action.AttackBonus != 9 {
+		t.Fatalf("attack mechanics = %+v, want typed damage, DC and bonus", action)
+	}
+	if action.Spellcasting.School != "wizard" || action.Spellcasting.Spells[0].Slug != "mage-hand" || action.Spellcasting.Spells[0].Level != 0 || action.Spellcasting.Spells[0].Usage.Type != "at will" {
+		t.Fatalf("spellcasting = %+v, want typed edition-specific school and spell usage", action.Spellcasting)
 	}
 }
