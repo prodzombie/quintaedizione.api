@@ -44,3 +44,17 @@ func TestGetMonster(t *testing.T) {
 		t.Fatalf("GetMonster = %v, want Aboleth with size %q", detail, "Large")
 	}
 }
+
+func TestGetMonsterClassificationAndXP(t *testing.T) {
+	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
+		return &monsters.Monster{"slug": "owlbear", "name": "Owlbear", "type": "monstrosity", "challenge_rating": 3.0, "xp": int32(700)}, nil
+	}), nil)
+	response, err := handler.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "owlbear"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := response.GetMonster()
+	if got.GetType() != "monstrosity" || got.GetChallengeRating() != 3 || got.GetXp() != 700 {
+		t.Fatalf("monster classification/reward = %v, want monstrosity CR 3 XP 700", got)
+	}
+}

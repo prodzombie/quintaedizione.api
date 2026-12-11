@@ -41,5 +41,35 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	slug, _ := (*record)["slug"].(string)
 	name, _ := (*record)["name"].(string)
 	size, _ := (*record)["size"].(string)
-	return &pb.GetMonsterResponse{Monster: &pb.Monster{Slug: slug, Name: name, Size: size, SwimSpeed: platformmongo.StringField((*record)["speed"], "swim")}}, nil
+	creatureType, _ := (*record)["type"].(string)
+	return &pb.GetMonsterResponse{Monster: &pb.Monster{
+		Slug: slug, Name: name, Size: size,
+		SwimSpeed: platformmongo.StringField((*record)["speed"], "swim"),
+		Type:      creatureType, ChallengeRating: numberField((*record)["challenge_rating"]), Xp: integerField((*record)["xp"]),
+	}}, nil
+}
+
+func numberField(value any) float64 {
+	switch number := value.(type) {
+	case float64:
+		return number
+	case float32:
+		return float64(number)
+	case int:
+		return float64(number)
+	case int32:
+		return float64(number)
+	case int64:
+		return float64(number)
+	case uint32:
+		return float64(number)
+	case uint64:
+		return float64(number)
+	default:
+		return 0
+	}
+}
+
+func integerField(value any) int64 {
+	return int64(numberField(value))
 }

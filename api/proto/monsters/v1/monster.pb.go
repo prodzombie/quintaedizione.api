@@ -22,13 +22,16 @@ const (
 )
 
 type Monster struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Size          string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
-	SwimSpeed     string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Slug            string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Size            string                 `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
+	SwimSpeed       string                 `protobuf:"bytes,4,opt,name=swim_speed,json=swimSpeed,proto3" json:"swim_speed,omitempty"`
+	Type            string                 `protobuf:"bytes,5,opt,name=type,proto3" json:"type,omitempty"`
+	ChallengeRating float64                `protobuf:"fixed64,6,opt,name=challenge_rating,json=challengeRating,proto3" json:"challenge_rating,omitempty"`
+	Xp              int64                  `protobuf:"varint,7,opt,name=xp,proto3" json:"xp,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Monster) Reset() {
@@ -89,17 +92,41 @@ func (x *Monster) GetSwimSpeed() string {
 	return ""
 }
 
+func (x *Monster) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Monster) GetChallengeRating() float64 {
+	if x != nil {
+		return x.ChallengeRating
+	}
+	return 0
+}
+
+func (x *Monster) GetXp() int64 {
+	if x != nil {
+		return x.Xp
+	}
+	return 0
+}
+
 var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"d\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xb3\x01\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
 	"\x04size\x18\x03 \x01(\tR\x04size\x12\x1d\n" +
 	"\n" +
-	"swim_speed\x18\x04 \x01(\tR\tswimSpeedBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
+	"swim_speed\x18\x04 \x01(\tR\tswimSpeed\x12\x12\n" +
+	"\x04type\x18\x05 \x01(\tR\x04type\x12)\n" +
+	"\x10challenge_rating\x18\x06 \x01(\x01R\x0fchallengeRating\x12\x0e\n" +
+	"\x02xp\x18\a \x01(\x03R\x02xpBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
 var (
 	file_monsters_v1_monster_proto_rawDescOnce sync.Once
