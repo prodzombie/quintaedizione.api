@@ -87,6 +87,10 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "ability-scores", slug: "fire-sense", name: "Fire Sense", path: "/v1/ability-scores/fire-sense",
 		data: bson.M{"slug": "fire-sense", "name": "Fire Sense", "description": "A keen sense for fuoco."},
+	}, {
+		collection: "skills", slug: "fire-lore-skill", name: "Fire Lore", path: "/v1/skills/fire-lore-skill",
+		data:     bson.M{"slug": "fire-lore-skill", "name": "Fire Lore", "description": "Knowledge of fuoco and its creatures."},
+		language: "en",
 	}}
 	for _, fixture := range fixtures {
 		edition, language := fixture.edition, fixture.language
