@@ -20,7 +20,7 @@ func TestE2E_GRPCGetCondition(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetCondition()
-	if got.GetSlug() != "blinded" || got.GetName() != "Blinded" || got.GetDescription() != "Can't see." {
+	if got.GetSlug() != "blinded" || got.GetName() != "Blinded" || len(got.GetDescription()) != 1 || got.GetDescription()[0] != "Can't see." {
 		t.Fatalf("GetCondition returned %v", got)
 	}
 }

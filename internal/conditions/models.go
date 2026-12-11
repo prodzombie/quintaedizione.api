@@ -1,10 +1,7 @@
 package conditions
 
 type Condition struct {
-	Slug string
-	Name string
-
-	// 5e uses ordered paragraphs, while 5.5e uses a single text field.
-	Paragraphs []string
-	Text       *string
+	Slug        string   `json:"slug"`
+	Name        string   `json:"name"`
+	Description []string `json:"description"`
 }
