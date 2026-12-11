@@ -10,6 +10,7 @@ import (
 type Entry struct {
 	Type        string
 	ID          string
+	ClassSlug   string
 	Name        string
 	Description string
 	Language    string

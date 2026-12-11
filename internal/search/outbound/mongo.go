@@ -52,10 +52,11 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 			if slug == "" || name == "" {
 				continue
 			}
+			classSlug, _ := documentField(documentField(data, "class"), "slug").(string)
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
-				Type: collectionName, ID: slug, Name: name,
+				Type: collectionName, ID: slug, ClassSlug: classSlug, Name: name,
 				Description: strings.Join(description, "\n"), Language: language, Edition: edition,
 			})
 		}

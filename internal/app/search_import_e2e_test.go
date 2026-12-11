@@ -27,6 +27,7 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		slug       string
 		name       string
 		path       string
+		parentSlug string
 		data       bson.M
 	}
 	fixtures := []fixture{{
@@ -70,7 +71,11 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		data: bson.M{"slug": "fire-rules", "name": "Fire Rules", "desc": "Regole per le zone invase dal fuoco."},
 	}, {
 		collection: "classes", slug: "fire-mage", name: "Fire Mage", path: "/v1/classes/fire-mage",
-		data: bson.M{"slug": "fire-mage", "name": "Fire Mage", "hit_die": 8, "desc": "Studia le arti del fuoco."},
+		data: bson.M{"slug": "fire-mage", "name": "Fire Mage", "hit_die": 8, "desc": bson.A{"Studia le arti del fuoco."}},
+	}, {
+		collection: "subclasses", slug: "path-of-fire", name: "Path of Fire", parentSlug: "fire-mage",
+		path: "/v1/classes/fire-mage/subclasses/path-of-fire",
+		data: bson.M{"slug": "path-of-fire", "name": "Path of Fire", "subclass_flavor": "Primal Path", "class": bson.M{"slug": "fire-mage", "name": "Fire Mage"}, "desc": bson.A{"Incendia i nemici con fuoco."}},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
@@ -91,7 +96,7 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	for _, fixture := range fixtures {
 		found := false
 		for _, result := range results {
-			if result.Type == fixture.collection && result.ID == fixture.slug && result.Name == fixture.name {
+			if result.Type == fixture.collection && result.ID == fixture.slug && result.Name == fixture.name && result.ClassSlug == fixture.parentSlug {
 				found = true
 				break
 			}
