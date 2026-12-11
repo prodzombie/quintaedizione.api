@@ -1,6 +1,7 @@
 package search
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -85,5 +86,21 @@ func TestDescriptionExcerptKeepsOffsetsAfterWidthChangingCaseFold(t *testing.T) 
 	got := search.Find("uoc")
 	if len(got) != 1 || len(got[0].Excerpt) != 3 || !got[0].Excerpt[1].Match || got[0].Excerpt[1].Text != "uoc" {
 		t.Fatalf("highlighted excerpt = %#v, want the source substring uoc", got)
+	}
+}
+
+func TestFindCapsResultsAtTwenty(t *testing.T) {
+	entries := make([]Entry, 25)
+	for i := range entries {
+		entries[i] = Entry{Type: "spell", ID: fmt.Sprintf("spell-%02d", i), Name: fmt.Sprintf("Spell %02d", i), Language: "en"}
+	}
+	search := New(entries, "en")
+
+	got := search.Find("ell")
+	if len(got) != 20 {
+		t.Fatalf("Find(ell) returned %d results, want 20", len(got))
+	}
+	if got[0].ID != "spell-00" || got[19].ID != "spell-19" {
+		t.Fatalf("first page identities = %q and %q, want spell-00 through spell-19", got[0].ID, got[19].ID)
 	}
 }

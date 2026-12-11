@@ -26,38 +26,28 @@ type Result struct {
 
 // Query searches the supplied catalog entries.
 type Query struct {
-	entries  []Entry
-	language string
+	entries []indexedEntry
+}
+
+type indexedEntry struct {
+	entry      Entry
+	foldedName string
+	foldedDesc string
 }
 
 func New(entries []Entry, language string) *Query {
-	return &Query{entries: entries, language: language}
-}
-
-// Find returns entries whose names contain the fragment, ignoring case.
-func (q *Query) Find(fragment string) []Result {
-	var matches []Result
-	fragment = strings.ToLower(fragment)
-	for _, entry := range q.entries {
-		if entry.Language != q.language {
-			continue
-		}
-		nameMatch := strings.Contains(strings.ToLower(entry.Name), fragment)
-		if nameMatch || strings.Contains(strings.ToLower(entry.Description), fragment) {
-			result := Result{Entry: entry}
-			if !nameMatch {
-				result.Excerpt = descriptionExcerpt(entry.Description, fragment)
-			}
-			matches = append(matches, result)
+	projection := make([]indexedEntry, 0, len(entries))
+	for _, entry := range entries {
+		if entry.Language == language {
+			projection = append(projection, indexedEntry{
+				entry:      entry,
+				foldedName: strings.ToLower(entry.Name),
+				foldedDesc: strings.ToLower(entry.Description),
+			})
 		}
 	}
-	sort.Slice(matches, func(i, j int) bool {
-		a, b := matches[i].Entry, matches[j].Entry
-		aNameMatch := strings.Contains(strings.ToLower(a.Name), fragment)
-		bNameMatch := strings.Contains(strings.ToLower(b.Name), fragment)
-		if aNameMatch != bNameMatch {
-			return aNameMatch
-		}
+	sort.Slice(projection, func(i, j int) bool {
+		a, b := projection[i].entry, projection[j].entry
 		if a.Name != b.Name {
 			return a.Name < b.Name
 		}
@@ -66,6 +56,31 @@ func (q *Query) Find(fragment string) []Result {
 		}
 		return a.ID < b.ID
 	})
+	return &Query{entries: projection}
+}
+
+// Find returns entries whose names contain the fragment, ignoring case.
+func (q *Query) Find(fragment string) []Result {
+	const pageSize = 20
+	fragment = strings.ToLower(fragment)
+	matches := make([]Result, 0, pageSize)
+	for _, indexed := range q.entries {
+		if strings.Contains(indexed.foldedName, fragment) {
+			matches = append(matches, Result{Entry: indexed.entry})
+			if len(matches) == pageSize {
+				return matches
+			}
+		}
+	}
+	for _, indexed := range q.entries {
+		if strings.Contains(indexed.foldedName, fragment) || !strings.Contains(indexed.foldedDesc, fragment) {
+			continue
+		}
+		matches = append(matches, Result{Entry: indexed.entry, Excerpt: descriptionExcerpt(indexed.entry.Description, fragment)})
+		if len(matches) == pageSize {
+			break
+		}
+	}
 	return matches
 }
 
