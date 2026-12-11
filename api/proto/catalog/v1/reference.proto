@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1;catalogv1";
+
+message Reference {
+  string slug = 1;
+  string name = 2;
+  optional string note = 3;
+}

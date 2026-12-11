@@ -19,7 +19,7 @@ func TestSpellSchoolSlug(t *testing.T) {
 	for _, nested := range []any{bson.D{{Key: "slug", Value: "evocation"}}, bson.M{"slug": "evocation"}, map[string]any{"slug": "evocation"}} {
 		h := NewGRPCHandler(detailFunc(func(context.Context, string) (*spells.Spell, error) { return &spells.Spell{"school": nested}, nil }), nil)
 		response, err := h.GetSpell(t.Context(), &pb.GetSpellRequest{Slug: "acid-arrow"})
-		if err != nil || response.GetSpell().GetSchoolSlug() != "evocation" {
+		if err != nil || response.GetSpell().GetSchool().GetSlug() != "evocation" {
 			t.Fatalf("GetSpell(%T) = %v, %v; want school_slug %q", nested, response, err, "evocation")
 		}
 	}
@@ -38,7 +38,7 @@ func TestGetSpell(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := resp.GetSpell()
-	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetRange() != "90 feet" {
+	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetTargeting().GetRange() != "90 feet" {
 		t.Fatalf("GetSpell = %v, want Acid Arrow with range %q", detail, "90 feet")
 	}
 }

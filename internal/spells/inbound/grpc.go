@@ -2,12 +2,13 @@ package inbound
 
 import (
 	"context"
+	"encoding/json"
 	"net/url"
 	"strconv"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 type GRPCHandler struct {
@@ -44,8 +45,13 @@ func (h *GRPCHandler) GetSpell(ctx context.Context, req *pb.GetSpellRequest) (*p
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "spell", req.GetSlug())
 	}
-	slug, _ := (*record)["slug"].(string)
-	name, _ := (*record)["name"].(string)
-	castingRange, _ := (*record)["range"].(string)
-	return &pb.GetSpellResponse{Spell: &pb.Spell{Slug: slug, Name: name, Range: castingRange, SchoolSlug: platformmongo.StringField((*record)["school"], "slug")}}, nil
+	data, err := json.Marshal(record.Detail())
+	if err != nil {
+		return nil, platformgrpc.ReadError(err, "spell", req.GetSlug())
+	}
+	spell := &pb.Spell{}
+	if err := protojson.Unmarshal(data, spell); err != nil {
+		return nil, platformgrpc.ReadError(err, "spell", req.GetSlug())
+	}
+	return &pb.GetSpellResponse{Spell: spell}, nil
 }

@@ -79,37 +79,7 @@
       "higher_level": [
         "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
       ],
-      "range": "90 feet",
-      "components": [
-        "V",
-        "S",
-        "M"
-      ],
-      "material": "Powdered rhubarb leaf and an adder's stomach.",
-      "ritual": false,
-      "duration": "Instantaneous",
-      "concentration": false,
-      "casting_time": "1 action",
       "level": 2,
-      "attack_type": "ranged",
-      "damage": [
-        {
-          "damage_type": {
-            "slug": "acid",
-            "name": "Acid"
-          },
-          "damage_at_slot_level": {
-            "2": "4d4",
-            "3": "5d4",
-            "4": "6d4",
-            "5": "7d4",
-            "6": "8d4",
-            "7": "9d4",
-            "8": "10d4",
-            "9": "11d4"
-          }
-        }
-      ],
       "school": {
         "slug": "evocation",
         "name": "Evocation"
@@ -129,7 +99,47 @@
           "slug": "land",
           "name": "Land"
         }
-      ]
+      ],
+      "casting": {
+        "time": "1 action",
+        "ritual": false,
+        "components": {
+          "codes": [
+            "V",
+            "S",
+            "M"
+          ],
+          "material": "Powdered rhubarb leaf and an adder's stomach."
+        }
+      },
+      "targeting": {
+        "range": "90 feet"
+      },
+      "duration": {
+        "text": "Instantaneous",
+        "concentration": false
+      },
+      "effects": {
+        "attack_type": "ranged",
+        "damage": [
+          {
+            "damage_type": {
+              "slug": "acid",
+              "name": "Acid"
+            },
+            "damage_at_slot_level": {
+              "2": "4d4",
+              "3": "5d4",
+              "4": "6d4",
+              "5": "7d4",
+              "6": "8d4",
+              "7": "9d4",
+              "8": "10d4",
+              "9": "11d4"
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -315,36 +325,52 @@
           "name": "Wizard"
         }
       ],
-      "casting_time": "Action",
-      "ritual": false,
-      "range": "90 feet",
-      "components": [
-        "V",
-        "S",
-        "M"
+      "description": [
+        "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage only."
       ],
-      "material": "powdered rhubarb leaf",
-      "duration": "Instantaneous",
-      "concentration": false,
-      "attack_type": "ranged",
-      "damage": {
-        "damage_type": {
-          "slug": "acid",
-          "name": "Acid"
-        },
-        "damage_at_slot_level": {
-          "2": "4d4",
-          "3": "5d4",
-          "4": "6d4",
-          "5": "7d4",
-          "6": "8d4",
-          "7": "9d4",
-          "8": "10d4",
-          "9": "11d4"
+      "higher_level": [
+        "The damage (both initial and later) increases by 1d4 for each spell slot level above 2."
+      ],
+      "casting": {
+        "time": "Action",
+        "ritual": false,
+        "components": {
+          "codes": [
+            "V",
+            "S",
+            "M"
+          ],
+          "material": "powdered rhubarb leaf"
         }
       },
-      "description": "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage only.",
-      "higher_level": "The damage (both initial and later) increases by 1d4 for each spell slot level above 2."
+      "targeting": {
+        "range": "90 feet"
+      },
+      "duration": {
+        "text": "Instantaneous",
+        "concentration": false
+      },
+      "effects": {
+        "attack_type": "ranged",
+        "damage": [
+          {
+            "damage_type": {
+              "slug": "acid",
+              "name": "Acid"
+            },
+            "damage_at_slot_level": {
+              "2": "4d4",
+              "3": "5d4",
+              "4": "6d4",
+              "5": "7d4",
+              "6": "8d4",
+              "7": "9d4",
+              "8": "10d4",
+              "9": "11d4"
+            }
+          }
+        ]
+      }
     }
   }
 ]

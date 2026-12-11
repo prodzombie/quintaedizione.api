@@ -1033,26 +1033,63 @@ components:
       type: object
       required: [slug, name]
       properties:
-        area_of_effect: {type: object}
-        attack_type: {type: string}
-        casting_time: {type: string}
-        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        components: {type: array, items: {type: string}}
-        concentration: {type: boolean}
-        damage: {type: [array, object], items: {type: object}}
-        dc: {type: object}
-        description: {type: [array, string], items: {type: string}}
-        duration: {type: string}
-        heal_at_slot_level: {type: object}
-        higher_level: {type: [array, string], items: {type: string}}
-        level: {type: integer}
-        material: {type: string}
-        name: {type: string}
-        range: {type: string}
-        ritual: {type: boolean}
-        school: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
+        level: {type: integer, format: int32}
+        school: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        higher_level: {type: array, items: {type: string}}
+        classes: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
         subclasses: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        casting: {$ref: "#/components/schemas/SpellCasting"}
+        targeting: {$ref: "#/components/schemas/SpellTargeting"}
+        duration: {$ref: "#/components/schemas/SpellDuration"}
+        effects: {$ref: "#/components/schemas/SpellEffects"}
+    SpellCasting:
+      type: object
+      properties:
+        time: {type: string}
+        ritual: {type: boolean}
+        components: {$ref: "#/components/schemas/SpellComponents"}
+    SpellComponents:
+      type: object
+      properties:
+        codes: {type: array, items: {type: string}}
+        material: {type: string}
+    SpellTargeting:
+      type: object
+      properties:
+        range: {type: string}
+        area_of_effect: {$ref: "#/components/schemas/SpellArea"}
+    SpellArea:
+      type: object
+      properties:
+        type: {type: string}
+        size: {type: integer, format: int32}
+    SpellDuration:
+      type: object
+      properties:
+        text: {type: string}
+        concentration: {type: boolean}
+    SpellEffects:
+      type: object
+      properties:
+        attack_type: {type: string}
+        saving_throw: {$ref: "#/components/schemas/SpellSave"}
+        damage: {type: array, items: {$ref: "#/components/schemas/SpellDamage"}}
+        heal_at_slot_level: {type: object, additionalProperties: {type: string}}
+    SpellSave:
+      type: object
+      properties:
+        dc_type: {$ref: "#/components/schemas/SRDReference"}
+        dc_success: {type: string}
+        description: {type: string}
+    SpellDamage:
+      type: object
+      properties:
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        damage_at_slot_level: {type: object, additionalProperties: {type: string}}
+        damage_at_character_level: {type: object, additionalProperties: {type: string}}
     PoisonDetail:
       type: object
       required: [slug, name]
