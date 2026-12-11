@@ -19,14 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	EquipmentService_GetEquipment_FullMethodName  = "/equipment.v1.EquipmentService/GetEquipment"
-	EquipmentService_ListEquipment_FullMethodName = "/equipment.v1.EquipmentService/ListEquipment"
+	EquipmentService_GetEquipmentCategory_FullMethodName = "/equipment.v1.EquipmentService/GetEquipmentCategory"
+	EquipmentService_GetEquipment_FullMethodName         = "/equipment.v1.EquipmentService/GetEquipment"
+	EquipmentService_ListEquipment_FullMethodName        = "/equipment.v1.EquipmentService/ListEquipment"
 )
 
 // EquipmentServiceClient is the client API for EquipmentService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type EquipmentServiceClient interface {
+	GetEquipmentCategory(ctx context.Context, in *GetEquipmentCategoryRequest, opts ...grpc.CallOption) (*GetEquipmentCategoryResponse, error)
 	GetEquipment(ctx context.Context, in *GetEquipmentRequest, opts ...grpc.CallOption) (*GetEquipmentResponse, error)
 	ListEquipment(ctx context.Context, in *ListEquipmentRequest, opts ...grpc.CallOption) (*ListEquipmentResponse, error)
 }
@@ -37,6 +39,16 @@ type equipmentServiceClient struct {
 
 func NewEquipmentServiceClient(cc grpc.ClientConnInterface) EquipmentServiceClient {
 	return &equipmentServiceClient{cc}
+}
+
+func (c *equipmentServiceClient) GetEquipmentCategory(ctx context.Context, in *GetEquipmentCategoryRequest, opts ...grpc.CallOption) (*GetEquipmentCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetEquipmentCategoryResponse)
+	err := c.cc.Invoke(ctx, EquipmentService_GetEquipmentCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *equipmentServiceClient) GetEquipment(ctx context.Context, in *GetEquipmentRequest, opts ...grpc.CallOption) (*GetEquipmentResponse, error) {
@@ -63,6 +75,7 @@ func (c *equipmentServiceClient) ListEquipment(ctx context.Context, in *ListEqui
 // All implementations must embed UnimplementedEquipmentServiceServer
 // for forward compatibility.
 type EquipmentServiceServer interface {
+	GetEquipmentCategory(context.Context, *GetEquipmentCategoryRequest) (*GetEquipmentCategoryResponse, error)
 	GetEquipment(context.Context, *GetEquipmentRequest) (*GetEquipmentResponse, error)
 	ListEquipment(context.Context, *ListEquipmentRequest) (*ListEquipmentResponse, error)
 	mustEmbedUnimplementedEquipmentServiceServer()
@@ -75,6 +88,9 @@ type EquipmentServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedEquipmentServiceServer struct{}
 
+func (UnimplementedEquipmentServiceServer) GetEquipmentCategory(context.Context, *GetEquipmentCategoryRequest) (*GetEquipmentCategoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetEquipmentCategory not implemented")
+}
 func (UnimplementedEquipmentServiceServer) GetEquipment(context.Context, *GetEquipmentRequest) (*GetEquipmentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetEquipment not implemented")
 }
@@ -100,6 +116,24 @@ func RegisterEquipmentServiceServer(s grpc.ServiceRegistrar, srv EquipmentServic
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&EquipmentService_ServiceDesc, srv)
+}
+
+func _EquipmentService_GetEquipmentCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetEquipmentCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EquipmentServiceServer).GetEquipmentCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EquipmentService_GetEquipmentCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EquipmentServiceServer).GetEquipmentCategory(ctx, req.(*GetEquipmentCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _EquipmentService_GetEquipment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -145,6 +179,10 @@ var EquipmentService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "equipment.v1.EquipmentService",
 	HandlerType: (*EquipmentServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetEquipmentCategory",
+			Handler:    _EquipmentService_GetEquipmentCategory_Handler,
+		},
 		{
 			MethodName: "GetEquipment",
 			Handler:    _EquipmentService_GetEquipment_Handler,

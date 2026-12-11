@@ -2,7 +2,10 @@
 
 package e2e_test
 
-import "fmt"
+import (
+	"fmt"
+	"path"
+)
 
 var sourcePaths = map[string]map[string]string{
 	"Monsters": {
@@ -134,6 +137,9 @@ func checkSourceDetail(resource string, source, public map[string]any) error {
 			path = "description"
 		}
 		target := detailAt(public, path)
+		if resource == "Equipment-Categories" && key == "equipment" {
+			value = categoryTargets(value.([]any))
+		}
 		if resource == "Magic-Items" && key == "limited-to" && target == nil {
 			target = public["limited_to"]
 		}
@@ -157,6 +163,18 @@ func checkSourceDetail(resource string, source, public map[string]any) error {
 		}
 	}
 	return nil
+}
+
+func categoryTargets(source []any) []any {
+	targets := make([]any, 0, len(source))
+	for _, entry := range source {
+		ref := entry.(map[string]any)
+		targets = append(targets, map[string]any{
+			"kind":      path.Base(path.Dir(ref["url"].(string))),
+			"reference": ref,
+		})
+	}
+	return targets
 }
 
 func classSourceFact(events []any, kind, key string) any {

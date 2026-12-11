@@ -11,13 +11,8 @@ message Proficiency {
   string name = 2;
   reserved 3;
   string type = 6;
-  Subject subject = 4;
+  catalog.v1.TypedReference subject = 4;
   Grantors granted_by = 5;
-}
-
-message Subject {
-  string kind = 1;
-  catalog.v1.Reference reference = 2;
 }
 
 message Grantors {

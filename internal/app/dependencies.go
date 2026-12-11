@@ -51,6 +51,7 @@ type Dependencies struct {
 	ConditionsService    *conditions.Service
 	DamageTypesService   *damagetypes.Service
 	EquipmentService     *equipment.Service
+	EquipmentCategories  equipment.CategoryReader
 	FeatsService         *feats.Service
 	LanguagesService     *languages.Service
 	MagicItemsService    *magicitems.Service
@@ -68,6 +69,7 @@ type Dependencies struct {
 
 func newDependencies(client *mongo.Client, cfg *config.Config, logger *slog.Logger) *Dependencies {
 	db := client.Database(cfg.Database.Name)
+	equipmentRepo := equipmentout.NewMongoRepository(db, cfg.Database.Edition)
 	return &Dependencies{
 		ClassesService:       classes.NewService(classesout.NewMongoRepository(db, cfg.Database.Edition), logger),
 		SearchService:        search.NewService(cfg.Database.Edition, searchout.NewMongoRepository(db)),
@@ -77,7 +79,8 @@ func newDependencies(client *mongo.Client, cfg *config.Config, logger *slog.Logg
 		BackgroundsService:   backgrounds.NewService(backgroundsout.NewMongoRepository(db, cfg.Database.Edition)),
 		ConditionsService:    conditions.NewService(conditionsout.NewMongoRepository(db, cfg.Database.Edition)),
 		DamageTypesService:   damagetypes.NewService(damagetypesout.NewMongoRepository(db, cfg.Database.Edition)),
-		EquipmentService:     equipment.NewService(equipmentout.NewMongoRepository(db, cfg.Database.Edition), logger),
+		EquipmentService:     equipment.NewService(equipmentRepo, logger),
+		EquipmentCategories:  equipmentRepo,
 		FeatsService:         feats.NewService(featsout.NewMongoRepository(db, cfg.Database.Edition)),
 		LanguagesService:     languages.NewService(languagesout.NewMongoRepository(db, cfg.Database.Edition)),
 		MagicItemsService:    magicitems.NewService(magicitemsout.NewMongoRepository(db, cfg.Database.Edition), logger),

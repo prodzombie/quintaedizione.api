@@ -3,6 +3,7 @@
 package e2e_test
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -15,8 +16,10 @@ import (
 	"strings"
 	"testing"
 
+	equipmentv1 "github.com/prodzombie/quintaedizione.api/api/proto/equipment/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/app"
 	"github.com/prodzombie/quintaedizione.api/internal/config"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
@@ -26,25 +29,26 @@ import (
 )
 
 var detailServices = map[string]string{
-	"Ability-Scores": "abilities.v1.AbilitiesService.GetAbilityScore",
-	"Alignments":     "alignments.v1.AlignmentsService.GetAlignment",
-	"Backgrounds":    "backgrounds.v1.BackgroundsService.GetBackground",
-	"Classes":        "classes.v1.ClassesService.GetClass",
-	"Conditions":     "conditions.v1.ConditionsService.GetCondition",
-	"Damage-Types":   "damagetypes.v1.DamageTypesService.GetDamageType",
-	"Equipment":      "equipment.v1.EquipmentService.GetEquipment",
-	"Feats":          "feats.v1.FeatsService.GetFeat",
-	"Languages":      "languages.v1.LanguagesService.GetLanguage",
-	"Magic-Items":    "magicitems.v1.MagicItemsService.GetMagicItem",
-	"Monsters":       "monsters.v1.MonstersService.GetMonster",
-	"Poisons":        "poisons.v1.PoisonsService.GetPoison",
-	"Proficiencies":  "proficiencies.v1.ProficienciesService.GetProficiency",
-	"Races":          "ancestry.v1.AncestryService.GetRace",
-	"Rules":          "rules.v1.RulesService.GetRule",
-	"Skills":         "abilities.v1.AbilitiesService.GetSkill",
-	"Species":        "ancestry.v1.AncestryService.GetSpecies",
-	"Spells":         "spells.v1.SpellsService.GetSpell",
-	"Subclasses":     "classes.v1.ClassesService.GetSubclass",
+	"Equipment-Categories": "equipment.v1.EquipmentService.GetEquipmentCategory",
+	"Ability-Scores":       "abilities.v1.AbilitiesService.GetAbilityScore",
+	"Alignments":           "alignments.v1.AlignmentsService.GetAlignment",
+	"Backgrounds":          "backgrounds.v1.BackgroundsService.GetBackground",
+	"Classes":              "classes.v1.ClassesService.GetClass",
+	"Conditions":           "conditions.v1.ConditionsService.GetCondition",
+	"Damage-Types":         "damagetypes.v1.DamageTypesService.GetDamageType",
+	"Equipment":            "equipment.v1.EquipmentService.GetEquipment",
+	"Feats":                "feats.v1.FeatsService.GetFeat",
+	"Languages":            "languages.v1.LanguagesService.GetLanguage",
+	"Magic-Items":          "magicitems.v1.MagicItemsService.GetMagicItem",
+	"Monsters":             "monsters.v1.MonstersService.GetMonster",
+	"Poisons":              "poisons.v1.PoisonsService.GetPoison",
+	"Proficiencies":        "proficiencies.v1.ProficienciesService.GetProficiency",
+	"Races":                "ancestry.v1.AncestryService.GetRace",
+	"Rules":                "rules.v1.RulesService.GetRule",
+	"Skills":               "abilities.v1.AbilitiesService.GetSkill",
+	"Species":              "ancestry.v1.AncestryService.GetSpecies",
+	"Spells":               "spells.v1.SpellsService.GetSpell",
+	"Subclasses":           "classes.v1.ClassesService.GetSubclass",
 }
 
 func TestImportedDetailContracts(t *testing.T) {
@@ -123,11 +127,38 @@ func TestImportedDetailContracts(t *testing.T) {
 						if err := checkSourceDetail(resource, record, detail); err != nil {
 							t.Fatalf("%s: %v", slug, err)
 						}
+						if resource == "Proficiencies" {
+							subject := record["reference"].(map[string]any)
+							if strings.Contains(subject["url"].(string), "/equipment-categories/") {
+								checkCategoryLink(t, ctx, httpApp.Router(), conn, lang, detail, subject["index"].(string))
+							}
+						}
 					}
 					t.Logf("%d imported records", len(records))
 				})
 			}
 		}
+	}
+}
+
+func checkCategoryLink(t *testing.T, ctx context.Context, router http.Handler, conn grpc.ClientConnInterface, lang string, detail map[string]any, wantSlug string) {
+	t.Helper()
+	kind := detailAt(detail, "subject.kind")
+	slug := detailAt(detail, "subject.reference.slug")
+	if kind != "equipment-categories" || slug != wantSlug {
+		t.Fatalf("unexpected proficiency subject %v/%v, want equipment-categories/%s", kind, slug, wantSlug)
+	}
+	req := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/v1/%s/%s", kind, slug), nil)
+	req.Header.Set("Accept-Language", lang)
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+	var category equipmentv1.EquipmentCategory
+	if err := protojson.Unmarshal(w.Body.Bytes(), &category); err != nil || w.Code != http.StatusOK || category.GetSlug() != wantSlug {
+		t.Fatalf("open category %s: HTTP %d: %v", wantSlug, w.Code, err)
+	}
+	got, err := equipmentv1.NewEquipmentServiceClient(conn).GetEquipmentCategory(ctx, &equipmentv1.GetEquipmentCategoryRequest{Slug: wantSlug})
+	if err != nil || !proto.Equal(got.GetCategory(), &category) {
+		t.Fatalf("open category %s over gRPC: %v, response matches HTTP: %t", wantSlug, err, proto.Equal(got.GetCategory(), &category))
 	}
 }
 

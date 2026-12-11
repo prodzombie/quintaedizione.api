@@ -53,7 +53,9 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	classesv1.RegisterClassesServiceServer(server, classesin.NewGRPCHandler(a.deps.ClassesService, a.catalogList("classes", nil), a.catalogList("subclasses", subclassScope)))
 	conditionsv1.RegisterConditionsServiceServer(server, conditionsin.NewGRPCHandler(a.deps.ConditionsService, a.catalogList("conditions", nil)))
 	damagetypesv1.RegisterDamageTypesServiceServer(server, damagetypesin.NewGRPCHandler(a.deps.DamageTypesService, a.catalogList("damage-types", nil)))
-	equipmentv1.RegisterEquipmentServiceServer(server, equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment", nil)))
+	equipmentHandler := equipmentin.NewGRPCHandler(a.deps.EquipmentService, a.catalogList("equipment", nil))
+	equipmentHandler.Categories = a.deps.EquipmentCategories
+	equipmentv1.RegisterEquipmentServiceServer(server, equipmentHandler)
 	featsv1.RegisterFeatsServiceServer(server, featsin.NewGRPCHandler(a.deps.FeatsService, a.catalogList("feats", nil)))
 	languagesv1.RegisterLanguagesServiceServer(server, languagesin.NewGRPCHandler(a.deps.LanguagesService, a.catalogList("languages", nil)))
 	magicitemsv1.RegisterMagicItemsServiceServer(server, magicitemsin.NewGRPCHandler(a.deps.MagicItemsService, a.catalogList("magic-items", nil)))
