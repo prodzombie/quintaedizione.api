@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/google/uuid"
@@ -145,6 +146,10 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		if searchResponse.Code != http.StatusOK {
 			t.Errorf("search GET returned %d, want 200: %s", searchResponse.Code, searchResponse.Body.String())
 		} else {
+			vary := strings.Join(searchResponse.Header().Values("Vary"), ",")
+			if !strings.Contains(strings.ToLower(vary), "accept-language") {
+				t.Errorf("search Vary = %q, want Accept-Language", vary)
+			}
 			var body struct {
 				Items []struct {
 					Type      string `json:"resource_type"`
