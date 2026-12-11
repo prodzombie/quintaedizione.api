@@ -37,6 +37,8 @@ import (
 	proficienciesout "github.com/prodzombie/quintaedizione.api/internal/proficiencies/outbound"
 	"github.com/prodzombie/quintaedizione.api/internal/rules"
 	rulesout "github.com/prodzombie/quintaedizione.api/internal/rules/outbound"
+	"github.com/prodzombie/quintaedizione.api/internal/search"
+	searchout "github.com/prodzombie/quintaedizione.api/internal/search/outbound"
 	"github.com/prodzombie/quintaedizione.api/internal/spells"
 	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
 )
@@ -58,6 +60,7 @@ type Dependencies struct {
 	RulesService         *rules.Service
 	SpellsService        *spells.Service
 	ClassesService       *classes.Service
+	SearchService        *search.Service
 	Ping                 func(context.Context) error
 	Logger               *slog.Logger
 	Config               *config.Config
@@ -67,6 +70,7 @@ func newDependencies(client *mongo.Client, cfg *config.Config, logger *slog.Logg
 	db := client.Database(cfg.Database.Name)
 	return &Dependencies{
 		ClassesService:       classes.NewService(classesout.NewMongoRepository(db, cfg.Database.Edition), logger),
+		SearchService:        search.NewService(cfg.Database.Edition, searchout.NewMongoRepository(db)),
 		AbilitiesService:     abilities.NewService(abilitiesout.NewMongoRepository(db, cfg.Database.Edition)),
 		AlignmentsService:    alignments.NewService(alignmentsout.NewMongoRepository(db, cfg.Database.Edition)),
 		AncestryService:      ancestry.NewService(ancestryout.NewMongoRepository(db, cfg.Database.Edition), cfg.Database.Edition),
