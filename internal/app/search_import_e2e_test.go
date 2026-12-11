@@ -41,6 +41,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 	}, {
 		collection: "conditions", slug: "burning", name: "Burning", path: "/v1/conditions/burning",
 		data: bson.M{"slug": "burning", "name": "Burning", "desc": bson.A{"Il bersaglio è avvolto dal fuoco."}, "description": "Il bersaglio è avvolto dal fuoco."},
+	}, {
+		collection: "damage-types", slug: "fire", name: "Fire", path: "/v1/damage-types/fire",
+		data: bson.M{"slug": "fire", "name": "Fire", "desc": bson.A{"Il fuoco brucia la creatura."}, "description": "Il fuoco brucia la creatura."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
