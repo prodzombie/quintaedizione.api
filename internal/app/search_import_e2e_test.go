@@ -76,6 +76,9 @@ func TestImportedEntriesResolveThroughDetailRoutes(t *testing.T) {
 		collection: "subclasses", slug: "path-of-fire", name: "Path of Fire", parentSlug: "fire-mage",
 		path: "/v1/classes/fire-mage/subclasses/path-of-fire",
 		data: bson.M{"slug": "path-of-fire", "name": "Path of Fire", "subclass_flavor": "Primal Path", "class": bson.M{"slug": "fire-mage", "name": "Fire Mage"}, "desc": bson.A{"Incendia i nemici con fuoco."}},
+	}, {
+		collection: "species", slug: "emberkin", name: "Emberkin", path: "/v1/species/emberkin",
+		data: bson.M{"slug": "emberkin", "name": "Emberkin", "speed": 30, "desc": "Nato dalle ceneri del fuoco."},
 	}}
 	for _, fixture := range fixtures {
 		_, err := db.Collection(fixture.collection).InsertOne(t.Context(), bson.M{
