@@ -59,7 +59,7 @@ func TestE2E_GRPCGetMagicItem(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetMagicItem()
-	if detail.GetSlug() != "adamantine-armor" || detail.GetName() != "Adamantine Armor" || detail.GetRarityName() != "Uncommon" {
+	if detail.GetSlug() != "adamantine-armor" || detail.GetName() != "Adamantine Armor" || detail.GetRarity().GetName() != "Uncommon" {
 		t.Fatalf("GetMagicItem = %v, want Adamantine Armor with rarity_name %q", detail, "Uncommon")
 	}
 }

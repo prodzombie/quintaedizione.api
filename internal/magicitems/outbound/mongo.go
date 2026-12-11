@@ -44,11 +44,16 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*magicitems
 		Description:       record.Data.Description,
 		EquipmentCategory: record.Data.EquipmentCategory.toDomain(),
 		Rarity:            magicitems.Rarity{Name: record.Data.Rarity.Name},
-		Variant:           record.Data.Variant,
-		Variants:          variants,
+		Variants:          magicitems.Variants{IsVariant: record.Data.Variant, Entries: variants},
 		Image:             record.Data.Image,
-		Attunement:        record.Data.Attunement,
 		LimitedTo:         record.Data.LimitedTo,
+	}
+	if record.Data.Attunement != nil {
+		result.Attunement = &magicitems.Attunement{Required: *record.Data.Attunement}
+		if result.Attunement.Required {
+			result.Attunement.Restriction = result.LimitedTo
+			result.LimitedTo = nil
+		}
 	}
 	return &result, nil
 }

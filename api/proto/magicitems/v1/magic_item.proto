@@ -2,10 +2,33 @@ syntax = "proto3";
 
 package magicitems.v1;
 
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/magicitems/v1;magicitemsv1";
 
 message MagicItem {
   string slug = 1;
   string name = 2;
-  string rarity_name = 3;
+  reserved 3;
+  Rarity rarity = 10;
+  catalog.v1.Reference equipment_category = 4;
+  repeated string description = 5;
+  optional string image = 6;
+  Variants variants = 7;
+  Attunement attunement = 8;
+  optional string limited_to = 9;
+}
+
+message Rarity {
+  string name = 1;
+}
+
+message Variants {
+  bool is_variant = 1;
+  repeated catalog.v1.Reference entries = 2;
+}
+
+message Attunement {
+  bool required = 1;
+  optional string restriction = 2;
 }

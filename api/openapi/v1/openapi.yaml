@@ -1103,16 +1103,29 @@ components:
       type: object
       required: [slug, name]
       properties:
-        attunement: {type: boolean}
-        description: {type: array, items: {type: string}}
-        equipment_category: {$ref: "#/components/schemas/SRDReference"}
-        image: {type: string}
-        limited_to: {type: string}
-        name: {type: string}
-        rarity: {type: object}
         slug: {type: string}
-        variant: {type: boolean}
-        variants: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        rarity: {$ref: "#/components/schemas/MagicItemRarity"}
+        equipment_category: {$ref: "#/components/schemas/SRDReference"}
+        description: {type: array, items: {type: string}}
+        image: {type: string}
+        variants: {$ref: "#/components/schemas/MagicItemVariants"}
+        attunement: {$ref: "#/components/schemas/MagicItemAttunement"}
+        limited_to: {type: string}
+    MagicItemRarity:
+      type: object
+      properties:
+        name: {type: string}
+    MagicItemVariants:
+      type: object
+      properties:
+        is_variant: {type: boolean}
+        entries: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+    MagicItemAttunement:
+      type: object
+      properties:
+        required: {type: boolean}
+        restriction: {type: string}
     EquipmentDetail:
       type: object
       required: [slug, name]
