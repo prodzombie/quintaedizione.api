@@ -6,6 +6,8 @@ import (
 	"unicode/utf8"
 )
 
+const MinimumFragmentCodePoints = 3
+
 // Entry is one catalog record available to the shared search query.
 type Entry struct {
 	Type        string
@@ -69,6 +71,9 @@ func NewForEdition(entries []Entry, language, edition string) *Query {
 // Find returns entries whose names contain the fragment, ignoring case.
 func (q *Query) Find(fragment string) []Result {
 	const pageSize = 20
+	if utf8.RuneCountInString(fragment) < MinimumFragmentCodePoints {
+		return []Result{}
+	}
 	fragment = strings.ToLower(fragment)
 	matches := make([]Result, 0, pageSize)
 	for _, indexed := range q.entries {

@@ -105,6 +105,19 @@ func TestFindCapsResultsAtTwenty(t *testing.T) {
 	}
 }
 
+func TestFindRequiresThreeUnicodeCodePoints(t *testing.T) {
+	query := New([]Entry{{Type: "spells", ID: "pie", Name: "piè", Language: "it", Edition: "5.5e"}}, "it")
+
+	for _, fragment := range []string{"", "p", "iè"} {
+		if got := query.Find(fragment); len(got) != 0 {
+			t.Errorf("Find(%q) returned %#v, want no results", fragment, got)
+		}
+	}
+	if got := query.Find("piè"); len(got) != 1 || got[0].ID != "pie" {
+		t.Fatalf("Find(pie) = %#v, want the three-code-point match", got)
+	}
+}
+
 func TestSearchUsesConfiguredEdition(t *testing.T) {
 	search := NewForEdition([]Entry{{Type: "spell", ID: "old-spell", Name: "Old Spell", Description: "fuoco", Language: "it", Edition: "5e"}}, "it", "5.5e")
 
