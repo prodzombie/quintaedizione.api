@@ -1,6 +1,7 @@
 package monsters
 
 import (
+	"encoding/json"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -62,7 +63,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 	if got.DamageResistances == nil || len(got.DamageResistances) != 2 || got.DamageImmunities == nil || len(got.DamageImmunities) != 0 {
 		t.Fatalf("defense lists = %+v / %+v, want values and present empty list", got.DamageResistances, got.DamageImmunities)
 	}
-	if len(got.Actions) != 1 || got.Actions[0].Actions[0].ActionName != "Claw" || got.Actions[0].ActionOptions == nil || got.Actions[0].ActionOptions.From.Options[0].ActionName != "Bite" {
+	if got.Actions == nil || len(*got.Actions) != 1 || (*got.Actions)[0].Actions[0].ActionName != "Claw" || (*got.Actions)[0].ActionOptions == nil || (*got.Actions)[0].ActionOptions.From.Options[0].ActionName != "Bite" {
 		t.Fatalf("actions = %+v, want typed actions and options", got.Actions)
 	}
 }
@@ -142,7 +143,10 @@ func TestDecodeTypedActionMechanicsAndOptionSets(t *testing.T) {
 	if err := bson.Unmarshal(data, &got); err != nil {
 		t.Fatal(err)
 	}
-	action := got.Actions[0]
+	if got.Actions == nil || len(*got.Actions) == 0 {
+		t.Fatalf("actions = %+v, want one typed action", got.Actions)
+	}
+	action := (*got.Actions)[0]
 	if action.Actions[0].ActionName != "Tentacle" || action.ActionOptions.From.OptionSetType != "options_array" || action.ActionOptions.From.Options[1].Items[0].ActionName != "Claws" {
 		t.Fatalf("multiattack options = %+v, want typed option set", action)
 	}
@@ -151,5 +155,44 @@ func TestDecodeTypedActionMechanicsAndOptionSets(t *testing.T) {
 	}
 	if action.Spellcasting.School != "wizard" || action.Spellcasting.Spells[0].Slug != "mage-hand" || action.Spellcasting.Spells[0].Level != 0 || action.Spellcasting.Spells[0].Usage.Type != "at will" {
 		t.Fatalf("spellcasting = %+v, want typed edition-specific school and spell usage", action.Spellcasting)
+	}
+}
+
+func TestMonsterJSONPreservesOptionalListShape(t *testing.T) {
+	data, err := bson.Marshal(bson.M{"actions": bson.A{}, "special_abilities": bson.A{}, "reactions": bson.A{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var present Monster
+	if err := bson.Unmarshal(data, &present); err != nil {
+		t.Fatal(err)
+	}
+	presentJSON, err := json.Marshal(present)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var presentFields map[string]json.RawMessage
+	if err := json.Unmarshal(presentJSON, &presentFields); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"actions", "special_abilities", "reactions"} {
+		if string(presentFields[key]) != "[]" {
+			t.Errorf("present empty %s = %s, want []", key, presentFields[key])
+		}
+	}
+
+	var absent Monster
+	absentJSON, err := json.Marshal(absent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var absentFields map[string]json.RawMessage
+	if err := json.Unmarshal(absentJSON, &absentFields); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"actions", "special_abilities", "reactions"} {
+		if _, ok := absentFields[key]; ok {
+			t.Errorf("absent %s was serialized as %s", key, absentFields[key])
+		}
 	}
 }

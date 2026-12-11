@@ -30,13 +30,13 @@ type MonsterDetail struct {
 	ProficiencyBonus      int32         `bson:"proficiency_bonus" json:"proficiency_bonus"`
 	XP                    int64         `bson:"xp" json:"xp"`
 	XPInLair              *int64        `bson:"xp_in_lair,omitempty" json:"xp_in_lair,omitempty"`
-	SpecialAbilities      []Action      `bson:"special_abilities,omitempty" json:"special_abilities,omitempty"`
-	Actions               []Action      `bson:"actions" json:"actions"`
-	LegendaryActions      []Action      `bson:"legendary_actions,omitempty" json:"legendary_actions,omitempty"`
-	BonusActions          []Action      `bson:"bonus_actions,omitempty" json:"bonus_actions,omitempty"`
-	Reactions             []Action      `bson:"reactions,omitempty" json:"reactions,omitempty"`
+	SpecialAbilities      *[]Action     `bson:"special_abilities,omitempty" json:"special_abilities,omitempty"`
+	Actions               *[]Action     `bson:"actions,omitempty" json:"actions,omitempty"`
+	LegendaryActions      *[]Action     `bson:"legendary_actions,omitempty" json:"legendary_actions,omitempty"`
+	BonusActions          *[]Action     `bson:"bonus_actions,omitempty" json:"bonus_actions,omitempty"`
+	Reactions             *[]Action     `bson:"reactions,omitempty" json:"reactions,omitempty"`
 	Gear                  string        `bson:"gear,omitempty" json:"gear,omitempty"`
-	Forms                 []Reference   `bson:"forms,omitempty" json:"forms,omitempty"`
+	Forms                 *[]Reference  `bson:"forms,omitempty" json:"forms,omitempty"`
 	Description           string        `bson:"description,omitempty" json:"description,omitempty"`
 	Image                 string        `bson:"image,omitempty" json:"image,omitempty"`
 }
