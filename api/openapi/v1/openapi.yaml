@@ -846,11 +846,15 @@ components:
       type: object
       required: [slug, name]
       properties:
-        children: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
-        description: {type: string}
-        name: {type: string}
-        parent: {$ref: "#/components/schemas/SRDReference"}
         slug: {type: string}
+        name: {type: string}
+        description: {type: array, items: {type: string}}
+        navigation: {$ref: "#/components/schemas/RuleNavigation"}
+    RuleNavigation:
+      type: object
+      properties:
+        parent: {$ref: "#/components/schemas/SRDReference"}
+        children: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
     MonsterDetail:
       type: object
       required: [slug, name, hit_points, ability_scores]

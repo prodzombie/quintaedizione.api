@@ -7,6 +7,7 @@
 package rulesv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -25,7 +26,8 @@ type Rule struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ParentSlug    string                 `protobuf:"bytes,3,opt,name=parent_slug,json=parentSlug,proto3" json:"parent_slug,omitempty"`
+	Description   []string               `protobuf:"bytes,5,rep,name=description,proto3" json:"description,omitempty"`
+	Navigation    *Navigation            `protobuf:"bytes,4,opt,name=navigation,proto3" json:"navigation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,23 +76,88 @@ func (x *Rule) GetName() string {
 	return ""
 }
 
-func (x *Rule) GetParentSlug() string {
+func (x *Rule) GetDescription() []string {
 	if x != nil {
-		return x.ParentSlug
+		return x.Description
 	}
-	return ""
+	return nil
+}
+
+func (x *Rule) GetNavigation() *Navigation {
+	if x != nil {
+		return x.Navigation
+	}
+	return nil
+}
+
+type Navigation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Parent        *v1.Reference          `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	Children      []*v1.Reference        `protobuf:"bytes,2,rep,name=children,proto3" json:"children,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Navigation) Reset() {
+	*x = Navigation{}
+	mi := &file_rules_v1_rule_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Navigation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Navigation) ProtoMessage() {}
+
+func (x *Navigation) ProtoReflect() protoreflect.Message {
+	mi := &file_rules_v1_rule_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Navigation.ProtoReflect.Descriptor instead.
+func (*Navigation) Descriptor() ([]byte, []int) {
+	return file_rules_v1_rule_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Navigation) GetParent() *v1.Reference {
+	if x != nil {
+		return x.Parent
+	}
+	return nil
+}
+
+func (x *Navigation) GetChildren() []*v1.Reference {
+	if x != nil {
+		return x.Children
+	}
+	return nil
 }
 
 var File_rules_v1_rule_proto protoreflect.FileDescriptor
 
 const file_rules_v1_rule_proto_rawDesc = "" +
 	"\n" +
-	"\x13rules/v1/rule.proto\x12\brules.v1\"O\n" +
+	"\x13rules/v1/rule.proto\x12\brules.v1\x1a\x1acatalog/v1/reference.proto\"\x8c\x01\n" +
 	"\x04Rule\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
-	"\vparent_slug\x18\x03 \x01(\tR\n" +
-	"parentSlugBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x05 \x03(\tR\vdescription\x124\n" +
+	"\n" +
+	"navigation\x18\x04 \x01(\v2\x14.rules.v1.NavigationR\n" +
+	"navigationJ\x04\b\x03\x10\x04\"n\n" +
+	"\n" +
+	"Navigation\x12-\n" +
+	"\x06parent\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x06parent\x121\n" +
+	"\bchildren\x18\x02 \x03(\v2\x15.catalog.v1.ReferenceR\bchildrenBEZCgithub.com/prodzombie/quintaedizione.api/api/proto/rules/v1;rulesv1b\x06proto3"
 
 var (
 	file_rules_v1_rule_proto_rawDescOnce sync.Once
@@ -104,16 +171,21 @@ func file_rules_v1_rule_proto_rawDescGZIP() []byte {
 	return file_rules_v1_rule_proto_rawDescData
 }
 
-var file_rules_v1_rule_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_rules_v1_rule_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_rules_v1_rule_proto_goTypes = []any{
-	(*Rule)(nil), // 0: rules.v1.Rule
+	(*Rule)(nil),         // 0: rules.v1.Rule
+	(*Navigation)(nil),   // 1: rules.v1.Navigation
+	(*v1.Reference)(nil), // 2: catalog.v1.Reference
 }
 var file_rules_v1_rule_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: rules.v1.Rule.navigation:type_name -> rules.v1.Navigation
+	2, // 1: rules.v1.Navigation.parent:type_name -> catalog.v1.Reference
+	2, // 2: rules.v1.Navigation.children:type_name -> catalog.v1.Reference
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_rules_v1_rule_proto_init() }
@@ -127,7 +199,7 @@ func file_rules_v1_rule_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rules_v1_rule_proto_rawDesc), len(file_rules_v1_rule_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

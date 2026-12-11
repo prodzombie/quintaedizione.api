@@ -59,7 +59,7 @@ func TestE2E_GRPCGetRule(t *testing.T) {
 		t.Fatal(err)
 	}
 	detail := response.GetRule()
-	if detail.GetSlug() != "the-order-of-combat" || detail.GetName() != "The Order of Combat" || detail.GetParentSlug() != "combat" {
+	if detail.GetSlug() != "the-order-of-combat" || detail.GetName() != "The Order of Combat" || detail.GetNavigation().GetParent().GetSlug() != "combat" {
 		t.Fatalf("GetRule = %v, want The Order of Combat with parent_slug %q", detail, "combat")
 	}
 }
