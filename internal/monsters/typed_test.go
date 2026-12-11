@@ -39,7 +39,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 	data, err := bson.Marshal(bson.M{
 		"armor_class": bson.A{
 			bson.M{"type": "natural", "value": 17},
-			bson.M{"value": 18, "armor": bson.M{"index": "plate", "name": "Plate", "url": "/api/2014/equipment/plate"}},
+			bson.M{"value": 18, "armor": bson.A{bson.M{"slug": "plate", "name": "Plate"}}},
 		},
 		"damage_resistances": bson.A{"fire", "cold"},
 		"damage_immunities":  bson.A{},
@@ -56,7 +56,7 @@ func TestDecodeTypedDefensesAndActionOptions(t *testing.T) {
 	if err := bson.Unmarshal(data, &got); err != nil {
 		t.Fatal(err)
 	}
-	if len(got.ArmorClass) != 2 || got.ArmorClass[0].Type != "natural" || got.ArmorClass[1].Armor == nil || got.ArmorClass[1].Armor.Index != "plate" {
+	if len(got.ArmorClass) != 2 || got.ArmorClass[0].Type != "natural" || len(got.ArmorClass[1].Armor) != 1 || got.ArmorClass[1].Armor[0].Slug != "plate" {
 		t.Fatalf("armor class = %+v, want both edition shapes", got.ArmorClass)
 	}
 	if got.DamageResistances == nil || len(got.DamageResistances) != 2 || got.DamageImmunities == nil || len(got.DamageImmunities) != 0 {
@@ -93,5 +93,26 @@ func TestDecodeTypedMonsterStatBlockAndEditionFields(t *testing.T) {
 	}
 	if got.XPInLair == nil || *got.XPInLair != 1000 || got.Gear != "spear" || got.Subtype == nil || *got.Subtype != "shapechanger" || got.SpecialAbilities == nil || got.LegendaryActions == nil {
 		t.Fatalf("edition fields = %+v, want optional edition data and present empty lists", got)
+	}
+}
+
+func TestMonsterUsesTypedImportedModel(t *testing.T) {
+	data, err := bson.Marshal(bson.M{
+		"slug": "owlbear", "name": "Owlbear", "type": "monstrosity", "challenge_rating": 3,
+		"armor_class":          bson.A{bson.M{"value": 14, "armor": bson.A{bson.M{"slug": "hide-armor", "name": "Hide Armor"}}}},
+		"condition_immunities": bson.A{bson.M{"slug": "frightened", "name": "Frightened", "note": "while raging"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got Monster
+	if err := bson.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.Slug != "owlbear" || got.Type != "monstrosity" || got.ChallengeRating != 3 {
+		t.Fatalf("monster identity = %+v, want typed classification", got)
+	}
+	if len(got.ArmorClass) != 1 || got.ArmorClass[0].Armor[0].Slug != "hide-armor" || len(got.ConditionImmunities) != 1 || got.ConditionImmunities[0].Note != "while raging" {
+		t.Fatalf("normalized references = %+v / %+v, want typed reference arrays", got.ArmorClass, got.ConditionImmunities)
 	}
 }

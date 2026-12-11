@@ -2,7 +2,6 @@ package monsters
 
 // MonsterDetail holds the stable typed fields used to classify a monster.
 type MonsterDetail struct {
-	Index                 string        `bson:"index,omitempty" json:"index,omitempty"`
 	Slug                  string        `bson:"slug" json:"slug"`
 	Name                  string        `bson:"name" json:"name"`
 	Size                  string        `bson:"size" json:"size"`
@@ -25,7 +24,7 @@ type MonsterDetail struct {
 	DamageResistances     []string      `bson:"damage_resistances" json:"damage_resistances"`
 	DamageVulnerabilities []string      `bson:"damage_vulnerabilities" json:"damage_vulnerabilities"`
 	DamageImmunities      []string      `bson:"damage_immunities" json:"damage_immunities"`
-	ConditionImmunities   []string      `bson:"condition_immunities" json:"condition_immunities"`
+	ConditionImmunities   []Reference   `bson:"condition_immunities" json:"condition_immunities"`
 	Senses                Senses        `bson:"senses" json:"senses"`
 	Languages             string        `bson:"languages" json:"languages"`
 	ProficiencyBonus      int32         `bson:"proficiency_bonus" json:"proficiency_bonus"`
@@ -40,8 +39,9 @@ type MonsterDetail struct {
 	Forms                 []Reference   `bson:"forms,omitempty" json:"forms,omitempty"`
 	Description           string        `bson:"description,omitempty" json:"description,omitempty"`
 	Image                 string        `bson:"image,omitempty" json:"image,omitempty"`
-	URL                   string        `bson:"url,omitempty" json:"url,omitempty"`
 }
+
+type Monster = MonsterDetail
 
 type Speed struct {
 	Walk   string `bson:"walk,omitempty" json:"walk,omitempty"`
@@ -66,18 +66,18 @@ type Proficiency struct {
 }
 
 type ArmorClass struct {
-	Type        string     `bson:"type,omitempty" json:"type,omitempty"`
-	Value       int32      `bson:"value" json:"value"`
-	Armor       *Reference `bson:"armor,omitempty" json:"armor,omitempty"`
-	Condition   *Reference `bson:"condition,omitempty" json:"condition,omitempty"`
-	Spell       *Reference `bson:"spell,omitempty" json:"spell,omitempty"`
-	Description string     `bson:"description,omitempty" json:"description,omitempty"`
+	Type        string      `bson:"type,omitempty" json:"type,omitempty"`
+	Value       int32       `bson:"value" json:"value"`
+	Armor       []Reference `bson:"armor,omitempty" json:"armor,omitempty"`
+	Condition   *Reference  `bson:"condition,omitempty" json:"condition,omitempty"`
+	Spell       *Reference  `bson:"spell,omitempty" json:"spell,omitempty"`
+	Description string      `bson:"description,omitempty" json:"description,omitempty"`
 }
 
 type Reference struct {
-	Index string `bson:"index" json:"index"`
-	Name  string `bson:"name" json:"name"`
-	URL   string `bson:"url" json:"url"`
+	Slug string `bson:"slug" json:"slug"`
+	Name string `bson:"name" json:"name"`
+	Note string `bson:"note,omitempty" json:"note,omitempty"`
 }
 
 type Action struct {
@@ -98,6 +98,3 @@ type ActionOptions struct {
 	Type   string        `bson:"type" json:"type"`
 	From   []ActionCount `bson:"from" json:"from"`
 }
-
-// Monster preserves the edition-specific stat block and nested action mechanics.
-type Monster map[string]any

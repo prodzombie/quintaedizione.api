@@ -34,7 +34,7 @@ type Monster struct {
 	DamageResistances     []string               `protobuf:"bytes,9,rep,name=damage_resistances,json=damageResistances,proto3" json:"damage_resistances,omitempty"`
 	DamageVulnerabilities []string               `protobuf:"bytes,10,rep,name=damage_vulnerabilities,json=damageVulnerabilities,proto3" json:"damage_vulnerabilities,omitempty"`
 	DamageImmunities      []string               `protobuf:"bytes,11,rep,name=damage_immunities,json=damageImmunities,proto3" json:"damage_immunities,omitempty"`
-	ConditionImmunities   []string               `protobuf:"bytes,12,rep,name=condition_immunities,json=conditionImmunities,proto3" json:"condition_immunities,omitempty"`
+	ConditionImmunities   []*Reference           `protobuf:"bytes,12,rep,name=condition_immunities,json=conditionImmunities,proto3" json:"condition_immunities,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -146,7 +146,7 @@ func (x *Monster) GetDamageImmunities() []string {
 	return nil
 }
 
-func (x *Monster) GetConditionImmunities() []string {
+func (x *Monster) GetConditionImmunities() []*Reference {
 	if x != nil {
 		return x.ConditionImmunities
 	}
@@ -157,7 +157,7 @@ type ArmorClass struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	Value         int32                  `protobuf:"varint,2,opt,name=value,proto3" json:"value,omitempty"`
-	Armor         *Reference             `protobuf:"bytes,3,opt,name=armor,proto3" json:"armor,omitempty"`
+	Armor         []*Reference           `protobuf:"bytes,3,rep,name=armor,proto3" json:"armor,omitempty"`
 	Condition     *Reference             `protobuf:"bytes,4,opt,name=condition,proto3" json:"condition,omitempty"`
 	Spell         *Reference             `protobuf:"bytes,5,opt,name=spell,proto3" json:"spell,omitempty"`
 	Description   string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
@@ -209,7 +209,7 @@ func (x *ArmorClass) GetValue() int32 {
 	return 0
 }
 
-func (x *ArmorClass) GetArmor() *Reference {
+func (x *ArmorClass) GetArmor() []*Reference {
 	if x != nil {
 		return x.Armor
 	}
@@ -239,7 +239,7 @@ func (x *ArmorClass) GetDescription() string {
 
 type Reference struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Index         string                 `protobuf:"bytes,1,opt,name=index,proto3" json:"index,omitempty"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -276,9 +276,9 @@ func (*Reference) Descriptor() ([]byte, []int) {
 	return file_monsters_v1_monster_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *Reference) GetIndex() string {
+func (x *Reference) GetSlug() string {
 	if x != nil {
-		return x.Index
+		return x.Slug
 	}
 	return ""
 }
@@ -301,7 +301,7 @@ var File_monsters_v1_monster_proto protoreflect.FileDescriptor
 
 const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
-	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xb3\x03\n" +
+	"\x19monsters/v1/monster.proto\x12\vmonsters.v1\"\xcb\x03\n" +
 	"\aMonster\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -316,18 +316,18 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x12damage_resistances\x18\t \x03(\tR\x11damageResistances\x125\n" +
 	"\x16damage_vulnerabilities\x18\n" +
 	" \x03(\tR\x15damageVulnerabilities\x12+\n" +
-	"\x11damage_immunities\x18\v \x03(\tR\x10damageImmunities\x121\n" +
-	"\x14condition_immunities\x18\f \x03(\tR\x13conditionImmunities\"\xea\x01\n" +
+	"\x11damage_immunities\x18\v \x03(\tR\x10damageImmunities\x12I\n" +
+	"\x14condition_immunities\x18\f \x03(\v2\x16.monsters.v1.ReferenceR\x13conditionImmunities\"\xea\x01\n" +
 	"\n" +
 	"ArmorClass\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value\x12,\n" +
-	"\x05armor\x18\x03 \x01(\v2\x16.monsters.v1.ReferenceR\x05armor\x124\n" +
+	"\x05armor\x18\x03 \x03(\v2\x16.monsters.v1.ReferenceR\x05armor\x124\n" +
 	"\tcondition\x18\x04 \x01(\v2\x16.monsters.v1.ReferenceR\tcondition\x12,\n" +
 	"\x05spell\x18\x05 \x01(\v2\x16.monsters.v1.ReferenceR\x05spell\x12 \n" +
-	"\vdescription\x18\x06 \x01(\tR\vdescription\"G\n" +
-	"\tReference\x12\x14\n" +
-	"\x05index\x18\x01 \x01(\tR\x05index\x12\x12\n" +
+	"\vdescription\x18\x06 \x01(\tR\vdescription\"E\n" +
+	"\tReference\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
 	"\x03url\x18\x03 \x01(\tR\x03urlBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/monsters/v1;monstersv1b\x06proto3"
 
@@ -351,14 +351,15 @@ var file_monsters_v1_monster_proto_goTypes = []any{
 }
 var file_monsters_v1_monster_proto_depIdxs = []int32{
 	1, // 0: monsters.v1.Monster.armor_class:type_name -> monsters.v1.ArmorClass
-	2, // 1: monsters.v1.ArmorClass.armor:type_name -> monsters.v1.Reference
-	2, // 2: monsters.v1.ArmorClass.condition:type_name -> monsters.v1.Reference
-	2, // 3: monsters.v1.ArmorClass.spell:type_name -> monsters.v1.Reference
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	2, // 1: monsters.v1.Monster.condition_immunities:type_name -> monsters.v1.Reference
+	2, // 2: monsters.v1.ArmorClass.armor:type_name -> monsters.v1.Reference
+	2, // 3: monsters.v1.ArmorClass.condition:type_name -> monsters.v1.Reference
+	2, // 4: monsters.v1.ArmorClass.spell:type_name -> monsters.v1.Reference
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_monsters_v1_monster_proto_init() }

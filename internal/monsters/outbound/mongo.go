@@ -36,8 +36,15 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*monsters.M
 	}
 
 	renameDescriptions(record.Data)
-	result := monsters.Monster(record.Data)
-	result["slug"] = record.Slug
+	data, err := bson.Marshal(record.Data)
+	if err != nil {
+		return nil, fmt.Errorf("encode monster %q from MongoDB: %w", slug, err)
+	}
+	var result monsters.Monster
+	if err := bson.Unmarshal(data, &result); err != nil {
+		return nil, fmt.Errorf("decode monster %q from MongoDB: %w", slug, err)
+	}
+	result.Slug = record.Slug
 	return &result, nil
 }
 

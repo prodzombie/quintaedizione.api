@@ -6,8 +6,6 @@ import (
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/monsters"
 	platformgrpc "github.com/prodzombie/quintaedizione.api/internal/platform/grpc"
-	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
-	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 type GRPCHandler struct {
@@ -40,32 +38,21 @@ func (h *GRPCHandler) GetMonster(ctx context.Context, req *pb.GetMonsterRequest)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
 	}
-	slug, _ := (*record)["slug"].(string)
-	name, _ := (*record)["name"].(string)
-	size, _ := (*record)["size"].(string)
-	creatureType, _ := (*record)["type"].(string)
-	data, err := bson.Marshal(bson.M(*record))
-	if err != nil {
-		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
-	}
-	var detail monsters.MonsterDetail
-	if err := bson.Unmarshal(data, &detail); err != nil {
-		return nil, platformgrpc.ReadError(err, "monster", req.GetSlug())
-	}
-	armorClass := make([]*pb.ArmorClass, 0, len(detail.ArmorClass))
-	for _, armor := range detail.ArmorClass {
+	armorClass := make([]*pb.ArmorClass, 0, len(record.ArmorClass))
+	for _, armor := range record.ArmorClass {
+		armorReferences := toReferences(armor.Armor)
 		armorClass = append(armorClass, &pb.ArmorClass{
-			Type: armor.Type, Value: armor.Value, Armor: toReference(armor.Armor),
+			Type: armor.Type, Value: armor.Value, Armor: armorReferences,
 			Condition: toReference(armor.Condition), Spell: toReference(armor.Spell), Description: armor.Description,
 		})
 	}
 	return &pb.GetMonsterResponse{Monster: &pb.Monster{
-		Slug: slug, Name: name, Size: size,
-		SwimSpeed: platformmongo.StringField((*record)["speed"], "swim"),
-		Type:      creatureType, ChallengeRating: numberField((*record)["challenge_rating"]), Xp: integerField((*record)["xp"]),
-		ArmorClass: armorClass, DamageResistances: detail.DamageResistances,
-		DamageVulnerabilities: detail.DamageVulnerabilities, DamageImmunities: detail.DamageImmunities,
-		ConditionImmunities: detail.ConditionImmunities,
+		Slug: record.Slug, Name: record.Name, Size: record.Size,
+		SwimSpeed: record.Speed.Swim, Type: record.Type,
+		ChallengeRating: record.ChallengeRating, Xp: record.XP,
+		ArmorClass: armorClass, DamageResistances: record.DamageResistances,
+		DamageVulnerabilities: record.DamageVulnerabilities, DamageImmunities: record.DamageImmunities,
+		ConditionImmunities: toReferences(record.ConditionImmunities),
 	}}, nil
 }
 
@@ -73,30 +60,13 @@ func toReference(reference *monsters.Reference) *pb.Reference {
 	if reference == nil {
 		return nil
 	}
-	return &pb.Reference{Index: reference.Index, Name: reference.Name, Url: reference.URL}
+	return &pb.Reference{Slug: reference.Slug, Name: reference.Name}
 }
 
-func numberField(value any) float64 {
-	switch number := value.(type) {
-	case float64:
-		return number
-	case float32:
-		return float64(number)
-	case int:
-		return float64(number)
-	case int32:
-		return float64(number)
-	case int64:
-		return float64(number)
-	case uint32:
-		return float64(number)
-	case uint64:
-		return float64(number)
-	default:
-		return 0
+func toReferences(references []monsters.Reference) []*pb.Reference {
+	result := make([]*pb.Reference, 0, len(references))
+	for i := range references {
+		result = append(result, toReference(&references[i]))
 	}
-}
-
-func integerField(value any) int64 {
-	return int64(numberField(value))
+	return result
 }

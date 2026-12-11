@@ -18,7 +18,7 @@ func (f detailFunc) GetDetail(ctx context.Context, slug string) (*monsters.Monst
 func TestMonsterSwimSpeed(t *testing.T) {
 	for _, nested := range []any{bson.D{{Key: "swim", Value: "40 ft."}}, bson.M{"swim": "40 ft."}, map[string]any{"swim": "40 ft."}} {
 		h := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
-			return &monsters.Monster{"speed": nested}, nil
+			return &monsters.Monster{Speed: monsters.Speed{Swim: "40 ft."}}, nil
 		}), nil)
 		response, err := h.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "aboleth"})
 		if err != nil || response.GetMonster().GetSwimSpeed() != "40 ft." {
@@ -33,7 +33,7 @@ func TestGetMonster(t *testing.T) {
 		if got != ctx || slug != "aboleth" {
 			t.Fatalf("unexpected lookup context or slug %q", slug)
 		}
-		return &monsters.Monster{"slug": "aboleth", "name": "Aboleth", "size": "Large"}, nil
+		return &monsters.Monster{Slug: "aboleth", Name: "Aboleth", Size: "Large"}, nil
 	})}
 	resp, err := handler.GetMonster(ctx, &pb.GetMonsterRequest{Slug: "aboleth"})
 	if err != nil {
@@ -47,7 +47,7 @@ func TestGetMonster(t *testing.T) {
 
 func TestGetMonsterClassificationAndXP(t *testing.T) {
 	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
-		return &monsters.Monster{"slug": "owlbear", "name": "Owlbear", "type": "monstrosity", "challenge_rating": 3.0, "xp": int32(700)}, nil
+		return &monsters.Monster{Slug: "owlbear", Name: "Owlbear", Type: "monstrosity", ChallengeRating: 3, XP: 700}, nil
 	}), nil)
 	response, err := handler.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "owlbear"})
 	if err != nil {
@@ -62,12 +62,13 @@ func TestGetMonsterClassificationAndXP(t *testing.T) {
 func TestGetMonsterDefenses(t *testing.T) {
 	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
 		return &monsters.Monster{
-			"armor_class": []any{
-				map[string]any{"type": "natural", "value": int32(17)},
-				map[string]any{"value": int32(18), "armor": map[string]any{"index": "plate", "name": "Plate", "url": "/api/2014/equipment/plate"}},
+			ArmorClass: []monsters.ArmorClass{
+				{Type: "natural", Value: 17},
+				{Value: 18, Armor: []monsters.Reference{{Slug: "plate", Name: "Plate"}}},
 			},
-			"damage_resistances": []any{"fire", "cold"},
-			"damage_immunities":  []any{},
+			DamageResistances:   []string{"fire", "cold"},
+			DamageImmunities:    []string{},
+			ConditionImmunities: []monsters.Reference{{Slug: "frightened", Name: "Frightened", Note: "while raging"}},
 		}, nil
 	}), nil)
 	response, err := handler.GetMonster(t.Context(), &pb.GetMonsterRequest{Slug: "owlbear"})
@@ -75,7 +76,7 @@ func TestGetMonsterDefenses(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetMonster()
-	if len(got.GetArmorClass()) != 2 || got.GetArmorClass()[0].GetType() != "natural" || got.GetArmorClass()[1].GetArmor().GetIndex() != "plate" {
+	if len(got.GetArmorClass()) != 2 || got.GetArmorClass()[0].GetType() != "natural" || got.GetArmorClass()[1].GetArmor()[0].GetSlug() != "plate" {
 		t.Fatalf("armor class = %v, want both edition shapes", got.GetArmorClass())
 	}
 	if len(got.GetDamageResistances()) != 2 || got.GetDamageResistances()[0] != "fire" || got.DamageImmunities == nil || len(got.GetDamageImmunities()) != 0 {
