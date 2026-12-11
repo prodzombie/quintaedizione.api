@@ -7,6 +7,7 @@
 package ancestryv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -26,6 +27,10 @@ type Species struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Speed         int32                  `protobuf:"varint,3,opt,name=speed,proto3" json:"speed,omitempty"`
+	Type          *string                `protobuf:"bytes,4,opt,name=type,proto3,oneof" json:"type,omitempty"`
+	Size          *Size                  `protobuf:"bytes,5,opt,name=size,proto3" json:"size,omitempty"`
+	Traits        []*v1.Reference        `protobuf:"bytes,6,rep,name=traits,proto3" json:"traits,omitempty"`
+	Subspecies    []*Subspecies          `protobuf:"bytes,7,rep,name=subspecies,proto3" json:"subspecies,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -81,15 +86,310 @@ func (x *Species) GetSpeed() int32 {
 	return 0
 }
 
+func (x *Species) GetType() string {
+	if x != nil && x.Type != nil {
+		return *x.Type
+	}
+	return ""
+}
+
+func (x *Species) GetSize() *Size {
+	if x != nil {
+		return x.Size
+	}
+	return nil
+}
+
+func (x *Species) GetTraits() []*v1.Reference {
+	if x != nil {
+		return x.Traits
+	}
+	return nil
+}
+
+func (x *Species) GetSubspecies() []*Subspecies {
+	if x != nil {
+		return x.Subspecies
+	}
+	return nil
+}
+
+type Size struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Fixed         *string                `protobuf:"bytes,1,opt,name=fixed,proto3,oneof" json:"fixed,omitempty"`
+	Options       *Choice                `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Size) Reset() {
+	*x = Size{}
+	mi := &file_ancestry_v1_species_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Size) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Size) ProtoMessage() {}
+
+func (x *Size) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_species_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Size.ProtoReflect.Descriptor instead.
+func (*Size) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_species_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Size) GetFixed() string {
+	if x != nil && x.Fixed != nil {
+		return *x.Fixed
+	}
+	return ""
+}
+
+func (x *Size) GetOptions() *Choice {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type Subspecies struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Detail        *SubspeciesDetail      `protobuf:"bytes,3,opt,name=detail,proto3" json:"detail,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Subspecies) Reset() {
+	*x = Subspecies{}
+	mi := &file_ancestry_v1_species_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Subspecies) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Subspecies) ProtoMessage() {}
+
+func (x *Subspecies) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_species_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Subspecies.ProtoReflect.Descriptor instead.
+func (*Subspecies) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_species_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Subspecies) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *Subspecies) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Subspecies) GetDetail() *SubspeciesDetail {
+	if x != nil {
+		return x.Detail
+	}
+	return nil
+}
+
+type SubspeciesDetail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Species       *v1.Reference          `protobuf:"bytes,3,opt,name=species,proto3" json:"species,omitempty"`
+	DamageType    *v1.Reference          `protobuf:"bytes,4,opt,name=damage_type,json=damageType,proto3" json:"damage_type,omitempty"`
+	Traits        []*Trait               `protobuf:"bytes,5,rep,name=traits,proto3" json:"traits,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubspeciesDetail) Reset() {
+	*x = SubspeciesDetail{}
+	mi := &file_ancestry_v1_species_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubspeciesDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubspeciesDetail) ProtoMessage() {}
+
+func (x *SubspeciesDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_species_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubspeciesDetail.ProtoReflect.Descriptor instead.
+func (*SubspeciesDetail) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_species_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *SubspeciesDetail) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *SubspeciesDetail) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SubspeciesDetail) GetSpecies() *v1.Reference {
+	if x != nil {
+		return x.Species
+	}
+	return nil
+}
+
+func (x *SubspeciesDetail) GetDamageType() *v1.Reference {
+	if x != nil {
+		return x.DamageType
+	}
+	return nil
+}
+
+func (x *SubspeciesDetail) GetTraits() []*Trait {
+	if x != nil {
+		return x.Traits
+	}
+	return nil
+}
+
+type Trait struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Trait         *v1.Reference          `protobuf:"bytes,1,opt,name=trait,proto3" json:"trait,omitempty"`
+	Level         *int32                 `protobuf:"varint,2,opt,name=level,proto3,oneof" json:"level,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Trait) Reset() {
+	*x = Trait{}
+	mi := &file_ancestry_v1_species_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Trait) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Trait) ProtoMessage() {}
+
+func (x *Trait) ProtoReflect() protoreflect.Message {
+	mi := &file_ancestry_v1_species_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Trait.ProtoReflect.Descriptor instead.
+func (*Trait) Descriptor() ([]byte, []int) {
+	return file_ancestry_v1_species_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Trait) GetTrait() *v1.Reference {
+	if x != nil {
+		return x.Trait
+	}
+	return nil
+}
+
+func (x *Trait) GetLevel() int32 {
+	if x != nil && x.Level != nil {
+		return *x.Level
+	}
+	return 0
+}
+
 var File_ancestry_v1_species_proto protoreflect.FileDescriptor
 
 const file_ancestry_v1_species_proto_rawDesc = "" +
 	"\n" +
-	"\x19ancestry/v1/species.proto\x12\vancestry.v1\"G\n" +
+	"\x19ancestry/v1/species.proto\x12\vancestry.v1\x1a\x16ancestry/v1/race.proto\x1a\x1acatalog/v1/reference.proto\"\xf8\x01\n" +
 	"\aSpecies\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05speed\x18\x03 \x01(\x05R\x05speedBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
+	"\x05speed\x18\x03 \x01(\x05R\x05speed\x12\x17\n" +
+	"\x04type\x18\x04 \x01(\tH\x00R\x04type\x88\x01\x01\x12%\n" +
+	"\x04size\x18\x05 \x01(\v2\x11.ancestry.v1.SizeR\x04size\x12-\n" +
+	"\x06traits\x18\x06 \x03(\v2\x15.catalog.v1.ReferenceR\x06traits\x127\n" +
+	"\n" +
+	"subspecies\x18\a \x03(\v2\x17.ancestry.v1.SubspeciesR\n" +
+	"subspeciesB\a\n" +
+	"\x05_type\"Z\n" +
+	"\x04Size\x12\x19\n" +
+	"\x05fixed\x18\x01 \x01(\tH\x00R\x05fixed\x88\x01\x01\x12-\n" +
+	"\aoptions\x18\x02 \x01(\v2\x13.ancestry.v1.ChoiceR\aoptionsB\b\n" +
+	"\x06_fixed\"k\n" +
+	"\n" +
+	"Subspecies\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x125\n" +
+	"\x06detail\x18\x03 \x01(\v2\x1d.ancestry.v1.SubspeciesDetailR\x06detail\"\xcf\x01\n" +
+	"\x10SubspeciesDetail\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12/\n" +
+	"\aspecies\x18\x03 \x01(\v2\x15.catalog.v1.ReferenceR\aspecies\x126\n" +
+	"\vdamage_type\x18\x04 \x01(\v2\x15.catalog.v1.ReferenceR\n" +
+	"damageType\x12*\n" +
+	"\x06traits\x18\x05 \x03(\v2\x12.ancestry.v1.TraitR\x06traits\"Y\n" +
+	"\x05Trait\x12+\n" +
+	"\x05trait\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x05trait\x12\x19\n" +
+	"\x05level\x18\x02 \x01(\x05H\x00R\x05level\x88\x01\x01B\b\n" +
+	"\x06_levelBKZIgithub.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1b\x06proto3"
 
 var (
 	file_ancestry_v1_species_proto_rawDescOnce sync.Once
@@ -103,16 +403,31 @@ func file_ancestry_v1_species_proto_rawDescGZIP() []byte {
 	return file_ancestry_v1_species_proto_rawDescData
 }
 
-var file_ancestry_v1_species_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_ancestry_v1_species_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_ancestry_v1_species_proto_goTypes = []any{
-	(*Species)(nil), // 0: ancestry.v1.Species
+	(*Species)(nil),          // 0: ancestry.v1.Species
+	(*Size)(nil),             // 1: ancestry.v1.Size
+	(*Subspecies)(nil),       // 2: ancestry.v1.Subspecies
+	(*SubspeciesDetail)(nil), // 3: ancestry.v1.SubspeciesDetail
+	(*Trait)(nil),            // 4: ancestry.v1.Trait
+	(*v1.Reference)(nil),     // 5: catalog.v1.Reference
+	(*Choice)(nil),           // 6: ancestry.v1.Choice
 }
 var file_ancestry_v1_species_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: ancestry.v1.Species.size:type_name -> ancestry.v1.Size
+	5, // 1: ancestry.v1.Species.traits:type_name -> catalog.v1.Reference
+	2, // 2: ancestry.v1.Species.subspecies:type_name -> ancestry.v1.Subspecies
+	6, // 3: ancestry.v1.Size.options:type_name -> ancestry.v1.Choice
+	3, // 4: ancestry.v1.Subspecies.detail:type_name -> ancestry.v1.SubspeciesDetail
+	5, // 5: ancestry.v1.SubspeciesDetail.species:type_name -> catalog.v1.Reference
+	5, // 6: ancestry.v1.SubspeciesDetail.damage_type:type_name -> catalog.v1.Reference
+	4, // 7: ancestry.v1.SubspeciesDetail.traits:type_name -> ancestry.v1.Trait
+	5, // 8: ancestry.v1.Trait.trait:type_name -> catalog.v1.Reference
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_ancestry_v1_species_proto_init() }
@@ -120,13 +435,17 @@ func file_ancestry_v1_species_proto_init() {
 	if File_ancestry_v1_species_proto != nil {
 		return
 	}
+	file_ancestry_v1_race_proto_init()
+	file_ancestry_v1_species_proto_msgTypes[0].OneofWrappers = []any{}
+	file_ancestry_v1_species_proto_msgTypes[1].OneofWrappers = []any{}
+	file_ancestry_v1_species_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ancestry_v1_species_proto_rawDesc), len(file_ancestry_v1_species_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -2,10 +2,41 @@ syntax = "proto3";
 
 package ancestry.v1;
 
+import "ancestry/v1/race.proto";
+import "catalog/v1/reference.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1;ancestryv1";
 
 message Species {
   string slug = 1;
   string name = 2;
   int32 speed = 3;
+  optional string type = 4;
+  Size size = 5;
+  repeated catalog.v1.Reference traits = 6;
+  repeated Subspecies subspecies = 7;
+}
+
+message Size {
+  optional string fixed = 1;
+  Choice options = 2;
+}
+
+message Subspecies {
+  string slug = 1;
+  string name = 2;
+  SubspeciesDetail detail = 3;
+}
+
+message SubspeciesDetail {
+  string slug = 1;
+  string name = 2;
+  catalog.v1.Reference species = 3;
+  catalog.v1.Reference damage_type = 4;
+  repeated Trait traits = 5;
+}
+
+message Trait {
+  catalog.v1.Reference trait = 1;
+  optional int32 level = 2;
 }

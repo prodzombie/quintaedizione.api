@@ -637,7 +637,6 @@
       "slug": "dragonborn",
       "name": "Dragonborn",
       "type": "Humanoid",
-      "size": "Medium",
       "speed": 30,
       "subspecies": [
         {
@@ -656,13 +655,17 @@
             },
             "traits": [
               {
-                "slug": "draconic-breath-weapon-acid",
-                "name": "Breath Weapon: Acid",
+                "trait": {
+                  "slug": "draconic-breath-weapon-acid",
+                  "name": "Breath Weapon: Acid"
+                },
                 "level": 1
               },
               {
-                "slug": "draconic-damage-resistance-acid",
-                "name": "Damage Resistance: Acid",
+                "trait": {
+                  "slug": "draconic-damage-resistance-acid",
+                  "name": "Damage Resistance: Acid"
+                },
                 "level": 1
               }
             ]
@@ -684,13 +687,17 @@
             },
             "traits": [
               {
-                "slug": "draconic-breath-weapon-lightning",
-                "name": "Breath Weapon: Lightning",
+                "trait": {
+                  "slug": "draconic-breath-weapon-lightning",
+                  "name": "Breath Weapon: Lightning"
+                },
                 "level": 1
               },
               {
-                "slug": "draconic-damage-resistance-lightning",
-                "name": "Damage Resistance: Lightning",
+                "trait": {
+                  "slug": "draconic-damage-resistance-lightning",
+                  "name": "Damage Resistance: Lightning"
+                },
                 "level": 1
               }
             ]
@@ -742,7 +749,10 @@
           "slug": "draconic-flight",
           "name": "Draconic Flight"
         }
-      ]
+      ],
+      "size": {
+        "fixed": "Medium"
+      }
     }
   },
   {
@@ -876,7 +886,6 @@
       "slug": "dragonborn",
       "name": "Dragonborn",
       "type": "Humanoid",
-      "size": "Medium",
       "speed": 30,
       "subspecies": [
         {
@@ -895,13 +904,17 @@
             },
             "traits": [
               {
-                "slug": "draconic-breath-weapon-acid",
-                "name": "Breath Weapon: Acid",
+                "trait": {
+                  "slug": "draconic-breath-weapon-acid",
+                  "name": "Breath Weapon: Acid"
+                },
                 "level": 1
               },
               {
-                "slug": "draconic-damage-resistance-acid",
-                "name": "Damage Resistance: Acid",
+                "trait": {
+                  "slug": "draconic-damage-resistance-acid",
+                  "name": "Damage Resistance: Acid"
+                },
                 "level": 1
               }
             ]
@@ -923,13 +936,17 @@
             },
             "traits": [
               {
-                "slug": "draconic-breath-weapon-lightning",
-                "name": "Breath Weapon: Lightning",
+                "trait": {
+                  "slug": "draconic-breath-weapon-lightning",
+                  "name": "Breath Weapon: Lightning"
+                },
                 "level": 1
               },
               {
-                "slug": "draconic-damage-resistance-lightning",
-                "name": "Damage Resistance: Lightning",
+                "trait": {
+                  "slug": "draconic-damage-resistance-lightning",
+                  "name": "Damage Resistance: Lightning"
+                },
                 "level": 1
               }
             ]
@@ -981,7 +998,10 @@
           "slug": "draconic-flight",
           "name": "Draconic Flight"
         }
-      ]
+      ],
+      "size": {
+        "fixed": "Medium"
+      }
     },
     "replace": [
       {

@@ -27,7 +27,7 @@ func (h *Handler) RaceRoutes() chi.Router {
 }
 
 func (h *Handler) SpeciesRoutes() chi.Router {
-	return detailRoutes("species_slug", h.service.GetSpecies, func(p *ancestry.Parent) any { return p })
+	return detailRoutes("species_slug", h.service.GetSpecies, (*ancestry.Parent).SpeciesDetail)
 }
 
 func detailRoutes(param string, get func(context.Context, string) (*ancestry.Parent, error), project func(*ancestry.Parent) any) chi.Router {

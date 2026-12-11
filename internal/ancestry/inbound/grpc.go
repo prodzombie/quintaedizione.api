@@ -23,7 +23,10 @@ func (h *GRPCHandler) GetSpecies(ctx context.Context, req *pb.GetSpeciesRequest)
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "species", req.GetSlug())
 	}
-	detail := &pb.Species{Slug: record.Slug, Name: record.Name, Speed: int32(record.Speed)}
+	detail := &pb.Species{}
+	if err := platformgrpc.DecodeDetail(record.SpeciesDetail(), detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "species", req.GetSlug())
+	}
 
 	return &pb.GetSpeciesResponse{Species: detail}, nil
 }

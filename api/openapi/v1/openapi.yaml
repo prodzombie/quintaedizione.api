@@ -1371,14 +1371,37 @@ components:
       type: object
       required: [slug, name]
       properties:
-        name: {type: string}
-        size: {type: string}
-        size_options: {type: object}
         slug: {type: string}
-        speed: {type: integer}
-        subspecies: {type: array, items: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}, detail: {type: object, description: Expanded child when available}}}}
-        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        name: {type: string}
+        speed: {type: integer, format: int32}
         type: {type: string}
+        size: {$ref: "#/components/schemas/SpeciesSize"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SRDReference"}}
+        subspecies: {type: array, items: {$ref: "#/components/schemas/SpeciesSubspecies"}}
+    SpeciesSize:
+      type: object
+      properties:
+        fixed: {type: string}
+        options: {$ref: "#/components/schemas/RaceChoice"}
+    SpeciesSubspecies:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        detail: {$ref: "#/components/schemas/SpeciesSubspeciesDetail"}
+    SpeciesSubspeciesDetail:
+      type: object
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        species: {$ref: "#/components/schemas/SRDReference"}
+        damage_type: {$ref: "#/components/schemas/SRDReference"}
+        traits: {type: array, items: {$ref: "#/components/schemas/SpeciesTrait"}}
+    SpeciesTrait:
+      type: object
+      properties:
+        trait: {$ref: "#/components/schemas/SRDReference"}
+        level: {type: integer, format: int32}
     BackgroundDetail:
       type: object
       required: [slug, name]
