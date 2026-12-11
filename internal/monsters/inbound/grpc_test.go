@@ -86,6 +86,8 @@ func TestGetMonsterDefenses(t *testing.T) {
 
 func TestGetMonsterTypedStatBlock(t *testing.T) {
 	attackBonus := int32(9)
+	zeroModifier := int32(0)
+	emptyComponents := []string{}
 	xpInLair := int64(1000)
 	actions := []monsters.Action{{
 		Name: "Multiattack", Description: "The monster attacks.",
@@ -94,6 +96,7 @@ func TestGetMonsterTypedStatBlock(t *testing.T) {
 		AttackBonus:   &attackBonus,
 		Damage:        []monsters.Damage{{DamageDice: "2d6+5", DamageType: &monsters.Reference{Slug: "bludgeoning", Name: "Bludgeoning"}}},
 		DC:            &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: 14, SuccessType: "none"},
+		Spellcasting:  &monsters.Spellcasting{Modifier: &zeroModifier, ComponentsRequired: &emptyComponents},
 	}}
 	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
 		return &monsters.Monster{
@@ -112,5 +115,8 @@ func TestGetMonsterTypedStatBlock(t *testing.T) {
 	}
 	if len(got.GetActions()) != 1 || got.GetActions()[0].GetActionOptions().GetFrom().GetOptions()[0].GetActionName() != "Bite" || got.GetActions()[0].GetDamage()[0].GetDamageType().GetSlug() != "bludgeoning" || got.GetActions()[0].GetDc().GetDcValue() != 14 {
 		t.Fatalf("typed actions = %v, want nested options, damage and DC", got.GetActions())
+	}
+	if got.GetActions()[0].GetSpellcasting().Modifier == nil || got.GetActions()[0].GetSpellcasting().GetModifier() != 0 {
+		t.Fatalf("spellcasting modifier = %v, want present zero", got.GetActions()[0].GetSpellcasting())
 	}
 }

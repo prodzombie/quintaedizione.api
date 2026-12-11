@@ -122,6 +122,9 @@ message MonsterActionOption {
   optional string type = 4;
   optional string name = 5;
   repeated MonsterActionOption items = 6;
+  optional string description = 7;
+  repeated MonsterDamage damage = 8;
+  MonsterDC dc = 9;
 }
 
 message MonsterAttack {
@@ -133,6 +136,10 @@ message MonsterAttack {
 message MonsterDamage {
   optional string damage_dice = 1;
   Reference damage_type = 2;
+  int32 choose = 3;
+  optional string type = 4;
+  repeated MonsterDamage from = 5;
+  MonsterDC dc = 6;
 }
 
 message MonsterDC {
@@ -153,7 +160,7 @@ message MonsterUsage {
 message MonsterSpellcasting {
   Reference ability = 1;
   int32 dc = 2;
-  int32 modifier = 3;
+  optional int32 modifier = 3;
   int32 level = 4;
   string school = 5;
   map<string, int32> slots = 6;

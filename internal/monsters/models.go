@@ -114,12 +114,15 @@ type OptionSet struct {
 }
 
 type ActionOption struct {
-	OptionType string         `bson:"option_type" json:"option_type"`
-	ActionName string         `bson:"action_name,omitempty" json:"action_name,omitempty"`
-	Count      string         `bson:"count,omitempty" json:"count,omitempty"`
-	Type       string         `bson:"type,omitempty" json:"type,omitempty"`
-	Name       string         `bson:"name,omitempty" json:"name,omitempty"`
-	Items      []ActionOption `bson:"items,omitempty" json:"items,omitempty"`
+	OptionType  string           `bson:"option_type" json:"option_type"`
+	Description string           `bson:"description,omitempty" json:"description,omitempty"`
+	ActionName  string           `bson:"action_name,omitempty" json:"action_name,omitempty"`
+	Count       string           `bson:"count,omitempty" json:"count,omitempty"`
+	Type        string           `bson:"type,omitempty" json:"type,omitempty"`
+	Name        string           `bson:"name,omitempty" json:"name,omitempty"`
+	Items       []ActionOption   `bson:"items,omitempty" json:"items,omitempty"`
+	Damage      []Damage         `bson:"damage,omitempty" json:"damage,omitempty"`
+	DC          *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
 }
 
 type Attack struct {
@@ -129,8 +132,12 @@ type Attack struct {
 }
 
 type Damage struct {
-	DamageDice string     `bson:"damage_dice,omitempty" json:"damage_dice,omitempty"`
-	DamageType *Reference `bson:"damage_type,omitempty" json:"damage_type,omitempty"`
+	DamageDice string           `bson:"damage_dice,omitempty" json:"damage_dice,omitempty"`
+	DamageType *Reference       `bson:"damage_type,omitempty" json:"damage_type,omitempty"`
+	Choose     int32            `bson:"choose,omitempty" json:"choose,omitempty"`
+	Type       string           `bson:"type,omitempty" json:"type,omitempty"`
+	From       []Damage         `bson:"from,omitempty" json:"from,omitempty"`
+	DC         *DifficultyClass `bson:"dc,omitempty" json:"dc,omitempty"`
 }
 
 type DifficultyClass struct {
@@ -151,11 +158,11 @@ type Usage struct {
 type Spellcasting struct {
 	Ability            *Reference          `bson:"ability,omitempty" json:"ability,omitempty"`
 	DC                 int32               `bson:"dc,omitempty" json:"dc,omitempty"`
-	Modifier           int32               `bson:"modifier,omitempty" json:"modifier,omitempty"`
+	Modifier           *int32              `bson:"modifier,omitempty" json:"modifier,omitempty"`
 	Level              int32               `bson:"level,omitempty" json:"level,omitempty"`
 	School             string              `bson:"school,omitempty" json:"school,omitempty"`
 	Slots              map[string]int32    `bson:"slots,omitempty" json:"slots,omitempty"`
-	ComponentsRequired []string            `bson:"components_required,omitempty" json:"components_required,omitempty"`
+	ComponentsRequired *[]string           `bson:"components_required,omitempty" json:"components_required,omitempty"`
 	Spells             []SpellcastingSpell `bson:"spells,omitempty" json:"spells,omitempty"`
 }
 

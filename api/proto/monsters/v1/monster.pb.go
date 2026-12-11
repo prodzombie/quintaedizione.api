@@ -1037,6 +1037,9 @@ type MonsterActionOption struct {
 	Type          *string                `protobuf:"bytes,4,opt,name=type,proto3,oneof" json:"type,omitempty"`
 	Name          *string                `protobuf:"bytes,5,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Items         []*MonsterActionOption `protobuf:"bytes,6,rep,name=items,proto3" json:"items,omitempty"`
+	Description   *string                `protobuf:"bytes,7,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Damage        []*MonsterDamage       `protobuf:"bytes,8,rep,name=damage,proto3" json:"damage,omitempty"`
+	Dc            *MonsterDC             `protobuf:"bytes,9,opt,name=dc,proto3" json:"dc,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1113,6 +1116,27 @@ func (x *MonsterActionOption) GetItems() []*MonsterActionOption {
 	return nil
 }
 
+func (x *MonsterActionOption) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+func (x *MonsterActionOption) GetDamage() []*MonsterDamage {
+	if x != nil {
+		return x.Damage
+	}
+	return nil
+}
+
+func (x *MonsterActionOption) GetDc() *MonsterDC {
+	if x != nil {
+		return x.Dc
+	}
+	return nil
+}
+
 type MonsterAttack struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -1177,6 +1201,10 @@ type MonsterDamage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	DamageDice    *string                `protobuf:"bytes,1,opt,name=damage_dice,json=damageDice,proto3,oneof" json:"damage_dice,omitempty"`
 	DamageType    *Reference             `protobuf:"bytes,2,opt,name=damage_type,json=damageType,proto3" json:"damage_type,omitempty"`
+	Choose        int32                  `protobuf:"varint,3,opt,name=choose,proto3" json:"choose,omitempty"`
+	Type          *string                `protobuf:"bytes,4,opt,name=type,proto3,oneof" json:"type,omitempty"`
+	From          []*MonsterDamage       `protobuf:"bytes,5,rep,name=from,proto3" json:"from,omitempty"`
+	Dc            *MonsterDC             `protobuf:"bytes,6,opt,name=dc,proto3" json:"dc,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1221,6 +1249,34 @@ func (x *MonsterDamage) GetDamageDice() string {
 func (x *MonsterDamage) GetDamageType() *Reference {
 	if x != nil {
 		return x.DamageType
+	}
+	return nil
+}
+
+func (x *MonsterDamage) GetChoose() int32 {
+	if x != nil {
+		return x.Choose
+	}
+	return 0
+}
+
+func (x *MonsterDamage) GetType() string {
+	if x != nil && x.Type != nil {
+		return *x.Type
+	}
+	return ""
+}
+
+func (x *MonsterDamage) GetFrom() []*MonsterDamage {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *MonsterDamage) GetDc() *MonsterDC {
+	if x != nil {
+		return x.Dc
 	}
 	return nil
 }
@@ -1373,7 +1429,7 @@ type MonsterSpellcasting struct {
 	state              protoimpl.MessageState      `protogen:"open.v1"`
 	Ability            *Reference                  `protobuf:"bytes,1,opt,name=ability,proto3" json:"ability,omitempty"`
 	Dc                 int32                       `protobuf:"varint,2,opt,name=dc,proto3" json:"dc,omitempty"`
-	Modifier           int32                       `protobuf:"varint,3,opt,name=modifier,proto3" json:"modifier,omitempty"`
+	Modifier           *int32                      `protobuf:"varint,3,opt,name=modifier,proto3,oneof" json:"modifier,omitempty"`
 	Level              int32                       `protobuf:"varint,4,opt,name=level,proto3" json:"level,omitempty"`
 	School             string                      `protobuf:"bytes,5,opt,name=school,proto3" json:"school,omitempty"`
 	Slots              map[string]int32            `protobuf:"bytes,6,rep,name=slots,proto3" json:"slots,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
@@ -1428,8 +1484,8 @@ func (x *MonsterSpellcasting) GetDc() int32 {
 }
 
 func (x *MonsterSpellcasting) GetModifier() int32 {
-	if x != nil {
-		return x.Modifier
+	if x != nil && x.Modifier != nil {
+		return *x.Modifier
 	}
 	return 0
 }
@@ -1662,7 +1718,7 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\f_description\"v\n" +
 	"\x10MonsterOptionSet\x12&\n" +
 	"\x0foption_set_type\x18\x01 \x01(\tR\roptionSetType\x12:\n" +
-	"\aoptions\x18\x02 \x03(\v2 .monsters.v1.MonsterActionOptionR\aoptions\"\x8d\x02\n" +
+	"\aoptions\x18\x02 \x03(\v2 .monsters.v1.MonsterActionOptionR\aoptions\"\xa0\x03\n" +
 	"\x13MonsterActionOption\x12\x1f\n" +
 	"\voption_type\x18\x01 \x01(\tR\n" +
 	"optionType\x12$\n" +
@@ -1671,21 +1727,30 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x05count\x18\x03 \x01(\tH\x01R\x05count\x88\x01\x01\x12\x17\n" +
 	"\x04type\x18\x04 \x01(\tH\x02R\x04type\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x05 \x01(\tH\x03R\x04name\x88\x01\x01\x126\n" +
-	"\x05items\x18\x06 \x03(\v2 .monsters.v1.MonsterActionOptionR\x05itemsB\x0e\n" +
+	"\x05items\x18\x06 \x03(\v2 .monsters.v1.MonsterActionOptionR\x05items\x12%\n" +
+	"\vdescription\x18\a \x01(\tH\x04R\vdescription\x88\x01\x01\x122\n" +
+	"\x06damage\x18\b \x03(\v2\x1a.monsters.v1.MonsterDamageR\x06damage\x12&\n" +
+	"\x02dc\x18\t \x01(\v2\x16.monsters.v1.MonsterDCR\x02dcB\x0e\n" +
 	"\f_action_nameB\b\n" +
 	"\x06_countB\a\n" +
 	"\x05_typeB\a\n" +
-	"\x05_name\"\x7f\n" +
+	"\x05_nameB\x0e\n" +
+	"\f_description\"\x7f\n" +
 	"\rMonsterAttack\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x122\n" +
 	"\x06damage\x18\x02 \x03(\v2\x1a.monsters.v1.MonsterDamageR\x06damage\x12&\n" +
-	"\x02dc\x18\x03 \x01(\v2\x16.monsters.v1.MonsterDCR\x02dc\"~\n" +
+	"\x02dc\x18\x03 \x01(\v2\x16.monsters.v1.MonsterDCR\x02dc\"\x90\x02\n" +
 	"\rMonsterDamage\x12$\n" +
 	"\vdamage_dice\x18\x01 \x01(\tH\x00R\n" +
 	"damageDice\x88\x01\x01\x127\n" +
 	"\vdamage_type\x18\x02 \x01(\v2\x16.monsters.v1.ReferenceR\n" +
-	"damageTypeB\x0e\n" +
-	"\f_damage_dice\"z\n" +
+	"damageType\x12\x16\n" +
+	"\x06choose\x18\x03 \x01(\x05R\x06choose\x12\x17\n" +
+	"\x04type\x18\x04 \x01(\tH\x01R\x04type\x88\x01\x01\x12.\n" +
+	"\x04from\x18\x05 \x03(\v2\x1a.monsters.v1.MonsterDamageR\x04from\x12&\n" +
+	"\x02dc\x18\x06 \x01(\v2\x16.monsters.v1.MonsterDCR\x02dcB\x0e\n" +
+	"\f_damage_diceB\a\n" +
+	"\x05_type\"z\n" +
 	"\tMonsterDC\x12/\n" +
 	"\adc_type\x18\x01 \x01(\v2\x16.monsters.v1.ReferenceR\x06dcType\x12\x19\n" +
 	"\bdc_value\x18\x02 \x01(\x05R\adcValue\x12!\n" +
@@ -1698,11 +1763,11 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\rtimes_in_lair\x18\x05 \x01(\x05R\vtimesInLair\x12\x1d\n" +
 	"\n" +
 	"rest_types\x18\x06 \x03(\tR\trestTypesB\a\n" +
-	"\x05_dice\"\x8e\x03\n" +
+	"\x05_dice\"\xa0\x03\n" +
 	"\x13MonsterSpellcasting\x120\n" +
 	"\aability\x18\x01 \x01(\v2\x16.monsters.v1.ReferenceR\aability\x12\x0e\n" +
-	"\x02dc\x18\x02 \x01(\x05R\x02dc\x12\x1a\n" +
-	"\bmodifier\x18\x03 \x01(\x05R\bmodifier\x12\x14\n" +
+	"\x02dc\x18\x02 \x01(\x05R\x02dc\x12\x1f\n" +
+	"\bmodifier\x18\x03 \x01(\x05H\x00R\bmodifier\x88\x01\x01\x12\x14\n" +
 	"\x05level\x18\x04 \x01(\x05R\x05level\x12\x16\n" +
 	"\x06school\x18\x05 \x01(\tR\x06school\x12A\n" +
 	"\x05slots\x18\x06 \x03(\v2+.monsters.v1.MonsterSpellcasting.SlotsEntryR\x05slots\x12/\n" +
@@ -1711,7 +1776,8 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\n" +
 	"SlotsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xbc\x01\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01B\v\n" +
+	"\t_modifier\"\xbc\x01\n" +
 	"\x18MonsterSpellcastingSpell\x12\x17\n" +
 	"\x04slug\x18\x01 \x01(\tH\x00R\x04slug\x88\x01\x01\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -1781,19 +1847,23 @@ var file_monsters_v1_monster_proto_depIdxs = []int32{
 	9,  // 23: monsters.v1.MonsterActionOptions.from:type_name -> monsters.v1.MonsterOptionSet
 	10, // 24: monsters.v1.MonsterOptionSet.options:type_name -> monsters.v1.MonsterActionOption
 	10, // 25: monsters.v1.MonsterActionOption.items:type_name -> monsters.v1.MonsterActionOption
-	12, // 26: monsters.v1.MonsterAttack.damage:type_name -> monsters.v1.MonsterDamage
-	13, // 27: monsters.v1.MonsterAttack.dc:type_name -> monsters.v1.MonsterDC
-	2,  // 28: monsters.v1.MonsterDamage.damage_type:type_name -> monsters.v1.Reference
-	2,  // 29: monsters.v1.MonsterDC.dc_type:type_name -> monsters.v1.Reference
-	2,  // 30: monsters.v1.MonsterSpellcasting.ability:type_name -> monsters.v1.Reference
-	17, // 31: monsters.v1.MonsterSpellcasting.slots:type_name -> monsters.v1.MonsterSpellcasting.SlotsEntry
-	16, // 32: monsters.v1.MonsterSpellcasting.spells:type_name -> monsters.v1.MonsterSpellcastingSpell
-	14, // 33: monsters.v1.MonsterSpellcastingSpell.usage:type_name -> monsters.v1.MonsterUsage
-	34, // [34:34] is the sub-list for method output_type
-	34, // [34:34] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	12, // 26: monsters.v1.MonsterActionOption.damage:type_name -> monsters.v1.MonsterDamage
+	13, // 27: monsters.v1.MonsterActionOption.dc:type_name -> monsters.v1.MonsterDC
+	12, // 28: monsters.v1.MonsterAttack.damage:type_name -> monsters.v1.MonsterDamage
+	13, // 29: monsters.v1.MonsterAttack.dc:type_name -> monsters.v1.MonsterDC
+	2,  // 30: monsters.v1.MonsterDamage.damage_type:type_name -> monsters.v1.Reference
+	12, // 31: monsters.v1.MonsterDamage.from:type_name -> monsters.v1.MonsterDamage
+	13, // 32: monsters.v1.MonsterDamage.dc:type_name -> monsters.v1.MonsterDC
+	2,  // 33: monsters.v1.MonsterDC.dc_type:type_name -> monsters.v1.Reference
+	2,  // 34: monsters.v1.MonsterSpellcasting.ability:type_name -> monsters.v1.Reference
+	17, // 35: monsters.v1.MonsterSpellcasting.slots:type_name -> monsters.v1.MonsterSpellcasting.SlotsEntry
+	16, // 36: monsters.v1.MonsterSpellcasting.spells:type_name -> monsters.v1.MonsterSpellcastingSpell
+	14, // 37: monsters.v1.MonsterSpellcastingSpell.usage:type_name -> monsters.v1.MonsterUsage
+	38, // [38:38] is the sub-list for method output_type
+	38, // [38:38] is the sub-list for method input_type
+	38, // [38:38] is the sub-list for extension type_name
+	38, // [38:38] is the sub-list for extension extendee
+	0,  // [0:38] is the sub-list for field type_name
 }
 
 func init() { file_monsters_v1_monster_proto_init() }
@@ -1808,6 +1878,7 @@ func file_monsters_v1_monster_proto_init() {
 	file_monsters_v1_monster_proto_msgTypes[10].OneofWrappers = []any{}
 	file_monsters_v1_monster_proto_msgTypes[12].OneofWrappers = []any{}
 	file_monsters_v1_monster_proto_msgTypes[14].OneofWrappers = []any{}
+	file_monsters_v1_monster_proto_msgTypes[15].OneofWrappers = []any{}
 	file_monsters_v1_monster_proto_msgTypes[16].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

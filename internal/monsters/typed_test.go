@@ -196,3 +196,43 @@ func TestMonsterJSONPreservesOptionalListShape(t *testing.T) {
 		}
 	}
 }
+
+func TestDecodeNestedOptionDamageAndSpellcastingPresence(t *testing.T) {
+	data, err := bson.Marshal(bson.M{"actions": bson.A{bson.M{
+		"name": "Varied Strike", "description": "The monster attacks.",
+		"action_options": bson.M{"choose": int32(1), "type": "action", "from": bson.M{"option_set_type": "options_array", "options": bson.A{bson.M{
+			"option_type": "multiple", "description": "Choose a pair.", "items": bson.A{bson.M{"option_type": "action", "action_name": "Claw", "description": "A claw attack."}},
+		}}}},
+		"damage":       bson.A{bson.M{"choose": int32(1), "type": "damage", "from": bson.A{bson.M{"damage_dice": "1d8", "damage_type": bson.M{"slug": "slashing", "name": "Slashing"}}}, "dc": bson.M{"dc_type": bson.M{"slug": "dex", "name": "DEX"}, "dc_value": int32(13), "success_type": "half"}}},
+		"spellcasting": bson.M{"modifier": int32(0), "components_required": bson.A{}},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got Monster
+	if err := bson.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	action := (*got.Actions)[0]
+	if action.ActionOptions.From.Options[0].Description != "Choose a pair." || action.ActionOptions.From.Options[0].Items[0].Description != "A claw attack." {
+		t.Fatalf("option descriptions = %+v, want parent and child descriptions", action.ActionOptions.From.Options)
+	}
+	if action.Damage[0].Choose != 1 || action.Damage[0].Type != "damage" || action.Damage[0].From[0].DamageDice != "1d8" || action.Damage[0].DC.DCValue != 13 {
+		t.Fatalf("damage options = %+v, want choice, typed source damage and DC", action.Damage)
+	}
+	if action.Spellcasting.Modifier == nil || *action.Spellcasting.Modifier != 0 || action.Spellcasting.ComponentsRequired == nil || len(*action.Spellcasting.ComponentsRequired) != 0 {
+		t.Fatalf("spellcasting = %+v, want present zero modifier and empty components", action.Spellcasting)
+	}
+	encoded, err := json.Marshal(got)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shape map[string]any
+	if err := json.Unmarshal(encoded, &shape); err != nil {
+		t.Fatal(err)
+	}
+	spellcasting := shape["actions"].([]any)[0].(map[string]any)["spellcasting"].(map[string]any)
+	if components, ok := spellcasting["components_required"].([]any); !ok || len(components) != 0 || spellcasting["modifier"] != float64(0) {
+		t.Fatalf("JSON spellcasting shape = %v, want empty components and zero modifier", spellcasting)
+	}
+}
