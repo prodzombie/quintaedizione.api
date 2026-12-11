@@ -36,6 +36,23 @@ func TestServiceRetriesFailedProjectionLoad(t *testing.T) {
 	}
 }
 
+func TestServiceSkipsLoadingForShortFragment(t *testing.T) {
+	loads := 0
+	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) {
+		loads++
+		return nil, nil
+	}))
+	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
+
+	results, err := service.Find(ctx, "iè")
+	if err != nil || len(results) != 0 {
+		t.Fatalf("Find(iè) = %#v, %v; want an empty result", results, err)
+	}
+	if loads != 0 {
+		t.Fatalf("short fragment loaded the projection %d times, want no load", loads)
+	}
+}
+
 func TestServiceLoadsLocalizedProjectionOnce(t *testing.T) {
 	loads := 0
 	service := NewService("5.5e", loaderFunc(func(_ context.Context, edition, language string) ([]Entry, error) {

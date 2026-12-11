@@ -3,6 +3,7 @@ package search
 import (
 	"context"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 )
@@ -26,6 +27,9 @@ func NewService(edition string, loader Loader) *Service {
 }
 
 func (s *Service) Find(ctx context.Context, fragment string) ([]Result, error) {
+	if utf8.RuneCountInString(fragment) < MinimumFragmentCodePoints {
+		return []Result{}, nil
+	}
 	language := cataloglanguage.FromContext(ctx)
 	query, err := s.snapshot(ctx, language)
 	if err != nil {
