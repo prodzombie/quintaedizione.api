@@ -31,3 +31,12 @@ func TestRankNameMatchesBeforeDescriptionMatches(t *testing.T) {
 		t.Fatalf("Find(uoc) identities = %#v, want spell then monster", got)
 	}
 }
+
+func TestEntryMatchingNameAndDescriptionAppearsOnce(t *testing.T) {
+	search := New([]Entry{{Type: "spell", ID: "palla-di-fuoco", Name: "Palla di fuoco", Description: "A burst of fuoco."}})
+
+	got := search.Find("uoc")
+	if len(got) != 1 || got[0].ID != "palla-di-fuoco" {
+		t.Fatalf("Find(uoc) = %#v, want the spell exactly once", got)
+	}
+}
