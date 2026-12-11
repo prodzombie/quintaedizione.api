@@ -70,13 +70,20 @@ func (q *Query) Find(fragment string) []Result {
 }
 
 func descriptionExcerpt(description, fragment string) []Segment {
-	matchStart := strings.Index(strings.ToLower(description), fragment)
+	runes := []rune(description)
+	fragmentRunes := []rune(fragment)
+	matchStart := -1
+	for i := 0; i+len(fragmentRunes) <= len(runes); i++ {
+		if strings.EqualFold(string(runes[i:i+len(fragmentRunes)]), fragment) {
+			matchStart = i
+			break
+		}
+	}
 	if matchStart < 0 {
 		return nil
 	}
-	runes := []rune(description)
-	startRune := len([]rune(description[:matchStart]))
-	matchRunes := len([]rune(fragment))
+	startRune := matchStart
+	matchRunes := len(fragmentRunes)
 	window := 80
 	if matchRunes > window {
 		window = matchRunes

@@ -78,3 +78,12 @@ func TestSearchUsesRequestedLanguage(t *testing.T) {
 		t.Fatalf("Find(fuoc) in English = %#v, want no results", got)
 	}
 }
+
+func TestDescriptionExcerptKeepsOffsetsAfterWidthChangingCaseFold(t *testing.T) {
+	search := New([]Entry{{Type: "monster", ID: "example", Name: "Example", Description: "K fuoco", Language: "it"}}, "it")
+
+	got := search.Find("uoc")
+	if len(got) != 1 || len(got[0].Excerpt) != 3 || !got[0].Excerpt[1].Match || got[0].Excerpt[1].Text != "uoc" {
+		t.Fatalf("highlighted excerpt = %#v, want the source substring uoc", got)
+	}
+}
