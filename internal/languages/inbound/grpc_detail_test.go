@@ -21,7 +21,8 @@ func TestGetLanguageReturnsDetails(t *testing.T) {
 			t.Fatalf("lookup received context %v, slug %q", c, slug)
 		}
 		field := false
-		return &languages.Language{Slug: "common", Name: "Common", IsRare: &field}, nil
+		script := "Common"
+		return &languages.Language{Slug: "common", Name: "Common", IsRare: &field, Script: &script, TypicalSpeakers: &[]string{"Humans"}}, nil
 	})
 	handler := NewGRPCHandler(service, nil)
 	response, err := handler.GetLanguage(ctx, &languagesv1.GetLanguageRequest{Slug: "common"})
@@ -29,7 +30,7 @@ func TestGetLanguageReturnsDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := response.GetLanguage()
-	if got.GetSlug() != "common" || got.GetName() != "Common" || got.IsRare == nil || got.GetIsRare() != false {
+	if got.GetSlug() != "common" || got.GetName() != "Common" || got.IsRare == nil || got.GetIsRare() != false || got.GetScript() != "Common" || len(got.GetTypicalSpeakers()) != 1 {
 		t.Fatalf("unexpected details: %v", got)
 	}
 }

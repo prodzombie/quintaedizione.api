@@ -22,12 +22,17 @@ const (
 )
 
 type Language struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	IsRare        *bool                  `protobuf:"varint,3,opt,name=is_rare,json=isRare,proto3,oneof" json:"is_rare,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Slug            string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	IsRare          *bool                  `protobuf:"varint,3,opt,name=is_rare,json=isRare,proto3,oneof" json:"is_rare,omitempty"`
+	Type            *string                `protobuf:"bytes,4,opt,name=type,proto3,oneof" json:"type,omitempty"`
+	Script          *string                `protobuf:"bytes,5,opt,name=script,proto3,oneof" json:"script,omitempty"`
+	TypicalSpeakers []string               `protobuf:"bytes,6,rep,name=typical_speakers,json=typicalSpeakers,proto3" json:"typical_speakers,omitempty"`
+	Description     []string               `protobuf:"bytes,7,rep,name=description,proto3" json:"description,omitempty"`
+	Note            *string                `protobuf:"bytes,8,opt,name=note,proto3,oneof" json:"note,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Language) Reset() {
@@ -81,17 +86,60 @@ func (x *Language) GetIsRare() bool {
 	return false
 }
 
+func (x *Language) GetType() string {
+	if x != nil && x.Type != nil {
+		return *x.Type
+	}
+	return ""
+}
+
+func (x *Language) GetScript() string {
+	if x != nil && x.Script != nil {
+		return *x.Script
+	}
+	return ""
+}
+
+func (x *Language) GetTypicalSpeakers() []string {
+	if x != nil {
+		return x.TypicalSpeakers
+	}
+	return nil
+}
+
+func (x *Language) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *Language) GetNote() string {
+	if x != nil && x.Note != nil {
+		return *x.Note
+	}
+	return ""
+}
+
 var File_languages_v1_language_proto protoreflect.FileDescriptor
 
 const file_languages_v1_language_proto_rawDesc = "" +
 	"\n" +
-	"\x1blanguages/v1/language.proto\x12\flanguages.v1\"\\\n" +
+	"\x1blanguages/v1/language.proto\x12\flanguages.v1\"\x95\x02\n" +
 	"\bLanguage\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
-	"\ais_rare\x18\x03 \x01(\bH\x00R\x06isRare\x88\x01\x01B\n" +
+	"\ais_rare\x18\x03 \x01(\bH\x00R\x06isRare\x88\x01\x01\x12\x17\n" +
+	"\x04type\x18\x04 \x01(\tH\x01R\x04type\x88\x01\x01\x12\x1b\n" +
+	"\x06script\x18\x05 \x01(\tH\x02R\x06script\x88\x01\x01\x12)\n" +
+	"\x10typical_speakers\x18\x06 \x03(\tR\x0ftypicalSpeakers\x12 \n" +
+	"\vdescription\x18\a \x03(\tR\vdescription\x12\x17\n" +
+	"\x04note\x18\b \x01(\tH\x03R\x04note\x88\x01\x01B\n" +
 	"\n" +
-	"\b_is_rareBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1b\x06proto3"
+	"\b_is_rareB\a\n" +
+	"\x05_typeB\t\n" +
+	"\a_scriptB\a\n" +
+	"\x05_noteBMZKgithub.com/prodzombie/quintaedizione.api/api/proto/languages/v1;languagesv1b\x06proto3"
 
 var (
 	file_languages_v1_language_proto_rawDescOnce sync.Once

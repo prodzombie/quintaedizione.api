@@ -43,10 +43,14 @@ func (r *MongoRepository) GetBySlug(ctx context.Context, slug string) (*language
 		return nil, err
 	}
 
+	var description []string
+	if record.Data.Description != nil {
+		description = []string{*record.Data.Description}
+	}
 	return &languages.Language{
 		Slug:            record.Slug,
 		Name:            record.Data.Name,
-		Description:     record.Data.Description,
+		Description:     description,
 		Type:            record.Data.Type,
 		TypicalSpeakers: record.Data.TypicalSpeakers,
 		Script:          record.Data.Script,
