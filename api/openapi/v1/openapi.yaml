@@ -1094,11 +1094,11 @@ components:
       type: object
       required: [slug, name]
       properties:
-        cost: {type: integer}
-        description: {type: string}
-        name: {type: string}
         slug: {type: string}
+        name: {type: string}
         type: {type: string}
+        cost: {type: integer, format: int64}
+        description: {type: array, items: {type: string}}
     MagicItemDetail:
       type: object
       required: [slug, name]

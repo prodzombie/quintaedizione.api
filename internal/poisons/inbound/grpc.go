@@ -38,5 +38,5 @@ func (h *GRPCHandler) GetPoison(ctx context.Context, req *pb.GetPoisonRequest) (
 		return nil, platformgrpc.ReadError(err, "poison", req.GetSlug())
 	}
 
-	return &pb.GetPoisonResponse{Poison: &pb.Poison{Slug: record.Slug, Name: record.Name, Type: record.Type}}, nil
+	return &pb.GetPoisonResponse{Poison: &pb.Poison{Slug: record.Slug, Name: record.Name, Type: record.Type, Cost: int64(record.Cost), Description: record.Description}}, nil
 }

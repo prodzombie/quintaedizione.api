@@ -5,5 +5,5 @@ type Poison struct {
 	Name        string `json:"name"`
 	Cost        int    `json:"cost"`
 	Type        string `json:"type"`
-	Description string `json:"description"`
+	Description []string `json:"description"`
 }

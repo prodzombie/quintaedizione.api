@@ -2,10 +2,13 @@ syntax = "proto3";
 
 package poisons.v1;
 
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1";
 
 message Poison {
   string slug = 1;
   string name = 2;
   string type = 3;
+  int64 cost = 4;
+  repeated string description = 5;
 }

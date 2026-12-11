@@ -26,6 +26,8 @@ type Poison struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	Cost          int64                  `protobuf:"varint,4,opt,name=cost,proto3" json:"cost,omitempty"`
+	Description   []string               `protobuf:"bytes,5,rep,name=description,proto3" json:"description,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -81,16 +83,32 @@ func (x *Poison) GetType() string {
 	return ""
 }
 
+func (x *Poison) GetCost() int64 {
+	if x != nil {
+		return x.Cost
+	}
+	return 0
+}
+
+func (x *Poison) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
 var File_poisons_v1_poison_proto protoreflect.FileDescriptor
 
 const file_poisons_v1_poison_proto_rawDesc = "" +
 	"\n" +
 	"\x17poisons/v1/poison.proto\x12\n" +
-	"poisons.v1\"D\n" +
+	"poisons.v1\"z\n" +
 	"\x06Poison\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04type\x18\x03 \x01(\tR\x04typeBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
+	"\x04type\x18\x03 \x01(\tR\x04type\x12\x12\n" +
+	"\x04cost\x18\x04 \x01(\x03R\x04cost\x12 \n" +
+	"\vdescription\x18\x05 \x03(\tR\vdescriptionBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/poisons/v1;poisonsv1b\x06proto3"
 
 var (
 	file_poisons_v1_poison_proto_rawDescOnce sync.Once

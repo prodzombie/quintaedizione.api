@@ -20,14 +20,14 @@ func TestGetPoison(t *testing.T) {
 		if got != ctx || slug != "assassins-blood" {
 			t.Fatalf("unexpected lookup context or slug %q", slug)
 		}
-		return &poisons.Poison{Slug: "assassins-blood", Name: "Assassin's Blood", Type: "ingested"}, nil
+		return &poisons.Poison{Slug: "assassins-blood", Name: "Assassin's Blood", Type: "ingested", Cost: 150, Description: []string{"Poison effect."}}, nil
 	})}
 	resp, err := handler.GetPoison(ctx, &pb.GetPoisonRequest{Slug: "assassins-blood"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	detail := resp.GetPoison()
-	if detail.GetSlug() != "assassins-blood" || detail.GetName() != "Assassin's Blood" || detail.GetType() != "ingested" {
+	if detail.GetSlug() != "assassins-blood" || detail.GetName() != "Assassin's Blood" || detail.GetType() != "ingested" || detail.GetCost() != 150 || len(detail.GetDescription()) != 1 || detail.GetDescription()[0] != "Poison effect." {
 		t.Fatalf("GetPoison = %v, want Assassin's Blood with type %q", detail, "ingested")
 	}
 }
