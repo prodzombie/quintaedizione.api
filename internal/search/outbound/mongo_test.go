@@ -1,0 +1,44 @@
+//go:build e2e
+
+package outbound
+
+import (
+	"testing"
+
+	"github.com/google/uuid"
+	"go.mongodb.org/mongo-driver/v2/bson"
+
+	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
+	searchquery "github.com/prodzombie/quintaedizione.api/internal/search"
+	spellsout "github.com/prodzombie/quintaedizione.api/internal/spells/outbound"
+	"github.com/prodzombie/quintaedizione.api/internal/testutil/sliceacceptance"
+)
+
+func TestLoadImportedSpellForSearchAndDetail(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_spell_test_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+
+	const slug = "palla-di-fuoco"
+	_, err := db.Collection("spells").InsertOne(ctx, bson.M{
+		"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": slug,
+		"data": bson.M{"slug": slug, "name": "Palla di fuoco", "desc": "Scaglia una sfera di fuoco."},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatalf("load imported catalog: %v", err)
+	}
+	results := searchquery.NewForEdition(entries, "it", "5.5e").Find("uoc")
+	if len(results) != 1 || results[0].Type != "spells" || results[0].ID != slug || results[0].Name != "Palla di fuoco" {
+		t.Fatalf("loaded entries = %#v; search results = %#v, want the imported spell", entries, results)
+	}
+	detailCtx := cataloglanguage.WithLanguage(ctx, "it")
+	detail, err := spellsout.NewMongoRepository(db, "5.5e").GetByID(detailCtx, slug)
+	if err != nil || detail == nil || (*detail)["slug"] != slug {
+		t.Fatalf("detail lookup = %v, %v; want spell %q", detail, err, slug)
+	}
+}
