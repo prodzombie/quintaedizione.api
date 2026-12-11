@@ -71,7 +71,10 @@ func (h *GRPCHandler) GetSubclass(ctx context.Context, req *classesv1.GetSubclas
 	if err != nil {
 		return nil, platformgrpc.ReadError(err, "subclass", req.GetSlug())
 	}
-	detail := &classesv1.Subclass{Slug: record.Slug, Name: record.Name, Flavor: record.Flavor}
+	detail := &classesv1.Subclass{}
+	if err := platformgrpc.DecodeDetail(subclassDetail(*record), detail); err != nil {
+		return nil, platformgrpc.ReadError(err, "subclass", req.GetSlug())
+	}
 
 	return &classesv1.GetSubclassResponse{Subclass: detail}, nil
 }

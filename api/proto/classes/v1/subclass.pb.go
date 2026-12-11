@@ -7,6 +7,7 @@
 package classesv1
 
 import (
+	v1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,12 +23,19 @@ const (
 )
 
 type Subclass struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Flavor        string                 `protobuf:"bytes,3,opt,name=flavor,proto3" json:"flavor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Slug           string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Flavor         *string                `protobuf:"bytes,3,opt,name=flavor,proto3,oneof" json:"flavor,omitempty"`
+	Class          *v1.Reference          `protobuf:"bytes,4,opt,name=class,proto3" json:"class,omitempty"`
+	Summary        *string                `protobuf:"bytes,5,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	Description    []string               `protobuf:"bytes,6,rep,name=description,proto3" json:"description,omitempty"`
+	Spells         []*SubclassSpell       `protobuf:"bytes,7,rep,name=spells,proto3" json:"spells,omitempty"`
+	SubclassLevels *string                `protobuf:"bytes,8,opt,name=subclass_levels,json=subclassLevels,proto3,oneof" json:"subclass_levels,omitempty"`
+	Features       []*SubclassFeature     `protobuf:"bytes,9,rep,name=features,proto3" json:"features,omitempty"`
+	Progression    *SubclassProgression   `protobuf:"bytes,10,opt,name=progression,proto3" json:"progression,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Subclass) Reset() {
@@ -75,10 +83,155 @@ func (x *Subclass) GetName() string {
 }
 
 func (x *Subclass) GetFlavor() string {
-	if x != nil {
-		return x.Flavor
+	if x != nil && x.Flavor != nil {
+		return *x.Flavor
 	}
 	return ""
+}
+
+func (x *Subclass) GetClass() *v1.Reference {
+	if x != nil {
+		return x.Class
+	}
+	return nil
+}
+
+func (x *Subclass) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *Subclass) GetDescription() []string {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *Subclass) GetSpells() []*SubclassSpell {
+	if x != nil {
+		return x.Spells
+	}
+	return nil
+}
+
+func (x *Subclass) GetSubclassLevels() string {
+	if x != nil && x.SubclassLevels != nil {
+		return *x.SubclassLevels
+	}
+	return ""
+}
+
+func (x *Subclass) GetFeatures() []*SubclassFeature {
+	if x != nil {
+		return x.Features
+	}
+	return nil
+}
+
+func (x *Subclass) GetProgression() *SubclassProgression {
+	if x != nil {
+		return x.Progression
+	}
+	return nil
+}
+
+type SubclassProgression struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Levels        []*Level               `protobuf:"bytes,1,rep,name=levels,proto3" json:"levels,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubclassProgression) Reset() {
+	*x = SubclassProgression{}
+	mi := &file_classes_v1_subclass_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubclassProgression) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubclassProgression) ProtoMessage() {}
+
+func (x *SubclassProgression) ProtoReflect() protoreflect.Message {
+	mi := &file_classes_v1_subclass_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubclassProgression.ProtoReflect.Descriptor instead.
+func (*SubclassProgression) Descriptor() ([]byte, []int) {
+	return file_classes_v1_subclass_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *SubclassProgression) GetLevels() []*Level {
+	if x != nil {
+		return x.Levels
+	}
+	return nil
+}
+
+type Level struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Level         int32                  `protobuf:"varint,1,opt,name=level,proto3" json:"level,omitempty"`
+	Features      []*FeatureDefinition   `protobuf:"bytes,2,rep,name=features,proto3" json:"features,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Level) Reset() {
+	*x = Level{}
+	mi := &file_classes_v1_subclass_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Level) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Level) ProtoMessage() {}
+
+func (x *Level) ProtoReflect() protoreflect.Message {
+	mi := &file_classes_v1_subclass_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Level.ProtoReflect.Descriptor instead.
+func (*Level) Descriptor() ([]byte, []int) {
+	return file_classes_v1_subclass_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Level) GetLevel() int32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *Level) GetFeatures() []*FeatureDefinition {
+	if x != nil {
+		return x.Features
+	}
+	return nil
 }
 
 var File_classes_v1_subclass_proto protoreflect.FileDescriptor
@@ -86,11 +239,28 @@ var File_classes_v1_subclass_proto protoreflect.FileDescriptor
 const file_classes_v1_subclass_proto_rawDesc = "" +
 	"\n" +
 	"\x19classes/v1/subclass.proto\x12\n" +
-	"classes.v1\"J\n" +
+	"classes.v1\x1a\x1acatalog/v1/reference.proto\x1a\x16classes/v1/class.proto\"\xc5\x03\n" +
 	"\bSubclass\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
-	"\x06flavor\x18\x03 \x01(\tR\x06flavorBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
+	"\x06flavor\x18\x03 \x01(\tH\x00R\x06flavor\x88\x01\x01\x12+\n" +
+	"\x05class\x18\x04 \x01(\v2\x15.catalog.v1.ReferenceR\x05class\x12\x1d\n" +
+	"\asummary\x18\x05 \x01(\tH\x01R\asummary\x88\x01\x01\x12 \n" +
+	"\vdescription\x18\x06 \x03(\tR\vdescription\x121\n" +
+	"\x06spells\x18\a \x03(\v2\x19.classes.v1.SubclassSpellR\x06spells\x12,\n" +
+	"\x0fsubclass_levels\x18\b \x01(\tH\x02R\x0esubclassLevels\x88\x01\x01\x127\n" +
+	"\bfeatures\x18\t \x03(\v2\x1b.classes.v1.SubclassFeatureR\bfeatures\x12A\n" +
+	"\vprogression\x18\n" +
+	" \x01(\v2\x1f.classes.v1.SubclassProgressionR\vprogressionB\t\n" +
+	"\a_flavorB\n" +
+	"\n" +
+	"\b_summaryB\x12\n" +
+	"\x10_subclass_levels\"@\n" +
+	"\x13SubclassProgression\x12)\n" +
+	"\x06levels\x18\x01 \x03(\v2\x11.classes.v1.LevelR\x06levels\"X\n" +
+	"\x05Level\x12\x14\n" +
+	"\x05level\x18\x01 \x01(\x05R\x05level\x129\n" +
+	"\bfeatures\x18\x02 \x03(\v2\x1d.classes.v1.FeatureDefinitionR\bfeaturesBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1b\x06proto3"
 
 var (
 	file_classes_v1_subclass_proto_rawDescOnce sync.Once
@@ -104,16 +274,28 @@ func file_classes_v1_subclass_proto_rawDescGZIP() []byte {
 	return file_classes_v1_subclass_proto_rawDescData
 }
 
-var file_classes_v1_subclass_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_classes_v1_subclass_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_classes_v1_subclass_proto_goTypes = []any{
-	(*Subclass)(nil), // 0: classes.v1.Subclass
+	(*Subclass)(nil),            // 0: classes.v1.Subclass
+	(*SubclassProgression)(nil), // 1: classes.v1.SubclassProgression
+	(*Level)(nil),               // 2: classes.v1.Level
+	(*v1.Reference)(nil),        // 3: catalog.v1.Reference
+	(*SubclassSpell)(nil),       // 4: classes.v1.SubclassSpell
+	(*SubclassFeature)(nil),     // 5: classes.v1.SubclassFeature
+	(*FeatureDefinition)(nil),   // 6: classes.v1.FeatureDefinition
 }
 var file_classes_v1_subclass_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	3, // 0: classes.v1.Subclass.class:type_name -> catalog.v1.Reference
+	4, // 1: classes.v1.Subclass.spells:type_name -> classes.v1.SubclassSpell
+	5, // 2: classes.v1.Subclass.features:type_name -> classes.v1.SubclassFeature
+	1, // 3: classes.v1.Subclass.progression:type_name -> classes.v1.SubclassProgression
+	2, // 4: classes.v1.SubclassProgression.levels:type_name -> classes.v1.Level
+	6, // 5: classes.v1.Level.features:type_name -> classes.v1.FeatureDefinition
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_classes_v1_subclass_proto_init() }
@@ -121,13 +303,15 @@ func file_classes_v1_subclass_proto_init() {
 	if File_classes_v1_subclass_proto != nil {
 		return
 	}
+	file_classes_v1_class_proto_init()
+	file_classes_v1_subclass_proto_msgTypes[0].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_classes_v1_subclass_proto_rawDesc), len(file_classes_v1_subclass_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

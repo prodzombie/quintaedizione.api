@@ -2,10 +2,29 @@ syntax = "proto3";
 
 package classes.v1;
 
+import "catalog/v1/reference.proto";
+import "classes/v1/class.proto";
+
 option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1;classesv1";
 
 message Subclass {
   string slug = 1;
   string name = 2;
-  string flavor = 3;
+  optional string flavor = 3;
+  catalog.v1.Reference class = 4;
+  optional string summary = 5;
+  repeated string description = 6;
+  repeated SubclassSpell spells = 7;
+  optional string subclass_levels = 8;
+  repeated SubclassFeature features = 9;
+  SubclassProgression progression = 10;
+}
+
+message SubclassProgression {
+  repeated Level levels = 1;
+}
+
+message Level {
+  int32 level = 1;
+  repeated FeatureDefinition features = 2;
 }

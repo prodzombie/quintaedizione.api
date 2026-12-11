@@ -153,15 +153,15 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 					for slug, levels := range want {
 						rec := httptest.NewRecorder()
 						handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/"+tc.class+"/subclasses/"+slug, nil))
-						var got struct{ Levels []level }
+						var got struct{ Progression struct{ Levels []level } }
 						if rec.Code != http.StatusOK {
 							t.Fatalf("%s: HTTP %d", slug, rec.Code)
 						}
 						if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
 							t.Fatal(err)
 						}
-						if !reflect.DeepEqual(got.Levels, levels) {
-							t.Errorf("%s: subclass levels differ from parent grants (got %d levels, want %d)", slug, len(got.Levels), len(levels))
+						if !reflect.DeepEqual(got.Progression.Levels, levels) {
+							t.Errorf("%s: subclass levels differ from parent grants (got %d levels, want %d)", slug, len(got.Progression.Levels), len(levels))
 						}
 					}
 				})

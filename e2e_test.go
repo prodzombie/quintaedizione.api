@@ -575,15 +575,20 @@ func TestE2E_GetSubclass(t *testing.T) {
 	api.insertSubclass(t, "berserker", "Berserker", "barbarian")
 
 	t.Run("no recorded levels", func(t *testing.T) {
-		var detail struct{ Levels json.RawMessage }
+		var detail struct {
+			Progression struct{ Levels json.RawMessage }
+		}
 		api.get(t, "/v1/classes/barbarian/subclasses/berserker", http.StatusOK, &detail)
-		if string(detail.Levels) != "[]" {
-			t.Fatalf("levels = %s, want []", detail.Levels)
+		if string(detail.Progression.Levels) != "[]" {
+			t.Fatalf("levels = %s, want []", detail.Progression.Levels)
 		}
 	})
 
 	t.Run("existing subclass", func(t *testing.T) {
-		var result subclassPayload
+		var result struct {
+			subclassPayload
+			Description []string `json:"description"`
+		}
 		api.get(t, "/v1/classes/barbarian/subclasses/berserker", http.StatusOK, &result)
 
 		if result.Slug != "berserker" {
@@ -595,7 +600,7 @@ func TestE2E_GetSubclass(t *testing.T) {
 		if result.Class.Slug != "barbarian" {
 			t.Errorf("expected class.slug 'barbarian', got %q", result.Class.Slug)
 		}
-		if result.Description != "Test description for Berserker" {
+		if !reflect.DeepEqual(result.Description, []string{"Test description for Berserker"}) {
 			t.Errorf("unexpected descrizione %q", result.Description)
 		}
 	})

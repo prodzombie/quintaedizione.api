@@ -1554,22 +1554,28 @@ components:
         name: {type: string}
         note: {type: string}
     SubclassDetail:
-      allOf:
-        - $ref: "#/components/schemas/Subclass"
-        - type: object
-          required: [levels]
-          properties:
-            levels:
-              type: array
-              description: Subclass grants ordered by class level. Features retain their grant order within each level.
-              items:
-                type: object
-                required: [level, features]
-                properties:
-                  level: {type: integer}
-                  features:
-                    type: array
-                    items: {$ref: "#/components/schemas/FeatureDefinition"}
+      type: object
+      required: [slug, name]
+      properties:
+        slug: {type: string}
+        name: {type: string}
+        flavor: {type: string}
+        class: {$ref: "#/components/schemas/SRDReference"}
+        summary: {type: string}
+        description: {type: array, items: {type: string}}
+        spells: {$ref: "#/components/schemas/Subclass/properties/spells"}
+        subclass_levels: {type: string}
+        features: {$ref: "#/components/schemas/Subclass/properties/features"}
+        progression: {$ref: "#/components/schemas/SubclassProgression"}
+    SubclassProgression:
+      type: object
+      properties:
+        levels: {type: array, items: {$ref: "#/components/schemas/SubclassLevel"}}
+    SubclassLevel:
+      type: object
+      properties:
+        level: {type: integer, format: int32}
+        features: {type: array, items: {$ref: "#/components/schemas/FeatureDefinition"}}
     Subclass:
       type: object
       required: [slug, name]
