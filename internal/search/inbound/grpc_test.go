@@ -60,3 +60,45 @@ func TestRegisteredSearchRPCUsesRequestedLanguage(t *testing.T) {
 		t.Fatalf("excerpt = %q / %q / %q, want source segments", items[0].GetExcerptBefore(), items[0].GetExcerptMatch(), items[0].GetExcerptAfter())
 	}
 }
+
+func TestD01ListsItalianReferenceForConfiguredEdition(t *testing.T) {
+	service := finderAndLister{
+		finderFunc: func(context.Context, string) ([]search.Result, error) { return nil, nil },
+		list: func(ctx context.Context, token string, size int32) ([]search.Entry, string, string, error) {
+			if token != "" || size != 20 {
+				t.Fatalf("list token/size = %q/%d", token, size)
+			}
+			if language := cataloglanguage.FromContext(ctx); language != "it" {
+				t.Fatalf("list language = %q, want it", language)
+			}
+			return []search.Entry{{Type: "spells", ID: "palla-di-fuoco", Name: "Palla di fuoco"}}, "revision-1", "", nil
+		},
+	}
+	server := platformgrpc.NewServer("")
+	searchv1.RegisterSearchServiceServer(server, NewGRPCHandler(service))
+	listener := bufconn.Listen(1 << 20)
+	go func() { _ = server.Serve(listener) }()
+	t.Cleanup(func() { server.Stop(); _ = listener.Close() })
+	connection, err := grpc.NewClient("passthrough:///search", grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return listener.Dial() }), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = connection.Close() })
+	ctx := metadata.NewOutgoingContext(context.Background(), metadata.Pairs("accept-language", "it"))
+	response, err := searchv1.NewSearchServiceClient(connection).ListSearchDocuments(ctx, &searchv1.ListSearchDocumentsRequest{PageSize: 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(response.GetItems()) != 1 || response.GetItems()[0].GetName() != "Palla di fuoco" || response.GetRevision() != "revision-1" {
+		t.Fatalf("list response = %v", response)
+	}
+}
+
+type finderAndLister struct {
+	finderFunc
+	list func(context.Context, string, int32) ([]search.Entry, string, string, error)
+}
+
+func (s finderAndLister) ListSearchDocuments(ctx context.Context, token string, size int32) ([]search.Entry, string, string, error) {
+	return s.list(ctx, token, size)
+}

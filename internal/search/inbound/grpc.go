@@ -13,6 +13,10 @@ type SearchService interface {
 	Find(context.Context, string) ([]search.Result, error)
 }
 
+type SearchDocumentService interface {
+	ListSearchDocuments(context.Context, string, int32) ([]search.Entry, string, string, error)
+}
+
 type GRPCHandler struct {
 	searchv1.UnimplementedSearchServiceServer
 	service SearchService
@@ -47,6 +51,22 @@ func (h *GRPCHandler) Search(ctx context.Context, request *searchv1.SearchReques
 			}
 		}
 		response.Items = append(response.Items, item)
+	}
+	return response, nil
+}
+
+func (h *GRPCHandler) ListSearchDocuments(ctx context.Context, request *searchv1.ListSearchDocumentsRequest) (*searchv1.ListSearchDocumentsResponse, error) {
+	service, ok := h.service.(SearchDocumentService)
+	if !ok {
+		return nil, status.Error(codes.Internal, "search unavailable")
+	}
+	entries, revision, next, err := service.ListSearchDocuments(ctx, request.GetPageToken(), request.GetPageSize())
+	if err != nil {
+		return nil, status.Error(codes.Internal, "search unavailable")
+	}
+	response := &searchv1.ListSearchDocumentsResponse{Revision: revision, NextPageToken: next, Items: make([]*searchv1.SearchDocument, 0, len(entries))}
+	for _, entry := range entries {
+		response.Items = append(response.Items, &searchv1.SearchDocument{ResourceType: entry.Type, Slug: entry.ID, ClassSlug: entry.ClassSlug, Name: entry.Name})
 	}
 	return response, nil
 }
