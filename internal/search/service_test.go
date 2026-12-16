@@ -148,3 +148,22 @@ func TestD06AttachesEnglishNameByFullIdentity(t *testing.T) {
 		t.Fatalf("items = %#v", items)
 	}
 }
+
+func TestD14CatalogOrderIsStableForScopedIdentityCollisions(t *testing.T) {
+	rows := []Entry{{Type: "subclasses", ID: "same", ClassSlug: "z-class", Name: "Via", Language: "it", Edition: "5.5e"}, {Type: "subclasses", ID: "same", ClassSlug: "a-class", Name: "Via", Language: "it", Edition: "5.5e"}}
+	load := func(values []Entry) *Service {
+		return NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) { return values, nil }))
+	}
+	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
+	first, revision, _, err := load(rows).ListSearchDocuments(ctx, "", 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, otherRevision, _, err := load([]Entry{rows[1], rows[0]}).ListSearchDocuments(ctx, "", 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if revision != otherRevision || len(first) != 2 || first[0].ClassSlug != "a-class" || second[0].ClassSlug != "a-class" {
+		t.Fatalf("orders/revisions = %#v/%q and %#v/%q", first, revision, second, otherRevision)
+	}
+}

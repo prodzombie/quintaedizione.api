@@ -83,7 +83,10 @@ func NewForEdition(entries []Entry, language, edition string) *Query {
 		if a.Type != b.Type {
 			return a.Type < b.Type
 		}
-		return a.ID < b.ID
+		if a.ID != b.ID {
+			return a.ID < b.ID
+		}
+		return a.ClassSlug < b.ClassSlug
 	})
 	return &Query{entries: projection}
 }

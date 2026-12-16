@@ -1,6 +1,7 @@
 package outbound
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 
@@ -46,5 +47,28 @@ func TestD14PreservesNestedVisibleParagraphsWithoutIdentifiers(t *testing.T) {
 	sections := visibleSections(data)
 	if len(sections) != 1 || sections[0].Heading != "Opzione scelta" || sections[0].Text != "Primo paragrafo.\nSecondo paragrafo.\nNota visibile." || strings.Contains(sections[0].Text, "technical-option-id") {
 		t.Fatalf("sections = %#v", sections)
+	}
+}
+
+func TestD14OrdersAllNestedSectionSourcesDeterministically(t *testing.T) {
+	data := bson.M{
+		"proficiency_choices":        bson.A{bson.M{"name": "Second choice", "desc": "B"}, bson.M{"name": "First choice", "note": "A"}},
+		"starting_equipment_options": bson.A{bson.M{"name": "Starting gear", "desc": "C"}},
+	}
+	sections := visibleSections(data)
+	wantIDs := []string{"proficiency_choices/0/second-choice", "proficiency_choices/1/first-choice", "starting_equipment_options/0/starting-gear"}
+	if len(sections) != len(wantIDs) {
+		t.Fatalf("got %d sections, want %#v: %#v", len(sections), wantIDs, sections)
+	}
+	seen := map[string]bool{}
+	for i, section := range sections {
+		if section.ID != wantIDs[i] || seen[section.ID] {
+			t.Fatalf("section %d = %#v; want unique ID %q", i, section, wantIDs[i])
+		}
+		seen[section.ID] = true
+	}
+	other := visibleSections(bson.M{"starting_equipment_options": bson.A{bson.M{"name": "Starting gear", "desc": "C"}}, "proficiency_choices": bson.A{bson.M{"name": "Second choice", "desc": "B"}, bson.M{"name": "First choice", "note": "A"}}})
+	if !reflect.DeepEqual(sections, other) {
+		t.Fatalf("section order depends on BSON map iteration: %#v vs %#v", sections, other)
 	}
 }
