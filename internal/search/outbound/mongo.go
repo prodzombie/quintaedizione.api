@@ -14,7 +14,7 @@ import (
 
 var catalogCollections = []string{
 	"ability-scores", "alignments", "backgrounds", "classes", "conditions", "damage-types",
-	"equipment", "feats", "languages", "magic-items", "monsters", "poisons", "proficiencies",
+	"equipment", "equipment-categories", "feats", "languages", "magic-items", "monsters", "poisons", "proficiencies",
 	"races", "rules", "skills", "spells", "subclasses", "species",
 }
 

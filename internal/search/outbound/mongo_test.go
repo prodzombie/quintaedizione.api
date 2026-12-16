@@ -42,3 +42,21 @@ func TestLoadImportedSpellForSearchAndDetail(t *testing.T) {
 		t.Fatalf("detail lookup = %v, %v; want spell %q", detail, err, slug)
 	}
 }
+
+func TestD04LoadsEquipmentCategoryReference(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_equip_test_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+	_, err := db.Collection("equipment-categories").InsertOne(ctx, bson.M{
+		"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "adventuring-gear",
+		"data": bson.M{"slug": "adventuring-gear", "name": "Equipaggiamento da avventura"},
+	})
+	if err != nil { t.Fatal(err) }
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil { t.Fatal(err) }
+	for _, entry := range entries {
+		if entry.Type == "equipment-categories" && entry.ID == "adventuring-gear" && entry.Name == "Equipaggiamento da avventura" { return }
+	}
+	t.Fatalf("loaded entries = %#v; want equipment category", entries)
+}
