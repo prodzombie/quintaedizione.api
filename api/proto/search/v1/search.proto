@@ -21,3 +21,22 @@ message SearchResult {
 message SearchResponse {
   repeated SearchResult items = 1;
 }
+
+message ListSearchDocumentsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message SearchDocument {
+  string resource_type = 1;
+  string slug = 2;
+  string class_slug = 3;
+  string name = 4;
+  string english_name = 5;
+}
+
+message ListSearchDocumentsResponse {
+  repeated SearchDocument items = 1;
+  string next_page_token = 2;
+  string revision = 3;
+}

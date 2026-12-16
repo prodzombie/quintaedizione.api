@@ -2,6 +2,9 @@ package search
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
 	"sync"
 	"unicode/utf8"
 
@@ -36,6 +39,24 @@ func (s *Service) Find(ctx context.Context, fragment string) ([]Result, error) {
 		return nil, err
 	}
 	return query.Find(fragment), nil
+}
+
+func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSize int32) ([]Entry, string, string, error) {
+	if token != "" {
+		return nil, "", "", fmt.Errorf("invalid search document page token")
+	}
+	language := cataloglanguage.FromContext(ctx)
+	query, err := s.snapshot(ctx, language)
+	if err != nil {
+		return nil, "", "", err
+	}
+	entries := make([]Entry, 0, len(query.entries))
+	hash := sha256.New()
+	for _, item := range query.entries {
+		entries = append(entries, item.entry)
+		_, _ = fmt.Fprintf(hash, "%s\x00%s\x00%s\x00", item.entry.Type, item.entry.ID, item.entry.Name)
+	}
+	return entries, hex.EncodeToString(hash.Sum(nil)), "", nil
 }
 
 func (s *Service) snapshot(ctx context.Context, language string) (*Query, error) {
