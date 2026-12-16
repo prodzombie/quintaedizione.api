@@ -100,7 +100,34 @@ func visibleSections(data any) []search.Section {
 		}
 		sections = append(sections, search.Section{ID: field.id, Heading: field.heading, Text: text})
 	}
+	for _, field := range []struct{ key, id string }{{"actions", "actions"}, {"bonus_actions", "bonus-actions"}, {"reactions", "reactions"}, {"legendary_actions", "legendary-actions"}, {"special_abilities", "traits"}} {
+		for _, action := range arrayValues(documentField(data, field.key)) {
+			heading, _ := documentField(action, "name").(string)
+			if heading == "" {
+				continue
+			}
+			var paragraphs []string
+			appendDescription(documentField(action, "desc"), &paragraphs)
+			text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+			if text == "" {
+				continue
+			}
+			id := field.id + "/" + strings.ReplaceAll(strings.ToLower(strings.TrimSpace(heading)), " ", "-")
+			sections = append(sections, search.Section{ID: id, Heading: heading, Text: text})
+		}
+	}
 	return sections
+}
+
+func arrayValues(value any) []any {
+	switch values := value.(type) {
+	case bson.A:
+		return []any(values)
+	case []any:
+		return values
+	default:
+		return nil
+	}
 }
 
 func quickFacts(kind string, data any) []search.Fact {
