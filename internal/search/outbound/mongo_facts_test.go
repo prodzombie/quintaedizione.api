@@ -35,8 +35,8 @@ func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 }
 
 func TestD12IncludesMonsterActionHeadingAndWording(t *testing.T) {
-	sections := visibleSections(bson.M{"actions": bson.A{bson.M{"name": "Fuga agile", "desc": bson.A{"Il goblin può effettuare l'azione Nascondersi o Disimpegnarsi."}}}})
-	if len(sections) != 1 || sections[0].Heading != "Fuga agile" || sections[0].Text != "Il goblin può effettuare l'azione Nascondersi o Disimpegnarsi." {
+	sections := visibleSections(bson.M{"bonus_actions": bson.A{bson.M{"name": "Fuga agile", "desc": "Il goblin effettua l'azione di Disimpegno o Nascondersi."}}})
+	if len(sections) != 1 || sections[0].ID != "bonus-actions/fuga-agile" || sections[0].Heading != "Fuga agile" || sections[0].Text != "Il goblin effettua l'azione di Disimpegno o Nascondersi." {
 		t.Fatalf("sections = %#v; want action text", sections)
 	}
 }
