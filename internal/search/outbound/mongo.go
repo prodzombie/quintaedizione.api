@@ -53,11 +53,18 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				continue
 			}
 			classSlug, _ := documentField(documentField(data, "class"), "slug").(string)
+			spellLevel := ""
+			if level := documentField(data, "level"); level != nil {
+				spellLevel = fmt.Sprint(level)
+			}
+			spellRange, _ := documentField(data, "range").(string)
+			castingTime, _ := documentField(data, "casting_time").(string)
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
 				Type: collectionName, ID: slug, ClassSlug: classSlug, Name: name,
 				Description: strings.Join(description, "\n"), Language: language, Edition: edition,
+				SpellLevel: spellLevel, SpellRange: spellRange, SpellCastingTime: castingTime,
 			})
 		}
 	}

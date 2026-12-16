@@ -33,6 +33,9 @@ message SearchDocument {
   string class_slug = 3;
   string name = 4;
   string english_name = 5;
+  string spell_level = 6;
+  string spell_range = 7;
+  string spell_casting_time = 8;
 }
 
 message ListSearchDocumentsResponse {
