@@ -196,7 +196,7 @@ func visibleSections(data any) []search.Section {
 			sections = append(sections, search.Section{ID: id, Heading: heading, Text: text})
 		}
 	}
-	for _, key := range []string{"options", "choices", "trait_options", "features"} {
+	for _, key := range []string{"options", "choices", "trait_options", "features", "proficiency_choices", "starting_equipment_options"} {
 		appendNestedSections(documentField(data, key), key, &sections)
 	}
 	return sections
@@ -226,8 +226,13 @@ func appendNestedSections(value any, path string, sections *[]search.Section) {
 			}
 		}
 		if object, ok := node.(bson.M); ok {
-			for key, child := range object {
-				appendNestedSections(child, path+"/"+key, sections)
+			keys := make([]string, 0, len(object))
+			for key := range object {
+				keys = append(keys, key)
+			}
+			sort.Strings(keys)
+			for _, key := range keys {
+				appendNestedSections(object[key], path+"/"+key, sections)
 			}
 		}
 		if object, ok := node.(bson.D); ok {
