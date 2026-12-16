@@ -129,3 +129,33 @@ func TestD08LoadsCombatFactsForMonster(t *testing.T) {
 	}
 	t.Fatalf("entries = %#v; want CA 15, HP 10, GS 1/4", entries)
 }
+
+func TestD09PreservesKnownZeroChallengeRating(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_zero_rating_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+	_, err := db.Collection("monsters").InsertMany(ctx, []any{
+		bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "zero", "data": bson.M{"slug": "zero", "name": "Cespuglio risvegliato", "challenge_rating": "0"}},
+		bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "missing", "data": bson.M{"slug": "missing", "name": "Sfida assente"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	zeroPresent, missingAbsent := false, false
+	for _, entry := range entries {
+		if entry.ID == "zero" && entry.MonsterChallengeRating != nil && *entry.MonsterChallengeRating == 0 {
+			zeroPresent = true
+		}
+		if entry.ID == "missing" && entry.MonsterChallengeRating == nil {
+			missingAbsent = true
+		}
+	}
+	if !zeroPresent || !missingAbsent {
+		t.Fatalf("entries = %#v; zero present=%v missing absent=%v", entries, zeroPresent, missingAbsent)
+	}
+}
