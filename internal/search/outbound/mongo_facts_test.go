@@ -25,3 +25,10 @@ func TestD10SelectsFirstShortFactForNoncombatReferences(t *testing.T) {
 		})
 	}
 }
+
+func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
+	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
+	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
+		t.Fatalf("sections = %#v; want separate original paragraphs", sections)
+	}
+}

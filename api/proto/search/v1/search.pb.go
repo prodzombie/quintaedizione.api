@@ -267,6 +267,7 @@ type SearchDocument struct {
 	MonsterHitPoints       *int32                 `protobuf:"varint,10,opt,name=monster_hit_points,json=monsterHitPoints,proto3,oneof" json:"monster_hit_points,omitempty"`
 	MonsterChallengeRating *float64               `protobuf:"fixed64,11,opt,name=monster_challenge_rating,json=monsterChallengeRating,proto3,oneof" json:"monster_challenge_rating,omitempty"`
 	QuickFacts             []*QuickFact           `protobuf:"bytes,12,rep,name=quick_facts,json=quickFacts,proto3" json:"quick_facts,omitempty"`
+	Sections               []*SearchSection       `protobuf:"bytes,13,rep,name=sections,proto3" json:"sections,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -385,6 +386,13 @@ func (x *SearchDocument) GetQuickFacts() []*QuickFact {
 	return nil
 }
 
+func (x *SearchDocument) GetSections() []*SearchSection {
+	if x != nil {
+		return x.Sections
+	}
+	return nil
+}
+
 type QuickFact struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
@@ -437,6 +445,66 @@ func (x *QuickFact) GetValue() string {
 	return ""
 }
 
+type SearchSection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SectionId     string                 `protobuf:"bytes,1,opt,name=section_id,json=sectionId,proto3" json:"section_id,omitempty"`
+	Heading       string                 `protobuf:"bytes,2,opt,name=heading,proto3" json:"heading,omitempty"`
+	Text          string                 `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchSection) Reset() {
+	*x = SearchSection{}
+	mi := &file_search_v1_search_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchSection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchSection) ProtoMessage() {}
+
+func (x *SearchSection) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchSection.ProtoReflect.Descriptor instead.
+func (*SearchSection) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SearchSection) GetSectionId() string {
+	if x != nil {
+		return x.SectionId
+	}
+	return ""
+}
+
+func (x *SearchSection) GetHeading() string {
+	if x != nil {
+		return x.Heading
+	}
+	return ""
+}
+
+func (x *SearchSection) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
 type ListSearchDocumentsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*SearchDocument      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -448,7 +516,7 @@ type ListSearchDocumentsResponse struct {
 
 func (x *ListSearchDocumentsResponse) Reset() {
 	*x = ListSearchDocumentsResponse{}
-	mi := &file_search_v1_search_proto_msgTypes[6]
+	mi := &file_search_v1_search_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -460,7 +528,7 @@ func (x *ListSearchDocumentsResponse) String() string {
 func (*ListSearchDocumentsResponse) ProtoMessage() {}
 
 func (x *ListSearchDocumentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_search_v1_search_proto_msgTypes[6]
+	mi := &file_search_v1_search_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -473,7 +541,7 @@ func (x *ListSearchDocumentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSearchDocumentsResponse.ProtoReflect.Descriptor instead.
 func (*ListSearchDocumentsResponse) Descriptor() ([]byte, []int) {
-	return file_search_v1_search_proto_rawDescGZIP(), []int{6}
+	return file_search_v1_search_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListSearchDocumentsResponse) GetItems() []*SearchDocument {
@@ -518,7 +586,7 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"\x1aListSearchDocumentsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\xce\x04\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x84\x05\n" +
 	"\x0eSearchDocument\x12#\n" +
 	"\rresource_type\x18\x01 \x01(\tR\fresourceType\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x1d\n" +
@@ -536,14 +604,20 @@ const file_search_v1_search_proto_rawDesc = "" +
 	" \x01(\x05H\x02R\x10monsterHitPoints\x88\x01\x01\x12=\n" +
 	"\x18monster_challenge_rating\x18\v \x01(\x01H\x03R\x16monsterChallengeRating\x88\x01\x01\x125\n" +
 	"\vquick_facts\x18\f \x03(\v2\x14.search.v1.QuickFactR\n" +
-	"quickFactsB\x0e\n" +
+	"quickFacts\x124\n" +
+	"\bsections\x18\r \x03(\v2\x18.search.v1.SearchSectionR\bsectionsB\x0e\n" +
 	"\f_spell_levelB\x16\n" +
 	"\x14_monster_armor_classB\x15\n" +
 	"\x13_monster_hit_pointsB\x1b\n" +
 	"\x19_monster_challenge_rating\"7\n" +
 	"\tQuickFact\x12\x14\n" +
 	"\x05label\x18\x01 \x01(\tR\x05label\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\x92\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\\\n" +
+	"\rSearchSection\x12\x1d\n" +
+	"\n" +
+	"section_id\x18\x01 \x01(\tR\tsectionId\x12\x18\n" +
+	"\aheading\x18\x02 \x01(\tR\aheading\x12\x12\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\"\x92\x01\n" +
 	"\x1bListSearchDocumentsResponse\x12/\n" +
 	"\x05items\x18\x01 \x03(\v2\x19.search.v1.SearchDocumentR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1a\n" +
@@ -561,7 +635,7 @@ func file_search_v1_search_proto_rawDescGZIP() []byte {
 	return file_search_v1_search_proto_rawDescData
 }
 
-var file_search_v1_search_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_search_v1_search_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_search_v1_search_proto_goTypes = []any{
 	(*SearchRequest)(nil),               // 0: search.v1.SearchRequest
 	(*SearchResult)(nil),                // 1: search.v1.SearchResult
@@ -569,17 +643,19 @@ var file_search_v1_search_proto_goTypes = []any{
 	(*ListSearchDocumentsRequest)(nil),  // 3: search.v1.ListSearchDocumentsRequest
 	(*SearchDocument)(nil),              // 4: search.v1.SearchDocument
 	(*QuickFact)(nil),                   // 5: search.v1.QuickFact
-	(*ListSearchDocumentsResponse)(nil), // 6: search.v1.ListSearchDocumentsResponse
+	(*SearchSection)(nil),               // 6: search.v1.SearchSection
+	(*ListSearchDocumentsResponse)(nil), // 7: search.v1.ListSearchDocumentsResponse
 }
 var file_search_v1_search_proto_depIdxs = []int32{
 	1, // 0: search.v1.SearchResponse.items:type_name -> search.v1.SearchResult
 	5, // 1: search.v1.SearchDocument.quick_facts:type_name -> search.v1.QuickFact
-	4, // 2: search.v1.ListSearchDocumentsResponse.items:type_name -> search.v1.SearchDocument
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	6, // 2: search.v1.SearchDocument.sections:type_name -> search.v1.SearchSection
+	4, // 3: search.v1.ListSearchDocumentsResponse.items:type_name -> search.v1.SearchDocument
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_search_v1_search_proto_init() }
@@ -594,7 +670,7 @@ func file_search_v1_search_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_search_v1_search_proto_rawDesc), len(file_search_v1_search_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
