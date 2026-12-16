@@ -69,7 +69,7 @@ func (h *GRPCHandler) ListSearchDocuments(ctx context.Context, request *searchv1
 	}
 	response := &searchv1.ListSearchDocumentsResponse{Revision: revision, NextPageToken: next, Items: make([]*searchv1.SearchDocument, 0, len(entries))}
 	for _, entry := range entries {
-		response.Items = append(response.Items, &searchv1.SearchDocument{ResourceType: entry.Type, Slug: entry.ID, ClassSlug: entry.ClassSlug, Name: entry.Name, EnglishName: entry.EnglishName, SpellLevel: entry.SpellLevel, SpellRange: entry.SpellRange, SpellCastingTime: entry.SpellCastingTime})
+		response.Items = append(response.Items, &searchv1.SearchDocument{ResourceType: entry.Type, Slug: entry.ID, ClassSlug: entry.ClassSlug, Name: entry.Name, EnglishName: entry.EnglishName, SpellLevel: entry.SpellLevel, SpellRange: entry.SpellRange, SpellCastingTime: entry.SpellCastingTime, MonsterArmorClass: entry.MonsterArmorClass, MonsterHitPoints: entry.MonsterHitPoints, MonsterChallengeRating: entry.MonsterChallengeRating})
 	}
 	return response, nil
 }

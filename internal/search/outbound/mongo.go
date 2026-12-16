@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -53,22 +54,71 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				continue
 			}
 			classSlug, _ := documentField(documentField(data, "class"), "slug").(string)
-			spellLevel := ""
-			if level := documentField(data, "level"); level != nil {
-				spellLevel = fmt.Sprint(level)
+			var spellLevel *int32
+			var spellRange, castingTime string
+			var armorClass, hitPoints *int32
+			var challengeRating *float64
+			if collectionName == "spells" {
+				spellLevel = int32Pointer(documentField(data, "level"))
+				spellRange, _ = documentField(data, "range").(string)
+				castingTime, _ = documentField(data, "casting_time").(string)
 			}
-			spellRange, _ := documentField(data, "range").(string)
-			castingTime, _ := documentField(data, "casting_time").(string)
+			if collectionName == "monsters" {
+				armor := documentField(data, "armor_class")
+				if values, ok := armor.(bson.A); ok && len(values) > 0 {
+					armor = documentField(values[0], "value")
+				}
+				armorClass = int32Pointer(armor)
+				hitPoints = int32Pointer(documentField(data, "hit_points"))
+				challengeRating = challengeRatingPointer(documentField(data, "challenge_rating"))
+			}
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
 				Type: collectionName, ID: slug, ClassSlug: classSlug, Name: name,
 				Description: strings.Join(description, "\n"), Language: language, Edition: edition,
 				SpellLevel: spellLevel, SpellRange: spellRange, SpellCastingTime: castingTime,
+				MonsterArmorClass: armorClass, MonsterHitPoints: hitPoints, MonsterChallengeRating: challengeRating,
 			})
 		}
 	}
 	return entries, nil
+}
+
+func int32Pointer(value any) *int32 {
+	switch v := value.(type) {
+	case int32:
+		return &v
+	case int64:
+		n := int32(v)
+		return &n
+	case int:
+		n := int32(v)
+		return &n
+	default:
+		return nil
+	}
+}
+
+func challengeRatingPointer(value any) *float64 {
+	if value == nil {
+		return nil
+	}
+	text := fmt.Sprint(value)
+	if strings.Contains(text, "/") {
+		parts := strings.SplitN(text, "/", 2)
+		numerator, firstErr := strconv.ParseFloat(parts[0], 64)
+		denominator, secondErr := strconv.ParseFloat(parts[1], 64)
+		if firstErr == nil && secondErr == nil && denominator != 0 {
+			rating := numerator / denominator
+			return &rating
+		}
+	}
+	rating, err := strconv.ParseFloat(text, 64)
+	if err != nil {
+		return nil
+	}
+	return &rating
 }
 
 func documentField(value any, name string) any {

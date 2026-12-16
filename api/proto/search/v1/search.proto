@@ -33,9 +33,12 @@ message SearchDocument {
   string class_slug = 3;
   string name = 4;
   string english_name = 5;
-  string spell_level = 6;
+  optional int32 spell_level = 6;
   string spell_range = 7;
   string spell_casting_time = 8;
+  optional int32 monster_armor_class = 9;
+  optional int32 monster_hit_points = 10;
+  optional double monster_challenge_rating = 11;
 }
 
 message ListSearchDocumentsResponse {

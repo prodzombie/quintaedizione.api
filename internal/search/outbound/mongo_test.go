@@ -102,9 +102,30 @@ func TestD07LoadsCastingFactsForFireball(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, entry := range entries {
-		if entry.ID == "fireball" && entry.SpellLevel == "3" && entry.SpellRange == "45 metri" && entry.SpellCastingTime == "1 azione" {
+		if entry.ID == "fireball" && entry.SpellLevel != nil && *entry.SpellLevel == 3 && entry.SpellRange == "45 metri" && entry.SpellCastingTime == "1 azione" {
 			return
 		}
 	}
 	t.Fatalf("entries = %#v; want spell summary tuple", entries)
+}
+
+func TestD08LoadsCombatFactsForMonster(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_monster_facts_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+	_, err := db.Collection("monsters").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "goblin-guerriero", "data": bson.M{"slug": "goblin-guerriero", "name": "Goblin guerriero", "armor_class": bson.A{bson.M{"value": int32(15)}}, "hit_points": int32(10), "challenge_rating": "1/4"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.ID == "goblin-guerriero" && entry.MonsterArmorClass != nil && *entry.MonsterArmorClass == 15 && entry.MonsterHitPoints != nil && *entry.MonsterHitPoints == 10 && entry.MonsterChallengeRating != nil && *entry.MonsterChallengeRating == 0.25 {
+			return
+		}
+	}
+	t.Fatalf("entries = %#v; want CA 15, HP 10, GS 1/4", entries)
 }
