@@ -26,7 +26,6 @@ var sourcePaths = map[string]map[string]string{
 		"material":           "casting.components.material",
 		"range":              "targeting.range",
 		"area_of_effect":     "targeting.area_of_effect",
-		"measurement":        "targeting.area_of_effect.measurement",
 		"duration":           "duration.text",
 		"concentration":      "duration.concentration",
 		"attack_type":        "effects.attack_type",
