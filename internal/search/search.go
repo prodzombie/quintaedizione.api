@@ -14,6 +14,7 @@ type Entry struct {
 	ID          string
 	ClassSlug   string
 	Name        string
+	EnglishName string
 	Description string
 	Language    string
 	Edition     string
