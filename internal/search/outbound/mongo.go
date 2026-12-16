@@ -272,18 +272,17 @@ func arrayValues(value any) []any {
 
 func quickFacts(kind string, data any) []search.Fact {
 	candidates := map[string][]struct{ label, field string }{
-		"classes":              {{"Dado vita", "hit_die"}},
-		"subclasses":           {{"Classe", "class.name"}},
-		"backgrounds":          {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
-		"feats":                {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
-		"species":              {{"Taglia", "size"}, {"Velocità", "speed"}},
-		"races":                {{"Taglia", "size"}, {"Velocità", "speed"}},
-		"equipment":            {{"Costo", "cost"}, {"Categoria", "equipment_category.name"}},
-		"poisons":              {{"Costo", "cost"}, {"Tipo", "type"}},
-		"magic-items":          {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
-		"proficiencies":        {{"Categoria", "type"}, {"Ambito", "classes"}},
-		"languages":            {{"Categoria", "type"}},
-		"equipment-categories": {{"Categoria", "name"}},
+		"classes":       {{"Dado vita", "hit_die"}},
+		"subclasses":    {{"Classe", "class.name"}},
+		"backgrounds":   {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
+		"feats":         {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
+		"species":       {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"races":         {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"equipment":     {{"Costo", "cost"}, {"Categoria", "equipment_category.name"}},
+		"poisons":       {{"Costo", "cost"}, {"Tipo", "type"}},
+		"magic-items":   {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
+		"proficiencies": {{"Categoria", "type"}, {"Ambito", "classes"}},
+		"languages":     {{"Categoria", "type"}},
 	}
 	for _, candidate := range candidates[kind] {
 		if value := shortValue(dottedField(data, candidate.field)); value != "" {
@@ -308,33 +307,42 @@ func shortValue(value any) string {
 	case nil:
 		return ""
 	case string:
-		return strings.TrimSpace(v)
+		return shortFactText(v)
 	case int, int32, int64, float32, float64:
-		return fmt.Sprint(v)
+		return shortFactText(fmt.Sprint(v))
+	case bool:
+		if v {
+			return "Richiesta"
+		}
+		return "Non richiesta"
 	case bson.M, bson.D:
-		for _, key := range []string{"name", "value", "desc"} {
+		quantity, unit := documentField(v, "quantity"), documentField(v, "unit")
+		if quantity != nil && unit != nil {
+			return shortFactText(fmt.Sprint(quantity) + " " + fmt.Sprint(unit))
+		}
+		for _, key := range []string{"name", "value"} {
 			if text, ok := documentField(v, key).(string); ok {
-				return strings.TrimSpace(text)
+				return shortFactText(strings.TrimSpace(text))
 			}
 		}
 	case bson.A:
-		values := make([]string, 0, len(v))
-		for _, item := range v {
-			if text := shortValue(item); text != "" {
-				values = append(values, text)
-			}
+		if len(v) > 0 {
+			return shortValue(v[0])
 		}
-		return strings.Join(values, ", ")
 	case []any:
-		values := make([]string, 0, len(v))
-		for _, item := range v {
-			if text := shortValue(item); text != "" {
-				values = append(values, text)
-			}
+		if len(v) > 0 {
+			return shortValue(v[0])
 		}
-		return strings.Join(values, ", ")
 	}
 	return ""
+}
+
+func shortFactText(text string) string {
+	runes := []rune(strings.TrimSpace(text))
+	if len(runes) > 80 {
+		return string(runes[:80])
+	}
+	return string(runes)
 }
 
 func int32Pointer(value any) *int32 {
