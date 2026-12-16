@@ -62,6 +62,20 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 		entries = append(entries, item.entry)
 		_, _ = fmt.Fprintf(hash, "%s\x00%s\x00%s\x00", item.entry.Type, item.entry.ID, item.entry.Name)
 	}
+	english, err := s.loader.Load(ctx, s.edition, "en")
+	if err != nil {
+		return nil, "", "", err
+	}
+	aliases := make(map[entryIdentity]string, len(english))
+	for _, entry := range english {
+		if entry.Language != "en" || entry.Edition != s.edition {
+			continue
+		}
+		aliases[entryIdentity{entry.Type, entry.ID, entry.ClassSlug}] = entry.Name
+	}
+	for i := range entries {
+		entries[i].EnglishName = aliases[entryIdentity{entries[i].Type, entries[i].ID, entries[i].ClassSlug}]
+	}
 	revision := hex.EncodeToString(hash.Sum(nil))
 	offset := 0
 	if token != "" {
@@ -98,6 +112,8 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 	}
 	return entries[offset:end], revision, next, nil
 }
+
+type entryIdentity struct{ kind, slug, parent string }
 
 func (s *Service) snapshot(ctx context.Context, language string) (*Query, error) {
 	s.mu.Lock()

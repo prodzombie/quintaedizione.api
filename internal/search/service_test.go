@@ -113,3 +113,21 @@ func TestD03RejectsContinuationFromDifferentCatalogRevision(t *testing.T) {
 		t.Fatal("stale continuation succeeded after refresh")
 	}
 }
+
+func TestD06AttachesEnglishNameByFullIdentity(t *testing.T) {
+	rows := []Entry{
+		{Type: "subclasses", ID: "shared", ClassSlug: "barbarian", Name: "Via A", Language: "it", Edition: "5.5e"},
+		{Type: "subclasses", ID: "shared", ClassSlug: "fighter", Name: "Via B", Language: "it", Edition: "5.5e"},
+		{Type: "subclasses", ID: "shared", ClassSlug: "barbarian", Name: "Way A", Language: "en", Edition: "5.5e"},
+		{Type: "subclasses", ID: "shared", ClassSlug: "barbarian", Name: "Way old", Language: "en", Edition: "5e"},
+	}
+	s := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) { return rows, nil }))
+	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
+	items, _, _, err := s.ListSearchDocuments(ctx, "", 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(items) != 2 || items[0].EnglishName != "Way A" || items[1].EnglishName != "" {
+		t.Fatalf("items = %#v", items)
+	}
+}
