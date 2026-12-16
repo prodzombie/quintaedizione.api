@@ -3,8 +3,11 @@ package search
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"fmt"
+	"strconv"
+	"strings"
 	"sync"
 	"unicode/utf8"
 
@@ -42,9 +45,6 @@ func (s *Service) Find(ctx context.Context, fragment string) ([]Result, error) {
 }
 
 func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSize int32) ([]Entry, string, string, error) {
-	if token != "" {
-		return nil, "", "", fmt.Errorf("invalid search document page token")
-	}
 	language := cataloglanguage.FromContext(ctx)
 	query, err := s.snapshot(ctx, language)
 	if err != nil {
@@ -56,7 +56,38 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 		entries = append(entries, item.entry)
 		_, _ = fmt.Fprintf(hash, "%s\x00%s\x00%s\x00", item.entry.Type, item.entry.ID, item.entry.Name)
 	}
-	return entries, hex.EncodeToString(hash.Sum(nil)), "", nil
+	revision := hex.EncodeToString(hash.Sum(nil))
+	offset := 0
+	if token != "" {
+		decoded, err := base64.RawURLEncoding.DecodeString(token)
+		if err != nil {
+			return nil, "", "", fmt.Errorf("invalid search document page token")
+		}
+		parts := strings.SplitN(string(decoded), ":", 2)
+		if len(parts) != 2 {
+			return nil, "", "", fmt.Errorf("invalid search document page token")
+		}
+		offset, err = strconv.Atoi(parts[1])
+		if err != nil || offset < 0 || offset > len(entries) {
+			return nil, "", "", fmt.Errorf("invalid search document page token")
+		}
+	}
+	size := int(pageSize)
+	if size <= 0 {
+		size = 20
+	}
+	if size > 100 {
+		size = 100
+	}
+	end := offset + size
+	if end > len(entries) {
+		end = len(entries)
+	}
+	next := ""
+	if end < len(entries) {
+		next = base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("%s:%d", revision, end)))
+	}
+	return entries[offset:end], revision, next, nil
 }
 
 func (s *Service) snapshot(ctx context.Context, language string) (*Query, error) {

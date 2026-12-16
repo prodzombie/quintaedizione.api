@@ -3,6 +3,7 @@ package search
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
@@ -72,5 +73,25 @@ func TestServiceLoadsLocalizedProjectionOnce(t *testing.T) {
 	}
 	if loads != 1 {
 		t.Fatalf("projection loaded %d times, want once", loads)
+	}
+}
+
+func TestD02ContinuesAfterFullSearchDocumentPage(t *testing.T) {
+	entries := make([]Entry, 21)
+	for i := range entries {
+		entries[i] = Entry{Type: "spells", ID: fmt.Sprintf("spell-%02d", i), Name: fmt.Sprintf("Spell %02d", i), Language: "it", Edition: "5.5e"}
+	}
+	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) { return entries, nil }))
+	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
+	first, revision, token, err := service.ListSearchDocuments(ctx, "", 20)
+	if err != nil || len(first) != 20 || token == "" {
+		t.Fatalf("first page len/token/error = %d/%q/%v", len(first), token, err)
+	}
+	second, nextRevision, next, err := service.ListSearchDocuments(ctx, token, 20)
+	if err != nil || len(second) != 1 || next != "" || nextRevision != revision {
+		t.Fatalf("second page = %d/%q/%q/%v", len(second), next, nextRevision, err)
+	}
+	if got := append(first, second...); len(got) != 21 || got[20].ID != "spell-20" {
+		t.Fatalf("walked entries = %v", got)
 	}
 }
