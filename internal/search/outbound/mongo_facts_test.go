@@ -79,3 +79,22 @@ func TestD11UsesOneDescriptionLocatorWhenBothFieldsExist(t *testing.T) {
 		t.Fatalf("sections = %#v; want one complete description section", sections)
 	}
 }
+
+func TestD10ProjectsStructuredCostAndAttunementWithoutRepeatingNames(t *testing.T) {
+	cost := quickFacts("equipment", bson.M{"cost": bson.M{"quantity": 2, "unit": "gp"}, "equipment_category": bson.M{"name": "Armi"}})
+	if len(cost) != 1 || cost[0].Label != "Costo" || cost[0].Value != "2 gp" {
+		t.Fatalf("cost fact = %#v", cost)
+	}
+	attunement := quickFacts("magic-items", bson.M{"attunement": true})
+	if len(attunement) != 1 || attunement[0].Label != "Sintonizzazione" || attunement[0].Value != "Richiesta" {
+		t.Fatalf("attunement fact = %#v", attunement)
+	}
+	category := quickFacts("equipment-categories", bson.M{"name": "Equipaggiamento d'avventura"})
+	if len(category) != 0 {
+		t.Fatalf("category repeats its own title: %#v", category)
+	}
+	prose := quickFacts("rules", bson.M{"desc": "Long rule paragraph."})
+	if len(prose) != 0 {
+		t.Fatalf("prose used as a quick fact: %#v", prose)
+	}
+}
