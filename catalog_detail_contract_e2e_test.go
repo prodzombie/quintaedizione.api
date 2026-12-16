@@ -127,6 +127,12 @@ func TestImportedDetailContracts(t *testing.T) {
 						if err := checkSourceDetail(resource, record, detail); err != nil {
 							t.Fatalf("%s: %v", slug, err)
 						}
+						if edition == "5.5e" && lang == "it" && resource == "Spells" && slug == "fireball" {
+							measurement, ok := detailAt(detail, "targeting.area_of_effect.measurement").(map[string]any)
+							if !ok || measurement["kind"] != "radius" || measurement["value"] != float64(6) || measurement["unit"] != "m" {
+								t.Fatalf("fireball measurement = %#v, want radius 6 m", measurement)
+							}
+						}
 						if resource == "Proficiencies" {
 							subject := record["reference"].(map[string]any)
 							if strings.Contains(subject["url"].(string), "/equipment-categories/") {
