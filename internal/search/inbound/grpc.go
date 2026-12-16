@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"errors"
 
 	searchv1 "github.com/prodzombie/quintaedizione.api/api/proto/search/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/search"
@@ -62,7 +63,7 @@ func (h *GRPCHandler) ListSearchDocuments(ctx context.Context, request *searchv1
 	}
 	entries, revision, next, err := service.ListSearchDocuments(ctx, request.GetPageToken(), request.GetPageSize())
 	if err != nil {
-		if request.GetPageToken() != "" {
+		if errors.Is(err, search.ErrInvalidPageToken) {
 			return nil, status.Error(codes.InvalidArgument, "invalid search document page token")
 		}
 		return nil, status.Error(codes.Internal, "search unavailable")
