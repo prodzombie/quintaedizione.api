@@ -21,9 +21,15 @@ type Entry struct {
 	MonsterArmorClass      *int32
 	MonsterHitPoints       *int32
 	MonsterChallengeRating *float64
+	QuickFacts             []Fact
 	Description            string
 	Language               string
 	Edition                string
+}
+
+type Fact struct {
+	Label string
+	Value string
 }
 
 type Segment struct {

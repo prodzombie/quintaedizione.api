@@ -39,6 +39,12 @@ message SearchDocument {
   optional int32 monster_armor_class = 9;
   optional int32 monster_hit_points = 10;
   optional double monster_challenge_rating = 11;
+  repeated QuickFact quick_facts = 12;
+}
+
+message QuickFact {
+  string label = 1;
+  string value = 2;
 }
 
 message ListSearchDocumentsResponse {
