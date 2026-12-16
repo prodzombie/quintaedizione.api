@@ -86,7 +86,46 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 			})
 		}
 	}
+	if err := r.appendClassFeatureSections(ctx, edition, language, &entries); err != nil {
+		return nil, err
+	}
 	return entries, nil
+}
+
+func (r *MongoRepository) appendClassFeatureSections(ctx context.Context, edition, language string, entries *[]search.Entry) error {
+	cursor, err := r.db.Collection("features").Find(ctx, bson.M{"edition": edition, "language": language})
+	if err != nil {
+		return fmt.Errorf("find class features for search: %w", err)
+	}
+	defer cursor.Close(ctx)
+	var records []bson.M
+	if err := cursor.All(ctx, &records); err != nil {
+		return fmt.Errorf("read class features for search: %w", err)
+	}
+	for _, record := range records {
+		data := record["data"]
+		classSlug, _ := documentField(documentField(data, "class"), "index").(string)
+		if classSlug == "" {
+			classSlug, _ = documentField(documentField(data, "class"), "slug").(string)
+		}
+		name, _ := documentField(data, "name").(string)
+		levelName, _ := documentField(documentField(data, "level"), "name").(string)
+		var paragraphs []string
+		appendDescription(documentField(data, "description"), &paragraphs)
+		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+		if classSlug == "" || name == "" || text == "" {
+			continue
+		}
+		if levelName != "" {
+			name += " · " + levelName
+		}
+		for i := range *entries {
+			if (*entries)[i].Type == "classes" && (*entries)[i].ID == classSlug {
+				(*entries)[i].Sections = append((*entries)[i].Sections, search.Section{ID: "features/" + name, Heading: name, Text: text})
+			}
+		}
+	}
+	return nil
 }
 
 func visibleSections(data any) []search.Section {

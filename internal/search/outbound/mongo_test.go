@@ -159,3 +159,32 @@ func TestD09PreservesKnownZeroChallengeRating(t *testing.T) {
 		t.Fatalf("entries = %#v; zero present=%v missing absent=%v", entries, zeroPresent, missingAbsent)
 	}
 }
+
+func TestD13AttachesLevelFeatureToOwningClass(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_class_feature_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+	_, err := db.Collection("classes").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "barbarian", "data": bson.M{"slug": "barbarian", "name": "Barbaro"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Collection("features").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "barbarian-rage", "data": bson.M{"slug": "barbarian-rage", "name": "Ira", "class": bson.M{"index": "barbarian", "name": "Barbaro"}, "level": bson.M{"name": "Barbaro 1"}, "description": "Il barbaro entra in ira."}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.ID == "barbarian" {
+			for _, section := range entry.Sections {
+				if section.Heading == "Ira · Barbaro 1" && section.Text == "Il barbaro entra in ira." {
+					return
+				}
+			}
+		}
+	}
+	t.Fatalf("entries = %#v; want Ira feature section on Barbaro", entries)
+}
