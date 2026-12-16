@@ -1,6 +1,7 @@
 package outbound
 
 import (
+	"strings"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -37,5 +38,13 @@ func TestD12IncludesMonsterActionHeadingAndWording(t *testing.T) {
 	sections := visibleSections(bson.M{"actions": bson.A{bson.M{"name": "Fuga agile", "desc": bson.A{"Il goblin può effettuare l'azione Nascondersi o Disimpegnarsi."}}}})
 	if len(sections) != 1 || sections[0].Heading != "Fuga agile" || sections[0].Text != "Il goblin può effettuare l'azione Nascondersi o Disimpegnarsi." {
 		t.Fatalf("sections = %#v; want action text", sections)
+	}
+}
+
+func TestD14PreservesNestedVisibleParagraphsWithoutIdentifiers(t *testing.T) {
+	data := bson.M{"options": bson.A{bson.M{"index": "technical-option-id", "name": "Opzione scelta", "desc": bson.A{"Primo paragrafo.", "Secondo paragrafo."}, "note": "Nota visibile."}}}
+	sections := visibleSections(data)
+	if len(sections) != 1 || sections[0].Heading != "Opzione scelta" || sections[0].Text != "Primo paragrafo.\nSecondo paragrafo.\nNota visibile." || strings.Contains(sections[0].Text, "technical-option-id") {
+		t.Fatalf("sections = %#v", sections)
 	}
 }
