@@ -10,14 +10,17 @@ const MinimumFragmentCodePoints = 3
 
 // Entry is one catalog record available to the shared search query.
 type Entry struct {
-	Type        string
-	ID          string
-	ClassSlug   string
-	Name        string
-	EnglishName string
-	Description string
-	Language    string
-	Edition     string
+	Type             string
+	ID               string
+	ClassSlug        string
+	Name             string
+	EnglishName      string
+	SpellLevel       string
+	SpellRange       string
+	SpellCastingTime string
+	Description      string
+	Language         string
+	Edition          string
 }
 
 type Segment struct {

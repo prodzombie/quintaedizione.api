@@ -52,11 +52,17 @@ func TestD04LoadsEquipmentCategoryReference(t *testing.T) {
 		"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "adventuring-gear",
 		"data": bson.M{"slug": "adventuring-gear", "name": "Equipaggiamento da avventura"},
 	})
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, entry := range entries {
-		if entry.Type == "equipment-categories" && entry.ID == "adventuring-gear" && entry.Name == "Equipaggiamento da avventura" { return }
+		if entry.Type == "equipment-categories" && entry.ID == "adventuring-gear" && entry.Name == "Equipaggiamento da avventura" {
+			return
+		}
 	}
 	t.Fatalf("loaded entries = %#v; want equipment category", entries)
 }
@@ -67,9 +73,38 @@ func TestD05LoadsSubclassParentClassSlug(t *testing.T) {
 	db := client.Database("search_subclass_" + uuid.NewString())
 	t.Cleanup(func() { _ = db.Drop(t.Context()) })
 	_, err := db.Collection("subclasses").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "path-of-the-berserker", "data": bson.M{"slug": "path-of-the-berserker", "name": "Cammino del Berserker", "class": bson.M{"slug": "barbarian"}}})
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
-	if err != nil { t.Fatal(err) }
-	for _, entry := range entries { if entry.ID == "path-of-the-berserker" && entry.ClassSlug == "barbarian" { return } }
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.ID == "path-of-the-berserker" && entry.ClassSlug == "barbarian" {
+			return
+		}
+	}
 	t.Fatalf("entries = %#v; want subclass parent barbarian", entries)
+}
+
+func TestD07LoadsCastingFactsForFireball(t *testing.T) {
+	client := sliceacceptance.Connect(t)
+	ctx := t.Context()
+	db := client.Database("search_spell_facts_" + uuid.NewString())
+	t.Cleanup(func() { _ = db.Drop(t.Context()) })
+	_, err := db.Collection("spells").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "fireball", "data": bson.M{"slug": "fireball", "name": "Palla di fuoco", "level": int32(3), "range": "45 metri", "casting_time": "1 azione"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.ID == "fireball" && entry.SpellLevel == "3" && entry.SpellRange == "45 metri" && entry.SpellCastingTime == "1 azione" {
+			return
+		}
+	}
+	t.Fatalf("entries = %#v; want spell summary tuple", entries)
 }
