@@ -117,7 +117,7 @@ func (r *MongoRepository) appendClassFeatureSections(ctx context.Context, editio
 	if len(classes) == 0 {
 		return nil
 	}
-	cursor, err := r.db.Collection("features").Find(ctx, bson.M{"edition": edition, "language": language, "data.class.index": bson.M{"$in": classes}})
+	cursor, err := r.db.Collection("features").Find(ctx, bson.M{"edition": edition, "language": language, "$or": bson.A{bson.M{"data.class.slug": bson.M{"$in": classes}}, bson.M{"data.class.index": bson.M{"$in": classes}}}})
 	if err != nil {
 		return fmt.Errorf("find class features for search: %w", err)
 	}
