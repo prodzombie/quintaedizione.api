@@ -146,6 +146,11 @@ func TestImportedDetailContracts(t *testing.T) {
 								t.Fatalf("acid-splash measurement = %#v, want radius 1.5 m", measurement)
 							}
 						}
+						if edition == "5.5e" && lang == "it" && resource == "Spells" && slug == "alarm" {
+							if measurement := detailAt(detail, "targeting.area_of_effect.measurement"); measurement != nil {
+								t.Fatalf("alarm has no verified measurement, got %#v", measurement)
+							}
+						}
 						if resource == "Proficiencies" {
 							subject := record["reference"].(map[string]any)
 							if strings.Contains(subject["url"].(string), "/equipment-categories/") {
