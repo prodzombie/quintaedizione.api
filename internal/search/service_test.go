@@ -91,8 +91,24 @@ func TestD02ContinuesAfterFullSearchDocumentPage(t *testing.T) {
 	if err != nil || len(second) != 1 || next != "" || nextRevision != revision {
 		t.Fatalf("second page = %d/%q/%q/%v", len(second), next, nextRevision, err)
 	}
-	if got := append(first, second...); len(got) != 21 || got[20].ID != "spell-20" {
-		t.Fatalf("walked entries = %v", got)
+	got := append(first, second...)
+	if len(got) != 21 {
+		t.Fatalf("walked %d entries, want 21", len(got))
+	}
+	for i, entry := range got {
+		if want := fmt.Sprintf("spell-%02d", i); entry.ID != want {
+			t.Fatalf("entry %d = %q, want %q", i, entry.ID, want)
+		}
+	}
+	if _, _, _, err := service.ListSearchDocuments(ctx, "", 20); err != nil {
+		t.Fatalf("repeated first page = %v", err)
+	}
+	if got := append(got[:20:20], second...); len(got) != 21 || got[20].ID != "spell-20" {
+		t.Fatalf("append to a page affected later data: %v", got)
+	}
+	third, _, _, err := service.ListSearchDocuments(ctx, token, 20)
+	if err != nil || len(third) != 1 || third[0].ID != "spell-20" {
+		t.Fatalf("repeated continuation = %#v, %v", third, err)
 	}
 }
 
@@ -101,16 +117,17 @@ func TestD03RejectsContinuationFromDifferentCatalogRevision(t *testing.T) {
 	for i := range entries {
 		entries[i] = Entry{Type: "spells", ID: fmt.Sprintf("spell-%02d", i), Name: fmt.Sprintf("Spell %02d", i), Language: "it", Edition: "5.5e"}
 	}
-	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) { return entries, nil }))
+	loader := loaderFunc(func(context.Context, string, string) ([]Entry, error) { return entries, nil })
+	service := NewService("5.5e", loader)
 	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
 	_, _, token, err := service.ListSearchDocuments(ctx, "", 20)
 	if err != nil {
 		t.Fatal(err)
 	}
 	entries[0].Name = "Changed"
-	service.Refresh()
-	if _, _, _, err := service.ListSearchDocuments(ctx, token, 20); err == nil {
-		t.Fatal("stale continuation succeeded after refresh")
+	refreshedService := NewService("5.5e", loader)
+	if _, _, _, err := refreshedService.ListSearchDocuments(ctx, token, 20); !errors.Is(err, ErrInvalidPageToken) {
+		t.Fatalf("stale continuation error = %v, want invalid page token", err)
 	}
 }
 
