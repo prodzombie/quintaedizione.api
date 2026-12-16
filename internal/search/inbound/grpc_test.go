@@ -62,18 +62,21 @@ func TestRegisteredSearchRPCUsesRequestedLanguage(t *testing.T) {
 }
 
 func TestD01ListsItalianReferenceForConfiguredEdition(t *testing.T) {
-	service := finderAndLister{
-		finderFunc: func(context.Context, string) ([]search.Result, error) { return nil, nil },
-		list: func(ctx context.Context, token string, size int32) ([]search.Entry, string, string, error) {
-			if token != "" || size != 20 {
-				t.Fatalf("list token/size = %q/%d", token, size)
-			}
-			if language := cataloglanguage.FromContext(ctx); language != "it" {
-				t.Fatalf("list language = %q, want it", language)
-			}
-			return []search.Entry{{Type: "spells", ID: "palla-di-fuoco", Name: "Palla di fuoco"}}, "revision-1", "", nil
-		},
+	all := []search.Entry{
+		{Type: "spells", ID: "palla-di-fuoco", Name: "Palla di fuoco", Edition: "5.5e", Language: "it"},
+		{Type: "spells", ID: "fireball", Name: "Fireball", Edition: "5.5e", Language: "en"},
+		{Type: "spells", ID: "fireball", Name: "Palla di fuoco 2014", Edition: "5e", Language: "it"},
+		{Type: "spells", ID: "fireball", Name: "Fireball 2014", Edition: "5e", Language: "en"},
 	}
+	service := search.NewService("5.5e", searchLoaderFunc(func(_ context.Context, edition, language string) ([]search.Entry, error) {
+		var selected []search.Entry
+		for _, entry := range all {
+			if entry.Edition == edition && entry.Language == language {
+				selected = append(selected, entry)
+			}
+		}
+		return selected, nil
+	}))
 	server := platformgrpc.NewServer("")
 	searchv1.RegisterSearchServiceServer(server, NewGRPCHandler(service))
 	listener := bufconn.Listen(1 << 20)
@@ -89,16 +92,13 @@ func TestD01ListsItalianReferenceForConfiguredEdition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(response.GetItems()) != 1 || response.GetItems()[0].GetName() != "Palla di fuoco" || response.GetRevision() != "revision-1" {
+	if len(response.GetItems()) != 1 || response.GetItems()[0].GetResourceType() != "spells" || response.GetItems()[0].GetSlug() != "palla-di-fuoco" || response.GetItems()[0].GetName() != "Palla di fuoco" || response.GetRevision() == "" {
 		t.Fatalf("list response = %v", response)
 	}
 }
 
-type finderAndLister struct {
-	finderFunc
-	list func(context.Context, string, int32) ([]search.Entry, string, string, error)
-}
+type searchLoaderFunc func(context.Context, string, string) ([]search.Entry, error)
 
-func (s finderAndLister) ListSearchDocuments(ctx context.Context, token string, size int32) ([]search.Entry, string, string, error) {
-	return s.list(ctx, token, size)
+func (f searchLoaderFunc) Load(ctx context.Context, edition, language string) ([]search.Entry, error) {
+	return f(ctx, edition, language)
 }
