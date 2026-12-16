@@ -95,3 +95,21 @@ func TestD02ContinuesAfterFullSearchDocumentPage(t *testing.T) {
 		t.Fatalf("walked entries = %v", got)
 	}
 }
+
+func TestD03RejectsContinuationFromDifferentCatalogRevision(t *testing.T) {
+	entries := make([]Entry, 21)
+	for i := range entries {
+		entries[i] = Entry{Type: "spells", ID: fmt.Sprintf("spell-%02d", i), Name: fmt.Sprintf("Spell %02d", i), Language: "it", Edition: "5.5e"}
+	}
+	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) { return entries, nil }))
+	ctx := cataloglanguage.WithLanguage(context.Background(), "it")
+	_, _, token, err := service.ListSearchDocuments(ctx, "", 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries[0].Name = "Changed"
+	service.Refresh()
+	if _, _, _, err := service.ListSearchDocuments(ctx, token, 20); err == nil {
+		t.Fatal("stale continuation succeeded after refresh")
+	}
+}

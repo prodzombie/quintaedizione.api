@@ -32,6 +32,12 @@ func NewService(edition string, loader Loader) *Service {
 	return &Service{edition: edition, loader: loader, snapshots: make(map[string]*Query)}
 }
 
+func (s *Service) Refresh() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.snapshots = make(map[string]*Query)
+}
+
 func (s *Service) Find(ctx context.Context, fragment string) ([]Result, error) {
 	if utf8.RuneCountInString(fragment) < MinimumFragmentCodePoints {
 		return []Result{}, nil
@@ -66,6 +72,9 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 		parts := strings.SplitN(string(decoded), ":", 2)
 		if len(parts) != 2 {
 			return nil, "", "", fmt.Errorf("invalid search document page token")
+		}
+		if parts[0] != revision {
+			return nil, "", "", fmt.Errorf("search document page token belongs to a different catalog revision")
 		}
 		offset, err = strconv.Atoi(parts[1])
 		if err != nil || offset < 0 || offset > len(entries) {
