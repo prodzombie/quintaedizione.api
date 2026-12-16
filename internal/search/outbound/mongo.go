@@ -73,6 +73,7 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				challengeRating = challengeRatingPointer(documentField(data, "challenge_rating"))
 			}
 			facts := quickFacts(collectionName, data)
+			sections := visibleSections(data)
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
@@ -81,10 +82,25 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				SpellLevel: spellLevel, SpellRange: spellRange, SpellCastingTime: castingTime,
 				MonsterArmorClass: armorClass, MonsterHitPoints: hitPoints, MonsterChallengeRating: challengeRating,
 				QuickFacts: facts,
+				Sections:   sections,
 			})
 		}
 	}
 	return entries, nil
+}
+
+func visibleSections(data any) []search.Section {
+	sections := make([]search.Section, 0, 2)
+	for _, field := range []struct{ key, id, heading string }{{"desc", "description", "Descrizione"}, {"description", "description", "Descrizione"}, {"higher_level", "higher-level", "Ai livelli superiori"}} {
+		var paragraphs []string
+		appendDescription(documentField(data, field.key), &paragraphs)
+		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+		if text == "" {
+			continue
+		}
+		sections = append(sections, search.Section{ID: field.id, Heading: field.heading, Text: text})
+	}
+	return sections
 }
 
 func quickFacts(kind string, data any) []search.Fact {

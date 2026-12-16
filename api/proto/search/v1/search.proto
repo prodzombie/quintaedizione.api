@@ -40,11 +40,18 @@ message SearchDocument {
   optional int32 monster_hit_points = 10;
   optional double monster_challenge_rating = 11;
   repeated QuickFact quick_facts = 12;
+  repeated SearchSection sections = 13;
 }
 
 message QuickFact {
   string label = 1;
   string value = 2;
+}
+
+message SearchSection {
+  string section_id = 1;
+  string heading = 2;
+  string text = 3;
 }
 
 message ListSearchDocumentsResponse {

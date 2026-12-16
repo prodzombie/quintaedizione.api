@@ -73,6 +73,9 @@ func (h *GRPCHandler) ListSearchDocuments(ctx context.Context, request *searchv1
 		for _, fact := range entry.QuickFacts {
 			item.QuickFacts = append(item.QuickFacts, &searchv1.QuickFact{Label: fact.Label, Value: fact.Value})
 		}
+		for _, section := range entry.Sections {
+			item.Sections = append(item.Sections, &searchv1.SearchSection{SectionId: section.ID, Heading: section.Heading, Text: section.Text})
+		}
 		response.Items = append(response.Items, item)
 	}
 	return response, nil
