@@ -254,17 +254,20 @@ func (x *ListSearchDocumentsRequest) GetPageToken() string {
 }
 
 type SearchDocument struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	ResourceType     string                 `protobuf:"bytes,1,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
-	Slug             string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
-	ClassSlug        string                 `protobuf:"bytes,3,opt,name=class_slug,json=classSlug,proto3" json:"class_slug,omitempty"`
-	Name             string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	EnglishName      string                 `protobuf:"bytes,5,opt,name=english_name,json=englishName,proto3" json:"english_name,omitempty"`
-	SpellLevel       string                 `protobuf:"bytes,6,opt,name=spell_level,json=spellLevel,proto3" json:"spell_level,omitempty"`
-	SpellRange       string                 `protobuf:"bytes,7,opt,name=spell_range,json=spellRange,proto3" json:"spell_range,omitempty"`
-	SpellCastingTime string                 `protobuf:"bytes,8,opt,name=spell_casting_time,json=spellCastingTime,proto3" json:"spell_casting_time,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ResourceType           string                 `protobuf:"bytes,1,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
+	Slug                   string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	ClassSlug              string                 `protobuf:"bytes,3,opt,name=class_slug,json=classSlug,proto3" json:"class_slug,omitempty"`
+	Name                   string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	EnglishName            string                 `protobuf:"bytes,5,opt,name=english_name,json=englishName,proto3" json:"english_name,omitempty"`
+	SpellLevel             *int32                 `protobuf:"varint,6,opt,name=spell_level,json=spellLevel,proto3,oneof" json:"spell_level,omitempty"`
+	SpellRange             string                 `protobuf:"bytes,7,opt,name=spell_range,json=spellRange,proto3" json:"spell_range,omitempty"`
+	SpellCastingTime       string                 `protobuf:"bytes,8,opt,name=spell_casting_time,json=spellCastingTime,proto3" json:"spell_casting_time,omitempty"`
+	MonsterArmorClass      *int32                 `protobuf:"varint,9,opt,name=monster_armor_class,json=monsterArmorClass,proto3,oneof" json:"monster_armor_class,omitempty"`
+	MonsterHitPoints       *int32                 `protobuf:"varint,10,opt,name=monster_hit_points,json=monsterHitPoints,proto3,oneof" json:"monster_hit_points,omitempty"`
+	MonsterChallengeRating *float64               `protobuf:"fixed64,11,opt,name=monster_challenge_rating,json=monsterChallengeRating,proto3,oneof" json:"monster_challenge_rating,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *SearchDocument) Reset() {
@@ -332,11 +335,11 @@ func (x *SearchDocument) GetEnglishName() string {
 	return ""
 }
 
-func (x *SearchDocument) GetSpellLevel() string {
-	if x != nil {
-		return x.SpellLevel
+func (x *SearchDocument) GetSpellLevel() int32 {
+	if x != nil && x.SpellLevel != nil {
+		return *x.SpellLevel
 	}
-	return ""
+	return 0
 }
 
 func (x *SearchDocument) GetSpellRange() string {
@@ -351,6 +354,27 @@ func (x *SearchDocument) GetSpellCastingTime() string {
 		return x.SpellCastingTime
 	}
 	return ""
+}
+
+func (x *SearchDocument) GetMonsterArmorClass() int32 {
+	if x != nil && x.MonsterArmorClass != nil {
+		return *x.MonsterArmorClass
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetMonsterHitPoints() int32 {
+	if x != nil && x.MonsterHitPoints != nil {
+		return *x.MonsterHitPoints
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetMonsterChallengeRating() float64 {
+	if x != nil && x.MonsterChallengeRating != nil {
+		return *x.MonsterChallengeRating
+	}
+	return 0
 }
 
 type ListSearchDocumentsResponse struct {
@@ -434,19 +458,27 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"\x1aListSearchDocumentsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\x8f\x02\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x97\x04\n" +
 	"\x0eSearchDocument\x12#\n" +
 	"\rresource_type\x18\x01 \x01(\tR\fresourceType\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x1d\n" +
 	"\n" +
 	"class_slug\x18\x03 \x01(\tR\tclassSlug\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12!\n" +
-	"\fenglish_name\x18\x05 \x01(\tR\venglishName\x12\x1f\n" +
-	"\vspell_level\x18\x06 \x01(\tR\n" +
-	"spellLevel\x12\x1f\n" +
+	"\fenglish_name\x18\x05 \x01(\tR\venglishName\x12$\n" +
+	"\vspell_level\x18\x06 \x01(\x05H\x00R\n" +
+	"spellLevel\x88\x01\x01\x12\x1f\n" +
 	"\vspell_range\x18\a \x01(\tR\n" +
 	"spellRange\x12,\n" +
-	"\x12spell_casting_time\x18\b \x01(\tR\x10spellCastingTime\"\x92\x01\n" +
+	"\x12spell_casting_time\x18\b \x01(\tR\x10spellCastingTime\x123\n" +
+	"\x13monster_armor_class\x18\t \x01(\x05H\x01R\x11monsterArmorClass\x88\x01\x01\x121\n" +
+	"\x12monster_hit_points\x18\n" +
+	" \x01(\x05H\x02R\x10monsterHitPoints\x88\x01\x01\x12=\n" +
+	"\x18monster_challenge_rating\x18\v \x01(\x01H\x03R\x16monsterChallengeRating\x88\x01\x01B\x0e\n" +
+	"\f_spell_levelB\x16\n" +
+	"\x14_monster_armor_classB\x15\n" +
+	"\x13_monster_hit_pointsB\x1b\n" +
+	"\x19_monster_challenge_rating\"\x92\x01\n" +
 	"\x1bListSearchDocumentsResponse\x12/\n" +
 	"\x05items\x18\x01 \x03(\v2\x19.search.v1.SearchDocumentR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1a\n" +
@@ -488,6 +520,7 @@ func file_search_v1_search_proto_init() {
 	if File_search_v1_search_proto != nil {
 		return
 	}
+	file_search_v1_search_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
