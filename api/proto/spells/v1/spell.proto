@@ -41,6 +41,13 @@ message Targeting {
 message Area {
   string type = 1;
   int32 size = 2;
+  Measurement measurement = 3;
+}
+
+message Measurement {
+  string kind = 1;
+  double value = 2;
+  string unit = 3;
 }
 
 message Duration {

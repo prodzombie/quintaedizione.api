@@ -322,6 +322,7 @@ type Area struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	Size          int32                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	Measurement   *Measurement           `protobuf:"bytes,3,opt,name=measurement,proto3" json:"measurement,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -370,6 +371,73 @@ func (x *Area) GetSize() int32 {
 	return 0
 }
 
+func (x *Area) GetMeasurement() *Measurement {
+	if x != nil {
+		return x.Measurement
+	}
+	return nil
+}
+
+type Measurement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Value         float64                `protobuf:"fixed64,2,opt,name=value,proto3" json:"value,omitempty"`
+	Unit          string                 `protobuf:"bytes,3,opt,name=unit,proto3" json:"unit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Measurement) Reset() {
+	*x = Measurement{}
+	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Measurement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Measurement) ProtoMessage() {}
+
+func (x *Measurement) ProtoReflect() protoreflect.Message {
+	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Measurement.ProtoReflect.Descriptor instead.
+func (*Measurement) Descriptor() ([]byte, []int) {
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Measurement) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *Measurement) GetValue() float64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+func (x *Measurement) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
 type Duration struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Text          *string                `protobuf:"bytes,1,opt,name=text,proto3,oneof" json:"text,omitempty"`
@@ -380,7 +448,7 @@ type Duration struct {
 
 func (x *Duration) Reset() {
 	*x = Duration{}
-	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	mi := &file_spells_v1_spell_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -392,7 +460,7 @@ func (x *Duration) String() string {
 func (*Duration) ProtoMessage() {}
 
 func (x *Duration) ProtoReflect() protoreflect.Message {
-	mi := &file_spells_v1_spell_proto_msgTypes[5]
+	mi := &file_spells_v1_spell_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -405,7 +473,7 @@ func (x *Duration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Duration.ProtoReflect.Descriptor instead.
 func (*Duration) Descriptor() ([]byte, []int) {
-	return file_spells_v1_spell_proto_rawDescGZIP(), []int{5}
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Duration) GetText() string {
@@ -434,7 +502,7 @@ type Effects struct {
 
 func (x *Effects) Reset() {
 	*x = Effects{}
-	mi := &file_spells_v1_spell_proto_msgTypes[6]
+	mi := &file_spells_v1_spell_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -446,7 +514,7 @@ func (x *Effects) String() string {
 func (*Effects) ProtoMessage() {}
 
 func (x *Effects) ProtoReflect() protoreflect.Message {
-	mi := &file_spells_v1_spell_proto_msgTypes[6]
+	mi := &file_spells_v1_spell_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -459,7 +527,7 @@ func (x *Effects) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Effects.ProtoReflect.Descriptor instead.
 func (*Effects) Descriptor() ([]byte, []int) {
-	return file_spells_v1_spell_proto_rawDescGZIP(), []int{6}
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Effects) GetAttackType() string {
@@ -501,7 +569,7 @@ type Save struct {
 
 func (x *Save) Reset() {
 	*x = Save{}
-	mi := &file_spells_v1_spell_proto_msgTypes[7]
+	mi := &file_spells_v1_spell_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +581,7 @@ func (x *Save) String() string {
 func (*Save) ProtoMessage() {}
 
 func (x *Save) ProtoReflect() protoreflect.Message {
-	mi := &file_spells_v1_spell_proto_msgTypes[7]
+	mi := &file_spells_v1_spell_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -526,7 +594,7 @@ func (x *Save) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Save.ProtoReflect.Descriptor instead.
 func (*Save) Descriptor() ([]byte, []int) {
-	return file_spells_v1_spell_proto_rawDescGZIP(), []int{7}
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Save) GetDcType() *v1.Reference {
@@ -561,7 +629,7 @@ type Damage struct {
 
 func (x *Damage) Reset() {
 	*x = Damage{}
-	mi := &file_spells_v1_spell_proto_msgTypes[8]
+	mi := &file_spells_v1_spell_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -573,7 +641,7 @@ func (x *Damage) String() string {
 func (*Damage) ProtoMessage() {}
 
 func (x *Damage) ProtoReflect() protoreflect.Message {
-	mi := &file_spells_v1_spell_proto_msgTypes[8]
+	mi := &file_spells_v1_spell_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -586,7 +654,7 @@ func (x *Damage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Damage.ProtoReflect.Descriptor instead.
 func (*Damage) Descriptor() ([]byte, []int) {
-	return file_spells_v1_spell_proto_rawDescGZIP(), []int{8}
+	return file_spells_v1_spell_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Damage) GetDamageType() *v1.Reference {
@@ -648,10 +716,15 @@ const file_spells_v1_spell_proto_rawDesc = "" +
 	"\tTargeting\x12\x19\n" +
 	"\x05range\x18\x01 \x01(\tH\x00R\x05range\x88\x01\x01\x125\n" +
 	"\x0earea_of_effect\x18\x02 \x01(\v2\x0f.spells.v1.AreaR\fareaOfEffectB\b\n" +
-	"\x06_range\".\n" +
+	"\x06_range\"h\n" +
 	"\x04Area\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
-	"\x04size\x18\x02 \x01(\x05R\x04size\"i\n" +
+	"\x04size\x18\x02 \x01(\x05R\x04size\x128\n" +
+	"\vmeasurement\x18\x03 \x01(\v2\x16.spells.v1.MeasurementR\vmeasurement\"K\n" +
+	"\vMeasurement\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value\x12\x12\n" +
+	"\x04unit\x18\x03 \x01(\tR\x04unit\"i\n" +
 	"\bDuration\x12\x17\n" +
 	"\x04text\x18\x01 \x01(\tH\x00R\x04text\x88\x01\x01\x12)\n" +
 	"\rconcentration\x18\x02 \x01(\bH\x01R\rconcentration\x88\x01\x01B\a\n" +
@@ -698,44 +771,46 @@ func file_spells_v1_spell_proto_rawDescGZIP() []byte {
 	return file_spells_v1_spell_proto_rawDescData
 }
 
-var file_spells_v1_spell_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_spells_v1_spell_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_spells_v1_spell_proto_goTypes = []any{
 	(*Spell)(nil),        // 0: spells.v1.Spell
 	(*Casting)(nil),      // 1: spells.v1.Casting
 	(*Components)(nil),   // 2: spells.v1.Components
 	(*Targeting)(nil),    // 3: spells.v1.Targeting
 	(*Area)(nil),         // 4: spells.v1.Area
-	(*Duration)(nil),     // 5: spells.v1.Duration
-	(*Effects)(nil),      // 6: spells.v1.Effects
-	(*Save)(nil),         // 7: spells.v1.Save
-	(*Damage)(nil),       // 8: spells.v1.Damage
-	nil,                  // 9: spells.v1.Effects.HealAtSlotLevelEntry
-	nil,                  // 10: spells.v1.Damage.DamageAtSlotLevelEntry
-	nil,                  // 11: spells.v1.Damage.DamageAtCharacterLevelEntry
-	(*v1.Reference)(nil), // 12: catalog.v1.Reference
+	(*Measurement)(nil),  // 5: spells.v1.Measurement
+	(*Duration)(nil),     // 6: spells.v1.Duration
+	(*Effects)(nil),      // 7: spells.v1.Effects
+	(*Save)(nil),         // 8: spells.v1.Save
+	(*Damage)(nil),       // 9: spells.v1.Damage
+	nil,                  // 10: spells.v1.Effects.HealAtSlotLevelEntry
+	nil,                  // 11: spells.v1.Damage.DamageAtSlotLevelEntry
+	nil,                  // 12: spells.v1.Damage.DamageAtCharacterLevelEntry
+	(*v1.Reference)(nil), // 13: catalog.v1.Reference
 }
 var file_spells_v1_spell_proto_depIdxs = []int32{
-	12, // 0: spells.v1.Spell.school:type_name -> catalog.v1.Reference
-	12, // 1: spells.v1.Spell.classes:type_name -> catalog.v1.Reference
-	12, // 2: spells.v1.Spell.subclasses:type_name -> catalog.v1.Reference
+	13, // 0: spells.v1.Spell.school:type_name -> catalog.v1.Reference
+	13, // 1: spells.v1.Spell.classes:type_name -> catalog.v1.Reference
+	13, // 2: spells.v1.Spell.subclasses:type_name -> catalog.v1.Reference
 	1,  // 3: spells.v1.Spell.casting:type_name -> spells.v1.Casting
 	3,  // 4: spells.v1.Spell.targeting:type_name -> spells.v1.Targeting
-	5,  // 5: spells.v1.Spell.duration:type_name -> spells.v1.Duration
-	6,  // 6: spells.v1.Spell.effects:type_name -> spells.v1.Effects
+	6,  // 5: spells.v1.Spell.duration:type_name -> spells.v1.Duration
+	7,  // 6: spells.v1.Spell.effects:type_name -> spells.v1.Effects
 	2,  // 7: spells.v1.Casting.components:type_name -> spells.v1.Components
 	4,  // 8: spells.v1.Targeting.area_of_effect:type_name -> spells.v1.Area
-	7,  // 9: spells.v1.Effects.saving_throw:type_name -> spells.v1.Save
-	8,  // 10: spells.v1.Effects.damage:type_name -> spells.v1.Damage
-	9,  // 11: spells.v1.Effects.heal_at_slot_level:type_name -> spells.v1.Effects.HealAtSlotLevelEntry
-	12, // 12: spells.v1.Save.dc_type:type_name -> catalog.v1.Reference
-	12, // 13: spells.v1.Damage.damage_type:type_name -> catalog.v1.Reference
-	10, // 14: spells.v1.Damage.damage_at_slot_level:type_name -> spells.v1.Damage.DamageAtSlotLevelEntry
-	11, // 15: spells.v1.Damage.damage_at_character_level:type_name -> spells.v1.Damage.DamageAtCharacterLevelEntry
-	16, // [16:16] is the sub-list for method output_type
-	16, // [16:16] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	5,  // 9: spells.v1.Area.measurement:type_name -> spells.v1.Measurement
+	8,  // 10: spells.v1.Effects.saving_throw:type_name -> spells.v1.Save
+	9,  // 11: spells.v1.Effects.damage:type_name -> spells.v1.Damage
+	10, // 12: spells.v1.Effects.heal_at_slot_level:type_name -> spells.v1.Effects.HealAtSlotLevelEntry
+	13, // 13: spells.v1.Save.dc_type:type_name -> catalog.v1.Reference
+	13, // 14: spells.v1.Damage.damage_type:type_name -> catalog.v1.Reference
+	11, // 15: spells.v1.Damage.damage_at_slot_level:type_name -> spells.v1.Damage.DamageAtSlotLevelEntry
+	12, // 16: spells.v1.Damage.damage_at_character_level:type_name -> spells.v1.Damage.DamageAtCharacterLevelEntry
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_spells_v1_spell_proto_init() }
@@ -747,16 +822,16 @@ func file_spells_v1_spell_proto_init() {
 	file_spells_v1_spell_proto_msgTypes[1].OneofWrappers = []any{}
 	file_spells_v1_spell_proto_msgTypes[2].OneofWrappers = []any{}
 	file_spells_v1_spell_proto_msgTypes[3].OneofWrappers = []any{}
-	file_spells_v1_spell_proto_msgTypes[5].OneofWrappers = []any{}
 	file_spells_v1_spell_proto_msgTypes[6].OneofWrappers = []any{}
 	file_spells_v1_spell_proto_msgTypes[7].OneofWrappers = []any{}
+	file_spells_v1_spell_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spells_v1_spell_proto_rawDesc), len(file_spells_v1_spell_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

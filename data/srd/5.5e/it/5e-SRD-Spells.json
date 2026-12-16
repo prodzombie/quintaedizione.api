@@ -5546,7 +5546,12 @@
     },
     "area_of_effect": {
       "type": "sphere",
-      "size": 20
+      "size": 20,
+      "measurement": {
+        "kind": "radius",
+        "value": 6,
+        "unit": "m"
+      }
     },
     "description": "Una scia di luce brillante parte dall'incantatore e sfreccia fino a un punto a sua scelta entro gittata, provocando un'esplosione infuocata con un profondo boato. Ogni creatura presente in una sfera dal raggio di 6 metri e centrata su quel punto deve effettuare un tiro salvezza su Destrezza, subendo 8d6 danni da fuoco in caso di fallimento, o la metà dei danni in caso di successo.\n\nGli oggetti infiammabili nell'area che non sono indossati o trasportati iniziano a bruciare.",
     "higher_level": "I danni aumentano di 1d6 per ogni slot di livello superiore al 3º."
