@@ -15,9 +15,11 @@ import (
 
 var catalogCollections = []string{
 	"ability-scores", "alignments", "backgrounds", "classes", "conditions", "damage-types",
-	"equipment", "equipment-categories", "feats", "languages", "magic-items", "monsters", "poisons", "proficiencies",
+	"equipment", "feats", "languages", "magic-items", "monsters", "poisons", "proficiencies",
 	"races", "rules", "skills", "spells", "subclasses", "species",
 }
+
+var searchDocumentCollections = append(append([]string(nil), catalogCollections...), "equipment-categories")
 
 type MongoRepository struct {
 	db *mongo.Database
@@ -28,8 +30,16 @@ func NewMongoRepository(db *mongo.Database) *MongoRepository {
 }
 
 func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([]search.Entry, error) {
+	return r.load(ctx, edition, language, catalogCollections, false)
+}
+
+func (r *MongoRepository) LoadSearchDocuments(ctx context.Context, edition, language string) ([]search.Entry, error) {
+	return r.load(ctx, edition, language, searchDocumentCollections, true)
+}
+
+func (r *MongoRepository) load(ctx context.Context, edition, language string, collections []string, documents bool) ([]search.Entry, error) {
 	var entries []search.Entry
-	for _, collectionName := range catalogCollections {
+	for _, collectionName := range collections {
 		collection := r.db.Collection(collectionName)
 		cursor, err := collection.Find(ctx, bson.M{"edition": edition, "language": language})
 		if err != nil {
@@ -58,12 +68,12 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 			var spellRange, castingTime string
 			var armorClass, hitPoints *int32
 			var challengeRating *float64
-			if collectionName == "spells" {
+			if documents && collectionName == "spells" {
 				spellLevel = int32Pointer(documentField(data, "level"))
 				spellRange, _ = documentField(data, "range").(string)
 				castingTime, _ = documentField(data, "casting_time").(string)
 			}
-			if collectionName == "monsters" {
+			if documents && collectionName == "monsters" {
 				armor := documentField(data, "armor_class")
 				if values, ok := armor.(bson.A); ok && len(values) > 0 {
 					armor = documentField(values[0], "value")
@@ -72,8 +82,11 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				hitPoints = int32Pointer(documentField(data, "hit_points"))
 				challengeRating = challengeRatingPointer(documentField(data, "challenge_rating"))
 			}
-			facts := quickFacts(collectionName, data)
-			sections := visibleSections(data)
+			var facts []search.Fact
+			var sections []search.Section
+			if documents {
+				facts, sections = quickFacts(collectionName, data), visibleSections(data)
+			}
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
@@ -86,8 +99,10 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 			})
 		}
 	}
-	if err := r.appendClassFeatureSections(ctx, edition, language, &entries); err != nil {
-		return nil, err
+	if documents {
+		if err := r.appendClassFeatureSections(ctx, edition, language, &entries); err != nil {
+			return nil, err
+		}
 	}
 	return entries, nil
 }
