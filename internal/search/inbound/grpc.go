@@ -62,6 +62,9 @@ func (h *GRPCHandler) ListSearchDocuments(ctx context.Context, request *searchv1
 	}
 	entries, revision, next, err := service.ListSearchDocuments(ctx, request.GetPageToken(), request.GetPageSize())
 	if err != nil {
+		if request.GetPageToken() != "" {
+			return nil, status.Error(codes.InvalidArgument, "invalid search document page token")
+		}
 		return nil, status.Error(codes.Internal, "search unavailable")
 	}
 	response := &searchv1.ListSearchDocumentsResponse{Revision: revision, NextPageToken: next, Items: make([]*searchv1.SearchDocument, 0, len(entries))}
