@@ -50,17 +50,27 @@ func TestD04LoadsEquipmentCategoryReference(t *testing.T) {
 	t.Cleanup(func() { _ = db.Drop(t.Context()) })
 	_, err := db.Collection("equipment-categories").InsertOne(ctx, bson.M{
 		"_id": uuid.NewString(), "edition": "5.5e", "language": "it", "slug": "adventuring-gear",
-		"data": bson.M{"slug": "adventuring-gear", "name": "Equipaggiamento da avventura"},
+		"data": bson.M{"slug": "adventuring-gear", "name": "Equipaggiamento d'avventura"},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	repository := NewMongoRepository(db)
+	legacyEntries, err := repository.Load(ctx, "5.5e", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range legacyEntries {
+		if entry.Type == "equipment-categories" {
+			t.Fatalf("legacy search entries contain equipment category: %#v", entry)
+		}
+	}
+	entries, err := repository.LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, entry := range entries {
-		if entry.Type == "equipment-categories" && entry.ID == "adventuring-gear" && entry.Name == "Equipaggiamento da avventura" {
+		if entry.Type == "equipment-categories" && entry.ID == "adventuring-gear" && entry.Name == "Equipaggiamento d'avventura" {
 			return
 		}
 	}
@@ -97,7 +107,7 @@ func TestD07LoadsCastingFactsForFireball(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,7 +128,7 @@ func TestD08LoadsCombatFactsForMonster(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +152,7 @@ func TestD09PreservesKnownZeroChallengeRating(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -173,7 +183,7 @@ func TestD13AttachesLevelFeatureToOwningClass(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -19,6 +19,10 @@ type Loader interface {
 	Load(ctx context.Context, edition, language string) ([]Entry, error)
 }
 
+type SearchDocumentLoader interface {
+	LoadSearchDocuments(ctx context.Context, edition, language string) ([]Entry, error)
+}
+
 var ErrInvalidPageToken = errors.New("invalid search document page token")
 
 // Service keeps one immutable projection per language until the API restarts.
@@ -60,15 +64,31 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 	defer s.documentMu.Unlock()
 	projection, ok := s.documents[language]
 	if !ok {
-		query, err := s.snapshot(ctx, language)
-		if err != nil {
-			return nil, "", "", err
+		var query *Query
+		if documentLoader, ok := s.loader.(SearchDocumentLoader); ok {
+			entries, err := documentLoader.LoadSearchDocuments(ctx, s.edition, language)
+			if err != nil {
+				return nil, "", "", err
+			}
+			query = NewForEdition(entries, language, s.edition)
+		} else {
+			var err error
+			query, err = s.snapshot(ctx, language)
+			if err != nil {
+				return nil, "", "", err
+			}
 		}
 		entries := make([]Entry, 0, len(query.entries))
 		for _, item := range query.entries {
 			entries = append(entries, item.entry)
 		}
-		english, err := s.loader.Load(ctx, s.edition, "en")
+		var english []Entry
+		var err error
+		if documentLoader, ok := s.loader.(SearchDocumentLoader); ok {
+			english, err = documentLoader.LoadSearchDocuments(ctx, s.edition, "en")
+		} else {
+			english, err = s.loader.Load(ctx, s.edition, "en")
+		}
 		if err != nil {
 			return nil, "", "", err
 		}
