@@ -155,7 +155,46 @@ func visibleSections(data any) []search.Section {
 			sections = append(sections, search.Section{ID: id, Heading: heading, Text: text})
 		}
 	}
+	for _, key := range []string{"options", "choices", "trait_options", "features"} {
+		appendNestedSections(documentField(data, key), key, &sections)
+	}
 	return sections
+}
+
+func appendNestedSections(value any, path string, sections *[]search.Section) {
+	switch node := value.(type) {
+	case bson.A:
+		for i, child := range node {
+			appendNestedSections(child, fmt.Sprintf("%s/%d", path, i), sections)
+		}
+	case []any:
+		for i, child := range node {
+			appendNestedSections(child, fmt.Sprintf("%s/%d", path, i), sections)
+		}
+	case bson.M, bson.D:
+		name, _ := documentField(node, "name").(string)
+		if name != "" {
+			var paragraphs []string
+			for _, key := range []string{"desc", "description", "note"} {
+				appendDescription(documentField(node, key), &paragraphs)
+			}
+			text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+			if text != "" {
+				id := path + "/" + strings.ReplaceAll(strings.ToLower(strings.TrimSpace(name)), " ", "-")
+				*sections = append(*sections, search.Section{ID: id, Heading: name, Text: text})
+			}
+		}
+		if object, ok := node.(bson.M); ok {
+			for key, child := range object {
+				appendNestedSections(child, path+"/"+key, sections)
+			}
+		}
+		if object, ok := node.(bson.D); ok {
+			for _, field := range object {
+				appendNestedSections(field.Value, path+"/"+field.Key, sections)
+			}
+		}
+	}
 }
 
 func arrayValues(value any) []any {
