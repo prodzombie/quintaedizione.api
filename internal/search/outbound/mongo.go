@@ -108,7 +108,16 @@ func (r *MongoRepository) load(ctx context.Context, edition, language string, co
 }
 
 func (r *MongoRepository) appendClassFeatureSections(ctx context.Context, edition, language string, entries *[]search.Entry) error {
-	cursor, err := r.db.Collection("features").Find(ctx, bson.M{"edition": edition, "language": language})
+	classes := make([]string, 0)
+	for _, entry := range *entries {
+		if entry.Type == "classes" {
+			classes = append(classes, entry.ID)
+		}
+	}
+	if len(classes) == 0 {
+		return nil
+	}
+	cursor, err := r.db.Collection("features").Find(ctx, bson.M{"edition": edition, "language": language, "data.class.index": bson.M{"$in": classes}})
 	if err != nil {
 		return fmt.Errorf("find class features for search: %w", err)
 	}
@@ -117,18 +126,24 @@ func (r *MongoRepository) appendClassFeatureSections(ctx context.Context, editio
 	if err := cursor.All(ctx, &records); err != nil {
 		return fmt.Errorf("read class features for search: %w", err)
 	}
+	sort.Slice(records, func(i, j int) bool { return featureSlug(records[i]) < featureSlug(records[j]) })
 	for _, record := range records {
 		data := record["data"]
+		if documentField(data, "subclass") != nil {
+			continue
+		}
 		classSlug, _ := documentField(documentField(data, "class"), "index").(string)
 		if classSlug == "" {
 			classSlug, _ = documentField(documentField(data, "class"), "slug").(string)
 		}
 		name, _ := documentField(data, "name").(string)
+		slug := featureSlug(record)
 		levelName, _ := documentField(documentField(data, "level"), "name").(string)
 		var paragraphs []string
+		appendDescription(documentField(data, "desc"), &paragraphs)
 		appendDescription(documentField(data, "description"), &paragraphs)
 		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
-		if classSlug == "" || name == "" || text == "" {
+		if classSlug == "" || name == "" || slug == "" || text == "" {
 			continue
 		}
 		if levelName != "" {
@@ -136,11 +151,22 @@ func (r *MongoRepository) appendClassFeatureSections(ctx context.Context, editio
 		}
 		for i := range *entries {
 			if (*entries)[i].Type == "classes" && (*entries)[i].ID == classSlug {
-				(*entries)[i].Sections = append((*entries)[i].Sections, search.Section{ID: "features/" + name, Heading: name, Text: text})
+				(*entries)[i].Sections = append((*entries)[i].Sections, search.Section{ID: "features/" + slug, Heading: name, Text: text})
 			}
 		}
 	}
 	return nil
+}
+
+func featureSlug(record bson.M) string {
+	if slug, ok := record["slug"].(string); ok && slug != "" {
+		return slug
+	}
+	if slug, ok := documentField(record["data"], "slug").(string); ok && slug != "" {
+		return slug
+	}
+	slug, _ := documentField(record["data"], "index").(string)
+	return slug
 }
 
 func visibleSections(data any) []search.Section {

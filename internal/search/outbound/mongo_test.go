@@ -183,6 +183,14 @@ func TestD13AttachesLevelFeatureToOwningClass(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	_, err = db.Collection("classes").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5e", "language": "it", "slug": "barbarian", "data": bson.M{"slug": "barbarian", "name": "Barbaro"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Collection("features").InsertOne(ctx, bson.M{"_id": uuid.NewString(), "edition": "5e", "language": "it", "slug": "rage", "data": bson.M{"index": "rage", "name": "Ira", "class": bson.M{"index": "barbarian"}, "level": bson.M{"name": "Barbaro 1"}, "desc": "Il barbaro entra in ira secondo le regole del 2014."}})
+	if err != nil {
+		t.Fatal(err)
+	}
 	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
@@ -190,8 +198,20 @@ func TestD13AttachesLevelFeatureToOwningClass(t *testing.T) {
 	for _, entry := range entries {
 		if entry.ID == "barbarian" {
 			for _, section := range entry.Sections {
-				if section.Heading == "Ira · Barbaro 1" && section.Text == "Il barbaro entra in ira." {
-					return
+				if section.ID == "features/barbarian-rage" && section.Heading == "Ira · Barbaro 1" && section.Text == "Il barbaro entra in ira." {
+					entries2014, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5e", "it")
+					if err != nil {
+						t.Fatal(err)
+					}
+					for _, oldEntry := range entries2014 {
+						if oldEntry.ID == "barbarian" {
+							for _, oldSection := range oldEntry.Sections {
+								if oldSection.ID == "features/rage" && oldSection.Text == "Il barbaro entra in ira secondo le regole del 2014." {
+									return
+								}
+							}
+						}
+					}
 				}
 			}
 		}
