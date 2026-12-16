@@ -72,3 +72,10 @@ func TestD14OrdersAllNestedSectionSourcesDeterministically(t *testing.T) {
 		t.Fatalf("section order depends on BSON map iteration: %#v vs %#v", sections, other)
 	}
 }
+
+func TestD11UsesOneDescriptionLocatorWhenBothFieldsExist(t *testing.T) {
+	sections := visibleSections(bson.M{"desc": "Main text.", "description": "Alternate text."})
+	if len(sections) != 1 || sections[0].ID != "description" || sections[0].Text != "Main text.\nAlternate text." {
+		t.Fatalf("sections = %#v; want one complete description section", sections)
+	}
+}

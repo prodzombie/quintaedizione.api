@@ -171,7 +171,23 @@ func featureSlug(record bson.M) string {
 
 func visibleSections(data any) []search.Section {
 	sections := make([]search.Section, 0, 2)
-	for _, field := range []struct{ key, id, heading string }{{"desc", "description", "Descrizione"}, {"description", "description", "Descrizione"}, {"higher_level", "higher-level", "Ai livelli superiori"}} {
+	var description []string
+	seenParagraphs := make(map[string]bool)
+	for _, key := range []string{"desc", "description"} {
+		var paragraphs []string
+		appendDescription(documentField(data, key), &paragraphs)
+		for _, paragraph := range paragraphs {
+			paragraph = strings.TrimSpace(paragraph)
+			if paragraph != "" && !seenParagraphs[paragraph] {
+				description = append(description, paragraph)
+				seenParagraphs[paragraph] = true
+			}
+		}
+	}
+	if text := strings.Join(description, "\n"); text != "" {
+		sections = append(sections, search.Section{ID: "description", Heading: "Descrizione", Text: text})
+	}
+	for _, field := range []struct{ key, id, heading string }{{"higher_level", "higher-level", "Ai livelli superiori"}} {
 		var paragraphs []string
 		appendDescription(documentField(data, field.key), &paragraphs)
 		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
