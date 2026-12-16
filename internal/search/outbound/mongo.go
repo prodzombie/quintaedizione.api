@@ -72,6 +72,7 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				hitPoints = int32Pointer(documentField(data, "hit_points"))
 				challengeRating = challengeRatingPointer(documentField(data, "challenge_rating"))
 			}
+			facts := quickFacts(collectionName, data)
 			var description []string
 			collectDescriptions(data, &description)
 			entries = append(entries, search.Entry{
@@ -79,10 +80,78 @@ func (r *MongoRepository) Load(ctx context.Context, edition, language string) ([
 				Description: strings.Join(description, "\n"), Language: language, Edition: edition,
 				SpellLevel: spellLevel, SpellRange: spellRange, SpellCastingTime: castingTime,
 				MonsterArmorClass: armorClass, MonsterHitPoints: hitPoints, MonsterChallengeRating: challengeRating,
+				QuickFacts: facts,
 			})
 		}
 	}
 	return entries, nil
+}
+
+func quickFacts(kind string, data any) []search.Fact {
+	candidates := map[string][]struct{ label, field string }{
+		"classes":              {{"Dado vita", "hit_die"}},
+		"subclasses":           {{"Classe", "class.name"}},
+		"backgrounds":          {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
+		"feats":                {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
+		"species":              {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"races":                {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"equipment":            {{"Costo", "cost"}, {"Categoria", "equipment_category.name"}},
+		"poisons":              {{"Costo", "cost"}, {"Tipo", "type"}},
+		"magic-items":          {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
+		"proficiencies":        {{"Categoria", "type"}, {"Ambito", "classes"}},
+		"languages":            {{"Categoria", "type"}},
+		"equipment-categories": {{"Categoria", "name"}},
+	}
+	for _, candidate := range candidates[kind] {
+		if value := shortValue(dottedField(data, candidate.field)); value != "" {
+			return []search.Fact{{Label: candidate.label, Value: value}}
+		}
+	}
+	if value := shortValue(documentField(data, "category")); value != "" {
+		return []search.Fact{{Label: "Categoria", Value: value}}
+	}
+	return nil
+}
+
+func dottedField(value any, path string) any {
+	for _, field := range strings.Split(path, ".") {
+		value = documentField(value, field)
+	}
+	return value
+}
+
+func shortValue(value any) string {
+	switch v := value.(type) {
+	case nil:
+		return ""
+	case string:
+		return strings.TrimSpace(v)
+	case int, int32, int64, float32, float64:
+		return fmt.Sprint(v)
+	case bson.M, bson.D:
+		for _, key := range []string{"name", "value", "desc"} {
+			if text, ok := documentField(v, key).(string); ok {
+				return strings.TrimSpace(text)
+			}
+		}
+	case bson.A:
+		values := make([]string, 0, len(v))
+		for _, item := range v {
+			if text := shortValue(item); text != "" {
+				values = append(values, text)
+			}
+		}
+		return strings.Join(values, ", ")
+	case []any:
+		values := make([]string, 0, len(v))
+		for _, item := range v {
+			if text := shortValue(item); text != "" {
+				values = append(values, text)
+			}
+		}
+		return strings.Join(values, ", ")
+	}
+	return ""
 }
 
 func int32Pointer(value any) *int32 {
