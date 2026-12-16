@@ -102,7 +102,12 @@
     },
     "area_of_effect": {
       "type": "sphere",
-      "size": 5
+      "size": 5,
+      "measurement": {
+        "kind": "radius",
+        "value": 1.5,
+        "unit": "m"
+      }
     },
     "description": "L'incantatore crea una bolla di acido in un punto entro gittata, dove la bolla esplode in una sfera del raggio di 1,5 metri. Ogni creatura all'interno della sfera deve superare un tiro salvezza su Destrezza, altrimenti subisce 1d6 danni da acido. Trucchetto potenziato. I danni aumentano di 1d6 quando l'incantatore raggiunge il 5º livello (2d6), l'11º livello (3d6) e il 17º livello (4d6)."
   },
