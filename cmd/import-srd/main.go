@@ -151,7 +151,7 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 				}
 			}
 		}
-		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
+		dataLiteral := bson.M{"$literal": normalizeSourceData(data, collection.Name())}
 		unchanged := bson.M{"$and": bson.A{
 			bson.M{"$eq": bson.A{"$data", dataLiteral}},
 			bson.M{"$eq": bson.A{"$metadata.sourceRevision", dataset.revision}},
@@ -180,7 +180,7 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	return err
 }
 
-func normalizeSourceData(value any) any {
+func normalizeSourceData(value any, collection string) any {
 	switch value := value.(type) {
 	case bson.D:
 		value = slices.DeleteFunc(value, func(field bson.E) bool {
@@ -190,12 +190,25 @@ func normalizeSourceData(value any) any {
 			if value[i].Key == "index" {
 				value[i].Key = "slug"
 			}
-			value[i].Value = normalizeSourceData(value[i].Value)
+			if collection == "backgrounds" && value[i].Key == "of" {
+				// The collection in the source URL distinguishes an equipment
+				// choice from a category. The URL itself stays out of the import.
+				ref, _ := value[i].Value.(bson.D)
+				for _, field := range ref {
+					if field.Key == "url" {
+						source, _ := field.Value.(string)
+						if kind := path.Base(path.Dir(source)); kind == "equipment" || kind == "equipment-categories" {
+							value = append(value, bson.E{Key: "of_kind", Value: kind})
+						}
+					}
+				}
+			}
+			value[i].Value = normalizeSourceData(value[i].Value, collection)
 		}
 		return value
 	case bson.A:
 		for i := range value {
-			value[i] = normalizeSourceData(value[i])
+			value[i] = normalizeSourceData(value[i], collection)
 		}
 		return value
 	default:
