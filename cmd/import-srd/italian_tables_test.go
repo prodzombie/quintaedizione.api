@@ -67,3 +67,8 @@ func TestItalianPrayerBeadsTable(t *testing.T) {
 	requireItalianMagicItemTable(t, "necklace-of-prayer-beads", "| d20 | Perla... | Incantesimo |",
 		"01 02–05 06 07–12 13–18 19–20")
 }
+
+func TestItalianSpellScrollTable(t *testing.T) {
+	requireItalianMagicItemTable(t, "spell-scroll", "| Livello dell'incantesimo | Rarità | CD Tiro Salvezza | Bonus di Attacco |",
+		"Trucchetto 1° 2° 3° 4° 5° 6° 7° 8° 9°")
+}
