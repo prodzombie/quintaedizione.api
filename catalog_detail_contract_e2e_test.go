@@ -202,6 +202,15 @@ func requireSourceValue(path string, source, public any) error {
 		if !ok {
 			return fmt.Errorf("%s: expected object, got %T", path, public)
 		}
+		if strings.HasPrefix(path, "starting_equipment.options[") && src["option_type"] == "counted_reference" {
+			ref, _ := src["of"].(map[string]any)
+			url, _ := ref["url"].(string)
+			for _, kind := range []string{"equipment-categories", "equipment"} {
+				if strings.Contains(url, "/"+kind+"/") && object["of_kind"] != kind {
+					return fmt.Errorf("%s: destination kind %v disagrees with %s", path, object["of_kind"], url)
+				}
+			}
+		}
 		for k, v := range src {
 			if k == "url" {
 				continue

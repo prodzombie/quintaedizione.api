@@ -578,6 +578,7 @@ type Option struct {
 	Of            *v1.Reference          `protobuf:"bytes,8,opt,name=of,proto3" json:"of,omitempty"`
 	String_       *string                `protobuf:"bytes,9,opt,name=string,proto3,oneof" json:"string,omitempty"`
 	Unit          *string                `protobuf:"bytes,10,opt,name=unit,proto3,oneof" json:"unit,omitempty"`
+	OfKind        *string                `protobuf:"bytes,11,opt,name=of_kind,json=ofKind,proto3,oneof" json:"of_kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -682,6 +683,13 @@ func (x *Option) GetUnit() string {
 	return ""
 }
 
+func (x *Option) GetOfKind() string {
+	if x != nil && x.OfKind != nil {
+		return *x.OfKind
+	}
+	return ""
+}
+
 var File_backgrounds_v1_background_proto protoreflect.FileDescriptor
 
 const file_backgrounds_v1_background_proto_rawDesc = "" +
@@ -729,7 +737,7 @@ const file_backgrounds_v1_background_proto_rawDesc = "" +
 	"\x12equipment_category\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\x11equipmentCategory\x12/\n" +
 	"\x11resource_list_url\x18\x03 \x01(\tH\x00R\x0fresourceListUrl\x88\x01\x01\x120\n" +
 	"\aoptions\x18\x04 \x03(\v2\x16.backgrounds.v1.OptionR\aoptionsB\x14\n" +
-	"\x12_resource_list_url\"\xb6\x03\n" +
+	"\x12_resource_list_url\"\xe0\x03\n" +
 	"\x06Option\x12\x1f\n" +
 	"\voption_type\x18\x01 \x01(\tR\n" +
 	"optionType\x12%\n" +
@@ -744,11 +752,14 @@ const file_backgrounds_v1_background_proto_rawDesc = "" +
 	"\x02of\x18\b \x01(\v2\x15.catalog.v1.ReferenceR\x02of\x12\x1b\n" +
 	"\x06string\x18\t \x01(\tH\x02R\x06string\x88\x01\x01\x12\x17\n" +
 	"\x04unit\x18\n" +
-	" \x01(\tH\x03R\x04unit\x88\x01\x01B\x0e\n" +
+	" \x01(\tH\x03R\x04unit\x88\x01\x01\x12\x1c\n" +
+	"\aof_kind\x18\v \x01(\tH\x04R\x06ofKind\x88\x01\x01B\x0e\n" +
 	"\f_descriptionB\b\n" +
 	"\x06_countB\t\n" +
 	"\a_stringB\a\n" +
-	"\x05_unitBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
+	"\x05_unitB\n" +
+	"\n" +
+	"\b_of_kindBQZOgithub.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1;backgroundsv1b\x06proto3"
 
 var (
 	file_backgrounds_v1_background_proto_rawDescOnce sync.Once

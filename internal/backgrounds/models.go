@@ -63,6 +63,7 @@ type Option struct {
 	Count       *int         `json:"count,omitempty" bson:"count,omitempty"`
 	Item        *Reference   `json:"item,omitempty" bson:"item,omitempty"`
 	Items       *[]Option    `json:"items,omitempty" bson:"items,omitempty"`
+	OfKind      string       `json:"of_kind,omitempty" bson:"of_kind,omitempty"`
 	Of          *Reference   `json:"of,omitempty" bson:"of,omitempty"`
 	String      *string      `json:"string,omitempty" bson:"string,omitempty"`
 	Unit        *string      `json:"unit,omitempty" bson:"unit,omitempty"`
