@@ -272,17 +272,18 @@ func arrayValues(value any) []any {
 
 func quickFacts(kind string, data any) []search.Fact {
 	candidates := map[string][]struct{ label, field string }{
-		"classes":       {{"Dado vita", "hit_die"}},
-		"subclasses":    {{"Classe", "class.name"}},
-		"backgrounds":   {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
-		"feats":         {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
-		"species":       {{"Taglia", "size"}, {"Velocità", "speed"}},
-		"races":         {{"Taglia", "size"}, {"Velocità", "speed"}},
-		"equipment":     {{"Costo", "cost"}, {"Categoria", "equipment_category.name"}},
-		"poisons":       {{"Costo", "cost"}, {"Tipo", "type"}},
-		"magic-items":   {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
-		"proficiencies": {{"Categoria", "type"}, {"Ambito", "classes"}},
-		"languages":     {{"Categoria", "type"}},
+		"ability-scores": {{"Caratteristica", "full_name"}},
+		"classes":        {{"Dado vita", "hit_die"}},
+		"subclasses":     {{"Classe", "class.name"}},
+		"backgrounds":    {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
+		"feats":          {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
+		"species":        {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"races":          {{"Taglia", "size"}, {"Velocità", "speed"}},
+		"equipment":      {{"Costo", "cost"}, {"Categoria", "equipment_category.name"}},
+		"poisons":        {{"Costo", "cost"}, {"Tipo", "type"}},
+		"magic-items":    {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
+		"proficiencies":  {{"Categoria", "type"}, {"Ambito", "classes"}},
+		"languages":      {{"Categoria", "type"}},
 	}
 	for _, candidate := range candidates[kind] {
 		if value := shortValue(dottedField(data, candidate.field)); value != "" {
