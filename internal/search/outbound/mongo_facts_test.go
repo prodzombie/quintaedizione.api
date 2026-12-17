@@ -49,6 +49,13 @@ func TestD10ShowsBackgroundGrantedFeatAsAFact(t *testing.T) {
 	}
 }
 
+func TestD10ShowsFeatTypeAsAFact(t *testing.T) {
+	facts := quickFacts("feats", bson.M{"type": "origin"})
+	if len(facts) != 1 || facts[0].Label != "Tipo" || facts[0].Value != "origin" {
+		t.Fatalf("feat facts = %#v; want Tipo=origin", facts)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
