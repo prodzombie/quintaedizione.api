@@ -17,9 +17,6 @@ import (
 
 type Loader interface {
 	Load(ctx context.Context, edition, language string) ([]Entry, error)
-}
-
-type SearchDocumentLoader interface {
 	LoadSearchDocuments(ctx context.Context, edition, language string) ([]Entry, error)
 }
 
@@ -64,33 +61,16 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 	defer s.documentMu.Unlock()
 	projection, ok := s.documents[language]
 	if !ok {
-		var query *Query
-		if documentLoader, ok := s.loader.(SearchDocumentLoader); ok {
-			entries, err := documentLoader.LoadSearchDocuments(ctx, s.edition, language)
-			if err != nil {
-				return nil, "", "", err
-			}
-			query = NewForEdition(entries, language, s.edition)
-		} else {
-			var err error
-			query, err = s.snapshot(ctx, language)
-			if err != nil {
-				return nil, "", "", err
-			}
-		}
-		entries := make([]Entry, 0, len(query.entries))
-		for _, item := range query.entries {
-			entries = append(entries, item.entry)
-		}
-		var english []Entry
-		var err error
-		if documentLoader, ok := s.loader.(SearchDocumentLoader); ok {
-			english, err = documentLoader.LoadSearchDocuments(ctx, s.edition, "en")
-		} else {
-			english, err = s.loader.Load(ctx, s.edition, "en")
-		}
+		localized, err := s.loader.LoadSearchDocuments(ctx, s.edition, language)
 		if err != nil {
 			return nil, "", "", err
+		}
+		english := localized
+		if language != "en" {
+			english, err = s.loader.LoadSearchDocuments(ctx, s.edition, "en")
+			if err != nil {
+				return nil, "", "", err
+			}
 		}
 		aliases := make(map[entryIdentity]string, len(english))
 		for _, entry := range english {
@@ -98,8 +78,12 @@ func (s *Service) ListSearchDocuments(ctx context.Context, token string, pageSiz
 				aliases[entryIdentity{entry.Type, entry.ID, entry.ClassSlug}] = entry.Name
 			}
 		}
-		for i := range entries {
-			entries[i].EnglishName = aliases[entryIdentity{entries[i].Type, entries[i].ID, entries[i].ClassSlug}]
+		query := NewForEdition(localized, language, s.edition)
+		entries := make([]Entry, len(query.entries))
+		for i, item := range query.entries {
+			entry := item.entry
+			entry.EnglishName = aliases[entryIdentity{entry.Type, entry.ID, entry.ClassSlug}]
+			entries[i] = entry
 		}
 		data, err := json.Marshal(entries)
 		if err != nil {

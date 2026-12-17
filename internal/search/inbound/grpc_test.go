@@ -102,3 +102,7 @@ type searchLoaderFunc func(context.Context, string, string) ([]search.Entry, err
 func (f searchLoaderFunc) Load(ctx context.Context, edition, language string) ([]search.Entry, error) {
 	return f(ctx, edition, language)
 }
+
+func (f searchLoaderFunc) LoadSearchDocuments(ctx context.Context, edition, language string) ([]search.Entry, error) {
+	return f(ctx, edition, language)
+}
