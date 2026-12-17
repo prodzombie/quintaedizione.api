@@ -88,6 +88,13 @@ func TestD10ShowsAlignmentAbbreviationAsAFact(t *testing.T) {
 	}
 }
 
+func TestD14IncludesBackgroundFeatureDescription(t *testing.T) {
+	sections := visibleSections(bson.M{"feature": bson.M{"name": "Rifugio dei Fedeli", "desc": bson.A{"Il tempio offre cura gratuita.", "I fedeli forniscono sostegno."}}})
+	if len(sections) != 1 || sections[0].ID != "feature/rifugio-dei-fedeli" || sections[0].Heading != "Rifugio dei Fedeli" || sections[0].Text != "Il tempio offre cura gratuita.\nI fedeli forniscono sostegno." {
+		t.Fatalf("background sections = %#v", sections)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
