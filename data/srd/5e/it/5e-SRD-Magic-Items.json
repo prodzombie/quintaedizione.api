@@ -440,7 +440,7 @@
     "variant": false,
     "desc": [
       "Arma (freccia), molto rara",
-      "Una*freccia assassina* è un' arma magica creata per uccidere un particolare tipo di creatura. Alcune frecce sono più specializzate di altre; esistono, per esempio, sia *frecce assassine dei draghi* che *frecce**assassine dei draghi blu*.",
+      "Una*freccia assassina* è un' arma magica creata per uccidere un particolare tipo di creatura. Alcune frecce sono più specializzate di altre; esistono, per esempio, sia *frecce assassine dei draghi* che *frecce assassine dei draghi blu*.",
       "Se una creatura appartenente al tipo, razza o gruppo associato alla freccia assassina subisce danni da essa, deve effettuare un tiro salvezza su Costituzione con CD 17; se lo fallisce, subisce 6d10 danni perforanti extra, mentre se lo supera, subisce la metà di quei danni.",
       "Una volta che la *freccia assassina* ha inflitto i suoi danni extra a una creatura, diventa una freccia non magica. Esistono anche altri tipi di munizioni magiche con le stesse caratteristiche, come i *quadrelli assassini*, utilizzabili dalle balestre, ma le frecce sono le più comuni."
     ],
@@ -1586,7 +1586,7 @@
       "Oggetto meraviglioso, molto raro o leggendario (richiede sintonia)",
       "Una tipica *sfera di cristallo*, un oggetto molto raro, ha un diametro di circa 15 cm. Mentre il personaggio tocca la sfera, può lanciare l'incantesimo *scrutare* (CD del tiro salvezza 17).",
       "Le seguenti varianti della *sfera di cristallo* sono oggetti leggendari e hanno proprietà aggiuntive.",
-      "_**Sfera di cristallo della lettura del pensiero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può usare un'azione per lanciare l'incantesimo *individuazione dei pensieri* (CD del tiro salvezza 17) su creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Non è obbligato a concentrarsi su *individuazione* *dei**pensieri* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe.",
+      "_**Sfera di cristallo della lettura del pensiero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può usare un'azione per lanciare l'incantesimo *individuazione dei pensieri* (CD del tiro salvezza 17) su creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Non è obbligato a concentrarsi su *individuazione dei pensieri* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe.",
       "_**Sfera di cristallo della telepatia.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può comunicare telepaticamente con le creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Può anche usare un'azione per lanciare su una di quelle creature l'incantesimo *suggestione* (CD del tiro salvezza 17) attraverso il sensore.",
       "Non è obbligato a concentrarsi su *suggestione* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe. Una volta usato, il potere di *suggestione* della *sfera di cristallo* non può essere riutilizzato fino all'alba successiva. _**Sfera di cristallo della visione del vero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, ottiene vista pura entro un raggio di 36 metri centrato sul sensore dell'incantesimo."
     ],
@@ -3391,7 +3391,7 @@
     "variant": false,
     "desc": [
       "Arma (maglio), leggendaria",
-      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. _**Anatema dei giganti (richiede sintonia).**_ Per entrare in sintonia con quest'arma, il personaggio deve indossare una *cintura della* *forza**dei giganti* (di qualunque tipo) e dei *guanti* *del**potere orchesco*.",
+      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. _**Anatema dei giganti (richiede sintonia).**_ Per entrare in sintonia con quest'arma, il personaggio deve indossare una *cintura della forza dei giganti* (di qualunque tipo) e dei *guanti del potere orchesco*.",
       "La sintonia termina se il personaggio rimuove uno qualsiasi di questi oggetti. Finché il personaggio è in sintonia con l'arma e la impugna, il suo punteggio di Forza aumenta di 4 e può superare 20, ma non 30. Quando il personaggio ottiene un 20 ai tiri per colpire effettuati con quest'arma contro un gigante, quest'ultimo deve superare un tiro salvezza su Costituzione con CD 17, altrimenti muore.",
       "Il martello, inoltre, possiede 5 cariche. Finché il personaggio è in sintonia con esso, può consumare 1 carica e usarlo per effettuare un attacco con arma a distanza, come se avesse la proprietà da lancio con una gittata normale di 6 metri e una gittata lunga di 18 metri. Se l'attacco va a segno, il martello genera un rombo di tuono udibile fino a 90 metri di distanza. Il bersaglio e ogni creatura entro 9 metri dal martello devono superare un tiro salvezza su Costituzione con CD 17, altrimenti diventano stordite fino alla fine del turno successivo del personaggio. Il martello recupera 1d4 + 1 cariche consumate all'alba di ogni giorno."
     ],
@@ -3434,7 +3434,7 @@
     "variant": false,
     "desc": [
       "Oggetto meraviglioso, non comune (richiede sintonia)",
-      "Finché indossa questo cappello, il personaggio può usare un'azione per lanciare con esso l'incantesimo *camuffare**se stesso* a volontà. L'incantesimo termina se il cappello viene rimosso."
+      "Finché indossa questo cappello, il personaggio può usare un'azione per lanciare con esso l'incantesimo *camuffare se stesso* a volontà. L'incantesimo termina se il cappello viene rimosso."
     ],
     "url": "/api/2014/magic-items/hat-of-disguise"
   },
@@ -5006,7 +5006,7 @@
     "variant": false,
     "desc": [
       "Armatura (armatura a piastre), leggendaria (richiede sintonia)",
-      "Finché il personaggio indossa questa armatura, può usare un'azione per pronunciarne la parola d'ordine e ottenere gli effetti dell'incantesimo *forma**eterea* che dura per 10 minuti, finché non toglie l'armatura o finché non usa un'azione per pronunciare di nuovo la sua parola d'ordine. Questa proprietà dell'armatura non può essere riutilizzata fino all'alba successiva."
+      "Finché il personaggio indossa questa armatura, può usare un'azione per pronunciarne la parola d'ordine e ottenere gli effetti dell'incantesimo *forma eterea* che dura per 10 minuti, finché non toglie l'armatura o finché non usa un'azione per pronunciare di nuovo la sua parola d'ordine. Questa proprietà dell'armatura non può essere riutilizzata fino all'alba successiva."
     ],
     "url": "/api/2014/magic-items/plate-armor-of-etherealness"
   },
@@ -6878,7 +6878,7 @@
     "desc": [
       "Verga, molto raro (richiede sintonia)",
       "Questa verga ha una testa flangiata e possiede le seguenti proprietà: _**Allerta.**_ Mentre il personaggio impugna la verga, dispone di vantaggio alle prove di Saggezza ( Percezione ) e ai tiri per l'iniziativa.",
-      "_**Incantesimi.**_ Mentre il personaggio impugna la verga, può usare un'azione per lanciare con essa uno degli incantesimi seguenti: *individuazione del bene* *e**del male*, *individuazione del magico*, *individuazione* *delle malattie e dei veleni* o *vedere invisibilità*.",
+      "_**Incantesimi.**_ Mentre il personaggio impugna la verga, può usare un'azione per lanciare con essa uno degli incantesimi seguenti: *individuazione del bene e del male*, *individuazione del magico*, *individuazione* *delle malattie e dei veleni* o *vedere invisibilità*.",
       "_**Aura protettiva.**_ Con un'azione, il personaggio può piantare l'asta della verga nel terreno; quando lo fa, l'estremità superiore della verga proietta luce intensa in un raggio di 18 metri e luce fioca per altri 18 metri.",
       "Finché il personaggio e ogni creatura amichevole nei suoi confronti si trovano entro il raggio di quella luce intensa, ottengono un bonus di +1 alla CA e ai tiri salvezza, e possono percepire la presenza di eventuali creature ostili invisibili che si trovano a loro volta entro la luce intensa.",
       "La punta della verga smette di brillare e l'effetto termina dopo 10 minuti o quando una creatura usa un'azione per estrarre la verga dal terreno. Questa proprietà non può essere riutilizzata fino all'alba successiva."
