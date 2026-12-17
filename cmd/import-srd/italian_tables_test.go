@@ -62,3 +62,8 @@ func TestItalianValhallaHornTable(t *testing.T) {
 	requireItalianMagicItemTable(t, "horn-of-valhalla", "| d100 | Tipo di corno | Berserker evocati | Requisiti |",
 		"01–40 41–75 76–90 91–00")
 }
+
+func TestItalianPrayerBeadsTable(t *testing.T) {
+	requireItalianMagicItemTable(t, "necklace-of-prayer-beads", "| d20 | Perla... | Incantesimo |",
+		"01 02–05 06 07–12 13–18 19–20")
+}
