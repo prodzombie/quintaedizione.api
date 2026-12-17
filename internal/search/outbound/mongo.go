@@ -320,6 +320,15 @@ func quickFacts(kind string, data any) []search.Fact {
 			return []search.Fact{{Label: "Rara", Value: value}}
 		}
 	}
+	if kind == "poisons" {
+		cost := shortValue(documentField(data, "cost"))
+		if cost != "" {
+			if unit := shortValue(documentField(data, "cost_unit")); unit != "" {
+				cost += " " + unit
+			}
+			return []search.Fact{{Label: "Costo", Value: cost}}
+		}
+	}
 	candidates := map[string][]struct{ label, field string }{
 		"ability-scores": {{"Caratteristica", "full_name"}},
 		"alignments":     {{"Sigla", "abbreviation"}},
