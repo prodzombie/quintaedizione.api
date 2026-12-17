@@ -245,16 +245,19 @@ func appendNestedSections(value any, path string, sections *[]search.Section) {
 		}
 	case bson.M, bson.D:
 		name, _ := documentField(node, "name").(string)
-		if name != "" {
-			var paragraphs []string
-			for _, key := range []string{"desc", "description", "note"} {
-				appendDescription(documentField(node, key), &paragraphs)
+		var paragraphs []string
+		for _, key := range []string{"desc", "description", "note"} {
+			appendDescription(documentField(node, key), &paragraphs)
+		}
+		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+		if text != "" {
+			heading, id := name, path
+			if heading != "" {
+				id += "/" + strings.ReplaceAll(strings.ToLower(strings.TrimSpace(heading)), " ", "-")
+			} else {
+				heading = nestedSectionHeading(path)
 			}
-			text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
-			if text != "" {
-				id := path + "/" + strings.ReplaceAll(strings.ToLower(strings.TrimSpace(name)), " ", "-")
-				*sections = append(*sections, search.Section{ID: id, Heading: name, Text: text})
-			}
+			*sections = append(*sections, search.Section{ID: id, Heading: heading, Text: text})
 		}
 		if object, ok := node.(bson.M); ok {
 			keys := make([]string, 0, len(object))
@@ -271,6 +274,28 @@ func appendNestedSections(value any, path string, sections *[]search.Section) {
 				appendNestedSections(field.Value, path+"/"+field.Key, sections)
 			}
 		}
+	}
+}
+
+func nestedSectionHeading(path string) string {
+	root, _, _ := strings.Cut(path, "/")
+	switch root {
+	case "options":
+		return "Opzione"
+	case "choices":
+		return "Scelta"
+	case "trait_options":
+		return "Tratto"
+	case "features":
+		return "Privilegio"
+	case "proficiency_choices":
+		return "Competenza"
+	case "starting_equipment_options", "equipment_options":
+		return "Equipaggiamento"
+	case "language_options":
+		return "Lingua"
+	default:
+		return "Dettaglio"
 	}
 }
 
