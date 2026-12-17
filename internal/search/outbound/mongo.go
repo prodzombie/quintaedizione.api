@@ -234,6 +234,7 @@ func visibleSections(data any) []search.Section {
 		{"size_description", "size-description", "Taglia"},
 		{"notes", "notes", "Note"},
 		{"special", "special", "Speciale"},
+		{"higher_level", "higher-level", "Ai livelli superiori"},
 	} {
 		var paragraphs []string
 		appendDescription(documentField(data, field.key), &paragraphs)
@@ -241,15 +242,6 @@ func visibleSections(data any) []search.Section {
 		if text != "" {
 			sections = append(sections, search.Section{ID: field.id, Heading: field.heading, Text: text})
 		}
-	}
-	for _, field := range []struct{ key, id, heading string }{{"higher_level", "higher-level", "Ai livelli superiori"}} {
-		var paragraphs []string
-		appendDescription(documentField(data, field.key), &paragraphs)
-		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
-		if text == "" {
-			continue
-		}
-		sections = append(sections, search.Section{ID: field.id, Heading: field.heading, Text: text})
 	}
 	for _, field := range []struct{ key, id string }{{"actions", "actions"}, {"bonus_actions", "bonus-actions"}, {"reactions", "reactions"}, {"legendary_actions", "legendary-actions"}, {"special_abilities", "traits"}} {
 		for _, action := range arrayValues(documentField(data, field.key)) {
