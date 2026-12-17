@@ -17,6 +17,11 @@ func TestD10SelectsFirstShortFactForNoncombatReferences(t *testing.T) {
 		{"classes", bson.M{"hit_die": 12, "desc": "Long prose"}, "Dado vita", "12"},
 		{"equipment", bson.M{"cost": "2 mo", "equipment_category": bson.M{"name": "Armi"}}, "Costo", "2 mo"},
 		{"rules", bson.M{"category": "Combattimento"}, "Categoria", "Combattimento"},
+		{"ability-scores", bson.M{"name": "FOR", "full_name": "Forza"}, "Caratteristica", "Forza"},
+		{"skills", bson.M{"ability_score": bson.M{"name": "DES"}}, "Caratteristica", "DES"},
+		{"backgrounds", bson.M{"feat": bson.M{"name": "Iniziato alla magia", "note": "Chierico"}}, "Talento", "Iniziato alla magia"},
+		{"feats", bson.M{"type": "origin"}, "Tipo", "origin"},
+		{"alignments", bson.M{"abbreviation": "LB"}, "Sigla", "LB"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.kind, func(t *testing.T) {
@@ -25,34 +30,6 @@ func TestD10SelectsFirstShortFactForNoncombatReferences(t *testing.T) {
 				t.Fatalf("quickFacts = %#v; want %s=%s", facts, tc.wantLabel, tc.wantValue)
 			}
 		})
-	}
-}
-
-func TestD10ProjectsAbilityScoreFullNameAsAFact(t *testing.T) {
-	facts := quickFacts("ability-scores", bson.M{"name": "FOR", "full_name": "Forza"})
-	if len(facts) != 1 || facts[0].Label != "Caratteristica" || facts[0].Value != "Forza" {
-		t.Fatalf("ability score facts = %#v; want Caratteristica=Forza", facts)
-	}
-}
-
-func TestD10ShowsSkillsAbilityScoreAsAFact(t *testing.T) {
-	facts := quickFacts("skills", bson.M{"ability_score": bson.M{"name": "DES"}})
-	if len(facts) != 1 || facts[0].Label != "Caratteristica" || facts[0].Value != "DES" {
-		t.Fatalf("skill facts = %#v; want Caratteristica=DES", facts)
-	}
-}
-
-func TestD10ShowsBackgroundGrantedFeatAsAFact(t *testing.T) {
-	facts := quickFacts("backgrounds", bson.M{"feat": bson.M{"name": "Iniziato alla magia", "note": "Chierico"}})
-	if len(facts) != 1 || facts[0].Label != "Talento" || facts[0].Value != "Iniziato alla magia" {
-		t.Fatalf("background facts = %#v; want Talento=Iniziato alla magia", facts)
-	}
-}
-
-func TestD10ShowsFeatTypeAsAFact(t *testing.T) {
-	facts := quickFacts("feats", bson.M{"type": "origin"})
-	if len(facts) != 1 || facts[0].Label != "Tipo" || facts[0].Value != "origin" {
-		t.Fatalf("feat facts = %#v; want Tipo=origin", facts)
 	}
 }
 
@@ -78,13 +55,6 @@ func TestD10PreservesExplicitLanguageRarity(t *testing.T) {
 				t.Fatalf("language facts = %#v; want Rara=%s", facts, tc.want)
 			}
 		})
-	}
-}
-
-func TestD10ShowsAlignmentAbbreviationAsAFact(t *testing.T) {
-	facts := quickFacts("alignments", bson.M{"abbreviation": "LB"})
-	if len(facts) != 1 || facts[0].Label != "Sigla" || facts[0].Value != "LB" {
-		t.Fatalf("alignment facts = %#v; want Sigla=LB", facts)
 	}
 }
 
