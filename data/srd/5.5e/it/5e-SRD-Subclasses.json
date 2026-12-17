@@ -292,7 +292,7 @@
       {
         "name": "Preda del cacciatore superiore",
         "level": 11,
-        "description": "Una volta per turno, quando il ranger infligge danni a una creatura su cui è posto il suo *marchio del cac **ciatore*, può infliggere i danni aggiuntivi dell'incantesimo anche a una creatura nel suo campo visivo che si trovi entro 9 metri dal primo bersaglio."
+        "description": "Una volta per turno, quando il ranger infligge danni a una creatura su cui è posto il suo *marchio del cacciatore*, può infliggere i danni aggiuntivi dell'incantesimo anche a una creatura nel suo campo visivo che si trovi entro 9 metri dal primo bersaglio."
       },
       {
         "name": "Difesa del cacciatore superiore",

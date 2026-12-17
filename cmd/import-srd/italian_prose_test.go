@@ -48,3 +48,17 @@ func TestItalianMagicItemNamesUseContinuousEmphasis(t *testing.T) {
 		t.Errorf("split name near %s", fragment)
 	}
 }
+
+func TestItalianFeatureNamesKeepWholeWords(t *testing.T) {
+	for _, kind := range []string{"Features", "Subclasses"} {
+		source, err := os.ReadFile("../../data/srd/5.5e/it/5e-SRD-" + kind + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, fragment := range []string{"trac **ciante", "cac **ciatore", "strego** _ **neria"} {
+			if strings.Contains(string(source), fragment) {
+				t.Errorf("%s splits the word at %s", kind, fragment)
+			}
+		}
+	}
+}
