@@ -95,6 +95,13 @@ func TestD14IncludesBackgroundFeatureDescription(t *testing.T) {
 	}
 }
 
+func TestD14IncludesBackgroundFeatNote(t *testing.T) {
+	sections := visibleSections(bson.M{"feat": bson.M{"name": "Iniziato alla magia", "note": "Chierico"}})
+	if len(sections) != 1 || sections[0].ID != "feat/iniziato-alla-magia" || sections[0].Heading != "Iniziato alla magia" || sections[0].Text != "Chierico" {
+		t.Fatalf("background feat sections = %#v", sections)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
