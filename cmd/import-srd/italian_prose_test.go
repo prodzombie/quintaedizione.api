@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"regexp"
+	"strings"
 	"testing"
 )
 
@@ -26,5 +27,24 @@ func TestItalianMagicItemHeadings(t *testing.T) {
 				t.Errorf("%s has a split label %q", item.Index, label)
 			}
 		}
+	}
+}
+
+func TestItalianMagicItemNamesUseContinuousEmphasis(t *testing.T) {
+	source, err := os.ReadFile("../../data/srd/5e/it/5e-SRD-Magic-Items.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, phrase := range []string{
+		"*frecce assassine dei draghi blu*", "*individuazione dei pensieri*",
+		"*cintura della forza dei giganti*", "*guanti del potere orchesco*",
+		"*camuffare se stesso*", "*forma eterea*", "*individuazione del bene e del male*",
+	} {
+		if !strings.Contains(string(source), phrase) {
+			t.Errorf("broken reference %q", phrase)
+		}
+	}
+	if fragment := regexp.MustCompile(`[[:alpha:]]\*\*[[:alpha:]]`).Find(source); fragment != nil {
+		t.Errorf("split name near %s", fragment)
 	}
 }
