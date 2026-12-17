@@ -14,8 +14,10 @@ import (
 	"time"
 
 	monstersv1 "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
+	poisonsv1 "github.com/prodzombie/quintaedizione.api/api/proto/poisons/v1"
 	searchv1 "github.com/prodzombie/quintaedizione.api/api/proto/search/v1"
 	spellsv1 "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"google.golang.org/grpc/metadata"
 )
 
@@ -25,10 +27,20 @@ func TestImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	importer := exec.CommandContext(t.Context(), "go", "run", "./cmd/import-srd")
-	importer.Env = append(os.Environ(), "MONGODB_URI="+uri, "MONGODB_DATABASE="+api.db.Name())
-	if output, err := importer.CombinedOutput(); err != nil {
-		t.Fatalf("import: %v: %s", err, output)
+	for pass := 1; pass <= 2; pass++ {
+		importer := exec.CommandContext(t.Context(), "go", "run", "./cmd/import-srd")
+		importer.Env = append(os.Environ(), "MONGODB_URI="+uri, "MONGODB_DATABASE="+api.db.Name())
+		if output, err := importer.CombinedOutput(); err != nil {
+			t.Fatalf("import %d: %v: %s", pass, err, output)
+		}
+		// Italian SRD 5.2.1, pp. 225–226. The source labels all 14 prices
+		// in mo. The English JSON at 75565106d205 has no unit field.
+		for language, unit := range map[string]any{"it": "mo", "en": bson.M{"$exists": false}} {
+			filter := bson.M{"edition": "5.5e", "language": language, "data.cost_unit": unit}
+			if count, err := api.db.Collection("poisons").CountDocuments(t.Context(), filter); err != nil || count != 14 {
+				t.Fatalf("import %d: %s poison price units count=%d, error=%v", pass, language, count, err)
+			}
+		}
 	}
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, language := range []string{"en", "it"} {
@@ -83,6 +95,24 @@ func TestImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages(t *testin
 					}
 				}
 				verifyImportedReferenceFacts(t, got, edition, language)
+				if edition == "5.5e" {
+					unit := ""
+					if language == "it" {
+						unit = "mo"
+					}
+					poisons := poisonsv1.NewPoisonsServiceClient(connection)
+					for _, entry := range got {
+						if entry.GetResourceType() != "poisons" {
+							continue
+						}
+						detail, err := poisons.GetPoison(ctx, &poisonsv1.GetPoisonRequest{Slug: entry.GetSlug()})
+						if err != nil || detail.GetPoison().GetCostUnit() != unit {
+							t.Fatalf("poison %s: detail=%v, error=%v", entry.GetSlug(), detail, err)
+						}
+						cost := fmt.Sprint(detail.GetPoison().GetCost())
+						assertSearchFact(t, entry, "Costo", strings.TrimSpace(cost+" "+unit))
+					}
+				}
 				aliasCount := 0
 				if language == "it" {
 					english := sourceIdentities(t, edition, "en")
