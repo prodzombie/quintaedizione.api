@@ -233,3 +233,14 @@ func TestD10ProjectsStructuredCostAndAttunementWithoutRepeatingNames(t *testing.
 		t.Fatalf("prose used as a quick fact: %#v", prose)
 	}
 }
+
+func TestPoisonSearchCostIncludesOptionalUnit(t *testing.T) {
+	withUnit := quickFacts("poisons", bson.M{"cost": 150, "cost_unit": "mo"})
+	if len(withUnit) != 1 || withUnit[0].Label != "Costo" || withUnit[0].Value != "150 mo" {
+		t.Fatalf("poison cost with unit = %#v, want 150 mo", withUnit)
+	}
+	withoutUnit := quickFacts("poisons", bson.M{"cost": 150})
+	if len(withoutUnit) != 1 || withoutUnit[0].Label != "Costo" || withoutUnit[0].Value != "150" {
+		t.Fatalf("unlabelled poison cost = %#v, want 150", withoutUnit)
+	}
+}
