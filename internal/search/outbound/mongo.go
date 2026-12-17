@@ -212,7 +212,7 @@ func visibleSections(data any) []search.Section {
 			sections = append(sections, search.Section{ID: id, Heading: heading, Text: text})
 		}
 	}
-	for _, key := range []string{"options", "choices", "trait_options", "features", "proficiency_choices", "starting_equipment_options"} {
+	for _, key := range []string{"feature", "options", "choices", "trait_options", "features", "proficiency_choices", "starting_equipment_options"} {
 		appendNestedSections(documentField(data, key), key, &sections)
 	}
 	return sections
