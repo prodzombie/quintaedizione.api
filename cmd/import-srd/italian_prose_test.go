@@ -89,3 +89,26 @@ func TestItalianSpellcastingExamples(t *testing.T) {
 		t.Errorf("missing Italian examples: %v", want)
 	}
 }
+
+func TestItalianTalismanAttunement(t *testing.T) {
+	source, err := os.ReadFile("../../data/srd/5e/it/5e-SRD-Magic-Items.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var items []struct {
+		Index string
+		Desc  []string
+	}
+	if err := json.Unmarshal(source, &items); err != nil {
+		t.Fatal(err)
+	}
+	alignments := map[string]string{"talisman-of-pure-good": "buono", "talisman-of-ultimate-evil": "malvagio"}
+	for _, item := range items {
+		if a, ok := alignments[item.Index]; ok && len(item.Desc) > 0 && strings.Contains(item.Desc[0], "richiede sintonia con una creatura di allineamento "+a) {
+			delete(alignments, item.Index)
+		}
+	}
+	if len(alignments) != 0 {
+		t.Errorf("missing Italian alignment restrictions: %v", alignments)
+	}
+}
