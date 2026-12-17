@@ -282,6 +282,7 @@ func quickFacts(kind string, data any) []search.Fact {
 	}
 	candidates := map[string][]struct{ label, field string }{
 		"ability-scores": {{"Caratteristica", "full_name"}},
+		"alignments":     {{"Sigla", "abbreviation"}},
 		"classes":        {{"Dado vita", "hit_die"}},
 		"subclasses":     {{"Classe", "class.name"}},
 		"backgrounds":    {{"Privilegio", "feature.name"}, {"Talento", "feat.name"}, {"Tipo", "category"}},
