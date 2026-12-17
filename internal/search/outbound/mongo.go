@@ -187,6 +187,19 @@ func visibleSections(data any) []search.Section {
 	if text := strings.Join(description, "\n"); text != "" {
 		sections = append(sections, search.Section{ID: "description", Heading: "Descrizione", Text: text})
 	}
+	for _, field := range []struct{ key, id, heading string }{
+		{"age", "age", "Età"},
+		{"alignment", "alignment", "Allineamento"},
+		{"language_desc", "language-description", "Lingue"},
+		{"size_description", "size-description", "Taglia"},
+	} {
+		var paragraphs []string
+		appendDescription(documentField(data, field.key), &paragraphs)
+		text := strings.TrimSpace(strings.Join(paragraphs, "\n"))
+		if text != "" {
+			sections = append(sections, search.Section{ID: field.id, Heading: field.heading, Text: text})
+		}
+	}
 	for _, field := range []struct{ key, id, heading string }{{"higher_level", "higher-level", "Ai livelli superiori"}} {
 		var paragraphs []string
 		appendDescription(documentField(data, field.key), &paragraphs)
