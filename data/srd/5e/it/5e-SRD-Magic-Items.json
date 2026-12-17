@@ -3620,9 +3620,8 @@
       "Sono noti quattro tipi di *corno del Valhalla*, ognuno fatto di un metallo diverso.",
       "Il tipo di corno determina il numero di berserker che rispondono all'evocazione e i requisiti per il suo uso.",
       "Il GM sceglie il tipo di corno o lo determina casualmente.",
-      "| d100 | Tipo di corno | Berserker evocati | Requisiti | | --- | --- | --- | --- | | 01–40 | Argento | 2d4 + 2 | Nessuno | | 41–75 | Ottone | 3d4 + 3 | Competenza in tutte le armi semplici | | 76–90 | Bronzo | 4d4 + 4 | Competenza in tutte le armature medie | | 91–00 Se il personaggio suona il corno senza soddisfare i requisiti, i berserker evocati lo attaccano.",
-      "In caso contrario, i berserker sono amichevoli nei suoi confronti e in quelli dei suoi compagni e obbediscono ai suoi ordini.",
-      "| Ferro | 5d4 + 5 | Competenza in tutte le armi da guerra |"
+      "| d100 | Tipo di corno | Berserker evocati | Requisiti |\n| --- | --- | --- | --- |\n| 01–40 | Argento | 2d4 + 2 | Nessuno |\n| 41–75 | Ottone | 3d4 + 3 | Competenza in tutte le armi semplici |\n| 76–90 | Bronzo | 4d4 + 4 | Competenza in tutte le armature medie |\n| 91–00 | Ferro | 5d4 + 5 | Competenza in tutte le armi da guerra |",
+      "Se il personaggio suona il corno senza soddisfare i requisiti, i berserker evocati lo attaccano. In caso contrario, i berserker sono amichevoli nei suoi confronti e in quelli dei suoi compagni e obbediscono ai suoi ordini."
     ],
     "url": "/api/2014/magic-items/horn-of-valhalla"
   },

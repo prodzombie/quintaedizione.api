@@ -57,3 +57,8 @@ func TestItalianFlyingCarpetTable(t *testing.T) {
 	requireItalianMagicItemTable(t, "carpet-of-flying", "| d100 | Dimensioni | Capacità di trasporto | Velocità di volare |",
 		"01–20 21–55 56–80 81–100")
 }
+
+func TestItalianValhallaHornTable(t *testing.T) {
+	requireItalianMagicItemTable(t, "horn-of-valhalla", "| d100 | Tipo di corno | Berserker evocati | Requisiti |",
+		"01–40 41–75 76–90 91–00")
+}
