@@ -42,6 +42,13 @@ func TestD10ShowsSkillsAbilityScoreAsAFact(t *testing.T) {
 	}
 }
 
+func TestD10ShowsBackgroundGrantedFeatAsAFact(t *testing.T) {
+	facts := quickFacts("backgrounds", bson.M{"feat": bson.M{"name": "Iniziato alla magia", "note": "Chierico"}})
+	if len(facts) != 1 || facts[0].Label != "Talento" || facts[0].Value != "Iniziato alla magia" {
+		t.Fatalf("background facts = %#v; want Talento=Iniziato alla magia", facts)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {

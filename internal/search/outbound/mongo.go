@@ -275,7 +275,7 @@ func quickFacts(kind string, data any) []search.Fact {
 		"ability-scores": {{"Caratteristica", "full_name"}},
 		"classes":        {{"Dado vita", "hit_die"}},
 		"subclasses":     {{"Classe", "class.name"}},
-		"backgrounds":    {{"Privilegio", "feature.name"}, {"Tipo", "category"}},
+		"backgrounds":    {{"Privilegio", "feature.name"}, {"Talento", "feat.name"}, {"Tipo", "category"}},
 		"feats":          {{"Prerequisito", "prerequisites"}, {"Tipo", "category"}},
 		"species":        {{"Taglia", "size"}, {"Velocità", "speed"}},
 		"races":          {{"Taglia", "size"}, {"Velocità", "speed"}},
