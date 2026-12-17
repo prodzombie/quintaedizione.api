@@ -3,6 +3,7 @@
 package e2e_test
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -10,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	monstersv1 "github.com/prodzombie/quintaedizione.api/api/proto/monsters/v1"
 	searchv1 "github.com/prodzombie/quintaedizione.api/api/proto/search/v1"
@@ -29,10 +31,16 @@ func TestImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages(t *testin
 		t.Fatalf("import: %v: %s", err, output)
 	}
 	for _, edition := range []string{"5e", "5.5e"} {
-		auth, connection := newCatalogGRPCClientForEdition(t, edition)
 		for _, language := range []string{"en", "it"} {
 			t.Run(edition+"/"+language, func(t *testing.T) {
-				ctx := metadata.AppendToOutgoingContext(auth, "accept-language", language)
+				auth, connection := newCatalogGRPCClientForEdition(t, edition)
+				md, ok := metadata.FromOutgoingContext(auth)
+				if !ok {
+					t.Fatal("gRPC client context omitted API key metadata")
+				}
+				ctx, cancel := context.WithTimeout(metadata.NewOutgoingContext(t.Context(), md.Copy()), 2*time.Minute)
+				defer cancel()
+				ctx = metadata.AppendToOutgoingContext(ctx, "accept-language", language)
 				client := searchv1.NewSearchServiceClient(connection)
 				want := sourceIdentities(t, edition, language)
 				got := map[string]*searchv1.SearchDocument{}
@@ -74,6 +82,7 @@ func TestImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages(t *testin
 						t.Errorf("title for %s = %q, want %q", key, got[key].GetName(), expectedName)
 					}
 				}
+				verifyImportedReferenceFacts(t, got, edition, language)
 				aliasCount := 0
 				if language == "it" {
 					english := sourceIdentities(t, edition, "en")
@@ -151,6 +160,139 @@ func TestImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages(t *testin
 			})
 		}
 	}
+}
+
+func verifyImportedReferenceFacts(t *testing.T, got map[string]*searchv1.SearchDocument, edition, language string) {
+	t.Helper()
+	ability := importedSourceRecord(t, edition, language, "Ability-Scores", "str")
+	assertSearchFact(t, got[documentIdentity("ability-scores", "str", "")], "Caratteristica", ability["full_name"])
+
+	skill := importedSourceRecord(t, edition, language, "Skills", "acrobatics")
+	abilityRef, _ := skill["ability_score"].(map[string]any)
+	assertSearchFact(t, got[documentIdentity("skills", "acrobatics", "")], "Caratteristica", abilityRef["name"])
+
+	if edition == "5e" {
+		alignment := importedSourceRecord(t, edition, language, "Alignments", "lawful-good")
+		assertSearchFact(t, got[documentIdentity("alignments", "lawful-good", "")], "Sigla", alignment["abbreviation"])
+
+		ancestry := importedSourceRecord(t, edition, language, "Races", "dwarf")
+		for _, field := range []struct{ key, id, heading string }{
+			{"age", "age", "Età"}, {"alignment", "alignment", "Allineamento"},
+			{"language_desc", "language-description", "Lingue"}, {"size_description", "size-description", "Taglia"},
+		} {
+			assertSearchSection(t, got[documentIdentity("races", "dwarf", "")], field.id, field.heading, ancestry[field.key])
+		}
+		lance := importedSourceRecord(t, edition, language, "Equipment", "lance")
+		assertSearchSection(t, got[documentIdentity("equipment", "lance", "")], "special", "Speciale", lance["special"])
+		background := importedSourceRecord(t, edition, language, "Backgrounds", "acolyte")
+		feature, _ := background["feature"].(map[string]any)
+		featureName, _ := feature["name"].(string)
+		assertSearchSection(t, got[documentIdentity("backgrounds", "acolyte", "")], "feature/"+testSectionSlug(featureName), featureName, feature["desc"])
+	}
+
+	if edition == "5.5e" {
+		background := importedSourceRecord(t, edition, language, "Backgrounds", "acolyte")
+		feat, _ := background["feat"].(map[string]any)
+		assertSearchFact(t, got[documentIdentity("backgrounds", "acolyte", "")], "Talento", feat["name"])
+		featName, _ := feat["name"].(string)
+		assertSearchSection(t, got[documentIdentity("backgrounds", "acolyte", "")], "feat/"+testSectionSlug(featName), featName, feat["note"])
+
+		origin := importedSourceRecord(t, edition, language, "Feats", "alert")
+		assertSearchFact(t, got[documentIdentity("feats", "alert", "")], "Tipo", origin["type"])
+
+		common := importedSourceRecord(t, edition, language, "Languages", "common")
+		assertSearchFact(t, got[documentIdentity("languages", "common", "")], "Rara", rarityText(t, common["is_rare"]))
+		abyssal := importedSourceRecord(t, edition, language, "Languages", "abyssal")
+		assertSearchFact(t, got[documentIdentity("languages", "abyssal", "")], "Rara", rarityText(t, abyssal["is_rare"]))
+
+		lance := importedSourceRecord(t, edition, language, "Equipment", "lance")
+		assertSearchSection(t, got[documentIdentity("equipment", "lance", "")], "notes", "Note", lance["notes"])
+	}
+}
+
+func assertSearchFact(t *testing.T, item *searchv1.SearchDocument, label string, expected any) {
+	t.Helper()
+	if item == nil {
+		t.Fatalf("missing search document for fact %s=%v", label, expected)
+	}
+	want := fmt.Sprint(expected)
+	for _, fact := range item.GetQuickFacts() {
+		if fact.GetLabel() == label && fact.GetValue() == want {
+			return
+		}
+	}
+	t.Errorf("%s facts = %v; want %s=%q", item.GetSlug(), item.GetQuickFacts(), label, want)
+}
+
+func assertSearchSection(t *testing.T, item *searchv1.SearchDocument, id, heading string, expected any) {
+	t.Helper()
+	if item == nil {
+		t.Fatalf("missing search document for section %s", id)
+	}
+	want := sourceText(expected)
+	for _, section := range item.GetSections() {
+		if section.GetSectionId() == id {
+			if section.GetHeading() != heading || section.GetText() != want {
+				t.Errorf("section %s = (%q, %q); want (%q, %q)", id, section.GetHeading(), section.GetText(), heading, want)
+			}
+			return
+		}
+	}
+	t.Errorf("%s missing section %s", item.GetSlug(), id)
+}
+
+func sourceText(value any) string {
+	switch text := value.(type) {
+	case string:
+		return text
+	case []any:
+		var parts []string
+		for _, item := range text {
+			if s, ok := item.(string); ok {
+				parts = append(parts, s)
+			}
+		}
+		return strings.TrimSpace(strings.Join(parts, "\n"))
+	default:
+		return ""
+	}
+}
+
+func testSectionSlug(value any) string {
+	text, _ := value.(string)
+	return strings.ReplaceAll(strings.ToLower(strings.TrimSpace(text)), " ", "-")
+}
+
+func rarityText(t *testing.T, value any) string {
+	t.Helper()
+	rare, ok := value.(bool)
+	if !ok {
+		t.Fatalf("source is_rare = %v; want a boolean", value)
+	}
+	if rare {
+		return "Sì"
+	}
+	return "No"
+}
+
+func importedSourceRecord(t *testing.T, edition, language, resource, slug string) map[string]any {
+	t.Helper()
+	path := filepath.Join("data", "srd", edition, language, "5e-SRD-"+resource+".json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read source record %s: %v", path, err)
+	}
+	var records []map[string]any
+	if err := json.Unmarshal(data, &records); err != nil {
+		t.Fatalf("decode source records %s: %v", path, err)
+	}
+	for _, record := range records {
+		if record["index"] == slug {
+			return record
+		}
+	}
+	t.Fatalf("source record %s/%s/%s not found", edition, resource, slug)
+	return nil
 }
 
 func sourceIdentities(t *testing.T, edition, language string) map[string]string {
