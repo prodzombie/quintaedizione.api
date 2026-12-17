@@ -62,3 +62,30 @@ func TestItalianFeatureNamesKeepWholeWords(t *testing.T) {
 		}
 	}
 }
+
+func TestItalianSpellcastingExamples(t *testing.T) {
+	source, err := os.ReadFile("../../data/srd/5e/it/5e-SRD-Classes.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var classes []struct {
+		Index        string
+		Spellcasting struct{ Info []struct{ Desc []string } }
+	}
+	if err := json.Unmarshal(source, &classes); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"wizard": "quattro slot incantesimo di 1° livello e due di 2° livello", "warlock": "un nuovo incantesimo da warlock di 1°, 2° o 3° livello"}
+	for _, c := range classes {
+		if example, ok := want[c.Index]; ok {
+			for _, info := range c.Spellcasting.Info {
+				if strings.Contains(strings.Join(info.Desc, " "), example) {
+					delete(want, c.Index)
+				}
+			}
+		}
+	}
+	if len(want) != 0 {
+		t.Errorf("missing Italian examples: %v", want)
+	}
+}
