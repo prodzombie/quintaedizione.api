@@ -56,6 +56,31 @@ func TestD10ShowsFeatTypeAsAFact(t *testing.T) {
 	}
 }
 
+func TestD10PreservesExplicitLanguageRarity(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		data bson.M
+		want string
+	}{
+		{"explicitly common", bson.M{"is_rare": false}, "No"},
+		{"rare", bson.M{"is_rare": true}, "Sì"},
+		{"missing rarity", bson.M{}, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			facts := quickFacts("languages", tc.data)
+			if tc.want == "" {
+				if len(facts) != 0 {
+					t.Fatalf("missing rarity facts = %#v; want none", facts)
+				}
+				return
+			}
+			if len(facts) != 1 || facts[0].Label != "Rara" || facts[0].Value != tc.want {
+				t.Fatalf("language facts = %#v; want Rara=%s", facts, tc.want)
+			}
+		})
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {

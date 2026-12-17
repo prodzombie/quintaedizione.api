@@ -271,6 +271,15 @@ func arrayValues(value any) []any {
 }
 
 func quickFacts(kind string, data any) []search.Fact {
+	if kind == "languages" {
+		if rare, ok := documentField(data, "is_rare").(bool); ok {
+			value := "No"
+			if rare {
+				value = "Sì"
+			}
+			return []search.Fact{{Label: "Rara", Value: value}}
+		}
+	}
 	candidates := map[string][]struct{ label, field string }{
 		"ability-scores": {{"Caratteristica", "full_name"}},
 		"classes":        {{"Dado vita", "hit_die"}},
