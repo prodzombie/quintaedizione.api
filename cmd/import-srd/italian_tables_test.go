@@ -1,0 +1,59 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"strings"
+	"testing"
+)
+
+// Tables must be self-contained Markdown blocks so the reader can give
+// each roll a row and keep the following prose outside the table.
+func requireItalianMagicItemTable(t *testing.T, slug, heading, keys string) {
+	t.Helper()
+	data, err := os.ReadFile("../../data/srd/5e/it/5e-SRD-Magic-Items.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var items []struct {
+		Slug string   `json:"index"`
+		Desc []string `json:"desc"`
+	}
+	if err := json.Unmarshal(data, &items); err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range items {
+		if item.Slug != slug {
+			continue
+		}
+		for _, block := range item.Desc {
+			rows := strings.Split(block, "\n")
+			if rows[0] != heading {
+				continue
+			}
+			rolls := strings.Fields(keys)
+			columns := strings.Count(heading, "|") - 1
+			if len(rows) != len(rolls)+2 || rows[1] != strings.Repeat("| --- ", columns)+"|" {
+				t.Fatalf("%s: expected one table with %d data rows and %d columns", slug, len(rolls), columns)
+			}
+			for i, row := range rows[2:] {
+				cells := strings.Split(row, "|")
+				if len(cells) != columns+2 || cells[0] != "" || cells[columns+1] != "" || strings.TrimSpace(cells[1]) != rolls[i] {
+					t.Fatalf("%s: malformed row for %s", slug, rolls[i])
+				}
+				for _, value := range cells[1 : columns+1] {
+					if strings.TrimSpace(value) == "" {
+						t.Fatalf("%s: empty cell for %s", slug, rolls[i])
+					}
+				}
+			}
+			return
+		}
+	}
+	t.Fatalf("%s: missing table headed %q", slug, heading)
+}
+
+func TestItalianFlyingCarpetTable(t *testing.T) {
+	requireItalianMagicItemTable(t, "carpet-of-flying", "| d100 | Dimensioni | Capacità di trasporto | Velocità di volare |",
+		"01–20 21–55 56–80 81–100")
+}
