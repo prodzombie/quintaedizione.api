@@ -152,7 +152,7 @@ func TestD09PreservesKnownZeroChallengeRating(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entries, err := NewMongoRepository(db).Load(ctx, "5.5e", "it")
+	entries, err := NewMongoRepository(db).LoadSearchDocuments(ctx, "5.5e", "it")
 	if err != nil {
 		t.Fatal(err)
 	}
