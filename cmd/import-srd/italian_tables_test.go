@@ -77,3 +77,7 @@ func TestItalianWandOfWonderTable(t *testing.T) {
 	requireItalianMagicItemTable(t, "wand-of-wonder", "| d100 | Effetto |",
 		"01–05 06–10 11–15 16–20 21–25 26–30 31–33 34–36 37–46 47–49 50–53 54–58 59–62 63–65 66–69 70–79 80–84 85–87 88–90 91–95 96–97 98–00")
 }
+
+func TestItalianApparatusLeverTable(t *testing.T) {
+	requireItalianMagicItemTable(t, "apparatus-of-the-crab", "| Leva | Su | Giù |", "1 2 3 4 5 6 7 8 9 10")
+}
