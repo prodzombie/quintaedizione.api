@@ -11,4 +11,5 @@ message Poison {
   string type = 3;
   int64 cost = 4;
   repeated string description = 5;
+  optional string cost_unit = 6;
 }

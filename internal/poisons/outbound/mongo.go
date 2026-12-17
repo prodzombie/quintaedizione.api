@@ -38,6 +38,7 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*poisons.Po
 		Slug:        record.Slug,
 		Name:        record.Data.Name,
 		Cost:        record.Data.Cost,
+		CostUnit:    record.Data.CostUnit,
 		Type:        record.Data.Type,
 		Description: []string{record.Data.Description},
 	}
@@ -45,8 +46,9 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*poisons.Po
 }
 
 type mongoPoison struct {
-	Name        string `bson:"name"`
-	Cost        int    `bson:"cost"`
-	Type        string `bson:"type"`
-	Description string `bson:"description"`
+	Name        string  `bson:"name"`
+	Cost        int     `bson:"cost"`
+	CostUnit    *string `bson:"cost_unit"`
+	Type        string  `bson:"type"`
+	Description string  `bson:"description"`
 }

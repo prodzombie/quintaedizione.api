@@ -10,6 +10,7 @@
           "slug": "assassins-blood",
           "name": "Assassin's Blood",
           "cost": 150,
+          "cost_unit": "mo",
           "type": "ingested",
           "description": "A creature subjected to Assassin's Blood makes a DC 10 Constitution saving throw. On a failed save, the creature takes 6 (1d12) Poison damage and has the Poisoned condition for 24 hours. On a successful save, the creature takes half as much damage only."
         }
@@ -20,9 +21,37 @@
       "slug": "assassins-blood",
       "name": "Assassin's Blood",
       "cost": 150,
+      "cost_unit": "mo",
       "type": "ingested",
       "description": [
         "A creature subjected to Assassin's Blood makes a DC 10 Constitution saving throw. On a failed save, the creature takes 6 (1d12) Poison damage and has the Poisoned condition for 24 hours. On a successful save, the creature takes half as much damage only."
+      ]
+    }
+  },
+  {
+    "name": "poisons_unlabelled_cost",
+    "edition": "5.5e",
+    "path": "/v1/poisons/unlabelled-cost",
+    "seed": [
+      {
+        "collection": "poisons",
+        "data": {
+          "slug": "unlabelled-cost",
+          "name": "Unlabelled Poison",
+          "cost": 12,
+          "type": "injury",
+          "description": "A poison whose source has no unit."
+        }
+      }
+    ],
+    "status": 200,
+    "want": {
+      "slug": "unlabelled-cost",
+      "name": "Unlabelled Poison",
+      "cost": 12,
+      "type": "injury",
+      "description": [
+        "A poison whose source has no unit."
       ]
     }
   },
