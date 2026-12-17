@@ -284,6 +284,7 @@ func quickFacts(kind string, data any) []search.Fact {
 		"magic-items":    {{"Rarità", "rarity"}, {"Sintonizzazione", "attunement"}},
 		"proficiencies":  {{"Categoria", "type"}, {"Ambito", "classes"}},
 		"languages":      {{"Categoria", "type"}},
+		"skills":         {{"Caratteristica", "ability_score.name"}},
 	}
 	for _, candidate := range candidates[kind] {
 		if value := shortValue(dottedField(data, candidate.field)); value != "" {

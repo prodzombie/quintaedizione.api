@@ -35,6 +35,13 @@ func TestD10ProjectsAbilityScoreFullNameAsAFact(t *testing.T) {
 	}
 }
 
+func TestD10ShowsSkillsAbilityScoreAsAFact(t *testing.T) {
+	facts := quickFacts("skills", bson.M{"ability_score": bson.M{"name": "DES"}})
+	if len(facts) != 1 || facts[0].Label != "Caratteristica" || facts[0].Value != "DES" {
+		t.Fatalf("skill facts = %#v; want Caratteristica=DES", facts)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
