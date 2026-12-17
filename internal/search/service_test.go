@@ -15,6 +15,10 @@ func (f loaderFunc) Load(ctx context.Context, edition, language string) ([]Entry
 	return f(ctx, edition, language)
 }
 
+func (f loaderFunc) LoadSearchDocuments(ctx context.Context, edition, language string) ([]Entry, error) {
+	return f(ctx, edition, language)
+}
+
 func TestServiceRetriesFailedProjectionLoad(t *testing.T) {
 	loads := 0
 	service := NewService("5.5e", loaderFunc(func(context.Context, string, string) ([]Entry, error) {
