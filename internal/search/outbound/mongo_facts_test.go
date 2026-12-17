@@ -28,6 +28,13 @@ func TestD10SelectsFirstShortFactForNoncombatReferences(t *testing.T) {
 	}
 }
 
+func TestD10ProjectsAbilityScoreFullNameAsAFact(t *testing.T) {
+	facts := quickFacts("ability-scores", bson.M{"name": "FOR", "full_name": "Forza"})
+	if len(facts) != 1 || facts[0].Label != "Caratteristica" || facts[0].Value != "Forza" {
+		t.Fatalf("ability score facts = %#v; want Caratteristica=Forza", facts)
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
