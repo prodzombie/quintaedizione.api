@@ -4748,8 +4748,7 @@
       "Per usarne una, il personaggio deve usare la collana.",
       "Ogni perla contiene un incantesimo che il personaggio può lanciare come azione bonus (usando la sua CD del tiro salvezza sull'incantesimo, quando è richiesto un tiro salvezza).",
       "Una volta lanciato l'incantesimo di una perla magica, quella perla non può più essere usata fino all'alba successiva.",
-      "| | d20 | Perla...",
-      "| Incantesimo | | | | | --- | --- | --- | --- | --- | --- | --- | | | 01 | del camminare nel vento | | | | | | 02–05 | | del favore | Ristorare superiore | | | | | | 06 | dell'evocazione | Alleato planare | | | | | 07–12 | | della benedizione | Benedizione | | | | | 13–18 | | della guarigione | Cura | | ferite | (2° livello) | | | | | o | ristorare | | inferiore | | 19–20 | | della punizione | Punizione marchiante | | | |"
+      "| d20 | Perla... | Incantesimo |\n| --- | --- | --- |\n| 01 | del camminare nel vento | Camminare nel vento |\n| 02–05 | del favore | Ristorare superiore |\n| 06 | dell'evocazione | Alleato planare |\n| 07–12 | della benedizione | Benedizione |\n| 13–18 | della guarigione | Cura ferite (2° livello) o ristorare inferiore |\n| 19–20 | della punizione | Punizione marchiante |"
     ],
     "url": "/api/2014/magic-items/necklace-of-prayer-beads"
   },
