@@ -192,6 +192,8 @@ func visibleSections(data any) []search.Section {
 		{"alignment", "alignment", "Allineamento"},
 		{"language_desc", "language-description", "Lingue"},
 		{"size_description", "size-description", "Taglia"},
+		{"notes", "notes", "Note"},
+		{"special", "special", "Speciale"},
 	} {
 		var paragraphs []string
 		appendDescription(documentField(data, field.key), &paragraphs)

@@ -125,6 +125,25 @@ func TestD14ExposesAncestryNarrativesAsSearchSections(t *testing.T) {
 	}
 }
 
+func TestD14ExposesEquipmentNotesAndSpecialRules(t *testing.T) {
+	sections := visibleSections(bson.M{
+		"notes":   bson.A{"Due mani (eccetto in sella)"},
+		"special": bson.A{"Una rete trattiene la creatura colpita."},
+	})
+	want := []struct{ id, heading, text string }{
+		{"notes", "Note", "Due mani (eccetto in sella)"},
+		{"special", "Speciale", "Una rete trattiene la creatura colpita."},
+	}
+	if len(sections) != len(want) {
+		t.Fatalf("equipment sections = %#v", sections)
+	}
+	for i, section := range sections {
+		if section.ID != want[i].id || section.Heading != want[i].heading || section.Text != want[i].text {
+			t.Errorf("equipment section %d = %#v; want %#v", i, section, want[i])
+		}
+	}
+}
+
 func TestD11KeepsHigherLevelTextInItsOwnSection(t *testing.T) {
 	sections := visibleSections(bson.M{"desc": bson.A{"Effetto principale."}, "higher_level": bson.A{"Ai livelli superiori, aumenta."}})
 	if len(sections) != 2 || sections[0].ID != "description" || sections[0].Text != "Effetto principale." || sections[1].ID != "higher-level" || sections[1].Text != "Ai livelli superiori, aumenta." {
