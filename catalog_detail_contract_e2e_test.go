@@ -69,7 +69,7 @@ func TestImportedDetailContracts(t *testing.T) {
 		t.Cleanup(func() { _ = httpApp.Close() })
 		auth, conn := newCatalogGRPCClientForEdition(t, edition)
 		md, _ := metadata.FromOutgoingContext(auth)
-		for _, lang := range []string{"en", "it"} {
+		for _, lang := range []string{"it", "en"} {
 			ctx := metadata.AppendToOutgoingContext(metadata.NewOutgoingContext(t.Context(), md), "accept-language", lang)
 			for resource, name := range detailServices {
 				t.Run(edition+"/"+lang+"/"+resource, func(t *testing.T) {
