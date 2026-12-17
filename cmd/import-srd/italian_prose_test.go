@@ -112,3 +112,23 @@ func TestItalianTalismanAttunement(t *testing.T) {
 		t.Errorf("missing Italian alignment restrictions: %v", alignments)
 	}
 }
+
+func TestItalianXornResistances(t *testing.T) {
+	source, err := os.ReadFile("../../data/srd/5e/it/5e-SRD-Monsters.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var monsters []struct {
+		Index       string
+		Resistances []string `json:"damage_resistances"`
+	}
+	if err := json.Unmarshal(source, &monsters); err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range monsters {
+		if m.Index == "xorn" && strings.Join(m.Resistances, " ") == "perforanti e taglienti da attacchi non magici non adamantini" {
+			return
+		}
+	}
+	t.Error("missing Italian resistance with its nonmagical and adamantine exceptions")
+}
