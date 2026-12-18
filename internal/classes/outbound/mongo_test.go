@@ -325,3 +325,31 @@ func TestMongoRepositoryGetByIDSelectsEdition(t *testing.T) {
 		t.Fatalf("GetByID(%q) = %+v, want the English 5.5e class", slug, got)
 	}
 }
+
+func TestReadClassLevelSpellSlots(t *testing.T) {
+	for _, tc := range []struct {
+		name            string
+		source          bson.M
+		slots           []int
+		prepared, known bool
+	}{
+		{"2014 paladin, first level", bson.M{"spell_slots_level_1": 0, "spell_slots_level_2": 0, "spell_slots_level_3": 0, "spell_slots_level_4": 0, "spell_slots_level_5": 0}, []int{0, 0, 0, 0, 0}, false, false},
+		{"2014 warlock", bson.M{"cantrips_known": 3, "spells_known": 8, "spell_slots_level_1": 0, "spell_slots_level_2": 0, "spell_slots_level_3": 0, "spell_slots_level_4": 2, "spell_slots_level_5": 0}, []int{0, 0, 0, 2, 0}, false, true},
+		{"2024 wizard", bson.M{"prepared_spells": 25, "spell_slots_level_1": 4, "spell_slots_level_2": 3, "spell_slots_level_3": 3, "spell_slots_level_4": 3, "spell_slots_level_5": 3, "spell_slots_level_6": 2, "spell_slots_level_7": 2, "spell_slots_level_8": 1, "spell_slots_level_9": 1}, []int{4, 3, 3, 3, 3, 2, 2, 1, 1}, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data, err := bson.Marshal(bson.M{"level": 20, "prof_bonus": 6, "spellcasting": tc.source})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var row mongoLevelData
+			if err := bson.Unmarshal(data, &row); err != nil {
+				t.Fatal(err)
+			}
+			got := row.references()
+			if got.ProficiencyBonus != 6 || got.Spellcasting == nil || !reflect.DeepEqual(got.Spellcasting.Slots, tc.slots) || (got.Spellcasting.PreparedSpells != nil) != tc.prepared || (got.Spellcasting.SpellsKnown != nil) != tc.known {
+				t.Fatalf("proficiency %+v, spellcasting %+v", got.ProficiencyBonus, got.Spellcasting)
+			}
+		})
+	}
+}

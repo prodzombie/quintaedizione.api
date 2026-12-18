@@ -56,10 +56,12 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 				var detail struct {
 					Progression struct {
 						Events []struct {
-							Type     string
-							Level    int
-							Subclass string `json:"subclass_slug"`
-							Grants   struct {
+							Type         string
+							Level        int
+							Bonus        int `json:"proficiency_bonus"`
+							Spellcasting *classes.LevelSpellcasting
+							Subclass     string `json:"subclass_slug"`
+							Grants       struct {
 								Features []string `json:"feature_ids"`
 							}
 						}
@@ -110,6 +112,15 @@ func TestImportedClassLevelOneGrants(t *testing.T) {
 								continue
 							}
 							baseLevels[event.Level]++
+							if want := 2 + (event.Level-1)/4; event.Bonus != want {
+								t.Errorf("level %d proficiency bonus %d, want %d", event.Level, event.Bonus, want)
+							}
+							if tc.class == "wizard" && event.Level == 20 {
+								spells := event.Spellcasting
+								if spells == nil || !slices.Equal(spells.Slots, []int{4, 3, 3, 3, 3, 2, 2, 1, 1}) || spells.CantripsKnown == nil || *spells.CantripsKnown != 5 {
+									t.Errorf("level 20 wizard spellcasting %+v", spells)
+								}
+							}
 						}
 					}
 					for _, featureID := range event.Grants.Features {

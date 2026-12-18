@@ -19,10 +19,43 @@ type mongoReference struct {
 }
 
 type mongoLevelData struct {
-	Number        int                `bson:"level"`
-	Subclass      mongoReference     `bson:"subclass"`
-	Features      []mongoReference   `bson:"features"`
-	ClassSpecific mongoClassSpecific `bson:"class_specific"`
+	ProficiencyBonus int                     `bson:"prof_bonus"`
+	Spellcasting     *mongoLevelSpellcasting `bson:"spellcasting"`
+	Number           int                     `bson:"level"`
+	Subclass         mongoReference          `bson:"subclass"`
+	Features         []mongoReference        `bson:"features"`
+	ClassSpecific    mongoClassSpecific      `bson:"class_specific"`
+}
+
+type mongoLevelSpellcasting struct {
+	CantripsKnown  *int           `bson:"cantrips_known"`
+	SpellsKnown    *int           `bson:"spells_known"`
+	PreparedSpells *int           `bson:"prepared_spells"`
+	Slots          map[string]int `bson:",inline"`
+}
+
+func (row mongoLevelData) references() classes.LevelReferences {
+	level := classes.LevelReferences{
+		Number: row.Number, SubclassID: row.Subclass.Slug,
+		ProficiencyBonus: row.ProficiencyBonus,
+		RageCount:        row.ClassSpecific.RageCount, RageDamageBonus: row.ClassSpecific.RageDamageBonus,
+	}
+	if source := row.Spellcasting; source != nil {
+		spells := &classes.LevelSpellcasting{
+			CantripsKnown: source.CantripsKnown, SpellsKnown: source.SpellsKnown, PreparedSpells: source.PreparedSpells,
+		}
+		// Some 2014 classes only supply slot levels 1–5. Keep zero counts
+		// inside the range rather than shifting a higher level to the left.
+		for i := 1; i <= 9; i++ {
+			count, ok := source.Slots[fmt.Sprintf("spell_slots_level_%d", i)]
+			if !ok {
+				break
+			}
+			spells.Slots = append(spells.Slots, count)
+		}
+		level.Spellcasting = spells
+	}
+	return level
 }
 
 type mongoClassSpecific struct {
@@ -68,10 +101,7 @@ func (r *MongoRepository) loadLevels(ctx context.Context, levelFilter, featureFi
 	result := classes.ClassProgressionSource{Levels: make([]classes.LevelReferences, 0, len(levels))}
 	featureIDs := make(map[string]struct{})
 	for _, record := range levels {
-		level := classes.LevelReferences{
-			Number: record.Data.Number, SubclassID: record.Data.Subclass.Slug,
-			RageCount: record.Data.ClassSpecific.RageCount, RageDamageBonus: record.Data.ClassSpecific.RageDamageBonus,
-		}
+		level := record.Data.references()
 		for _, feature := range record.Data.Features {
 			level.FeatureIDs = append(level.FeatureIDs, feature.Slug)
 			featureIDs[feature.Slug] = struct{}{}

@@ -34,12 +34,14 @@ type classSpellcasting struct {
 }
 
 type classEventResponse struct {
-	Type         string                     `json:"type"`
-	Level        int                        `json:"level,omitempty"`
-	SubclassSlug string                     `json:"subclass_slug,omitempty"`
-	Grants       classes.ClassEventGrants   `json:"grants"`
-	Choices      []classes.ClassEventChoice `json:"choices"`
-	Eligibility  *classes.ClassEligibility  `json:"eligibility,omitempty"`
+	ProficiencyBonus int                        `json:"proficiency_bonus,omitempty"`
+	Spellcasting     *classes.LevelSpellcasting `json:"spellcasting,omitempty"`
+	Type             string                     `json:"type"`
+	Level            int                        `json:"level,omitempty"`
+	SubclassSlug     string                     `json:"subclass_slug,omitempty"`
+	Grants           classes.ClassEventGrants   `json:"grants"`
+	Choices          []classes.ClassEventChoice `json:"choices"`
+	Eligibility      *classes.ClassEligibility  `json:"eligibility,omitempty"`
 }
 
 type classProgressionResponse struct {
@@ -86,6 +88,7 @@ func classDetail(class classes.Class) classDetailResponse {
 		}
 		response.Progression.Events = append(response.Progression.Events, classEventResponse{
 			Type: event.Type, Level: event.Level, SubclassSlug: event.SubclassSlug,
+			ProficiencyBonus: event.ProficiencyBonus, Spellcasting: event.Spellcasting,
 			Grants: eventGrants(event.Grants), Choices: choices, Eligibility: event.Eligibility,
 		})
 	}

@@ -35,11 +35,13 @@ type FeatureScale struct {
 }
 
 type LevelReferences struct {
-	Number          int
-	SubclassID      string
-	FeatureIDs      []string
-	RageCount       *int
-	RageDamageBonus *int
+	ProficiencyBonus int
+	Spellcasting     *LevelSpellcasting
+	Number           int
+	SubclassID       string
+	FeatureIDs       []string
+	RageCount        *int
+	RageDamageBonus  *int
 }
 
 type ClassProgressionSource struct {
@@ -111,6 +113,7 @@ func (s *Service) GetClassDetail(ctx context.Context, id, language string) (*Cla
 		}
 		class.Events = append(class.Events, ClassEvent{
 			Type: ClassLevelEvent, Level: row.Number, SubclassSlug: row.SubclassID,
+			ProficiencyBonus: row.ProficiencyBonus, Spellcasting: row.Spellcasting,
 			Grants: ClassEventGrants{
 				SavingThrows: []Reference{}, Proficiencies: []Reference{}, SkillProficiencies: []string{},
 				Equipment: []StartingItem{}, FeatureIDs: append([]string{}, row.FeatureIDs...),

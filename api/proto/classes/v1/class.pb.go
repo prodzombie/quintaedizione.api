@@ -603,15 +603,17 @@ func (x *FeatureScale) GetDamageBonus() int32 {
 }
 
 type ClassEvent struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	Level         *int32                 `protobuf:"varint,2,opt,name=level,proto3,oneof" json:"level,omitempty"`
-	SubclassSlug  *string                `protobuf:"bytes,3,opt,name=subclass_slug,json=subclassSlug,proto3,oneof" json:"subclass_slug,omitempty"`
-	Grants        *Grants                `protobuf:"bytes,4,opt,name=grants,proto3" json:"grants,omitempty"`
-	Choices       []*EventChoice         `protobuf:"bytes,5,rep,name=choices,proto3" json:"choices,omitempty"`
-	Eligibility   *Eligibility           `protobuf:"bytes,6,opt,name=eligibility,proto3" json:"eligibility,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Type             string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Level            *int32                 `protobuf:"varint,2,opt,name=level,proto3,oneof" json:"level,omitempty"`
+	SubclassSlug     *string                `protobuf:"bytes,3,opt,name=subclass_slug,json=subclassSlug,proto3,oneof" json:"subclass_slug,omitempty"`
+	Grants           *Grants                `protobuf:"bytes,4,opt,name=grants,proto3" json:"grants,omitempty"`
+	Choices          []*EventChoice         `protobuf:"bytes,5,rep,name=choices,proto3" json:"choices,omitempty"`
+	Eligibility      *Eligibility           `protobuf:"bytes,6,opt,name=eligibility,proto3" json:"eligibility,omitempty"`
+	ProficiencyBonus *int32                 `protobuf:"varint,7,opt,name=proficiency_bonus,json=proficiencyBonus,proto3,oneof" json:"proficiency_bonus,omitempty"`
+	Spellcasting     *LevelSpellcasting     `protobuf:"bytes,8,opt,name=spellcasting,proto3" json:"spellcasting,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ClassEvent) Reset() {
@@ -686,6 +688,89 @@ func (x *ClassEvent) GetEligibility() *Eligibility {
 	return nil
 }
 
+func (x *ClassEvent) GetProficiencyBonus() int32 {
+	if x != nil && x.ProficiencyBonus != nil {
+		return *x.ProficiencyBonus
+	}
+	return 0
+}
+
+func (x *ClassEvent) GetSpellcasting() *LevelSpellcasting {
+	if x != nil {
+		return x.Spellcasting
+	}
+	return nil
+}
+
+type LevelSpellcasting struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CantripsKnown  *int32                 `protobuf:"varint,1,opt,name=cantrips_known,json=cantripsKnown,proto3,oneof" json:"cantrips_known,omitempty"`
+	SpellsKnown    *int32                 `protobuf:"varint,2,opt,name=spells_known,json=spellsKnown,proto3,oneof" json:"spells_known,omitempty"`
+	PreparedSpells *int32                 `protobuf:"varint,3,opt,name=prepared_spells,json=preparedSpells,proto3,oneof" json:"prepared_spells,omitempty"`
+	// Counts in ascending order, starting at spell level 1. Includes zeroes.
+	Slots         []int32 `protobuf:"varint,4,rep,packed,name=slots,proto3" json:"slots,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LevelSpellcasting) Reset() {
+	*x = LevelSpellcasting{}
+	mi := &file_classes_v1_class_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LevelSpellcasting) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LevelSpellcasting) ProtoMessage() {}
+
+func (x *LevelSpellcasting) ProtoReflect() protoreflect.Message {
+	mi := &file_classes_v1_class_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LevelSpellcasting.ProtoReflect.Descriptor instead.
+func (*LevelSpellcasting) Descriptor() ([]byte, []int) {
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *LevelSpellcasting) GetCantripsKnown() int32 {
+	if x != nil && x.CantripsKnown != nil {
+		return *x.CantripsKnown
+	}
+	return 0
+}
+
+func (x *LevelSpellcasting) GetSpellsKnown() int32 {
+	if x != nil && x.SpellsKnown != nil {
+		return *x.SpellsKnown
+	}
+	return 0
+}
+
+func (x *LevelSpellcasting) GetPreparedSpells() int32 {
+	if x != nil && x.PreparedSpells != nil {
+		return *x.PreparedSpells
+	}
+	return 0
+}
+
+func (x *LevelSpellcasting) GetSlots() []int32 {
+	if x != nil {
+		return x.Slots
+	}
+	return nil
+}
+
 type Grants struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	SavingThrows       []*v1.Reference        `protobuf:"bytes,6,rep,name=saving_throws,json=savingThrows,proto3" json:"saving_throws,omitempty"`
@@ -699,7 +784,7 @@ type Grants struct {
 
 func (x *Grants) Reset() {
 	*x = Grants{}
-	mi := &file_classes_v1_class_proto_msgTypes[10]
+	mi := &file_classes_v1_class_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -711,7 +796,7 @@ func (x *Grants) String() string {
 func (*Grants) ProtoMessage() {}
 
 func (x *Grants) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[10]
+	mi := &file_classes_v1_class_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -724,7 +809,7 @@ func (x *Grants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Grants.ProtoReflect.Descriptor instead.
 func (*Grants) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{10}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Grants) GetSavingThrows() []*v1.Reference {
@@ -772,7 +857,7 @@ type StartingItem struct {
 
 func (x *StartingItem) Reset() {
 	*x = StartingItem{}
-	mi := &file_classes_v1_class_proto_msgTypes[11]
+	mi := &file_classes_v1_class_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -784,7 +869,7 @@ func (x *StartingItem) String() string {
 func (*StartingItem) ProtoMessage() {}
 
 func (x *StartingItem) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[11]
+	mi := &file_classes_v1_class_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -797,7 +882,7 @@ func (x *StartingItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartingItem.ProtoReflect.Descriptor instead.
 func (*StartingItem) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{11}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *StartingItem) GetEquipment() *v1.Reference {
@@ -826,7 +911,7 @@ type EventChoice struct {
 
 func (x *EventChoice) Reset() {
 	*x = EventChoice{}
-	mi := &file_classes_v1_class_proto_msgTypes[12]
+	mi := &file_classes_v1_class_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -838,7 +923,7 @@ func (x *EventChoice) String() string {
 func (*EventChoice) ProtoMessage() {}
 
 func (x *EventChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[12]
+	mi := &file_classes_v1_class_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -851,7 +936,7 @@ func (x *EventChoice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventChoice.ProtoReflect.Descriptor instead.
 func (*EventChoice) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{12}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *EventChoice) GetPool() string {
@@ -894,7 +979,7 @@ type Choice struct {
 
 func (x *Choice) Reset() {
 	*x = Choice{}
-	mi := &file_classes_v1_class_proto_msgTypes[13]
+	mi := &file_classes_v1_class_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -906,7 +991,7 @@ func (x *Choice) String() string {
 func (*Choice) ProtoMessage() {}
 
 func (x *Choice) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[13]
+	mi := &file_classes_v1_class_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -919,7 +1004,7 @@ func (x *Choice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Choice.ProtoReflect.Descriptor instead.
 func (*Choice) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{13}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *Choice) GetDesc() string {
@@ -961,7 +1046,7 @@ type OptionSet struct {
 
 func (x *OptionSet) Reset() {
 	*x = OptionSet{}
-	mi := &file_classes_v1_class_proto_msgTypes[14]
+	mi := &file_classes_v1_class_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -973,7 +1058,7 @@ func (x *OptionSet) String() string {
 func (*OptionSet) ProtoMessage() {}
 
 func (x *OptionSet) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[14]
+	mi := &file_classes_v1_class_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -986,7 +1071,7 @@ func (x *OptionSet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptionSet.ProtoReflect.Descriptor instead.
 func (*OptionSet) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{14}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *OptionSet) GetOptionSetType() string {
@@ -1028,7 +1113,7 @@ type Option struct {
 
 func (x *Option) Reset() {
 	*x = Option{}
-	mi := &file_classes_v1_class_proto_msgTypes[15]
+	mi := &file_classes_v1_class_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1040,7 +1125,7 @@ func (x *Option) String() string {
 func (*Option) ProtoMessage() {}
 
 func (x *Option) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[15]
+	mi := &file_classes_v1_class_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1053,7 +1138,7 @@ func (x *Option) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Option.ProtoReflect.Descriptor instead.
 func (*Option) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{15}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Option) GetPrerequisites() []*OptionPrerequisite {
@@ -1136,7 +1221,7 @@ type Eligibility struct {
 
 func (x *Eligibility) Reset() {
 	*x = Eligibility{}
-	mi := &file_classes_v1_class_proto_msgTypes[16]
+	mi := &file_classes_v1_class_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1148,7 +1233,7 @@ func (x *Eligibility) String() string {
 func (*Eligibility) ProtoMessage() {}
 
 func (x *Eligibility) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[16]
+	mi := &file_classes_v1_class_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1161,7 +1246,7 @@ func (x *Eligibility) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Eligibility.ProtoReflect.Descriptor instead.
 func (*Eligibility) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{16}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Eligibility) GetPrerequisites() []*Prerequisite {
@@ -1188,7 +1273,7 @@ type OptionPrerequisite struct {
 
 func (x *OptionPrerequisite) Reset() {
 	*x = OptionPrerequisite{}
-	mi := &file_classes_v1_class_proto_msgTypes[17]
+	mi := &file_classes_v1_class_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1200,7 +1285,7 @@ func (x *OptionPrerequisite) String() string {
 func (*OptionPrerequisite) ProtoMessage() {}
 
 func (x *OptionPrerequisite) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[17]
+	mi := &file_classes_v1_class_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1213,7 +1298,7 @@ func (x *OptionPrerequisite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptionPrerequisite.ProtoReflect.Descriptor instead.
 func (*OptionPrerequisite) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{17}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OptionPrerequisite) GetType() string {
@@ -1240,7 +1325,7 @@ type Prerequisite struct {
 
 func (x *Prerequisite) Reset() {
 	*x = Prerequisite{}
-	mi := &file_classes_v1_class_proto_msgTypes[18]
+	mi := &file_classes_v1_class_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1252,7 +1337,7 @@ func (x *Prerequisite) String() string {
 func (*Prerequisite) ProtoMessage() {}
 
 func (x *Prerequisite) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[18]
+	mi := &file_classes_v1_class_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1265,7 +1350,7 @@ func (x *Prerequisite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Prerequisite.ProtoReflect.Descriptor instead.
 func (*Prerequisite) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{18}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Prerequisite) GetAbilityScore() *v1.Reference {
@@ -1300,7 +1385,7 @@ type SubclassEntry struct {
 
 func (x *SubclassEntry) Reset() {
 	*x = SubclassEntry{}
-	mi := &file_classes_v1_class_proto_msgTypes[19]
+	mi := &file_classes_v1_class_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1312,7 +1397,7 @@ func (x *SubclassEntry) String() string {
 func (*SubclassEntry) ProtoMessage() {}
 
 func (x *SubclassEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[19]
+	mi := &file_classes_v1_class_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1325,7 +1410,7 @@ func (x *SubclassEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubclassEntry.ProtoReflect.Descriptor instead.
 func (*SubclassEntry) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{19}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SubclassEntry) GetSlug() string {
@@ -1408,7 +1493,7 @@ type SubclassSpell struct {
 
 func (x *SubclassSpell) Reset() {
 	*x = SubclassSpell{}
-	mi := &file_classes_v1_class_proto_msgTypes[20]
+	mi := &file_classes_v1_class_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1420,7 +1505,7 @@ func (x *SubclassSpell) String() string {
 func (*SubclassSpell) ProtoMessage() {}
 
 func (x *SubclassSpell) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[20]
+	mi := &file_classes_v1_class_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1433,7 +1518,7 @@ func (x *SubclassSpell) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubclassSpell.ProtoReflect.Descriptor instead.
 func (*SubclassSpell) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{20}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SubclassSpell) GetPrerequisites() []*SpellPrerequisite {
@@ -1461,7 +1546,7 @@ type SpellPrerequisite struct {
 
 func (x *SpellPrerequisite) Reset() {
 	*x = SpellPrerequisite{}
-	mi := &file_classes_v1_class_proto_msgTypes[21]
+	mi := &file_classes_v1_class_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1473,7 +1558,7 @@ func (x *SpellPrerequisite) String() string {
 func (*SpellPrerequisite) ProtoMessage() {}
 
 func (x *SpellPrerequisite) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[21]
+	mi := &file_classes_v1_class_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1486,7 +1571,7 @@ func (x *SpellPrerequisite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpellPrerequisite.ProtoReflect.Descriptor instead.
 func (*SpellPrerequisite) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{21}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SpellPrerequisite) GetSlug() string {
@@ -1521,7 +1606,7 @@ type SubclassFeature struct {
 
 func (x *SubclassFeature) Reset() {
 	*x = SubclassFeature{}
-	mi := &file_classes_v1_class_proto_msgTypes[22]
+	mi := &file_classes_v1_class_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1533,7 +1618,7 @@ func (x *SubclassFeature) String() string {
 func (*SubclassFeature) ProtoMessage() {}
 
 func (x *SubclassFeature) ProtoReflect() protoreflect.Message {
-	mi := &file_classes_v1_class_proto_msgTypes[22]
+	mi := &file_classes_v1_class_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1546,7 +1631,7 @@ func (x *SubclassFeature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubclassFeature.ProtoReflect.Descriptor instead.
 func (*SubclassFeature) Descriptor() ([]byte, []int) {
-	return file_classes_v1_class_proto_rawDescGZIP(), []int{22}
+	return file_classes_v1_class_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *SubclassFeature) GetName() string {
@@ -1624,7 +1709,7 @@ const file_classes_v1_class_proto_rawDesc = "" +
 	"\tunlimited\x18\x03 \x01(\bR\tunlimited\x12&\n" +
 	"\fdamage_bonus\x18\x04 \x01(\x05H\x01R\vdamageBonus\x88\x01\x01B\x0f\n" +
 	"\r_maximum_usesB\x0f\n" +
-	"\r_damage_bonus\"\x9b\x02\n" +
+	"\r_damage_bonus\"\xa6\x03\n" +
 	"\n" +
 	"ClassEvent\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x19\n" +
@@ -1632,9 +1717,20 @@ const file_classes_v1_class_proto_rawDesc = "" +
 	"\rsubclass_slug\x18\x03 \x01(\tH\x01R\fsubclassSlug\x88\x01\x01\x12*\n" +
 	"\x06grants\x18\x04 \x01(\v2\x12.classes.v1.GrantsR\x06grants\x121\n" +
 	"\achoices\x18\x05 \x03(\v2\x17.classes.v1.EventChoiceR\achoices\x129\n" +
-	"\veligibility\x18\x06 \x01(\v2\x17.classes.v1.EligibilityR\veligibilityB\b\n" +
+	"\veligibility\x18\x06 \x01(\v2\x17.classes.v1.EligibilityR\veligibility\x120\n" +
+	"\x11proficiency_bonus\x18\a \x01(\x05H\x02R\x10proficiencyBonus\x88\x01\x01\x12A\n" +
+	"\fspellcasting\x18\b \x01(\v2\x1d.classes.v1.LevelSpellcastingR\fspellcastingB\b\n" +
 	"\x06_levelB\x10\n" +
-	"\x0e_subclass_slug\"\x91\x02\n" +
+	"\x0e_subclass_slugB\x14\n" +
+	"\x12_proficiency_bonus\"\xe3\x01\n" +
+	"\x11LevelSpellcasting\x12*\n" +
+	"\x0ecantrips_known\x18\x01 \x01(\x05H\x00R\rcantripsKnown\x88\x01\x01\x12&\n" +
+	"\fspells_known\x18\x02 \x01(\x05H\x01R\vspellsKnown\x88\x01\x01\x12,\n" +
+	"\x0fprepared_spells\x18\x03 \x01(\x05H\x02R\x0epreparedSpells\x88\x01\x01\x12\x14\n" +
+	"\x05slots\x18\x04 \x03(\x05R\x05slotsB\x11\n" +
+	"\x0f_cantrips_knownB\x0f\n" +
+	"\r_spells_knownB\x12\n" +
+	"\x10_prepared_spells\"\x91\x02\n" +
 	"\x06Grants\x12:\n" +
 	"\rsaving_throws\x18\x06 \x03(\v2\x15.catalog.v1.ReferenceR\fsavingThrows\x12;\n" +
 	"\rproficiencies\x18\x02 \x03(\v2\x15.catalog.v1.ReferenceR\rproficiencies\x12/\n" +
@@ -1725,7 +1821,7 @@ func file_classes_v1_class_proto_rawDescGZIP() []byte {
 	return file_classes_v1_class_proto_rawDescData
 }
 
-var file_classes_v1_class_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_classes_v1_class_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_classes_v1_class_proto_goTypes = []any{
 	(*Class)(nil),              // 0: classes.v1.Class
 	(*ClassProgression)(nil),   // 1: classes.v1.ClassProgression
@@ -1737,20 +1833,21 @@ var file_classes_v1_class_proto_goTypes = []any{
 	(*Recovery)(nil),           // 7: classes.v1.Recovery
 	(*FeatureScale)(nil),       // 8: classes.v1.FeatureScale
 	(*ClassEvent)(nil),         // 9: classes.v1.ClassEvent
-	(*Grants)(nil),             // 10: classes.v1.Grants
-	(*StartingItem)(nil),       // 11: classes.v1.StartingItem
-	(*EventChoice)(nil),        // 12: classes.v1.EventChoice
-	(*Choice)(nil),             // 13: classes.v1.Choice
-	(*OptionSet)(nil),          // 14: classes.v1.OptionSet
-	(*Option)(nil),             // 15: classes.v1.Option
-	(*Eligibility)(nil),        // 16: classes.v1.Eligibility
-	(*OptionPrerequisite)(nil), // 17: classes.v1.OptionPrerequisite
-	(*Prerequisite)(nil),       // 18: classes.v1.Prerequisite
-	(*SubclassEntry)(nil),      // 19: classes.v1.SubclassEntry
-	(*SubclassSpell)(nil),      // 20: classes.v1.SubclassSpell
-	(*SpellPrerequisite)(nil),  // 21: classes.v1.SpellPrerequisite
-	(*SubclassFeature)(nil),    // 22: classes.v1.SubclassFeature
-	(*v1.Reference)(nil),       // 23: catalog.v1.Reference
+	(*LevelSpellcasting)(nil),  // 10: classes.v1.LevelSpellcasting
+	(*Grants)(nil),             // 11: classes.v1.Grants
+	(*StartingItem)(nil),       // 12: classes.v1.StartingItem
+	(*EventChoice)(nil),        // 13: classes.v1.EventChoice
+	(*Choice)(nil),             // 14: classes.v1.Choice
+	(*OptionSet)(nil),          // 15: classes.v1.OptionSet
+	(*Option)(nil),             // 16: classes.v1.Option
+	(*Eligibility)(nil),        // 17: classes.v1.Eligibility
+	(*OptionPrerequisite)(nil), // 18: classes.v1.OptionPrerequisite
+	(*Prerequisite)(nil),       // 19: classes.v1.Prerequisite
+	(*SubclassEntry)(nil),      // 20: classes.v1.SubclassEntry
+	(*SubclassSpell)(nil),      // 21: classes.v1.SubclassSpell
+	(*SpellPrerequisite)(nil),  // 22: classes.v1.SpellPrerequisite
+	(*SubclassFeature)(nil),    // 23: classes.v1.SubclassFeature
+	(*v1.Reference)(nil),       // 24: catalog.v1.Reference
 }
 var file_classes_v1_class_proto_depIdxs = []int32{
 	1,  // 0: classes.v1.Class.progression:type_name -> classes.v1.ClassProgression
@@ -1758,46 +1855,47 @@ var file_classes_v1_class_proto_depIdxs = []int32{
 	3,  // 2: classes.v1.Class.spellcasting:type_name -> classes.v1.Spellcasting
 	9,  // 3: classes.v1.ClassProgression.events:type_name -> classes.v1.ClassEvent
 	5,  // 4: classes.v1.ClassProgression.features:type_name -> classes.v1.FeatureDefinition
-	19, // 5: classes.v1.ClassProgression.subclasses:type_name -> classes.v1.SubclassEntry
-	23, // 6: classes.v1.ClassProgression.subclass_references:type_name -> catalog.v1.Reference
-	13, // 7: classes.v1.PrimaryAbility.ability_score_options:type_name -> classes.v1.Choice
-	23, // 8: classes.v1.PrimaryAbility.ability_scores:type_name -> catalog.v1.Reference
-	23, // 9: classes.v1.Spellcasting.spellcasting_ability:type_name -> catalog.v1.Reference
+	20, // 5: classes.v1.ClassProgression.subclasses:type_name -> classes.v1.SubclassEntry
+	24, // 6: classes.v1.ClassProgression.subclass_references:type_name -> catalog.v1.Reference
+	14, // 7: classes.v1.PrimaryAbility.ability_score_options:type_name -> classes.v1.Choice
+	24, // 8: classes.v1.PrimaryAbility.ability_scores:type_name -> catalog.v1.Reference
+	24, // 9: classes.v1.Spellcasting.spellcasting_ability:type_name -> catalog.v1.Reference
 	4,  // 10: classes.v1.Spellcasting.info:type_name -> classes.v1.SpellcastingInfo
 	6,  // 11: classes.v1.FeatureDefinition.resource:type_name -> classes.v1.FeatureResource
 	8,  // 12: classes.v1.FeatureDefinition.scales:type_name -> classes.v1.FeatureScale
 	7,  // 13: classes.v1.FeatureResource.recovery:type_name -> classes.v1.Recovery
-	10, // 14: classes.v1.ClassEvent.grants:type_name -> classes.v1.Grants
-	12, // 15: classes.v1.ClassEvent.choices:type_name -> classes.v1.EventChoice
-	16, // 16: classes.v1.ClassEvent.eligibility:type_name -> classes.v1.Eligibility
-	23, // 17: classes.v1.Grants.saving_throws:type_name -> catalog.v1.Reference
-	23, // 18: classes.v1.Grants.proficiencies:type_name -> catalog.v1.Reference
-	11, // 19: classes.v1.Grants.equipment:type_name -> classes.v1.StartingItem
-	23, // 20: classes.v1.StartingItem.equipment:type_name -> catalog.v1.Reference
-	13, // 21: classes.v1.EventChoice.source:type_name -> classes.v1.Choice
-	14, // 22: classes.v1.Choice.from:type_name -> classes.v1.OptionSet
-	15, // 23: classes.v1.OptionSet.options:type_name -> classes.v1.Option
-	23, // 24: classes.v1.OptionSet.equipment_category:type_name -> catalog.v1.Reference
-	17, // 25: classes.v1.Option.prerequisites:type_name -> classes.v1.OptionPrerequisite
-	23, // 26: classes.v1.Option.item:type_name -> catalog.v1.Reference
-	23, // 27: classes.v1.Option.of:type_name -> catalog.v1.Reference
-	13, // 28: classes.v1.Option.choice:type_name -> classes.v1.Choice
-	15, // 29: classes.v1.Option.items:type_name -> classes.v1.Option
-	23, // 30: classes.v1.Option.ability_score:type_name -> catalog.v1.Reference
-	18, // 31: classes.v1.Eligibility.prerequisites:type_name -> classes.v1.Prerequisite
-	13, // 32: classes.v1.Eligibility.prerequisite_options:type_name -> classes.v1.Choice
-	23, // 33: classes.v1.OptionPrerequisite.proficiency:type_name -> catalog.v1.Reference
-	23, // 34: classes.v1.Prerequisite.ability_score:type_name -> catalog.v1.Reference
-	23, // 35: classes.v1.SubclassEntry.class:type_name -> catalog.v1.Reference
-	20, // 36: classes.v1.SubclassEntry.spells:type_name -> classes.v1.SubclassSpell
-	22, // 37: classes.v1.SubclassEntry.features:type_name -> classes.v1.SubclassFeature
-	21, // 38: classes.v1.SubclassSpell.prerequisites:type_name -> classes.v1.SpellPrerequisite
-	23, // 39: classes.v1.SubclassSpell.spell:type_name -> catalog.v1.Reference
-	40, // [40:40] is the sub-list for method output_type
-	40, // [40:40] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	11, // 14: classes.v1.ClassEvent.grants:type_name -> classes.v1.Grants
+	13, // 15: classes.v1.ClassEvent.choices:type_name -> classes.v1.EventChoice
+	17, // 16: classes.v1.ClassEvent.eligibility:type_name -> classes.v1.Eligibility
+	10, // 17: classes.v1.ClassEvent.spellcasting:type_name -> classes.v1.LevelSpellcasting
+	24, // 18: classes.v1.Grants.saving_throws:type_name -> catalog.v1.Reference
+	24, // 19: classes.v1.Grants.proficiencies:type_name -> catalog.v1.Reference
+	12, // 20: classes.v1.Grants.equipment:type_name -> classes.v1.StartingItem
+	24, // 21: classes.v1.StartingItem.equipment:type_name -> catalog.v1.Reference
+	14, // 22: classes.v1.EventChoice.source:type_name -> classes.v1.Choice
+	15, // 23: classes.v1.Choice.from:type_name -> classes.v1.OptionSet
+	16, // 24: classes.v1.OptionSet.options:type_name -> classes.v1.Option
+	24, // 25: classes.v1.OptionSet.equipment_category:type_name -> catalog.v1.Reference
+	18, // 26: classes.v1.Option.prerequisites:type_name -> classes.v1.OptionPrerequisite
+	24, // 27: classes.v1.Option.item:type_name -> catalog.v1.Reference
+	24, // 28: classes.v1.Option.of:type_name -> catalog.v1.Reference
+	14, // 29: classes.v1.Option.choice:type_name -> classes.v1.Choice
+	16, // 30: classes.v1.Option.items:type_name -> classes.v1.Option
+	24, // 31: classes.v1.Option.ability_score:type_name -> catalog.v1.Reference
+	19, // 32: classes.v1.Eligibility.prerequisites:type_name -> classes.v1.Prerequisite
+	14, // 33: classes.v1.Eligibility.prerequisite_options:type_name -> classes.v1.Choice
+	24, // 34: classes.v1.OptionPrerequisite.proficiency:type_name -> catalog.v1.Reference
+	24, // 35: classes.v1.Prerequisite.ability_score:type_name -> catalog.v1.Reference
+	24, // 36: classes.v1.SubclassEntry.class:type_name -> catalog.v1.Reference
+	21, // 37: classes.v1.SubclassEntry.spells:type_name -> classes.v1.SubclassSpell
+	23, // 38: classes.v1.SubclassEntry.features:type_name -> classes.v1.SubclassFeature
+	22, // 39: classes.v1.SubclassSpell.prerequisites:type_name -> classes.v1.SpellPrerequisite
+	24, // 40: classes.v1.SubclassSpell.spell:type_name -> catalog.v1.Reference
+	41, // [41:41] is the sub-list for method output_type
+	41, // [41:41] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_classes_v1_class_proto_init() }
@@ -1809,15 +1907,16 @@ func file_classes_v1_class_proto_init() {
 	file_classes_v1_class_proto_msgTypes[3].OneofWrappers = []any{}
 	file_classes_v1_class_proto_msgTypes[8].OneofWrappers = []any{}
 	file_classes_v1_class_proto_msgTypes[9].OneofWrappers = []any{}
-	file_classes_v1_class_proto_msgTypes[15].OneofWrappers = []any{}
-	file_classes_v1_class_proto_msgTypes[19].OneofWrappers = []any{}
+	file_classes_v1_class_proto_msgTypes[10].OneofWrappers = []any{}
+	file_classes_v1_class_proto_msgTypes[16].OneofWrappers = []any{}
+	file_classes_v1_class_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_classes_v1_class_proto_rawDesc), len(file_classes_v1_class_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

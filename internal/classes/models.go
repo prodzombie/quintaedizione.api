@@ -17,13 +17,24 @@ const (
 	ClassLevelEvent      = "class_level"
 )
 
+// LevelSpellcasting records totals at a given class level. Slots[0] is the
+// number of 1st-level slots. A zero slot count is significant for pact magic.
+type LevelSpellcasting struct {
+	CantripsKnown  *int  `json:"cantrips_known,omitempty"`
+	SpellsKnown    *int  `json:"spells_known,omitempty"`
+	PreparedSpells *int  `json:"prepared_spells,omitempty"`
+	Slots          []int `json:"slots"`
+}
+
 type ClassEvent struct {
-	Type         string
-	Level        int
-	SubclassSlug string
-	Grants       ClassEventGrants
-	Choices      []ClassEventChoice
-	Eligibility  *ClassEligibility
+	ProficiencyBonus int
+	Spellcasting     *LevelSpellcasting
+	Type             string
+	Level            int
+	SubclassSlug     string
+	Grants           ClassEventGrants
+	Choices          []ClassEventChoice
+	Eligibility      *ClassEligibility
 }
 
 type ClassEligibility struct {
