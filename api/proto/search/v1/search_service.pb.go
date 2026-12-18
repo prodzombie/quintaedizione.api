@@ -24,19 +24,24 @@ var File_search_v1_search_service_proto protoreflect.FileDescriptor
 
 const file_search_v1_search_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1esearch/v1/search_service.proto\x12\tsearch.v1\x1a\x16search/v1/search.proto2N\n" +
+	"\x1esearch/v1/search_service.proto\x12\tsearch.v1\x1a\x16search/v1/search.proto2\xb4\x01\n" +
 	"\rSearchService\x12=\n" +
-	"\x06Search\x12\x18.search.v1.SearchRequest\x1a\x19.search.v1.SearchResponseBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1b\x06proto3"
+	"\x06Search\x12\x18.search.v1.SearchRequest\x1a\x19.search.v1.SearchResponse\x12d\n" +
+	"\x13ListSearchDocuments\x12%.search.v1.ListSearchDocumentsRequest\x1a&.search.v1.ListSearchDocumentsResponseBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1b\x06proto3"
 
 var file_search_v1_search_service_proto_goTypes = []any{
-	(*SearchRequest)(nil),  // 0: search.v1.SearchRequest
-	(*SearchResponse)(nil), // 1: search.v1.SearchResponse
+	(*SearchRequest)(nil),               // 0: search.v1.SearchRequest
+	(*ListSearchDocumentsRequest)(nil),  // 1: search.v1.ListSearchDocumentsRequest
+	(*SearchResponse)(nil),              // 2: search.v1.SearchResponse
+	(*ListSearchDocumentsResponse)(nil), // 3: search.v1.ListSearchDocumentsResponse
 }
 var file_search_v1_search_service_proto_depIdxs = []int32{
 	0, // 0: search.v1.SearchService.Search:input_type -> search.v1.SearchRequest
-	1, // 1: search.v1.SearchService.Search:output_type -> search.v1.SearchResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: search.v1.SearchService.ListSearchDocuments:input_type -> search.v1.ListSearchDocumentsRequest
+	2, // 2: search.v1.SearchService.Search:output_type -> search.v1.SearchResponse
+	3, // 3: search.v1.SearchService.ListSearchDocuments:output_type -> search.v1.ListSearchDocumentsResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
