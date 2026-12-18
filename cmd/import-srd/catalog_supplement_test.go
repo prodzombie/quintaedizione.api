@@ -119,6 +119,19 @@ func TestGameplayChapters(t *testing.T) {
 	}
 }
 
+func TestEnglishRulesRestoreWordsSplitAtLineBreaks(t *testing.T) {
+	rules := catalogRules(t, "5.5e", "en")
+	for slug, phrase := range map[string]string{
+		"glossary-influence":     "feels willing",
+		"level-advancement":      "Lightning Bolt",
+		"fear-and-mental-stress": "has the Frightened,",
+	} {
+		if !strings.Contains(rules[slug].Desc, phrase) {
+			t.Errorf("%s missing %q", slug, phrase)
+		}
+	}
+}
+
 func Test2014CharacterRules(t *testing.T) {
 	it, en := catalogRules(t, "5e", "it"), catalogRules(t, "5e", "en")
 	for id, names := range map[string][2]string{
