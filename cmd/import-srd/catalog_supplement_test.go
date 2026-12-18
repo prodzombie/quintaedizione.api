@@ -78,3 +78,42 @@ func TestSupplementRevisions(t *testing.T) {
 		}
 	}
 }
+
+func TestGameplayChapters(t *testing.T) {
+	it, en := catalogRules(t, "5.5e", "it"), catalogRules(t, "5.5e", "en")
+	for _, id := range strings.Fields(`
+		rhythm-of-play the-six-abilities d20-tests proficiency actions social-interaction exploration combat damage-and-healing
+		choose-a-character-sheet create-your-character level-advancement starting-at-higher-levels multiclassing trinkets
+		travel-pace creating-a-background curses-and-magical-contagions environmental-effects fear-and-mental-stress poison traps combat-encounters`) {
+		for _, entry := range []catalogEntry{it[id], en[id]} {
+			if entry.Desc == "" || strings.Contains(entry.Desc, "System Reference Document") || strings.Contains(entry.Desc, "\u00ad") {
+				t.Errorf("missing or malformed %s chapter %q", id, entry.Name)
+			}
+			for _, block := range strings.Split(entry.Desc, "\n\n") {
+				if !strings.HasPrefix(block, "| ") {
+					continue
+				}
+				lines := strings.Split(block, "\n")
+				for _, line := range lines {
+					if !strings.HasSuffix(line, "|") || strings.Count(line, "|") != strings.Count(lines[0], "|") {
+						t.Errorf("broken table in %s, row %q", entry.Name, line)
+					}
+				}
+			}
+		}
+	}
+	for _, tc := range []struct {
+		entry catalogEntry
+		text  string
+	}{
+		{it["proficiency"], "| Abilità | Caratteristica |"},
+		{it["multiclassing"], "riserva di Dadi Vita"}, {it["travel-pace"], "### Terreno di viaggio"},
+		{it["starting-at-higher-levels"], "### Equipaggiamento di partenza a livelli superiori"},
+		{it["combat"], "## Copertura"}, {it["combat"], "i gradi non sono cumulativi"},
+		{en["combat"], "## Cover"}, {it["trinkets"], "| 00 |"}, {en["trinkets"], "| 00 |"},
+	} {
+		if !strings.Contains(tc.entry.Desc, tc.text) {
+			t.Errorf("%s missing %q", tc.entry.Name, tc.text)
+		}
+	}
+}
