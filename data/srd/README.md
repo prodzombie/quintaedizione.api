@@ -39,6 +39,11 @@ and gaining inspiration supplement the upstream rules. They adapt the
 [English SRD 5.1](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf)
 (pp. 56–60) and its Italian edition (pp. 60–65).
 
+The 2024 equipment records for mounts, transport, tack, and daily living
+expenses follow the equipment tables and lifestyle descriptions on pp. 100–101
+of the English SRD and pp. 113–115 of the Italian SRD. Prices, carrying
+capacities, weights and speeds use the units of the corresponding edition.
+
 ## Italian SRD data
 
 The files in `5.5e/it/` adapt the [Italian SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf) to the English JSON structure and identifiers.

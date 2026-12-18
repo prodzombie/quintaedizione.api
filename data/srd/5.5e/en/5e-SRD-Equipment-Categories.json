@@ -3038,5 +3038,197 @@
       }
     ],
     "url": "/api/2024/equipment-categories/wondrous-items"
+  },
+  {
+    "from_pdf": true,
+    "index": "mounts-and-other-animals",
+    "name": "Mounts and Other Animals",
+    "url": "/api/2024/equipment-categories/mounts-and-other-animals",
+    "equipment": [
+      {
+        "index": "camel",
+        "name": "Camel",
+        "url": "/api/2024/equipment/camel"
+      },
+      {
+        "index": "riding-horse",
+        "name": "Riding Horse",
+        "url": "/api/2024/equipment/riding-horse"
+      },
+      {
+        "index": "warhorse",
+        "name": "Warhorse",
+        "url": "/api/2024/equipment/warhorse"
+      },
+      {
+        "index": "draft-horse",
+        "name": "Draft Horse",
+        "url": "/api/2024/equipment/draft-horse"
+      },
+      {
+        "index": "elephant",
+        "name": "Elephant",
+        "url": "/api/2024/equipment/elephant"
+      },
+      {
+        "index": "mastiff",
+        "name": "Mastiff",
+        "url": "/api/2024/equipment/mastiff"
+      },
+      {
+        "index": "mule",
+        "name": "Mule",
+        "url": "/api/2024/equipment/mule"
+      },
+      {
+        "index": "pony",
+        "name": "Pony",
+        "url": "/api/2024/equipment/pony"
+      }
+    ]
+  },
+  {
+    "from_pdf": true,
+    "index": "tack-and-drawn-vehicles",
+    "name": "Tack, Harness, and Drawn Vehicles",
+    "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles",
+    "equipment": [
+      {
+        "index": "chariot",
+        "name": "Chariot",
+        "url": "/api/2024/equipment/chariot"
+      },
+      {
+        "index": "cart",
+        "name": "Cart",
+        "url": "/api/2024/equipment/cart"
+      },
+      {
+        "index": "wagon",
+        "name": "Wagon",
+        "url": "/api/2024/equipment/wagon"
+      },
+      {
+        "index": "carriage",
+        "name": "Carriage",
+        "url": "/api/2024/equipment/carriage"
+      },
+      {
+        "index": "saddle-riding",
+        "name": "Riding Saddle",
+        "url": "/api/2024/equipment/saddle-riding"
+      },
+      {
+        "index": "saddle-exotic",
+        "name": "Exotic Saddle",
+        "url": "/api/2024/equipment/saddle-exotic"
+      },
+      {
+        "index": "saddle-military",
+        "name": "Military Saddle",
+        "url": "/api/2024/equipment/saddle-military"
+      },
+      {
+        "index": "sled",
+        "name": "Sled",
+        "url": "/api/2024/equipment/sled"
+      },
+      {
+        "index": "feed-per-day",
+        "name": "Feed per Day",
+        "url": "/api/2024/equipment/feed-per-day"
+      },
+      {
+        "index": "stabling-per-day",
+        "name": "Stabling per Day",
+        "url": "/api/2024/equipment/stabling-per-day"
+      }
+    ]
+  },
+  {
+    "from_pdf": true,
+    "index": "airborne-and-waterborne-vehicles",
+    "name": "Airborne and Waterborne Vehicles",
+    "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles",
+    "equipment": [
+      {
+        "index": "rowboat",
+        "name": "Rowboat",
+        "url": "/api/2024/equipment/rowboat"
+      },
+      {
+        "index": "keelboat",
+        "name": "Keelboat",
+        "url": "/api/2024/equipment/keelboat"
+      },
+      {
+        "index": "airship",
+        "name": "Airship",
+        "url": "/api/2024/equipment/airship"
+      },
+      {
+        "index": "galley",
+        "name": "Galley",
+        "url": "/api/2024/equipment/galley"
+      },
+      {
+        "index": "sailing-ship",
+        "name": "Sailing Ship",
+        "url": "/api/2024/equipment/sailing-ship"
+      },
+      {
+        "index": "warship",
+        "name": "Warship",
+        "url": "/api/2024/equipment/warship"
+      },
+      {
+        "index": "longship",
+        "name": "Longship",
+        "url": "/api/2024/equipment/longship"
+      }
+    ]
+  },
+  {
+    "from_pdf": true,
+    "index": "lifestyle-expenses",
+    "name": "Lifestyle Expenses",
+    "url": "/api/2024/equipment-categories/lifestyle-expenses",
+    "equipment": [
+      {
+        "index": "wretched",
+        "name": "Wretched (Free)",
+        "url": "/api/2024/equipment/wretched"
+      },
+      {
+        "index": "squalid",
+        "name": "Squalid (1 SP per Day)",
+        "url": "/api/2024/equipment/squalid"
+      },
+      {
+        "index": "poor",
+        "name": "Poor (2 SP per Day)",
+        "url": "/api/2024/equipment/poor"
+      },
+      {
+        "index": "modest",
+        "name": "Modest (1 GP per Day)",
+        "url": "/api/2024/equipment/modest"
+      },
+      {
+        "index": "comfortable",
+        "name": "Comfortable (2 GP per Day)",
+        "url": "/api/2024/equipment/comfortable"
+      },
+      {
+        "index": "wealthy",
+        "name": "Wealthy (4 GP per Day)",
+        "url": "/api/2024/equipment/wealthy"
+      },
+      {
+        "index": "aristocratic",
+        "name": "Aristocratic (10 GP per Day)",
+        "url": "/api/2024/equipment/aristocratic"
+      }
+    ]
   }
 ]

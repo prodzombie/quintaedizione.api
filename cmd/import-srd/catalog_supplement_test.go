@@ -136,3 +136,54 @@ func Test2014CharacterRules(t *testing.T) {
 		}
 	}
 }
+
+func catalogItems(t *testing.T, edition, language, resource string) map[string]map[string]any {
+	t.Helper()
+	raw, err := os.ReadFile("../../data/srd/" + edition + "/" + language + "/5e-SRD-" + resource + ".json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(raw, &rows); err != nil {
+		t.Fatal(err)
+	}
+	items := make(map[string]map[string]any)
+	for _, row := range rows {
+		key := row["index"].(string)
+		if key == "" || items[key] != nil || row["name"] == "" {
+			t.Fatalf("invalid or duplicate item %q", key)
+		}
+		items[key] = row
+	}
+	return items
+}
+
+func TestMountsVehiclesAndExpenses(t *testing.T) {
+	for _, lang := range []string{"it", "en"} {
+		equipment := catalogItems(t, "5.5e", lang, "Equipment")
+		categories := catalogItems(t, "5.5e", lang, "Equipment-Categories")
+		for group, ids := range map[string]string{
+			"mounts-and-other-animals":         "camel riding-horse warhorse draft-horse elephant mastiff mule pony",
+			"tack-and-drawn-vehicles":          "chariot cart wagon carriage feed-per-day saddle-riding saddle-exotic saddle-military sled stabling-per-day",
+			"airborne-and-waterborne-vehicles": "rowboat keelboat airship galley sailing-ship warship longship",
+			"lifestyle-expenses":               "wretched squalid poor modest comfortable wealthy aristocratic",
+		} {
+			members := map[string]bool{}
+			refs, _ := categories[group]["equipment"].([]any)
+			for _, ref := range refs {
+				members[ref.(map[string]any)["index"].(string)] = true
+			}
+			for _, id := range strings.Fields(ids) {
+				item := equipment[id]
+				if item["cost"] == nil || !members[id] || item["equipment_categories"] == nil {
+					t.Errorf("missing %s/%s in %s", lang, id, group)
+				}
+			}
+		}
+		for id, field := range map[string]string{"pony": "capacity", "saddle-riding": "weight", "airship": "speed", "modest": "description"} {
+			if equipment[id][field] == nil {
+				t.Errorf("%s/%s missing %s", lang, id, field)
+			}
+		}
+	}
+}
