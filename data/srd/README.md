@@ -46,6 +46,8 @@ capacities, weights and speeds use the units of the corresponding edition.
 The seven equipment overviews with multiple variants include prices and
 usage rules from pp. 94–99 (English) and 106–112 (Italian).
 
+The 2024 octopus stat block is from pp. 357–358 (English) and 397 (Italian).
+
 ## Italian SRD data
 
 The files in `5.5e/it/` adapt the [Italian SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf) to the English JSON structure and identifiers.

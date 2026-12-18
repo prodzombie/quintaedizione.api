@@ -202,3 +202,14 @@ func TestVariableEquipment(t *testing.T) {
 		}
 	}
 }
+
+func TestOctopus(t *testing.T) {
+	for lang, name := range map[string]string{"it": "Piovra", "en": "Octopus"} {
+		monsters := catalogItems(t, "5.5e", lang, "Monsters")
+		octopus := monsters["octopus"]
+		if octopus["name"] != name || octopus["hit_points"] != float64(3) || octopus["challenge_rating"] != float64(0) ||
+			octopus["xp"] != float64(10) || octopus["reactions"] == nil || monsters["giant-octopus"]["hit_points"] != float64(45) {
+			t.Errorf("%s must have both octopus stat blocks", lang)
+		}
+	}
+}
