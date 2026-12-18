@@ -85,7 +85,12 @@ func (r *MongoRepository) load(ctx context.Context, edition, language string, co
 			var facts []search.Fact
 			var sections []search.Section
 			if documents {
-				facts, sections = quickFacts(collectionName, data), visibleSections(data)
+				facts = quickFacts(collectionName, data)
+				if collectionName == "rules" {
+					sections = ruleSections(data)
+				} else {
+					sections = visibleSections(data)
+				}
 			}
 			var description []string
 			collectDescriptions(data, &description)
@@ -167,6 +172,41 @@ func featureSlug(record bson.M) string {
 	}
 	slug, _ := documentField(record["data"], "index").(string)
 	return slug
+}
+
+// Keep Markdown blocks (especially tables) together. The ordinal distinguishes
+// repeated headings within a chapter, even when the titles are identical.
+func ruleSections(data any) []search.Section {
+	text, ok := documentField(data, "desc").(string)
+	if !ok {
+		return visibleSections(data)
+	}
+	var sections []search.Section
+	section := search.Section{ID: "description", Heading: "Descrizione"}
+	start := 0
+	flush := func(end int) {
+		section.Text = strings.TrimSpace(text[start:end])
+		if section.Text == "" && section.ID != "description" {
+			section.Text = section.Heading
+		}
+		if section.Text != "" {
+			sections = append(sections, section)
+		}
+	}
+	pos := 0
+	for line := range strings.SplitAfterSeq(text, "\n") {
+		if strings.HasPrefix(line, "## ") || strings.HasPrefix(line, "### ") {
+			flush(pos)
+			section = search.Section{
+				ID:      "description/" + strconv.Itoa(len(sections)+1),
+				Heading: strings.TrimSpace(strings.TrimLeft(line, "#")),
+			}
+			start = pos + len(line)
+		}
+		pos += len(line)
+	}
+	flush(len(text))
+	return sections
 }
 
 func visibleSections(data any) []search.Section {

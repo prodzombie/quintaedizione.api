@@ -244,3 +244,15 @@ func TestPoisonSearchCostIncludesOptionalUnit(t *testing.T) {
 		t.Fatalf("unlabelled poison cost = %#v, want 150", withoutUnit)
 	}
 }
+
+func TestRuleSections(t *testing.T) {
+	sections := ruleSections(bson.M{"desc": "Apertura.\n\n## Copertura\n\nI gradi non sono cumulativi.\n\n### Esempi\n\nUn muro.\n\n## Copertura\n\n| Tipo | CA |\n| --- | --- |\n| Mezza | +2 |"})
+	if len(sections) != 4 || sections[0].ID != "description" || sections[0].Text != "Apertura." ||
+		sections[1].Heading != "Copertura" || sections[1].Text != "I gradi non sono cumulativi." ||
+		sections[2].Heading != "Esempi" || sections[3].ID == sections[1].ID || !strings.Contains(sections[3].Text, "| Mezza | +2 |") {
+		t.Errorf("sections = %#v", sections)
+	}
+	if got := ruleSections(bson.M{"name": "Combattimento"}); len(got) != 0 {
+		t.Errorf("chapter with only links got sections %v", got)
+	}
+}
