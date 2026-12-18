@@ -123,7 +123,7 @@ var sourcePaths = map[string]map[string]string{
 
 func checkSourceDetail(resource string, source, public map[string]any) error {
 	for key, value := range source {
-		if key == "url" || key == "class_levels" {
+		if key == "url" || key == "class_levels" || key == "from_pdf" {
 			continue
 		}
 		path := sourcePaths[resource][key]

@@ -25,7 +25,9 @@ definitions are adapted from the [English SRD 5.2.1](https://media.dndbeyond.com
 (pp. 176–191) and the Italian edition (pp. 202–219). The two languages share
 identifiers. The 15 conditions keep their existing records in `conditions`.
 The other 139 definitions use the `glossary-` prefix under `rules`. Headings,
-lists and tables have been converted to Markdown.
+lists and tables have been converted to Markdown. On English records,
+`from_pdf: true` tells the importer to store the SHA-256 of the corresponding
+English PDF as the source revision. The marker stays out of the public record.
 
 ## Italian SRD data
 

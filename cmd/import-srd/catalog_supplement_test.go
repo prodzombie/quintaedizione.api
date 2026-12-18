@@ -63,3 +63,18 @@ func TestRulesGlossary(t *testing.T) {
 		}
 	}
 }
+
+func TestSupplementRevisions(t *testing.T) {
+	for edition, want := range map[string]string{
+		"5e":   "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+		"5.5e": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+	} {
+		source := sourceDataset{edition, "en", englishSourceRevision}
+		if got := source.recordRevision(true); got != want {
+			t.Errorf("%s PDF revision = %s, want %s", edition, got, want)
+		}
+		if got := source.recordRevision(false); got != englishSourceRevision {
+			t.Errorf("%s upstream revision changed to %s", edition, got)
+		}
+	}
+}
