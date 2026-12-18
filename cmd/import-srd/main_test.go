@@ -128,6 +128,18 @@ func TestImportCanBeRerun(t *testing.T) {
 				t.Fatalf("%s barbarian name = %q, want %q", language, got, want)
 			}
 		}
+		octopus, err := db.Collection("monsters").FindOne(ctx, platformmongo.DocumentKey{
+			Edition: "5.5e", Language: "en", Slug: "octopus",
+		}).Raw()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := octopus.LookupErr("data", "from_pdf"); err == nil {
+			t.Fatal("PDF source marker leaked into the public monster data")
+		}
+		if got := octopus.Lookup("metadata", "sourceRevision").StringValue(); got != "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87" {
+			t.Fatalf("octopus source revision = %q, want the English SRD PDF digest", got)
+		}
 		for _, dataset := range []string{"5e/en", "5e/it", "5.5e/en", "5.5e/it"} {
 			edition, language, _ := strings.Cut(dataset, "/")
 			paths, err := fs.Glob(source, dataset+"/*.json")
