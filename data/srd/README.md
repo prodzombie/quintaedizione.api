@@ -34,6 +34,11 @@ toolbox come from the same PDFs (English pp. 5–27 and 192–203, Italian
 pp. 5–31 and 220–231). Each chapter keeps its own tables, including the
 skill examples for Stealth and Survival translated from the English table.
 
+The 2014 rules on multiclassing, alignment in the multiverse, languages
+and gaining inspiration supplement the upstream rules. They adapt the
+[English SRD 5.1](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf)
+(pp. 56–60) and its Italian edition (pp. 60–65).
+
 ## Italian SRD data
 
 The files in `5.5e/it/` adapt the [Italian SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf) to the English JSON structure and identifiers.

@@ -117,3 +117,22 @@ func TestGameplayChapters(t *testing.T) {
 		}
 	}
 }
+
+func Test2014CharacterRules(t *testing.T) {
+	it, en := catalogRules(t, "5e", "it"), catalogRules(t, "5e", "en")
+	for id, names := range map[string][2]string{
+		"alignment-in-the-multiverse": {"Gli allineamenti nel multiverso", "Alignment in the Multiverse"},
+		"languages":                   {"Linguaggi", "Languages"},
+		"multiclassing":               {"Multiclasse", "Multiclassing"},
+		"gaining-inspiration":         {"Ottenere ispirazione", "Gaining Inspiration"},
+	} {
+		if it[id].Name != names[0] || en[id].Name != names[1] || len(it[id].Desc) < 150 || len(en[id].Desc) < 150 {
+			t.Errorf("missing 2014 rule %s", id)
+		}
+	}
+	for _, entry := range []catalogEntry{it["multiclassing"], en["multiclassing"]} {
+		if !strings.Contains(entry.Desc, "| 20") {
+			t.Errorf("%s missing spell slots at level 20", entry.Name)
+		}
+	}
+}
