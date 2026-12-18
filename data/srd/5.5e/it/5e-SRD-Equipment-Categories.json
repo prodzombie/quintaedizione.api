@@ -3038,5 +3038,193 @@
       }
     ],
     "url": "/api/2024/equipment-categories/wondrous-items"
+  },
+  {
+    "index": "mounts-and-other-animals",
+    "name": "Cavalcature e altri animali",
+    "url": "/api/2024/equipment-categories/mounts-and-other-animals",
+    "equipment": [
+      {
+        "index": "camel",
+        "name": "Cammello",
+        "url": "/api/2024/equipment/camel"
+      },
+      {
+        "index": "riding-horse",
+        "name": "Cavallo da galoppo",
+        "url": "/api/2024/equipment/riding-horse"
+      },
+      {
+        "index": "warhorse",
+        "name": "Cavallo da guerra",
+        "url": "/api/2024/equipment/warhorse"
+      },
+      {
+        "index": "draft-horse",
+        "name": "Cavallo da tiro",
+        "url": "/api/2024/equipment/draft-horse"
+      },
+      {
+        "index": "elephant",
+        "name": "Elefante",
+        "url": "/api/2024/equipment/elephant"
+      },
+      {
+        "index": "mastiff",
+        "name": "Mastino",
+        "url": "/api/2024/equipment/mastiff"
+      },
+      {
+        "index": "mule",
+        "name": "Mulo",
+        "url": "/api/2024/equipment/mule"
+      },
+      {
+        "index": "pony",
+        "name": "Pony",
+        "url": "/api/2024/equipment/pony"
+      }
+    ]
+  },
+  {
+    "index": "tack-and-drawn-vehicles",
+    "name": "Finimenti e veicoli da tiro",
+    "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles",
+    "equipment": [
+      {
+        "index": "chariot",
+        "name": "Biga",
+        "url": "/api/2024/equipment/chariot"
+      },
+      {
+        "index": "cart",
+        "name": "Carretto",
+        "url": "/api/2024/equipment/cart"
+      },
+      {
+        "index": "wagon",
+        "name": "Carro",
+        "url": "/api/2024/equipment/wagon"
+      },
+      {
+        "index": "carriage",
+        "name": "Carrozza",
+        "url": "/api/2024/equipment/carriage"
+      },
+      {
+        "index": "saddle-riding",
+        "name": "Sella da galoppo",
+        "url": "/api/2024/equipment/saddle-riding"
+      },
+      {
+        "index": "saddle-exotic",
+        "name": "Sella esotica",
+        "url": "/api/2024/equipment/saddle-exotic"
+      },
+      {
+        "index": "saddle-military",
+        "name": "Sella militare",
+        "url": "/api/2024/equipment/saddle-military"
+      },
+      {
+        "index": "sled",
+        "name": "Slitta",
+        "url": "/api/2024/equipment/sled"
+      },
+      {
+        "index": "feed-per-day",
+        "name": "Nutrimento (al giorno)",
+        "url": "/api/2024/equipment/feed-per-day"
+      },
+      {
+        "index": "stabling-per-day",
+        "name": "Stallaggio (al giorno)",
+        "url": "/api/2024/equipment/stabling-per-day"
+      }
+    ]
+  },
+  {
+    "index": "airborne-and-waterborne-vehicles",
+    "name": "Veicoli aerei e imbarcazioni",
+    "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles",
+    "equipment": [
+      {
+        "index": "rowboat",
+        "name": "Barca a remi",
+        "url": "/api/2024/equipment/rowboat"
+      },
+      {
+        "index": "keelboat",
+        "name": "Barcone",
+        "url": "/api/2024/equipment/keelboat"
+      },
+      {
+        "index": "airship",
+        "name": "Dirigibile",
+        "url": "/api/2024/equipment/airship"
+      },
+      {
+        "index": "galley",
+        "name": "Galea",
+        "url": "/api/2024/equipment/galley"
+      },
+      {
+        "index": "sailing-ship",
+        "name": "Nave a vela",
+        "url": "/api/2024/equipment/sailing-ship"
+      },
+      {
+        "index": "warship",
+        "name": "Nave da guerra",
+        "url": "/api/2024/equipment/warship"
+      },
+      {
+        "index": "longship",
+        "name": "Nave lunga",
+        "url": "/api/2024/equipment/longship"
+      }
+    ]
+  },
+  {
+    "index": "lifestyle-expenses",
+    "name": "Spese dello stile di vita",
+    "url": "/api/2024/equipment-categories/lifestyle-expenses",
+    "equipment": [
+      {
+        "index": "wretched",
+        "name": "Miserabile (gratis)",
+        "url": "/api/2024/equipment/wretched"
+      },
+      {
+        "index": "squalid",
+        "name": "Squallido (1 ma al giorno)",
+        "url": "/api/2024/equipment/squalid"
+      },
+      {
+        "index": "poor",
+        "name": "Povero (2 ma al giorno)",
+        "url": "/api/2024/equipment/poor"
+      },
+      {
+        "index": "modest",
+        "name": "Modesto (1 mo al giorno)",
+        "url": "/api/2024/equipment/modest"
+      },
+      {
+        "index": "comfortable",
+        "name": "Agiato (2 mo al giorno)",
+        "url": "/api/2024/equipment/comfortable"
+      },
+      {
+        "index": "wealthy",
+        "name": "Ricco (4 mo al giorno)",
+        "url": "/api/2024/equipment/wealthy"
+      },
+      {
+        "index": "aristocratic",
+        "name": "Aristocratico (10 mo al giorno)",
+        "url": "/api/2024/equipment/aristocratic"
+      }
+    ]
   }
 ]

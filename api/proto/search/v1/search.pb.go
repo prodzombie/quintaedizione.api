@@ -201,6 +201,370 @@ func (x *SearchResponse) GetItems() []*SearchResult {
 	return nil
 }
 
+type ListSearchDocumentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSearchDocumentsRequest) Reset() {
+	*x = ListSearchDocumentsRequest{}
+	mi := &file_search_v1_search_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSearchDocumentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSearchDocumentsRequest) ProtoMessage() {}
+
+func (x *ListSearchDocumentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSearchDocumentsRequest.ProtoReflect.Descriptor instead.
+func (*ListSearchDocumentsRequest) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListSearchDocumentsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListSearchDocumentsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type SearchDocument struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ResourceType           string                 `protobuf:"bytes,1,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
+	Slug                   string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	ClassSlug              string                 `protobuf:"bytes,3,opt,name=class_slug,json=classSlug,proto3" json:"class_slug,omitempty"`
+	Name                   string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	EnglishName            string                 `protobuf:"bytes,5,opt,name=english_name,json=englishName,proto3" json:"english_name,omitempty"`
+	SpellLevel             *int32                 `protobuf:"varint,6,opt,name=spell_level,json=spellLevel,proto3,oneof" json:"spell_level,omitempty"`
+	SpellRange             string                 `protobuf:"bytes,7,opt,name=spell_range,json=spellRange,proto3" json:"spell_range,omitempty"`
+	SpellCastingTime       string                 `protobuf:"bytes,8,opt,name=spell_casting_time,json=spellCastingTime,proto3" json:"spell_casting_time,omitempty"`
+	MonsterArmorClass      *int32                 `protobuf:"varint,9,opt,name=monster_armor_class,json=monsterArmorClass,proto3,oneof" json:"monster_armor_class,omitempty"`
+	MonsterHitPoints       *int32                 `protobuf:"varint,10,opt,name=monster_hit_points,json=monsterHitPoints,proto3,oneof" json:"monster_hit_points,omitempty"`
+	MonsterChallengeRating *float64               `protobuf:"fixed64,11,opt,name=monster_challenge_rating,json=monsterChallengeRating,proto3,oneof" json:"monster_challenge_rating,omitempty"`
+	QuickFacts             []*QuickFact           `protobuf:"bytes,12,rep,name=quick_facts,json=quickFacts,proto3" json:"quick_facts,omitempty"`
+	Sections               []*SearchSection       `protobuf:"bytes,13,rep,name=sections,proto3" json:"sections,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *SearchDocument) Reset() {
+	*x = SearchDocument{}
+	mi := &file_search_v1_search_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchDocument) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchDocument) ProtoMessage() {}
+
+func (x *SearchDocument) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchDocument.ProtoReflect.Descriptor instead.
+func (*SearchDocument) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *SearchDocument) GetResourceType() string {
+	if x != nil {
+		return x.ResourceType
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetClassSlug() string {
+	if x != nil {
+		return x.ClassSlug
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetEnglishName() string {
+	if x != nil {
+		return x.EnglishName
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetSpellLevel() int32 {
+	if x != nil && x.SpellLevel != nil {
+		return *x.SpellLevel
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetSpellRange() string {
+	if x != nil {
+		return x.SpellRange
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetSpellCastingTime() string {
+	if x != nil {
+		return x.SpellCastingTime
+	}
+	return ""
+}
+
+func (x *SearchDocument) GetMonsterArmorClass() int32 {
+	if x != nil && x.MonsterArmorClass != nil {
+		return *x.MonsterArmorClass
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetMonsterHitPoints() int32 {
+	if x != nil && x.MonsterHitPoints != nil {
+		return *x.MonsterHitPoints
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetMonsterChallengeRating() float64 {
+	if x != nil && x.MonsterChallengeRating != nil {
+		return *x.MonsterChallengeRating
+	}
+	return 0
+}
+
+func (x *SearchDocument) GetQuickFacts() []*QuickFact {
+	if x != nil {
+		return x.QuickFacts
+	}
+	return nil
+}
+
+func (x *SearchDocument) GetSections() []*SearchSection {
+	if x != nil {
+		return x.Sections
+	}
+	return nil
+}
+
+type QuickFact struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuickFact) Reset() {
+	*x = QuickFact{}
+	mi := &file_search_v1_search_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuickFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuickFact) ProtoMessage() {}
+
+func (x *QuickFact) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuickFact.ProtoReflect.Descriptor instead.
+func (*QuickFact) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *QuickFact) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *QuickFact) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+type SearchSection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SectionId     string                 `protobuf:"bytes,1,opt,name=section_id,json=sectionId,proto3" json:"section_id,omitempty"`
+	Heading       string                 `protobuf:"bytes,2,opt,name=heading,proto3" json:"heading,omitempty"`
+	Text          string                 `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchSection) Reset() {
+	*x = SearchSection{}
+	mi := &file_search_v1_search_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchSection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchSection) ProtoMessage() {}
+
+func (x *SearchSection) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchSection.ProtoReflect.Descriptor instead.
+func (*SearchSection) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SearchSection) GetSectionId() string {
+	if x != nil {
+		return x.SectionId
+	}
+	return ""
+}
+
+func (x *SearchSection) GetHeading() string {
+	if x != nil {
+		return x.Heading
+	}
+	return ""
+}
+
+func (x *SearchSection) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+type ListSearchDocumentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*SearchDocument      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	Revision      string                 `protobuf:"bytes,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSearchDocumentsResponse) Reset() {
+	*x = ListSearchDocumentsResponse{}
+	mi := &file_search_v1_search_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSearchDocumentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSearchDocumentsResponse) ProtoMessage() {}
+
+func (x *ListSearchDocumentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_search_v1_search_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSearchDocumentsResponse.ProtoReflect.Descriptor instead.
+func (*ListSearchDocumentsResponse) Descriptor() ([]byte, []int) {
+	return file_search_v1_search_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListSearchDocumentsResponse) GetItems() []*SearchDocument {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListSearchDocumentsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+func (x *ListSearchDocumentsResponse) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
 var File_search_v1_search_proto protoreflect.FileDescriptor
 
 const file_search_v1_search_proto_rawDesc = "" +
@@ -218,7 +582,46 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"\rexcerpt_match\x18\x06 \x01(\tR\fexcerptMatch\x12#\n" +
 	"\rexcerpt_after\x18\a \x01(\tR\fexcerptAfter\"?\n" +
 	"\x0eSearchResponse\x12-\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.search.v1.SearchResultR\x05itemsBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2\x17.search.v1.SearchResultR\x05items\"X\n" +
+	"\x1aListSearchDocumentsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x84\x05\n" +
+	"\x0eSearchDocument\x12#\n" +
+	"\rresource_type\x18\x01 \x01(\tR\fresourceType\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x1d\n" +
+	"\n" +
+	"class_slug\x18\x03 \x01(\tR\tclassSlug\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12!\n" +
+	"\fenglish_name\x18\x05 \x01(\tR\venglishName\x12$\n" +
+	"\vspell_level\x18\x06 \x01(\x05H\x00R\n" +
+	"spellLevel\x88\x01\x01\x12\x1f\n" +
+	"\vspell_range\x18\a \x01(\tR\n" +
+	"spellRange\x12,\n" +
+	"\x12spell_casting_time\x18\b \x01(\tR\x10spellCastingTime\x123\n" +
+	"\x13monster_armor_class\x18\t \x01(\x05H\x01R\x11monsterArmorClass\x88\x01\x01\x121\n" +
+	"\x12monster_hit_points\x18\n" +
+	" \x01(\x05H\x02R\x10monsterHitPoints\x88\x01\x01\x12=\n" +
+	"\x18monster_challenge_rating\x18\v \x01(\x01H\x03R\x16monsterChallengeRating\x88\x01\x01\x125\n" +
+	"\vquick_facts\x18\f \x03(\v2\x14.search.v1.QuickFactR\n" +
+	"quickFacts\x124\n" +
+	"\bsections\x18\r \x03(\v2\x18.search.v1.SearchSectionR\bsectionsB\x0e\n" +
+	"\f_spell_levelB\x16\n" +
+	"\x14_monster_armor_classB\x15\n" +
+	"\x13_monster_hit_pointsB\x1b\n" +
+	"\x19_monster_challenge_rating\"7\n" +
+	"\tQuickFact\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\\\n" +
+	"\rSearchSection\x12\x1d\n" +
+	"\n" +
+	"section_id\x18\x01 \x01(\tR\tsectionId\x12\x18\n" +
+	"\aheading\x18\x02 \x01(\tR\aheading\x12\x12\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\"\x92\x01\n" +
+	"\x1bListSearchDocumentsResponse\x12/\n" +
+	"\x05items\x18\x01 \x03(\v2\x19.search.v1.SearchDocumentR\x05items\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\tR\brevisionBGZEgithub.com/prodzombie/quintaedizione.api/api/proto/search/v1;searchv1b\x06proto3"
 
 var (
 	file_search_v1_search_proto_rawDescOnce sync.Once
@@ -232,19 +635,27 @@ func file_search_v1_search_proto_rawDescGZIP() []byte {
 	return file_search_v1_search_proto_rawDescData
 }
 
-var file_search_v1_search_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_search_v1_search_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_search_v1_search_proto_goTypes = []any{
-	(*SearchRequest)(nil),  // 0: search.v1.SearchRequest
-	(*SearchResult)(nil),   // 1: search.v1.SearchResult
-	(*SearchResponse)(nil), // 2: search.v1.SearchResponse
+	(*SearchRequest)(nil),               // 0: search.v1.SearchRequest
+	(*SearchResult)(nil),                // 1: search.v1.SearchResult
+	(*SearchResponse)(nil),              // 2: search.v1.SearchResponse
+	(*ListSearchDocumentsRequest)(nil),  // 3: search.v1.ListSearchDocumentsRequest
+	(*SearchDocument)(nil),              // 4: search.v1.SearchDocument
+	(*QuickFact)(nil),                   // 5: search.v1.QuickFact
+	(*SearchSection)(nil),               // 6: search.v1.SearchSection
+	(*ListSearchDocumentsResponse)(nil), // 7: search.v1.ListSearchDocumentsResponse
 }
 var file_search_v1_search_proto_depIdxs = []int32{
 	1, // 0: search.v1.SearchResponse.items:type_name -> search.v1.SearchResult
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	5, // 1: search.v1.SearchDocument.quick_facts:type_name -> search.v1.QuickFact
+	6, // 2: search.v1.SearchDocument.sections:type_name -> search.v1.SearchSection
+	4, // 3: search.v1.ListSearchDocumentsResponse.items:type_name -> search.v1.SearchDocument
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_search_v1_search_proto_init() }
@@ -252,13 +663,14 @@ func file_search_v1_search_proto_init() {
 	if File_search_v1_search_proto != nil {
 		return
 	}
+	file_search_v1_search_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_search_v1_search_proto_rawDesc), len(file_search_v1_search_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

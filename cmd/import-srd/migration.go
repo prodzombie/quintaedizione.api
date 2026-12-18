@@ -32,7 +32,7 @@ func migrateCollectionSlugs(ctx context.Context, collection *mongo.Collection) e
 			return fmt.Errorf("legacy document %q has an empty index", record.ID)
 		}
 		filter := bson.M{"_id": record.ID, "slug": missingSlug}
-		update := bson.M{"$set": bson.M{"slug": record.Slug, "data": normalizeSourceData(record.Data)}}
+		update := bson.M{"$set": bson.M{"slug": record.Slug, "data": normalizeSourceData(record.Data, collection.Name())}}
 		if _, err := collection.UpdateOne(ctx, filter, update); err != nil {
 			return fmt.Errorf("migrate document %q: %w", record.ID, err)
 		}

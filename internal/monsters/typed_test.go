@@ -329,7 +329,7 @@ func normalizeMonsterSource(value any) any {
 	case map[string]any:
 		result := make(map[string]any, len(fields))
 		for key, child := range fields {
-			if key == "url" || key == "class_levels" {
+			if key == "url" || key == "class_levels" || key == "from_pdf" {
 				continue
 			}
 			if key == "index" {

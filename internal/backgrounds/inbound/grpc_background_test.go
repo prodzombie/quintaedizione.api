@@ -20,7 +20,14 @@ func (r backgroundRepo) Find(ctx context.Context, slug string) (*backgrounds.Bac
 		r.t.Fatal("unexpected lookup", slug)
 	}
 
-	return &backgrounds.Background{Slug: slug, Name: "Acolyte", Feat: &backgrounds.Reference{Slug: "magic-initiate", Name: "Magic Initiate"}}, nil
+	items := []backgrounds.Option{{
+		Type: "counted_reference", OfKind: "equipment-categories",
+		Of: &backgrounds.Reference{Slug: "holy-symbols", Name: "Simboli sacri"},
+	}}
+	return &backgrounds.Background{
+		Slug: slug, Name: "Acolyte", Feat: &backgrounds.Reference{Slug: "magic-initiate", Name: "Magic Initiate"},
+		EquipmentOptions: &[]backgrounds.Choice{{Type: "equipment", From: backgrounds.OptionSet{Type: "options_array", Options: &items}}},
+	}, nil
 }
 
 func TestGetBackgroundDetail(t *testing.T) {
@@ -33,6 +40,9 @@ func TestGetBackgroundDetail(t *testing.T) {
 	detail := response.GetBackground()
 	if detail.GetSlug() != "acolyte" || detail.GetName() != "Acolyte" || detail.GetBenefits().GetFeat().GetSlug() != "magic-initiate" || detail.GetBenefits().GetFeat().GetName() != "Magic Initiate" {
 		t.Fatalf("GetBackground returned %v", detail)
+	}
+	if got := detail.GetStartingEquipment().GetOptions()[0].GetFrom().GetOptions()[0].GetOfKind(); got != "equipment-categories" {
+		t.Fatalf("counted reference kind = %q, want equipment-categories", got)
 	}
 }
 

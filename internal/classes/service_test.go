@@ -772,3 +772,22 @@ func TestService_GetSubclass(t *testing.T) {
 		}
 	})
 }
+
+func TestService_ClassLevelEventsPreserveSpellSlots(t *testing.T) {
+	count := 0
+	spells := &LevelSpellcasting{CantripsKnown: &count, Slots: []int{2, 0, 0, 0, 0}}
+	service := NewService(&MockRepository{
+		GetByIDFunc: func(_ context.Context, id string) (*Class, error) { return &Class{Slug: id}, nil },
+		LoadClassProgressionFunc: func(_ context.Context, id string) (ClassProgressionSource, error) {
+			return ClassProgressionSource{Levels: []LevelReferences{{Number: 1, ProficiencyBonus: 2, Spellcasting: spells}}}, nil
+		},
+	}, newTestLogger())
+	class, err := service.GetClassDetail(t.Context(), "paladin", "it")
+	if err != nil {
+		t.Fatal(err)
+	}
+	event := class.Events[len(class.Events)-1]
+	if event.ProficiencyBonus != 2 || !reflect.DeepEqual(event.Spellcasting, spells) {
+		t.Errorf("wrong class-level event %+v", event)
+	}
+}

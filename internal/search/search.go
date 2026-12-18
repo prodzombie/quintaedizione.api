@@ -10,13 +10,33 @@ const MinimumFragmentCodePoints = 3
 
 // Entry is one catalog record available to the shared search query.
 type Entry struct {
-	Type        string
-	ID          string
-	ClassSlug   string
-	Name        string
-	Description string
-	Language    string
-	Edition     string
+	Type                   string
+	ID                     string
+	ClassSlug              string
+	Name                   string
+	EnglishName            string
+	SpellLevel             *int32
+	SpellRange             string
+	SpellCastingTime       string
+	MonsterArmorClass      *int32
+	MonsterHitPoints       *int32
+	MonsterChallengeRating *float64
+	QuickFacts             []Fact
+	Sections               []Section
+	Description            string
+	Language               string
+	Edition                string
+}
+
+type Fact struct {
+	Label string
+	Value string
+}
+
+type Section struct {
+	ID      string
+	Heading string
+	Text    string
 }
 
 type Segment struct {
@@ -63,7 +83,10 @@ func NewForEdition(entries []Entry, language, edition string) *Query {
 		if a.Type != b.Type {
 			return a.Type < b.Type
 		}
-		return a.ID < b.ID
+		if a.ID != b.ID {
+			return a.ID < b.ID
+		}
+		return a.ClassSlug < b.ClassSlug
 	})
 	return &Query{entries: projection}
 }

@@ -4382,7 +4382,7 @@
           "desc": [
             "Al 1° livello conosci due incantesimi di 1° a tua scelta dalla lista degli incantesimi da warlock.",
             "La colonna «Incantesimi conosciuti» della tabella «Warlock» indica quando apprendi altri incantesimi da warlock a tua scelta.",
-            "A spell you scegli must be of a level no higher than what's shown in the table's Slot Level column for your level. When you reach 6th level, for example, you learn a new warlock spell, which can be 1st, 2nd, oppure 3rd level.",
+            "Ciascun incantesimo che scegli deve essere di livello pari o inferiore a quello indicato per il tuo livello nella colonna «Livello dello slot». Per esempio, quando raggiungi il 6° livello, apprendi un nuovo incantesimo da warlock di 1°, 2° o 3° livello.",
             "Inoltre, ogni volta che raggiungi un nuovo livello in questa classe, puoi scegliere un incantesimo da warlock che conosci e sostituirlo con un altro incantesimo dalla lista degli incantesimi da warlock. Anche il nuovo incantesimo deve essere di un livello per cui possiedi slot incantesimo."
           ]
         },
@@ -4667,7 +4667,7 @@
           "desc": [
             "La tabella «Mago» indica quanti slot incantesimo possiedi per lanciare incantesimi di 1° livello e superiori. Per lanciare uno di questi incantesimi, devi spendere uno slot di livello pari o superiore a quello dell’incantesimo. Recuperi tutti gli slot incantesimo spesi quando completi un riposo lungo.",
             "Prepari la lista degli incantesimi da mago disponibili scegliendoli dal tuo libro degli incantesimi. Scegli un numero di incantesimi da mago pari al tuo modificatore di Intelligenza più il tuo livello da mago (minimo un incantesimo). Gli incantesimi devono essere di un livello per cui possiedi slot incantesimo.",
-            "For example, if you're a 3rd-level wizard, you have four 1st-level e due 2nd-level spell slots. With an Intelligence of 16, your list of prepared spells can include six spells of 1st oppure 2nd level, in qualsiasi combination, chosen tra your spellbook. If you prepare the 1st-level spell magic missile, you can cast it using a 1st-level oppure a 2nd-level slot. Casting the spell doesn't remove it tra your list of prepared spells.",
+            "Per esempio, se sei un mago di 3° livello, hai quattro slot incantesimo di 1° livello e due di 2° livello. Con Intelligenza 16 puoi preparare sei incantesimi di 1° o 2° livello, in qualsiasi combinazione, scegliendoli dal tuo libro degli incantesimi. Se prepari l'incantesimo di 1° livello dardo incantato, puoi lanciarlo usando uno slot di 1° o 2° livello. Lanciarlo non lo rimuove dalla lista degli incantesimi preparati.",
             "Puoi cambiare la lista degli incantesimi preparati quando completi un riposo lungo. Per preparare una nuova lista di incantesimi da mago devi trascorrere del tempo in preghiera e meditazione: almeno 1 minuto per ogni livello di ciascun incantesimo presente nella lista."
           ]
         },

@@ -69,13 +69,13 @@ func TestImportedDetailContracts(t *testing.T) {
 		t.Cleanup(func() { _ = httpApp.Close() })
 		auth, conn := newCatalogGRPCClientForEdition(t, edition)
 		md, _ := metadata.FromOutgoingContext(auth)
-		for _, lang := range []string{"en", "it"} {
+		for _, lang := range []string{"it", "en"} {
 			ctx := metadata.AppendToOutgoingContext(metadata.NewOutgoingContext(t.Context(), md), "accept-language", lang)
 			for resource, name := range detailServices {
 				t.Run(edition+"/"+lang+"/"+resource, func(t *testing.T) {
 					path := filepath.Join("data", "srd", edition, lang, "5e-SRD-"+resource+".json")
 					data, err := os.ReadFile(path)
-					if os.IsNotExist(err) && ((edition == "5e" && (resource == "Species" || resource == "Poisons")) || (edition == "5.5e" && (resource == "Rules" || resource == "Races"))) {
+					if os.IsNotExist(err) && ((edition == "5e" && (resource == "Species" || resource == "Poisons")) || (edition == "5.5e" && resource == "Races")) {
 						return
 					}
 					if err != nil {
@@ -127,6 +127,30 @@ func TestImportedDetailContracts(t *testing.T) {
 						if err := checkSourceDetail(resource, record, detail); err != nil {
 							t.Fatalf("%s: %v", slug, err)
 						}
+						if edition == "5.5e" && resource == "Spells" && slug == "fireball" {
+							if size := detailAt(detail, "targeting.area_of_effect.size"); size != float64(20) {
+								t.Fatalf("fireball size = %#v, want the original source size 20", size)
+							}
+							measurement, ok := detailAt(detail, "targeting.area_of_effect.measurement").(map[string]any)
+							wantValue, wantUnit := float64(6), "m"
+							if lang == "en" {
+								wantValue, wantUnit = 20, "ft"
+							}
+							if !ok || measurement["kind"] != "radius" || measurement["value"] != wantValue || measurement["unit"] != wantUnit {
+								t.Fatalf("fireball measurement = %#v, want radius %v %s", measurement, wantValue, wantUnit)
+							}
+						}
+						if edition == "5.5e" && lang == "it" && resource == "Spells" && slug == "acid-splash" {
+							measurement, ok := detailAt(detail, "targeting.area_of_effect.measurement").(map[string]any)
+							if !ok || measurement["kind"] != "radius" || measurement["value"] != float64(1.5) || measurement["unit"] != "m" {
+								t.Fatalf("acid-splash measurement = %#v, want radius 1.5 m", measurement)
+							}
+						}
+						if edition == "5.5e" && lang == "it" && resource == "Spells" && slug == "alarm" {
+							if measurement := detailAt(detail, "targeting.area_of_effect.measurement"); measurement != nil {
+								t.Fatalf("alarm has no verified measurement, got %#v", measurement)
+							}
+						}
 						if resource == "Proficiencies" {
 							subject := record["reference"].(map[string]any)
 							if strings.Contains(subject["url"].(string), "/equipment-categories/") {
@@ -177,6 +201,15 @@ func requireSourceValue(path string, source, public any) error {
 		object, ok := public.(map[string]any)
 		if !ok {
 			return fmt.Errorf("%s: expected object, got %T", path, public)
+		}
+		if strings.HasPrefix(path, "starting_equipment.options[") && src["option_type"] == "counted_reference" {
+			ref, _ := src["of"].(map[string]any)
+			url, _ := ref["url"].(string)
+			for _, kind := range []string{"equipment-categories", "equipment"} {
+				if strings.Contains(url, "/"+kind+"/") && object["of_kind"] != kind {
+					return fmt.Errorf("%s: destination kind %v disagrees with %s", path, object["of_kind"], url)
+				}
+			}
 		}
 		for k, v := range src {
 			if k == "url" {

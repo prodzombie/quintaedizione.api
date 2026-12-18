@@ -8,4 +8,5 @@ option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/search/v
 
 service SearchService {
   rpc Search(SearchRequest) returns (SearchResponse);
+  rpc ListSearchDocuments(ListSearchDocumentsRequest) returns (ListSearchDocumentsResponse);
 }

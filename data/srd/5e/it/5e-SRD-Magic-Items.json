@@ -215,23 +215,13 @@
       "La maniglia apre uno sportello posto a un'estremità del barile, che permette a due creature di taglia Media o inferiore di entrare.",
       "All'interno, sul lato opposto rispetto all'entrata, si trova una fila di dieci leve, tutte in posizione neutrale, che possono essere spostate in alto o in basso.",
       "Muovendo determinate leve, l'*Apparatus* si trasforma in un oggetto simile a un'aragosta gigante.",
-      "*Apparatus del Granchio* è un oggetto di taglia Grande dotato delle statistiche seguenti: **Classe armatura:** 20 **Punti ferita:** 200 ** Velocità:** 9 m, nuotare 9 m (o 0 m per entrambi i movimenti quando le zampe e la coda sono ritratte all'interno) **Immunità ai danni:** psichici, veleno Per essere utilizzato come veicolo, l'*Apparatus* necessita di un pilota.",
+      "*Apparatus del Granchio* è un oggetto di taglia Grande dotato delle statistiche seguenti: **Classe armatura:** 20 **Punti ferita:** 200 **Velocità:** 9 m, nuotare 9 m (o 0 m per entrambi i movimenti quando le zampe e la coda sono ritratte all'interno) **Immunità ai danni:** psichici, veleno Per essere utilizzato come veicolo, l'*Apparatus* necessita di un pilota.",
       "Quando lo sportello dell'*Apparatus* è chiuso, l'abitacolo è sigillato e a tenuta stagna sia per l'aria che per l'acqua.",
       "L'abitacolo contiene una quantità d'aria sufficiente per 10 ore, da dividere per il numero di creature che respirano al suo interno. L'*Apparatus* galleggia sull'acqua. Può anche immergersi fino a una profondità di 270 metri.",
       "Per ogni minuto trascorso al di sotto di tale profondità, il veicolo subisce 2d6 danni contundenti a causa della pressione. Una creatura all'interno dell'abitacolo può usare un'azione per muovere su o giù fino a due leve.",
       "Dopo ogni uso, le leve tornano in posizione neutrale. Il funzionamento delle leve, da sinistra a destra, è descritto nella tabella \"Leve dell'*Apparatus del* *Granchio*\".",
       "Leve dell'Apparatus del Granchio",
-      "| Leva | Su | | | | | Giù | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | 1 | Le zampe e la coda si | | | | | Le zampe e la coda | | | | | | | estendono: l' può camminare e nuotare.",
-      "| | | Apparatus | | dell' riducendo la sua velocità a 0 e impedendogli di beneficiare di bonus alla velocità.",
-      "| | Apparatus | | si ritirano, | | 2 | La saracinesca dell'oblò anteriore si apre. | | | | | La saracinesca dell'oblò anteriore si chiude. | | | | | | 3 | Le saracinesche degli oblò laterali si aprono (due per lato).",
-      "| | | | | Le saracinesche degli oblò laterali si chiudono (due per lato). | | | | | | 4 | Dalla zona anteriore | | | | | Le chele si ritraggono. | | | | | | | dell' estendono due chele.",
-      "| | Apparatus | | si | | | | | | | 5 | Ognuna delle chele estese effettua il seguente attacco con arma da mischia: +8 al tiro per colpire, portata 1,5 m, un bersaglio.",
-      "Colpito: 7 (2d6) danni contundenti. | | | | | Ognuna delle chele estese effettua il seguente attacco con arma da mischia: +8 al tiro per colpire, portata 1,5 m, un bersaglio.",
-      "Colpito: Il bersaglio è afferrato (CD 15 per sfuggire). | | | | | | 6 | L' o nuota in avanti. | Apparatus | | cammina | | L' o nuota all'indietro.",
-      "| Apparatus | | cammina | | | 7 | L' 90 gradi verso sinistra.",
-      "| Apparatus | | si gira di | | L' 90 gradi verso destra. | Apparatus | | si gira di | | | 8 | Strutture simili a occhi proiettano luce intensa in un raggio di 9 metri e luce fioca per altri 9 metri.",
-      "| | | | | Le luci si spengono. | | | | | | 9 | L' di 6 metri nel liquido in cui si trova. | Apparatus | | si immerge | | L' 6 metri nel liquido in cui si trova.",
-      "| Apparatus | | risale per | | | 10 | Lo sportello posteriore si sblocca e si apre. | | | | | Lo sportello posteriore si chiude e sigilla l'abitacolo. | | | | |"
+      "| Leva | Su | Giù |\n| --- | --- | --- |\n| 1 | Le zampe e la coda si estendono: l'Apparatus può camminare e nuotare. | Le zampe e la coda dell'Apparatus si ritirano, riducendo la sua velocità a 0 e impedendogli di beneficiare di bonus alla velocità. |\n| 2 | La saracinesca dell'oblò anteriore si apre. | La saracinesca dell'oblò anteriore si chiude. |\n| 3 | Le saracinesche degli oblò laterali si aprono (due per lato). | Le saracinesche degli oblò laterali si chiudono (due per lato). |\n| 4 | Dalla zona anteriore dell'Apparatus si estendono due chele. | Le chele si ritraggono. |\n| 5 | Ognuna delle chele estese effettua il seguente attacco con arma da mischia: +8 al tiro per colpire, portata 1,5 m, un bersaglio. Colpito: 7 (2d6) danni contundenti. | Ognuna delle chele estese effettua il seguente attacco con arma da mischia: +8 al tiro per colpire, portata 1,5 m, un bersaglio. Colpito: Il bersaglio è afferrato (CD 15 per sfuggire). |\n| 6 | L'Apparatus cammina o nuota in avanti. | L'Apparatus cammina o nuota all'indietro. |\n| 7 | L'Apparatus si gira di 90 gradi verso sinistra. | L'Apparatus si gira di 90 gradi verso destra. |\n| 8 | Strutture simili a occhi proiettano luce intensa in un raggio di 9 metri e luce fioca per altri 9 metri. | Le luci si spengono. |\n| 9 | L'Apparatus si immerge di 6 metri nel liquido in cui si trova. | L'Apparatus risale per 6 metri nel liquido in cui si trova. |\n| 10 | Lo sportello posteriore si sblocca e si apre. | Lo sportello posteriore si chiude e sigilla l'abitacolo. |"
     ],
     "image": "/api/images/magic-items/apparatus-of-the-crab.png",
     "url": "/api/2014/magic-items/apparatus-of-the-crab"
@@ -440,7 +430,7 @@
     "variant": false,
     "desc": [
       "Arma (freccia), molto rara",
-      "Una*freccia assassina* è un' arma magica creata per uccidere un particolare tipo di creatura. Alcune frecce sono più specializzate di altre; esistono, per esempio, sia *frecce assassine dei draghi* che *frecce**assassine dei draghi blu*.",
+      "Una*freccia assassina* è un' arma magica creata per uccidere un particolare tipo di creatura. Alcune frecce sono più specializzate di altre; esistono, per esempio, sia *frecce assassine dei draghi* che *frecce assassine dei draghi blu*.",
       "Se una creatura appartenente al tipo, razza o gruppo associato alla freccia assassina subisce danni da essa, deve effettuare un tiro salvezza su Costituzione con CD 17; se lo fallisce, subisce 6d10 danni perforanti extra, mentre se lo supera, subisce la metà di quei danni.",
       "Una volta che la *freccia assassina* ha inflitto i suoi danni extra a una creatura, diventa una freccia non magica. Esistono anche altri tipi di munizioni magiche con le stesse caratteristiche, come i *quadrelli assassini*, utilizzabili dalle balestre, ma le frecce sono le più comuni."
     ],
@@ -1272,11 +1262,8 @@
       "Il tappeto si muove in base ai comandi verbali impartiti dal personaggio, che deve trovarsi entro 9 metri da esso.",
       "Esistono *tappeti volanti* di quattro misure diverse.",
       "Il GM può scegliere le dimensioni di un determinato tappeto o determinarle casualmente.",
-      "| d100 | Dimensioni | Capacità di trasporto | Velocità di volare | | --- | --- | --- | --- | |",
-      "01–20 | 90 cm × 150 cm | 100 kg | 24 metri | | 21–55 | 120 cm × 80 cm |",
-      "200 kg | 18 metri | | 56–80 | 150 cm × 210 cm | 300 kg | 12 metri | | 81–100",
-      "Un tappeto può trasportare fino al doppio del peso indicato in tabella, ma se trasporta più di quanto indicato vola a velocità dimezzata.",
-      "| 180 cm × 270 cm | 400 kg | 9 metri |"
+      "| d100 | Dimensioni | Capacità di trasporto | Velocità di volare |\n| --- | --- | --- | --- |\n| 01–20 | 90 cm × 150 cm | 100 kg | 24 metri |\n| 21–55 | 120 cm × 80 cm | 200 kg | 18 metri |\n| 56–80 | 150 cm × 210 cm | 300 kg | 12 metri |\n| 81–100 | 180 cm × 270 cm | 400 kg | 9 metri |",
+      "Un tappeto può trasportare fino al doppio del peso indicato in tabella, ma se trasporta più di quanto indicato vola a velocità dimezzata."
     ],
     "image": "/api/images/magic-items/carpet-of-flying.png",
     "url": "/api/2014/magic-items/carpet-of-flying"
@@ -1586,9 +1573,9 @@
       "Oggetto meraviglioso, molto raro o leggendario (richiede sintonia)",
       "Una tipica *sfera di cristallo*, un oggetto molto raro, ha un diametro di circa 15 cm. Mentre il personaggio tocca la sfera, può lanciare l'incantesimo *scrutare* (CD del tiro salvezza 17).",
       "Le seguenti varianti della *sfera di cristallo* sono oggetti leggendari e hanno proprietà aggiuntive.",
-      "_**Sfera di cristallo della lettura del pensiero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può usare un'azione per lanciare l'incantesimo *individuazione dei pensieri* (CD del tiro salvezza 17) su creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Non è obbligato a concentrarsi su *individuazione* *dei**pensieri* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe.",
+      "_**Sfera di cristallo della lettura del pensiero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può usare un'azione per lanciare l'incantesimo *individuazione dei pensieri* (CD del tiro salvezza 17) su creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Non è obbligato a concentrarsi su *individuazione dei pensieri* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe.",
       "_**Sfera di cristallo della telepatia.**_ Mentre il personaggio scruta con la *sfera di cristallo*, può comunicare telepaticamente con le creature che è in grado di vedere situate entro 9 metri dal sensore dell'incantesimo. Può anche usare un'azione per lanciare su una di quelle creature l'incantesimo *suggestione* (CD del tiro salvezza 17) attraverso il sensore.",
-      "Non è obbligato a concentrarsi su *suggestione* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe. Una volta usato, il potere di *suggestione* della *sfera di cristallo* non può essere riutilizzato fino all'alba successiva. _**Sfera di cristallo della visione del vero.**_Mentre il personaggio scruta con la *sfera di cristallo*, ottiene vista pura entro un raggio di 36 metri centrato sul sensore dell'incantesimo."
+      "Non è obbligato a concentrarsi su *suggestione* per mantenerlo per la sua durata, ma se *scrutare* viene interrotto, anche l'incantesimo si interrompe. Una volta usato, il potere di *suggestione* della *sfera di cristallo* non può essere riutilizzato fino all'alba successiva. _**Sfera di cristallo della visione del vero.**_ Mentre il personaggio scruta con la *sfera di cristallo*, ottiene vista pura entro un raggio di 36 metri centrato sul sensore dell'incantesimo."
     ],
     "image": "/api/images/magic-items/crystal-ball.png",
     "url": "/api/2014/magic-items/crystal-ball"
@@ -1899,7 +1886,7 @@
       "Jolly (senza marca)",
       "Giullare",
       "* Presente solo in mazzi con 22 carte",
-      "_**Artigli.**_Tutti gli oggetti magici indossati o trasportati dal personaggio si disintegrano. I manufatti posseduti dal personaggio non si disintegrano ma svaniscono. _**Bilancia.**_ La mente del personaggio è sottoposta a una sofferta alterazione che modifica il suo allineamento. Un legale diventa caotico, un buono diventa malvagio e viceversa. Se il personaggio è neutrale o senza allineamento, questa carta non ha alcun effetto su di lui. _**Cavaliere.**_ Il personaggio ottiene i servigi di un guerriero di 4° livello che appare in un spazio a sua scelta entro 9 metri da lui. Il guerriero è della stessa razza del personaggio e lo serve fedelmente fino alla morte, convinto che sia stato il destino a condurlo da lui. Il personaggio ha il controllo del guerriero. _**Chiave.**_ Nella mano del personaggio appare un' arma magica rara, molto rara o leggendaria in cui è competente. L'arma viene scelta dal GM. _**Cometa.**_ Se il personaggio sconfigge da solo il successivo mostro o gruppo di mostri ostili che incontra, ottiene abbastanza punti esperienza da aumentare di livello. Altrimenti, la carta non ha alcun effetto. _**Destino.**_ La trama della realtà si disfa e si ricompone, permettendo al personaggio di evitare o annullare un evento come se non fosse mai avvenuto. Il personaggio può usare la magia della carta non appena la pesca o in qualsiasi altro momento prima della sua morte. _**Eurialo.**_ Il volto di medusa raffigurato sulla carta maledice il personaggio. Finché è maledetto in questo modo, il personaggio subisce una penalità di –2 ai tiri salvezza. Solo un dio o la magia della carta Destino può porre fine a questa maledizione. _**Fiamme.**_ Il personaggio si inimica un potente diavolo, che desidera condurlo alla rovina e avvelenerà la sua vita in ogni modo, assaporando ogni istante della sua sofferenza prima di tentare di distruggerlo. Questa ostilità dura finché uno dei due non muore. _**Gemma.**_ Ai piedi del personaggio appaiono venticinque gemme del valore di 2.000 mo ognuna o cinquanta gemme del valore di 1.000 mo ognuna. _**Giullare.**_ Il personaggio ottiene 10.000 PE oppure può pescare due carte aggiuntive oltre al numero dichiarato di carte da pescare. _**Idiota.**_ Il punteggio di Intelligenza del personaggio si riduce permanentemente di 1d4 + 1 (fino a un punteggio minimo di 1). Il personaggio può pescare un'altra carta oltre al numero dichiarato. _**Ladro.**_ Un personaggio non giocante a scelta del GM diventa ostile nei confronti del personaggio. L'identità del nuovo nemico è ignota al personaggio finché lo stesso PNG o qualcun altro non la rivela. Solo un incantesimo *desiderio* o un intervento divino possono annullare l'ostilità del PNG. _**Luna.**_ Il personaggio ottiene la capacità di lanciare l'incantesimo *desiderio* per 1d3 volte.",
+      "_**Artigli.**_ Tutti gli oggetti magici indossati o trasportati dal personaggio si disintegrano. I manufatti posseduti dal personaggio non si disintegrano ma svaniscono. _**Bilancia.**_ La mente del personaggio è sottoposta a una sofferta alterazione che modifica il suo allineamento. Un legale diventa caotico, un buono diventa malvagio e viceversa. Se il personaggio è neutrale o senza allineamento, questa carta non ha alcun effetto su di lui. _**Cavaliere.**_ Il personaggio ottiene i servigi di un guerriero di 4° livello che appare in un spazio a sua scelta entro 9 metri da lui. Il guerriero è della stessa razza del personaggio e lo serve fedelmente fino alla morte, convinto che sia stato il destino a condurlo da lui. Il personaggio ha il controllo del guerriero. _**Chiave.**_ Nella mano del personaggio appare un' arma magica rara, molto rara o leggendaria in cui è competente. L'arma viene scelta dal GM. _**Cometa.**_ Se il personaggio sconfigge da solo il successivo mostro o gruppo di mostri ostili che incontra, ottiene abbastanza punti esperienza da aumentare di livello. Altrimenti, la carta non ha alcun effetto. _**Destino.**_ La trama della realtà si disfa e si ricompone, permettendo al personaggio di evitare o annullare un evento come se non fosse mai avvenuto. Il personaggio può usare la magia della carta non appena la pesca o in qualsiasi altro momento prima della sua morte. _**Eurialo.**_ Il volto di medusa raffigurato sulla carta maledice il personaggio. Finché è maledetto in questo modo, il personaggio subisce una penalità di –2 ai tiri salvezza. Solo un dio o la magia della carta Destino può porre fine a questa maledizione. _**Fiamme.**_ Il personaggio si inimica un potente diavolo, che desidera condurlo alla rovina e avvelenerà la sua vita in ogni modo, assaporando ogni istante della sua sofferenza prima di tentare di distruggerlo. Questa ostilità dura finché uno dei due non muore. _**Gemma.**_ Ai piedi del personaggio appaiono venticinque gemme del valore di 2.000 mo ognuna o cinquanta gemme del valore di 1.000 mo ognuna. _**Giullare.**_ Il personaggio ottiene 10.000 PE oppure può pescare due carte aggiuntive oltre al numero dichiarato di carte da pescare. _**Idiota.**_ Il punteggio di Intelligenza del personaggio si riduce permanentemente di 1d4 + 1 (fino a un punteggio minimo di 1). Il personaggio può pescare un'altra carta oltre al numero dichiarato. _**Ladro.**_ Un personaggio non giocante a scelta del GM diventa ostile nei confronti del personaggio. L'identità del nuovo nemico è ignota al personaggio finché lo stesso PNG o qualcun altro non la rivela. Solo un incantesimo *desiderio* o un intervento divino possono annullare l'ostilità del PNG. _**Luna.**_ Il personaggio ottiene la capacità di lanciare l'incantesimo *desiderio* per 1d3 volte.",
       "_**Matta.**_ Il personaggio perde 10.000 PE, scarta questa carta e ne pesca un'altra; la pesca di entrambe queste carte conta solo come una ai fini del numero dichiarato di carte da pescare. Se la perdita di questi PE provocasse la perdita di un livello, il personaggio perde invece solo l'ammontare di PE che gli consente di rimanere al livello attuale. _**Prigione.**_ Il personaggio scompare e resta intrappolato in stato di animazione sospesa all'interno di una sfera extradimensionale. Tutto ciò che indossava e trasportava resta nello spazio che occupava al momento della sua scomparsa. Il personaggio resta imprigionato finché non viene trovato e rimosso dalla sfera. Non è possibile localizzare il personaggio attraverso alcuna magia di divinazione, ma un incantesimo*desiderio* può rivelare la posizione della prigione. Il personaggio non può pescare altre carte. _**Rovina.**_ Ogni forma di ricchezza trasportata o posseduta dal personaggio, a eccezione degli oggetti magici, va perduta. Le proprietà trasportabili svaniscono. Le attività commerciali, gli edifici e le terre possedute vanno perdute nel modo che richiede l'alterazione della realtà più limitata. Tutti i documenti che potrebbero dimostrare il possesso delle proprietà perdute a causa della carta svaniscono a loro volta. _**Sole.**_ Il personaggio guadagna 50.000 PE e un oggetto meraviglioso (determinato a caso dal GM) gli appare in mano. _**Stella.**_ Un punteggio di caratteristica del personaggio aumenta di 2. Il nuovo punteggio può essere superiore a 20, ma non a 24. _**Teschio.**_ Il personaggio evoca un avatar della morte: uno spettrale scheletro umanoide avvolto in una veste nera stracciata e armato di una falce spettrale. Lo scheletro appare in uno spazio a scelta dal GM entro 3 metri dal personaggio e lo attacca, intimando agli altri presenti di non immischiarsi. L'avatar combatte finché non uccide il personaggio o non scende a 0 punti ferita, nel qual caso scompare. Se qualcuno tenta di aiutare il personaggio, evoca a sua volta un altro avatar della morte. Una creatura uccisa da un avatar della morte non può essere riportata in vita."
     ],
     "image": "/api/images/magic-items/deck-of-many-things.png",
@@ -2728,7 +2715,7 @@
       "Barca cigno",
       "86–100",
       "Ventaglio",
-      "_**Albero.**_ Il personaggio deve trovarsi all'esterno per usare questa piuma. Può usare un'azione per toccare con la piuma uno spazio libero sul terreno. Al posto della piuma compare una quercia non magica. L'albero è alto 18 metri, ha un tronco del diametro di 1,5 metri e i rami sulla cima si estendono in un raggio di 6 metri. _**Ancora.**_ Il personaggio può usare un'azione per toccare con la piuma una barca o una nave. Per le 24 ore successive, il vascello non può essere spostato in alcun modo. Toccando nuovamente il vascello con la piuma, l'effetto termina. Quando l'effetto termina, la piuma scompare. _**Barca cigno.**_ Il personaggio può usare un'azione per toccare con la piuma uno specchio d'acqua del diametro di almeno 18 metri. Al posto della piuma compare una barca a forma di cigno, lunga 15 metri e larga 6 metri, che si muove da sola sull'acqua a una velocità di 9 km orari. Finché si trova a bordo della barca, il personaggio può usare un'azione per ordinarle di avanzare o virare di un massimo di 90 gradi. La barca può trasportare fino a trentadue creature di taglia Media o inferiore. Una creatura Grande conta come quattro creature Medie e una creatura Enorme conta come nove creature Medie. La barca permane per 24 ore e poi scompare. Il personaggio può congedare la barca con un'azione. _** Frusta.**_ Il personaggio può usare un'azione per lanciare la piuma in un punto entro 3 metri da lui. Al posto della piuma compare una frusta che fluttua nell'aria. Il personaggio può allora usare un'azione bonus per effettuare un attacco in mischia con incantesimo contro una creatura situata entro 3 metri dalla frusta, con un bonus di attacco di +9. Se il colpo va a segno, il bersaglio subisce 1d6 + 5 danni da forza. Come azione bonus nel suo turno, il personaggio può dirigere la frusta in volo per una distanza massima di 6 metri e ripetere l'attacco contro un bersaglio situato entro 3 metri da essa. La frusta scompare dopo 1 ora, quando il personaggio usa un'azione per congedarla o quando questi è incapacitato o muore. _**Uccello.**_ Il personaggio può usare un'azione per lanciare la piuma in aria per 1,5 metri. Al posto della piuma compare un enorme uccello dal piumaggio sgargiante. L'uccello ha le statistiche di un roc, ma obbedisce ai semplici comandi del personaggio e non può attaccare. Può trasportare fino a 250 kg di peso alla sua velocità massima (24 km orari fino a un massimo di 216 km al giorno, con un'ora di riposo ogni 3 ore di viaggio) o 500 kg a velocità dimezzata. L'uccello scompare dopo aver percorso in volo la sua distanza massima per un giorno di viaggio o se scende a 0 punti ferita. Il personaggio può congedare l'uccello con un'azione. _**Ventaglio.**_ Se il personaggio si trova su una barca o una nave, può usare un'azione per lanciare la piuma in aria per 3 metri. Al posto della piuma compare un gigantesco ventaglio che si agita da solo. Il ventaglio fluttua in aria e crea un vento abbastanza forte da gonfiare le vele di una nave, aumentandone la velocità di 7,5 km orari per un periodo di 8 ore. Il personaggio può congedare il ventaglio con un'azione."
+      "_**Albero.**_ Il personaggio deve trovarsi all'esterno per usare questa piuma. Può usare un'azione per toccare con la piuma uno spazio libero sul terreno. Al posto della piuma compare una quercia non magica. L'albero è alto 18 metri, ha un tronco del diametro di 1,5 metri e i rami sulla cima si estendono in un raggio di 6 metri. _**Ancora.**_ Il personaggio può usare un'azione per toccare con la piuma una barca o una nave. Per le 24 ore successive, il vascello non può essere spostato in alcun modo. Toccando nuovamente il vascello con la piuma, l'effetto termina. Quando l'effetto termina, la piuma scompare. _**Barca cigno.**_ Il personaggio può usare un'azione per toccare con la piuma uno specchio d'acqua del diametro di almeno 18 metri. Al posto della piuma compare una barca a forma di cigno, lunga 15 metri e larga 6 metri, che si muove da sola sull'acqua a una velocità di 9 km orari. Finché si trova a bordo della barca, il personaggio può usare un'azione per ordinarle di avanzare o virare di un massimo di 90 gradi. La barca può trasportare fino a trentadue creature di taglia Media o inferiore. Una creatura Grande conta come quattro creature Medie e una creatura Enorme conta come nove creature Medie. La barca permane per 24 ore e poi scompare. Il personaggio può congedare la barca con un'azione. _**Frusta.**_ Il personaggio può usare un'azione per lanciare la piuma in un punto entro 3 metri da lui. Al posto della piuma compare una frusta che fluttua nell'aria. Il personaggio può allora usare un'azione bonus per effettuare un attacco in mischia con incantesimo contro una creatura situata entro 3 metri dalla frusta, con un bonus di attacco di +9. Se il colpo va a segno, il bersaglio subisce 1d6 + 5 danni da forza. Come azione bonus nel suo turno, il personaggio può dirigere la frusta in volo per una distanza massima di 6 metri e ripetere l'attacco contro un bersaglio situato entro 3 metri da essa. La frusta scompare dopo 1 ora, quando il personaggio usa un'azione per congedarla o quando questi è incapacitato o muore. _**Uccello.**_ Il personaggio può usare un'azione per lanciare la piuma in aria per 1,5 metri. Al posto della piuma compare un enorme uccello dal piumaggio sgargiante. L'uccello ha le statistiche di un roc, ma obbedisce ai semplici comandi del personaggio e non può attaccare. Può trasportare fino a 250 kg di peso alla sua velocità massima (24 km orari fino a un massimo di 216 km al giorno, con un'ora di riposo ogni 3 ore di viaggio) o 500 kg a velocità dimezzata. L'uccello scompare dopo aver percorso in volo la sua distanza massima per un giorno di viaggio o se scende a 0 punti ferita. Il personaggio può congedare l'uccello con un'azione. _**Ventaglio.**_ Se il personaggio si trova su una barca o una nave, può usare un'azione per lanciare la piuma in aria per 3 metri. Al posto della piuma compare un gigantesco ventaglio che si agita da solo. Il ventaglio fluttua in aria e crea un vento abbastanza forte da gonfiare le vele di una nave, aumentandone la velocità di 7,5 km orari per un periodo di 8 ore. Il personaggio può congedare il ventaglio con un'azione."
     ],
     "url": "/api/2014/magic-items/feather-token"
   },
@@ -2848,7 +2835,7 @@
     "desc": [
       "Oggetto meraviglioso, raro",
       "Questo minuscolo oggetto ha l'aspetto di una piuma.",
-      "_** Frusta.**_ Il personaggio può usare un'azione per lanciare la piuma in un punto entro 3 metri da lui. Al posto della piuma compare una frusta che fluttua nell'aria. Il personaggio può allora usare un'azione bonus per effettuare un attacco in mischia con incantesimo contro una creatura situata entro 3 metri dalla frusta, con un bonus di attacco di +9. Se il colpo va a segno, il bersaglio subisce 1d6 + 5 danni da forza.",
+      "_**Frusta.**_ Il personaggio può usare un'azione per lanciare la piuma in un punto entro 3 metri da lui. Al posto della piuma compare una frusta che fluttua nell'aria. Il personaggio può allora usare un'azione bonus per effettuare un attacco in mischia con incantesimo contro una creatura situata entro 3 metri dalla frusta, con un bonus di attacco di +9. Se il colpo va a segno, il bersaglio subisce 1d6 + 5 danni da forza.",
       "Come azione bonus nel suo turno, il personaggio può dirigere la frusta in volo per una distanza massima di 6 metri e ripetere l'attacco contro un bersaglio situato entro 3 metri da essa. La frusta scompare dopo 1 ora, quando il personaggio usa un'azione per congedarla o quando questi è incapacitato o muore."
     ],
     "url": "/api/2014/magic-items/feather-token-whip"
@@ -2939,7 +2926,7 @@
       "Una volta usata, non può essere riutilizzata finché non sono trascorsi 2 giorni. Il gufo può comunicare telepaticamente con il personaggio a qualsiasi distanza, purché entrambi si trovino sullo stesso piano di esistenza.",
       "_**Leoni d'oro (rara).**_ Le statuine di questi leoni vengono sempre create in coppia. È possibile usare una sola statuina o entrambe contemporaneamente.",
       "Ognuna può trasformarsi in un leone per una durata massima di 1 ora. Ogni leone, una volta che è stato usato, non può essere riutilizzato finché non sono trascorsi 7 giorni.",
-      "_**Mosca d'ebano (rara).**_Questa statuina di ebano raffigura un tafano. Può trasformarsi in una mosca gigante per una durata massima di 12 ore e può essere montata come cavalcatura. Una volta usata, non può essere riutilizzata finché non sono trascorsi 2 giorni."
+      "_**Mosca d'ebano (rara).**_ Questa statuina di ebano raffigura un tafano. Può trasformarsi in una mosca gigante per una durata massima di 12 ore e può essere montata come cavalcatura. Una volta usata, non può essere riutilizzata finché non sono trascorsi 2 giorni."
     ],
     "url": "/api/2014/magic-items/figurine-of-wondrous-power"
   },
@@ -2991,7 +2978,7 @@
       "La creatura si ritrasforma anticipatamente anche se scende a 0 punti ferita o se il personaggio usa di nuovo un'azione per pronunciare la parola d'ordine mentre la tocca.",
       "Quando torna a essere una statuina, la sua proprietà non può essere riutilizzata prima",
       "che sia trascorso un certo periodo di tempo, come specificato nella descrizione della specifica statuina.",
-      "_**Mosca d'ebano (rara).**_Questa statuina di ebano raffigura un tafano.",
+      "_**Mosca d'ebano (rara).**_ Questa statuina di ebano raffigura un tafano.",
       "Può trasformarsi in una mosca gigante per una durata massima di 12 ore e può essere montata come cavalcatura.",
       "Una volta usata, non può essere riutilizzata finché non sono trascorsi 2 giorni."
     ],
@@ -3391,7 +3378,7 @@
     "variant": false,
     "desc": [
       "Arma (maglio), leggendaria",
-      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. _** Anatema dei giganti (richiede sintonia).**_ Per entrare in sintonia con quest'arma, il personaggio deve indossare una *cintura della* *forza**dei giganti* (di qualunque tipo) e dei *guanti* *del**potere orchesco*.",
+      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. _**Anatema dei giganti (richiede sintonia).**_ Per entrare in sintonia con quest'arma, il personaggio deve indossare una *cintura della forza dei giganti* (di qualunque tipo) e dei *guanti del potere orchesco*.",
       "La sintonia termina se il personaggio rimuove uno qualsiasi di questi oggetti. Finché il personaggio è in sintonia con l'arma e la impugna, il suo punteggio di Forza aumenta di 4 e può superare 20, ma non 30. Quando il personaggio ottiene un 20 ai tiri per colpire effettuati con quest'arma contro un gigante, quest'ultimo deve superare un tiro salvezza su Costituzione con CD 17, altrimenti muore.",
       "Il martello, inoltre, possiede 5 cariche. Finché il personaggio è in sintonia con esso, può consumare 1 carica e usarlo per effettuare un attacco con arma a distanza, come se avesse la proprietà da lancio con una gittata normale di 6 metri e una gittata lunga di 18 metri. Se l'attacco va a segno, il martello genera un rombo di tuono udibile fino a 90 metri di distanza. Il bersaglio e ogni creatura entro 9 metri dal martello devono superare un tiro salvezza su Costituzione con CD 17, altrimenti diventano stordite fino alla fine del turno successivo del personaggio. Il martello recupera 1d4 + 1 cariche consumate all'alba di ogni giorno."
     ],
@@ -3434,7 +3421,7 @@
     "variant": false,
     "desc": [
       "Oggetto meraviglioso, non comune (richiede sintonia)",
-      "Finché indossa questo cappello, il personaggio può usare un'azione per lanciare con esso l'incantesimo *camuffare**se stesso* a volontà. L'incantesimo termina se il cappello viene rimosso."
+      "Finché indossa questo cappello, il personaggio può usare un'azione per lanciare con esso l'incantesimo *camuffare se stesso* a volontà. L'incantesimo termina se il cappello viene rimosso."
     ],
     "url": "/api/2014/magic-items/hat-of-disguise"
   },
@@ -3623,9 +3610,8 @@
       "Sono noti quattro tipi di *corno del Valhalla*, ognuno fatto di un metallo diverso.",
       "Il tipo di corno determina il numero di berserker che rispondono all'evocazione e i requisiti per il suo uso.",
       "Il GM sceglie il tipo di corno o lo determina casualmente.",
-      "| d100 | Tipo di corno | Berserker evocati | Requisiti | | --- | --- | --- | --- | | 01–40 | Argento | 2d4 + 2 | Nessuno | | 41–75 | Ottone | 3d4 + 3 | Competenza in tutte le armi semplici | | 76–90 | Bronzo | 4d4 + 4 | Competenza in tutte le armature medie | | 91–00 Se il personaggio suona il corno senza soddisfare i requisiti, i berserker evocati lo attaccano.",
-      "In caso contrario, i berserker sono amichevoli nei suoi confronti e in quelli dei suoi compagni e obbediscono ai suoi ordini.",
-      "| Ferro | 5d4 + 5 | Competenza in tutte le armi da guerra |"
+      "| d100 | Tipo di corno | Berserker evocati | Requisiti |\n| --- | --- | --- | --- |\n| 01–40 | Argento | 2d4 + 2 | Nessuno |\n| 41–75 | Ottone | 3d4 + 3 | Competenza in tutte le armi semplici |\n| 76–90 | Bronzo | 4d4 + 4 | Competenza in tutte le armature medie |\n| 91–00 | Ferro | 5d4 + 5 | Competenza in tutte le armi da guerra |",
+      "Se il personaggio suona il corno senza soddisfare i requisiti, i berserker evocati lo attaccano. In caso contrario, i berserker sono amichevoli nei suoi confronti e in quelli dei suoi compagni e obbediscono ai suoi ordini."
     ],
     "url": "/api/2014/magic-items/horn-of-valhalla"
   },
@@ -3888,10 +3874,10 @@
       "Dopo aver annullato 50 livelli di incantesimi, la pietra prende fuoco, assume una tonalità grigia e opaca, e perde la sua magia.",
       "Se il personaggio è il bersaglio di un incantesimo il cui livello supera il numero di livelli di incantesimo rimasti nella pietra, tale incantesimo non può essere annullato. _**Autorità (molto rara).**_ Finché questa sfera rosa e verde orbita intorno alla testa del personaggio, il suo punteggio di Carisma aumenta di 2, fino a un massimo di 20.",
       "_**Consapevolezza (rara).**_ Finché questo romboide blu scuro orbita intorno alla sua testa, il personaggio non può essere sorpreso.",
-      "_** Forza (molto rara).**_ Finché questo romboide azzurro orbita intorno alla testa del personaggio, il suo punteggio di Forza aumenta di 2, fino a un massimo di 20. _**Intelletto (molto rara).**_ Finché questa sfera blu e scarlatta orbita intorno alla testa del personaggio, il suo punteggio di Intelligenza aumenta di 2, fino a un massimo di 20.",
-      "_** Intuizione (molto rara).**_ Finché questa sfera blu incandescente orbita intorno alla testa del personaggio, il suo punteggio di Saggezza aumenta di 2, fino a un massimo di 20.",
+      "_**Forza (molto rara).**_ Finché questo romboide azzurro orbita intorno alla testa del personaggio, il suo punteggio di Forza aumenta di 2, fino a un massimo di 20. _**Intelletto (molto rara).**_ Finché questa sfera blu e scarlatta orbita intorno alla testa del personaggio, il suo punteggio di Intelligenza aumenta di 2, fino a un massimo di 20.",
+      "_**Intuizione (molto rara).**_ Finché questa sfera blu incandescente orbita intorno alla testa del personaggio, il suo punteggio di Saggezza aumenta di 2, fino a un massimo di 20.",
       "_**Maestria (leggendaria).**_ Finché questo prisma verde chiaro orbita intorno alla testa del personaggio, il suo bonus di competenza aumenta di 1. _**Protezione (rara).**_ Finché questo prisma rosa antico orbita intorno alla testa del personaggio, quest'ultimo ottiene un bonus di +1 alla sua CA.",
-      "_** Rigenerazione (leggendaria).**_ Finché questo fuso color madreperla orbita intorno alla testa del personaggio, questo recupera 15 punti ferita alla fine di ogni ora, purché abbia almeno 1 punto ferita. _**Riserva (rara).**_ Questo prisma viola acceso accumula al suo interno gli incantesimi lanciati su di esso, conservandoli finché il personaggio non li usa. Può contenere fino a 3 livelli di incantesimo per volta.",
+      "_**Rigenerazione (leggendaria).**_ Finché questo fuso color madreperla orbita intorno alla testa del personaggio, questo recupera 15 punti ferita alla fine di ogni ora, purché abbia almeno 1 punto ferita. _**Riserva (rara).**_ Questo prisma viola acceso accumula al suo interno gli incantesimi lanciati su di esso, conservandoli finché il personaggio non li usa. Può contenere fino a 3 livelli di incantesimo per volta.",
       "Quando viene trovata, contiene 1d4 – 1 livelli di incantesimi accumulati a scelta del GM. Qualsiasi creatura può lanciare nella pietra un incantesimo di livello compreso tra il 1° e il 3° toccandola al momento del lancio dell'incantesimo. L'incantesimo non ha alcun effetto, a parte quello di essere immagazzinato nella pietra.",
       "Se la pietra non può contenere altri incantesimi, quello lanciato viene sprecato senza provocare alcun effetto. Il livello dello slot usato per lanciare l'incantesimo determina lo spazio che occupa nella pietra. Finché la pietra orbita intorno alla testa del personaggio, quest'ultimo può lanciare qualsiasi incantesimo conservato al suo interno.",
       "L'incantesimo usa il livello di slot, la CD del tiro salvezza sull'incantesimo, il bonus all'attacco con incantesimo e la caratteristica da incantatore di chi l'ha lanciato in origine, ma sotto ogni altro aspetto si considera che sia stato il personaggio a lanciarlo. L'incantesimo lanciato dalla pietra non è più conservato al suo interno, liberando il relativo spazio.",
@@ -4029,7 +4015,7 @@
       "La *pietra di Ioun* deve il suo nome a Ioun, dea della conoscenza e della profezia venerata su alcuni mondi. Esistono molti tipi di queste pietre, ognuno dei quali ha una diversa combinazione di forma e colore.",
       "Quando il personaggio usa un'azione per lanciare in aria una pietra, l'oggetto inizia a orbitare intorno alla sua testa a una distanza di 1d3 × 30 cm, conferendogli determinati benefici. Da allora in poi, se un'altra creatura desidera sottrarre la pietra al personaggio, deve usare un'azione per afferrarla o intrappolarla, effettuando con successo un tiro per colpire contro CA 24 o una prova di Destrezza ( Acrobazia ) con CD 24. Il possessore può usare un'azione per afferrare e riporre la pietra, terminandone l'effetto.",
       "Una pietra possiede CA 24, 10 punti ferita e resistenza a tutti i danni. Quando orbita intorno alla testa del personaggio, è considerata un oggetto indossato.",
-      "_** Intuizione (molto rara).**_ Finché questa sfera blu incandescente orbita intorno alla testa del personaggio, il suo punteggio di Saggezza aumenta di 2, fino a un massimo di 20."
+      "_**Intuizione (molto rara).**_ Finché questa sfera blu incandescente orbita intorno alla testa del personaggio, il suo punteggio di Saggezza aumenta di 2, fino a un massimo di 20."
     ],
     "url": "/api/2014/magic-items/ioun-stone-of-insight"
   },
@@ -4139,7 +4125,7 @@
       "La *pietra di Ioun* deve il suo nome a Ioun, dea della conoscenza e della profezia venerata su alcuni mondi. Esistono molti tipi di queste pietre, ognuno dei quali ha una diversa combinazione di forma e colore.",
       "Quando il personaggio usa un'azione per lanciare in aria una pietra, l'oggetto inizia a orbitare intorno alla sua testa a una distanza di 1d3 × 30 cm, conferendogli determinati benefici. Da allora in poi, se un'altra creatura desidera sottrarre la pietra al personaggio, deve usare un'azione per afferrarla o intrappolarla, effettuando con successo un tiro per colpire contro CA 24 o una prova di Destrezza ( Acrobazia ) con CD 24. Il possessore può usare un'azione per afferrare e riporre la pietra, terminandone l'effetto.",
       "Una pietra possiede CA 24, 10 punti ferita e resistenza a tutti i danni. Quando orbita intorno alla testa del personaggio, è considerata un oggetto indossato.",
-      "_** Rigenerazione (leggendaria).**_ Finché questo fuso color madreperla orbita intorno alla testa del personaggio, questo recupera 15 punti ferita alla fine di ogni ora, purché abbia almeno 1 punto ferita."
+      "_**Rigenerazione (leggendaria).**_ Finché questo fuso color madreperla orbita intorno alla testa del personaggio, questo recupera 15 punti ferita alla fine di ogni ora, purché abbia almeno 1 punto ferita."
     ],
     "url": "/api/2014/magic-items/ioun-stone-of-regeneration"
   },
@@ -4185,7 +4171,7 @@
       "La *pietra di Ioun* deve il suo nome a Ioun, dea della conoscenza e della profezia venerata su alcuni mondi. Esistono molti tipi di queste pietre, ognuno dei quali ha una diversa combinazione di forma e colore.",
       "Quando il personaggio usa un'azione per lanciare in aria una pietra, l'oggetto inizia a orbitare intorno alla sua testa a una distanza di 1d3 × 30 cm, conferendogli determinati benefici. Da allora in poi, se un'altra creatura desidera sottrarre la pietra al personaggio, deve usare un'azione per afferrarla o intrappolarla, effettuando con successo un tiro per colpire contro CA 24 o una prova di Destrezza ( Acrobazia ) con CD 24. Il possessore può usare un'azione per afferrare e riporre la pietra, terminandone l'effetto.",
       "Una pietra possiede CA 24, 10 punti ferita e resistenza a tutti i danni. Quando orbita intorno alla testa del personaggio, è considerata un oggetto indossato.",
-      "_** Forza (molto rara).**_ Finché questo romboide azzurro orbita intorno alla testa del personaggio, il suo punteggio di Forza aumenta di 2, fino a un massimo di 20."
+      "_**Forza (molto rara).**_ Finché questo romboide azzurro orbita intorno alla testa del personaggio, il suo punteggio di Forza aumenta di 2, fino a un massimo di 20."
     ],
     "url": "/api/2014/magic-items/ioun-stone-of-strength"
   },
@@ -4330,9 +4316,9 @@
     "variant": false,
     "desc": [
       "Arma (qualsiasi spada), leggendaria (richiede sintonia)",
-      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. Finché porta la spada sulla sua persona, ottiene anche un bonus di +1 ai tiri salvezza. _** Desiderio.**_ La spada possiede 1d4 – 1 cariche.",
+      "Il personaggio ottiene un bonus di +1 ai tiri per colpire e ai tiri per i danni effettuati con quest'arma magica. Finché porta la spada sulla sua persona, ottiene anche un bonus di +1 ai tiri salvezza. _**Desiderio.**_ La spada possiede 1d4 – 1 cariche.",
       "Mentre il personaggio la impugna, può usare un'azione per consumare 1 carica e lanciare con essa l'incantesimo *desiderio*. Questa proprietà non può essere riutilizzata fino all'alba successiva. Quando finisce le cariche, la spada perde questa proprietà.",
-      "_**Fortuna.**_Se il personaggio porta la spada sulla sua persona, può appellarsi alla sua fortuna (nessuna azione richiesta) e ripetere un tiro per colpire, una prova di caratteristica o un tiro salvezza il cui risultato non è di suo gradimento. Deve usare il risultato del secondo tiro. Questa proprietà non può essere riutilizzata fino all'alba successiva."
+      "_**Fortuna.**_ Se il personaggio porta la spada sulla sua persona, può appellarsi alla sua fortuna (nessuna azione richiesta) e ripetere un tiro per colpire, una prova di caratteristica o un tiro salvezza il cui risultato non è di suo gradimento. Deve usare il risultato del secondo tiro. Questa proprietà non può essere riutilizzata fino all'alba successiva."
     ],
     "url": "/api/2014/magic-items/luck-blade"
   },
@@ -4752,8 +4738,7 @@
       "Per usarne una, il personaggio deve usare la collana.",
       "Ogni perla contiene un incantesimo che il personaggio può lanciare come azione bonus (usando la sua CD del tiro salvezza sull'incantesimo, quando è richiesto un tiro salvezza).",
       "Una volta lanciato l'incantesimo di una perla magica, quella perla non può più essere usata fino all'alba successiva.",
-      "| | d20 | Perla...",
-      "| Incantesimo | | | | | --- | --- | --- | --- | --- | --- | --- | | | 01 | del camminare nel vento | | | | | | 02–05 | | del favore | Ristorare superiore | | | | | | 06 | dell'evocazione | Alleato planare | | | | | 07–12 | | della benedizione | Benedizione | | | | | 13–18 | | della guarigione | Cura | | ferite | (2° livello) | | | | | o | ristorare | | inferiore | | 19–20 | | della punizione | Punizione marchiante | | | |"
+      "| d20 | Perla... | Incantesimo |\n| --- | --- | --- |\n| 01 | del camminare nel vento | Camminare nel vento |\n| 02–05 | del favore | Ristorare superiore |\n| 06 | dell'evocazione | Alleato planare |\n| 07–12 | della benedizione | Benedizione |\n| 13–18 | della guarigione | Cura ferite (2° livello) o ristorare inferiore |\n| 19–20 | della punizione | Punizione marchiante |"
     ],
     "url": "/api/2014/magic-items/necklace-of-prayer-beads"
   },
@@ -5006,7 +4991,7 @@
     "variant": false,
     "desc": [
       "Armatura (armatura a piastre), leggendaria (richiede sintonia)",
-      "Finché il personaggio indossa questa armatura, può usare un'azione per pronunciarne la parola d'ordine e ottenere gli effetti dell'incantesimo *forma**eterea* che dura per 10 minuti, finché non toglie l'armatura o finché non usa un'azione per pronunciare di nuovo la sua parola d'ordine. Questa proprietà dell'armatura non può essere riutilizzata fino all'alba successiva."
+      "Finché il personaggio indossa questa armatura, può usare un'azione per pronunciarne la parola d'ordine e ottenere gli effetti dell'incantesimo *forma eterea* che dura per 10 minuti, finché non toglie l'armatura o finché non usa un'azione per pronunciare di nuovo la sua parola d'ordine. Questa proprietà dell'armatura non può essere riutilizzata fino all'alba successiva."
     ],
     "url": "/api/2014/magic-items/plate-armor-of-etherealness"
   },
@@ -6521,7 +6506,7 @@
     "variant": false,
     "desc": [
       "Anello, molto raro (richiede sintonia all’aperto di notte)",
-      "Finché il personaggio indossa questo anello e si trova in un'area di luce fioca o oscurità, può lanciare con esso gli incantesimi *luci danzanti* e *luce* a volontà. Ognuno di questi incantesimi richiede un'azione per essere lanciato. L'anello possiede 6 cariche per le altre proprietà, descritte di seguito. All'alba di ogni giorno, l'anello recupera 1d6 cariche consumate. _** Luminescenza.**_ Il personaggio può usare un'azione per consumare 1 carica e lanciare l'incantesimo *luminescenza* con l'anello. _**Sfera di fulmini.**_ Il personaggio può consumare 2 cariche usando un'azione per creare da una a quattro sfere di fulmini del diametro di 90 cm.",
+      "Finché il personaggio indossa questo anello e si trova in un'area di luce fioca o oscurità, può lanciare con esso gli incantesimi *luci danzanti* e *luce* a volontà. Ognuno di questi incantesimi richiede un'azione per essere lanciato. L'anello possiede 6 cariche per le altre proprietà, descritte di seguito. All'alba di ogni giorno, l'anello recupera 1d6 cariche consumate. _**Luminescenza.**_ Il personaggio può usare un'azione per consumare 1 carica e lanciare l'incantesimo *luminescenza* con l'anello. _**Sfera di fulmini.**_ Il personaggio può consumare 2 cariche usando un'azione per creare da una a quattro sfere di fulmini del diametro di 90 cm.",
       "Maggiore è il numero delle sfere create, minore è la potenza di ogni singola sfera. Ogni sfera compare in uno spazio libero che il personaggio è in grado di vedere entro 36 metri da lui, e dura finché il personaggio si concentra (come se si concentrasse su un incantesimo), fino a un massimo di 1 minuto. Ogni sfera emana luce fioca in un raggio di 9 metri. Come azione bonus, il personaggio può muovere ogni sfera fino a 9 metri, ma mai a più di 36 metri da sé. Quando una creatura che non sia il personaggio giunge entro 1,5 metri da una sfera, questa scarica un fulmine contro quella creatura e scompare. La creatura deve superare un tiro salvezza su Destrezza con CD 15, altrimenti subisce un ammontare di danni da fulmine dipendente dal numero delle sfere che il personaggio ha creato.",
       "Sfere",
       "Danni da fulmine",
@@ -6878,7 +6863,7 @@
     "desc": [
       "Verga, molto raro (richiede sintonia)",
       "Questa verga ha una testa flangiata e possiede le seguenti proprietà: _**Allerta.**_ Mentre il personaggio impugna la verga, dispone di vantaggio alle prove di Saggezza ( Percezione ) e ai tiri per l'iniziativa.",
-      "_**Incantesimi.**_Mentre il personaggio impugna la verga, può usare un'azione per lanciare con essa uno degli incantesimi seguenti: *individuazione del bene* *e**del male*, *individuazione del magico*, *individuazione* *delle malattie e dei veleni* o *vedere invisibilità*.",
+      "_**Incantesimi.**_ Mentre il personaggio impugna la verga, può usare un'azione per lanciare con essa uno degli incantesimi seguenti: *individuazione del bene e del male*, *individuazione del magico*, *individuazione* *delle malattie e dei veleni* o *vedere invisibilità*.",
       "_**Aura protettiva.**_ Con un'azione, il personaggio può piantare l'asta della verga nel terreno; quando lo fa, l'estremità superiore della verga proietta luce intensa in un raggio di 18 metri e luce fioca per altri 18 metri.",
       "Finché il personaggio e ogni creatura amichevole nei suoi confronti si trovano entro il raggio di quella luce intensa, ottengono un bonus di +1 alla CA e ai tiri salvezza, e possono percepire la presenza di eventuali creature ostili invisibili che si trovano a loro volta entro la luce intensa.",
       "La punta della verga smette di brillare e l'effetto termina dopo 10 minuti o quando una creatura usa un'azione per estrarre la verga dal terreno. Questa proprietà non può essere riutilizzata fino all'alba successiva."
@@ -7173,11 +7158,8 @@
       "In caso di fallimento, l'incantesimo scompare dalla pergamena senza alcun altro effetto.",
       "Il livello dell'incantesimo sulla pergamena determina la CD del tiro salvezza dell'incantesimo e il bonus di attacco, così come la rarità della pergamena, come illustrato nella tabella Pergamena magica.",
       "Pergamena magica",
-      "| Livello dell'incantesimo | | Rarità | | CD Tiro Salvezza | Bonus di | Attacco | | --- | --- | --- | --- | --- | --- | --- | | Trucchetto | | Comune | | 13 | | +5 | | 1° | | Comune | | 13 | | +5 | | 2° | | Non comune | | 13 | | +5 | | 3° | | Non comune | | 15 | | +7 | | 4° | | Rara | | 15 | | +7 | | 5° | | Rara | | 17 | | +9 | | 6° | | Molto rara | | 17 | | +9 | | 7° | | Molto rara | | 18 | | +10 | | 8° | | Molto rara | | 18 | | +10 | | 9° Un incantesimo da mago su una magica quelli contenuti in un libro degli incantesimi.",
-      "Per copiare un incantesimo da una magica Intelligenza ( Arcano ) con CD pari a 10 + il livello dell'incantesimo.",
-      "Se supera la prova, copia l'incantesimo con successo.",
-      "A prescindere dal | può essere copiato allo stesso modo di, chi lo copia deve superare una prova di | Leggendaria | | 19 pergamena pergamena | | +11 | | risultato della prova, la distrutta.",
-      "| | | pergamena magica | | viene | |"
+      "| Livello dell'incantesimo | Rarità | CD Tiro Salvezza | Bonus di Attacco |\n| --- | --- | --- | --- |\n| Trucchetto | Comune | 13 | +5 |\n| 1° | Comune | 13 | +5 |\n| 2° | Non comune | 13 | +5 |\n| 3° | Non comune | 15 | +7 |\n| 4° | Rara | 15 | +7 |\n| 5° | Rara | 17 | +9 |\n| 6° | Molto rara | 17 | +9 |\n| 7° | Molto rara | 18 | +10 |\n| 8° | Molto rara | 18 | +10 |\n| 9° | Leggendaria | 19 | +11 |",
+      "Un incantesimo da mago su una pergamena magica può essere copiato allo stesso modo di quelli contenuti in un libro degli incantesimi. Per copiare un incantesimo da una pergamena magica, chi lo copia deve superare una prova di Intelligenza (Arcano) con CD pari a 10 + il livello dell'incantesimo. Se supera la prova, copia l'incantesimo con successo. A prescindere dal risultato della prova, la pergamena magica viene distrutta."
     ],
     "url": "/api/2014/magic-items/spell-scroll"
   },
@@ -7691,10 +7673,10 @@
       "Bastone, molto raro (richiede sintonia)",
       "Questo bastone può essere impugnato come un bastone ferrato magico che garantisce un bonus di +2 ai tiri per colpire e ai tiri per i danni effettuati con esso. Possiede anche le seguenti proprietà aggiuntive.",
       "Quando una di queste proprietà viene usata, non può essere riutilizzata fino all'alba successiva. _**Fulmini.**_ Quando il personaggio colpisce con un attacco in mischia usando questo bastone, il bersaglio subisce 2d6 danni da fulmine extra.",
-      "_** Tuono.**_ Quando il personaggio colpisce con un attacco in mischia usando questo bastone, quest'ultimo scatena un tuono che può essere udito fino a 90 metri. Il bersaglio colpito deve superare un tiro salvezza su Costituzione con CD 17, altrimenti sarà stordito fino alla fine del suo turno successivo.",
+      "_**Tuono.**_ Quando il personaggio colpisce con un attacco in mischia usando questo bastone, quest'ultimo scatena un tuono che può essere udito fino a 90 metri. Il bersaglio colpito deve superare un tiro salvezza su Costituzione con CD 17, altrimenti sarà stordito fino alla fine del suo turno successivo.",
       "_**Colpo del fulmine.**_ Il personaggio può usare un'azione per generare un fulmine che guizza dalla punta del bastone lungo una linea larga 1,5 metri e lunga 36 metri. Ogni creatura su quella linea deve effettuare un tiro salvezza su Destrezza con CD 17, subendo 9d6 danni da fulmine in caso di fallimento, o la metà dei danni in caso di successo.",
       "_**Rombo di tuono.**_ Il personaggio può usare un'azione per fare in modo che il bastone emetta un rombo di tuono assordante, udibile fino a 180 metri. Ogni creatura entro 18 metri dal personaggio (escluso il personaggio stesso) deve superare un tiro salvezza su Costituzione con CD 17.",
-      "Se lo fallisce, subisce 2d6 danni da tuono e diventa assordata per 1 minuto, mentre se lo supera, subisce la metà di quei danni e non viene assordata. _** Tuono e fulmine.**_ Il personaggio può usare un'azione per attivare le proprietà Colpo del fulmine e Rombo di tuono contemporaneamente. Così facendo il personaggio non consuma l'uso giornaliero di quelle proprietà, ma solamente l'uso di questa."
+      "Se lo fallisce, subisce 2d6 danni da tuono e diventa assordata per 1 minuto, mentre se lo supera, subisce la metà di quei danni e non viene assordata. _**Tuono e fulmine.**_ Il personaggio può usare un'azione per attivare le proprietà Colpo del fulmine e Rombo di tuono contemporaneamente. Così facendo il personaggio non consuma l'uso giornaliero di quelle proprietà, ma solamente l'uso di questa."
     ],
     "url": "/api/2014/magic-items/staff-of-thunder-and-lightning"
   },
@@ -7851,7 +7833,7 @@
     "variants": [],
     "variant": false,
     "desc": [
-      "Oggetto meraviglioso, leggendario (richiede sintonia da parte di un creature of good alignment)",
+      "Oggetto meraviglioso, leggendario (richiede sintonia con una creatura di allineamento buono)",
       "Questo talismano è un potente simbolo del bene. Se una creatura che non è di allineamento buono né malvagio tocca il talismano, subisce 6d6 danni radiosi. Una creatura malvagia che tocca il talismano subisce 8d6 danni radiosi. In entrambi i casi, la creatura subisce i danni ogni volta che termina il proprio turno impugnando o trasportando il talismano. Se il personaggio è un chierico o un paladino buono, può usare il talismano come simbolo sacro e ottiene un bonus di +2 ai tiri per colpire con incantesimo quando lo indossa o lo impugna.",
       "Il talismano possiede 7 cariche. Se il personaggio lo indossa o lo impugna, può usare un'azione e consumare 1 carica per scegliere una creatura che è in grado di vedere situata sul terreno entro 36 metri da lui. Se il bersaglio è di allineamento malvagio, sotto di lui si apre una fenditura infuocata.",
       "Il bersaglio deve superare un tiro salvezza su Destrezza con CD 20, altrimenti cade nella fenditura ed è distrutto, senza lasciare resti. La fenditura poi si richiude, senza lasciare alcuna traccia della sua esistenza. Quando il personaggio spende l'ultima carica, il talismano si disperde in una manciata di scintille dorate ed è distrutto."
@@ -7891,7 +7873,7 @@
     "variants": [],
     "variant": false,
     "desc": [
-      "Oggetto meraviglioso, leggendario (richiede sintonia da parte di un creature of evil alignment)",
+      "Oggetto meraviglioso, leggendario (richiede sintonia con una creatura di allineamento malvagio)",
       "Quest'oggetto è un simbolo di malvagità impenitente. Se una creatura che non è di allineamento buono né malvagio tocca il talismano, subisce 6d6 danni necrotici. Una creatura buona che tocca il talismano subisce 8d6 danni necrotici. In entrambi i casi, la creatura subisce i danni ogni volta che termina il proprio turno impugnando o trasportando il talismano. Se il personaggio è un chierico o un paladino malvagio, può usare il talismano come simbolo sacro e ottiene un bonus di +2 ai tiri per colpire con incantesimo quando lo indossa o lo impugna.",
       "Il talismano possiede 6 cariche. Se il personaggio lo indossa o lo impugna, può usare un'azione e consumare 1 carica per scegliere una creatura che è in grado di vedere situata sul terreno entro 36 metri da lui. Se il bersaglio è di allineamento buono, sotto di lui si apre una fenditura infuocata.",
       "Il bersaglio deve superare un tiro salvezza su Destrezza con CD 20, altrimenti cade nella fenditura ed è distrutto, senza lasciare resti. La fenditura poi si richiude, senza lasciare alcuna traccia della sua esistenza. Quando il personaggio consuma l'ultima carica, il talismano si dissolve in melma dall'odore rivoltante ed è distrutto."
@@ -8049,7 +8031,7 @@
       "Bacchetta, rara (richiede sintonia da parte di un incantatore)",
       "Questa bacchetta possiede 7 cariche per le seguenti proprietà. All'alba di ogni giorno, recupera 1d6 + 1 cariche consumate.",
       "Se il personaggio consuma l'ultima carica, deve tirare un d20: se ottiene 1, la bacchetta diventa cenere e viene distrutta.",
-      "_**Incantesimi.**_Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare alcune cariche per lanciare uno degli incantesimi seguenti (CD del tiro salvezza 17): *blocca mostri* (5 cariche) o *blocca persone* (2 cariche). _**Fuga assistita.**_ Mentre il personaggio impugna la bacchetta, può usare la sua reazione per consumare 1 carica e ottenere vantaggio a un tiro salvezza che effettua per evitare di diventare paralizzato o trattenuto; in alternativa, può consumare 1 carica e ottenere vantaggio a una qualsiasi prova effettuata per sfuggire a una lotta."
+      "_**Incantesimi.**_ Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare alcune cariche per lanciare uno degli incantesimi seguenti (CD del tiro salvezza 17): *blocca mostri* (5 cariche) o *blocca persone* (2 cariche). _**Fuga assistita.**_ Mentre il personaggio impugna la bacchetta, può usare la sua reazione per consumare 1 carica e ottenere vantaggio a un tiro salvezza che effettua per evitare di diventare paralizzato o trattenuto; in alternativa, può consumare 1 carica e ottenere vantaggio a una qualsiasi prova effettuata per sfuggire a una lotta."
     ],
     "url": "/api/2014/magic-items/wand-of-binding"
   },
@@ -8089,7 +8071,7 @@
     "desc": [
       "Bacchetta, rara (richiede sintonia)",
       "Questa bacchetta possiede 7 cariche per le seguenti proprietà. All'alba di ogni giorno, recupera 1d6 + 1 cariche consumate.",
-      "Se il personaggio consuma l'ultima carica, deve tirare un d20: se ottiene 1, la bacchetta diventa cenere e viene distrutta. _** Comando.**_Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare 1 carica per ordinare a un'altra creatura di fuggire o di supplicare, come se avesse lanciato l'incantesimo *comando* (CD del tiro salvezza 15). _**Cono di paura.**_Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare 2 cariche e proiettare dalla punta della bacchetta un cono di 18 metri di luce ambrata.",
+      "Se il personaggio consuma l'ultima carica, deve tirare un d20: se ottiene 1, la bacchetta diventa cenere e viene distrutta. _**Comando.**_ Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare 1 carica per ordinare a un'altra creatura di fuggire o di supplicare, come se avesse lanciato l'incantesimo *comando* (CD del tiro salvezza 15). _**Cono di paura.**_ Mentre il personaggio impugna la bacchetta, può usare un'azione e consumare 2 cariche e proiettare dalla punta della bacchetta un cono di 18 metri di luce ambrata.",
       "Ogni creatura entro il cono deve superare un tiro salvezza su Saggezza con CD 15, altrimenti diventa spaventata dal personaggio per 1 minuto. Una creatura spaventata deve spendere i suoi turni tentando di allontanarsi il più possibile dal personaggio e non può volontariamente muoversi in uno spazio entro 9 metri da lui. Inoltre, non può effettuare reazioni. Come azione, può usare solo l'azione di Scatto o tentare di fuggire da un effetto che le impedisce di muoversi. Se non può muoversi in alcuno spazio, la creatura può usare l'azione Schivata. Alla fine di ogni suo turno, la creatura può ripetere un tiro salvezza e, se lo supera, l'effetto per lei svanisce."
     ],
     "url": "/api/2014/magic-items/wand-of-fear"
@@ -8363,29 +8345,7 @@
       "Il bersaglio può essere una creatura, un oggetto o un punto nello spazio. Tira un d100 e consulta la seguente tabella per scoprire cosa succede. Se l'effetto fa lanciare al personaggio un incantesimo tramite la bacchetta, la CD del tiro salvezza è pari a 15.",
       "Se di norma l'incantesimo ha una gittata espressa in metri, essa diventa di 36 metri, se non lo è già. Se l'effetto copre una determinata area, l'incantesimo sarà centrato sul bersaglio e lo includerà.",
       "Se un effetto può colpire più bersagli, il GM determina in modo casuale quali vengono colpiti. All'alba di ogni giorno, la bacchetta recupera 1d6 + 1 cariche consumate. Se il personaggio consuma l'ultima carica, deve tirare un d20: se ottiene 1, la bacchetta si sbriciola ed è distrutta.",
-      "| d100 d100 | | | Effetto Effetto | | | | d100 | | | | Effetto | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | 96–97 | La pelle del bersaglio diventa di colore azzurro per 1d10 giorni.",
-      "Se il personaggio ha scelto un punto nello spazio come bersaglio, questo effetto influenza la creatura più vicina a quel punto.",
-      "| | | | | | 34–36 | Un animale compare nello spazio libero più vicino al bersaglio. L'animale non è sotto il controllo del personaggio e agisce come farebbe normalmente. Tira un d100 per determinare quale animare compare.",
-      "Con un | | | | | | | | | 98–00 | Se il personaggio ha scelto una creatura come bersaglio, essa deve effettuare un tiro salvezza su Costituzione con CD 15.",
-      "Se non ha scelto una | | | | | | | risultato di 01–25, compare un rinoceronte; con 26–50 compare un elefante; con 51–100 compare un topo. | | | | | | | | | | creatura come bersaglio, il personaggio diventa | | | | | | 37–46 | Il personaggio lancia | | | fulmine | |.",
-      "| | | | | il bersaglio e deve effettuare il tiro salvezza.",
-      "Se il bersaglio fallisce il tiro salvezza di 5 o più, è pietrificato all'istante. Con ogni altro risultato fallito, il bersaglio è trattenuto e inizia | | | | | | 47–49 | Una nube di 600 farfalle più grandi del normale riempie un'area del raggio di 9 metri centrata sul bersaglio.",
-      "L'area diventa pesantemente oscurata. Le farfalle permangono per 10 minuti.",
-      "| | | | | | | | | | a trasformarsi in pietra.",
-      "Finché è trattenuto in | | | | | | 50–53 | Il personaggio ingrandisce il bersaglio come se | | | | | | | | | | questo modo, il bersaglio deve ripetere il tiro salvezza alla fine del suo turno successivo: se fallisce, diventa pietrificato, altrimenti l'effetto svanisce.",
-      "La pietrificazione dura finché il bersaglio non viene liberato dall'incantesimo | | | | | | | avesse lanciato non può essere influenzato da quell'incantesimo o se il personaggio non ha indicato come bersaglio una creatura, diventa lui stesso il bersaglio dell'incantesimo.",
-      "| | ingrandire/ridurre. | | | | | Se il bersaglio | | | ristorare superiore | o da altre magie analoghe. | | | | | 54–58 59–62 63–65 66–69 | Il personaggio lancia Dal terreno spunta dell'erba in un'area del raggio di 18 metri centrata sul bersaglio.",
-      "Se l'area era già erbosa, l'erba cresce fino a 10 volte la sua taglia normale e permane in questo stato per 1 minuto.",
-      "Un oggetto a scelta del GM scompare e va nel Piano Etereo. L'oggetto non deve essere indossato né trasportato, deve trovarsi entro 36 metri dal bersaglio e non deve superare i 3 metri in nessuna delle sue dimensioni.",
-      "Il personaggio si restringe come se avesse | | | oscurità | |. | | | | | | | | | | | | lanciato | ingrandire/ridurre | | | su se stesso.",
-      "| | | | | | | | | | | | 70–79 | Il personaggio lancia | | | palla di fuoco | | | |. | | | | | | | | | 80–84 85–87 88–90 | Il personaggio lancia Sul bersaglio cresce uno strato di foglie. Se il personaggio ha scelto come bersaglio un punto nello spazio, le foglie spuntano dalla creatura più vicina a quel punto.",
-      "Se non vengono staccate, le foglie avvizziscono e cadono dopo 24 ore. La punta della bacchetta genera un getto di 1d4 × 10 gemme, ognuna del valore 1 mo, | | | invisibilità | | | su se stesso. | | | 01–05 | Il personaggio lancia | | lentezza |.",
-      "| | | | in una linea lunga 9 metri e larga 1,5 metri. | | | | | | | | | 06–10 11–15 | Il personaggio lancia Il personaggio è stordito fino all'inizio del suo turno successivo, convinto che sia successo qualcosa di meraviglioso. | | luminescenza | |.",
-      "| | 91–95 | Ogni gemma infligge 1 danno contundente e i danni totali delle gemme vengono divisi equamente tra tutte le creature sulla linea.",
-      "Un'esplosione di scintillante luce colorata si | | | | | | | | | 16–20 | Il personaggio lancia | | folata di vento | |. | | | estende dal personaggio in un'area del raggio | | | | | | | | | 21–25 | Il personaggio lancia sul bersaglio scelto.",
-      "Se non aveva scelto una creatura, il personaggio subisce 1d6 danni psichici. | | individuazione dei pensieri | | | | | 9 metri. Il personaggio e ogni creatura in grado di vedere che si trovi nell'area devono superare un tiro salvezza su Costituzione con CD 15, altrimenti diventano accecati per 1 minuto.",
-      "| | | | | | | | | 26–30 31–33 | Il personaggio lancia Una fitta pioggia cade in un'area del raggio di 18 metri centrata sul bersaglio. L'area diventa leggermente oscurata. La pioggia continua a cadere fino all'inizio del turno successivo del personaggio.",
-      "| | nube maleodorante | | |. | | La creatura può ripetere il tiro salvezza alla fine di ogni suo turno e, se lo supera, l'effetto su di essa svanisce. | | | | | | | |"
+      "| d100 | Effetto |\n| --- | --- |\n| 01–05 | Il personaggio lancia lentezza. |\n| 06–10 | Il personaggio lancia luminescenza. |\n| 11–15 | Il personaggio è stordito fino all'inizio del suo turno successivo, convinto che sia successo qualcosa di meraviglioso. |\n| 16–20 | Il personaggio lancia folata di vento. |\n| 21–25 | Il personaggio lancia individuazione dei pensieri sul bersaglio scelto. Se non aveva scelto una creatura, il personaggio subisce 1d6 danni psichici. |\n| 26–30 | Il personaggio lancia nube maleodorante. |\n| 31–33 | Una fitta pioggia cade in un'area del raggio di 18 metri centrata sul bersaglio. L'area diventa leggermente oscurata. La pioggia continua a cadere fino all'inizio del turno successivo del personaggio. |\n| 34–36 | Un animale compare nello spazio libero più vicino al bersaglio. L'animale non è sotto il controllo del personaggio e agisce come farebbe normalmente. Tira un d100 per determinare quale animare compare. Con un risultato di 01–25, compare un rinoceronte; con 26–50 compare un elefante; con 51–100 compare un topo. |\n| 37–46 | Il personaggio lancia fulmine. |\n| 47–49 | Una nube di 600 farfalle più grandi del normale riempie un'area del raggio di 9 metri centrata sul bersaglio. L'area diventa pesantemente oscurata. Le farfalle permangono per 10 minuti. |\n| 50–53 | Il personaggio ingrandisce il bersaglio come se avesse lanciato ingrandire/ridurre. Se il bersaglio non può essere influenzato da quell'incantesimo o se il personaggio non ha indicato come bersaglio una creatura, diventa lui stesso il bersaglio dell'incantesimo. |\n| 54–58 | Il personaggio lancia oscurità. |\n| 59–62 | Dal terreno spunta dell'erba in un'area del raggio di 18 metri centrata sul bersaglio. Se l'area era già erbosa, l'erba cresce fino a 10 volte la sua taglia normale e permane in questo stato per 1 minuto. |\n| 63–65 | Un oggetto a scelta del GM scompare e va nel Piano Etereo. L'oggetto non deve essere indossato né trasportato, deve trovarsi entro 36 metri dal bersaglio e non deve superare i 3 metri in nessuna delle sue dimensioni. |\n| 66–69 | Il personaggio si restringe come se avesse lanciato ingrandire/ridurre su se stesso. |\n| 70–79 | Il personaggio lancia palla di fuoco. |\n| 80–84 | Il personaggio lancia invisibilità su se stesso. |\n| 85–87 | Sul bersaglio cresce uno strato di foglie. Se il personaggio ha scelto come bersaglio un punto nello spazio, le foglie spuntano dalla creatura più vicina a quel punto. Se non vengono staccate, le foglie avvizziscono e cadono dopo 24 ore. |\n| 88–90 | La punta della bacchetta genera un getto di 1d4 × 10 gemme, ognuna del valore 1 mo, in una linea lunga 9 metri e larga 1,5 metri. Ogni gemma infligge 1 danno contundente e i danni totali delle gemme vengono divisi equamente tra tutte le creature sulla linea. |\n| 91–95 | Un'esplosione di scintillante luce colorata si estende dal personaggio in un'area del raggio 9 metri. Il personaggio e ogni creatura in grado di vedere che si trovi nell'area devono superare un tiro salvezza su Costituzione con CD 15, altrimenti diventano accecati per 1 minuto. La creatura può ripetere il tiro salvezza alla fine di ogni suo turno e, se lo supera, l'effetto su di essa svanisce. |\n| 96–97 | La pelle del bersaglio diventa di colore azzurro per 1d10 giorni. Se il personaggio ha scelto un punto nello spazio come bersaglio, questo effetto influenza la creatura più vicina a quel punto. |\n| 98–00 | Se il personaggio ha scelto una creatura come bersaglio, essa deve effettuare un tiro salvezza su Costituzione con CD 15. Se non ha scelto una creatura come bersaglio, il personaggio diventa il bersaglio e deve effettuare il tiro salvezza. Se il bersaglio fallisce il tiro salvezza di 5 o più, è pietrificato all'istante. Con ogni altro risultato fallito, il bersaglio è trattenuto e inizia a trasformarsi in pietra. Finché è trattenuto in questo modo, il bersaglio deve ripetere il tiro salvezza alla fine del suo turno successivo: se fallisce, diventa pietrificato, altrimenti l'effetto svanisce. La pietrificazione dura finché il bersaglio non viene liberato dall'incantesimo ristorare superiore o da altre magie analoghe. |"
     ],
     "url": "/api/2014/magic-items/wand-of-wonder"
   },
@@ -8590,5 +8550,73 @@
       "Distruggere una sfera. Una sfera della stirpe dei draghi sembra fragile ma è resistente alla maggior parte dei danni, inclusi gli attacchi e i soffi dei draghi. Tuttavia, l’incantesimo disintegrazione o un colpo inflitto con un’arma magica +3 è sufficiente a distruggerla."
     ],
     "url": "/api/2014/magic-items/orb-of-dragonkind"
+  },
+  {
+    "index": "avatar-of-death",
+    "name": "Avatar della morte",
+    "url": "/api/2014/magic-items/avatar-of-death",
+    "equipment_category": {
+      "index": "wondrous-items",
+      "name": "Oggetti meravigliosi",
+      "url": "/api/2014/equipment-categories/wondrous-items"
+    },
+    "variant": false,
+    "variants": [],
+    "desc": [
+      "*Non morto Medio, neutrale malvagio* — Mazzo delle meraviglie",
+      "**Classe Armatura** 20",
+      "**Punti Ferita** metà dei punti ferita massimi del suo evocatore",
+      "**Velocità** 18 m, volare 18 m (fluttuare)",
+      "| FOR | DES | COS | INT | SAG | CAR |\n| --- | --- | --- | --- | --- | --- |\n| 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) |",
+      "**Immunità ai Danni** necrotici, veleno",
+      "**Immunità alle Condizioni** affascinato, avvelenato, paralizzato, pietrificato, privo di sensi, spaventato",
+      "**Sensi** Percezione passiva 13, scurovisione 18 m, vista pura 18 m",
+      "**Linguaggi** tutti i linguaggi conosciuti dal suo evocatore",
+      "**Sfida** — (0 PE)",
+      "**Immunità allo scacciare.** L'avatar è immune agli effetti che scacciano i non morti.",
+      "**Movimento incorporeo.** L'avatar può muoversi attraverso altre creature e oggetti come se fossero terreno difficile. Subisce 5 (1d10) danni da forza se termina il proprio turno all'interno di un oggetto.",
+      "### Azioni",
+      "**Falce del Mietitore.** L'avatar sferra un fendente con la falce spettrale attraverso una creatura situata entro 1,5 metri da esso, infliggendo 7 (1d8+3) danni taglienti più 4 (1d8) danni necrotici."
+    ]
+  },
+  {
+    "index": "giant-fly",
+    "name": "Mosca gigante",
+    "url": "/api/2014/magic-items/giant-fly",
+    "equipment_category": {
+      "index": "wondrous-items",
+      "name": "Oggetti meravigliosi",
+      "url": "/api/2014/equipment-categories/wondrous-items"
+    },
+    "variant": false,
+    "variants": [],
+    "desc": [
+      "*Bestia Grande, senza allineamento* — Statuina del potere meraviglioso della mosca d'ebano",
+      "**Classe Armatura** 11",
+      "**Punti Ferita** 19 (3d10 + 3)",
+      "**Velocità** 9 m, volare 18 m",
+      "| FOR | DES | COS | INT | SAG | CAR |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 13 (+1) | 13 (+1) | 2 (−4) | 10 (+0) | 3 (−4) |",
+      "**Sensi** Percezione passiva 10, scurovisione 18 m",
+      "**Linguaggi** —"
+    ]
+  },
+  {
+    "index": "shield",
+    "name": "Scudo +1, +2 o +3",
+    "url": "/api/2014/magic-items/shield",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Armature",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "variant": false,
+    "variants": [],
+    "rarity": {
+      "name": "Variabile"
+    },
+    "desc": [
+      "Armatura (scudo), non comune (+1), rara (+2) o molto rara (+3)",
+      "Mentre il personaggio impugna questo scudo, ottiene un bonus alla CA determinato dalla rarità dello scudo. Questo bonus è cumulativo al normale bonus alla CA dello scudo."
+    ]
   }
 ]

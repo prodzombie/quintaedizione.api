@@ -21,3 +21,41 @@ message SearchResult {
 message SearchResponse {
   repeated SearchResult items = 1;
 }
+
+message ListSearchDocumentsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message SearchDocument {
+  string resource_type = 1;
+  string slug = 2;
+  string class_slug = 3;
+  string name = 4;
+  string english_name = 5;
+  optional int32 spell_level = 6;
+  string spell_range = 7;
+  string spell_casting_time = 8;
+  optional int32 monster_armor_class = 9;
+  optional int32 monster_hit_points = 10;
+  optional double monster_challenge_rating = 11;
+  repeated QuickFact quick_facts = 12;
+  repeated SearchSection sections = 13;
+}
+
+message QuickFact {
+  string label = 1;
+  string value = 2;
+}
+
+message SearchSection {
+  string section_id = 1;
+  string heading = 2;
+  string text = 3;
+}
+
+message ListSearchDocumentsResponse {
+  repeated SearchDocument items = 1;
+  string next_page_token = 2;
+  string revision = 3;
+}

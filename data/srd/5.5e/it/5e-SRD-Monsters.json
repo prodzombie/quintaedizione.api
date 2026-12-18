@@ -48393,5 +48393,89 @@
     ],
     "proficiency_bonus": 2,
     "xp": 50
+  },
+  {
+    "index": "octopus",
+    "name": "Piovra",
+    "url": "/api/2024/monsters/octopus",
+    "size": "Piccola",
+    "type": "beast",
+    "alignment": "senza allineamento",
+    "armor_class": [
+      {
+        "value": 12
+      }
+    ],
+    "hit_points": 3,
+    "hit_dice": "1d6",
+    "hit_points_roll": "1d6",
+    "speed": {
+      "walk": "1,5 m",
+      "swim": "9 m"
+    },
+    "strength": 4,
+    "dexterity": 15,
+    "constitution": 11,
+    "intelligence": 3,
+    "wisdom": 10,
+    "charisma": 4,
+    "proficiencies": [
+      {
+        "value": 2,
+        "proficiency": {
+          "index": "skill-perception",
+          "name": "Abilità: Percezione",
+          "url": "/api/2024/proficiencies/skill-perception"
+        }
+      },
+      {
+        "value": 6,
+        "proficiency": {
+          "index": "skill-stealth",
+          "name": "Abilità: Furtività",
+          "url": "/api/2024/proficiencies/skill-stealth"
+        }
+      }
+    ],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "damage_immunities": [],
+    "condition_immunities": [],
+    "senses": {
+      "darkvision": "9 m",
+      "passive_perception": 12
+    },
+    "languages": "nessuna",
+    "challenge_rating": 0,
+    "proficiency_bonus": 2,
+    "xp": 10,
+    "special_abilities": [
+      {
+        "name": "Compressione",
+        "desc": "La piovra può muoversi attraverso uno spazio stretto fino a 2,5 centimetri senza consumare movimento extra per farlo."
+      },
+      {
+        "name": "Respirare sott'acqua",
+        "desc": "La piovra può respirare soltanto sott'acqua."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Tentacoli",
+        "desc": "Tiro per colpire in mischia: +4, portata 1,5 m. Colpito: 1 danno contundente.",
+        "attack_bonus": 4
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Nube di inchiostro",
+        "desc": "Attivazione: una creatura termina il suo turno entro 1,5 metri dalla piovra sott'acqua. Esito: la piovra rilascia abbastanza inchiostro da riempire un cubo con spigolo di 1,5 metri intorno a sé e può muoversi fino alla sua velocità di nuoto massima. Il cubo è pesantemente oscurato per 1 minuto, o finché una corrente forte o un altro effetto simile non disperde l'inchiostro.",
+        "usage": {
+          "type": "per day",
+          "times": 1
+        }
+      }
+    ],
+    "legendary_actions": []
   }
 ]

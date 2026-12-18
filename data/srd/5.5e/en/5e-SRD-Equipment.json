@@ -7657,5 +7657,736 @@
     },
     "weight": 1,
     "url": "/api/2024/equipment/yew-wand"
+  },
+  {
+    "from_pdf": true,
+    "index": "camel",
+    "name": "Camel",
+    "url": "/api/2024/equipment/camel",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "450 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "riding-horse",
+    "name": "Riding Horse",
+    "url": "/api/2024/equipment/riding-horse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "480 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "warhorse",
+    "name": "Warhorse",
+    "url": "/api/2024/equipment/warhorse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 400,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "540 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "draft-horse",
+    "name": "Draft Horse",
+    "url": "/api/2024/equipment/draft-horse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "540 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "elephant",
+    "name": "Elephant",
+    "url": "/api/2024/equipment/elephant",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "1,320 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "mastiff",
+    "name": "Mastiff",
+    "url": "/api/2024/equipment/mastiff",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "195 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "mule",
+    "name": "Mule",
+    "url": "/api/2024/equipment/mule",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "420 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "pony",
+    "name": "Pony",
+    "url": "/api/2024/equipment/pony",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Mounts and Other Animals",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "capacity": "225 lb."
+  },
+  {
+    "from_pdf": true,
+    "index": "chariot",
+    "name": "Chariot",
+    "url": "/api/2024/equipment/chariot",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 250,
+      "unit": "gp"
+    },
+    "weight": 100,
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "from_pdf": true,
+    "index": "cart",
+    "name": "Cart",
+    "url": "/api/2024/equipment/cart",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weight": 200,
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "from_pdf": true,
+    "index": "wagon",
+    "name": "Wagon",
+    "url": "/api/2024/equipment/wagon",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 35,
+      "unit": "gp"
+    },
+    "weight": 400,
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "from_pdf": true,
+    "index": "carriage",
+    "name": "Carriage",
+    "url": "/api/2024/equipment/carriage",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weight": 600,
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "from_pdf": true,
+    "index": "saddle-riding",
+    "name": "Riding Saddle",
+    "url": "/api/2024/equipment/saddle-riding",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 25,
+    "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
+  },
+  {
+    "from_pdf": true,
+    "index": "saddle-exotic",
+    "name": "Exotic Saddle",
+    "url": "/api/2024/equipment/saddle-exotic",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 60,
+      "unit": "gp"
+    },
+    "weight": 40,
+    "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
+  },
+  {
+    "from_pdf": true,
+    "index": "saddle-military",
+    "name": "Military Saddle",
+    "url": "/api/2024/equipment/saddle-military",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 30,
+    "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
+  },
+  {
+    "from_pdf": true,
+    "index": "sled",
+    "name": "Sled",
+    "url": "/api/2024/equipment/sled",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 300,
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "from_pdf": true,
+    "index": "feed-per-day",
+    "name": "Feed per Day",
+    "url": "/api/2024/equipment/feed-per-day",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 10
+  },
+  {
+    "from_pdf": true,
+    "index": "stabling-per-day",
+    "name": "Stabling per Day",
+    "url": "/api/2024/equipment/stabling-per-day",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Tack, Harness, and Drawn Vehicles",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    }
+  },
+  {
+    "from_pdf": true,
+    "index": "rowboat",
+    "name": "Rowboat",
+    "url": "/api/2024/equipment/rowboat",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 1.5,
+      "unit": "mph"
+    },
+    "capacity": "No cargo",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 1 | 3 | 11 | 50 | — |"
+  },
+  {
+    "from_pdf": true,
+    "index": "keelboat",
+    "name": "Keelboat",
+    "url": "/api/2024/equipment/keelboat",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 3000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 1,
+      "unit": "mph"
+    },
+    "capacity": "1/2 ton",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 1 | 6 | 15 | 100 | 10 |"
+  },
+  {
+    "from_pdf": true,
+    "index": "airship",
+    "name": "Airship",
+    "url": "/api/2024/equipment/airship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 40000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 8,
+      "unit": "mph"
+    },
+    "capacity": "1 ton",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 10 | 20 | 13 | 300 | — |"
+  },
+  {
+    "from_pdf": true,
+    "index": "galley",
+    "name": "Galley",
+    "url": "/api/2024/equipment/galley",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 30000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 4,
+      "unit": "mph"
+    },
+    "capacity": "150 tons",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 80 | — | 15 | 500 | 20 |"
+  },
+  {
+    "from_pdf": true,
+    "index": "sailing-ship",
+    "name": "Sailing Ship",
+    "url": "/api/2024/equipment/sailing-ship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 2,
+      "unit": "mph"
+    },
+    "capacity": "100 tons",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 20 | 20 | 15 | 300 | 15 |"
+  },
+  {
+    "from_pdf": true,
+    "index": "warship",
+    "name": "Warship",
+    "url": "/api/2024/equipment/warship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 25000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 2.5,
+      "unit": "mph"
+    },
+    "capacity": "200 tons",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 60 | 60 | 15 | 500 | 20 |"
+  },
+  {
+    "from_pdf": true,
+    "index": "longship",
+    "name": "Longship",
+    "url": "/api/2024/equipment/longship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Airborne and Waterborne Vehicles",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10000,
+      "unit": "gp"
+    },
+    "vehicle_category": "Airborne and Waterborne Vehicles",
+    "speed": {
+      "quantity": 3,
+      "unit": "mph"
+    },
+    "capacity": "10 tons",
+    "description": "| Crew | Passengers | AC | HP | Damage Threshold |\n| --- | --- | --- | --- | --- |\n| 40 | 150 | 15 | 300 | 15 |"
+  },
+  {
+    "from_pdf": true,
+    "index": "wretched",
+    "name": "Wretched (Free)",
+    "url": "/api/2024/equipment/wretched",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 0,
+      "unit": "gp"
+    },
+    "description": "You survive via chance and charity. You’re often exposed to natural dangers as a result of sleeping outside."
+  },
+  {
+    "from_pdf": true,
+    "index": "squalid",
+    "name": "Squalid (1 SP per Day)",
+    "url": "/api/2024/equipment/squalid",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "description": "You spend the bare minimum for your necessities. You might be exposed to unhealthy conditions and opportunistic criminals."
+  },
+  {
+    "from_pdf": true,
+    "index": "poor",
+    "name": "Poor (2 SP per Day)",
+    "url": "/api/2024/equipment/poor",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "description": "You spend frugally for your necessities."
+  },
+  {
+    "from_pdf": true,
+    "index": "modest",
+    "name": "Modest (1 GP per Day)",
+    "url": "/api/2024/equipment/modest",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "description": "You support yourself at an average level."
+  },
+  {
+    "from_pdf": true,
+    "index": "comfortable",
+    "name": "Comfortable (2 GP per Day)",
+    "url": "/api/2024/equipment/comfortable",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "description": "You spend modestly for your necessities and enjoy a few luxuries."
+  },
+  {
+    "from_pdf": true,
+    "index": "wealthy",
+    "name": "Wealthy (4 GP per Day)",
+    "url": "/api/2024/equipment/wealthy",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 4,
+      "unit": "gp"
+    },
+    "description": "You’re accustomed to the finer things in life and might have servants."
+  },
+  {
+    "from_pdf": true,
+    "index": "aristocratic",
+    "name": "Aristocratic (10 GP per Day)",
+    "url": "/api/2024/equipment/aristocratic",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Lifestyle Expenses",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "description": "You pay for the best and might have a staff that supports your lifestyle. Others notice your wealth and might encourage you to share it, either legally or otherwise."
+  },
+  {
+    "from_pdf": true,
+    "index": "gaming-set",
+    "name": "Gaming Set (Varies)",
+    "url": "/api/2024/equipment/gaming-set",
+    "equipment_categories": [
+      {
+        "index": "gaming-sets",
+        "name": "Gaming Sets",
+        "url": "/api/2024/equipment-categories/gaming-sets"
+      }
+    ],
+    "description": "Ability: Wisdom\n\nWeight: —\n\nUtilize: Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\nVariants: Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+  },
+  {
+    "from_pdf": true,
+    "index": "musical-instrument",
+    "name": "Musical Instrument (Varies)",
+    "url": "/api/2024/equipment/musical-instrument",
+    "equipment_categories": [
+      {
+        "index": "musical-instruments",
+        "name": "Musical Instruments",
+        "url": "/api/2024/equipment-categories/musical-instruments"
+      }
+    ],
+    "description": "Ability: Charisma\n\nWeight: Varies\n\nUtilize: Play a known tune (DC 10), or improvise a song (DC 15)\n\nVariants: Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+  },
+  {
+    "from_pdf": true,
+    "index": "arcane-focus",
+    "name": "Arcane Focus (Varies)",
+    "url": "/api/2024/equipment/arcane-focus",
+    "equipment_categories": [
+      {
+        "index": "arcane-foci",
+        "name": "Arcane Foci",
+        "url": "/api/2024/equipment-categories/arcane-foci"
+      }
+    ],
+    "description": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.\n\n### Arcane Focuses\n\n| Focus | Weight | Cost |\n| --- | --- | --- |\n| Crystal | 1 lb. | 10 GP |\n| Orb | 3 lb. | 20 GP |\n| Rod | 2 lb. | 10 GP |\n| Staff (also a Quarterstaff) | 4 lb. | 5 GP |\n| Wand | 1 lb. | 10 GP |"
+  },
+  {
+    "from_pdf": true,
+    "index": "druidic-focus",
+    "name": "Druidic Focus (Varies)",
+    "url": "/api/2024/equipment/druidic-focus",
+    "equipment_categories": [
+      {
+        "index": "druidic-foci",
+        "name": "Druidic Foci",
+        "url": "/api/2024/equipment-categories/druidic-foci"
+      }
+    ],
+    "description": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.\n\n### Druidic Focuses\n\n| Focus | Weight | Cost |\n| --- | --- | --- |\n| Sprig of mistletoe | — | 1 GP |\n| Wooden staff (also a Quarterstaff) | 4 lb. | 5 GP |\n| Yew wand | 1 lb. | 10 GP |"
+  },
+  {
+    "from_pdf": true,
+    "index": "holy-symbol",
+    "name": "Holy Symbol (Varies)",
+    "url": "/api/2024/equipment/holy-symbol",
+    "equipment_categories": [
+      {
+        "index": "holy-symbols",
+        "name": "Holy Symbols",
+        "url": "/api/2024/equipment-categories/holy-symbols"
+      }
+    ],
+    "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n### Holy Symbols\n\n| Symbol | Weight | Cost |\n| --- | --- | --- |\n| Amulet (worn or held) | 1 lb. | 5 GP |\n| Emblem (borne on fabric or a Shield) | — | 5 GP |\n| Reliquary (held) | 2 lb. | 5 GP |"
+  },
+  {
+    "from_pdf": true,
+    "index": "ammunition",
+    "name": "Ammunition (Varies)",
+    "url": "/api/2024/equipment/ammunition",
+    "equipment_categories": [
+      {
+        "index": "ammunition",
+        "name": "Ammunition",
+        "url": "/api/2024/equipment-categories/ammunition"
+      }
+    ],
+    "description": "Ammunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.\n\n| Type | Amount | Storage | Weight | Cost |\n| --- | --- | --- | --- | --- |\n| Arrows | 20 | Quiver | 1 lb. | 1 GP |\n| Bolts | 20 | Case | 1½ lb. | 1 GP |\n| Bullets, Firearm | 10 | Pouch | 2 lb. | 3 GP |\n| Bullets, Sling | 20 | Pouch | 1½ lb. | 4 CP |\n| Needles | 50 | Pouch | 1 lb. | 1 GP |"
+  },
+  {
+    "from_pdf": true,
+    "index": "spell-scroll",
+    "name": "Spell Scroll (Cantrip, 30 GP; Level 1, 50 GP)",
+    "url": "/api/2024/equipment/spell-scroll",
+    "equipment_categories": [
+      {
+        "index": "adventuring-gear",
+        "name": "Adventuring Gear",
+        "url": "/api/2024/equipment-categories/adventuring-gear"
+      }
+    ],
+    "description": "A Spell Scroll (Cantrip) or Spell Scroll (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
   }
 ]

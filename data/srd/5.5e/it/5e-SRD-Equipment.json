@@ -7657,5 +7657,697 @@
     },
     "weight": 1,
     "url": "/api/2024/equipment/yew-wand"
+  },
+  {
+    "index": "camel",
+    "name": "Cammello",
+    "url": "/api/2024/equipment/camel",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "225 kg"
+  },
+  {
+    "index": "riding-horse",
+    "name": "Cavallo da galoppo",
+    "url": "/api/2024/equipment/riding-horse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 75,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "240 kg"
+  },
+  {
+    "index": "warhorse",
+    "name": "Cavallo da guerra",
+    "url": "/api/2024/equipment/warhorse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 400,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "270 kg"
+  },
+  {
+    "index": "draft-horse",
+    "name": "Cavallo da tiro",
+    "url": "/api/2024/equipment/draft-horse",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "270 kg"
+  },
+  {
+    "index": "elephant",
+    "name": "Elefante",
+    "url": "/api/2024/equipment/elephant",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 200,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "660 kg"
+  },
+  {
+    "index": "mastiff",
+    "name": "Mastino",
+    "url": "/api/2024/equipment/mastiff",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 25,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "97,5 kg"
+  },
+  {
+    "index": "mule",
+    "name": "Mulo",
+    "url": "/api/2024/equipment/mule",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 8,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "210 kg"
+  },
+  {
+    "index": "pony",
+    "name": "Pony",
+    "url": "/api/2024/equipment/pony",
+    "equipment_categories": [
+      {
+        "index": "mounts-and-other-animals",
+        "name": "Cavalcature e altri animali",
+        "url": "/api/2024/equipment-categories/mounts-and-other-animals"
+      }
+    ],
+    "cost": {
+      "quantity": 30,
+      "unit": "mo"
+    },
+    "vehicle_category": "Cavalcature e altri animali",
+    "capacity": "112,5 kg"
+  },
+  {
+    "index": "chariot",
+    "name": "Biga",
+    "url": "/api/2024/equipment/chariot",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 250,
+      "unit": "mo"
+    },
+    "weight": 50,
+    "vehicle_category": "Finimenti e veicoli da tiro"
+  },
+  {
+    "index": "cart",
+    "name": "Carretto",
+    "url": "/api/2024/equipment/cart",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 15,
+      "unit": "mo"
+    },
+    "weight": 100,
+    "vehicle_category": "Finimenti e veicoli da tiro"
+  },
+  {
+    "index": "wagon",
+    "name": "Carro",
+    "url": "/api/2024/equipment/wagon",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 35,
+      "unit": "mo"
+    },
+    "weight": 200,
+    "vehicle_category": "Finimenti e veicoli da tiro"
+  },
+  {
+    "index": "carriage",
+    "name": "Carrozza",
+    "url": "/api/2024/equipment/carriage",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 100,
+      "unit": "mo"
+    },
+    "weight": 300,
+    "vehicle_category": "Finimenti e veicoli da tiro"
+  },
+  {
+    "index": "saddle-riding",
+    "name": "Sella da galoppo",
+    "url": "/api/2024/equipment/saddle-riding",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10,
+      "unit": "mo"
+    },
+    "weight": 12.5,
+    "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
+  },
+  {
+    "index": "saddle-exotic",
+    "name": "Sella esotica",
+    "url": "/api/2024/equipment/saddle-exotic",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 60,
+      "unit": "mo"
+    },
+    "weight": 20,
+    "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
+  },
+  {
+    "index": "saddle-military",
+    "name": "Sella militare",
+    "url": "/api/2024/equipment/saddle-military",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 20,
+      "unit": "mo"
+    },
+    "weight": 15,
+    "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
+  },
+  {
+    "index": "sled",
+    "name": "Slitta",
+    "url": "/api/2024/equipment/sled",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 20,
+      "unit": "mo"
+    },
+    "weight": 150,
+    "vehicle_category": "Finimenti e veicoli da tiro"
+  },
+  {
+    "index": "feed-per-day",
+    "name": "Nutrimento (al giorno)",
+    "url": "/api/2024/equipment/feed-per-day",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 5,
+      "unit": "mr"
+    },
+    "weight": 5
+  },
+  {
+    "index": "stabling-per-day",
+    "name": "Stallaggio (al giorno)",
+    "url": "/api/2024/equipment/stabling-per-day",
+    "equipment_categories": [
+      {
+        "index": "tack-and-drawn-vehicles",
+        "name": "Finimenti e veicoli da tiro",
+        "url": "/api/2024/equipment-categories/tack-and-drawn-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 5,
+      "unit": "ma"
+    }
+  },
+  {
+    "index": "rowboat",
+    "name": "Barca a remi",
+    "url": "/api/2024/equipment/rowboat",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 50,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 2.25,
+      "unit": "km/h"
+    },
+    "capacity": "Nessun carico",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 1 | 3 | 11 | 50 | — |"
+  },
+  {
+    "index": "keelboat",
+    "name": "Barcone",
+    "url": "/api/2024/equipment/keelboat",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 3000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 1.5,
+      "unit": "km/h"
+    },
+    "capacity": "1/2 tonnellata",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 1 | 6 | 15 | 100 | 10 |"
+  },
+  {
+    "index": "airship",
+    "name": "Dirigibile",
+    "url": "/api/2024/equipment/airship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 40000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 12.0,
+      "unit": "km/h"
+    },
+    "capacity": "1 tonnellata",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 10 | 20 | 13 | 300 | — |"
+  },
+  {
+    "index": "galley",
+    "name": "Galea",
+    "url": "/api/2024/equipment/galley",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 30000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 6.0,
+      "unit": "km/h"
+    },
+    "capacity": "150 tonnellate",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 80 | — | 15 | 500 | 20 |"
+  },
+  {
+    "index": "sailing-ship",
+    "name": "Nave a vela",
+    "url": "/api/2024/equipment/sailing-ship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 3.0,
+      "unit": "km/h"
+    },
+    "capacity": "100 tonnellate",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 20 | 20 | 15 | 300 | 15 |"
+  },
+  {
+    "index": "warship",
+    "name": "Nave da guerra",
+    "url": "/api/2024/equipment/warship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 25000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 3.75,
+      "unit": "km/h"
+    },
+    "capacity": "200 tonnellate",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 60 | 60 | 15 | 500 | 20 |"
+  },
+  {
+    "index": "longship",
+    "name": "Nave lunga",
+    "url": "/api/2024/equipment/longship",
+    "equipment_categories": [
+      {
+        "index": "airborne-and-waterborne-vehicles",
+        "name": "Veicoli aerei e imbarcazioni",
+        "url": "/api/2024/equipment-categories/airborne-and-waterborne-vehicles"
+      }
+    ],
+    "cost": {
+      "quantity": 10000,
+      "unit": "mo"
+    },
+    "vehicle_category": "Veicoli aerei e imbarcazioni",
+    "speed": {
+      "quantity": 4.5,
+      "unit": "km/h"
+    },
+    "capacity": "10 tonnellate",
+    "description": "| Equipaggio | Passeggeri | CA | PF | Soglia di danno |\n| --- | --- | --- | --- | --- |\n| 40 | 150 | 15 | 300 | 15 |"
+  },
+  {
+    "index": "wretched",
+    "name": "Miserabile (gratis)",
+    "url": "/api/2024/equipment/wretched",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 0,
+      "unit": "mo"
+    },
+    "description": "Il personaggio sopravvive affidandosi al caso e alla carità del prossimo. Poiché dorme fuori, spesso è esposto ai pericoli naturali."
+  },
+  {
+    "index": "squalid",
+    "name": "Squallido (1 ma al giorno)",
+    "url": "/api/2024/equipment/squalid",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 1,
+      "unit": "ma"
+    },
+    "description": "Il personaggio spende il minimo indispensabile per le sue necessità. Per questo, potrebbe cadere vittima di malattie o criminali opportunistici."
+  },
+  {
+    "index": "poor",
+    "name": "Povero (2 ma al giorno)",
+    "url": "/api/2024/equipment/poor",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 2,
+      "unit": "ma"
+    },
+    "description": "Il personaggio spende una cifra parsimoniosa per le proprie necessità."
+  },
+  {
+    "index": "modest",
+    "name": "Modesto (1 mo al giorno)",
+    "url": "/api/2024/equipment/modest",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 1,
+      "unit": "mo"
+    },
+    "description": "Il personaggio spende una quantità media di denaro per sostentarsi."
+  },
+  {
+    "index": "comfortable",
+    "name": "Agiato (2 mo al giorno)",
+    "url": "/api/2024/equipment/comfortable",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 2,
+      "unit": "mo"
+    },
+    "description": "Il personaggio spende una modesta quantità di denaro per le proprie necessità, concedendosi qualche lusso."
+  },
+  {
+    "index": "wealthy",
+    "name": "Ricco (4 mo al giorno)",
+    "url": "/api/2024/equipment/wealthy",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 4,
+      "unit": "mo"
+    },
+    "description": "Il personaggio è abituato a vivere nel lusso e potrebbe persino avere dei servitori."
+  },
+  {
+    "index": "aristocratic",
+    "name": "Aristocratico (10 mo al giorno)",
+    "url": "/api/2024/equipment/aristocratic",
+    "equipment_categories": [
+      {
+        "index": "lifestyle-expenses",
+        "name": "Spese dello stile di vita",
+        "url": "/api/2024/equipment-categories/lifestyle-expenses"
+      }
+    ],
+    "cost": {
+      "quantity": 10,
+      "unit": "mo"
+    },
+    "description": "Il personaggio vuole solo il meglio del meglio e potrebbe persino avere delle persone alle sue dipendenze che lo aiutano a condurre questo stile di vita. Questa ricchezza non passa inosservata, e altri potrebbero incitarlo a condividerla in vari modi, sia legali che non."
+  },
+  {
+    "index": "gaming-set",
+    "name": "Gioco (variabile)",
+    "url": "/api/2024/equipment/gaming-set",
+    "equipment_categories": [
+      {
+        "index": "gaming-sets",
+        "name": "Giochi",
+        "url": "/api/2024/equipment-categories/gaming-sets"
+      }
+    ],
+    "description": "Caratteristica: Saggezza\n\nPeso: —\n\nUtilizzo: capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\nVarianti: Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)"
+  },
+  {
+    "index": "musical-instrument",
+    "name": "Strumento musicale (variabile)",
+    "url": "/api/2024/equipment/musical-instrument",
+    "equipment_categories": [
+      {
+        "index": "musical-instruments",
+        "name": "Strumenti musicali",
+        "url": "/api/2024/equipment-categories/musical-instruments"
+      }
+    ],
+    "description": "Caratteristica: Carisma\n\nPeso: variabile\n\nUtilizzo: suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\nVarianti: Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)"
+  },
+  {
+    "index": "arcane-focus",
+    "name": "Focus arcano (variabile)",
+    "url": "/api/2024/equipment/arcane-focus",
+    "equipment_categories": [
+      {
+        "index": "arcane-foci",
+        "name": "Focus arcani",
+        "url": "/api/2024/equipment-categories/arcane-foci"
+      }
+    ],
+    "description": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.\n\n### Focus arcani\n\n| Focus | Peso | Costo |\n| --- | --- | --- |\n| Bacchetta | 0,5 kg | 10 mo |\n| Bastone (anche bastone ferrato) | 2 kg | 5 mo |\n| Cristallo | 0,5 kg | 10 mo |\n| Globo | 1,5 kg | 20 mo |\n| Verga | 1 kg | 10 mo |"
+  },
+  {
+    "index": "druidic-focus",
+    "name": "Focus druidico (variabile)",
+    "url": "/api/2024/equipment/druidic-focus",
+    "equipment_categories": [
+      {
+        "index": "druidic-foci",
+        "name": "Focus druidici",
+        "url": "/api/2024/equipment-categories/druidic-foci"
+      }
+    ],
+    "description": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.\n\n### Focus druidici\n\n| Focus | Peso | Costo |\n| --- | --- | --- |\n| Bacchetta in legno di tasso | 0,5 kg | 10 mo |\n| Bastone di legno (anche bastone ferrato) | 2 kg | 5 mo |\n| Rametto di vischio | — | 1 mo |"
+  },
+  {
+    "index": "holy-symbol",
+    "name": "Simbolo sacro (variabile)",
+    "url": "/api/2024/equipment/holy-symbol",
+    "equipment_categories": [
+      {
+        "index": "holy-symbols",
+        "name": "Simboli sacri",
+        "url": "/api/2024/equipment-categories/holy-symbols"
+      }
+    ],
+    "description": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n### Simboli sacri\n\n| Simbolo | Peso | Costo |\n| --- | --- | --- |\n| Amuleto (indossato o tenuto in mano) | 0,5 kg | 5 mo |\n| Emblema (portato su un tessuto o uno scudo) | — | 5 mo |\n| Reliquiario (tenuto in mano) | 1 kg | 5 mo |"
+  },
+  {
+    "index": "ammunition",
+    "name": "Munizioni (variabili)",
+    "url": "/api/2024/equipment/ammunition",
+    "equipment_categories": [
+      {
+        "index": "ammunition",
+        "name": "Munizioni",
+        "url": "/api/2024/equipment-categories/ammunition"
+      }
+    ],
+    "description": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).\n\n| Tipo | Quantità | Conservazione | Peso | Costo |\n| --- | --- | --- | --- | --- |\n| Aghi | 50 | Borsa | 0,5 kg | 1 mo |\n| Frecce | 20 | Faretra | 0,5 kg | 1 mo |\n| Proiettili, arma da fuoco | 10 | Borsa | 1 kg | 3 mo |\n| Proiettili, fionda | 20 | Borsa | 0,75 kg | 4 mr |\n| Quadrelli | 20 | Custodia | 0,75 kg | 1 mo |"
+  },
+  {
+    "index": "spell-scroll",
+    "name": "Pergamena magica (trucchetto, 30 mo; livello 1, 50 mo)",
+    "url": "/api/2024/equipment/spell-scroll",
+    "equipment_categories": [
+      {
+        "index": "adventuring-gear",
+        "name": "Equipaggiamento d'avventura",
+        "url": "/api/2024/equipment-categories/adventuring-gear"
+      }
+    ],
+    "description": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra."
   }
 ]

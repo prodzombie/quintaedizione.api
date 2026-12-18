@@ -76,4 +76,5 @@ message Option {
   catalog.v1.Reference of = 8;
   optional string string = 9;
   optional string unit = 10;
+  optional string of_kind = 11;
 }

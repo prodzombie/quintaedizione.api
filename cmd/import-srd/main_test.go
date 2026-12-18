@@ -128,6 +128,18 @@ func TestImportCanBeRerun(t *testing.T) {
 				t.Fatalf("%s barbarian name = %q, want %q", language, got, want)
 			}
 		}
+		octopus, err := db.Collection("monsters").FindOne(ctx, platformmongo.DocumentKey{
+			Edition: "5.5e", Language: "en", Slug: "octopus",
+		}).Raw()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := octopus.LookupErr("data", "from_pdf"); err == nil {
+			t.Fatal("PDF source marker leaked into the public monster data")
+		}
+		if got := octopus.Lookup("metadata", "sourceRevision").StringValue(); got != "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87" {
+			t.Fatalf("octopus source revision = %q, want the English SRD PDF digest", got)
+		}
 		for _, dataset := range []string{"5e/en", "5e/it", "5.5e/en", "5.5e/it"} {
 			edition, language, _ := strings.Cut(dataset, "/")
 			paths, err := fs.Glob(source, dataset+"/*.json")
@@ -199,6 +211,28 @@ func TestImportCanBeRerun(t *testing.T) {
 					t.Fatalf("%s changed identity or metadata on an identical rerun", filename)
 				}
 			}
+		}
+	}
+}
+
+func TestBackgroundImportRetainsEquipmentDestinations(t *testing.T) {
+	for _, test := range []struct{ url, want string }{
+		{"/api/2024/equipment-categories/holy-symbols", "equipment-categories"},
+		{"/api/2024/equipment/robe", "equipment"},
+		{"/api/2024/other/robe", ""},
+		{"", ""},
+	} {
+		item := bson.D{{Key: "option_type", Value: "counted_reference"}, {Key: "of", Value: bson.D{{Key: "url", Value: test.url}}}}
+		data := normalizeSourceData(bson.A{item}, "backgrounds").(bson.A)[0].(bson.D)
+		got := bson.M{}
+		for _, field := range data {
+			got[field.Key] = field.Value
+		}
+		if kind, _ := got["of_kind"].(string); kind != test.want || (test.want == "" && got["of_kind"] != nil) {
+			t.Errorf("%s imported as %#v", test.url, data)
+		}
+		if len(got["of"].(bson.D)) != 0 {
+			t.Errorf("URL exposed: %v", got)
 		}
 	}
 }

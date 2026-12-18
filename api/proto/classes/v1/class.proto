@@ -74,6 +74,16 @@ message ClassEvent {
   Grants grants = 4;
   repeated EventChoice choices = 5;
   Eligibility eligibility = 6;
+  optional int32 proficiency_bonus = 7;
+  LevelSpellcasting spellcasting = 8;
+}
+
+message LevelSpellcasting {
+  optional int32 cantrips_known = 1;
+  optional int32 spells_known = 2;
+  optional int32 prepared_spells = 3;
+  // Counts in ascending order, starting at spell level 1. Includes zeroes.
+  repeated int32 slots = 4;
 }
 
 message Grants {

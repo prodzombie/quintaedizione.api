@@ -1586,6 +1586,20 @@ components:
           type: array
           items: {$ref: "#/components/schemas/ClassEventChoice"}
         eligibility: {$ref: "#/components/schemas/ClassEventEligibility"}
+        proficiency_bonus: {type: integer, minimum: 1}
+        spellcasting: {$ref: "#/components/schemas/LevelSpellcasting"}
+    LevelSpellcasting:
+      type: object
+      required: [slots]
+      properties:
+        cantrips_known: {type: integer, minimum: 0}
+        spells_known: {type: integer, minimum: 0}
+        prepared_spells: {type: integer, minimum: 0}
+        slots:
+          type: array
+          description: Counts in ascending order, starting at spell level 1. Includes zeroes.
+          items: {type: integer, minimum: 0}
+          maxItems: 9
     ClassEventGrants:
       type: object
       required: [saving_throws, proficiencies, skill_proficiencies, equipment, feature_ids]

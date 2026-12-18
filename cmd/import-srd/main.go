@@ -34,6 +34,20 @@ type sourceDataset struct {
 	revision string
 }
 
+// Upstream and PDF-derived entries can coexist in one English collection.
+// Italian collections already use their edition's PDF hash throughout.
+func (d sourceDataset) recordRevision(fromPDF bool) string {
+	if d.language == "en" && fromPDF {
+		switch d.edition {
+		case "5e":
+			return "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0"
+		case "5.5e":
+			return "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
+		}
+	}
+	return d.revision
+}
+
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -97,7 +111,8 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	seen := make(map[string]bool, len(records))
 	for _, record := range records {
 		var identity struct {
-			Slug string `json:"index"`
+			Slug    string `json:"index"`
+			FromPDF bool   `json:"from_pdf"`
 		}
 		if err := json.Unmarshal(record, &identity); err != nil {
 			return err
@@ -151,16 +166,17 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 				}
 			}
 		}
-		dataLiteral := bson.M{"$literal": normalizeSourceData(data)}
+		revision := dataset.recordRevision(identity.FromPDF)
+		dataLiteral := bson.M{"$literal": normalizeSourceData(data, collection.Name())}
 		unchanged := bson.M{"$and": bson.A{
 			bson.M{"$eq": bson.A{"$data", dataLiteral}},
-			bson.M{"$eq": bson.A{"$metadata.sourceRevision", dataset.revision}},
+			bson.M{"$eq": bson.A{"$metadata.sourceRevision", revision}},
 		}}
 		update := mongo.Pipeline{bson.D{{Key: "$set", Value: bson.M{
 			"_id":  bson.M{"$ifNull": bson.A{"$_id", id.String()}},
 			"data": dataLiteral,
 			"metadata": bson.M{
-				"sourceRevision": dataset.revision,
+				"sourceRevision": revision,
 				"createdAt":      bson.M{"$ifNull": bson.A{"$metadata.createdAt", "$$NOW"}},
 				"updatedAt":      bson.M{"$cond": bson.A{unchanged, "$metadata.updatedAt", "$$NOW"}},
 			},
@@ -180,22 +196,35 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	return err
 }
 
-func normalizeSourceData(value any) any {
+func normalizeSourceData(value any, collection string) any {
 	switch value := value.(type) {
 	case bson.D:
 		value = slices.DeleteFunc(value, func(field bson.E) bool {
-			return field.Key == "url" || field.Key == "class_levels"
+			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"
 		})
 		for i := range value {
 			if value[i].Key == "index" {
 				value[i].Key = "slug"
 			}
-			value[i].Value = normalizeSourceData(value[i].Value)
+			if collection == "backgrounds" && value[i].Key == "of" {
+				// The collection in the source URL distinguishes an equipment
+				// choice from a category. The URL itself stays out of the import.
+				ref, _ := value[i].Value.(bson.D)
+				for _, field := range ref {
+					if field.Key == "url" {
+						source, _ := field.Value.(string)
+						if kind := path.Base(path.Dir(source)); kind == "equipment" || kind == "equipment-categories" {
+							value = append(value, bson.E{Key: "of_kind", Value: kind})
+						}
+					}
+				}
+			}
+			value[i].Value = normalizeSourceData(value[i].Value, collection)
 		}
 		return value
 	case bson.A:
 		for i := range value {
-			value[i] = normalizeSourceData(value[i])
+			value[i] = normalizeSourceData(value[i], collection)
 		}
 		return value
 	default:
