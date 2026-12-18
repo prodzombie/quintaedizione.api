@@ -41,6 +41,18 @@ Search builds an immutable in-memory projection the first time each language is
 queried. Restart the API after importing catalog changes so the search
 projection is rebuilt; a running process does not watch importer updates.
 
+### Docker Hub releases
+
+Set the repository Actions secrets `DOCKER_USERNAME` and `DOCKER_PASSWORD`
+using a Docker Hub account and a token with write access to `quintaedizione-api`.
+After tests pass, pushes to `main` publish `<username>/quintaedizione-api:<commit SHA>`.
+Pull requests build and test the same image locally on the runner.
+
+The default command runs the API. Override it with `./import-srd` to populate
+both editions in the same database using `MONGODB_URI` and `MONGODB_DATABASE`.
+To verify a release locally, run `sh scripts/test-image-import.sh <image>`.
+This imports twice into a temporary MongoDB container.
+
 ### Make commands
 
 | Command | Description |
