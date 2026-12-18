@@ -48,6 +48,12 @@ usage rules from pp. 94–99 (English) and 106–112 (Italian).
 
 The 2024 octopus stat block is from pp. 357–358 (English) and 397 (Italian).
 
+The 2014 magic item entries include the magic shield and two stat blocks
+from the Deck of Many Things and Figurine of Wondrous Power (English pp. 218,
+222 and 242, Italian pp. 270, 277 and 282). They remain with magic items
+because the summoned creatures have no fixed challenge rating and the
+avatar’s hit points depend on its summoner.
+
 ## Italian SRD data
 
 The files in `5.5e/it/` adapt the [Italian SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf) to the English JSON structure and identifiers.

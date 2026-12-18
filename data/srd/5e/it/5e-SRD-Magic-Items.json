@@ -8550,5 +8550,73 @@
       "Distruggere una sfera. Una sfera della stirpe dei draghi sembra fragile ma è resistente alla maggior parte dei danni, inclusi gli attacchi e i soffi dei draghi. Tuttavia, l’incantesimo disintegrazione o un colpo inflitto con un’arma magica +3 è sufficiente a distruggerla."
     ],
     "url": "/api/2014/magic-items/orb-of-dragonkind"
+  },
+  {
+    "index": "avatar-of-death",
+    "name": "Avatar della morte",
+    "url": "/api/2014/magic-items/avatar-of-death",
+    "equipment_category": {
+      "index": "wondrous-items",
+      "name": "Oggetti meravigliosi",
+      "url": "/api/2014/equipment-categories/wondrous-items"
+    },
+    "variant": false,
+    "variants": [],
+    "desc": [
+      "*Non morto Medio, neutrale malvagio* — Mazzo delle meraviglie",
+      "**Classe Armatura** 20",
+      "**Punti Ferita** metà dei punti ferita massimi del suo evocatore",
+      "**Velocità** 18 m, volare 18 m (fluttuare)",
+      "| FOR | DES | COS | INT | SAG | CAR |\n| --- | --- | --- | --- | --- | --- |\n| 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) | 16 (+3) |",
+      "**Immunità ai Danni** necrotici, veleno",
+      "**Immunità alle Condizioni** affascinato, avvelenato, paralizzato, pietrificato, privo di sensi, spaventato",
+      "**Sensi** Percezione passiva 13, scurovisione 18 m, vista pura 18 m",
+      "**Linguaggi** tutti i linguaggi conosciuti dal suo evocatore",
+      "**Sfida** — (0 PE)",
+      "**Immunità allo scacciare.** L'avatar è immune agli effetti che scacciano i non morti.",
+      "**Movimento incorporeo.** L'avatar può muoversi attraverso altre creature e oggetti come se fossero terreno difficile. Subisce 5 (1d10) danni da forza se termina il proprio turno all'interno di un oggetto.",
+      "### Azioni",
+      "**Falce del Mietitore.** L'avatar sferra un fendente con la falce spettrale attraverso una creatura situata entro 1,5 metri da esso, infliggendo 7 (1d8+3) danni taglienti più 4 (1d8) danni necrotici."
+    ]
+  },
+  {
+    "index": "giant-fly",
+    "name": "Mosca gigante",
+    "url": "/api/2014/magic-items/giant-fly",
+    "equipment_category": {
+      "index": "wondrous-items",
+      "name": "Oggetti meravigliosi",
+      "url": "/api/2014/equipment-categories/wondrous-items"
+    },
+    "variant": false,
+    "variants": [],
+    "desc": [
+      "*Bestia Grande, senza allineamento* — Statuina del potere meraviglioso della mosca d'ebano",
+      "**Classe Armatura** 11",
+      "**Punti Ferita** 19 (3d10 + 3)",
+      "**Velocità** 9 m, volare 18 m",
+      "| FOR | DES | COS | INT | SAG | CAR |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 13 (+1) | 13 (+1) | 2 (−4) | 10 (+0) | 3 (−4) |",
+      "**Sensi** Percezione passiva 10, scurovisione 18 m",
+      "**Linguaggi** —"
+    ]
+  },
+  {
+    "index": "shield",
+    "name": "Scudo +1, +2 o +3",
+    "url": "/api/2014/magic-items/shield",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Armature",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "variant": false,
+    "variants": [],
+    "rarity": {
+      "name": "Variabile"
+    },
+    "desc": [
+      "Armatura (scudo), non comune (+1), rara (+2) o molto rara (+3)",
+      "Mentre il personaggio impugna questo scudo, ottiene un bonus alla CA determinato dalla rarità dello scudo. Questo bonus è cumulativo al normale bonus alla CA dello scudo."
+    ]
   }
 ]

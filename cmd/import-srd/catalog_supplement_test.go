@@ -213,3 +213,15 @@ func TestOctopus(t *testing.T) {
 		}
 	}
 }
+
+func Test2014MagicItemSupplements(t *testing.T) {
+	for lang, hp := range map[string]string{"it": "metà dei punti ferita massimi", "en": "half the hit point maximum"} {
+		items := catalogItems(t, "5e", lang, "Magic-Items")
+		for id, phrase := range map[string]string{"shield": "+3", "avatar-of-death": hp, "giant-fly": "19 (3d10 + 3)"} {
+			body, _ := json.Marshal(items[id]["desc"])
+			if !strings.Contains(string(body), phrase) || items[id]["equipment_category"] == nil {
+				t.Errorf("missing %s/%s details", lang, id)
+			}
+		}
+	}
+}
