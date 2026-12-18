@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -222,6 +223,25 @@ func Test2014MagicItemSupplements(t *testing.T) {
 			if !strings.Contains(string(body), phrase) || items[id]["equipment_category"] == nil {
 				t.Errorf("missing %s/%s details", lang, id)
 			}
+		}
+	}
+}
+
+func TestRuleCrossReferences(t *testing.T) {
+	link := regexp.MustCompile(`\]\(/api/2024/(rules|conditions)/([a-z0-9-]+)\)`)
+	for _, lang := range []string{"it", "en"} {
+		rules := catalogRules(t, "5.5e", lang)
+		conditions := catalogItems(t, "5.5e", lang, "Conditions")
+		for _, rule := range rules {
+			for _, m := range link.FindAllStringSubmatch(rule.Desc, -1) {
+				if m[1] == "rules" && (rules[m[2]].Name == "" || rule.Index == m[2]) || m[1] == "conditions" && conditions[m[2]] == nil {
+					t.Errorf("broken cross-reference in %s/%s to %s", lang, rule.Index, m[2])
+				}
+			}
+		}
+		if !strings.Contains(rules["glossary-concentration"].Desc, "(/api/2024/conditions/incapacitated)") ||
+			!strings.Contains(rules["glossary-ability-check"].Desc, "(/api/2024/rules/d20-tests)") {
+			t.Errorf("%s glossary is missing references to conditions or chapters", lang)
 		}
 	}
 }

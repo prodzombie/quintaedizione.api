@@ -29,6 +29,10 @@ lists and tables have been converted to Markdown. On English records,
 `from_pdf: true` tells the importer to store the SHA-256 of the corresponding
 English PDF as the source revision. The marker stays out of the public record.
 
+Named references between rules and conditions use Markdown with the target
+record’s source URL. Consumers can resolve those local identifiers without
+matching a translated name.
+
 The 23 chapters on playing the game, character creation and the gameplay
 toolbox come from the same PDFs (English pp. 5–27 and 192–203, Italian
 pp. 5–31 and 220–231). Each chapter keeps its own tables, including the
