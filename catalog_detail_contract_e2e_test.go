@@ -75,7 +75,7 @@ func TestImportedDetailContracts(t *testing.T) {
 				t.Run(edition+"/"+lang+"/"+resource, func(t *testing.T) {
 					path := filepath.Join("data", "srd", edition, lang, "5e-SRD-"+resource+".json")
 					data, err := os.ReadFile(path)
-					if os.IsNotExist(err) && ((edition == "5e" && (resource == "Species" || resource == "Poisons")) || (edition == "5.5e" && (resource == "Rules" || resource == "Races"))) {
+					if os.IsNotExist(err) && ((edition == "5e" && (resource == "Species" || resource == "Poisons")) || (edition == "5.5e" && resource == "Races")) {
 						return
 					}
 					if err != nil {

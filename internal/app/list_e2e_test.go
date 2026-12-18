@@ -125,7 +125,7 @@ func TestCatalogListReadsItsOwnCollection(t *testing.T) {
 			t.Run(edition+"/"+resource, func(t *testing.T) {
 				path := "/v1/" + resource
 				if edition == "5e" && (resource == "poisons" || resource == "species") ||
-					edition == "5.5e" && (resource == "races" || resource == "rules") {
+					edition == "5.5e" && resource == "races" {
 					checkList(t, router, path, 200, `{"items":[]}`)
 					return
 				}
@@ -169,9 +169,9 @@ func TestCatalogCursorContinuesAcrossTiedNames(t *testing.T) {
 func TestCatalogListsUseRequestedLanguage(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		db, router := listApp(t, edition)
-		resources := []string{"ability-scores", "alignments", "backgrounds", "classes", "conditions", "damage-types", "equipment", "feats", "languages", "magic-items", "monsters", "proficiencies", "skills", "spells"}
+		resources := []string{"ability-scores", "alignments", "backgrounds", "classes", "conditions", "damage-types", "equipment", "feats", "languages", "magic-items", "monsters", "proficiencies", "rules", "skills", "spells"}
 		if edition == "5e" {
-			resources = append(resources, "races", "rules")
+			resources = append(resources, "races")
 		} else {
 			resources = append(resources, "species", "poisons")
 		}

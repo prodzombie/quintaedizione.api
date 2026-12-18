@@ -1,0 +1,65 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"strings"
+	"testing"
+)
+
+type catalogEntry struct {
+	Index string
+	Name  string
+	Desc  string
+}
+
+func catalogRules(t *testing.T, edition, language string) map[string]catalogEntry {
+	t.Helper()
+	raw, err := os.ReadFile("../../data/srd/" + edition + "/" + language + "/5e-SRD-Rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var entries []catalogEntry
+	if err := json.Unmarshal(raw, &entries); err != nil {
+		t.Fatal(err)
+	}
+	result := make(map[string]catalogEntry)
+	for _, entry := range entries {
+		if entry.Index == "" || result[entry.Index].Name != "" || entry.Name == "" {
+			t.Fatalf("invalid or duplicate rule %q", entry.Index)
+		}
+		result[entry.Index] = entry
+	}
+	return result
+}
+
+func TestRulesGlossary(t *testing.T) {
+	it, en := catalogRules(t, "5.5e", "it"), catalogRules(t, "5.5e", "en")
+	for _, entries := range []map[string]catalogEntry{it, en} {
+		count := 0
+		for id, entry := range entries {
+			if !strings.HasPrefix(id, "glossary-") {
+				continue
+			}
+			count++
+			if strings.TrimSpace(entry.Desc) == "" || it[id].Name == "" || en[id].Name == "" {
+				t.Errorf("missing definition or translation for %s", id)
+			}
+			if strings.Contains(entry.Desc, "System Reference Document") || strings.Contains(entry.Desc, "\u00ad") {
+				t.Errorf("PDF artifacts in %s", id)
+			}
+		}
+		if count != 139 {
+			t.Errorf("found %d glossary terms, want 139 in addition to the 15 conditions", count)
+		}
+	}
+	for id, names := range map[string][2]string{
+		"glossary-concentration":       {"Concentrazione", "Concentration"},
+		"glossary-opportunity-attacks": {"Attacchi di opportunità", "Opportunity Attacks"},
+		"glossary-cover":               {"Copertura", "Cover"},
+	} {
+		if it[id].Name != names[0] || en[id].Name != names[1] {
+			t.Errorf("incorrect pair %s = %s / %s", id, it[id].Name, en[id].Name)
+		}
+	}
+}

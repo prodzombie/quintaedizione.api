@@ -1,6 +1,6 @@
 # SRD data
 
-The English JSON files are copied verbatim from [5e-bits/5e-srd-api at revision
+The English JSON files are based on [5e-bits/5e-srd-api at revision
 `75565106d205109da2e37d3a173f27946b15e75f`](https://github.com/5e-bits/5e-srd-api/tree/75565106d205109da2e37d3a173f27946b15e75f/packages/5e-database).
 
 | Local directory | Upstream directory |
@@ -19,6 +19,13 @@ the [System Reference Document 5.2.1
 The SRDs are licensed under the [Creative Commons Attribution 4.0
 International License](https://creativecommons.org/licenses/by/4.0/legalcode).
 The upstream project converted and organized the source material as JSON.
+
+The 2024 rules glossary supplements the upstream data. Its English and Italian
+definitions are adapted from the [English SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf)
+(pp. 176–191) and the Italian edition (pp. 202–219). The two languages share
+identifiers. The 15 conditions keep their existing records in `conditions`.
+The other 139 definitions use the `glossary-` prefix under `rules`. Headings,
+lists and tables have been converted to Markdown.
 
 ## Italian SRD data
 
