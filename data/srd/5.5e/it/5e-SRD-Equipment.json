@@ -8258,5 +8258,96 @@
       "unit": "mo"
     },
     "description": "Il personaggio vuole solo il meglio del meglio e potrebbe persino avere delle persone alle sue dipendenze che lo aiutano a condurre questo stile di vita. Questa ricchezza non passa inosservata, e altri potrebbero incitarlo a condividerla in vari modi, sia legali che non."
+  },
+  {
+    "index": "gaming-set",
+    "name": "Gioco (variabile)",
+    "url": "/api/2024/equipment/gaming-set",
+    "equipment_categories": [
+      {
+        "index": "gaming-sets",
+        "name": "Giochi",
+        "url": "/api/2024/equipment-categories/gaming-sets"
+      }
+    ],
+    "description": "Caratteristica: Saggezza\n\nPeso: —\n\nUtilizzo: capire se qualcuno sta barando (CD 10) o vincere una partita (CD 20)\n\nVarianti: Dadi (1 ma), scacchi dei draghi (1 mo), carte da gioco (5 ma), Tre draghi al buio (1 mo)"
+  },
+  {
+    "index": "musical-instrument",
+    "name": "Strumento musicale (variabile)",
+    "url": "/api/2024/equipment/musical-instrument",
+    "equipment_categories": [
+      {
+        "index": "musical-instruments",
+        "name": "Strumenti musicali",
+        "url": "/api/2024/equipment-categories/musical-instruments"
+      }
+    ],
+    "description": "Caratteristica: Carisma\n\nPeso: variabile\n\nUtilizzo: suonare una canzone conosciuta (CD 10) o improvvisarne una (CD 15)\n\nVarianti: Cornamusa (30 mo, 3 kg), tamburo (6 mo, 1,5 kg), dulcimer (25 mo, 5 kg), flauto (2 mo, 0,5 kg), corno (3 mo, 1 kg), liuto (35 mo, 1 kg), lira (30 mo, 1 kg), flauto di pan (12 mo, 1 kg), ciaramella (2 mo, 0,5 kg), viola (30 mo, 0,5 kg)"
+  },
+  {
+    "index": "arcane-focus",
+    "name": "Focus arcano (variabile)",
+    "url": "/api/2024/equipment/arcane-focus",
+    "equipment_categories": [
+      {
+        "index": "arcane-foci",
+        "name": "Focus arcani",
+        "url": "/api/2024/equipment-categories/arcane-foci"
+      }
+    ],
+    "description": "Un focus arcano assume una delle forme elencate nella tabella Focus arcani, ed è adornato con gioielli o intagliato affinché possa incanalare l'energia arcana. Un mago, uno stregone o un warlock può usare questo oggetto come focus da incantatore.\n\n### Focus arcani\n\n| Focus | Peso | Costo |\n| --- | --- | --- |\n| Bacchetta | 0,5 kg | 10 mo |\n| Bastone (anche bastone ferrato) | 2 kg | 5 mo |\n| Cristallo | 0,5 kg | 10 mo |\n| Globo | 1,5 kg | 20 mo |\n| Verga | 1 kg | 10 mo |"
+  },
+  {
+    "index": "druidic-focus",
+    "name": "Focus druidico (variabile)",
+    "url": "/api/2024/equipment/druidic-focus",
+    "equipment_categories": [
+      {
+        "index": "druidic-foci",
+        "name": "Focus druidici",
+        "url": "/api/2024/equipment-categories/druidic-foci"
+      }
+    ],
+    "description": "Un focus druidico assume una delle forme indicate nella tabella Focus druidici ed è intagliato, legato con del nastro o dipinto per incanalare la magia primordiale. Un oggetto del genere è utilizzabile come focus da incantatore da un druido o un ranger.\n\n### Focus druidici\n\n| Focus | Peso | Costo |\n| --- | --- | --- |\n| Bacchetta in legno di tasso | 0,5 kg | 10 mo |\n| Bastone di legno (anche bastone ferrato) | 2 kg | 5 mo |\n| Rametto di vischio | — | 1 mo |"
+  },
+  {
+    "index": "holy-symbol",
+    "name": "Simbolo sacro (variabile)",
+    "url": "/api/2024/equipment/holy-symbol",
+    "equipment_categories": [
+      {
+        "index": "holy-symbols",
+        "name": "Simboli sacri",
+        "url": "/api/2024/equipment-categories/holy-symbols"
+      }
+    ],
+    "description": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.\n\n### Simboli sacri\n\n| Simbolo | Peso | Costo |\n| --- | --- | --- |\n| Amuleto (indossato o tenuto in mano) | 0,5 kg | 5 mo |\n| Emblema (portato su un tessuto o uno scudo) | — | 5 mo |\n| Reliquiario (tenuto in mano) | 1 kg | 5 mo |"
+  },
+  {
+    "index": "ammunition",
+    "name": "Munizioni (variabili)",
+    "url": "/api/2024/equipment/ammunition",
+    "equipment_categories": [
+      {
+        "index": "ammunition",
+        "name": "Munizioni",
+        "url": "/api/2024/equipment-categories/ammunition"
+      }
+    ],
+    "description": "Se un'arma possiede la proprietà munizioni, richiederà l'uso di munizioni. La tipologia è specificata nella descrizione dell'arma. La tabella Munizioni elenca i diversi tipi di munizioni e la quantità ottenuta con ogni acquisto, oltre all'oggetto utilizzato per conservarle (da acquistare separatamente).\n\n| Tipo | Quantità | Conservazione | Peso | Costo |\n| --- | --- | --- | --- | --- |\n| Aghi | 50 | Borsa | 0,5 kg | 1 mo |\n| Frecce | 20 | Faretra | 0,5 kg | 1 mo |\n| Proiettili, arma da fuoco | 10 | Borsa | 1 kg | 3 mo |\n| Proiettili, fionda | 20 | Borsa | 0,75 kg | 4 mr |\n| Quadrelli | 20 | Custodia | 0,75 kg | 1 mo |"
+  },
+  {
+    "index": "spell-scroll",
+    "name": "Pergamena magica (trucchetto, 30 mo; livello 1, 50 mo)",
+    "url": "/api/2024/equipment/spell-scroll",
+    "equipment_categories": [
+      {
+        "index": "adventuring-gear",
+        "name": "Equipaggiamento d'avventura",
+        "url": "/api/2024/equipment-categories/adventuring-gear"
+      }
+    ],
+    "description": "Una pergamena magica (trucchetto) o una pergamena magica (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali.\n\nSe l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra."
   }
 ]

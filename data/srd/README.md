@@ -43,6 +43,8 @@ The 2024 equipment records for mounts, transport, tack, and daily living
 expenses follow the equipment tables and lifestyle descriptions on pp. 100–101
 of the English SRD and pp. 113–115 of the Italian SRD. Prices, carrying
 capacities, weights and speeds use the units of the corresponding edition.
+The seven equipment overviews with multiple variants include prices and
+usage rules from pp. 94–99 (English) and 106–112 (Italian).
 
 ## Italian SRD data
 

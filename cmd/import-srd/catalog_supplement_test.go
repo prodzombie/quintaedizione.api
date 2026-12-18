@@ -187,3 +187,18 @@ func TestMountsVehiclesAndExpenses(t *testing.T) {
 		}
 	}
 }
+
+func TestVariableEquipment(t *testing.T) {
+	for _, lang := range []string{"it", "en"} {
+		equipment := catalogItems(t, "5.5e", lang, "Equipment")
+		for _, id := range strings.Fields("gaming-set musical-instrument arcane-focus druidic-focus holy-symbol ammunition spell-scroll") {
+			desc, _ := equipment[id]["description"].(string)
+			if desc == "" || strings.Contains(desc, "\u00ad") || len(desc) > 1100 {
+				t.Errorf("missing or malformed %s/%s description", lang, id)
+			}
+		}
+		if text, _ := equipment["ammunition"]["description"].(string); strings.Count(text, "\n|") != 7 {
+			t.Errorf("%s ammunition must include the five price rows", lang)
+		}
+	}
+}
