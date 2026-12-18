@@ -67,3 +67,58 @@ Quest'opera include materiale tratto dal System Reference Document 5.2.1 ("SRD 5
 The files in `5e/it/` adapt the [Italian SRD 5.1](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_IT.pdf) to the 2014 English JSON structure and identifiers.
 
 Questo lavoro include materiale del System Reference Document 5.1 (“SRD 5.1”) di Wizards of the Coast LLC disponibile al sito https://dnd.wizards.com/it/resources/systems-reference-document. L’SRD 5.1 è concesso in licenza sotto l’Attribuzione 4.0 Internazionale di Creative Commons disponibile al sito https://creativecommons.org/licenses/by/4.0/legalcode.it.
+
+## Checking a PDF addition
+
+The JSON files in this directory are the input to `cmd/import-srd`. To
+check a term, start with the two PDFs above and compare their SHA-256
+digests with the revisions in
+`cmd/import-srd/main.go`. Use the printed page ranges above. For example, the
+Italian entry *Concentrazione* appears on PDF page 206.
+
+The initial extraction used PyMuPDF 1.26.5. This example reproduces the
+heading inventory for the Italian 2024 glossary from a local PDF.
+
+```python
+import fitz
+
+headings = []
+with fitz.open("IT_SRD_CC_v5.2.1.pdf") as document:
+    for number in range(202, 220):
+        page = document[number - 1]
+        flags = fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES
+        for block in page.get_text("dict", flags=flags)["blocks"]:
+            for line in block.get("lines", []):
+                for span in line["spans"]:
+                    text = span["text"].strip()
+                    if text and span["bbox"][1] < 743 and round(span["size"], 1) == 12:
+                        headings.append((number, text))
+
+assert (206, "Concentrazione") in headings
+assert len(headings) == 154
+assert sum(" [condizione]" in text for _, text in headings) == 15
+```
+
+The page coordinates and font sizes are specific to this edition. The full
+conversion included editorial work. Keep the text spans between headings
+in reading order, remove footers, reconnect split words and reconstruct
+table columns using the horizontal positions. Review line breaks, units,
+prices, dice and repeated table headers against the source. Align entries by
+meaning across languages, since the alphabetical order changes.
+
+For example, both `5.5e/{it,en}/5e-SRD-Rules.json` files use the index
+`glossary-concentration`. Each record contains its localized `name`, Markdown
+`desc` and source `url`. Include `from_pdf: true` on an English supplement.
+An existing condition keeps its own index and collection. In MongoDB the
+importer uses the tuple of edition, language and slug within the collection
+for an upsert. The PDF digest goes in `metadata.sourceRevision`. To inspect
+what gets served, import into a development database, restart both editions
+and check their localized search documents and details.
+
+Run from the API repository root with a container runtime available.
+
+```sh
+go test ./cmd/import-srd ./internal/monsters
+go test -tags e2e -p 1 -timeout 15m -count=1 \
+  -run '^Test(ImportedDetailContracts|ImportedSearchDocumentsMatchCatalogAcrossEditionsAndLanguages|ImportedClassLevelOneGrants)$' .
+```
