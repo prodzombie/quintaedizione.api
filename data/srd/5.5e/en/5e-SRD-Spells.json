@@ -545,8 +545,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "Creature of the chosen kind comes within 120 feet of target"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "ends",
+				"trigger": "Charmed creature damaged by target, or affected creature ends its turn more than 120 feet from target"
+			}
+		],
 		"description": "As you cast the spell, choose whether it creates antipathy or sympathy, and target one creature or object that is Huge or smaller. Then specify a kind of creature, such as red dragons, goblins, or vampires. A creature of the chosen kind makes a Wisdom saving throw when it comes within 120 feet of the target. Your choice of antipathy or sympathy determines what happens to a creature when it fails that save: Antipathy. The creature has the Frightened condition. The Frightened creature must use its movement on its turns to get as far away as possible from the target, moving by the safest route. Sympathy. The creature has the Charmed condition. The Charmed creature must use its movement on its turns to get as close as possible to the target, moving by the safest route. If the creature is within 5 feet of the target, the creature can't willingly move away. If the target damages the Charmed creature, that creature can make a Wisdom saving throw to end the effect, as described below.\n  Ending the Effect. If the Frightened or Charmed creature ends its turn more than 120 feet away from the target, the creature makes a Wisdom saving throw. On a successful save, the creature is no longer affected by the target. A creature that successfully saves against this effect is immune to it for 1 minute, after which it can be affected again."
 	},
 	{
@@ -584,6 +596,26 @@
 		"url": "/api/2024/spells/arcane-hand",
 		"name": "Arcane Hand",
 		"level": 5,
+		"dc": {
+			"dc_type": {
+				"index": "str",
+				"name": "STR",
+				"url": "/api/2024/ability-scores/str"
+			},
+			"dc_success": "none",
+			"trigger": "Forceful Hand (Huge or smaller creature within 5 feet)"
+		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "none",
+				"trigger": "Grasping Hand (Huge or smaller creature within 5 feet)"
+			}
+		],
 		"school": {
 			"index": "evocation",
 			"name": "Evocation",
@@ -1159,8 +1191,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "When touched by the caster"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "Dodge curse: start of each turn in combat"
+			}
+		],
 		"description": "You touch a creature, which must succeed on a Wisdom saving throw or become cursed for the duration. Until the curse ends, the target suffers one of the following effects of your choice: • Choose one ability. The target has Disadvantage on ability checks and saving throws made with that ability. • The target has Disadvantage on attack rolls against you. • In combat, the target must succeed on a Wisdom saving throw at the start of each of its turns or be forced to take the Dodge action on that turn. • If you deal damage to the target with an attack roll or a spell, the target takes an extra 1d8 Necrotic damage.",
 		"higher_level": "If you cast this spell using a level 4 spell slot, you can maintain Concentration on it for up to 10 minutes. If you use a level 5+ spell slot, the spell doesn't require Concentration, and the duration becomes 8 hours (level 5-6 slot) or 24 hours (level 7-8 slot). If you use a level 9 spell slot, the spell lasts until dispelled."
 	},
@@ -2857,8 +2901,29 @@
 				"name": "CON",
 				"url": "/api/2024/ability-scores/con"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "When touched by the caster"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "other",
+				"trigger": "End of each turn until three successes or failures"
+			},
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "other",
+				"trigger": "When receiving an effect that would end poison"
+			}
+		],
 		"description": "Your touch inflicts a magical contagion. The target must succeed on a Constitution saving throw or take 11d8 Necrotic damage and have the Poisoned condition. Also, choose one ability when you cast the spell. While Poisoned, the target has Disadvantage on saving throws made with the chosen ability.\n  The target must repeat the saving throw at the end of each of its turns until it gets three successes or failures. If the target succeeds on three of these saves, the spell ends on the target. If the target fails three of the saves, the spell lasts for 7 days on it.\n  Whenever the Poisoned target receives an effect that would end the Poisoned condition, the target must succeed on a Constitution saving throw, or the Poisoned condition doesn't end on it."
 	},
 	{
@@ -3539,8 +3604,20 @@
 				"name": "DEX",
 				"url": "/api/2024/ability-scores/dex"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "In the explosion when the spell ends"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "other",
+				"trigger": "Touching the bead before it explodes"
+			}
+		],
 		"area_of_effect": {
 			"type": "sphere",
 			"size": 20
@@ -4575,8 +4652,29 @@
 				"name": "DEX",
 				"url": "/api/2024/ability-scores/dex"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "On casting and at the end of each caster turn while on the ground"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "none",
+				"trigger": "When a fissure opens underneath"
+			},
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "half",
+				"trigger": "Within half the height of a collapsing structure"
+			}
+		],
 		"area_of_effect": {
 			"type": "sphere",
 			"size": 100
@@ -5905,8 +6003,20 @@
 				"name": "CON",
 				"url": "/api/2024/ability-scores/con"
 			},
-			"dc_success": "other"
+			"dc_success": "other",
+			"trigger": "When targeted by the spell"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "other",
+				"trigger": "End of each turn while restrained"
+			}
+		],
 		"description": "You attempt to turn one creature that you can see within range into stone. The target makes a Constitution saving throw. On a failed save, it has the Restrained condition for the duration. On a successful save, its Speed is 0 until the start of your next turn. Constructs automatically succeed on the save.\n  A Restrained target makes another Constitution saving throw at the end of each of its turns. If it successfully saves against this spell three times, the spell ends. If it fails its saves three times, it is turned to stone and has the Petrified condition for the duration. The successes and failures needn't be consecutive; keep track of both until the target collects three of a kind.\n  If you maintain your Concentration on this spell for the entire possible duration, the target is Petrified until the condition is ended by Greater Restoration or similar magic."
 	},
 	{
@@ -8260,8 +8370,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "other"
+			"dc_success": "other",
+			"trigger": "When targeted by the spell"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "ends",
+				"trigger": "Action to regain control while charmed"
+			}
+		],
 		"description": "One creature that you can see within range must make a Wisdom saving throw. On a successful save, the target dances comically until the end of its next turn, during which it must spend all its movement to dance in place.\n  On a failed save, the target has the Charmed condition for the duration. While Charmed, the target dances comically, must use all its movement to dance in place, and has Disadvantage on Dexterity saving throws and attack rolls, and other creatures have Advantage on attack rolls against it. On each of its turns, the target can take an action to collect itself and repeat the save, ending the spell on itself on a success."
 	},
 	{
@@ -8998,8 +9120,20 @@
 				"name": "CHA",
 				"url": "/api/2024/ability-scores/cha"
 			},
-			"dc_success": "other"
+			"dc_success": "other",
+			"trigger": "Targeted by an attempt at possession"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "cha",
+					"name": "CHA",
+					"url": "/api/2024/ability-scores/cha"
+				},
+				"dc_success": "other",
+				"trigger": "Caster’s save when the possessed body dies"
+			}
+		],
 		"description": "Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's Material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or take Reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a Humanoid's body.\n  You can attempt to possess any Humanoid within 100 feet of you that you can see (creatures warded by a Protection from Evil and Good or Magic Circle spell can't be possessed). The target makes a Charisma saving throw. On a failed save, your soul enters the target's body, and the target's soul becomes trapped in the container. On a successful save, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.\n  Once you possess a creature's body, you control it. Your Hit Points, Hit Point Dice, Strength, Dexterity, Constitution, Speed, and senses are replaced by the creature's. You otherwise keep your game statistics.\n  Meanwhile, the possessed creature's soul can perceive from the container using its own senses, but it can't move and it is Incapacitated.\n  While possessing a body, you can take a Magic action to return from the host body to the container if it is within 100 feet of you, returning the host creature's soul to its body. If the host body dies while you're in it, the creature dies, and you make a Charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 100 feet of you. Otherwise, you die.\n  If the container is destroyed or the spell ends, your soul returns to your body. If your body is more than 100 feet away from you or if your body is dead, you die. If another creature's soul is in the container when it is destroyed, the creature's soul returns to its body if the body is alive and within 100 feet. Otherwise, that creature dies. When the spell ends, the container is destroyed."
 	},
 	{
@@ -10249,8 +10383,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "When targeted by the illusion"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "ends",
+				"trigger": "End of each turn while affected"
+			}
+		],
 		"description": "You tap into the nightmares of a creature you can see within range and create an illusion of its deepest fears, visible only to that creature. The target makes a Wisdom saving throw. On a failed save, the target takes 4d10 Psychic damage and has Disadvantage on ability checks and attack rolls for the duration. On a successful save, the target takes half as much damage, and the spell ends.\n  For the duration, the target makes a Wisdom saving throw at the end of each of its turns. On a failed save, it takes the Psychic damage again. On a successful save, the spell ends.",
 		"higher_level": "The damage increases by 1d10 for each spell slot level above 4."
 	},
@@ -10828,8 +10974,29 @@
 				"name": "DEX",
 				"url": "/api/2024/ability-scores/dex"
 			},
-			"dc_success": "other"
+			"dc_success": "other",
+			"trigger": "Caught in the cone"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "other",
+				"trigger": "Indigo ray: end of each turn while restrained"
+			},
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "other",
+				"trigger": "Violet ray: start of the caster’s next turn while blinded"
+			}
+		],
 		"area_of_effect": {
 			"type": "cone",
 			"size": 60
@@ -10841,6 +11008,44 @@
 		"url": "/api/2024/spells/prismatic-wall",
 		"name": "Prismatic Wall",
 		"level": 9,
+		"dc": {
+			"dc_type": {
+				"index": "con",
+				"name": "CON",
+				"url": "/api/2024/ability-scores/con"
+			},
+			"dc_success": "none",
+			"trigger": "Visible wall within 20 feet on approach or at start of turn"
+		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "other",
+				"trigger": "Reaching through or crossing each layer"
+			},
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "other",
+				"trigger": "Indigo layer: end of each turn while restrained"
+			},
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "other",
+				"trigger": "Violet layer: start of the caster’s next turn while blinded"
+			}
+		],
 		"school": {
 			"index": "abjuration",
 			"name": "Abjuration",
@@ -12622,8 +12827,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "Chosen creature in the area when cast"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "End of the next turn while incapacitated"
+			}
+		],
 		"area_of_effect": {
 			"type": "sphere",
 			"size": 5
@@ -13323,8 +13540,20 @@
 				"name": "CON",
 				"url": "/api/2024/ability-scores/con"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "Under the cloud when it appears"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "half",
+				"trigger": "Lightning strike on the third turn"
+			}
+		],
 		"description": "A churning storm cloud forms for the duration, centered on a point within range and spreading to a radius of 300 feet. Each creature under the cloud when it appears must succeed on a Constitution saving throw or take 2d6 Thunder damage and have the Deafened condition for the duration.\n  At the start of each of your later turns, the storm produces different effects, as detailed below.\n  Turn 2. Acidic rain falls. Each creature and object under the cloud takes 4d6 Acid damage.\n  Turn 3. You call six bolts of lightning from the cloud to strike six different creatures or objects beneath it. Each target makes a Dexterity saving throw, taking 10d6 Lightning damage on a failed save or half as much damage on a successful one.\n  Turn 4. Hailstones rain down. Each creature under the cloud takes 2d6 Bludgeoning damage.\n  Turns 5-10. Gusts and freezing rain assail the area under the cloud. Each creature there takes 1d6 Cold damage. Until the spell ends, the area is Difficult Terrain and Heavily Obscured, ranged attacks with weapons are impossible there, and strong wind blows through the area."
 	},
 	{
@@ -13536,8 +13765,20 @@
 				"name": "CON",
 				"url": "/api/2024/ability-scores/con"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "In the area of sunlight"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "ends",
+				"trigger": "End of each turn while blinded"
+			}
+		],
 		"area_of_effect": {
 			"type": "sphere",
 			"size": 60
@@ -13549,6 +13790,62 @@
 		"url": "/api/2024/spells/symbol",
 		"name": "Symbol",
 		"level": 7,
+		"dc": {
+			"dc_type": {
+				"index": "con",
+				"name": "CON",
+				"url": "/api/2024/ability-scores/con"
+			},
+			"dc_success": "half",
+			"trigger": "Death glyph"
+		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "Discord glyph"
+			},
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "Fear glyph"
+			},
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "none",
+				"trigger": "Pain glyph"
+			},
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "Sleep glyph"
+			},
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "none",
+				"trigger": "Stunning glyph"
+			}
+		],
 		"school": {
 			"index": "abjuration",
 			"name": "Abjuration",
@@ -13640,8 +13937,20 @@
 				"name": "STR",
 				"url": "/api/2024/ability-scores/str"
 			},
-			"dc_success": "none"
+			"dc_success": "none",
+			"trigger": "Attempt to move a Huge or smaller creature"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "str",
+					"name": "STR",
+					"url": "/api/2024/ability-scores/str"
+				},
+				"dc_success": "none",
+				"trigger": "Attempt to move a Huge or smaller worn or carried object"
+			}
+		],
 		"description": "You gain the ability to move or manipulate creatures or objects by thought. When you cast the spell and as a Magic action on your later turns before the spell ends, you can exert your will on one creature or object that you can see within range, causing the appropriate effect below. You can affect the same target round after round or choose a new one at any time. If you switch targets, the prior target is no longer affected by the spell.\n  Creature. You can try to move a Huge or smaller creature. The target must succeed on a Strength saving throw, or you move it up to 30 feet in any direction within the spell's range. Until the end of your next turn, the creature has the Restrained condition, and if you lift it into the air, it is suspended there. It falls at the end of your next turn unless you use this option on it again and it fails the save.\n  Object. You can try to move a Huge or smaller object. If the object isn't being worn or carried, you automatically move it up to 30 feet in any direction within the spell's range.\n  If the object is worn or carried by a creature, that creature must succeed on a Strength saving throw, or you pull the object away and move it up to 30 feet in any direction within the spell's range.\n  You can exert fine control on objects with your telekinetic grip, such as manipulating a simple tool,"
 	},
 	{
@@ -14270,8 +14579,20 @@
 				"name": "STR",
 				"url": "/api/2024/ability-scores/str"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "In the wall when it appears"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "str",
+					"name": "STR",
+					"url": "/api/2024/ability-scores/str"
+				},
+				"dc_success": "none",
+				"trigger": "Huge or smaller creature in the wall or its path when it moves (damage once per round)"
+			}
+		],
 		"description": "A wall of water springs into existence at a point you choose within range. You can make the wall up to 300 feet long, 300 feet high, and 50 feet thick. The wall lasts for the duration.\n  When the wall appears, each creature in its area makes a Strength saving throw, taking 6d10 Bludgeoning damage on a failed save or half as much damage on a successful one.\n  At the start of each of your turns after the wall appears, the wall, along with any creatures in it, moves 50 feet away from you. Any Huge or smaller creature inside the wall or whose space the wall enters when it moves must succeed on a Strength saving throw or take 5d10 Bludgeoning damage. A creature can take this damage only once per round. At the end of the turn, the wall's height is reduced by 50 feet, and the damage the wall deals on later rounds is reduced by 1d10. When the wall reaches 0 feet in height, the spell ends.\n  A creature caught in the wall can move by swimming. Because of the wave's force, though, the creature must succeed on a Strength (Athletics) check against your spell save DC to move at all. If it fails the check, it can't move. A creature that moves out of the wall falls to the ground."
 	},
 	{
@@ -14623,8 +14944,20 @@
 				"name": "DEX",
 				"url": "/api/2024/ability-scores/dex"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "Wall appears in a creature’s space"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "con",
+					"name": "CON",
+					"url": "/api/2024/ability-scores/con"
+				},
+				"dc_success": "half",
+				"trigger": "First crossing of frigid air on a turn"
+			}
+		],
 		"description": "You create a wall of ice on a solid surface within range. You can form it into a hemispherical dome or a globe with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-square panels. Each panel must be contiguous with another panel. In any form, the wall is 1 foot thick and lasts for the duration.\n  If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (you choose which side) and makes a Dexterity saving throw, taking 10d6 Cold damage on a failed save or half as much damage on a successful one.\n  The wall is an object that can be damaged and thus breached. It has AC 12 and 30 Hit Points per 10-foot section, and it has Immunity to Cold, Poison, and Psychic damage and Vulnerability to Fire damage. Reducing a 10-foot section of wall to 0 Hit Points destroys it and leaves behind a sheet of frigid air in the space the wall occupied.\n  A creature moving through the sheet of frigid air for the first time on a turn makes a Constitution saving throw, taking 5d6 Cold damage on a failed save or half as much damage on a successful one.",
 		"higher_level": "The damage the wall deals when it appears increases by 2d6 and the damage from passing through the sheet of frigid air increases by 1d6 for each spell slot level above 6."
 	},
@@ -14723,8 +15056,20 @@
 				"name": "DEX",
 				"url": "/api/2024/ability-scores/dex"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "In the wall when it appears (piercing damage)"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "dex",
+					"name": "DEX",
+					"url": "/api/2024/ability-scores/dex"
+				},
+				"dc_success": "half",
+				"trigger": "First entry on a turn or ending a turn in the wall (slashing damage, once per turn)"
+			}
+		],
 		"area_of_effect": {
 			"type": "line",
 			"size": 60
@@ -14961,8 +15306,20 @@
 				"name": "WIS",
 				"url": "/api/2024/ability-scores/wis"
 			},
-			"dc_success": "half"
+			"dc_success": "half",
+			"trigger": "Chosen creature in the area when cast"
 		},
+		"additional_saving_throws": [
+			{
+				"dc_type": {
+					"index": "wis",
+					"name": "WIS",
+					"url": "/api/2024/ability-scores/wis"
+				},
+				"dc_success": "ends",
+				"trigger": "End of each turn while frightened"
+			}
+		],
 		"area_of_effect": {
 			"type": "sphere",
 			"size": 30

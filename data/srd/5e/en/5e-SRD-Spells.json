@@ -595,8 +595,29 @@
         "name": "WIS",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Antipathy: seeing the target or within 60 feet"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Sympathy: seeing the target or within 60 feet"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "After harm from the target (sympathy), at the end of a turn beyond 60 feet or out of sight, or every 24 hours"
+      }
+    ],
     "area_of_effect": {
       "type": "cube",
       "size": 200
@@ -1172,8 +1193,20 @@
         "url": "/api/2014/ability-scores/wis"
       },
       "dc_success": "none",
-      "desc": "On fail, become cursed for the duration of the spell."
+      "desc": "On fail, become cursed for the duration of the spell.",
+      "trigger": "When touched by the caster"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Action-wasting curse: start of each turn"
+      }
+    ],
     "school": {
       "index": "necromancy",
       "name": "Necromancy",
@@ -3845,8 +3878,20 @@
         "name": "DEX",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "In the explosion when the spell ends"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Touching the bead before it explodes"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 20
@@ -4820,6 +4865,44 @@
     "concentration": true,
     "casting_time": "1 action",
     "level": 8,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "CON",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none",
+      "trigger": "Concentrating while on the ground in the area"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "On casting and at the end of each caster turn while on the ground"
+      },
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "When a fissure opens underneath"
+      },
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Within half the height of a collapsing structure"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 100
@@ -6309,8 +6392,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "none",
-      "desc": "On a failed save, the target is restrained as its flesh begins to harden."
+      "desc": "On a failed save, the target is restrained as its flesh begins to harden.",
+      "trigger": "Creature made of flesh targeted by the spell"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "End of each turn while restrained"
+      }
+    ],
     "school": {
       "index": "transmutation",
       "name": "Transmutation",
@@ -9708,8 +9803,20 @@
         "url": "/api/2014/ability-scores/cha"
       },
       "dc_success": "other",
-      "desc": "On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours."
+      "desc": "On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours.",
+      "trigger": "Targeted by an attempt at possession"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "cha",
+          "name": "CHA",
+          "url": "/api/2014/ability-scores/cha"
+        },
+        "dc_success": "other",
+        "trigger": "Caster’s save when the possessed body dies"
+      }
+    ],
     "school": {
       "index": "necromancy",
       "name": "Necromancy",
@@ -10966,7 +11073,7 @@
     "index": "phantasmal-killer",
     "name": "Phantasmal Killer",
     "desc": [
-      "You tap into the nightmares of a creature you can see within range and create an illusory manifestation of its deepest fears, visible only to that creature. The target must make a wisdom saving throw. On a failed save, the target becomes frightened for the duration. At the start of each of the target's turns before the spell ends, the target must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends."
+      "You tap into the nightmares of a creature you can see within range and create an illusory manifestation of its deepest fears, visible only to that creature. The target must make a wisdom saving throw. On a failed save, the target becomes frightened for the duration. At the end of each of the target's turns before the spell ends, the target must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends."
     ],
     "higher_level": [
       "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th."
@@ -10996,8 +11103,20 @@
         "name": "WIS",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "When targeted by the illusion"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "End of each turn while frightened"
+      }
+    ],
     "school": {
       "index": "illusion",
       "name": "Illusion",
@@ -11606,8 +11725,29 @@
         "url": "/api/2014/ability-scores/dex"
       },
       "dc_success": "other",
-      "desc": "For each target, roll a d8 to determine which color ray affects it."
+      "desc": "For each target, roll a d8 to determine which color ray affects it.",
+      "trigger": "Caught in the cone"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Indigo ray: end of each turn while restrained"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Violet ray: start of the caster’s next turn while blinded"
+      }
+    ],
     "area_of_effect": {
       "type": "cone",
       "size": 60
@@ -11656,6 +11796,44 @@
     "concentration": false,
     "casting_time": "1 action",
     "level": 9,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "CON",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none",
+      "trigger": "Visible wall within 20 feet on approach or at start of turn"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Reaching through or crossing each layer"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Indigo layer: end of each turn while restrained"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Violet layer: start of the caster’s next turn while blinded"
+      }
+    ],
     "area_of_effect": {
       "type": "line",
       "size": 90
@@ -13560,6 +13738,26 @@
     "concentration": true,
     "casting_time": "1 action",
     "level": 3,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DEX",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "none",
+      "trigger": "First entry on a turn or start of turn in the area"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Concentrating in the area"
+      }
+    ],
     "area_of_effect": {
       "type": "cylinder",
       "size": 40
@@ -14239,8 +14437,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "none",
-      "desc": "On a failed save, a creature takes 2d6 thunder damage and becomes deafened for 5 minutes."
+      "desc": "On a failed save, a creature takes 2d6 thunder damage and becomes deafened for 5 minutes.",
+      "trigger": "Within 5,000 feet below the cloud when it appears"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Lightning strike in the third round"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 360
@@ -14422,8 +14632,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "half",
-      "desc": "On failure, the creature is also blinded for 1 minute."
+      "desc": "On failure, the creature is also blinded for 1 minute.",
+      "trigger": "In the area of sunlight"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "ends",
+        "trigger": "End of each turn while blinded"
+      }
+    ],
     "area_of_effect": {
       "type": "cylinder",
       "size": 60
@@ -14479,6 +14701,80 @@
     "concentration": false,
     "casting_time": "1 minute",
     "level": 7,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "CON",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "half",
+      "trigger": "Death glyph"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Discord glyph"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Fear glyph"
+      },
+      {
+        "dc_type": {
+          "index": "cha",
+          "name": "CHA",
+          "url": "/api/2014/ability-scores/cha"
+        },
+        "dc_success": "none",
+        "trigger": "Hopelessness glyph"
+      },
+      {
+        "dc_type": {
+          "index": "int",
+          "name": "INT",
+          "url": "/api/2014/ability-scores/int"
+        },
+        "dc_success": "none",
+        "trigger": "Insanity glyph"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Pain glyph"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Sleep glyph"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Stunning glyph"
+      }
+    ],
     "area_of_effect": {
       "type": "cube",
       "size": 10
@@ -15511,8 +15807,20 @@
         "name": "DEX",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Wall appears in a creature’s space"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "CON",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "half",
+        "trigger": "First crossing of frigid air on a turn"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 10
@@ -15630,8 +15938,20 @@
         "name": "DEX",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "In the wall when it appears (piercing damage)"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DEX",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "First entry on a turn or ending a turn in the wall (slashing damage)"
+      }
+    ],
     "area_of_effect": {
       "type": "line",
       "size": 60
@@ -15864,7 +16184,7 @@
     "index": "weird",
     "name": "Weird",
     "desc": [
-      "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 30-foot-radius sphere centered on a point of your choice within range must make a wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat. At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature."
+      "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 30-foot-radius sphere centered on a point of your choice within range must make a wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat. At the end of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature."
     ],
     "range": "120 feet",
     "components": ["V", "S"],
@@ -15879,8 +16199,20 @@
         "name": "WIS",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "In the area when cast"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "WIS",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "End of each turn while frightened"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 30

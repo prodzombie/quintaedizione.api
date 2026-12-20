@@ -642,8 +642,29 @@
         "name": "SAG",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Antipatia: bersaglio visibile o entro 18 metri"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Simpatia: bersaglio visibile o entro 18 metri"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Dopo aver subito danni dal bersaglio (simpatia), a fine turno a più di 18 metri o fuori vista, oppure ogni 24 ore"
+      }
+    ],
     "area_of_effect": {
       "type": "cube",
       "size": 200
@@ -1269,8 +1290,20 @@
         "url": "/api/2014/ability-scores/wis"
       },
       "dc_success": "none",
-      "desc": "La creatura deve superare un tiro salvezza su Saggezza, altrimenti viene maledetta per la durata dell'incantesimo."
+      "desc": "La creatura deve superare un tiro salvezza su Saggezza, altrimenti viene maledetta per la durata dell'incantesimo.",
+      "trigger": "Al tocco dell’incantatore"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Maledizione che fa sprecare l’azione: all’inizio di ogni turno"
+      }
+    ],
     "school": {
       "index": "necromancy",
       "name": "Necromanzia",
@@ -4109,8 +4142,20 @@
         "name": "DES",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nell’esplosione al termine dell’incantesimo"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Tocco della sfera prima dell’esplosione"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 20
@@ -5145,6 +5190,44 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 8,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none",
+      "trigger": "Concentrazione sul terreno nell’area"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "Al lancio e al termine di ogni turno dell’incantatore, sul terreno"
+      },
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "Quando una crepa si apre sotto la creatura"
+      },
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Entro una distanza pari a metà dell’altezza di una struttura che crolla"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 100
@@ -6731,8 +6814,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "none",
-      "desc": "Se fallisce il tiro salvezza, il bersaglio è trattenuto mentre la sua carne inizia a indurirsi."
+      "desc": "Se fallisce il tiro salvezza, il bersaglio è trattenuto mentre la sua carne inizia a indurirsi.",
+      "trigger": "Creatura di carne bersagliata dall’incantesimo"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Al termine di ogni turno mentre è trattenuto"
+      }
+    ],
     "school": {
       "index": "transmutation",
       "name": "Trasmutazione",
@@ -10364,8 +10459,20 @@
         "url": "/api/2014/ability-scores/cha"
       },
       "dc_success": "other",
-      "desc": "Se fallisce il tiro salvezza, l'anima dell'incantatore si sposta nel corpo del bersaglio, mentre l'anima del bersaglio rimane intrappolata nel contenitore. Se lo supera, il bersaglio resiste al tentativo di possessione e l'incantatore non può tentare di possederlo di nuovo per 24 ore."
+      "desc": "Se fallisce il tiro salvezza, l'anima dell'incantatore si sposta nel corpo del bersaglio, mentre l'anima del bersaglio rimane intrappolata nel contenitore. Se lo supera, il bersaglio resiste al tentativo di possessione e l'incantatore non può tentare di possederlo di nuovo per 24 ore.",
+      "trigger": "Quando l’incantatore tenta di possedere il bersaglio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "cha",
+          "name": "CAR",
+          "url": "/api/2014/ability-scores/cha"
+        },
+        "dc_success": "other",
+        "trigger": "Tiro dell’incantatore alla morte del corpo posseduto"
+      }
+    ],
     "school": {
       "index": "necromancy",
       "name": "Necromanzia",
@@ -11740,8 +11847,20 @@
         "name": "SAG",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Quando è bersaglio dell’illusione"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno mentre è spaventato"
+      }
+    ],
     "school": {
       "index": "illusion",
       "name": "Illusione",
@@ -12386,8 +12505,29 @@
         "url": "/api/2014/ability-scores/dex"
       },
       "dc_success": "other",
-      "desc": "Per ogni bersaglio, si tira un d8 per determinare quale raggio colorato lo colpisce."
+      "desc": "Per ogni bersaglio, si tira un d8 per determinare quale raggio colorato lo colpisce.",
+      "trigger": "All’interno del cono"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Raggio indaco: al termine di ogni turno mentre è trattenuto"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Raggio viola: all’inizio del turno successivo dell’incantatore mentre è accecato"
+      }
+    ],
     "area_of_effect": {
       "type": "cone",
       "size": 60
@@ -12439,6 +12579,44 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 9,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none",
+      "trigger": "Avvicinamento entro 6 metri dal muro visibile o inizio del turno entro quella distanza"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Attraversamento di ciascuno strato"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Strato indaco: al termine di ogni turno mentre è trattenuto"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Strato viola: all’inizio del turno successivo dell’incantatore mentre è accecato"
+      }
+    ],
     "area_of_effect": {
       "type": "line",
       "size": 90
@@ -14490,6 +14668,26 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 3,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "none",
+      "trigger": "Primo ingresso nell’area nel turno o inizio del turno al suo interno"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Concentrazione all’interno dell’area"
+      }
+    ],
     "area_of_effect": {
       "type": "cylinder",
       "size": 40
@@ -15216,8 +15414,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "none",
-      "desc": "Se fallisce il tiro salvezza, una creatura subisce 2d6 danni da tuono e diventa assordata per 5 minuti."
+      "desc": "Se fallisce il tiro salvezza, una creatura subisce 2d6 danni da tuono e diventa assordata per 5 minuti.",
+      "trigger": "Entro 1,5 km sotto la nube quando appare"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Fulmine al terzo round"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 360
@@ -15410,8 +15620,20 @@
         "url": "/api/2014/ability-scores/con"
       },
       "dc_success": "half",
-      "desc": "Se fallisce il tiro salvezza, la creatura rimane accecata per 1 minuto."
+      "desc": "Se fallisce il tiro salvezza, la creatura rimane accecata per 1 minuto.",
+      "trigger": "Nell’area della luce solare"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno mentre è accecato"
+      }
+    ],
     "area_of_effect": {
       "type": "cylinder",
       "size": 60
@@ -15471,6 +15693,80 @@
     "concentration": false,
     "casting_time": "1 minuto",
     "level": 7,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "half",
+      "trigger": "Glifo di morte"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di discordia"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di paura"
+      },
+      {
+        "dc_type": {
+          "index": "cha",
+          "name": "CAR",
+          "url": "/api/2014/ability-scores/cha"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di disperazione"
+      },
+      {
+        "dc_type": {
+          "index": "int",
+          "name": "INT",
+          "url": "/api/2014/ability-scores/int"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di pazzia"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di dolore"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di sonno"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di stordimento"
+      }
+    ],
     "area_of_effect": {
       "type": "cube",
       "size": 10
@@ -16570,8 +16866,20 @@
         "name": "DES",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Il muro appare nello spazio di una creatura"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2014/ability-scores/con"
+        },
+        "dc_success": "half",
+        "trigger": "Primo attraversamento della cortina d’aria gelida nel turno"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 10
@@ -16697,8 +17005,20 @@
         "name": "DES",
         "url": "/api/2014/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nel muro alla sua apparizione (danni perforanti)"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2014/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Primo ingresso nel muro nel turno o termine del turno al suo interno (danni taglienti)"
+      }
+    ],
     "area_of_effect": {
       "type": "line",
       "size": 60
@@ -16965,8 +17285,20 @@
         "name": "SAG",
         "url": "/api/2014/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Nell’area al lancio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2014/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno mentre è spaventato"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 30

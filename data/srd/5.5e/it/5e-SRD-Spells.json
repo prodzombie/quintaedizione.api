@@ -550,8 +550,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Creatura del tipo scelto entro 36 metri dal bersaglio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Creatura affascinata danneggiata dal bersaglio o creatura influenzata che termina il turno a più di 36 metri dal bersaglio"
+      }
+    ],
     "description": "Quando l'incantatore lancia l'incantesimo, decide se creare antipatia o simpatia e sceglie come bersaglio una creatura o un oggetto di taglia Enorme o inferiore. Dopodiché, specifica un tipo di creatura, come per esempio draghi rossi, goblin o vampiri. Una creatura del tipo scelto effettua un tiro salvezza su Saggezza quando si trova entro 36 metri dal bersaglio. La scelta dell'incantatore tra gli effetti di antipatia e simpatia determina cosa accade a una creatura quando questa fallisce il tiro salvezza. Antipatia. La creatura è spaventata e deve usare il movimento nel suo turno per allontanarsi il più possibile dal bersaglio, muovendosi per la via più sicura. Simpatia. La creatura è affascinata e deve usare il movimento nel suo turno per avvicinarsi il più possibile al bersaglio, muovendosi per la via più sicura. Se la creatura si trova entro 1,5 metri dal bersaglio, non può allontanarsi volontariamente. Se il bersaglio infligge danni alla creatura affascinata, questa può effettuare un tiro salvezza su Saggezza per porre fine all'effetto, come descritto di seguito. Porre fine all'effetto. Se la creatura spaventata o affascinata termina il suo turno a più di 36 metri di distanza dal bersaglio, effettua un tiro salvezza su Saggezza. In caso di successo, la creatura non è più sotto l'influenza del bersaglio. Una creatura che supera un tiro salvezza contro l'effetto ne è immune per 1 minuto, al termine del quale può esserne influenzata di nuovo."
   },
   {
@@ -589,6 +601,26 @@
     "url": "/api/2024/spells/arcane-hand",
     "name": "Mano arcana",
     "level": 5,
+    "dc": {
+      "dc_type": {
+        "index": "str",
+        "name": "FOR",
+        "url": "/api/2024/ability-scores/str"
+      },
+      "dc_success": "none",
+      "trigger": "Mano possente (creatura di taglia Enorme o inferiore entro 1,5 metri)"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "Mano stritolatrice (creatura di taglia Enorme o inferiore entro 1,5 metri)"
+      }
+    ],
     "school": {
       "index": "evocation",
       "name": "Invocazione",
@@ -1164,8 +1196,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Al tocco dell’incantatore"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Maledizione che impone la Schivata: all’inizio di ogni turno in combattimento"
+      }
+    ],
     "description": "L'incantatore tocca una creatura che deve superare un tiro salvezza su Saggezza, altrimenti verrà maledetta per la durata dell'incantesimo. Finché la maledizione non svanisce, il bersaglio subisce uno dei seguenti effetti a scelta:\n\n• L'incantatore sceglie una caratteristica. Il bersaglio subisce svantaggio alle prove di caratteristica e ai tiri salvezza effettuati con quella caratteristica. • Il bersaglio subisce svantaggio ai tiri per colpire contro l'incantatore. • In combattimento, il bersaglio deve superare un tiro salvezza su Saggezza all'inizio di ogni suo turno, altrimenti in quel turno è costretto a effettuare l'azione Schivata. • Se l'incantatore infligge danni al bersaglio con un tiro per colpire o un incantesimo, il bersaglio subisce 1d8 danni necrotici extra.",
     "higher_level": "Se l'incantatore lancia questo incantesimo usando uno slot incantesimo di 4º livello, può mantenere la concentrazione su di esso fino a un massimo di 10 minuti. Se usa uno slot incantesimo di 5º livello o superiore, l'incantesimo non richiede concentrazione e la durata diventa di 8 ore (slot di 5º e 6º livello) o 24 ore (slot di 7º o 8º livello). Se usa uno slot incantesimo di 9º livello, l'incantesimo dura finché non viene dissolto."
   },
@@ -2865,8 +2909,29 @@
         "name": "COS",
         "url": "/api/2024/ability-scores/con"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Al tocco dell’incantatore"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Al termine di ogni turno fino a tre successi o fallimenti"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Quando riceve un effetto che porrebbe fine all’avvelenamento"
+      }
+    ],
     "description": "Il tocco dell'incantatore trasmette un contagio magico. Il bersaglio deve superare un tiro salvezza su Costituzione, altrimenti subirà 11d8 danni necrotici e sarà avvelenato. Inoltre, quando l'incantatore lancia l'incantesimo, sceglie una caratteristica. Mentre è avvelenato, il bersaglio subisce svantaggio ai tiri salvezza effettuati con la caratteristica scelta.\n\nIl bersaglio deve ripetere il tiro salvezza alla fine di ogni suo turno finché non raggiunge tre tiri superati o falliti. Se il bersaglio supera tre tiri salvezza, si libera dall'effetto dell'incantesimo. Se il bersaglio fallisce tre tiri salvezza, subisce l'incantesimo per 7 giorni.\n\nOgni volta che il bersaglio avvelenato riceve un effetto che porrebbe fine all'avvelenamento, deve riuscire a superare un tiro salvezza su Costituzione, altrimenti l'avvelenamento permane."
   },
   {
@@ -3547,8 +3612,20 @@
         "name": "DES",
         "url": "/api/2024/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nell’esplosione al termine dell’incantesimo"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Tocco della sfera prima dell’esplosione"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 20
@@ -4585,8 +4662,29 @@
         "name": "DES",
         "url": "/api/2024/ability-scores/dex"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Al lancio e al termine di ogni turno dell’incantatore, sul terreno"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "none",
+        "trigger": "Quando una crepa si apre sotto la creatura"
+      },
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Entro una distanza pari a metà dell’altezza di una struttura che crolla"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 100
@@ -5918,8 +6016,20 @@
         "name": "COS",
         "url": "/api/2024/ability-scores/con"
       },
-      "dc_success": "other"
+      "dc_success": "other",
+      "trigger": "Quando è bersaglio dell’incantesimo"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Al termine di ogni turno mentre è trattenuto"
+      }
+    ],
     "description": "L'incantatore tenta di tramutare in pietra una creatura entro gittata che egli è in grado di vedere. Il bersaglio effettua un tiro salvezza su Costituzione. In caso di fallimento, è trattenuto per la durata dell'incantesimo. In caso di successo, la sua velocità è pari a 0 fino all'inizio del turno successivo dell'incantatore. I costrutti superano automaticamente il tiro salvezza.\n\nUn bersaglio trattenuto effettua un altro tiro salvezza su Costituzione al termine di ogni suo turno. L'incantesimo termina se il bersaglio supera per tre volte il tiro salvezza contro questo incantesimo. Mentre se lo fallisce per tre volte, viene tramutato in pietra e diventa pietrificato per la durata dell'incantesimo. Non è necessario che i tiri superati o falliti siano consecutivi: si tiene semplicemente il conto di entrambi finché il bersaglio non ne accumula tre di un certo tipo.\n\nSe l'incantatore mantiene la concentrazione su questo incantesimo per l'intera durata possibile, il bersaglio è pietrificato fino a quando non viene posta fine alla condizione con ristorare superiore o un'altra magia simile."
   },
   {
@@ -8276,8 +8386,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "other"
+      "dc_success": "other",
+      "trigger": "Quando è bersaglio dell’incantesimo"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Azione per riprendere il controllo di sé mentre è affascinato"
+      }
+    ],
     "description": "Una creatura entro gittata che l'incantatore è in grado di vedere deve effettuare un tiro salvezza su Saggezza. In caso di successo, il bersaglio danza comicamente fino al termine del proprio turno successivo, durante il quale deve spendere tutto il suo movimento danzando sul posto.\n\nSe il bersaglio fallisce il tiro, diventa affascinato per la durata dell'incantesimo. Mentre è affascinato, il bersaglio danza comicamente, deve spendere tutto il suo movimento danzando sul posto, subisce svantaggio ai tiri salvezza su Destrezza e ai tiri per colpire, e le altre creature dispongono di vantaggio ai tiri per colpire contro di esso. In ognuno dei suoi turni, il bersaglio può effettuare un'azione per riprendere il controllo di sé e ripetere il tiro salvezza. Se lo supera, l'incantesimo termina."
   },
   {
@@ -9014,8 +9136,20 @@
         "name": "CAR",
         "url": "/api/2024/ability-scores/cha"
       },
-      "dc_success": "other"
+      "dc_success": "other",
+      "trigger": "Quando l’incantatore tenta di possedere il bersaglio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "cha",
+          "name": "CAR",
+          "url": "/api/2024/ability-scores/cha"
+        },
+        "dc_success": "other",
+        "trigger": "Tiro dell’incantatore alla morte del corpo posseduto"
+      }
+    ],
     "description": "Il corpo dell'incantatore cade in uno stato catatonico e la sua anima lo abbandona entrando nel contenitore utilizzato come componente materiale dell'incantesimo. Mentre la sua anima si trova all'interno del contenitore, l'incantatore è consapevole di ciò che accade intorno a lui come se si trovasse nello spazio del contenitore. L'incantatore non può muoversi o effettuare reazioni, l'unica azione che può effettuare è proiettare la propria anima fino a 30 metri fuori dal contenitore, tornando nel suo corpo (e così terminando l'incantesimo) o provando a prendere possesso di un corpo di un umanoide.\n\nL'incantatore può tentare di possedere un qualsiasi umanoide entro 30 metri da lui che egli è in grado di vedere (tranne le creature protette da un incantesimo protezione dal bene e dal male o cerchio magico). Il bersaglio effettua un tiro salvezza su Carisma. In caso di fallimento, l'anima dell'incantatore entra nel corpo del bersaglio, la cui anima viene intrappolata nel contenitore. In caso di successo, il bersaglio resiste agli sforzi dell'incantatore di possederlo e quest'ultimo non può riprovare per le 24 ore successive.\n\nQuando l'incantatore prende possesso del corpo di una creatura, ne ha il pieno controllo. I suoi punti ferita, Dadi Vita, Forza, Destrezza, Costituzione, Velocità e sensi vengono sostituiti da quelli della creatura. Altrimenti, l'incantatore conserva le proprie statistiche di gioco.\n\nNel frattempo, l'anima della creatura posseduta può percepire ciò che accade intorno al contenitore utilizzando i propri sensi, ma non può muoversi ed è incapacitata.\n\nMentre è in possesso di un corpo, l'incantatore può effettuare la sua azione di Magia per tornare nel contenitore se si trova entro 30 metri da lui, riportando l'anima della creatura ospite nel suo corpo. Se il corpo ospite muore mentre l'incantatore si trova al suo interno, anche la creatura muore e l'incantatore effettua un tiro salvezza su Carisma contro la CD del suo stesso incantesimo. In caso di successo, l'incantatore torna nel contenitore, che deve tuttavia trovarsi entro 30 metri da lui; altrimenti muore.\n\nSe il contenitore viene distrutto o l'incantesimo termina, l'anima dell'incantatore torna nel suo corpo. Tuttavia, se il suo corpo si trova a più di 30 metri da lui o se è morto, anche l'incantatore muore. Se l'anima di un'altra creatura si trova all'interno del contenitore quando viene distrutto, questa ritorna nel suo corpo, a patto che sia vivo e si trovi entro 30 metri; altrimenti, la creatura muore.\n\nAl termine dell'incantesimo, il contenitore viene distrutto."
   },
   {
@@ -10265,8 +10399,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Quando è bersaglio dell’illusione"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno sotto l’effetto dell’incantesimo"
+      }
+    ],
     "description": "L'incantatore attinge agli incubi di una creatura entro gittata che egli è in grado di vedere e crea un'illusione delle sue paure più profonde, visibile solo a lei. Il bersaglio effettua un tiro salvezza su Saggezza. In caso di fallimento, subisce 4d10 danni psichici e subisce svantaggio alle prove di caratteristica e ai tiri per colpire per la durata dell'incantesimo. In caso di successo, subisce soltanto la metà di quei danni e l'incantesimo termina.\n\nPer la durata dell'incantesimo, il bersaglio effettua un tiro salvezza su Saggezza alla fine di ogni suo turno. In caso di fallimento, subisce nuovamente i danni psichici. In caso di successo, l'incantesimo termina.",
     "higher_level": "I danni aumentano di 1d10 per ogni slot di livello superiore al 4º."
   },
@@ -10848,8 +10994,29 @@
         "name": "DES",
         "url": "/api/2024/ability-scores/dex"
       },
-      "dc_success": "other"
+      "dc_success": "other",
+      "trigger": "All’interno del cono"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Raggio indaco: al termine di ogni turno mentre è trattenuto"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Raggio viola: all’inizio del turno successivo dell’incantatore mentre è accecato"
+      }
+    ],
     "area_of_effect": {
       "type": "cone",
       "size": 60
@@ -10861,6 +11028,44 @@
     "url": "/api/2024/spells/prismatic-wall",
     "name": "Muro prismatico",
     "level": 9,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2024/ability-scores/con"
+      },
+      "dc_success": "none",
+      "trigger": "Avvicinamento entro 6 metri dal muro visibile o inizio del turno entro quella distanza"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "other",
+        "trigger": "Attraversamento di ciascuno strato"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "other",
+        "trigger": "Strato indaco: al termine di ogni turno mentre è trattenuto"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "other",
+        "trigger": "Strato viola: all’inizio del turno successivo dell’incantatore mentre è accecato"
+      }
+    ],
     "school": {
       "index": "abjuration",
       "name": "Abiurazione",
@@ -12647,8 +12852,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Creatura scelta nell’area al lancio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Al termine del turno successivo mentre è incapacitato"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 5
@@ -13351,8 +13568,20 @@
         "name": "COS",
         "url": "/api/2024/ability-scores/con"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Sotto la nube quando appare"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Fulmine al terzo turno"
+      }
+    ],
     "description": "Per la durata dell'incantesimo, l'incantatore genera una minacciosa nube temporalesca che si espande fino a una raggio di 90 metri centrata su un punto entro gittata. Ogni creatura che si trova sotto alla nube quando appare deve superare un tiro salvezza su Costituzione, altrimenti subirà 2d6 danni da tuono e sarà assordata per la durata dell'incantesimo.\n\nAll'inizio di ciascun turno successivo, la tempesta produce effetti diversi, come indicato sotto.\n\n2º turno. Cade della pioggia acida. Ogni creatura e ogni oggetto sotto la nube subisce 4d6 danni da acido.\n\n3º turno. L'incantatore invoca sei fulmini che scendono dalla nube e colpiscono sei creature o oggetti situati sotto di essa. Ogni bersaglio effettua un tiro salvezza su Destrezza, subendo 10d6 danni da fulmine in caso di fallimento, o la metà dei danni in caso di successo.\n\n4º turno. Cade della grandine. Ogni creatura sotto la nube subisce 2d6 danni contundenti.\n\nDal 5º al 10º turno. L'area sotto la nube è attraversata da raffiche di vento e pioggia gelida, ogni creatura sotto di essa subisce 1d6 danni da freddo. Fino al termine dell'incantesimo, quest'area è considerata terreno difficile ed è pesantemente oscurata. È sferzata da forti venti e al suo interno è impossibile eseguire attacchi a distanza."
   },
   {
@@ -13564,8 +13793,20 @@
         "name": "COS",
         "url": "/api/2024/ability-scores/con"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nell’area della luce solare"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno mentre è accecato"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 60
@@ -13577,6 +13818,62 @@
     "url": "/api/2024/spells/symbol",
     "name": "Simbolo",
     "level": 7,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2024/ability-scores/con"
+      },
+      "dc_success": "half",
+      "trigger": "Glifo di morte"
+    },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di discordia"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di paura"
+      },
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di dolore"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di sonno"
+      },
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "none",
+        "trigger": "Glifo di stordimento"
+      }
+    ],
     "school": {
       "index": "abjuration",
       "name": "Abiurazione",
@@ -13668,8 +13965,20 @@
         "name": "FOR",
         "url": "/api/2024/ability-scores/str"
       },
-      "dc_success": "none"
+      "dc_success": "none",
+      "trigger": "Tentativo di spostare una creatura di taglia Enorme o inferiore"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "str",
+          "name": "FOR",
+          "url": "/api/2024/ability-scores/str"
+        },
+        "dc_success": "none",
+        "trigger": "Tentativo di spostare un oggetto di taglia Enorme o inferiore indossato o trasportato"
+      }
+    ],
     "description": "L'incantatore ottiene la capacità di spostare o manipolare creature e oggetti con la forza del pensiero. Al lancio e come sua azione di Magia ogni turno successivo prima del termine dell'incantesimo, l'incantatore può esercitare la propria volontà su una creatura o un oggetto entro gittata che egli è in grado di vedere, provocando l'effetto appropriato descritto di seguito. L'incantatore può influenzare lo stesso bersaglio in ogni round o sceglierne uno nuovo in ogni momento. Se cambia bersaglio, quello precedente non risentirà più degli effetti dell'incantesimo.\n\nCreatura. L'incantatore può provare a spostare una creatura di taglia Enorme o inferiore. Il bersaglio deve superare un tiro salvezza su Forza, altrimenti verrà spostato dall'incantatore di massimo 9 metri in una direzione entro la gittata dell'incantesimo. Fino alla fine del suo turno successivo, la creatura è trattenuta e, se alzata a mezz'aria, rimarrà sospesa lì. Cadrà al termine del turno successivo dell'incantatore, a meno che non utilizzi di nuovo questa opzione su di essa e fallisca il tiro salvezza.\n\nOggetto. L'incantatore può provare a spostare un oggetto di taglia Enorme o inferiore. Se esso non è indossato o trasportato, lo sposta automaticamente fino a 9 metri in qualsiasi direzione entro la gittata dell'incantesimo.\n\nSe l'oggetto è indossato o trasportato da una creatura, quest'ultima deve superare un tiro salvezza su Forza, altrimenti l'incantatore lo tirerà via e lo sposterà fino a 9 metri in qualsiasi direzione entro la gittata dell'incantesimo.\n\nCon la sua presa telecinetica, l'incantatore può esercitare un controllo più preciso sugli oggetti, come manipolare uno strumento semplice."
   },
   {
@@ -14298,8 +14607,20 @@
         "name": "FOR",
         "url": "/api/2024/ability-scores/str"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nel muro alla sua apparizione"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "str",
+          "name": "FOR",
+          "url": "/api/2024/ability-scores/str"
+        },
+        "dc_success": "none",
+        "trigger": "Creatura di taglia Enorme o inferiore nel muro o sul suo percorso quando si sposta (danni una volta per round)"
+      }
+    ],
     "description": "Un muro di acqua si materializza in un punto a scelta dell'incantatore entro gittata. Il muro può avere dimensioni massime di 90 metri di lunghezza, 90 metri di altezza e 15 metri di spessore Il muro permane per tutta la durata dell'incantesimo.\n\nQuando appare, ogni creatura nell'area effettua un tiro salvezza su Forza, subendo 6d10 danni contundenti in caso di fallimento o la metà dei danni in caso di successo.\n\nAll'inizio di ogni turno dell'incantatore, dopo l'apparizione del muro, esso si sposta di 15 metri (insieme alle creature che contiene) allontanandosi dall'incantatore. Qualsiasi creatura di taglia Enorme o inferiore all'interno del muro e qualsiasi creatura in uno spazio in cui il muro entra quando si sposta, deve superare un tiro salvezza su Forza, altrimenti subisce 5d10 danni contundenti. Una creatura può subire questi danni solo una volta per round. Alla fine del turno, l'altezza del muro si riduce di 15 metri e i danni che infligge nei round successivi sono ridotti di 1d10. Quando il muro raggiunge 0 metri di altezza, l'incantesimo termina.\n\nUna creatura immersa nel muro può muoversi nuotando. Tuttavia, a causa della forza dell'onda, per potersi effettivamente muovere deve superare una prova di Forza (Atletica) contro la CD del tiro salvezza sull'incantesimo. Se fallisce la prova, non può muoversi. Una creatura che, muovendosi, esce dal muro, cade a terra."
   },
   {
@@ -14651,8 +14972,20 @@
         "name": "DES",
         "url": "/api/2024/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Il muro appare nello spazio di una creatura"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "con",
+          "name": "COS",
+          "url": "/api/2024/ability-scores/con"
+        },
+        "dc_success": "half",
+        "trigger": "Primo attraversamento della cortina d’aria gelida nel turno"
+      }
+    ],
     "description": "L'incantatore crea un muro di ghiaccio su una superficie solida entro gittata, modellandolo in una cupola semisferica o in una sfera del raggio massimo di 3 metri, oppure in una superficie piatta composta da dieci pannelli quadrati con lato di 3 metri. Ogni pannello dev'essere contiguo a un altro pannello. In qualsiasi forma, il muro ha uno spessore di 30 centimetri e permane per la durata dell'incantesimo. Se il muro invade lo spazio di una creatura alla sua apparizione, quest'ultima viene spinta verso un lato del muro (a scelta dell'incantatore) ed effettua un tiro salvezza su Destrezza, subendo 10d6 danni da freddo in caso di fallimento, o la metà dei danni in caso di successo.\n\nIl muro è un oggetto che può essere danneggiato e quindi sfondato, con CA 12 e 30 punti ferita per ogni sezione di 3 metri. Inoltre, è immune ai danni da freddo, da veleno e psichici e vulnerabile ai danni da fuoco. Una sezione di 3 metri viene distrutta se scende a 0 punti ferita e, nello spazio che occupava in precedenza, permane una cortina d'aria gelida.\n\nUna creatura che attraversa tale cortina d'aria gelida per la per la prima volta in un turno effettua un tiro salvezza su Costituzione, subendo 5d6 danni da freddo in caso di fallimento, o la metà dei danni in caso di successo.",
     "higher_level": "I danni inflitti dal muro quando compare aumentano di 2d6 e quelli subiti da chi passa attraverso la cortina d'aria gelida aumentano di 1d6 per ogni slot incantesimo di livello superiore al 6º."
   },
@@ -14751,8 +15084,20 @@
         "name": "DES",
         "url": "/api/2024/ability-scores/dex"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Nel muro alla sua apparizione (danni perforanti)"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "dex",
+          "name": "DES",
+          "url": "/api/2024/ability-scores/dex"
+        },
+        "dc_success": "half",
+        "trigger": "Primo ingresso nel muro nel turno o termine del turno al suo interno (danni taglienti, una volta per turno)"
+      }
+    ],
     "area_of_effect": {
       "type": "line",
       "size": 60
@@ -14989,8 +15334,20 @@
         "name": "SAG",
         "url": "/api/2024/ability-scores/wis"
       },
-      "dc_success": "half"
+      "dc_success": "half",
+      "trigger": "Creatura scelta nell’area al lancio"
     },
+    "additional_saving_throws": [
+      {
+        "dc_type": {
+          "index": "wis",
+          "name": "SAG",
+          "url": "/api/2024/ability-scores/wis"
+        },
+        "dc_success": "ends",
+        "trigger": "Al termine di ogni turno mentre è spaventato"
+      }
+    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 30
