@@ -13628,10 +13628,6 @@
     "xp": 700,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il doppelganger può usare la sua azione per trasformarsi in un umanoide Piccolo o Medio che abbia visto in precedenza, o per tornare alla sua forma naturale. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Imboscata",
         "desc": "Nel primo round di un combattimento, il doppelganger dispone di vantaggio ai tiri per colpire contro qualsiasi creatura che riesca a cogliere di sorpresa."
       },
@@ -13671,6 +13667,10 @@
       {
         "name": "Lettura del pensiero",
         "desc": "Il doppelganger può leggere magicamente i pensieri superficiali di una creatura entro 18 metri da lui. Questo effetto può penetrare le barriere, ma 90 centimetri di legno o terriccio, 60 centimetri di pietra, 5 centimetri di metallo o una sottile lamina di piombo lo bloccano. Mentre il bersaglio si trova entro gittata, il doppelganger può continuare a leggere i suoi pensieri finché non perde la concentrazione (come se si concentrasse su un incantesimo). Quando legge i pensieri del bersaglio, il doppelganger dispone di vantaggio alle prove di Saggezza (Intuizione) e Carisma (Inganno, Intimidire e Persuasione) contro il bersaglio. Draghi metallici Drago d'argento"
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il doppelganger può usare la sua azione per trasformarsi in un umanoide Piccolo o Medio che abbia visto in precedenza, o per tornare alla sua forma naturale. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/doppelganger.png",
@@ -15569,7 +15569,7 @@
     "special_abilities": [
       {
         "name": "Carica travolgente",
-        "desc": "Se l'elefante si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce effettuando un'incornata con le zanne nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 12, altrimenti cade a terra prono. Se il bersaglio è prono, l'elefante può effettuare un pestone contro di esso come azione bonus."
+        "desc": "Se l'elefante si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce effettuando un'incornata con le zanne nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 12, altrimenti cade a terra prono."
       }
     ],
     "actions": [
@@ -15602,6 +15602,12 @@
             "damage_dice": "3d10+6"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Carica travolgente — Pestone",
+        "desc": "Se il bersaglio colpito nelle condizioni di Carica travolgente è prono, l'elefante può effettuare un pestone contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/elephant.png",
@@ -18676,12 +18682,7 @@
     "challenge_rating": 1,
     "proficiency_bonus": 2,
     "xp": 200,
-    "special_abilities": [
-      {
-        "name": "Furia",
-        "desc": "Quando la iena riduce una creatura a 0 punti ferita con un attacco in mischia nel suo turno, la iena può effettuare un'azione bonus per muoversi fino a metà della sua velocità ed effettuare un attacco con il morso."
-      }
-    ],
+    "special_abilities": [],
     "actions": [
       {
         "name": "Morso",
@@ -18697,6 +18698,12 @@
             "damage_dice": "2d6+3"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Furia",
+        "desc": "Quando la iena riduce una creatura a 0 punti ferita con un attacco in mischia nel suo turno, la iena può effettuare un'azione bonus per muoversi fino a metà della sua velocità ed effettuare un attacco con il morso."
       }
     ],
     "image": "/api/images/monsters/giant-hyena.png",
@@ -20531,12 +20538,7 @@
     "challenge_rating": 0.5,
     "proficiency_bonus": 2,
     "xp": 100,
-    "special_abilities": [
-      {
-        "name": "Furia",
-        "desc": "Quando lo gnoll riduce una creatura a 0 punti ferita con un attacco in mischia nel suo turno, il mostro può effettuare un'azione bonus per muoversi fino a metà della sua velocità ed effettuare un attacco con il morso."
-      }
-    ],
+    "special_abilities": [],
     "actions": [
       {
         "name": "Morso",
@@ -20603,6 +20605,12 @@
             "damage_dice": "1d8+1"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Furia",
+        "desc": "Quando lo gnoll riduce una creatura a 0 punti ferita con un attacco in mischia nel suo turno, il mostro può effettuare un'azione bonus per muoversi fino a metà della sua velocità ed effettuare un attacco con il morso."
       }
     ],
     "image": "/api/images/monsters/gnoll.png",
@@ -20733,12 +20741,7 @@
     "challenge_rating": 0.25,
     "proficiency_bonus": 2,
     "xp": 50,
-    "special_abilities": [
-      {
-        "name": "Fuga agile",
-        "desc": "Il goblin può utilizzare l'azione disimpegno o nascondersi come azione bonus a ogni suo turno."
-      }
-    ],
+    "special_abilities": [],
     "actions": [
       {
         "name": "Scimitarra",
@@ -20769,6 +20772,12 @@
             "damage_dice": "1d6+2"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Fuga agile",
+        "desc": "Il goblin può utilizzare l'azione disimpegno o nascondersi come azione bonus a ogni suo turno."
       }
     ],
     "image": "/api/images/monsters/goblin.png",
@@ -21000,7 +21009,7 @@
     "special_abilities": [
       {
         "name": "Carica travolgente",
-        "desc": "Se la gorgone si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un'incornata nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 16, altrimenti cade a terra prono. Se il bersaglio è prono, la gorgone può effettuare un'azione bonus per sferrare un attacco con gli zoccoli contro di lui."
+        "desc": "Se la gorgone si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un'incornata nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 16, altrimenti cade a terra prono."
       }
     ],
     "actions": [
@@ -21051,6 +21060,12 @@
           "dc_value": 13,
           "success_type": "none"
         }
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Carica travolgente — Zoccoli",
+        "desc": "Se il bersaglio colpito nelle condizioni di Carica travolgente è prono, la gorgone può effettuare un'azione bonus per sferrare un attacco con gli zoccoli contro di lui."
       }
     ],
     "image": "/api/images/monsters/gorgon.png",
@@ -24265,10 +24280,6 @@
     "xp": 200,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "L'imp può usare la sua azione per assumere la forma bestiale di un topo (velocità 6 m), un corvo (6 m, volare 18 m), un ragno (6 m, scalare 6 m) o riassumere la sua vera forma. Le sue statistiche restano le stesse in ogni forma, a eccezione dei cambiamenti di velocità menzionati. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Vista del diavolo",
         "desc": "L'oscurità magica non ostacola la scurovisione dell'imp."
       },
@@ -24296,6 +24307,10 @@
       {
         "name": "Invisibilità",
         "desc": "L'imp diventa magicamente invisibile finché non attacca o finché non perde la concentrazione (come se si concentrasse su un incantesimo). Ogni oggetto che l'imp indossa o trasporta diventa invisibile insieme a lui."
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "L'imp può usare la sua azione per assumere la forma bestiale di un topo (velocità 6 m), un corvo (6 m, volare 18 m), un ragno (6 m, scalare 6 m) o riassumere la sua vera forma. Le sue statistiche restano le stesse in ogni forma, a eccezione dei cambiamenti di velocità menzionati. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/imp.png",
@@ -26035,7 +26050,7 @@
       },
       {
         "name": "Balzo",
-        "desc": "Se il leone si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono. Se il bersaglio è prono, il leone può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se il leone si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -26081,6 +26096,12 @@
             "damage_dice": "1d6+3"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, il leone può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/lion.png",
@@ -26850,10 +26871,6 @@
             "damage_dice": "2d6"
           }
         ]
-      },
-      {
-        "name": "Illuminazione fiammeggiante",
-        "desc": "Come azione bonus, il magmin può infiammarsi o estinguere le proprie fiamme. Quando si infiamma, proietta luce intensa in un raggio di 3 metri e luce fioca per altri 3 metri."
       }
     ],
     "actions": [
@@ -26871,6 +26888,12 @@
             "damage_dice": "2d6"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Illuminazione fiammeggiante",
+        "desc": "Come azione bonus, il magmin può infiammarsi o estinguere le proprie fiamme. Quando si infiamma, proietta luce intensa in un raggio di 3 metri e luce fioca per altri 3 metri."
       }
     ],
     "image": "/api/images/monsters/magmin.png",
@@ -26916,7 +26939,7 @@
     "special_abilities": [
       {
         "name": "Carica travolgente",
-        "desc": "Se il mammut si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce effettuando un'incornata con le zanne nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 18, altrimenti cade a terra prono. Se il bersaglio è prono, il mammut può effettuare un pestone contro di esso come azione bonus."
+        "desc": "Se il mammut si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce effettuando un'incornata con le zanne nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 18, altrimenti cade a terra prono."
       }
     ],
     "actions": [
@@ -26949,6 +26972,12 @@
             "damage_dice": "4d10+7"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Carica travolgente — Pestone",
+        "desc": "Se il bersaglio colpito nelle condizioni di Carica travolgente è prono, il mammut può effettuare un pestone contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/mammoth.png",
@@ -27815,10 +27844,6 @@
     "xp": 450,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il mimic può usare la sua azione per trasformarsi in un oggetto o per tornare alla sua forma naturale, che è amorfa. Le sue statistiche restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Adesivo (solo forma di oggetto)",
         "desc": "Il mimic aderisce a qualsiasi cosa lo tocchi. Una creatura di taglia Enorme o inferiore a cui il mimic si sia attaccato è anche afferrata da esso (CD 13 per sfuggire). Le prove di caratteristica effettuate per sfuggire a questa presa subiscono svantaggio."
       },
@@ -27869,6 +27894,10 @@
             "damage_dice": "1d8"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il mimic può usare la sua azione per trasformarsi in un oggetto o per tornare alla sua forma naturale, che è amorfa. Le sue statistiche restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/mimic.png",
@@ -29830,12 +29859,7 @@
     "challenge_rating": 0.5,
     "proficiency_bonus": 2,
     "xp": 100,
-    "special_abilities": [
-      {
-        "name": "Aggressivo",
-        "desc": "Come azione bonus, l'orco può muoversi fino alla sua velocità massima verso una creatura ostile nel suo campo visivo."
-      }
-    ],
+    "special_abilities": [],
     "actions": [
       {
         "name": "Ascia bipenne",
@@ -29866,6 +29890,12 @@
             "damage_dice": "1d6+3"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Aggressivo",
+        "desc": "Come azione bonus, l'orco può muoversi fino alla sua velocità massima verso una creatura ostile nel suo campo visivo."
       }
     ],
     "image": "/api/images/monsters/orc.png",
@@ -30246,7 +30276,7 @@
       },
       {
         "name": "Balzo",
-        "desc": "Se la pantera si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 12, altrimenti cade a terra prono. Se il bersaglio è prono, la pantera può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se la pantera si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 12, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -30288,6 +30318,12 @@
             "damage_dice": "1d4+2"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, la pantera può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/panther.png",
@@ -30433,10 +30469,6 @@
     "xp": 700,
     "special_abilities": [
       {
-        "name": "Transizione eterea",
-        "desc": "Come azione bonus, il ragno può spostarsi magicamente dal Piano Materiale al Piano Etereo o viceversa."
-      },
-      {
         "name": "Movimenti del ragno",
         "desc": "Il ragno può scalare le superfici difficili, compresi i soffitti (lungo i quali si muove a testa in giù), senza effettuare una prova di caratteristica."
       },
@@ -30460,6 +30492,12 @@
             "damage_dice": "1d10+2"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Transizione eterea",
+        "desc": "Come azione bonus, il ragno può spostarsi magicamente dal Piano Materiale al Piano Etereo o viceversa."
       }
     ],
     "image": "/api/images/monsters/phase-spider.png",
@@ -31328,10 +31366,6 @@
     "xp": 450,
     "special_abilities": [
       {
-        "name": "Eminenza divina",
-        "desc": "Come azione bonus, il sacerdote può spendere uno slot incantesimo per fare in modo che i suoi attacchi con arma da mischia infliggano magicamente 10 (3d6) danni radiosi extra a un bersaglio se vanno a segno. Questo beneficio permane fino alla fine del turno. Se il sacerdote spende uno slot incantesimo di livello pari o superiore al 2°, i danni extra aumentano di 1d6 per ogni livello oltre il 1°."
-      },
-      {
         "name": "Incantesimi",
         "desc": "Il sacerdote è un incantatore di 5° livello: la sua caratteristica da incantatore è Saggezza (CD del tiro salvezza sull'incantesimo 13, +5 al tiro per colpire con attacco con incantesimo). Ha a disposizione i seguenti incantesimi da chierico: Trucchetti (a volontà): fiamma sacra, luce, taumaturgia 1° livello (4 slot): cura ferite, dardo tracciante, santuario 2° livello (3 slot): arma spirituale, ristorare inferiore 3° livello (2 slot): dissolvi magie, guardiani spirituali",
         "spellcasting": {
@@ -31424,6 +31458,12 @@
             "damage_dice": "1d6"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Eminenza divina",
+        "desc": "Come azione bonus, il sacerdote può spendere uno slot incantesimo per fare in modo che i suoi attacchi con arma da mischia infliggano magicamente 10 (3d6) danni radiosi extra a un bersaglio se vanno a segno. Questo beneficio permane fino alla fine del turno. Se il sacerdote spende uno slot incantesimo di livello pari o superiore al 2°, i danni extra aumentano di 1d6 per ogni livello oltre il 1°."
       }
     ],
     "image": "/api/images/monsters/priest.png",
@@ -31710,10 +31750,6 @@
     "xp": 200,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il quasit può usare la sua azione per assumere la forma bestiale di un pipistrello (velocità 3 m, volare 12 m), di un millepiedi (12 m, scalare 12 m) o di un rospo (12 m, nuotare 12 m) oppure riassumere la sua vera forma. Le sue statistiche restano le stesse in ogni forma, a eccezione dei cambiamenti di velocità menzionati. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Resistenza alla magia",
         "desc": "Il quasit dispone di vantaggio ai tiri salvezza contro incantesimi e altri effetti magici."
       }
@@ -31754,6 +31790,10 @@
       {
         "name": "Invisibilità",
         "desc": "Il quasit diventa magicamente invisibile finché non attacca, non usa Spaventare o finché non perde la concentrazione (come se si concentrasse su un incantesimo). Gli oggetti che il quasit indossa o trasporta diventano invisibili insieme a lui."
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il quasit può usare la sua azione per assumere la forma bestiale di un pipistrello (velocità 3 m, volare 12 m), di un millepiedi (12 m, scalare 12 m) o di un rospo (12 m, nuotare 12 m) oppure riassumere la sua vera forma. Le sue statistiche restano le stesse in ogni forma, a eccezione dei cambiamenti di velocità menzionati. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/quasit.png",
@@ -33109,7 +33149,7 @@
       },
       {
         "name": "Balzo",
-        "desc": "Se la tigre si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono. Se il bersaglio è prono, la tigre può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se la tigre si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -33151,6 +33191,12 @@
             "damage_dice": "2d6+5"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, la tigre può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/saber-toothed-tiger.png",
@@ -34050,10 +34096,6 @@
         "desc": "L'ombra può muoversi attraverso uno spazio stretto fino a 2,5 centimetri senza doversi stringere."
       },
       {
-        "name": "Furtività d'ombra",
-        "desc": "Quando si trova in condizioni di luce fioca o oscurità, l'ombra può nascondersi come azione bonus."
-      },
-      {
         "name": "Debolezza al sole",
         "desc": "Quando è esposta alla luce del sole, l'ombra subisce svantaggio ai tiri per colpire, alle prove di caratteristica e ai tiri salvezza."
       }
@@ -34073,6 +34115,12 @@
             "damage_dice": "2d6+2"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Furtività d'ombra",
+        "desc": "Quando si trova in condizioni di luce fioca o oscurità, l'ombra può nascondersi come azione bonus."
       }
     ],
     "image": "/api/images/monsters/shadow.png",
@@ -35557,10 +35605,6 @@
     "xp": 200,
     "special_abilities": [
       {
-        "name": "Azione scaltra",
-        "desc": "A ogni suo turno, la spia può usare un'azione bonus per effettuare l'azione Scatto, Disimpegno o Nascondersi."
-      },
-      {
         "name": "Attacco furtivo (1/turno)",
         "desc": "La spia infligge 7 (2d6) danni extra quando colpisce un bersaglio con un attacco con un'arma e dispone di vantaggio al tiro per colpire, oppure quando il bersaglio si trova entro 1,5 metri da un alleato della spia (purché quest'ultimo non sia incapacitato e la spia non subisca svantaggio al tiro per colpire)."
       }
@@ -35607,6 +35651,12 @@
             "damage_dice": "1d6+2"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Azione scaltra",
+        "desc": "A ogni suo turno, la spia può usare un'azione bonus per effettuare l'azione Scatto, Disimpegno o Nascondersi."
       }
     ],
     "image": "/api/images/monsters/spy.png",
@@ -36451,10 +36501,6 @@
       {
         "name": "Legame telepatico",
         "desc": "L'immondo ignora la restrizione di gittata della sua telepatia quando comunica con una creatura da lui affascinata. Non è nemmeno necessario che i due si trovino sullo stesso piano di esistenza."
-      },
-      {
-        "name": "Mutaforma",
-        "desc": "L'immondo può usare la sua azione per trasformarsi in un umanoide Piccolo o Medio oppure per tornare alla sua forma naturale. Senza ali, l'immondo perde la sua velocità di volare. Le sue statistiche, a eccezione di taglia e velocità, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "actions": [
@@ -36503,6 +36549,10 @@
       {
         "name": "Forma eterea",
         "desc": "L'immondo entra magicamente nel Piano Etereo dal Piano Materiale o viceversa. Mostri (T)"
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "L'immondo può usare la sua azione per trasformarsi in un umanoide Piccolo o Medio oppure per tornare alla sua forma naturale. Senza ali, l'immondo perde la sua velocità di volare. Le sue statistiche, a eccezione di taglia e velocità, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/succubus-incubus.png",
@@ -38083,7 +38133,7 @@
       },
       {
         "name": "Balzo",
-        "desc": "Se la tigre si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono. Se il bersaglio è prono, la tigre può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se la tigre si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -38125,6 +38175,12 @@
             "damage_dice": "1d8+3"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, la tigre può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/tiger.png",
@@ -38367,7 +38423,7 @@
     "special_abilities": [
       {
         "name": "Carica travolgente",
-        "desc": "Se il triceratopo si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un'incornata nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono. Se il bersaglio è prono, il triceratopo può effettuare un pestone contro di esso come azione bonus."
+        "desc": "Se il triceratopo si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un'incornata nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono."
       }
     ],
     "actions": [
@@ -38400,6 +38456,12 @@
             "damage_dice": "3d10+6"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Carica travolgente — Pestone",
+        "desc": "Se il bersaglio colpito nelle condizioni di Carica travolgente è prono, il triceratopo può effettuare un pestone contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/triceratops.png",
@@ -38923,10 +38985,6 @@
     "xp": 10000,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
-      },
-      {
         "name": "Resistenza leggendaria",
         "desc": "Se il vampiro fallisce un tiro salvezza, può scegliere di superarlo comunque.",
         "usage": {
@@ -39047,6 +39105,10 @@
           "type": "per day",
           "times": 1
         }
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
       }
     ],
     "legendary_actions": [
@@ -39166,10 +39228,6 @@
     "xp": 10000,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
-      },
-      {
         "name": "Resistenza leggendaria",
         "desc": "Se il vampiro fallisce un tiro salvezza, può scegliere di superarlo comunque.",
         "usage": {
@@ -39238,6 +39296,10 @@
           "type": "per day",
           "times": 1
         }
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
       }
     ],
     "legendary_actions": [
@@ -39356,10 +39418,6 @@
     "xp": 10000,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
-      },
-      {
         "name": "Resistenza leggendaria",
         "desc": "Se il vampiro fallisce un tiro salvezza, può scegliere di superarlo comunque.",
         "usage": {
@@ -39384,7 +39442,12 @@
         "desc": "Il vampiro ha i seguenti difetti: Danneggiato dall'acqua corrente. Il vampiro subisce 20 danni da acido se termina il suo turno nell'acqua corrente. Ipersensibilità al sole. Il vampiro subisce 20 danni radiosi quando inizia il suo turno alla luce del sole. Mentre è esposto a tale luce, subisce svantaggio a tiri per colpire e prove di caratteristica. Paletto nel cuore. Se un'arma perforante fatta di legno viene piantata nel cuore del vampiro mentre esso è incapacitato nel suo luogo di riposo, il vampiro rimane paralizzato finché quell'oggetto non viene rimosso. Proibizione. Il vampiro non può entrare in casa di qualcuno se non viene invitato da chi vi risiede."
       }
     ],
-    "actions": [],
+    "actions": [
+      {
+        "name": "Mutaforma",
+        "desc": "Se il vampiro non è esposto alla luce del sole o all'acqua corrente, può usare la sua azione per trasformarsi in un pipistrello Minuscolo o in una nube di nebbia Media, o tornare alla sua forma naturale. Quando assume la forma di pipistrello, il vampiro non può parlare, la sua velocità base sul terreno è pari a 1,5 metri e la sua velocità di volare a 9 metri. Le sue statistiche, a eccezione della taglia e della velocità, non cambiano. Ogni oggetto che indossa si trasforma insieme a lui, a differenza di quelli che trasporta. Se muore, torna alla sua forma naturale. Finché è in forma di nebbia, il vampiro non può effettuare alcuna azione, né parlare o manipolare oggetti. Non ha peso, ha una velocità di volare pari a 6 metri, può fluttuare, entrare nello spazio di una creatura ostile e soffermarvisi. Inoltre, se l'aria può passare attraverso uno spazio, la nebbia può farlo senza comprimersi, ma non può attraversare l'acqua. Dispone di vantaggio ai tiri salvezza su Forza, Destrezza e Costituzione ed è immune a tutti i danni non magici, a eccezione di quelli che subisce dalla luce del sole."
+      }
+    ],
     "legendary_actions": [
       {
         "name": "Movimento",
@@ -40098,7 +40161,7 @@
     "special_abilities": [
       {
         "name": "Carica travolgente",
-        "desc": "Se il cavallo si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli zoccoli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono. Se il bersaglio è prono, il cavallo può effettuare un altro attacco con gli zoccoli contro di esso come azione bonus."
+        "desc": "Se il cavallo si muove di almeno 6 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli zoccoli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono."
       }
     ],
     "actions": [
@@ -40116,6 +40179,12 @@
             "damage_dice": "2d6+4"
           }
         ]
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Carica travolgente — Zoccoli",
+        "desc": "Se il bersaglio colpito nelle condizioni di Carica travolgente è prono, il cavallo può effettuare un altro attacco con gli zoccoli contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/warhorse.png",
@@ -40490,10 +40559,6 @@
     "xp": 1800,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Olfatto acuto",
         "desc": "L'orso mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
       }
@@ -40540,6 +40605,10 @@
             "damage_dice": "2d8+4"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werebear-bear.png",
@@ -40607,10 +40676,6 @@
     "xp": 1800,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Olfatto acuto",
         "desc": "L'orso mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
       }
@@ -40642,6 +40707,10 @@
             "damage_dice": "1d12+4"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werebear-human.png",
@@ -40709,10 +40778,6 @@
     "proficiency_bonus": 3,
     "xp": 1800,
     "special_abilities": [
-      {
-        "name": "Mutaforma",
-        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
       {
         "name": "Olfatto acuto",
         "desc": "L'orso mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
@@ -40806,6 +40871,10 @@
             "damage_dice": "1d12+4"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "L'orso mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-orso o in un orso Grande, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia e della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werebear-hybrid.png",
@@ -40873,10 +40942,6 @@
     "xp": 1100,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Carica (solo in forma di cinghiale o ibrida)",
         "desc": "Se il cinghiale mannaro si muove di almeno 4,5 metri in linea retta verso un bersaglio e poi lo colpisce con le zanne nello stesso turno, il bersaglio subisce 7 (2d6) danni taglienti extra. Se il bersaglio è una creatura, deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono."
       },
@@ -40907,6 +40972,10 @@
             "damage_dice": "2d6+3"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wereboar-boar.png",
@@ -40974,10 +41043,6 @@
     "xp": 1100,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Implacabile",
         "desc": "Se il cinghiale mannaro subisce 14 o meno danni che lo porterebbero a 0 punti ferita, è ridotto invece a 1 punto ferita.",
         "usage": {
@@ -41016,6 +41081,10 @@
             "damage_dice": "2d6+3"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wereboar-human.png",
@@ -41082,10 +41151,6 @@
     "proficiency_bonus": 2,
     "xp": 1100,
     "special_abilities": [
-      {
-        "name": "Mutaforma",
-        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
       {
         "name": "Carica (solo in forma di cinghiale o ibrida)",
         "desc": "Se il cinghiale mannaro si muove di almeno 4,5 metri in linea retta verso un bersaglio e poi lo colpisce con le zanne nello stesso turno, il bersaglio subisce 7 (2d6) danni taglienti extra. Se il bersaglio è una creatura, deve superare un tiro salvezza su Forza con CD 13, altrimenti cade a terra prono."
@@ -41169,6 +41234,10 @@
             "damage_dice": "2d6+3"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il cinghiale mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-cinghiale o in un cinghiale, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wereboar-hybrid.png",
@@ -41243,10 +41312,6 @@
     "proficiency_bonus": 2,
     "xp": 450,
     "special_abilities": [
-      {
-        "name": "Mutaforma",
-        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
       {
         "name": "Olfatto acuto",
         "desc": "Il topo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
@@ -41325,6 +41390,10 @@
             "damage_dice": "1d6+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wererat-human.png",
@@ -41399,10 +41468,6 @@
     "proficiency_bonus": 2,
     "xp": 450,
     "special_abilities": [
-      {
-        "name": "Mutaforma",
-        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
       {
         "name": "Olfatto acuto",
         "desc": "Il topo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
@@ -41530,6 +41595,10 @@
             "damage_dice": "1d6+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wererat-hybrid.png",
@@ -41606,10 +41675,6 @@
     "xp": 450,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Olfatto acuto",
         "desc": "Il topo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto."
       }
@@ -41629,6 +41694,10 @@
             "damage_dice": "1d4+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il topo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-topo o in un topo gigante, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/wererat-rat.png",
@@ -41705,10 +41774,6 @@
     "xp": 1100,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "La tigre mannara dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       }
@@ -41769,6 +41834,10 @@
             "damage_dice": "1d8+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/weretiger-human.png",
@@ -41845,16 +41914,12 @@
     "xp": 1100,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "La tigre mannara dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       },
       {
         "name": "Balzo (solo in forma di tigre o ibrida)",
-        "desc": "Se la tigre mannara si muove di almeno 4,5 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono. Se il bersaglio è prono, la tigre mannara può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se la tigre mannara si muove di almeno 4,5 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -41958,6 +42023,16 @@
             "damage_dice": "1d8+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo (solo in forma di tigre o ibrida) — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, la tigre mannara può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/weretiger-hybrid.png",
@@ -42034,16 +42109,12 @@
     "xp": 1100,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "La tigre mannara dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       },
       {
         "name": "Balzo (solo in forma di tigre o ibrida)",
-        "desc": "Se la tigre mannara si muove di almeno 4,5 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono. Se il bersaglio è prono, la tigre mannara può effettuare un attacco con il morso contro di esso come azione bonus.",
+        "desc": "Se la tigre mannara si muove di almeno 4,5 metri in linea retta verso una creatura e poi la colpisce con un attacco con gli artigli nello stesso turno, quel bersaglio deve superare un tiro salvezza su Forza con CD 14, altrimenti cade a terra prono.",
         "dc": {
           "dc_type": {
             "index": "str",
@@ -42085,6 +42156,16 @@
             "damage_dice": "1d8+3"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "La tigre mannara può usare la sua azione per trasformarsi in un ibrido umanoide-tigre o in una tigre, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della taglia, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Balzo (solo in forma di tigre o ibrida) — Morso",
+        "desc": "Se il bersaglio colpito nelle condizioni di Balzo è prono, la tigre mannara può effettuare un attacco con il morso contro di esso come azione bonus."
       }
     ],
     "image": "/api/images/monsters/weretiger-tiger.png",
@@ -42152,10 +42233,6 @@
     "xp": 700,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "Il lupo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       }
@@ -42208,6 +42285,10 @@
             }
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werewolf-human.png",
@@ -42275,10 +42356,6 @@
     "xp": 700,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "Il lupo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       }
@@ -42330,6 +42407,10 @@
             "damage_dice": "2d4+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werewolf-hybrid.png",
@@ -42397,10 +42478,6 @@
     "xp": 700,
     "special_abilities": [
       {
-        "name": "Mutaforma",
-        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
-      },
-      {
         "name": "Udito e olfatto acuti",
         "desc": "Il lupo mannaro dispone di vantaggio alle prove di Saggezza (Percezione) basate sull'olfatto o sull'udito."
       }
@@ -42420,6 +42497,10 @@
             "damage_dice": "1d8+2"
           }
         ]
+      },
+      {
+        "name": "Mutaforma",
+        "desc": "Il lupo mannaro può usare la sua azione per trasformarsi in un ibrido umanoide-lupo o in un lupo, o per tornare alla sua forma naturale, che è umanoide. Le sue statistiche, a eccezione della CA, restano le stesse in ogni forma. Ogni oggetto che indossa o trasporta non viene trasformato. Se muore, torna alla sua forma naturale."
       }
     ],
     "image": "/api/images/monsters/werewolf-wolf.png",
@@ -42857,19 +42938,6 @@
     "xp": 450,
     "special_abilities": [
       {
-        "name": "Assorbire vita",
-        "desc": "Con un'azione bonus, il fuoco fatuo può prendere di mira una creatura nel suo campo visivo in un raggio di 1,5 metri che abbia 0 punti ferita e sia ancora viva. Il bersaglio deve superare un tiro salvezza su Costituzione con CD 10 contro questa magia, altrimenti muore. Se il bersaglio muore, il fuoco fatuo recupera 10 (3d6) punti ferita.",
-        "dc": {
-          "dc_type": {
-            "index": "con",
-            "name": "COS",
-            "url": "/api/2014/ability-scores/con"
-          },
-          "dc_value": 10,
-          "success_type": "none"
-        }
-      },
-      {
         "name": "Effimero",
         "desc": "Il fuoco fatuo non può indossare o trasportare niente."
       },
@@ -42879,7 +42947,7 @@
       },
       {
         "name": "Illuminazione variabile",
-        "desc": "Il fuoco fatuo proietta luce intensa in un raggio da 1,5 a 6 metri e luce fioca per un numero aggiuntivo di metri pari al raggio scelto. Il fuoco fatuo può alterare il raggio con un'azione bonus."
+        "desc": "Il fuoco fatuo proietta luce intensa in un raggio da 1,5 a 6 metri e luce fioca per un numero aggiuntivo di metri pari al raggio scelto."
       }
     ],
     "actions": [
@@ -42901,6 +42969,25 @@
       {
         "name": "Invisibilità",
         "desc": "Il fuoco fatuo e la sua luce diventano magicamente invisibili finché esso non attacca, non usa Assorbire vita o non perde la concentrazione (come se si concentrasse su un incantesimo)."
+      }
+    ],
+    "bonus_actions": [
+      {
+        "name": "Assorbire vita",
+        "desc": "Con un'azione bonus, il fuoco fatuo può prendere di mira una creatura nel suo campo visivo in un raggio di 1,5 metri che abbia 0 punti ferita e sia ancora viva. Il bersaglio deve superare un tiro salvezza su Costituzione con CD 10 contro questa magia, altrimenti muore. Se il bersaglio muore, il fuoco fatuo recupera 10 (3d6) punti ferita.",
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "COS",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "dc_value": 10,
+          "success_type": "none"
+        }
+      },
+      {
+        "name": "Illuminazione variabile — Variazione del raggio",
+        "desc": "Con Illuminazione variabile, il fuoco fatuo può alterare il raggio con un'azione bonus."
       }
     ],
     "image": "/api/images/monsters/will-o-wisp.png",
