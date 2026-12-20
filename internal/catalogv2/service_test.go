@@ -113,3 +113,15 @@ func TestHTTPAndGRPCShareSnapshotAndFilters(t *testing.T) {
 		t.Fatalf("snapshot: %v %v", doc, err)
 	}
 }
+
+func TestContainerContentsResolveToEquipment(t *testing.T) {
+	rows := []Record{
+		{Kind: "equipment", Slug: "pack", Language: "en", Data: map[string]any{"slug": "pack", "contents": []any{map[string]any{"item": map[string]any{"slug": "rope"}}}}},
+		{Kind: "equipment", Slug: "rope", Language: "en", Data: map[string]any{"slug": "rope"}},
+	}
+	s := New("5e", func(context.Context) ([]Record, error) { return rows, nil }, nil)
+	related, err := s.ListRelated(t.Context(), &pb.ListRelatedRequest{Reference: &pb.Reference{Kind: "equipment", Slug: "pack"}})
+	if err != nil || len(related.GetItems()) != 1 || related.GetItems()[0].GetTarget().GetSlug() != "rope" {
+		t.Fatalf("related: %v %v", related, err)
+	}
+}
