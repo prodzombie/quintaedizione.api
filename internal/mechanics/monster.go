@@ -1,0 +1,246 @@
+package mechanics
+
+import (
+	"fmt"
+	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
+	"strings"
+)
+
+var actionGroups = []struct{ key, economy string }{{"actions", "action"}, {"special_abilities", "passive"}, {"bonus_actions", "bonus_action"}, {"reactions", "reaction"}, {"legendary_actions", "legendary_action"}}
+
+func projectMonster(m *v2.Mechanics, edition, language string, o object) {
+	s := &v2.MonsterStats{HitPoints: ptr(o["hit_points"]), Xp: ptr(o["xp"]), ProficiencyBonus: ptr(o["proficiency_bonus"])}
+	m.Monster = s
+	if v := value(o["hit_points_roll"]); v != nil {
+		s.HitRoll = v.GetDice()
+	}
+	if s.HitRoll == nil {
+		if v := value(o["hit_dice"]); v != nil {
+			s.HitRoll = v.GetDice()
+		}
+	}
+	if cr, ok := number(o["challenge_rating"]); ok {
+		s.ChallengeRating = &cr
+	}
+	for _, a := range objects(o["armor_class"]) {
+		d := &v2.Defense{Type: str(a["type"]), Value: integer(a["value"]), Spell: ref("spells", a["spell"])}
+		for _, r := range arr(a["armor"]) {
+			if ri := ref("equipment", r); ri != nil {
+				d.Equipment = append(d.Equipment, ri)
+			}
+		}
+		s.ArmorClass = append(s.ArmorClass, d)
+	}
+	for _, ability := range []string{"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"} {
+		if v := value(o[ability]); v != nil {
+			s.Abilities = append(s.Abilities, stat(ability, v))
+		}
+	}
+	for _, group := range []struct {
+		key string
+		out *[]*v2.StatValue
+	}{{"speed", &s.Speeds}, {"senses", &s.Senses}} {
+		data := obj(o[group.key])
+		for _, k := range keys(data) {
+			v := value(data[k])
+			if mm := parseMeasure(str(data[k])); mm != nil {
+				v = &v2.Value{Value: &v2.Value_Measure{Measure: mm}}
+			}
+			if v != nil {
+				*group.out = append(*group.out, stat(k, v))
+			}
+		}
+	}
+	for _, p := range objects(o["proficiencies"]) {
+		s.Proficiencies = append(s.Proficiencies, stat(refSlug(p["proficiency"]), value(p["value"])))
+	}
+	s.Resistances = stringList(o["damage_resistances"])
+	s.Immunities = stringList(o["damage_immunities"])
+	s.Vulnerabilities = stringList(o["damage_vulnerabilities"])
+	for _, r := range arr(o["condition_immunities"]) {
+		if ri := ref("conditions", r); ri != nil {
+			s.ConditionImmunities = append(s.ConditionImmunities, ri)
+		}
+	}
+	names := map[string][]string{}
+	spellNames := map[string]*v2.Reference{}
+	for _, group := range actionGroups {
+		for i, a := range objects(o[group.key]) {
+			id := fmt.Sprintf("%s-%d", group.key, i+1)
+			name := strings.ToLower(str(a["name"]))
+			names[name] = append(names[name], id)
+			for _, sp := range objects(obj(a["spellcasting"])["spells"]) {
+				spellNames[strings.ToLower(str(sp["name"]))] = ref("spells", sp)
+			}
+		}
+	}
+	actionRef := func(a object) *v2.ActionUse {
+		name := str(a["action_name"])
+		matches := names[strings.ToLower(name)]
+		u := &v2.ActionUse{Count: integer(a["count"]), Note: str(a["desc"])}
+		if len(matches) == 1 {
+			u.ActionId = matches[0]
+		} else if sp := spellNames[strings.ToLower(name)]; sp != nil {
+			u.Spell = sp
+		} else {
+			u.Note = name + " " + u.Note
+		}
+		return u
+	}
+	for _, group := range actionGroups {
+		for i, a := range objects(o[group.key]) {
+			id := fmt.Sprintf("%s-%d", group.key, i+1)
+			act := &v2.Action{Id: id, Name: str(a["name"]), Activation: &v2.Activation{Economy: group.economy}, Partial: true}
+			if raw := obj(a["usage"]); raw != nil {
+				if r := usage(id, raw); r != nil {
+					m.Resources = append(m.Resources, r)
+					act.Activation.Costs = append(act.Activation.Costs, &v2.Cost{Resource: r.Id, Amount: fixed(1)})
+				}
+			}
+			addActionEvents(act, a)
+			for _, nested := range objects(a["attacks"]) {
+				addActionEvents(act, nested)
+			}
+			for _, use := range objects(a["actions"]) {
+				act.Sequence = append(act.Sequence, actionRef(use))
+			}
+			if choice := obj(a["action_options"]); choice != nil {
+				c := &v2.Choice{Id: "action_options", Count: integer(choice["choose"])}
+				for _, op := range objects(obj(choice["from"])["options"]) {
+					s := &v2.Selection{}
+					for _, item := range objects(op["items"]) {
+						s.Actions = append(s.Actions, actionRef(item))
+					}
+					if op["action_name"] != nil {
+						s.Actions = append(s.Actions, actionRef(op))
+					}
+					c.Options = append(c.Options, s)
+				}
+				act.Choices = append(act.Choices, c)
+			}
+			for _, key := range []string{"options", "damage"} {
+				for _, options := range objects(a[key]) {
+					if options["choose"] == nil {
+						continue
+					}
+					c := &v2.Choice{Id: key, Count: integer(options["choose"])}
+					for _, op := range objects(obj(options["from"])["options"]) {
+						s := &v2.Selection{Note: str(op["notes"])}
+						if d := damage(op); d != nil {
+							s.Effects = append(s.Effects, hurt(d, "", ""))
+						}
+						for _, raw := range objects(op["damage"]) {
+							if d := damage(raw); d != nil {
+								s.Effects = append(s.Effects, hurt(d, "", ""))
+							}
+						}
+						c.Options = append(c.Options, s)
+					}
+					act.Choices = append(act.Choices, c)
+				}
+			}
+			if casting := obj(a["spellcasting"]); casting != nil {
+				projectCasting(m, act, casting)
+			}
+			m.Actions = append(m.Actions, act)
+		}
+	}
+}
+
+func stringList(v any) []string {
+	var out []string
+	for _, a := range arr(v) {
+		if s := str(a); s != "" {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func addActionEvents(act *v2.Action, a object) {
+	event := &v2.Event{Id: fmt.Sprintf("event-%d", len(act.Events)+1), Partial: true}
+	if b := ptr(a["attack_bonus"]); b != nil {
+		event.Check = &v2.Check{Actor: "actor", Check: &v2.Check_Attack{Attack: &v2.Attack{Bonus: b}}}
+	}
+	save := obj(a["dc"])
+	if save != nil && event.Check == nil {
+		event.Check = checkSave(save, false)
+	}
+	outcome, success := "", ""
+	if event.Check.GetAttack() != nil {
+		outcome = "hit"
+	} else if event.Check.GetSave() != nil {
+		outcome = "failure"
+		success = str(save["success_type"])
+	}
+	for _, raw := range objects(a["damage"]) {
+		if d := damage(raw); d != nil {
+			if specific := obj(raw["dc"]); specific != nil {
+				act.Events = append(act.Events, &v2.Event{Id: fmt.Sprintf("damage-%d", len(act.Events)+1), Check: checkSave(specific, false), Effects: []*v2.Effect{hurt(d, "failure", str(specific["success_type"]))}, Partial: true})
+			} else {
+				event.Effects = append(event.Effects, hurt(d, outcome, success))
+			}
+		}
+	}
+	if event.Check != nil || len(event.Effects) > 0 {
+		act.Events = append(act.Events, event)
+	}
+	if save != nil && event.Check.GetAttack() != nil {
+		act.Events = append(act.Events, &v2.Event{Id: "save", Check: checkSave(save, false), Partial: true})
+	}
+}
+func usage(id string, o object) *v2.Resource {
+	r := &v2.Resource{Id: id}
+	switch str(o["type"]) {
+	case "per day":
+		r.Capacity = value(o["times"])
+		r.Recovery = []*v2.Recovery{{When: "day", Amount: r.Capacity}}
+	case "recharge on roll":
+		r.Capacity = fixed(1)
+		r.Recovery = []*v2.Recovery{{When: "recharge_roll", Amount: value(o["dice"]), MinimumRoll: ptr(o["min_value"])}}
+	case "recharge after rest":
+		r.Capacity = fixed(1)
+		for _, rest := range stringList(o["rest_types"]) {
+			r.Recovery = append(r.Recovery, &v2.Recovery{When: rest + "_rest", Amount: fixed(1)})
+		}
+	default:
+		return nil
+	}
+	return r
+}
+func projectCasting(m *v2.Mechanics, act *v2.Action, o object) {
+	slots := obj(o["slots"])
+	for _, k := range keys(slots) {
+		id := act.Id + "-slot-" + k
+		c := value(slots[k])
+		m.Resources = append(m.Resources, &v2.Resource{Id: id, Capacity: c, Recovery: []*v2.Recovery{{When: "long_rest", Amount: c}}})
+	}
+	for i, s := range objects(o["spells"]) {
+		ref := ref("spells", s)
+		if ref == nil {
+			continue
+		}
+		cast := &v2.Cast{Spell: ref, Ability: refSlug(o["ability"]), AttackBonus: ptr(o["modifier"]), Level: ptr(s["level"]), Components: stringList(o["components_required"])}
+		if o["dc"] != nil {
+			cast.SaveDc = dc(o["dc"])
+		}
+		u := obj(s["usage"])
+		cast.Mode = str(u["type"])
+		if r := usage(fmt.Sprintf("%s-spell-%d", act.Id, i+1), u); r != nil {
+			m.Resources = append(m.Resources, r)
+			cast.Resource = r.Id
+		} else if cast.Level != nil && *cast.Level > 0 && slots[fmt.Sprint(*cast.Level)] != nil {
+			cast.Mode = "slot"
+			cast.Resource = fmt.Sprintf("%s-slot-%d", act.Id, *cast.Level)
+		} else if cast.Level != nil && *cast.Level == 0 {
+			cast.Mode = "at_will"
+		}
+		g := castGrant(cast)
+		g.Activation = &v2.Activation{Economy: act.Activation.Economy}
+		if cast.Resource != "" {
+			g.Activation.Costs = []*v2.Cost{{Resource: cast.Resource, Amount: fixed(1)}}
+		}
+		act.Grants = append(act.Grants, g)
+		m.Grants = append(m.Grants, g)
+	}
+}

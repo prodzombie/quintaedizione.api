@@ -1,0 +1,152 @@
+package mechanics
+
+import (
+	"fmt"
+	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
+	"strings"
+)
+
+func projectGrants(m *v2.Mechanics, edition, kind string, o object) {
+	for _, field := range []struct{ key, kind string }{{"proficiencies", "proficiencies"}, {"starting_proficiencies", "proficiencies"}, {"languages", "languages"}, {"traits", "traits"}, {"racial_traits", "traits"}, {"saving_throws", "ability-scores"}, {"feat", "feats"}} {
+		for _, r := range objects(o[field.key]) {
+			if g := grant(ref(field.kind, r)); g != nil {
+				m.Grants = append(m.Grants, g)
+			}
+		}
+	}
+	for _, raw := range objects(o["starting_equipment"]) {
+		if g := grant(ref("equipment", raw["equipment"])); g != nil {
+			g.Quantity = ptr(raw["quantity"])
+			m.Grants = append(m.Grants, g)
+		}
+	}
+	for _, key := range []string{"proficiency_choices", "language_options", "ability_bonus_options", "starting_equipment_options", "equipment_options", "size_options", "prerequisite_options"} {
+		for i, raw := range objects(o[key]) {
+			m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), raw, ""))
+		}
+	}
+	for _, specific := range []string{"trait_specific", "feature_specific"} {
+		for _, key := range keys(obj(o[specific])) {
+			raw := obj(o[specific])[key]
+			for i, x := range objects(raw) {
+				if x["choose"] != nil {
+					m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), x, ""))
+				}
+			}
+		}
+	}
+	for _, raw := range objects(o["ability_bonuses"]) {
+		if mod := abilityBonus(raw); mod != nil {
+			m.Modifiers = append(m.Modifiers, mod)
+		}
+	}
+	m.Requirements = append(m.Requirements, requirements(o["prerequisites"])...)
+	if n := ptr(o["hit_die"]); n != nil {
+		m.Statistics = append(m.Statistics, stat("hit_die", die(1, *n, 0)))
+	}
+	if n, ok := number(o["speed"]); ok {
+		m.Modifiers = append(m.Modifiers, &v2.Modifier{Statistic: "speed.walk", Operation: "replace", Value: measured(n, "ft", "length"), Target: "self"})
+	}
+	if kind == "traits" {
+		for _, s := range objects(o["spells"]) {
+			if r := ref("spells", s["spell"]); r != nil {
+				cast := &v2.Cast{Spell: r}
+				g := castGrant(cast)
+				if uses := str(s["uses"]); uses != "" {
+					var capacity *v2.Value
+					if uses == "Proficiency Bonus" {
+						capacity = statistic("proficiency_bonus")
+					} else {
+						capacity = value(uses)
+					}
+					if capacity != nil {
+						cast.Resource = "spell-" + r.Slug
+						recovery := strings.ReplaceAll(strings.ToLower(str(s["recovery"])), " ", "_")
+						m.Resources = append(m.Resources, &v2.Resource{Id: cast.Resource, Capacity: capacity, Recovery: []*v2.Recovery{{When: recovery, Amount: capacity}}})
+						g.Activation = &v2.Activation{Costs: []*v2.Cost{{Resource: cast.Resource, Amount: fixed(1)}}}
+					}
+				}
+				m.Grants = append(m.Grants, g)
+			}
+		}
+	}
+}
+func requirementCondition(s string) *v2.Requirement {
+	return &v2.Requirement{Rule: &v2.Requirement_Condition{Condition: s}}
+}
+func abilityBonus(o object) *v2.Modifier {
+	r := refSlug(o["ability_score"])
+	if r == "" {
+		return nil
+	}
+	return &v2.Modifier{Statistic: r, Operation: "add", Value: value(o["bonus"]), Target: "self"}
+}
+func requirements(v any) []*v2.Requirement {
+	var out []*v2.Requirement
+	for _, p := range objects(v) {
+		if a := refSlug(p["ability_score"]); a != "" {
+			out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: a, Comparison: "at_least", Value: value(p["minimum_score"])}}})
+		}
+		for _, key := range []string{"spell", "feature"} {
+			if p[key] != nil {
+				r := ref(key+"s", p[key])
+				if r != nil {
+					out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: r}})
+				}
+			}
+		}
+		if n := value(p["minimum_level"]); n != nil {
+			out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: "character_level", Comparison: "at_least", Value: n}}})
+		}
+	}
+	return out
+}
+func choice(id string, o object, kind string) *v2.Choice {
+	c := &v2.Choice{Id: id, Count: integer(o["choose"]), Repeatable: boolPtr(o["repeatable"])}
+	if k := str(o["type"]); k != "" {
+		kind = k
+	}
+	source := obj(o["from"])
+	if cat := ref("equipment-categories", source["equipment_category"]); cat != nil {
+		c.Options = append(c.Options, &v2.Selection{Category: cat})
+	}
+	if all := str(source["all_of_kind"]); all != "" {
+		c.Options = append(c.Options, &v2.Selection{AllOfKind: all})
+	}
+	for _, raw := range objects(source["options"]) {
+		c.Options = append(c.Options, selection(raw, kind))
+	}
+	return c
+}
+func selection(o object, kind string) *v2.Selection {
+	s := &v2.Selection{Note: str(o["desc"])}
+	if q := obj(o["choice"]); q != nil {
+		s.Choice = choice("nested", q, kind)
+	}
+	for _, item := range objects(o["items"]) {
+		s.Items = append(s.Items, selection(item, kind))
+	}
+	if raw := o["of"]; raw != nil {
+		k := str(o["of_kind"])
+		if k == "" {
+			k = kind
+		}
+		if g := grant(ref(k, raw)); g != nil {
+			g.Quantity = ptr(o["count"])
+			s.Grants = append(s.Grants, g)
+		}
+	}
+	if raw := o["item"]; raw != nil {
+		if g := grant(ref(kind, raw)); g != nil {
+			s.Grants = append(s.Grants, g)
+		}
+	}
+	if raw := abilityBonus(o); raw != nil {
+		s.Grants = append(s.Grants, &v2.Grant{Grant: &v2.Grant_Modifier{Modifier: raw}})
+	}
+	if str(o["option_type"]) == "money" {
+		q, _ := number(o["count"])
+		s.Money = measure(q, str(o["unit"]), "currency")
+	}
+	return s
+}

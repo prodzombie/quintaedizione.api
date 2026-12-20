@@ -1,0 +1,3511 @@
+{
+  "5e": {
+    "magic-items": {
+      "adamantine-armor": {
+        "attunement": false
+      },
+      "ammunition": {
+        "attunement": false
+      },
+      "ammunition-1": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ammunition-2": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ammunition-3": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "amulet-of-health": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "constitution",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "amulet-of-proof-against-detection-and-location": {
+        "attunement": true
+      },
+      "amulet-of-the-planes": {
+        "attunement": true
+      },
+      "animated-shield": {
+        "attunement": true
+      },
+      "apparatus-of-the-crab": {
+        "attunement": false
+      },
+      "armor": {
+        "attunement": false
+      },
+      "armor-1": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-2": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-3": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-of-invulnerability": {
+        "attunement": true
+      },
+      "armor-of-resistance": {
+        "attunement": true
+      },
+      "armor-of-vulnerability": {
+        "attunement": true
+      },
+      "arrow-catching-shield": {
+        "attunement": true
+      },
+      "arrow-of-slaying": {
+        "attunement": false
+      },
+      "bag-of-beans": {
+        "attunement": false
+      },
+      "bag-of-devouring": {
+        "attunement": false
+      },
+      "bag-of-holding": {
+        "attunement": false
+      },
+      "bag-of-tricks": {
+        "attunement": false
+      },
+      "bag-of-tricks-gray": {
+        "attunement": false
+      },
+      "bag-of-tricks-rust": {
+        "attunement": false
+      },
+      "bag-of-tricks-tan": {
+        "attunement": false
+      },
+      "bead-of-force": {
+        "attunement": false
+      },
+      "belt-of-dwarvenkind": {
+        "attunement": true
+      },
+      "belt-of-giant-strength": {
+        "attunement": true
+      },
+      "belt-of-giant-strength-hill": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 21
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "belt-of-giant-strength-stone": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 23
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "belt-of-giant-strength-frost": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 23
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "belt-of-giant-strength-fire": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 25
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "belt-of-giant-strength-cloud": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 27
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "belt-of-giant-strength-storm": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 29
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "berserker-axe": {
+        "attunement": true
+      },
+      "boots-of-elvenkind": {
+        "attunement": false
+      },
+      "boots-of-levitation": {
+        "attunement": true
+      },
+      "boots-of-speed": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "speed.walk",
+            "operation": "multiply",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "minutes",
+            "capacity": {
+              "fixed": 10
+            },
+            "recovery": [
+              {
+                "when": "long_rest",
+                "amount": {
+                  "fixed": 10
+                }
+              }
+            ]
+          }
+        ],
+        "activations": [
+          {
+            "economy": "bonus_action"
+          }
+        ]
+      },
+      "boots-of-striding-and-springing": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "speed.walk",
+            "operation": "minimum",
+            "value": {
+              "measure": {
+                "quantity": 30,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "boots-of-the-winterlands": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.cold",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "bowl-of-commanding-water-elementals": {
+        "attunement": false
+      },
+      "bracers-of-archery": {
+        "attunement": true
+      },
+      "bracers-of-defense": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "unarmored_unshielded"
+            }
+          }
+        ]
+      },
+      "brazier-of-commanding-fire-elementals": {
+        "attunement": false
+      },
+      "brooch-of-shielding": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.force",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "broom-of-flying": {
+        "attunement": false
+      },
+      "candle-of-invocation": {
+        "attunement": true
+      },
+      "cape-of-the-mountebank": {
+        "attunement": false
+      },
+      "carpet-of-flying": {
+        "attunement": false
+      },
+      "carpet-of-flying-3x5": {
+        "attunement": false
+      },
+      "carpet-of-flying-4x6": {
+        "attunement": false
+      },
+      "carpet-of-flying-5x7": {
+        "attunement": false
+      },
+      "carpet-of-flying-6x9": {
+        "attunement": false
+      },
+      "censer-of-controlling-air-elementals": {
+        "attunement": false
+      },
+      "chime-of-opening": {
+        "attunement": false
+      },
+      "circlet-of-blasting": {
+        "attunement": false
+      },
+      "cloak-of-arachnida": {
+        "attunement": true
+      },
+      "cloak-of-displacement": {
+        "attunement": true
+      },
+      "cloak-of-elvenkind": {
+        "attunement": true
+      },
+      "cloak-of-protection": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "cloak-of-the-bat": {
+        "attunement": true
+      },
+      "cloak-of-the-manta-ray": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "speed.swim",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "hood_up"
+            }
+          }
+        ]
+      },
+      "crystal-ball": {
+        "attunement": true
+      },
+      "crystal-ball-of-mind-reading": {
+        "attunement": true
+      },
+      "crystal-ball-of-telepathy": {
+        "attunement": true
+      },
+      "crystal-ball-of-true-seeing": {
+        "attunement": true
+      },
+      "cube-of-force": {
+        "attunement": true
+      },
+      "cubic-gate": {
+        "attunement": false
+      },
+      "dagger-of-venom": {
+        "attunement": false
+      },
+      "dancing-sword": {
+        "attunement": true
+      },
+      "decanter-of-endless-water": {
+        "attunement": false
+      },
+      "deck-of-illusions": {
+        "attunement": false
+      },
+      "deck-of-many-things": {
+        "attunement": false
+      },
+      "defender": {
+        "attunement": true
+      },
+      "demon-armor": {
+        "attunement": true
+      },
+      "dimensional-shackles": {
+        "attunement": false
+      },
+      "dragon-scale-mail": {
+        "attunement": true
+      },
+      "dragon-scale-mail-black": {
+        "attunement": true
+      },
+      "dragon-scale-mail-blue": {
+        "attunement": true
+      },
+      "dragon-scale-mail-brass": {
+        "attunement": true
+      },
+      "dragon-scale-mail-bronze": {
+        "attunement": true
+      },
+      "dragon-scale-mail-copper": {
+        "attunement": true
+      },
+      "dragon-scale-mail-gold": {
+        "attunement": true
+      },
+      "dragon-scale-mail-green": {
+        "attunement": true
+      },
+      "dragon-scale-mail-red": {
+        "attunement": true
+      },
+      "dragon-scale-mail-silver": {
+        "attunement": true
+      },
+      "dragon-scale-mail-white": {
+        "attunement": true
+      },
+      "dragon-slayer": {
+        "attunement": false
+      },
+      "dust-of-disappearance": {
+        "attunement": false
+      },
+      "dust-of-dryness": {
+        "attunement": false
+      },
+      "dust-of-sneezing-and-choking": {
+        "attunement": false
+      },
+      "dwarven-plate": {
+        "attunement": false
+      },
+      "dwarven-thrower": {
+        "attunement": true
+      },
+      "efficient-quiver": {
+        "attunement": false
+      },
+      "efreeti-bottle": {
+        "attunement": false
+      },
+      "elemental-gem": {
+        "attunement": false
+      },
+      "elemental-gem-air": {
+        "attunement": false
+      },
+      "elemental-gem-earth": {
+        "attunement": false
+      },
+      "elemental-gem-fire": {
+        "attunement": false
+      },
+      "elemental-gem-water": {
+        "attunement": false
+      },
+      "elven-chain": {
+        "attunement": false
+      },
+      "eversmoking-bottle": {
+        "attunement": false
+      },
+      "eyes-of-charming": {
+        "attunement": true
+      },
+      "eyes-of-minute-seeing": {
+        "attunement": false
+      },
+      "eyes-of-the-eagle": {
+        "attunement": true
+      },
+      "feather-token": {
+        "attunement": false
+      },
+      "feather-token-anchor": {
+        "attunement": false
+      },
+      "feather-token-bird": {
+        "attunement": false
+      },
+      "feather-token-fan": {
+        "attunement": false
+      },
+      "feather-token-swan-boat": {
+        "attunement": false
+      },
+      "feather-token-tree": {
+        "attunement": false
+      },
+      "feather-token-whip": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-bronze-griffon": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-ebony-fly": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-golden-lions": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-ivory-goats": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-marble-elephant": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-obsidian-steed": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-onyx-dog": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-serpentine-owl": {
+        "attunement": false
+      },
+      "figurine-of-wondrous-power-silver-raven": {
+        "attunement": false
+      },
+      "flame-tongue": {
+        "attunement": true
+      },
+      "folding-boat": {
+        "attunement": false
+      },
+      "frost-brand": {
+        "attunement": true
+      },
+      "gauntlets-of-ogre-power": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "gem-of-brightness": {
+        "attunement": false
+      },
+      "gem-of-seeing": {
+        "attunement": true
+      },
+      "giant-slayer": {
+        "attunement": false
+      },
+      "glamoured-studded-leather-armor": {
+        "attunement": false
+      },
+      "gloves-of-missile-snaring": {
+        "attunement": true
+      },
+      "gloves-of-swimming-and-climbing": {
+        "attunement": true
+      },
+      "goggles-of-night": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "senses.darkvision",
+            "operation": "add",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "hammer-of-thunderbolts": {
+        "attunement": false
+      },
+      "handy-haversack": {
+        "attunement": false
+      },
+      "hat-of-disguise": {
+        "attunement": true
+      },
+      "headband-of-intellect": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "intelligence",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "helm-of-brilliance": {
+        "attunement": true
+      },
+      "helm-of-comprehending-languages": {
+        "attunement": false
+      },
+      "helm-of-telepathy": {
+        "attunement": true
+      },
+      "helm-of-teleportation": {
+        "attunement": true
+      },
+      "holy-avenger": {
+        "attunement": true
+      },
+      "horn-of-blasting": {
+        "attunement": false
+      },
+      "horn-of-valhalla": {
+        "attunement": false
+      },
+      "horn-of-valhalla-silver": {
+        "attunement": false
+      },
+      "horn-of-valhalla-brass": {
+        "attunement": false
+      },
+      "horn-of-valhalla-bronze": {
+        "attunement": false
+      },
+      "horn-of-valhalla-iron": {
+        "attunement": false
+      },
+      "horseshoes-of-a-zephyr": {
+        "attunement": false
+      },
+      "horseshoes-of-speed": {
+        "attunement": false
+      },
+      "immovable-rod": {
+        "attunement": false
+      },
+      "instant-fortress": {
+        "attunement": false
+      },
+      "ioun-stone": {
+        "attunement": true
+      },
+      "ioun-stone-of-absorption": {
+        "attunement": true
+      },
+      "ioun-stone-of-agility": {
+        "attunement": true
+      },
+      "ioun-stone-of-awareness": {
+        "attunement": true
+      },
+      "ioun-stone-of-fortitude": {
+        "attunement": true
+      },
+      "ioun-stone-of-greater-absorption": {
+        "attunement": true
+      },
+      "ioun-stone-of-insight": {
+        "attunement": true
+      },
+      "ioun-stone-of-intellect": {
+        "attunement": true
+      },
+      "ioun-stone-of-leadership": {
+        "attunement": true
+      },
+      "ioun-stone-of-mastery": {
+        "attunement": true
+      },
+      "ioun-stone-of-protection": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "orbiting"
+            }
+          }
+        ]
+      },
+      "ioun-stone-of-regeneration": {
+        "attunement": true
+      },
+      "ioun-stone-of-reserve": {
+        "attunement": true
+      },
+      "ioun-stone-of-strength": {
+        "attunement": true
+      },
+      "ioun-stone-of-sustenance": {
+        "attunement": true
+      },
+      "iron-bands-of-binding": {
+        "attunement": false
+      },
+      "iron-flask": {
+        "attunement": false
+      },
+      "javelin-of-lightning": {
+        "attunement": false
+      },
+      "lantern-of-revealing": {
+        "attunement": false
+      },
+      "luck-blade": {
+        "attunement": true
+      },
+      "mace-of-disruption": {
+        "attunement": true
+      },
+      "mace-of-smiting": {
+        "attunement": false
+      },
+      "mace-of-terror": {
+        "attunement": true
+      },
+      "mantle-of-spell-resistance": {
+        "attunement": true
+      },
+      "manual-of-bodily-health": {
+        "attunement": false
+      },
+      "manual-of-gainful-exercise": {
+        "attunement": false
+      },
+      "manual-of-golems": {
+        "attunement": false
+      },
+      "manual-of-golems-clay": {
+        "attunement": false
+      },
+      "manual-of-golems-flesh": {
+        "attunement": false
+      },
+      "manual-of-golems-iron": {
+        "attunement": false
+      },
+      "manual-of-golems-stone": {
+        "attunement": false
+      },
+      "manual-of-quickness-of-action": {
+        "attunement": false
+      },
+      "marvelous-pigments": {
+        "attunement": false
+      },
+      "medallion-of-thoughts": {
+        "attunement": true
+      },
+      "mirror-of-life-trapping": {
+        "attunement": false
+      },
+      "mithral-armor": {
+        "attunement": false
+      },
+      "necklace-of-adaptation": {
+        "attunement": true
+      },
+      "necklace-of-fireballs": {
+        "attunement": false
+      },
+      "necklace-of-prayer-beads": {
+        "attunement": true
+      },
+      "nine-lives-stealer": {
+        "attunement": true
+      },
+      "oathbow": {
+        "attunement": true
+      },
+      "oil-of-etherealness": {
+        "attunement": false
+      },
+      "oil-of-sharpness": {
+        "attunement": false
+      },
+      "oil-of-slipperiness": {
+        "attunement": false
+      },
+      "pearl-of-power": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "periapt-of-health": {
+        "attunement": false
+      },
+      "periapt-of-proof-against-poison": {
+        "attunement": false
+      },
+      "periapt-of-wound-closure": {
+        "attunement": true
+      },
+      "philter-of-love": {
+        "attunement": false
+      },
+      "pipes-of-haunting": {
+        "attunement": false
+      },
+      "pipes-of-the-sewers": {
+        "attunement": true
+      },
+      "plate-armor-of-etherealness": {
+        "attunement": true
+      },
+      "portable-hole": {
+        "attunement": false
+      },
+      "potion-of-animal-friendship": {
+        "attunement": false
+      },
+      "potion-of-clairvoyance": {
+        "attunement": false
+      },
+      "potion-of-climbing": {
+        "attunement": false
+      },
+      "potion-of-diminution": {
+        "attunement": false
+      },
+      "potion-of-flying": {
+        "attunement": false
+      },
+      "potion-of-gaseous-form": {
+        "attunement": false
+      },
+      "potion-of-giant-strength": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-hill": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-frost": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-stone": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-fire": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-cloud": {
+        "attunement": false
+      },
+      "potion-of-giant-strength-storm": {
+        "attunement": false
+      },
+      "potion-of-growth": {
+        "attunement": false
+      },
+      "potion-of-healing": {
+        "attunement": false
+      },
+      "potion-of-healing-common": {
+        "attunement": false
+      },
+      "potion-of-healing-greater": {
+        "attunement": false
+      },
+      "potion-of-healing-superior": {
+        "attunement": false
+      },
+      "potion-of-healing-supreme": {
+        "attunement": false
+      },
+      "potion-of-heroism": {
+        "attunement": false
+      },
+      "potion-of-invisibility": {
+        "attunement": false
+      },
+      "potion-of-mind-reading": {
+        "attunement": false
+      },
+      "potion-of-poison": {
+        "attunement": false
+      },
+      "potion-of-resistance": {
+        "attunement": false
+      },
+      "potion-of-resistance-acid": {
+        "attunement": false
+      },
+      "potion-of-resistance-cold": {
+        "attunement": false
+      },
+      "potion-of-resistance-fire": {
+        "attunement": false
+      },
+      "potion-of-resistance-force": {
+        "attunement": false
+      },
+      "potion-of-resistance-lightning": {
+        "attunement": false
+      },
+      "potion-of-resistance-necrotic": {
+        "attunement": false
+      },
+      "potion-of-resistance-poison": {
+        "attunement": false
+      },
+      "potion-of-resistance-psychic": {
+        "attunement": false
+      },
+      "potion-of-resistance-radiant": {
+        "attunement": false
+      },
+      "potion-of-resistance-thunder": {
+        "attunement": false
+      },
+      "potion-of-speed": {
+        "attunement": false
+      },
+      "potion-of-water-breathing": {
+        "attunement": false
+      },
+      "restorative-ointment": {
+        "attunement": false
+      },
+      "ring-of-animal-influence": {
+        "attunement": false
+      },
+      "ring-of-djinni-summoning": {
+        "attunement": true
+      },
+      "ring-of-elemental-command": {
+        "attunement": true
+      },
+      "ring-of-elemental-command-air": {
+        "attunement": true
+      },
+      "ring-of-elemental-command-earth": {
+        "attunement": true
+      },
+      "ring-of-elemental-command-fire": {
+        "attunement": true
+      },
+      "ring-of-elemental-command-water": {
+        "attunement": true
+      },
+      "ring-of-evasion": {
+        "attunement": true
+      },
+      "ring-of-feather-falling": {
+        "attunement": true
+      },
+      "ring-of-free-action": {
+        "attunement": true
+      },
+      "ring-of-invisibility": {
+        "attunement": true
+      },
+      "ring-of-jumping": {
+        "attunement": true
+      },
+      "ring-of-mind-shielding": {
+        "attunement": true
+      },
+      "ring-of-protection": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-regeneration": {
+        "attunement": true
+      },
+      "ring-of-resistance": {
+        "attunement": true
+      },
+      "ring-of-resistance-acid": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.acid",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-cold": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.cold",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-fire": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.fire",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-force": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.force",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-lightning": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.lightning",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-necrotic": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.necrotic",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-poison": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.poison",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-psychic": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.psychic",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-radiant": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.radiant",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-resistance-thunder": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.thunder",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-shooting-stars": {
+        "attunement": true
+      },
+      "ring-of-spell-storing": {
+        "attunement": true
+      },
+      "ring-of-spell-turning": {
+        "attunement": true
+      },
+      "ring-of-swimming": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "speed.swim",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 40,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-telekinesis": {
+        "attunement": true
+      },
+      "ring-of-the-ram": {
+        "attunement": true
+      },
+      "ring-of-three-wishes": {
+        "attunement": false
+      },
+      "ring-of-warmth": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.cold",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-water-walking": {
+        "attunement": false
+      },
+      "ring-of-x-ray-vision": {
+        "attunement": true
+      },
+      "robe-of-eyes": {
+        "attunement": true
+      },
+      "robe-of-scintillating-colors": {
+        "attunement": true
+      },
+      "robe-of-stars": {
+        "attunement": true
+      },
+      "robe-of-the-archmagi": {
+        "attunement": true
+      },
+      "robe-of-useful-items": {
+        "attunement": false
+      },
+      "rod-of-absorption": {
+        "attunement": true
+      },
+      "rod-of-alertness": {
+        "attunement": true
+      },
+      "rod-of-lordly-might": {
+        "attunement": true
+      },
+      "rod-of-rulership": {
+        "attunement": true
+      },
+      "rod-of-security": {
+        "attunement": false
+      },
+      "rope-of-climbing": {
+        "attunement": false
+      },
+      "rope-of-entanglement": {
+        "attunement": false
+      },
+      "scarab-of-protection": {
+        "attunement": true
+      },
+      "scimitar-of-speed": {
+        "attunement": true
+      },
+      "shield-of-missile-attraction": {
+        "attunement": true
+      },
+      "slippers-of-spider-climbing": {
+        "attunement": true
+      },
+      "sovereign-glue": {
+        "attunement": false
+      },
+      "spell-scroll": {
+        "attunement": false
+      },
+      "spell-scroll-cantrip": {
+        "attunement": false
+      },
+      "spell-scroll-1st": {
+        "attunement": false
+      },
+      "spell-scroll-2nd": {
+        "attunement": false
+      },
+      "spell-scroll-3rd": {
+        "attunement": false
+      },
+      "spell-scroll-4th": {
+        "attunement": false
+      },
+      "spell-scroll-5th": {
+        "attunement": false
+      },
+      "spell-scroll-6th": {
+        "attunement": false
+      },
+      "spell-scroll-7th": {
+        "attunement": false
+      },
+      "spell-scroll-8th": {
+        "attunement": false
+      },
+      "spell-scroll-9th": {
+        "attunement": false
+      },
+      "spellguard-shield": {
+        "attunement": true
+      },
+      "sphere-of-annihilation": {
+        "attunement": false
+      },
+      "staff-of-charming": {
+        "attunement": true
+      },
+      "staff-of-fire": {
+        "attunement": true
+      },
+      "staff-of-frost": {
+        "attunement": true
+      },
+      "staff-of-healing": {
+        "attunement": true
+      },
+      "staff-of-power": {
+        "attunement": true
+      },
+      "staff-of-striking": {
+        "attunement": true
+      },
+      "staff-of-swarming-insects": {
+        "attunement": true
+      },
+      "staff-of-the-magi": {
+        "attunement": true
+      },
+      "staff-of-the-python": {
+        "attunement": true
+      },
+      "staff-of-the-woodlands": {
+        "attunement": true
+      },
+      "staff-of-thunder-and-lightning": {
+        "attunement": true
+      },
+      "staff-of-withering": {
+        "attunement": true
+      },
+      "stone-of-controlling-earth-elementals": {
+        "attunement": false
+      },
+      "stone-of-good-luck-luckstone": {
+        "attunement": true
+      },
+      "sun-blade": {
+        "attunement": true
+      },
+      "sword-of-life-stealing": {
+        "attunement": true
+      },
+      "sword-of-sharpness": {
+        "attunement": true
+      },
+      "sword-of-wounding": {
+        "attunement": true
+      },
+      "talisman-of-pure-good": {
+        "attunement": true
+      },
+      "talisman-of-the-sphere": {
+        "attunement": true
+      },
+      "talisman-of-ultimate-evil": {
+        "attunement": true
+      },
+      "tome-of-clear-thought": {
+        "attunement": false
+      },
+      "tome-of-leadership-and-influence": {
+        "attunement": false
+      },
+      "tome-of-understanding": {
+        "attunement": false
+      },
+      "trident-of-fish-command": {
+        "attunement": true
+      },
+      "universal-solvent": {
+        "attunement": false
+      },
+      "vicious-weapon": {
+        "attunement": false
+      },
+      "vorpal-sword": {
+        "attunement": true
+      },
+      "wand-of-binding": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-enemy-detection": {
+        "attunement": true
+      },
+      "wand-of-fear": {
+        "attunement": true
+      },
+      "wand-of-fireballs": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ],
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "fireball"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 3
+                },
+                {
+                  "cost": 2,
+                  "level": 4
+                },
+                {
+                  "cost": 3,
+                  "level": 5
+                },
+                {
+                  "cost": 4,
+                  "level": 6
+                },
+                {
+                  "cost": 5,
+                  "level": 7
+                },
+                {
+                  "cost": 6,
+                  "level": 8
+                },
+                {
+                  "cost": 7,
+                  "level": 9
+                }
+              ],
+              "save_dc": {
+                "fixed": 15
+              }
+            },
+            "activation": {
+              "economy": "action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      },
+      "wand-of-lightning-bolts": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ],
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "lightning-bolt"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 3
+                },
+                {
+                  "cost": 2,
+                  "level": 4
+                },
+                {
+                  "cost": 3,
+                  "level": 5
+                },
+                {
+                  "cost": 4,
+                  "level": 6
+                },
+                {
+                  "cost": 5,
+                  "level": 7
+                },
+                {
+                  "cost": 6,
+                  "level": 8
+                },
+                {
+                  "cost": 7,
+                  "level": 9
+                }
+              ],
+              "save_dc": {
+                "fixed": 15
+              }
+            },
+            "activation": {
+              "economy": "action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      },
+      "wand-of-magic-detection": {
+        "attunement": false
+      },
+      "wand-of-magic-missiles": {
+        "attunement": false,
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "magic-missile"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 1
+                },
+                {
+                  "cost": 2,
+                  "level": 2
+                },
+                {
+                  "cost": 3,
+                  "level": 3
+                },
+                {
+                  "cost": 4,
+                  "level": 4
+                },
+                {
+                  "cost": 5,
+                  "level": 5
+                },
+                {
+                  "cost": 6,
+                  "level": 6
+                },
+                {
+                  "cost": 7,
+                  "level": 7
+                }
+              ]
+            },
+            "activation": {
+              "economy": "action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      },
+      "wand-of-paralysis": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-polymorph": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-secrets": {
+        "attunement": false
+      },
+      "wand-of-the-war-mage": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-the-war-mage-1": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-the-war-mage-2": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-the-war-mage-3": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-web": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "wand-of-wonder": {
+        "attunement": true,
+        "requirements": [
+          {
+            "condition": "spellcaster"
+          }
+        ]
+      },
+      "weapon": {
+        "attunement": false
+      },
+      "weapon-1": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "weapon-2": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "weapon-3": {
+        "attunement": false,
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "well-of-many-worlds": {
+        "attunement": false
+      },
+      "wind-fan": {
+        "attunement": false
+      },
+      "winged-boots": {
+        "attunement": true,
+        "modifiers": [
+          {
+            "statistic": "speed.fly",
+            "operation": "replace",
+            "value": {
+              "statistic": "speed.walk"
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "minutes",
+            "capacity": {
+              "fixed": 240
+            },
+            "recovery": [
+              {
+                "when": "12_hours_unused",
+                "amount": {
+                  "fixed": 120
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wings-of-flying": {
+        "attunement": true
+      },
+      "orb-of-dragonkind": {
+        "attunement": true
+      },
+      "shield": {
+        "attunement": false
+      }
+    },
+    "spells": {
+      "shield": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 5
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "shield-of-faith": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "haste": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "speed.all",
+            "operation": "multiply",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "saving_throw.dex",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "longstrider": {
+        "modifiers": [
+          {
+            "statistic": "speed.all",
+            "operation": "add",
+            "value": {
+              "measure": {
+                "quantity": 10,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "mage-armor": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "alternate_ac_dex",
+            "value": {
+              "fixed": 13
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "unarmored"
+            }
+          }
+        ]
+      },
+      "fly": {
+        "modifiers": [
+          {
+            "statistic": "speed.fly",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "wall-of-ice": {
+        "areas": [
+          {
+            "id": "wall",
+            "shape": "wall"
+          },
+          {
+            "id": "cold_air",
+            "shape": "sheet"
+          }
+        ],
+        "events": [
+          {
+            "id": "appearance",
+            "when": "area_created",
+            "area": "wall",
+            "target": "creature",
+            "check": {
+              "actor": "target",
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              }
+            },
+            "effects": [
+              {
+                "damage": {
+                  "type": "cold",
+                  "amount": {
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 10,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 12,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 14,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 16,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "crossing",
+            "when": "cross_area",
+            "area": "cold_air",
+            "target": "creature",
+            "check": {
+              "actor": "target",
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              }
+            },
+            "effects": [
+              {
+                "damage": {
+                  "type": "cold",
+                  "amount": {
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 5,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 6,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 7,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 8,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true,
+            "limit": {
+              "times": 1,
+              "per": "turn",
+              "scope": "creature"
+            }
+          }
+        ]
+      }
+    },
+    "traits": {
+      "infernal-legacy": {
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "thaumaturgy"
+              },
+              "ability": "cha",
+              "level": 0,
+              "mode": "at_will",
+              "resource": ""
+            }
+          },
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "hellish-rebuke"
+              },
+              "ability": "cha",
+              "level": 2,
+              "mode": "limited",
+              "resource": "rebuke"
+            },
+            "requirement": {
+              "statistic": {
+                "statistic": "character_level",
+                "comparison": "at_least",
+                "value": {
+                  "fixed": 3
+                }
+              }
+            }
+          },
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "darkness"
+              },
+              "ability": "cha",
+              "level": 2,
+              "mode": "limited",
+              "resource": "darkness"
+            },
+            "requirement": {
+              "statistic": {
+                "statistic": "character_level",
+                "comparison": "at_least",
+                "value": {
+                  "fixed": 5
+                }
+              }
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "rebuke",
+            "capacity": {
+              "fixed": 1
+            },
+            "recovery": [
+              {
+                "when": "long_rest",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "darkness",
+            "capacity": {
+              "fixed": 1
+            },
+            "recovery": [
+              {
+                "when": "long_rest",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "poisons": {}
+  },
+  "5.5e": {
+    "magic-items": {
+      "ring-of-protection": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "cloak-of-protection": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "bracers-of-defense": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "unarmored_unshielded"
+            }
+          }
+        ]
+      },
+      "amulet-of-health": {
+        "modifiers": [
+          {
+            "statistic": "constitution",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "headband-of-intellect": {
+        "modifiers": [
+          {
+            "statistic": "intelligence",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "gauntlets-of-ogre-power": {
+        "modifiers": [
+          {
+            "statistic": "strength",
+            "operation": "minimum",
+            "value": {
+              "fixed": 19
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "boots-of-striding-and-springing": {
+        "modifiers": [
+          {
+            "statistic": "speed.walk",
+            "operation": "minimum",
+            "value": {
+              "measure": {
+                "quantity": 30,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ring-of-swimming": {
+        "modifiers": [
+          {
+            "statistic": "speed.swim",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 40,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "cloak-of-the-manta-ray": {
+        "modifiers": [
+          {
+            "statistic": "speed.swim",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "goggles-of-night": {
+        "modifiers": [
+          {
+            "statistic": "senses.darkvision",
+            "operation": "add",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "boots-of-speed": {
+        "modifiers": [
+          {
+            "statistic": "speed.all",
+            "operation": "multiply",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "minutes",
+            "capacity": {
+              "fixed": 10
+            },
+            "recovery": [
+              {
+                "when": "long_rest",
+                "amount": {
+                  "fixed": 10
+                }
+              }
+            ]
+          }
+        ],
+        "activations": [
+          {
+            "economy": "bonus_action"
+          }
+        ]
+      },
+      "winged-boots": {
+        "modifiers": [
+          {
+            "statistic": "speed.fly",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 30,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 4
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 4
+                      }
+                    ],
+                    "bonus": 0
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "activations": [
+          {
+            "economy": "magic_action",
+            "costs": [
+              {
+                "resource": "charges",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "boots-of-the-winterlands": {
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.cold",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "brooch-of-shielding": {
+        "modifiers": [
+          {
+            "statistic": "damage_resistance.force",
+            "operation": "grant",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "weapon-1": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "weapon-2": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "weapon-3": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "weapon",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ammunition-1": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ammunition-2": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "ammunition-3": {
+        "modifiers": [
+          {
+            "statistic": "attack_bonus",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          },
+          {
+            "statistic": "attack_damage",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "ammunition",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "shield-1": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "shield",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "shield-2": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "shield",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "shield-3": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "shield",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-1": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 1
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-2": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "armor-3": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 3
+            },
+            "target": "armor",
+            "stacking": "same_source_once"
+          }
+        ]
+      },
+      "wand-of-fireballs": {
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "fireball"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 3
+                },
+                {
+                  "cost": 2,
+                  "level": 4
+                },
+                {
+                  "cost": 3,
+                  "level": 5
+                }
+              ],
+              "save_dc": {
+                "fixed": 15
+              }
+            },
+            "activation": {
+              "economy": "magic_action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      },
+      "wand-of-lightning-bolts": {
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "lightning-bolt"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 3
+                },
+                {
+                  "cost": 2,
+                  "level": 4
+                },
+                {
+                  "cost": 3,
+                  "level": 5
+                }
+              ],
+              "save_dc": {
+                "fixed": 15
+              }
+            },
+            "activation": {
+              "economy": "magic_action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      },
+      "wand-of-magic-missiles": {
+        "grants": [
+          {
+            "cast": {
+              "spell": {
+                "kind": "spells",
+                "slug": "magic-missile"
+              },
+              "resource": "charges",
+              "mode": "charges",
+              "slot_by_cost": [
+                {
+                  "cost": 1,
+                  "level": 1
+                },
+                {
+                  "cost": 2,
+                  "level": 2
+                },
+                {
+                  "cost": 3,
+                  "level": 3
+                }
+              ]
+            },
+            "activation": {
+              "economy": "magic_action"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "charges",
+            "capacity": {
+              "fixed": 7
+            },
+            "recovery": [
+              {
+                "when": "dawn",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 6
+                      }
+                    ],
+                    "bonus": 1
+                  }
+                }
+              }
+            ],
+            "depletion": [
+              {
+                "id": "last-charge",
+                "when": "resource_depleted",
+                "note": "d20 = 1",
+                "effects": [
+                  {
+                    "end": "destroy_item",
+                    "outcome": "roll_1"
+                  }
+                ],
+                "partial": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "spells": {
+      "shield": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 5
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "shield-of-faith": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "haste": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "add",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "speed.all",
+            "operation": "multiply",
+            "value": {
+              "fixed": 2
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "saving_throw.dex",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "longstrider": {
+        "modifiers": [
+          {
+            "statistic": "speed.all",
+            "operation": "add",
+            "value": {
+              "measure": {
+                "quantity": 10,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "mage-armor": {
+        "modifiers": [
+          {
+            "statistic": "armor_class",
+            "operation": "alternate_ac_dex",
+            "value": {
+              "fixed": 13
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "unarmored"
+            }
+          }
+        ]
+      },
+      "fly": {
+        "modifiers": [
+          {
+            "statistic": "speed.fly",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "wall-of-ice": {
+        "areas": [
+          {
+            "id": "wall",
+            "shape": "wall"
+          },
+          {
+            "id": "cold_air",
+            "shape": "sheet"
+          }
+        ],
+        "events": [
+          {
+            "id": "appearance",
+            "when": "area_created",
+            "area": "wall",
+            "target": "creature",
+            "check": {
+              "actor": "target",
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              }
+            },
+            "effects": [
+              {
+                "damage": {
+                  "type": "cold",
+                  "amount": {
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 10,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 12,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 14,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 16,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "crossing",
+            "when": "cross_area",
+            "area": "cold_air",
+            "target": "creature",
+            "check": {
+              "actor": "target",
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              }
+            },
+            "effects": [
+              {
+                "damage": {
+                  "type": "cold",
+                  "amount": {
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 5,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 6,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 7,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 8,
+                                  "sides": 6
+                                }
+                              ],
+                              "bonus": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true,
+            "limit": {
+              "times": 1,
+              "per": "turn",
+              "scope": "creature"
+            }
+          }
+        ]
+      }
+    },
+    "traits": {},
+    "poisons": {
+      "assassins-blood": {
+        "events": [
+          {
+            "id": "exposure",
+            "when": "exposure",
+            "check": {
+              "actor": "target",
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "fixed": 10
+                }
+              }
+            },
+            "effects": [
+              {
+                "damage": {
+                  "type": "poison",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 1,
+                          "sides": 12
+                        }
+                      ],
+                      "bonus": 0
+                    }
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              },
+              {
+                "condition": {
+                  "condition": "poisoned"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 24,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
