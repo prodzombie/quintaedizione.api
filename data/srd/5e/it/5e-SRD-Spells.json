@@ -636,6 +636,14 @@
     "concentration": false,
     "casting_time": "1 ora",
     "level": 8,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "none"
+    },
     "area_of_effect": {
       "type": "cube",
       "size": 200
@@ -731,6 +739,7 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 5,
+    "attack_type": "melee",
     "school": {
       "index": "evocation",
       "name": "Invocazione",
@@ -1855,6 +1864,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 3,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "half"
+    },
     "damage": [
       {
         "damage_type": {
@@ -4354,6 +4371,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 2,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "other"
+    },
     "school": {
       "index": "divination",
       "name": "Divinazione",
@@ -4582,6 +4607,7 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 5,
+    "attack_type": "melee",
     "dc": {
       "dc_type": {
         "index": "cha",
@@ -6475,6 +6501,7 @@
     "concentration": true,
     "casting_time": "1 azione bonus",
     "level": 2,
+    "attack_type": "melee",
     "damage": [
       {
         "damage_type": {
@@ -6623,6 +6650,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 2,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "half"
+    },
     "damage": [
       {
         "damage_type": {
@@ -6933,6 +6968,14 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 7,
+    "dc": {
+      "dc_type": {
+        "index": "cha",
+        "name": "CAR",
+        "url": "/api/2014/ability-scores/cha"
+      },
+      "dc_success": "other"
+    },
     "area_of_effect": {
       "type": "cube",
       "size": 20
@@ -7485,6 +7528,14 @@
     "concentration": false,
     "casting_time": "1 ora",
     "level": 3,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "half"
+    },
     "school": {
       "index": "abjuration",
       "name": "Abiurazione",
@@ -8735,6 +8786,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 8,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none"
+    },
     "area_of_effect": {
       "type": "sphere",
       "size": 30
@@ -9422,6 +9481,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 6,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "other"
+    },
     "school": {
       "index": "enchantment",
       "name": "Ammaliamento",
@@ -9676,6 +9743,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 2,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "none"
+    },
     "school": {
       "index": "transmutation",
       "name": "Trasmutazione",
@@ -12127,6 +12202,14 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 8,
+    "dc": {
+      "dc_type": {
+        "index": "con",
+        "name": "COS",
+        "url": "/api/2014/ability-scores/con"
+      },
+      "dc_success": "other"
+    },
     "school": {
       "index": "enchantment",
       "name": "Ammaliamento",
@@ -13458,6 +13541,14 @@
     "concentration": false,
     "casting_time": "1 azione bonus",
     "level": 1,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "other"
+    },
     "school": {
       "index": "abjuration",
       "name": "Abiurazione",
@@ -13504,6 +13595,7 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 2,
+    "attack_type": "ranged",
     "damage": [
       {
         "damage_type": {
@@ -13731,6 +13823,14 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 5,
+    "dc": {
+      "dc_type": {
+        "index": "cha",
+        "name": "CAR",
+        "url": "/api/2014/ability-scores/cha"
+      },
+      "dc_success": "none"
+    },
     "school": {
       "index": "illusion",
       "name": "Illusione",
@@ -14803,6 +14903,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 3,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "half"
+    },
     "school": {
       "index": "conjuration",
       "name": "Evocazione",
@@ -15959,6 +16067,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 9,
+    "dc": {
+      "dc_type": {
+        "index": "wis",
+        "name": "SAG",
+        "url": "/api/2014/ability-scores/wis"
+      },
+      "dc_success": "none"
+    },
     "school": {
       "index": "transmutation",
       "name": "Trasmutazione",
@@ -16498,6 +16614,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 5,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "other"
+    },
     "school": {
       "index": "evocation",
       "name": "Invocazione",
@@ -16776,6 +16900,14 @@
     "concentration": true,
     "casting_time": "1 azione",
     "level": 2,
+    "dc": {
+      "dc_type": {
+        "index": "dex",
+        "name": "DES",
+        "url": "/api/2014/ability-scores/dex"
+      },
+      "dc_success": "none"
+    },
     "area_of_effect": {
       "type": "cube",
       "size": 20
@@ -17054,6 +17186,14 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 2,
+    "dc": {
+      "dc_type": {
+        "index": "cha",
+        "name": "CAR",
+        "url": "/api/2014/ability-scores/cha"
+      },
+      "dc_success": "none"
+    },
     "area_of_effect": {
       "type": "sphere",
       "size": 15

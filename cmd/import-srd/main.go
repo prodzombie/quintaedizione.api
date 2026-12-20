@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"path"
+	"regexp"
 	"slices"
 	"strings"
 	"syscall"
@@ -199,6 +200,9 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 func normalizeSourceData(value any, collection string) any {
 	switch value := value.(type) {
 	case bson.D:
+		if collection == "monsters" {
+			value = preserveSpellSlug(value)
+		}
 		value = slices.DeleteFunc(value, func(field bson.E) bool {
 			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"
 		})
@@ -230,4 +234,22 @@ func normalizeSourceData(value any, collection string) any {
 	default:
 		return value
 	}
+}
+
+var spellReferenceURL = regexp.MustCompile(`^/api/[0-9]{4}/spells/([a-zA-Z0-9_-]+)$`)
+
+func preserveSpellSlug(fields bson.D) bson.D {
+	var source string
+	for _, field := range fields {
+		switch field.Key {
+		case "index", "slug":
+			return fields
+		case "url":
+			source, _ = field.Value.(string)
+		}
+	}
+	if match := spellReferenceURL.FindStringSubmatch(source); match != nil {
+		return append(fields, bson.E{Key: "slug", Value: match[1]})
+	}
+	return fields
 }
