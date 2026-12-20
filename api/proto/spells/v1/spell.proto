@@ -60,12 +60,14 @@ message Effects {
   Save saving_throw = 2;
   repeated Damage damage = 3;
   map<string, string> heal_at_slot_level = 4;
+  repeated Save additional_saving_throws = 5;
 }
 
 message Save {
   catalog.v1.Reference dc_type = 1;
   optional string dc_success = 2;
   optional string description = 3;
+  optional string trigger = 4;
 }
 
 message Damage {

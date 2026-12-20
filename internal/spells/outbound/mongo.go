@@ -37,6 +37,10 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*spells.Spe
 
 	renameDescription(record.Data)
 	renameDescription(record.Data["dc"])
+	saves, _ := record.Data["additional_saving_throws"].(bson.A)
+	for _, save := range saves {
+		renameDescription(save)
+	}
 	result := spells.Spell(record.Data)
 	result["slug"] = record.Slug
 	return &result, nil

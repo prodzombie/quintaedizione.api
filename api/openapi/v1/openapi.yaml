@@ -1101,6 +1101,7 @@ components:
       properties:
         attack_type: {type: string}
         saving_throw: {$ref: "#/components/schemas/SpellSave"}
+        additional_saving_throws: {type: array, items: {$ref: "#/components/schemas/SpellSave"}}
         damage: {type: array, items: {$ref: "#/components/schemas/SpellDamage"}}
         heal_at_slot_level: {type: object, additionalProperties: {type: string}}
     SpellSave:
@@ -1109,6 +1110,7 @@ components:
         dc_type: {$ref: "#/components/schemas/SRDReference"}
         dc_success: {type: string}
         description: {type: string}
+        trigger: {type: string}
     SpellDamage:
       type: object
       properties:

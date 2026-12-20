@@ -491,13 +491,14 @@ func (x *Duration) GetConcentration() bool {
 }
 
 type Effects struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	AttackType      *string                `protobuf:"bytes,1,opt,name=attack_type,json=attackType,proto3,oneof" json:"attack_type,omitempty"`
-	SavingThrow     *Save                  `protobuf:"bytes,2,opt,name=saving_throw,json=savingThrow,proto3" json:"saving_throw,omitempty"`
-	Damage          []*Damage              `protobuf:"bytes,3,rep,name=damage,proto3" json:"damage,omitempty"`
-	HealAtSlotLevel map[string]string      `protobuf:"bytes,4,rep,name=heal_at_slot_level,json=healAtSlotLevel,proto3" json:"heal_at_slot_level,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	AttackType             *string                `protobuf:"bytes,1,opt,name=attack_type,json=attackType,proto3,oneof" json:"attack_type,omitempty"`
+	SavingThrow            *Save                  `protobuf:"bytes,2,opt,name=saving_throw,json=savingThrow,proto3" json:"saving_throw,omitempty"`
+	Damage                 []*Damage              `protobuf:"bytes,3,rep,name=damage,proto3" json:"damage,omitempty"`
+	HealAtSlotLevel        map[string]string      `protobuf:"bytes,4,rep,name=heal_at_slot_level,json=healAtSlotLevel,proto3" json:"heal_at_slot_level,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	AdditionalSavingThrows []*Save                `protobuf:"bytes,5,rep,name=additional_saving_throws,json=additionalSavingThrows,proto3" json:"additional_saving_throws,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *Effects) Reset() {
@@ -558,11 +559,19 @@ func (x *Effects) GetHealAtSlotLevel() map[string]string {
 	return nil
 }
 
+func (x *Effects) GetAdditionalSavingThrows() []*Save {
+	if x != nil {
+		return x.AdditionalSavingThrows
+	}
+	return nil
+}
+
 type Save struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	DcType        *v1.Reference          `protobuf:"bytes,1,opt,name=dc_type,json=dcType,proto3" json:"dc_type,omitempty"`
 	DcSuccess     *string                `protobuf:"bytes,2,opt,name=dc_success,json=dcSuccess,proto3,oneof" json:"dc_success,omitempty"`
 	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Trigger       *string                `protobuf:"bytes,4,opt,name=trigger,proto3,oneof" json:"trigger,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -614,6 +623,13 @@ func (x *Save) GetDcSuccess() string {
 func (x *Save) GetDescription() string {
 	if x != nil && x.Description != nil {
 		return *x.Description
+	}
+	return ""
+}
+
+func (x *Save) GetTrigger() string {
+	if x != nil && x.Trigger != nil {
+		return *x.Trigger
 	}
 	return ""
 }
@@ -729,24 +745,28 @@ const file_spells_v1_spell_proto_rawDesc = "" +
 	"\x04text\x18\x01 \x01(\tH\x00R\x04text\x88\x01\x01\x12)\n" +
 	"\rconcentration\x18\x02 \x01(\bH\x01R\rconcentration\x88\x01\x01B\a\n" +
 	"\x05_textB\x10\n" +
-	"\x0e_concentration\"\xb8\x02\n" +
+	"\x0e_concentration\"\x83\x03\n" +
 	"\aEffects\x12$\n" +
 	"\vattack_type\x18\x01 \x01(\tH\x00R\n" +
 	"attackType\x88\x01\x01\x122\n" +
 	"\fsaving_throw\x18\x02 \x01(\v2\x0f.spells.v1.SaveR\vsavingThrow\x12)\n" +
 	"\x06damage\x18\x03 \x03(\v2\x11.spells.v1.DamageR\x06damage\x12T\n" +
-	"\x12heal_at_slot_level\x18\x04 \x03(\v2'.spells.v1.Effects.HealAtSlotLevelEntryR\x0fhealAtSlotLevel\x1aB\n" +
+	"\x12heal_at_slot_level\x18\x04 \x03(\v2'.spells.v1.Effects.HealAtSlotLevelEntryR\x0fhealAtSlotLevel\x12I\n" +
+	"\x18additional_saving_throws\x18\x05 \x03(\v2\x0f.spells.v1.SaveR\x16additionalSavingThrows\x1aB\n" +
 	"\x14HealAtSlotLevelEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x0e\n" +
-	"\f_attack_type\"\xa0\x01\n" +
+	"\f_attack_type\"\xcb\x01\n" +
 	"\x04Save\x12.\n" +
 	"\adc_type\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\x06dcType\x12\"\n" +
 	"\n" +
 	"dc_success\x18\x02 \x01(\tH\x00R\tdcSuccess\x88\x01\x01\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tH\x01R\vdescription\x88\x01\x01B\r\n" +
+	"\vdescription\x18\x03 \x01(\tH\x01R\vdescription\x88\x01\x01\x12\x1d\n" +
+	"\atrigger\x18\x04 \x01(\tH\x02R\atrigger\x88\x01\x01B\r\n" +
 	"\v_dc_successB\x0e\n" +
-	"\f_description\"\x96\x03\n" +
+	"\f_descriptionB\n" +
+	"\n" +
+	"\b_trigger\"\x96\x03\n" +
 	"\x06Damage\x126\n" +
 	"\vdamage_type\x18\x01 \x01(\v2\x15.catalog.v1.ReferenceR\n" +
 	"damageType\x12Y\n" +
@@ -802,15 +822,16 @@ var file_spells_v1_spell_proto_depIdxs = []int32{
 	8,  // 10: spells.v1.Effects.saving_throw:type_name -> spells.v1.Save
 	9,  // 11: spells.v1.Effects.damage:type_name -> spells.v1.Damage
 	10, // 12: spells.v1.Effects.heal_at_slot_level:type_name -> spells.v1.Effects.HealAtSlotLevelEntry
-	13, // 13: spells.v1.Save.dc_type:type_name -> catalog.v1.Reference
-	13, // 14: spells.v1.Damage.damage_type:type_name -> catalog.v1.Reference
-	11, // 15: spells.v1.Damage.damage_at_slot_level:type_name -> spells.v1.Damage.DamageAtSlotLevelEntry
-	12, // 16: spells.v1.Damage.damage_at_character_level:type_name -> spells.v1.Damage.DamageAtCharacterLevelEntry
-	17, // [17:17] is the sub-list for method output_type
-	17, // [17:17] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	8,  // 13: spells.v1.Effects.additional_saving_throws:type_name -> spells.v1.Save
+	13, // 14: spells.v1.Save.dc_type:type_name -> catalog.v1.Reference
+	13, // 15: spells.v1.Damage.damage_type:type_name -> catalog.v1.Reference
+	11, // 16: spells.v1.Damage.damage_at_slot_level:type_name -> spells.v1.Damage.DamageAtSlotLevelEntry
+	12, // 17: spells.v1.Damage.damage_at_character_level:type_name -> spells.v1.Damage.DamageAtCharacterLevelEntry
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_spells_v1_spell_proto_init() }
