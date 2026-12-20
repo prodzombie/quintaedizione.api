@@ -152,7 +152,7 @@ func TestImportCanBeRerun(t *testing.T) {
 					t.Fatal(err)
 				}
 				var records []struct {
-					Slug string `json:"index"`
+					Slug string `json:"slug"`
 					Name string `json:"name"`
 				}
 				if err := json.Unmarshal(content, &records); err != nil {

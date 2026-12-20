@@ -1,36 +1,30 @@
 [
   {
-    "index": "darkvision",
+    "slug": "darkvision",
     "races": [
       {
-        "index": "dwarf",
-        "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "slug": "dwarf",
+        "name": "Nano"
       },
       {
-        "index": "elf",
-        "name": "Elfo",
-        "url": "/api/2014/races/elf"
+        "slug": "elf",
+        "name": "Elfo"
       },
       {
-        "index": "gnome",
-        "name": "Gnomo",
-        "url": "/api/2014/races/gnome"
+        "slug": "gnome",
+        "name": "Gnomo"
       },
       {
-        "index": "half-elf",
-        "name": "Mezzelfo",
-        "url": "/api/2014/races/half-elf"
+        "slug": "half-elf",
+        "name": "Mezzelfo"
       },
       {
-        "index": "half-orc",
-        "name": "Mezzorco",
-        "url": "/api/2014/races/half-orc"
+        "slug": "half-orc",
+        "name": "Mezzorco"
       },
       {
-        "index": "tiefling",
-        "name": "Tiefling",
-        "url": "/api/2014/races/tiefling"
+        "slug": "tiefling",
+        "name": "Tiefling"
       }
     ],
     "subraces": [],
@@ -38,16 +32,14 @@
     "desc": [
       "Benefici di una vista superiore nell’oscurità e nelle condizioni di luce fioca. In condizioni di luce fioca, puoi vedere entro 18 metri da te come se ti trovassi in condizioni di luce intensa e nell’oscurità come se ti trovassi in presenza di luce fioca. Nell’oscurità non sei in grado di discernere i colori, ma solo le tonalità di grigio."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/darkvision"
+    "proficiencies": []
   },
   {
-    "index": "dwarven-resilience",
+    "slug": "dwarven-resilience",
     "races": [
       {
-        "index": "dwarf",
-        "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "slug": "dwarf",
+        "name": "Nano"
       }
     ],
     "subraces": [],
@@ -55,16 +47,14 @@
     "desc": [
       "Disponi di vantaggio ai tiri salvezza contro il veleno e di resistenza ai danni da veleno."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/dwarven-resilience"
+    "proficiencies": []
   },
   {
-    "index": "dwarven-combat-training",
+    "slug": "dwarven-combat-training",
     "races": [
       {
-        "index": "dwarf",
-        "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "slug": "dwarf",
+        "name": "Nano"
       }
     ],
     "subraces": [],
@@ -74,35 +64,29 @@
     ],
     "proficiencies": [
       {
-        "index": "battleaxes",
-        "name": "Asce da battaglia",
-        "url": "/api/2014/proficiencies/battleaxes"
+        "slug": "battleaxes",
+        "name": "Asce da battaglia"
       },
       {
-        "index": "handaxes",
-        "name": "Asce",
-        "url": "/api/2014/proficiencies/handaxes"
+        "slug": "handaxes",
+        "name": "Asce"
       },
       {
-        "index": "light-hammers",
-        "name": "Martelli leggeri",
-        "url": "/api/2014/proficiencies/light-hammers"
+        "slug": "light-hammers",
+        "name": "Martelli leggeri"
       },
       {
-        "index": "warhammers",
-        "name": "Martelli da guerra",
-        "url": "/api/2014/proficiencies/warhammers"
+        "slug": "warhammers",
+        "name": "Martelli da guerra"
       }
-    ],
-    "url": "/api/2014/traits/dwarven-combat-training"
+    ]
   },
   {
-    "index": "tool-proficiency",
+    "slug": "tool-proficiency",
     "races": [
       {
-        "index": "dwarf",
-        "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "slug": "dwarf",
+        "name": "Nano"
       }
     ],
     "subraces": [],
@@ -120,39 +104,37 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "smiths-tools",
+              "slug": "smiths-tools",
               "name": "Strumenti da fabbro",
-              "url": "/api/2014/proficiencies/smiths-tools"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "brewers-supplies",
+              "slug": "brewers-supplies",
               "name": "Scorte da birraio",
-              "url": "/api/2014/proficiencies/brewers-supplies"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "masons-tools",
+              "slug": "masons-tools",
               "name": "Strumenti da muratore",
-              "url": "/api/2014/proficiencies/masons-tools"
+              "kind": "proficiencies"
             }
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/tool-proficiency"
+    }
   },
   {
-    "index": "stonecunning",
+    "slug": "stonecunning",
     "races": [
       {
-        "index": "dwarf",
-        "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "slug": "dwarf",
+        "name": "Nano"
       }
     ],
     "subraces": [],
@@ -160,33 +142,29 @@
     "desc": [
       "Ogni volta che effettui una prova di Intelligenza (Storia) relativa all’origine di una struttura in pietra, sei considerato competente nell’abilità Storia e aggiungi il doppio del tuo bonus di competenza alla prova anziché il tuo normale bonus di competenza."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/stonecunning"
+    "proficiencies": []
   },
   {
-    "index": "dwarven-toughness",
+    "slug": "dwarven-toughness",
     "races": [],
     "subraces": [
       {
-        "index": "hill-dwarf",
-        "name": "Nano delle colline",
-        "url": "/api/2014/subraces/hill-dwarf"
+        "slug": "hill-dwarf",
+        "name": "Nano delle colline"
       }
     ],
     "name": "Robustezza nanica",
     "desc": [
       "Il tuo massimo dei punti ferita aumenta di 1 e aumenta di 1 ogni volta che acquisisci un livello."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/dwarven-toughness"
+    "proficiencies": []
   },
   {
-    "index": "keen-senses",
+    "slug": "keen-senses",
     "races": [
       {
-        "index": "elf",
-        "name": "Elfo",
-        "url": "/api/2014/races/elf"
+        "slug": "elf",
+        "name": "Elfo"
       }
     ],
     "subraces": [],
@@ -196,25 +174,21 @@
     ],
     "proficiencies": [
       {
-        "index": "skill-perception",
-        "name": "Abilità: Percezione",
-        "url": "/api/2014/proficiencies/skill-perception"
+        "slug": "skill-perception",
+        "name": "Abilità: Percezione"
       }
-    ],
-    "url": "/api/2014/traits/keen-senses"
+    ]
   },
   {
-    "index": "fey-ancestry",
+    "slug": "fey-ancestry",
     "races": [
       {
-        "index": "elf",
-        "name": "Elfo",
-        "url": "/api/2014/races/elf"
+        "slug": "elf",
+        "name": "Elfo"
       },
       {
-        "index": "half-elf",
-        "name": "Mezzelfo",
-        "url": "/api/2014/races/half-elf"
+        "slug": "half-elf",
+        "name": "Mezzelfo"
       }
     ],
     "subraces": [],
@@ -222,16 +196,14 @@
     "desc": [
       "Disponi di vantaggio ai tiri salvezza per non essere affascinato e non puoi essere addormentato tramite la magia."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/fey-ancestry"
+    "proficiencies": []
   },
   {
-    "index": "trance",
+    "slug": "trance",
     "races": [
       {
-        "index": "elf",
-        "name": "Elfo",
-        "url": "/api/2014/races/elf"
+        "slug": "elf",
+        "name": "Elfo"
       }
     ],
     "subraces": [],
@@ -239,17 +211,15 @@
     "desc": [
       "Gli elfi non hanno bisogno di dormire. Anziché dormire, meditano profondamente per 4 ore al giorno, rimanendo semicoscienti. (Il termine in Comune per tale meditazione è “trance”.) Durante la meditazione possono sognare in un certo senso; questi sogni sono in realtà esercizi mentali che anni di pratica hanno reso automatici. Dopo aver riposato in questo modo, ottieni gli stessi benefici che un umano ottiene da 8 ore di sonno."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/trance"
+    "proficiencies": []
   },
   {
-    "index": "elf-weapon-training",
+    "slug": "elf-weapon-training",
     "races": [],
     "subraces": [
       {
-        "index": "high-elf",
-        "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "slug": "high-elf",
+        "name": "Elfo alto"
       }
     ],
     "name": "Addestramento nelle armi elfiche",
@@ -258,36 +228,30 @@
     ],
     "proficiencies": [
       {
-        "index": "longswords",
-        "name": "Spade lunghe",
-        "url": "/api/2014/proficiencies/longswords"
+        "slug": "longswords",
+        "name": "Spade lunghe"
       },
       {
-        "index": "shortswords",
-        "name": "Spade corte",
-        "url": "/api/2014/proficiencies/shortswords"
+        "slug": "shortswords",
+        "name": "Spade corte"
       },
       {
-        "index": "shortbows",
-        "name": "Archi corti",
-        "url": "/api/2014/proficiencies/shortbows"
+        "slug": "shortbows",
+        "name": "Archi corti"
       },
       {
-        "index": "longbows",
-        "name": "Archi lunghi",
-        "url": "/api/2014/proficiencies/longbows"
+        "slug": "longbows",
+        "name": "Archi lunghi"
       }
-    ],
-    "url": "/api/2014/traits/elf-weapon-training"
+    ]
   },
   {
-    "index": "high-elf-cantrip",
+    "slug": "high-elf-cantrip",
     "races": [],
     "subraces": [
       {
-        "index": "high-elf",
-        "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "slug": "high-elf",
+        "name": "Elfo alto"
       }
     ],
     "name": "Trucchetto",
@@ -304,130 +268,114 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "light",
-                "name": "Luce",
-                "url": "/api/2014/spells/light"
+                "slug": "light",
+                "name": "Luce"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "mage-hand",
-                "name": "Mano magica",
-                "url": "/api/2014/spells/mage-hand"
+                "slug": "mage-hand",
+                "name": "Mano magica"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "mending",
-                "name": "Riparare",
-                "url": "/api/2014/spells/mending"
+                "slug": "mending",
+                "name": "Riparare"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "message",
-                "name": "Messaggio",
-                "url": "/api/2014/spells/message"
+                "slug": "message",
+                "name": "Messaggio"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "minor-illusion",
-                "name": "Illusione minore",
-                "url": "/api/2014/spells/minor-illusion"
+                "slug": "minor-illusion",
+                "name": "Illusione minore"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "acid-splash",
-                "name": "Fiotto acido",
-                "url": "/api/2014/spells/acid-splash"
+                "slug": "acid-splash",
+                "name": "Fiotto acido"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "prestidigitation",
-                "name": "Prestidigitazione",
-                "url": "/api/2014/spells/prestidigitation"
+                "slug": "prestidigitation",
+                "name": "Prestidigitazione"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "ray-of-frost",
-                "name": "Raggio di gelo",
-                "url": "/api/2014/spells/ray-of-frost"
+                "slug": "ray-of-frost",
+                "name": "Raggio di gelo"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "shocking-grasp",
-                "name": "Stretta folgorante",
-                "url": "/api/2014/spells/shocking-grasp"
+                "slug": "shocking-grasp",
+                "name": "Stretta folgorante"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "true-strike",
-                "name": "Colpo accurato",
-                "url": "/api/2014/spells/true-strike"
+                "slug": "true-strike",
+                "name": "Colpo accurato"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "chill-touch",
-                "name": "Tocco gelido",
-                "url": "/api/2014/spells/chill-touch"
+                "slug": "chill-touch",
+                "name": "Tocco gelido"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "dancing-lights",
-                "name": "Luci danzanti",
-                "url": "/api/2014/spells/dancing-lights"
+                "slug": "dancing-lights",
+                "name": "Luci danzanti"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "fire-bolt",
-                "name": "Dardo di fuoco",
-                "url": "/api/2014/spells/fire-bolt"
+                "slug": "fire-bolt",
+                "name": "Dardo di fuoco"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "poison-spray",
-                "name": "Spruzzo velenoso",
-                "url": "/api/2014/spells/poison-spray"
+                "slug": "poison-spray",
+                "name": "Spruzzo velenoso"
               }
             }
           ]
         },
         "type": "spell"
       }
-    },
-    "url": "/api/2014/traits/high-elf-cantrip"
+    }
   },
   {
-    "index": "extra-language",
+    "slug": "extra-language",
     "races": [],
     "subraces": [
       {
-        "index": "high-elf",
-        "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "slug": "high-elf",
+        "name": "Elfo alto"
       }
     ],
     "name": "Linguaggio extra",
@@ -444,127 +392,111 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "dwarvish",
-              "name": "Nanico",
-              "url": "/api/2014/languages/dwarvish"
+              "slug": "dwarvish",
+              "name": "Nanico"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "giant",
-              "name": "Gigante",
-              "url": "/api/2014/languages/giant"
+              "slug": "giant",
+              "name": "Gigante"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "gnomish",
-              "name": "Gnomesco",
-              "url": "/api/2014/languages/gnomish"
+              "slug": "gnomish",
+              "name": "Gnomesco"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "goblin",
-              "name": "Goblin",
-              "url": "/api/2014/languages/goblin"
+              "slug": "goblin",
+              "name": "Goblin"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "halfling",
-              "name": "Halfling",
-              "url": "/api/2014/languages/halfling"
+              "slug": "halfling",
+              "name": "Halfling"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "orc",
-              "name": "Orchesco",
-              "url": "/api/2014/languages/orc"
+              "slug": "orc",
+              "name": "Orchesco"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "abyssal",
-              "name": "Abissale",
-              "url": "/api/2014/languages/abyssal"
+              "slug": "abyssal",
+              "name": "Abissale"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "celestial",
-              "name": "Celestiale",
-              "url": "/api/2014/languages/celestial"
+              "slug": "celestial",
+              "name": "Celestiale"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "draconic",
-              "name": "Draconico",
-              "url": "/api/2014/languages/draconic"
+              "slug": "draconic",
+              "name": "Draconico"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "deep-speech",
-              "name": "Gergo delle profondità",
-              "url": "/api/2014/languages/deep-speech"
+              "slug": "deep-speech",
+              "name": "Gergo delle profondità"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "infernal",
-              "name": "Infernale",
-              "url": "/api/2014/languages/infernal"
+              "slug": "infernal",
+              "name": "Infernale"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "primordial",
-              "name": "Primordiale",
-              "url": "/api/2014/languages/primordial"
+              "slug": "primordial",
+              "name": "Primordiale"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "sylvan",
-              "name": "Silvano",
-              "url": "/api/2014/languages/sylvan"
+              "slug": "sylvan",
+              "name": "Silvano"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "undercommon",
-              "name": "Sottocomune",
-              "url": "/api/2014/languages/undercommon"
+              "slug": "undercommon",
+              "name": "Sottocomune"
             }
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/extra-language"
+    }
   },
   {
-    "index": "lucky",
+    "slug": "lucky",
     "races": [
       {
-        "index": "halfling",
-        "name": "Halfling",
-        "url": "/api/2014/races/halfling"
+        "slug": "halfling",
+        "name": "Halfling"
       }
     ],
     "subraces": [],
@@ -572,16 +504,14 @@
     "desc": [
       "Quando ottieni 1 con un d20 a un tiro per colpire, a una prova di caratteristica o a un tiro salvezza, puoi ripetere il tiro del dado e devi usare il nuovo risultato."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/lucky"
+    "proficiencies": []
   },
   {
-    "index": "brave",
+    "slug": "brave",
     "races": [
       {
-        "index": "halfling",
-        "name": "Halfling",
-        "url": "/api/2014/races/halfling"
+        "slug": "halfling",
+        "name": "Halfling"
       }
     ],
     "subraces": [],
@@ -589,16 +519,14 @@
     "desc": [
       "Disponi di vantaggio ai tiri salvezza per non essere spaventato."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/brave"
+    "proficiencies": []
   },
   {
-    "index": "halfling-nimbleness",
+    "slug": "halfling-nimbleness",
     "races": [
       {
-        "index": "halfling",
-        "name": "Halfling",
-        "url": "/api/2014/races/halfling"
+        "slug": "halfling",
+        "name": "Halfling"
       }
     ],
     "subraces": [],
@@ -606,33 +534,29 @@
     "desc": [
       "Puoi muoverti attraverso gli spazi di qualsiasi creatura di taglia più grande della tua."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/halfling-nimbleness"
+    "proficiencies": []
   },
   {
-    "index": "naturally-stealthy",
+    "slug": "naturally-stealthy",
     "races": [],
     "subraces": [
       {
-        "index": "lightfoot-halfling",
-        "name": "Halfling piedelesto",
-        "url": "/api/2014/subraces/lightfoot-halfling"
+        "slug": "lightfoot-halfling",
+        "name": "Halfling piedelesto"
       }
     ],
     "name": "Furtività innata",
     "desc": [
       "Puoi tentare di nasconderti anche se sei oscurato solo da una singola creatura, purché questa sia più grande di te di almeno una taglia."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/naturally-stealthy"
+    "proficiencies": []
   },
   {
-    "index": "draconic-ancestry",
+    "slug": "draconic-ancestry",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -650,97 +574,85 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-black",
-                "name": "Discendenza draconica (Nero)",
-                "url": "/api/2014/traits/draconic-ancestry-black"
+                "slug": "draconic-ancestry-black",
+                "name": "Discendenza draconica (Nero)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-blue",
-                "name": "Discendenza draconica (Blu)",
-                "url": "/api/2014/traits/draconic-ancestry-blue"
+                "slug": "draconic-ancestry-blue",
+                "name": "Discendenza draconica (Blu)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-brass",
-                "name": "Discendenza draconica (Ottone)",
-                "url": "/api/2014/traits/draconic-ancestry-brass"
+                "slug": "draconic-ancestry-brass",
+                "name": "Discendenza draconica (Ottone)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-bronze",
-                "name": "Discendenza draconica (Bronzo)",
-                "url": "/api/2014/traits/draconic-ancestry-bronze"
+                "slug": "draconic-ancestry-bronze",
+                "name": "Discendenza draconica (Bronzo)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-copper",
-                "name": "Discendenza draconica (Rame)",
-                "url": "/api/2014/traits/draconic-ancestry-copper"
+                "slug": "draconic-ancestry-copper",
+                "name": "Discendenza draconica (Rame)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-gold",
-                "name": "Discendenza draconica (Oro)",
-                "url": "/api/2014/traits/draconic-ancestry-gold"
+                "slug": "draconic-ancestry-gold",
+                "name": "Discendenza draconica (Oro)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-green",
-                "name": "Discendenza draconica (Verde)",
-                "url": "/api/2014/traits/draconic-ancestry-green"
+                "slug": "draconic-ancestry-green",
+                "name": "Discendenza draconica (Verde)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-red",
-                "name": "Discendenza draconica (Rosso)",
-                "url": "/api/2014/traits/draconic-ancestry-red"
+                "slug": "draconic-ancestry-red",
+                "name": "Discendenza draconica (Rosso)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-silver",
-                "name": "Discendenza draconica (Argento)",
-                "url": "/api/2014/traits/draconic-ancestry-silver"
+                "slug": "draconic-ancestry-silver",
+                "name": "Discendenza draconica (Argento)"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "draconic-ancestry-white",
-                "name": "Discendenza draconica (Bianco)",
-                "url": "/api/2014/traits/draconic-ancestry-white"
+                "slug": "draconic-ancestry-white",
+                "name": "Discendenza draconica (Bianco)"
               }
             }
           ]
         },
         "type": "trait"
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry"
+    }
   },
   {
-    "index": "draconic-ancestry-black",
+    "slug": "draconic-ancestry-black",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -749,16 +661,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "acid",
-        "name": "Acido",
-        "url": "/api/2014/damage-types/acid"
+        "slug": "acid",
+        "name": "Acido"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -773,18 +683,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "acid",
-              "name": "Acido",
-              "url": "/api/2014/damage-types/acid"
+              "slug": "acid",
+              "name": "Acido"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -795,16 +703,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-black"
+    }
   },
   {
-    "index": "draconic-ancestry-blue",
+    "slug": "draconic-ancestry-blue",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -813,16 +719,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "lightning",
-        "name": "Fulmine",
-        "url": "/api/2014/damage-types/lightning"
+        "slug": "lightning",
+        "name": "Fulmine"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -837,18 +741,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "lightning",
-              "name": "Fulmine",
-              "url": "/api/2014/damage-types/lightning"
+              "slug": "lightning",
+              "name": "Fulmine"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -859,16 +761,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-blue"
+    }
   },
   {
-    "index": "draconic-ancestry-brass",
+    "slug": "draconic-ancestry-brass",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -877,16 +777,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "fire",
-        "name": "Fuoco",
-        "url": "/api/2014/damage-types/fire"
+        "slug": "fire",
+        "name": "Fuoco"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -901,18 +799,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "fire",
-              "name": "Fuoco",
-              "url": "/api/2014/damage-types/fire"
+              "slug": "fire",
+              "name": "Fuoco"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -923,16 +819,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-brass"
+    }
   },
   {
-    "index": "draconic-ancestry-bronze",
+    "slug": "draconic-ancestry-bronze",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -941,16 +835,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "lightning",
-        "name": "Fulmine",
-        "url": "/api/2014/damage-types/lightning"
+        "slug": "lightning",
+        "name": "Fulmine"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -965,18 +857,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "lightning",
-              "name": "Fulmine",
-              "url": "/api/2014/damage-types/lightning"
+              "slug": "lightning",
+              "name": "Fulmine"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -987,16 +877,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-bronze"
+    }
   },
   {
-    "index": "draconic-ancestry-copper",
+    "slug": "draconic-ancestry-copper",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1005,16 +893,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "acid",
-        "name": "Acido",
-        "url": "/api/2014/damage-types/acid"
+        "slug": "acid",
+        "name": "Acido"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1029,18 +915,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "acid",
-              "name": "Acido",
-              "url": "/api/2014/damage-types/acid"
+              "slug": "acid",
+              "name": "Acido"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1051,16 +935,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-copper"
+    }
   },
   {
-    "index": "draconic-ancestry-gold",
+    "slug": "draconic-ancestry-gold",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1069,16 +951,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "fire",
-        "name": "Fuoco",
-        "url": "/api/2014/damage-types/fire"
+        "slug": "fire",
+        "name": "Fuoco"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1093,18 +973,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "fire",
-              "name": "Fuoco",
-              "url": "/api/2014/damage-types/fire"
+              "slug": "fire",
+              "name": "Fuoco"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1115,16 +993,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-gold"
+    }
   },
   {
-    "index": "draconic-ancestry-green",
+    "slug": "draconic-ancestry-green",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1133,16 +1009,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "poison",
-        "name": "Veleno",
-        "url": "/api/2014/damage-types/poison"
+        "slug": "poison",
+        "name": "Veleno"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1157,18 +1031,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "con",
-            "name": "COS",
-            "url": "/api/2014/ability-scores/con"
+            "slug": "con",
+            "name": "COS"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "poison",
-              "name": "Veleno",
-              "url": "/api/2014/damage-types/poison"
+              "slug": "poison",
+              "name": "Veleno"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1179,16 +1051,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-green"
+    }
   },
   {
-    "index": "draconic-ancestry-red",
+    "slug": "draconic-ancestry-red",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1197,16 +1067,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "fire",
-        "name": "Fuoco",
-        "url": "/api/2014/damage-types/fire"
+        "slug": "fire",
+        "name": "Fuoco"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1221,18 +1089,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "dex",
-            "name": "DES",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DES"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "fire",
-              "name": "Fuoco",
-              "url": "/api/2014/damage-types/fire"
+              "slug": "fire",
+              "name": "Fuoco"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1243,16 +1109,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-red"
+    }
   },
   {
-    "index": "draconic-ancestry-silver",
+    "slug": "draconic-ancestry-silver",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1261,16 +1125,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "cold",
-        "name": "Freddo",
-        "url": "/api/2014/damage-types/cold"
+        "slug": "cold",
+        "name": "Freddo"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1285,18 +1147,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "con",
-            "name": "COS",
-            "url": "/api/2014/ability-scores/con"
+            "slug": "con",
+            "name": "COS"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "cold",
-              "name": "Freddo",
-              "url": "/api/2014/damage-types/cold"
+              "slug": "cold",
+              "name": "Freddo"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1307,16 +1167,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-silver"
+    }
   },
   {
-    "index": "draconic-ancestry-white",
+    "slug": "draconic-ancestry-white",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1325,16 +1183,14 @@
       "Vanti una discendenza da un drago. Scegli un tipo di drago dalla tabella “Discendenza draconica”. Il tuo soffio e la tua resistenza ai danni sono determinati dalla tipologia di drago, come indicato dalla tabella."
     ],
     "parent": {
-      "index": "draconic-ancestry",
-      "name": "Discendenza draconica",
-      "url": "/api/2014/traits/draconic-ancestry"
+      "slug": "draconic-ancestry",
+      "name": "Discendenza draconica"
     },
     "proficiencies": [],
     "trait_specific": {
       "damage_type": {
-        "index": "cold",
-        "name": "Freddo",
-        "url": "/api/2014/damage-types/cold"
+        "slug": "cold",
+        "name": "Freddo"
       },
       "breath_weapon": {
         "name": "Soffio",
@@ -1349,18 +1205,16 @@
         },
         "dc": {
           "dc_type": {
-            "index": "con",
-            "name": "COS",
-            "url": "/api/2014/ability-scores/con"
+            "slug": "con",
+            "name": "COS"
           },
           "success_type": "half"
         },
         "damage": [
           {
             "damage_type": {
-              "index": "cold",
-              "name": "Freddo",
-              "url": "/api/2014/damage-types/cold"
+              "slug": "cold",
+              "name": "Freddo"
             },
             "damage_at_character_level": {
               "1": "2d6",
@@ -1371,16 +1225,14 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/draconic-ancestry-white"
+    }
   },
   {
-    "index": "breath-weapon",
+    "slug": "breath-weapon",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1390,16 +1242,14 @@
       "Quando utilizzi il tuo soffio, ogni creatura entro l’area dell’esalazione deve effettuare un tiro salvezza determinato in base alla tua discendenza draconica. La CD di questo tiro salvezza è pari a 8 + il tuo modificatore di Costituzione + il tuo bonus di competenza. Una creatura subisce 2d6 danni se il tiro salvezza fallisce. Se invece ha successo, i danni sono dimezzati. I danni aumentano a 3d6 al 6° livello, 4d6 all’11° livello e 5d6 al 16° livello.",
       "Dopo aver usato il tuo soffio, non puoi riutilizzarlo finché non completi un riposo breve o lungo."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/breath-weapon"
+    "proficiencies": []
   },
   {
-    "index": "damage-resistance",
+    "slug": "damage-resistance",
     "races": [
       {
-        "index": "dragonborn",
-        "name": "Dragonide",
-        "url": "/api/2014/races/dragonborn"
+        "slug": "dragonborn",
+        "name": "Dragonide"
       }
     ],
     "subraces": [],
@@ -1407,16 +1257,14 @@
     "desc": [
       "Disponi di resistenza ai danni del tipo associato alla tua discendenza draconica."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/damage-resistance"
+    "proficiencies": []
   },
   {
-    "index": "gnome-cunning",
+    "slug": "gnome-cunning",
     "races": [
       {
-        "index": "gnome",
-        "name": "Gnomo",
-        "url": "/api/2014/races/gnome"
+        "slug": "gnome",
+        "name": "Gnomo"
       }
     ],
     "subraces": [],
@@ -1424,34 +1272,30 @@
     "desc": [
       "Disponi di vantaggio a tutti i tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/gnome-cunning"
+    "proficiencies": []
   },
   {
-    "index": "artificers-lore",
+    "slug": "artificers-lore",
     "races": [],
     "subraces": [
       {
-        "index": "rock-gnome",
-        "name": "Gnomo delle rocce",
-        "url": "/api/2014/subraces/rock-gnome"
+        "slug": "rock-gnome",
+        "name": "Gnomo delle rocce"
       }
     ],
     "name": "Conoscenze dell’artefice",
     "desc": [
       "Ogni volta che effettui una prova di Intelligenza (Storia) relativa a oggetti magici, alchemici o dispositivi tecnologici, puoi aggiungere il doppio del tuo bonus di competenza anziché qualsiasi bonus di competenza che applichi normalmente."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/artificers-lore"
+    "proficiencies": []
   },
   {
-    "index": "tinker",
+    "slug": "tinker",
     "races": [],
     "subraces": [
       {
-        "index": "rock-gnome",
-        "name": "Gnomo delle rocce",
-        "url": "/api/2014/subraces/rock-gnome"
+        "slug": "rock-gnome",
+        "name": "Gnomo delle rocce"
       }
     ],
     "name": "Inventore",
@@ -1464,20 +1308,17 @@
     ],
     "proficiencies": [
       {
-        "index": "tinkers-tools",
-        "name": "Strumenti da inventore",
-        "url": "/api/2014/proficiencies/tinkers-tools"
+        "slug": "tinkers-tools",
+        "name": "Strumenti da inventore"
       }
-    ],
-    "url": "/api/2014/traits/tinker"
+    ]
   },
   {
-    "index": "skill-versatility",
+    "slug": "skill-versatility",
     "races": [
       {
-        "index": "half-elf",
-        "name": "Mezzelfo",
-        "url": "/api/2014/races/half-elf"
+        "slug": "half-elf",
+        "name": "Mezzelfo"
       }
     ],
     "subraces": [],
@@ -1495,159 +1336,157 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-acrobatics",
+              "slug": "skill-acrobatics",
               "name": "Abilità: Acrobazia",
-              "url": "/api/2014/proficiencies/skill-acrobatics"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-animal-handling",
+              "slug": "skill-animal-handling",
               "name": "Abilità: Addestrare animali",
-              "url": "/api/2014/proficiencies/skill-animal-handling"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-arcana",
+              "slug": "skill-arcana",
               "name": "Abilità: Arcano",
-              "url": "/api/2014/proficiencies/skill-arcana"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-athletics",
+              "slug": "skill-athletics",
               "name": "Abilità: Atletica",
-              "url": "/api/2014/proficiencies/skill-athletics"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-deception",
+              "slug": "skill-deception",
               "name": "Abilità: Inganno",
-              "url": "/api/2014/proficiencies/skill-deception"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-history",
+              "slug": "skill-history",
               "name": "Abilità: Storia",
-              "url": "/api/2014/proficiencies/skill-history"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-insight",
+              "slug": "skill-insight",
               "name": "Abilità: Intuizione",
-              "url": "/api/2014/proficiencies/skill-insight"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-intimidation",
+              "slug": "skill-intimidation",
               "name": "Abilità: Intimidire",
-              "url": "/api/2014/proficiencies/skill-intimidation"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-investigation",
+              "slug": "skill-investigation",
               "name": "Abilità: Indagare",
-              "url": "/api/2014/proficiencies/skill-investigation"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-medicine",
+              "slug": "skill-medicine",
               "name": "Abilità: Medicina",
-              "url": "/api/2014/proficiencies/skill-medicine"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-nature",
+              "slug": "skill-nature",
               "name": "Abilità: Natura",
-              "url": "/api/2014/proficiencies/skill-nature"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-perception",
+              "slug": "skill-perception",
               "name": "Abilità: Percezione",
-              "url": "/api/2014/proficiencies/skill-perception"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-performance",
+              "slug": "skill-performance",
               "name": "Abilità: Intrattenere",
-              "url": "/api/2014/proficiencies/skill-performance"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-persuasion",
+              "slug": "skill-persuasion",
               "name": "Abilità: Persuasione",
-              "url": "/api/2014/proficiencies/skill-persuasion"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-religion",
+              "slug": "skill-religion",
               "name": "Abilità: Religione",
-              "url": "/api/2014/proficiencies/skill-religion"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-sleight-of-hand",
+              "slug": "skill-sleight-of-hand",
               "name": "Abilità: Rapidità di mano",
-              "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-stealth",
+              "slug": "skill-stealth",
               "name": "Abilità: Furtività",
-              "url": "/api/2014/proficiencies/skill-stealth"
+              "kind": "proficiencies"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "skill-survival",
+              "slug": "skill-survival",
               "name": "Abilità: Sopravvivenza",
-              "url": "/api/2014/proficiencies/skill-survival"
+              "kind": "proficiencies"
             }
           }
         ]
       }
-    },
-    "url": "/api/2014/traits/skill-versatility"
+    }
   },
   {
-    "index": "menacing",
+    "slug": "menacing",
     "races": [
       {
-        "index": "half-orc",
-        "name": "Mezzorco",
-        "url": "/api/2014/races/half-orc"
+        "slug": "half-orc",
+        "name": "Mezzorco"
       }
     ],
     "subraces": [],
@@ -1657,20 +1496,17 @@
     ],
     "proficiencies": [
       {
-        "index": "skill-intimidation",
-        "name": "Abilità: Intimidire",
-        "url": "/api/2014/proficiencies/skill-intimidation"
+        "slug": "skill-intimidation",
+        "name": "Abilità: Intimidire"
       }
-    ],
-    "url": "/api/2014/traits/menacing"
+    ]
   },
   {
-    "index": "relentless-endurance",
+    "slug": "relentless-endurance",
     "races": [
       {
-        "index": "half-orc",
-        "name": "Mezzorco",
-        "url": "/api/2014/races/half-orc"
+        "slug": "half-orc",
+        "name": "Mezzorco"
       }
     ],
     "subraces": [],
@@ -1678,16 +1514,14 @@
     "desc": [
       "Quando scendi a 0 punti ferita ma non vieni ucciso sul colpo, puoi decidere di rimanere a 1 punto ferita. Non puoi più utilizzare questa capacità finché non completi un riposo lungo."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/relentless-endurance"
+    "proficiencies": []
   },
   {
-    "index": "savage-attacks",
+    "slug": "savage-attacks",
     "races": [
       {
-        "index": "half-orc",
-        "name": "Mezzorco",
-        "url": "/api/2014/races/half-orc"
+        "slug": "half-orc",
+        "name": "Mezzorco"
       }
     ],
     "subraces": [],
@@ -1695,16 +1529,14 @@
     "desc": [
       "Quando metti a segno un colpo critico con un attacco con arma da mischia, puoi tirare un dado dell’arma aggiuntivo e aggiungerlo ai danni extra del colpo critico."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/savage-attacks"
+    "proficiencies": []
   },
   {
-    "index": "hellish-resistance",
+    "slug": "hellish-resistance",
     "races": [
       {
-        "index": "tiefling",
-        "name": "Tiefling",
-        "url": "/api/2014/races/tiefling"
+        "slug": "tiefling",
+        "name": "Tiefling"
       }
     ],
     "subraces": [],
@@ -1712,16 +1544,14 @@
     "desc": [
       "Hai resistenza ai danni da fuoco."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/hellish-resistance"
+    "proficiencies": []
   },
   {
-    "index": "infernal-legacy",
+    "slug": "infernal-legacy",
     "races": [
       {
-        "index": "tiefling",
-        "name": "Tiefling",
-        "url": "/api/2014/races/tiefling"
+        "slug": "tiefling",
+        "name": "Tiefling"
       }
     ],
     "subraces": [],
@@ -1729,7 +1559,6 @@
     "desc": [
       "Conosci il trucchetto taumaturgia. Quando raggiungi il 3° livello, puoi lanciare l’incantesimo intimorire infernale come incantesimo di 2° livello una volta con questo tratto e recuperare la capacità di farlo quando completi un riposo lungo. Quando raggiungi il 5° livello, puoi lanciare l’incantesimo oscurità una volta con questo tratto e recuperare la capacità di farlo quando completi un riposo lungo. La caratteristica da incantatore per questi incantesimi è Carisma."
     ],
-    "proficiencies": [],
-    "url": "/api/2014/traits/infernal-legacy"
+    "proficiencies": []
   }
 ]

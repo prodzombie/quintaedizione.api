@@ -112,7 +112,7 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	seen := make(map[string]bool, len(records))
 	for _, record := range records {
 		var identity struct {
-			Slug    string `json:"index"`
+			Slug    string `json:"slug"`
 			FromPDF bool   `json:"from_pdf"`
 		}
 		if err := json.Unmarshal(record, &identity); err != nil {
@@ -129,43 +129,6 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 		id, err := uuid.NewV7()
 		if err != nil {
 			return err
-		}
-		if collection.Name() == "proficiencies" {
-			var subject struct {
-				Reference struct{ URL string }
-			}
-			if err := json.Unmarshal(record, &subject); err != nil {
-				return err
-			}
-			if subject.Reference.URL != "" {
-				data = append(data, bson.E{Key: "subject_kind", Value: path.Base(path.Dir(subject.Reference.URL))})
-			}
-		}
-		if collection.Name() == "equipment-categories" {
-			for _, field := range data {
-				if field.Key != "equipment" {
-					continue
-				}
-				members, ok := field.Value.(bson.A)
-				if !ok {
-					return fmt.Errorf("%s: expected equipment array", identity.Slug)
-				}
-				for _, member := range members {
-					ref, ok := member.(bson.D)
-					if !ok {
-						return fmt.Errorf("%s: expected equipment reference", identity.Slug)
-					}
-					for i, entry := range ref {
-						if entry.Key == "url" {
-							url, ok := entry.Value.(string)
-							if !ok {
-								return fmt.Errorf("%s: invalid equipment reference URL", identity.Slug)
-							}
-							ref[i] = bson.E{Key: "kind", Value: path.Base(path.Dir(url))}
-						}
-					}
-				}
-			}
 		}
 		revision := dataset.recordRevision(identity.FromPDF)
 		dataLiteral := bson.M{"$literal": normalizeSourceData(data, collection.Name())}
@@ -202,6 +165,14 @@ func normalizeSourceData(value any, collection string) any {
 	case bson.D:
 		if collection == "monsters" {
 			value = preserveSpellSlug(value)
+		}
+		for _, field := range value {
+			if field.Key == "image_asset" {
+				asset, _ := field.Value.(string)
+				if kind, name, found := strings.Cut(asset, ":"); found && kind == collection && name != "" {
+					value = append(value, bson.E{Key: "image", Value: path.Join("/api/images", kind, name+".png")})
+				}
+			}
 		}
 		value = slices.DeleteFunc(value, func(field bson.E) bool {
 			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"

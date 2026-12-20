@@ -1,135 +1,154 @@
 [
   {
-    "index": "common",
+    "slug": "common",
     "name": "Comune",
     "type": "Standard",
-    "typical_speakers": ["Umani"],
-    "script": "Comune",
-    "url": "/api/2014/languages/common"
+    "typical_speakers": [
+      "Umani"
+    ],
+    "script": "Comune"
   },
   {
-    "index": "dwarvish",
+    "slug": "dwarvish",
     "name": "Nanico",
     "desc": "Il Nanico è ricco di consonanti dure e suoni gutturali.",
     "type": "Standard",
-    "typical_speakers": ["Nani"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/dwarvish"
+    "typical_speakers": [
+      "Nani"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "elvish",
+    "slug": "elvish",
     "name": "Elfico",
     "desc": "L'Elfico è fluido, con intonazioni sottili e una grammatica complessa. La letteratura elfica è ricca e varia, e i suoi canti e le sue poesie sono famosi tra le altre razze. Molti bardi imparano questa lingua per aggiungere ballate elfiche al proprio repertorio.",
     "type": "Standard",
-    "typical_speakers": ["Elfi"],
-    "script": "Elfico",
-    "url": "/api/2014/languages/elvish"
+    "typical_speakers": [
+      "Elfi"
+    ],
+    "script": "Elfico"
   },
   {
-    "index": "giant",
+    "slug": "giant",
     "name": "Gigante",
     "type": "Standard",
-    "typical_speakers": ["Ogre", "Giganti"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/giant"
+    "typical_speakers": [
+      "Ogre",
+      "Giganti"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "gnomish",
+    "slug": "gnomish",
     "name": "Gnomesco",
     "desc": "La lingua gnomesca, che usa l'alfabeto nanico, è rinomata per i suoi trattati tecnici e i cataloghi di conoscenze sul mondo naturale.",
     "type": "Standard",
-    "typical_speakers": ["Gnomi"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/gnomish"
+    "typical_speakers": [
+      "Gnomi"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "goblin",
+    "slug": "goblin",
     "name": "Goblin",
     "type": "Standard",
-    "typical_speakers": ["Goblinoidi"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/goblin"
+    "typical_speakers": [
+      "Goblinoidi"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "halfling",
+    "slug": "halfling",
     "name": "Halfling",
     "desc": "La lingua degli halfling non è segreta, ma gli halfling sono restii a condividerla con gli altri. Scrivono molto poco, quindi non hanno una ricca tradizione letteraria. La loro tradizione orale, invece, è molto forte.",
     "type": "Standard",
-    "typical_speakers": ["Halfling"],
-    "script": "Comune",
-    "url": "/api/2014/languages/halfling"
+    "typical_speakers": [
+      "Halfling"
+    ],
+    "script": "Comune"
   },
   {
-    "index": "orc",
+    "slug": "orc",
     "name": "Orchesco",
     "desc": "L'Orchesco è una lingua aspra e stridente, con consonanti dure. Non possiede un proprio sistema di scrittura, ma viene scritto usando l'alfabeto nanico.",
     "type": "Standard",
-    "typical_speakers": ["Orchi"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/orc"
+    "typical_speakers": [
+      "Orchi"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "abyssal",
+    "slug": "abyssal",
     "name": "Abissale",
     "type": "Exotic",
-    "typical_speakers": ["Demoni"],
-    "script": "Infernale",
-    "url": "/api/2014/languages/abyssal"
+    "typical_speakers": [
+      "Demoni"
+    ],
+    "script": "Infernale"
   },
   {
-    "index": "celestial",
+    "slug": "celestial",
     "name": "Celestiale",
     "type": "Exotic",
-    "typical_speakers": ["Celestiali"],
-    "script": "Celestiale",
-    "url": "/api/2014/languages/celestial"
+    "typical_speakers": [
+      "Celestiali"
+    ],
+    "script": "Celestiale"
   },
   {
-    "index": "draconic",
+    "slug": "draconic",
     "name": "Draconico",
     "desc": "Si ritiene che il Draconico sia una delle lingue più antiche e viene spesso usato nello studio della magia. Alla maggior parte delle altre creature la lingua suona aspra e presenta numerose consonanti dure e sibilanti.",
     "type": "Exotic",
-    "typical_speakers": ["Draghi", "Dragonidi"],
-    "script": "Draconico",
-    "url": "/api/2014/languages/draconic"
+    "typical_speakers": [
+      "Draghi",
+      "Dragonidi"
+    ],
+    "script": "Draconico"
   },
   {
-    "index": "deep-speech",
+    "slug": "deep-speech",
     "name": "Gergo delle profondità",
     "type": "Exotic",
-    "typical_speakers": ["Aboleth", "Manti assassini"],
-    "url": "/api/2014/languages/deep-speech"
+    "typical_speakers": [
+      "Aboleth",
+      "Manti assassini"
+    ]
   },
   {
-    "index": "infernal",
+    "slug": "infernal",
     "name": "Infernale",
     "type": "Exotic",
-    "typical_speakers": ["Diavoli"],
-    "script": "Infernale",
-    "url": "/api/2014/languages/infernal"
+    "typical_speakers": [
+      "Diavoli"
+    ],
+    "script": "Infernale"
   },
   {
-    "index": "primordial",
+    "slug": "primordial",
     "name": "Primordiale",
     "type": "Exotic",
-    "typical_speakers": ["Elementali"],
-    "script": "Nanico",
-    "url": "/api/2014/languages/primordial"
+    "typical_speakers": [
+      "Elementali"
+    ],
+    "script": "Nanico"
   },
   {
-    "index": "sylvan",
+    "slug": "sylvan",
     "name": "Silvano",
     "type": "Exotic",
-    "typical_speakers": ["Creature fatate"],
-    "script": "Elfico",
-    "url": "/api/2014/languages/sylvan"
+    "typical_speakers": [
+      "Creature fatate"
+    ],
+    "script": "Elfico"
   },
   {
-    "index": "undercommon",
+    "slug": "undercommon",
     "name": "Sottocomune",
     "type": "Exotic",
-    "typical_speakers": ["Mercanti del sottosuolo"],
-    "script": "Elfico",
-    "url": "/api/2014/languages/undercommon"
+    "typical_speakers": [
+      "Mercanti del sottosuolo"
+    ],
+    "script": "Elfico"
   }
 ]

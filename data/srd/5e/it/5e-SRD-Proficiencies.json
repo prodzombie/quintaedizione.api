@@ -1,2041 +1,1837 @@
 [
   {
-    "index": "light-armor",
+    "slug": "light-armor",
     "type": "Armor",
     "name": "Armature leggere",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       },
       {
-        "index": "warlock",
-        "name": "Warlock",
-        "url": "/api/2014/classes/warlock"
+        "slug": "warlock",
+        "name": "Warlock"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/light-armor",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "light-armor",
-      "name": "Armature leggere",
-      "url": "/api/2014/equipment-categories/light-armor"
+      "slug": "light-armor",
+      "name": "Armature leggere"
     }
   },
   {
-    "index": "medium-armor",
+    "slug": "medium-armor",
     "type": "Armor",
     "name": "Armature medie",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/medium-armor",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "medium-armor",
-      "name": "Armature medie",
-      "url": "/api/2014/equipment-categories/medium-armor"
+      "slug": "medium-armor",
+      "name": "Armature medie"
     }
   },
   {
-    "index": "heavy-armor",
+    "slug": "heavy-armor",
     "type": "Armor",
     "name": "Armature pesanti",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/heavy-armor",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "heavy-armor",
-      "name": "Armature pesanti",
-      "url": "/api/2014/equipment-categories/heavy-armor"
+      "slug": "heavy-armor",
+      "name": "Armature pesanti"
     }
   },
   {
-    "index": "all-armor",
+    "slug": "all-armor",
     "type": "Armor",
     "name": "Tutte le armature",
     "classes": [
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/all-armor",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2014/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     }
   },
   {
-    "index": "padded-armor",
+    "slug": "padded-armor",
     "type": "Armor",
     "name": "Armatura imbottita",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/padded-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "padded-armor",
-      "name": "Imbottita",
-      "url": "/api/2014/equipment/padded-armor"
+      "slug": "padded-armor",
+      "name": "Imbottita"
     }
   },
   {
-    "index": "leather-armor",
+    "slug": "leather-armor",
     "type": "Armor",
     "name": "Armatura di cuoio",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/leather-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "leather-armor",
-      "name": "Cuoio",
-      "url": "/api/2014/equipment/leather-armor"
+      "slug": "leather-armor",
+      "name": "Cuoio"
     }
   },
   {
-    "index": "studded-leather-armor",
+    "slug": "studded-leather-armor",
     "type": "Armor",
     "name": "Armatura di cuoio borchiato",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/studded-leather-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "studded-leather-armor",
-      "name": "Cuoio borchiato",
-      "url": "/api/2014/equipment/studded-leather-armor"
+      "slug": "studded-leather-armor",
+      "name": "Cuoio borchiato"
     }
   },
   {
-    "index": "hide-armor",
+    "slug": "hide-armor",
     "type": "Armor",
     "name": "Armatura di pelle",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/hide-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "hide-armor",
-      "name": "Pelle",
-      "url": "/api/2014/equipment/hide-armor"
+      "slug": "hide-armor",
+      "name": "Pelle"
     }
   },
   {
-    "index": "chain-shirt",
+    "slug": "chain-shirt",
     "type": "Armor",
     "name": "Corazza di maglia",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/chain-shirt",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "chain-shirt",
-      "name": "Giaco di maglia",
-      "url": "/api/2014/equipment/chain-shirt"
+      "slug": "chain-shirt",
+      "name": "Giaco di maglia"
     }
   },
   {
-    "index": "scale-mail",
+    "slug": "scale-mail",
     "type": "Armor",
     "name": "Corazza a scaglie",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/scale-mail",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "scale-mail",
-      "name": "Corazza a scaglie",
-      "url": "/api/2014/equipment/scale-mail"
+      "slug": "scale-mail",
+      "name": "Corazza a scaglie"
     }
   },
   {
-    "index": "breastplate",
+    "slug": "breastplate",
     "type": "Armor",
     "name": "Corazza di piastre",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/breastplate",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "breastplate",
-      "name": "Corazza di piastre",
-      "url": "/api/2014/equipment/breastplate"
+      "slug": "breastplate",
+      "name": "Corazza di piastre"
     }
   },
   {
-    "index": "half-plate-armor",
+    "slug": "half-plate-armor",
     "type": "Armor",
     "name": "Mezza armatura",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/half-plate-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "half-plate-armor",
-      "name": "Mezza armatura",
-      "url": "/api/2014/equipment/half-plate-armor"
+      "slug": "half-plate-armor",
+      "name": "Mezza armatura"
     }
   },
   {
-    "index": "ring-mail",
+    "slug": "ring-mail",
     "type": "Armor",
     "name": "Corazza ad anelli",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/ring-mail",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "ring-mail",
-      "name": "Corazza ad anelli",
-      "url": "/api/2014/equipment/ring-mail"
+      "slug": "ring-mail",
+      "name": "Corazza ad anelli"
     }
   },
   {
-    "index": "chain-mail",
+    "slug": "chain-mail",
     "type": "Armor",
     "name": "Cotta di maglia",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/chain-mail",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "chain-mail",
-      "name": "Cotta di maglia",
-      "url": "/api/2014/equipment/chain-mail"
+      "slug": "chain-mail",
+      "name": "Cotta di maglia"
     }
   },
   {
-    "index": "splint-armor",
+    "slug": "splint-armor",
     "type": "Armor",
     "name": "Corazza a strisce",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/splint-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "splint-armor",
-      "name": "Corazza a strisce",
-      "url": "/api/2014/equipment/splint-armor"
+      "slug": "splint-armor",
+      "name": "Corazza a strisce"
     }
   },
   {
-    "index": "plate-armor",
+    "slug": "plate-armor",
     "type": "Armor",
     "name": "Armatura a piastre",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/plate-armor",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "plate-armor",
-      "name": "Armatura a piastre",
-      "url": "/api/2014/equipment/plate-armor"
+      "slug": "plate-armor",
+      "name": "Armatura a piastre"
     }
   },
   {
-    "index": "shields",
+    "slug": "shields",
     "type": "Armor",
     "name": "Scudi",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/shields",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "shield",
-      "name": "Scudo",
-      "url": "/api/2014/equipment/shield"
+      "slug": "shield",
+      "name": "Scudo"
     }
   },
   {
-    "index": "simple-weapons",
+    "slug": "simple-weapons",
     "type": "Weapons",
     "name": "Armi semplici",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "monk",
-        "name": "Monaco",
-        "url": "/api/2014/classes/monk"
+        "slug": "monk",
+        "name": "Monaco"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       },
       {
-        "index": "warlock",
-        "name": "Warlock",
-        "url": "/api/2014/classes/warlock"
+        "slug": "warlock",
+        "name": "Warlock"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/simple-weapons",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "simple-weapons",
-      "name": "Armi semplici",
-      "url": "/api/2014/equipment-categories/simple-weapons"
+      "slug": "simple-weapons",
+      "name": "Armi semplici"
     }
   },
   {
-    "index": "martial-weapons",
+    "slug": "martial-weapons",
     "type": "Weapons",
     "name": "Armi da guerra",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/martial-weapons",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "martial-weapons",
-      "name": "Armi da guerra",
-      "url": "/api/2014/equipment-categories/martial-weapons"
+      "slug": "martial-weapons",
+      "name": "Armi da guerra"
     }
   },
   {
-    "index": "clubs",
+    "slug": "clubs",
     "type": "Weapons",
     "name": "Randelli",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/clubs",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "club",
-      "name": "Randello",
-      "url": "/api/2014/equipment/club"
+      "slug": "club",
+      "name": "Randello"
     }
   },
   {
-    "index": "daggers",
+    "slug": "daggers",
     "type": "Weapons",
     "name": "Pugnali",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/daggers",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "dagger",
-      "name": "Pugnale",
-      "url": "/api/2014/equipment/dagger"
+      "slug": "dagger",
+      "name": "Pugnale"
     }
   },
   {
-    "index": "greatclubs",
+    "slug": "greatclubs",
     "type": "Weapons",
     "name": "Randelli pesanti",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/greatclubs",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "greatclub",
-      "name": "Randello pesante",
-      "url": "/api/2014/equipment/greatclub"
+      "slug": "greatclub",
+      "name": "Randello pesante"
     }
   },
   {
-    "index": "handaxes",
+    "slug": "handaxes",
     "type": "Weapons",
     "name": "Asce",
     "classes": [],
     "races": [
       {
-        "index": "dwarf",
+        "slug": "dwarf",
         "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "kind": "races"
       }
     ],
-    "url": "/api/2014/proficiencies/handaxes",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "handaxe",
-      "name": "Ascia",
-      "url": "/api/2014/equipment/handaxe"
+      "slug": "handaxe",
+      "name": "Ascia"
     }
   },
   {
-    "index": "javelins",
+    "slug": "javelins",
     "type": "Weapons",
     "name": "Giavellotti",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/javelins",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "javelin",
-      "name": "Giavellotto",
-      "url": "/api/2014/equipment/javelin"
+      "slug": "javelin",
+      "name": "Giavellotto"
     }
   },
   {
-    "index": "light-hammers",
+    "slug": "light-hammers",
     "type": "Weapons",
     "name": "Martelli leggeri",
     "classes": [],
     "races": [
       {
-        "index": "dwarf",
+        "slug": "dwarf",
         "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "kind": "races"
       }
     ],
-    "url": "/api/2014/proficiencies/light-hammers",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "light-hammer",
-      "name": "Martello leggero",
-      "url": "/api/2014/equipment/light-hammer"
+      "slug": "light-hammer",
+      "name": "Martello leggero"
     }
   },
   {
-    "index": "maces",
+    "slug": "maces",
     "type": "Weapons",
     "name": "Mazze",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/maces",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "mace",
-      "name": "Mazza",
-      "url": "/api/2014/equipment/mace"
+      "slug": "mace",
+      "name": "Mazza"
     }
   },
   {
-    "index": "quarterstaffs",
+    "slug": "quarterstaffs",
     "type": "Weapons",
     "name": "Bastoni ferrati",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/quarterstaffs",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "quarterstaff",
-      "name": "Bastone ferrato",
-      "url": "/api/2014/equipment/quarterstaff"
+      "slug": "quarterstaff",
+      "name": "Bastone ferrato"
     }
   },
   {
-    "index": "sickles",
+    "slug": "sickles",
     "type": "Weapons",
     "name": "Falcetti",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/sickles",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "sickle",
-      "name": "Falcetto",
-      "url": "/api/2014/equipment/sickle"
+      "slug": "sickle",
+      "name": "Falcetto"
     }
   },
   {
-    "index": "spears",
+    "slug": "spears",
     "type": "Weapons",
     "name": "Lance",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/spears",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "spear",
-      "name": "Lancia",
-      "url": "/api/2014/equipment/spear"
+      "slug": "spear",
+      "name": "Lancia"
     }
   },
   {
-    "index": "crossbows-light",
+    "slug": "crossbows-light",
     "type": "Weapons",
     "name": "Balestre leggere",
     "classes": [
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/crossbows-light",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "crossbow-light",
-      "name": "Balestra leggera",
-      "url": "/api/2014/equipment/crossbow-light"
+      "slug": "crossbow-light",
+      "name": "Balestra leggera"
     }
   },
   {
-    "index": "darts",
+    "slug": "darts",
     "type": "Weapons",
     "name": "Dardi",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/darts",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "dart",
-      "name": "Dardo",
-      "url": "/api/2014/equipment/dart"
+      "slug": "dart",
+      "name": "Dardo"
     }
   },
   {
-    "index": "shortbows",
+    "slug": "shortbows",
     "type": "Weapons",
     "name": "Archi corti",
     "classes": [],
     "races": [
       {
-        "index": "high-elf",
+        "slug": "high-elf",
         "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "kind": "subraces"
       }
     ],
-    "url": "/api/2014/proficiencies/shortbows",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "shortbow",
-      "name": "Arco corto",
-      "url": "/api/2014/equipment/shortbow"
+      "slug": "shortbow",
+      "name": "Arco corto"
     }
   },
   {
-    "index": "slings",
+    "slug": "slings",
     "type": "Weapons",
     "name": "Fionde",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/slings",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "sling",
-      "name": "Fionda",
-      "url": "/api/2014/equipment/sling"
+      "slug": "sling",
+      "name": "Fionda"
     }
   },
   {
-    "index": "battleaxes",
+    "slug": "battleaxes",
     "type": "Weapons",
     "name": "Asce da battaglia",
     "classes": [],
     "races": [
       {
-        "index": "dwarf",
+        "slug": "dwarf",
         "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "kind": "races"
       }
     ],
-    "url": "/api/2014/proficiencies/battleaxes",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "battleaxe",
-      "name": "Ascia da battaglia",
-      "url": "/api/2014/equipment/battleaxe"
+      "slug": "battleaxe",
+      "name": "Ascia da battaglia"
     }
   },
   {
-    "index": "flails",
+    "slug": "flails",
     "type": "Weapons",
     "name": "Flagelli",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/flails",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "flail",
-      "name": "Mazzafrusto",
-      "url": "/api/2014/equipment/flail"
+      "slug": "flail",
+      "name": "Mazzafrusto"
     }
   },
   {
-    "index": "glaives",
+    "slug": "glaives",
     "type": "Weapons",
     "name": "Falcioni",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/glaives",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "glaive",
-      "name": "Falcione",
-      "url": "/api/2014/equipment/glaive"
+      "slug": "glaive",
+      "name": "Falcione"
     }
   },
   {
-    "index": "greataxes",
+    "slug": "greataxes",
     "type": "Weapons",
     "name": "Asce bipenni",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/greataxes",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "greataxe",
-      "name": "Ascia bipenne",
-      "url": "/api/2014/equipment/greataxe"
+      "slug": "greataxe",
+      "name": "Ascia bipenne"
     }
   },
   {
-    "index": "greatswords",
+    "slug": "greatswords",
     "type": "Weapons",
     "name": "Spadoni",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/greatswords",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "greatsword",
-      "name": "Spadone",
-      "url": "/api/2014/equipment/greatsword"
+      "slug": "greatsword",
+      "name": "Spadone"
     }
   },
   {
-    "index": "halberds",
+    "slug": "halberds",
     "type": "Weapons",
     "name": "Alabarde",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/halberds",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "halberd",
-      "name": "Alabarda",
-      "url": "/api/2014/equipment/halberd"
+      "slug": "halberd",
+      "name": "Alabarda"
     }
   },
   {
-    "index": "lances",
+    "slug": "lances",
     "type": "Weapons",
     "name": "Lance da cavaliere",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/lances",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "lance",
-      "name": "Lancia da cavaliere",
-      "url": "/api/2014/equipment/lance"
+      "slug": "lance",
+      "name": "Lancia da cavaliere"
     }
   },
   {
-    "index": "longswords",
+    "slug": "longswords",
     "type": "Weapons",
     "name": "Spade lunghe",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [
       {
-        "index": "high-elf",
+        "slug": "high-elf",
         "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "kind": "subraces"
       }
     ],
-    "url": "/api/2014/proficiencies/longswords",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "longsword",
-      "name": "Spada lunga",
-      "url": "/api/2014/equipment/longsword"
+      "slug": "longsword",
+      "name": "Spada lunga"
     }
   },
   {
-    "index": "mauls",
+    "slug": "mauls",
     "type": "Weapons",
     "name": "Magli",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/mauls",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "maul",
-      "name": "Maglio",
-      "url": "/api/2014/equipment/maul"
+      "slug": "maul",
+      "name": "Maglio"
     }
   },
   {
-    "index": "morningstars",
+    "slug": "morningstars",
     "type": "Weapons",
     "name": "Mazzafruste",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/morningstars",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "morningstar",
-      "name": "Mazza chiodata",
-      "url": "/api/2014/equipment/morningstar"
+      "slug": "morningstar",
+      "name": "Mazza chiodata"
     }
   },
   {
-    "index": "pikes",
+    "slug": "pikes",
     "type": "Weapons",
     "name": "Picche",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/pikes",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "pike",
-      "name": "Picca",
-      "url": "/api/2014/equipment/pike"
+      "slug": "pike",
+      "name": "Picca"
     }
   },
   {
-    "index": "rapiers",
+    "slug": "rapiers",
     "type": "Weapons",
     "name": "Stocchi",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/rapiers",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "rapier",
-      "name": "Stocco",
-      "url": "/api/2014/equipment/rapier"
+      "slug": "rapier",
+      "name": "Stocco"
     }
   },
   {
-    "index": "scimitars",
+    "slug": "scimitars",
     "type": "Weapons",
     "name": "Scimitarre",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/scimitars",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "scimitar",
-      "name": "Scimitarra",
-      "url": "/api/2014/equipment/scimitar"
+      "slug": "scimitar",
+      "name": "Scimitarra"
     }
   },
   {
-    "index": "shortswords",
+    "slug": "shortswords",
     "type": "Weapons",
     "name": "Spade corte",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "monk",
-        "name": "Monaco",
-        "url": "/api/2014/classes/monk"
+        "slug": "monk",
+        "name": "Monaco"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [
       {
-        "index": "high-elf",
+        "slug": "high-elf",
         "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "kind": "subraces"
       }
     ],
-    "url": "/api/2014/proficiencies/shortswords",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "shortsword",
-      "name": "Spada corta",
-      "url": "/api/2014/equipment/shortsword"
+      "slug": "shortsword",
+      "name": "Spada corta"
     }
   },
   {
-    "index": "tridents",
+    "slug": "tridents",
     "type": "Weapons",
     "name": "Tridenti",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/tridents",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "trident",
-      "name": "Tridente",
-      "url": "/api/2014/equipment/trident"
+      "slug": "trident",
+      "name": "Tridente"
     }
   },
   {
-    "index": "war-picks",
+    "slug": "war-picks",
     "type": "Weapons",
     "name": "Picconi da guerra",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/war-picks",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "war-pick",
-      "name": "Piccone da guerra",
-      "url": "/api/2014/equipment/war-pick"
+      "slug": "war-pick",
+      "name": "Piccone da guerra"
     }
   },
   {
-    "index": "warhammers",
+    "slug": "warhammers",
     "type": "Weapons",
     "name": "Martelli da guerra",
     "classes": [],
     "races": [
       {
-        "index": "dwarf",
+        "slug": "dwarf",
         "name": "Nano",
-        "url": "/api/2014/races/dwarf"
+        "kind": "races"
       }
     ],
-    "url": "/api/2014/proficiencies/warhammers",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "warhammer",
-      "name": "Martello da guerra",
-      "url": "/api/2014/equipment/warhammer"
+      "slug": "warhammer",
+      "name": "Martello da guerra"
     }
   },
   {
-    "index": "whips",
+    "slug": "whips",
     "type": "Weapons",
     "name": "Fruste",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/whips",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "whip",
-      "name": "Frusta",
-      "url": "/api/2014/equipment/whip"
+      "slug": "whip",
+      "name": "Frusta"
     }
   },
   {
-    "index": "blowguns",
+    "slug": "blowguns",
     "type": "Weapons",
     "name": "Cerbottane",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/blowguns",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "blowgun",
-      "name": "Cerbottana",
-      "url": "/api/2014/equipment/blowgun"
+      "slug": "blowgun",
+      "name": "Cerbottana"
     }
   },
   {
-    "index": "hand-crossbows",
+    "slug": "hand-crossbows",
     "type": "Weapons",
     "name": "Balestre a mano",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/hand-crossbows",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "crossbow-hand",
-      "name": "Balestra a mano",
-      "url": "/api/2014/equipment/crossbow-hand"
+      "slug": "crossbow-hand",
+      "name": "Balestra a mano"
     }
   },
   {
-    "index": "crossbows-heavy",
+    "slug": "crossbows-heavy",
     "type": "Weapons",
     "name": "Balestre pesanti",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/crossbows-heavy",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "crossbow-heavy",
-      "name": "Balestra pesante",
-      "url": "/api/2014/equipment/crossbow-heavy"
+      "slug": "crossbow-heavy",
+      "name": "Balestra pesante"
     }
   },
   {
-    "index": "longbows",
+    "slug": "longbows",
     "type": "Weapons",
     "name": "Archi lunghi",
     "classes": [],
     "races": [
       {
-        "index": "high-elf",
+        "slug": "high-elf",
         "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "kind": "subraces"
       }
     ],
-    "url": "/api/2014/proficiencies/longbows",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "longbow",
-      "name": "Arco lungo",
-      "url": "/api/2014/equipment/longbow"
+      "slug": "longbow",
+      "name": "Arco lungo"
     }
   },
   {
-    "index": "nets",
+    "slug": "nets",
     "type": "Weapons",
     "name": "Reti",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/nets",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "net",
-      "name": "Rete",
-      "url": "/api/2014/equipment/net"
+      "slug": "net",
+      "name": "Rete"
     }
   },
   {
-    "index": "alchemists-supplies",
+    "slug": "alchemists-supplies",
     "type": "Artisan's Tools",
     "name": "Scorte da alchimista",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/alchemists-supplies",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "alchemists-supplies",
-      "name": "Strumenti da alchimista",
-      "url": "/api/2014/equipment/alchemists-supplies"
+      "slug": "alchemists-supplies",
+      "name": "Strumenti da alchimista"
     }
   },
   {
-    "index": "brewers-supplies",
+    "slug": "brewers-supplies",
     "type": "Artisan's Tools",
     "name": "Scorte da birraio",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/brewers-supplies",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "brewers-supplies",
-      "name": "Strumenti da birraio",
-      "url": "/api/2014/equipment/brewers-supplies"
+      "slug": "brewers-supplies",
+      "name": "Strumenti da birraio"
     }
   },
   {
-    "index": "calligraphers-supplies",
+    "slug": "calligraphers-supplies",
     "type": "Artisan's Tools",
     "name": "Scorte da calligrafo",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/calligraphers-supplies",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "calligraphers-supplies",
-      "name": "Strumenti da calligrafo",
-      "url": "/api/2014/equipment/calligraphers-supplies"
+      "slug": "calligraphers-supplies",
+      "name": "Strumenti da calligrafo"
     }
   },
   {
-    "index": "carpenters-tools",
+    "slug": "carpenters-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da falegname",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/carpenters-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "carpenters-tools",
-      "name": "Strumenti da falegname",
-      "url": "/api/2014/equipment/carpenters-tools"
+      "slug": "carpenters-tools",
+      "name": "Strumenti da falegname"
     }
   },
   {
-    "index": "cartographers-tools",
+    "slug": "cartographers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da cartografo",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/cartographers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "cartographers-tools",
-      "name": "Strumenti da cartografo",
-      "url": "/api/2014/equipment/cartographers-tools"
+      "slug": "cartographers-tools",
+      "name": "Strumenti da cartografo"
     }
   },
   {
-    "index": "cobblers-tools",
+    "slug": "cobblers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da calzolaio",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/cobblers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "cobblers-tools",
-      "name": "Strumenti da calzolaio",
-      "url": "/api/2014/equipment/cobblers-tools"
+      "slug": "cobblers-tools",
+      "name": "Strumenti da calzolaio"
     }
   },
   {
-    "index": "cooks-utensils",
+    "slug": "cooks-utensils",
     "type": "Artisan's Tools",
     "name": "Utensili da cuoco",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/cooks-utensils",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "cooks-utensils",
-      "name": "Utensili da cuoco",
-      "url": "/api/2014/equipment/cooks-utensils"
+      "slug": "cooks-utensils",
+      "name": "Utensili da cuoco"
     }
   },
   {
-    "index": "glassblowers-tools",
+    "slug": "glassblowers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da soffiatore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/glassblowers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "glassblowers-tools",
-      "name": "Strumenti da soffiatore",
-      "url": "/api/2014/equipment/glassblowers-tools"
+      "slug": "glassblowers-tools",
+      "name": "Strumenti da soffiatore"
     }
   },
   {
-    "index": "jewelers-tools",
+    "slug": "jewelers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da gioielliere",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/jewelers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "jewelers-tools",
-      "name": "Strumenti da gioielliere",
-      "url": "/api/2014/equipment/jewelers-tools"
+      "slug": "jewelers-tools",
+      "name": "Strumenti da gioielliere"
     }
   },
   {
-    "index": "leatherworkers-tools",
+    "slug": "leatherworkers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da conciatore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/leatherworkers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "leatherworkers-tools",
-      "name": "Strumenti da conciatore",
-      "url": "/api/2014/equipment/leatherworkers-tools"
+      "slug": "leatherworkers-tools",
+      "name": "Strumenti da conciatore"
     }
   },
   {
-    "index": "masons-tools",
+    "slug": "masons-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da muratore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/masons-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "masons-tools",
-      "name": "Strumenti da muratore",
-      "url": "/api/2014/equipment/masons-tools"
+      "slug": "masons-tools",
+      "name": "Strumenti da muratore"
     }
   },
   {
-    "index": "painters-supplies",
+    "slug": "painters-supplies",
     "type": "Artisan's Tools",
     "name": "Scorte da pittore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/painters-supplies",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "painters-supplies",
-      "name": "Strumenti da pittore",
-      "url": "/api/2014/equipment/painters-supplies"
+      "slug": "painters-supplies",
+      "name": "Strumenti da pittore"
     }
   },
   {
-    "index": "potters-tools",
+    "slug": "potters-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da vasaio",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/potters-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "potters-tools",
-      "name": "Strumenti da vasaio",
-      "url": "/api/2014/equipment/potters-tools"
+      "slug": "potters-tools",
+      "name": "Strumenti da vasaio"
     }
   },
   {
-    "index": "smiths-tools",
+    "slug": "smiths-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da fabbro",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/smiths-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "smiths-tools",
-      "name": "Strumenti da fabbro",
-      "url": "/api/2014/equipment/smiths-tools"
+      "slug": "smiths-tools",
+      "name": "Strumenti da fabbro"
     }
   },
   {
-    "index": "tinkers-tools",
+    "slug": "tinkers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da inventore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/tinkers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "tinkers-tools",
-      "name": "Strumenti da inventore",
-      "url": "/api/2014/equipment/tinkers-tools"
+      "slug": "tinkers-tools",
+      "name": "Strumenti da inventore"
     }
   },
   {
-    "index": "weavers-tools",
+    "slug": "weavers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da tessitore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/weavers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "weavers-tools",
-      "name": "Strumenti da tessitore",
-      "url": "/api/2014/equipment/weavers-tools"
+      "slug": "weavers-tools",
+      "name": "Strumenti da tessitore"
     }
   },
   {
-    "index": "woodcarvers-tools",
+    "slug": "woodcarvers-tools",
     "type": "Artisan's Tools",
     "name": "Strumenti da intagliatore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/woodcarvers-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "woodcarvers-tools",
-      "name": "Strumenti da intagliatore",
-      "url": "/api/2014/equipment/woodcarvers-tools"
+      "slug": "woodcarvers-tools",
+      "name": "Strumenti da intagliatore"
     }
   },
   {
-    "index": "disguise-kit",
+    "slug": "disguise-kit",
     "type": "Artisan's Tools",
     "name": "Trucchi per il camuffamento",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/disguise-kit",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "disguise-kit",
-      "name": "Trucchi per il camuffamento",
-      "url": "/api/2014/equipment/disguise-kit"
+      "slug": "disguise-kit",
+      "name": "Trucchi per il camuffamento"
     }
   },
   {
-    "index": "forgery-kit",
+    "slug": "forgery-kit",
     "type": "Artisan's Tools",
     "name": "Arnesi da falsario",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/forgery-kit",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "forgery-kit",
-      "name": "Arnesi da falsario",
-      "url": "/api/2014/equipment/forgery-kit"
+      "slug": "forgery-kit",
+      "name": "Arnesi da falsario"
     }
   },
   {
-    "index": "dice-set",
+    "slug": "dice-set",
     "type": "Gaming Sets",
     "name": "Dadi",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/dice-set",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "dice-set",
-      "name": "Set da gioco",
-      "url": "/api/2014/equipment/dice-set"
+      "slug": "dice-set",
+      "name": "Set da gioco"
     }
   },
   {
-    "index": "playing-card-set",
+    "slug": "playing-card-set",
     "type": "Gaming Sets",
     "name": "Carte da gioco",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/playing-card-set",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "playing-card-set",
-      "name": "Set da gioco",
-      "url": "/api/2014/equipment/playing-card-set"
+      "slug": "playing-card-set",
+      "name": "Set da gioco"
     }
   },
   {
-    "index": "bagpipes",
+    "slug": "bagpipes",
     "type": "Musical Instruments",
     "name": "Cornamusa",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/bagpipes",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "bagpipes",
-      "name": "Cornamusa",
-      "url": "/api/2014/equipment/bagpipes"
+      "slug": "bagpipes",
+      "name": "Cornamusa"
     }
   },
   {
-    "index": "drum",
+    "slug": "drum",
     "type": "Musical Instruments",
     "name": "Tamburo",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/drum",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "drum",
-      "name": "Tamburo",
-      "url": "/api/2014/equipment/drum"
+      "slug": "drum",
+      "name": "Tamburo"
     }
   },
   {
-    "index": "dulcimer",
+    "slug": "dulcimer",
     "type": "Musical Instruments",
     "name": "Dulcimer",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/dulcimer",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "dulcimer",
-      "name": "Dulcimer",
-      "url": "/api/2014/equipment/dulcimer"
+      "slug": "dulcimer",
+      "name": "Dulcimer"
     }
   },
   {
-    "index": "flute",
+    "slug": "flute",
     "type": "Musical Instruments",
     "name": "Flauto",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/flute",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "flute",
-      "name": "Flauto",
-      "url": "/api/2014/equipment/flute"
+      "slug": "flute",
+      "name": "Flauto"
     }
   },
   {
-    "index": "lute",
+    "slug": "lute",
     "type": "Musical Instruments",
     "name": "Liuto",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/lute",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "lute",
-      "name": "Liuto",
-      "url": "/api/2014/equipment/lute"
+      "slug": "lute",
+      "name": "Liuto"
     }
   },
   {
-    "index": "lyre",
+    "slug": "lyre",
     "type": "Musical Instruments",
     "name": "Lira",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/lyre",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "lyre",
-      "name": "Lira",
-      "url": "/api/2014/equipment/lyre"
+      "slug": "lyre",
+      "name": "Lira"
     }
   },
   {
-    "index": "horn",
+    "slug": "horn",
     "type": "Musical Instruments",
     "name": "Corno",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/horn",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "horn",
-      "name": "Corno",
-      "url": "/api/2014/equipment/horn"
+      "slug": "horn",
+      "name": "Corno"
     }
   },
   {
-    "index": "pan-flute",
+    "slug": "pan-flute",
     "type": "Musical Instruments",
     "name": "Flauto di Pan",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/pan-flute",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "pan-flute",
-      "name": "Flauto di Pan",
-      "url": "/api/2014/equipment/pan-flute"
+      "slug": "pan-flute",
+      "name": "Flauto di Pan"
     }
   },
   {
-    "index": "shawm",
+    "slug": "shawm",
     "type": "Musical Instruments",
     "name": "Ciaramella",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/shawm",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "shawm",
-      "name": "Ciaramella",
-      "url": "/api/2014/equipment/shawm"
+      "slug": "shawm",
+      "name": "Ciaramella"
     }
   },
   {
-    "index": "viol",
+    "slug": "viol",
     "type": "Musical Instruments",
     "name": "Viola",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/viol",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "viol",
-      "name": "Viola",
-      "url": "/api/2014/equipment/viol"
+      "slug": "viol",
+      "name": "Viola"
     }
   },
   {
-    "index": "herbalism-kit",
+    "slug": "herbalism-kit",
     "type": "Other",
     "name": "Borsa da erborista",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/herbalism-kit",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "herbalism-kit",
-      "name": "Borsa da erborista",
-      "url": "/api/2014/equipment/herbalism-kit"
+      "slug": "herbalism-kit",
+      "name": "Borsa da erborista"
     }
   },
   {
-    "index": "navigators-tools",
+    "slug": "navigators-tools",
     "type": "Other",
     "name": "Strumenti da navigatore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/navigators-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "navigators-tools",
-      "name": "Strumenti da navigatore",
-      "url": "/api/2014/equipment/navigators-tools"
+      "slug": "navigators-tools",
+      "name": "Strumenti da navigatore"
     }
   },
   {
-    "index": "poisoners-kit",
+    "slug": "poisoners-kit",
     "type": "Other",
     "name": "Sostanze da avvelenatore",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/poisoners-kit",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "poisoners-kit",
-      "name": "Sostanze da avvelenatore",
-      "url": "/api/2014/equipment/poisoners-kit"
+      "slug": "poisoners-kit",
+      "name": "Sostanze da avvelenatore"
     }
   },
   {
-    "index": "thieves-tools",
+    "slug": "thieves-tools",
     "type": "Other",
     "name": "Arnesi da scasso",
     "classes": [
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/thieves-tools",
+    "subject_kind": "equipment",
     "reference": {
-      "index": "thieves-tools",
-      "name": "Arnesi da scasso",
-      "url": "/api/2014/equipment/thieves-tools"
+      "slug": "thieves-tools",
+      "name": "Arnesi da scasso"
     }
   },
   {
-    "index": "land-vehicles",
+    "slug": "land-vehicles",
     "type": "Vehicles",
     "name": "Veicoli terrestri",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/land-vehicles",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "land-vehicles",
-      "name": "Veicoli terrestri",
-      "url": "/api/2014/equipment-categories/land-vehicles"
+      "slug": "land-vehicles",
+      "name": "Veicoli terrestri"
     }
   },
   {
-    "index": "water-vehicles",
+    "slug": "water-vehicles",
     "type": "Vehicles",
     "name": "Veicoli acquatici",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/water-vehicles",
+    "subject_kind": "equipment-categories",
     "reference": {
-      "index": "waterborne-vehicles",
-      "name": "Veicoli acquatici",
-      "url": "/api/2014/equipment-categories/waterborne-vehicles"
+      "slug": "waterborne-vehicles",
+      "name": "Veicoli acquatici"
     }
   },
   {
-    "index": "saving-throw-str",
+    "slug": "saving-throw-str",
     "type": "Saving Throws",
     "name": "Tiro salvezza: FOR",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "monk",
-        "name": "Monaco",
-        "url": "/api/2014/classes/monk"
+        "slug": "monk",
+        "name": "Monaco"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-str",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "str",
-      "name": "FOR",
-      "url": "/api/2014/ability-scores/str"
+      "slug": "str",
+      "name": "FOR"
     }
   },
   {
-    "index": "saving-throw-dex",
+    "slug": "saving-throw-dex",
     "type": "Saving Throws",
     "name": "Tiro salvezza: DES",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "monk",
-        "name": "Monaco",
-        "url": "/api/2014/classes/monk"
+        "slug": "monk",
+        "name": "Monaco"
       },
       {
-        "index": "ranger",
-        "name": "Ranger",
-        "url": "/api/2014/classes/ranger"
+        "slug": "ranger",
+        "name": "Ranger"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-dex",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "dex",
-      "name": "DES",
-      "url": "/api/2014/ability-scores/dex"
+      "slug": "dex",
+      "name": "DES"
     }
   },
   {
-    "index": "saving-throw-con",
+    "slug": "saving-throw-con",
     "type": "Saving Throws",
     "name": "Tiro salvezza: COS",
     "classes": [
       {
-        "index": "barbarian",
-        "name": "Barbaro",
-        "url": "/api/2014/classes/barbarian"
+        "slug": "barbarian",
+        "name": "Barbaro"
       },
       {
-        "index": "fighter",
-        "name": "Guerriero",
-        "url": "/api/2014/classes/fighter"
+        "slug": "fighter",
+        "name": "Guerriero"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-con",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "con",
-      "name": "COS",
-      "url": "/api/2014/ability-scores/con"
+      "slug": "con",
+      "name": "COS"
     }
   },
   {
-    "index": "saving-throw-int",
+    "slug": "saving-throw-int",
     "type": "Saving Throws",
     "name": "Tiro salvezza: INT",
     "classes": [
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "rogue",
-        "name": "Ladro",
-        "url": "/api/2014/classes/rogue"
+        "slug": "rogue",
+        "name": "Ladro"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-int",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2014/ability-scores/int"
+      "slug": "int",
+      "name": "INT"
     }
   },
   {
-    "index": "saving-throw-wis",
+    "slug": "saving-throw-wis",
     "type": "Saving Throws",
     "name": "Tiro salvezza: SAG",
     "classes": [
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "druid",
-        "name": "Druido",
-        "url": "/api/2014/classes/druid"
+        "slug": "druid",
+        "name": "Druido"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       },
       {
-        "index": "warlock",
-        "name": "Warlock",
-        "url": "/api/2014/classes/warlock"
+        "slug": "warlock",
+        "name": "Warlock"
       },
       {
-        "index": "wizard",
-        "name": "Mago",
-        "url": "/api/2014/classes/wizard"
+        "slug": "wizard",
+        "name": "Mago"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-wis",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "wis",
-      "name": "SAG",
-      "url": "/api/2014/ability-scores/wis"
+      "slug": "wis",
+      "name": "SAG"
     }
   },
   {
-    "index": "saving-throw-cha",
+    "slug": "saving-throw-cha",
     "type": "Saving Throws",
     "name": "Tiro salvezza: CAR",
     "classes": [
       {
-        "index": "bard",
-        "name": "Bardo",
-        "url": "/api/2014/classes/bard"
+        "slug": "bard",
+        "name": "Bardo"
       },
       {
-        "index": "cleric",
-        "name": "Chierico",
-        "url": "/api/2014/classes/cleric"
+        "slug": "cleric",
+        "name": "Chierico"
       },
       {
-        "index": "paladin",
-        "name": "Paladino",
-        "url": "/api/2014/classes/paladin"
+        "slug": "paladin",
+        "name": "Paladino"
       },
       {
-        "index": "sorcerer",
-        "name": "Stregone",
-        "url": "/api/2014/classes/sorcerer"
+        "slug": "sorcerer",
+        "name": "Stregone"
       },
       {
-        "index": "warlock",
-        "name": "Warlock",
-        "url": "/api/2014/classes/warlock"
+        "slug": "warlock",
+        "name": "Warlock"
       }
     ],
     "races": [],
-    "url": "/api/2014/proficiencies/saving-throw-cha",
+    "subject_kind": "ability-scores",
     "reference": {
-      "index": "cha",
-      "name": "CAR",
-      "url": "/api/2014/ability-scores/cha"
+      "slug": "cha",
+      "name": "CAR"
     }
   },
   {
-    "index": "skill-acrobatics",
+    "slug": "skill-acrobatics",
     "type": "Skills",
     "name": "Abilità: Acrobazia",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-acrobatics",
+    "subject_kind": "skills",
     "reference": {
-      "index": "acrobatics",
-      "name": "Acrobazia",
-      "url": "/api/2014/skills/acrobatics"
+      "slug": "acrobatics",
+      "name": "Acrobazia"
     }
   },
   {
-    "index": "skill-animal-handling",
+    "slug": "skill-animal-handling",
     "type": "Skills",
     "name": "Abilità: Addestrare animali",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-animal-handling",
+    "subject_kind": "skills",
     "reference": {
-      "index": "animal-handling",
-      "name": "Addestrare Animali",
-      "url": "/api/2014/skills/animal-handling"
+      "slug": "animal-handling",
+      "name": "Addestrare Animali"
     }
   },
   {
-    "index": "skill-arcana",
+    "slug": "skill-arcana",
     "type": "Skills",
     "name": "Abilità: Arcano",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-arcana",
+    "subject_kind": "skills",
     "reference": {
-      "index": "arcana",
-      "name": "Arcano",
-      "url": "/api/2014/skills/arcana"
+      "slug": "arcana",
+      "name": "Arcano"
     }
   },
   {
-    "index": "skill-athletics",
+    "slug": "skill-athletics",
     "type": "Skills",
     "name": "Abilità: Atletica",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-athletics",
+    "subject_kind": "skills",
     "reference": {
-      "index": "athletics",
-      "name": "Atletica",
-      "url": "/api/2014/skills/athletics"
+      "slug": "athletics",
+      "name": "Atletica"
     }
   },
   {
-    "index": "skill-deception",
+    "slug": "skill-deception",
     "type": "Skills",
     "name": "Abilità: Inganno",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-deception",
+    "subject_kind": "skills",
     "reference": {
-      "index": "deception",
-      "name": "Inganno",
-      "url": "/api/2014/skills/deception"
+      "slug": "deception",
+      "name": "Inganno"
     }
   },
   {
-    "index": "skill-history",
+    "slug": "skill-history",
     "type": "Skills",
     "name": "Abilità: Storia",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-history",
+    "subject_kind": "skills",
     "reference": {
-      "index": "history",
-      "name": "Storia",
-      "url": "/api/2014/skills/history"
+      "slug": "history",
+      "name": "Storia"
     }
   },
   {
-    "index": "skill-insight",
+    "slug": "skill-insight",
     "type": "Skills",
     "name": "Abilità: Intuizione",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-insight",
+    "subject_kind": "skills",
     "reference": {
-      "index": "insight",
-      "name": "Intuizione",
-      "url": "/api/2014/skills/insight"
+      "slug": "insight",
+      "name": "Intuizione"
     }
   },
   {
-    "index": "skill-intimidation",
+    "slug": "skill-intimidation",
     "type": "Skills",
     "name": "Abilità: Intimidire",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-intimidation",
+    "subject_kind": "skills",
     "reference": {
-      "index": "intimidation",
-      "name": "Intimidire",
-      "url": "/api/2014/skills/intimidation"
+      "slug": "intimidation",
+      "name": "Intimidire"
     }
   },
   {
-    "index": "skill-investigation",
+    "slug": "skill-investigation",
     "type": "Skills",
     "name": "Abilità: Indagare",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-investigation",
+    "subject_kind": "skills",
     "reference": {
-      "index": "investigation",
-      "name": "Indagare",
-      "url": "/api/2014/skills/investigation"
+      "slug": "investigation",
+      "name": "Indagare"
     }
   },
   {
-    "index": "skill-medicine",
+    "slug": "skill-medicine",
     "type": "Skills",
     "name": "Abilità: Medicina",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-medicine",
+    "subject_kind": "skills",
     "reference": {
-      "index": "medicine",
-      "name": "Medicina",
-      "url": "/api/2014/skills/medicine"
+      "slug": "medicine",
+      "name": "Medicina"
     }
   },
   {
-    "index": "skill-nature",
+    "slug": "skill-nature",
     "type": "Skills",
     "name": "Abilità: Natura",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-nature",
+    "subject_kind": "skills",
     "reference": {
-      "index": "nature",
-      "name": "Natura",
-      "url": "/api/2014/skills/nature"
+      "slug": "nature",
+      "name": "Natura"
     }
   },
   {
-    "index": "skill-perception",
+    "slug": "skill-perception",
     "type": "Skills",
     "name": "Abilità: Percezione",
     "classes": [],
     "races": [
       {
-        "index": "elf",
+        "slug": "elf",
         "name": "Elfo",
-        "url": "/api/2014/races/elf"
+        "kind": "races"
       }
     ],
-    "url": "/api/2014/proficiencies/skill-perception",
+    "subject_kind": "skills",
     "reference": {
-      "index": "perception",
-      "name": "Percezione",
-      "url": "/api/2014/skills/perception"
+      "slug": "perception",
+      "name": "Percezione"
     }
   },
   {
-    "index": "skill-performance",
+    "slug": "skill-performance",
     "type": "Skills",
     "name": "Abilità: Intrattenere",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-performance",
+    "subject_kind": "skills",
     "reference": {
-      "index": "performance",
-      "name": "Intrattenere",
-      "url": "/api/2014/skills/performance"
+      "slug": "performance",
+      "name": "Intrattenere"
     }
   },
   {
-    "index": "skill-persuasion",
+    "slug": "skill-persuasion",
     "type": "Skills",
     "name": "Abilità: Persuasione",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-persuasion",
+    "subject_kind": "skills",
     "reference": {
-      "index": "persuasion",
-      "name": "Persuasione",
-      "url": "/api/2014/skills/persuasion"
+      "slug": "persuasion",
+      "name": "Persuasione"
     }
   },
   {
-    "index": "skill-religion",
+    "slug": "skill-religion",
     "type": "Skills",
     "name": "Abilità: Religione",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-religion",
+    "subject_kind": "skills",
     "reference": {
-      "index": "religion",
-      "name": "Religione",
-      "url": "/api/2014/skills/religion"
+      "slug": "religion",
+      "name": "Religione"
     }
   },
   {
-    "index": "skill-sleight-of-hand",
+    "slug": "skill-sleight-of-hand",
     "type": "Skills",
     "name": "Abilità: Rapidità di mano",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-sleight-of-hand",
+    "subject_kind": "skills",
     "reference": {
-      "index": "sleight-of-hand",
-      "name": "Rapidità di Mano",
-      "url": "/api/2014/skills/sleight-of-hand"
+      "slug": "sleight-of-hand",
+      "name": "Rapidità di Mano"
     }
   },
   {
-    "index": "skill-stealth",
+    "slug": "skill-stealth",
     "type": "Skills",
     "name": "Abilità: Furtività",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-stealth",
+    "subject_kind": "skills",
     "reference": {
-      "index": "stealth",
-      "name": "Furtività",
-      "url": "/api/2014/skills/stealth"
+      "slug": "stealth",
+      "name": "Furtività"
     }
   },
   {
-    "index": "skill-survival",
+    "slug": "skill-survival",
     "type": "Skills",
     "name": "Abilità: Sopravvivenza",
     "classes": [],
     "races": [],
-    "url": "/api/2014/proficiencies/skill-survival",
+    "subject_kind": "skills",
     "reference": {
-      "index": "survival",
-      "name": "Sopravvivenza",
-      "url": "/api/2014/skills/survival"
+      "slug": "survival",
+      "name": "Sopravvivenza"
     }
   }
 ]

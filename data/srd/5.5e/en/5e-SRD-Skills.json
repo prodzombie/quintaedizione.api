@@ -1,200 +1,164 @@
 [
   {
-    "index": "acrobatics",
+    "slug": "acrobatics",
     "name": "Acrobatics",
     "description": "Stay on your feet in a tricky situation, or perform an acrobatic stunt.",
     "ability_score": {
-      "index": "dex",
-      "name": "DEX",
-      "url": "/api/2024/ability-scores/dex"
-    },
-    "url": "/api/2024/skills/acrobatics"
+      "slug": "dex",
+      "name": "DEX"
+    }
   },
   {
-    "index": "animal-handling",
+    "slug": "animal-handling",
     "name": "Animal Handling",
     "description": "Calm or train an animal, or get an animal to behave in a certain way.",
     "ability_score": {
-      "index": "wis",
-      "name": "WIS",
-      "url": "/api/2024/ability-scores/wis"
-    },
-    "url": "/api/2024/skills/animal-handling"
+      "slug": "wis",
+      "name": "WIS"
+    }
   },
   {
-    "index": "arcana",
+    "slug": "arcana",
     "name": "Arcana",
     "description": "Recall lore about spells, magic items, and the planes of existence.",
     "ability_score": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2024/ability-scores/int"
-    },
-    "url": "/api/2024/skills/arcana"
+      "slug": "int",
+      "name": "INT"
+    }
   },
   {
-    "index": "athletics",
+    "slug": "athletics",
     "name": "Athletics",
     "description": "Jump farther than normal, stay afloat in rough water, or break something.",
     "ability_score": {
-      "index": "str",
-      "name": "STR",
-      "url": "/api/2024/ability-scores/str"
-    },
-    "url": "/api/2024/skills/athletics"
+      "slug": "str",
+      "name": "STR"
+    }
   },
   {
-    "index": "deception",
+    "slug": "deception",
     "name": "Deception",
     "description": "Tell a convincing lie, or wear a disguise convincingly.",
     "ability_score": {
-      "index": "cha",
-      "name": "CHA",
-      "url": "/api/2024/ability-scores/cha"
-    },
-    "url": "/api/2024/skills/deception"
+      "slug": "cha",
+      "name": "CHA"
+    }
   },
   {
-    "index": "history",
+    "slug": "history",
     "name": "History",
     "description": "Recall lore about historical events, people, nations, and cultures.",
     "ability_score": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2024/ability-scores/int"
-    },
-    "url": "/api/2024/skills/history"
+      "slug": "int",
+      "name": "INT"
+    }
   },
   {
-    "index": "insight",
+    "slug": "insight",
     "name": "Insight",
     "description": "Discern a person’s mood and intentions.",
     "ability_score": {
-      "index": "wis",
-      "name": "WIS",
-      "url": "/api/2024/ability-scores/wis"
-    },
-    "url": "/api/2024/skills/insight"
+      "slug": "wis",
+      "name": "WIS"
+    }
   },
   {
-    "index": "intimidation",
+    "slug": "intimidation",
     "name": "Intimidation",
     "description": "Awe or threaten someone into doing what you want.",
     "ability_score": {
-      "index": "cha",
-      "name": "CHA",
-      "url": "/api/2024/ability-scores/cha"
-    },
-    "url": "/api/2024/skills/intimidation"
+      "slug": "cha",
+      "name": "CHA"
+    }
   },
   {
-    "index": "investigation",
+    "slug": "investigation",
     "name": "Investigation",
     "description": "Find obscure information in books, or deduce how something works.",
     "ability_score": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2024/ability-scores/int"
-    },
-    "url": "/api/2024/skills/investigation"
+      "slug": "int",
+      "name": "INT"
+    }
   },
   {
-    "index": "medicine",
+    "slug": "medicine",
     "name": "Medicine",
     "description": "Diagnose an illness, or determine what killed the recently slain.",
     "ability_score": {
-      "index": "wis",
-      "name": "WIS",
-      "url": "/api/2024/ability-scores/wis"
-    },
-    "url": "/api/2024/skills/medicine"
+      "slug": "wis",
+      "name": "WIS"
+    }
   },
   {
-    "index": "nature",
+    "slug": "nature",
     "name": "Nature",
     "description": "Recall lore about terrain, plants, animals, and weather.",
     "ability_score": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2024/ability-scores/int"
-    },
-    "url": "/api/2024/skills/nature"
+      "slug": "int",
+      "name": "INT"
+    }
   },
   {
-    "index": "perception",
+    "slug": "perception",
     "name": "Perception",
     "description": "Using a combination of senses, notice something that’s easy to miss.",
     "ability_score": {
-      "index": "wis",
-      "name": "WIS",
-      "url": "/api/2024/ability-scores/wis"
-    },
-    "url": "/api/2024/skills/perception"
+      "slug": "wis",
+      "name": "WIS"
+    }
   },
   {
-    "index": "performance",
+    "slug": "performance",
     "name": "Performance",
     "description": "Act, tell a story, perform music, or dance.",
     "ability_score": {
-      "index": "cha",
-      "name": "CHA",
-      "url": "/api/2024/ability-scores/cha"
-    },
-    "url": "/api/2024/skills/performance"
+      "slug": "cha",
+      "name": "CHA"
+    }
   },
   {
-    "index": "persuasion",
+    "slug": "persuasion",
     "name": "Persuasion",
     "description": "Honestly and graciously convince someone of something.",
     "ability_score": {
-      "index": "cha",
-      "name": "CHA",
-      "url": "/api/2024/ability-scores/cha"
-    },
-    "url": "/api/2024/skills/persuasion"
+      "slug": "cha",
+      "name": "CHA"
+    }
   },
   {
-    "index": "religion",
+    "slug": "religion",
     "name": "Religion",
     "description": "Recall lore about gods, religious rituals, and holy symbols.",
     "ability_score": {
-      "index": "int",
-      "name": "INT",
-      "url": "/api/2024/ability-scores/int"
-    },
-    "url": "/api/2024/skills/religion"
+      "slug": "int",
+      "name": "INT"
+    }
   },
   {
-    "index": "sleight-of-hand",
+    "slug": "sleight-of-hand",
     "name": "Sleight of Hand",
     "description": "Pick a pocket, conceal a handheld object, or perform legerdemain.",
     "ability_score": {
-      "index": "dex",
-      "name": "DEX",
-      "url": "/api/2024/ability-scores/dex"
-    },
-    "url": "/api/2024/skills/sleight-of-hand"
+      "slug": "dex",
+      "name": "DEX"
+    }
   },
   {
-    "index": "stealth",
+    "slug": "stealth",
     "name": "Stealth",
     "description": "Escape notice by moving quietly and hiding behind things.",
     "ability_score": {
-      "index": "dex",
-      "name": "DEX",
-      "url": "/api/2024/ability-scores/dex"
-    },
-    "url": "/api/2024/skills/stealth"
+      "slug": "dex",
+      "name": "DEX"
+    }
   },
   {
-    "index": "survival",
+    "slug": "survival",
     "name": "Survival",
     "description": "Follow tracks, forage, find a trail, or avoid natural hazards.",
     "ability_score": {
-      "index": "wis",
-      "name": "WIS",
-      "url": "/api/2024/ability-scores/wis"
-    },
-    "url": "/api/2024/skills/survival"
+      "slug": "wis",
+      "name": "WIS"
+    }
   }
 ]

@@ -14,8 +14,8 @@ func TestItalianMagicItemHeadings(t *testing.T) {
 		t.Fatal(err)
 	}
 	var items []struct {
-		Index string
-		Desc  []string
+		Slug string
+		Desc []string
 	}
 	if err := json.Unmarshal(source, &items); err != nil {
 		t.Fatal(err)
@@ -24,7 +24,7 @@ func TestItalianMagicItemHeadings(t *testing.T) {
 	for _, item := range items {
 		for _, paragraph := range item.Desc {
 			if label := broken.FindString(paragraph); label != "" {
-				t.Errorf("%s has a split label %q", item.Index, label)
+				t.Errorf("%s has a split label %q", item.Slug, label)
 			}
 		}
 	}
@@ -69,7 +69,7 @@ func TestItalianSpellcastingExamples(t *testing.T) {
 		t.Fatal(err)
 	}
 	var classes []struct {
-		Index        string
+		Slug         string
 		Spellcasting struct{ Info []struct{ Desc []string } }
 	}
 	if err := json.Unmarshal(source, &classes); err != nil {
@@ -77,10 +77,10 @@ func TestItalianSpellcastingExamples(t *testing.T) {
 	}
 	want := map[string]string{"wizard": "quattro slot incantesimo di 1° livello e due di 2° livello", "warlock": "un nuovo incantesimo da warlock di 1°, 2° o 3° livello"}
 	for _, c := range classes {
-		if example, ok := want[c.Index]; ok {
+		if example, ok := want[c.Slug]; ok {
 			for _, info := range c.Spellcasting.Info {
 				if strings.Contains(strings.Join(info.Desc, " "), example) {
-					delete(want, c.Index)
+					delete(want, c.Slug)
 				}
 			}
 		}
@@ -96,16 +96,16 @@ func TestItalianTalismanAttunement(t *testing.T) {
 		t.Fatal(err)
 	}
 	var items []struct {
-		Index string
-		Desc  []string
+		Slug string
+		Desc []string
 	}
 	if err := json.Unmarshal(source, &items); err != nil {
 		t.Fatal(err)
 	}
 	alignments := map[string]string{"talisman-of-pure-good": "buono", "talisman-of-ultimate-evil": "malvagio"}
 	for _, item := range items {
-		if a, ok := alignments[item.Index]; ok && len(item.Desc) > 0 && strings.Contains(item.Desc[0], "richiede sintonia con una creatura di allineamento "+a) {
-			delete(alignments, item.Index)
+		if a, ok := alignments[item.Slug]; ok && len(item.Desc) > 0 && strings.Contains(item.Desc[0], "richiede sintonia con una creatura di allineamento "+a) {
+			delete(alignments, item.Slug)
 		}
 	}
 	if len(alignments) != 0 {
@@ -119,14 +119,14 @@ func TestItalianXornResistances(t *testing.T) {
 		t.Fatal(err)
 	}
 	var monsters []struct {
-		Index       string
+		Slug        string
 		Resistances []string `json:"damage_resistances"`
 	}
 	if err := json.Unmarshal(source, &monsters); err != nil {
 		t.Fatal(err)
 	}
 	for _, m := range monsters {
-		if m.Index == "xorn" && strings.Join(m.Resistances, " ") == "perforanti e taglienti da attacchi non magici non adamantini" {
+		if m.Slug == "xorn" && strings.Join(m.Resistances, " ") == "perforanti e taglienti da attacchi non magici non adamantini" {
 			return
 		}
 	}

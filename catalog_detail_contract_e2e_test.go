@@ -91,12 +91,12 @@ func TestImportedDetailContracts(t *testing.T) {
 					}
 					method := methodDesc.(protoreflect.MethodDescriptor)
 					for _, record := range records {
-						slug := record["index"].(string)
+						slug := record["slug"].(string)
 						route := "/v1/" + strings.ToLower(resource) + "/" + slug
 						req := dynamicpb.NewMessage(method.Input())
 						setString(req, "slug", slug)
 						if resource == "Subclasses" {
-							parent := record["class"].(map[string]any)["index"].(string)
+							parent := record["class"].(map[string]any)["slug"].(string)
 							setString(req, "class_slug", parent)
 							route = "/v1/classes/" + parent + "/subclasses/" + slug
 						}
@@ -153,8 +153,8 @@ func TestImportedDetailContracts(t *testing.T) {
 						}
 						if resource == "Proficiencies" {
 							subject := record["reference"].(map[string]any)
-							if strings.Contains(subject["url"].(string), "/equipment-categories/") {
-								checkCategoryLink(t, ctx, httpApp.Router(), conn, lang, detail, subject["index"].(string))
+							if record["subject_kind"] == "equipment-categories" {
+								checkCategoryLink(t, ctx, httpApp.Router(), conn, lang, detail, subject["slug"].(string))
 							}
 						}
 					}
@@ -202,23 +202,11 @@ func requireSourceValue(path string, source, public any) error {
 		if !ok {
 			return fmt.Errorf("%s: expected object, got %T", path, public)
 		}
-		if strings.HasPrefix(path, "starting_equipment.options[") && src["option_type"] == "counted_reference" {
-			ref, _ := src["of"].(map[string]any)
-			url, _ := ref["url"].(string)
-			for _, kind := range []string{"equipment-categories", "equipment"} {
-				if strings.Contains(url, "/"+kind+"/") && object["of_kind"] != kind {
-					return fmt.Errorf("%s: destination kind %v disagrees with %s", path, object["of_kind"], url)
-				}
-			}
-		}
 		for k, v := range src {
-			if k == "url" {
+			if k == "all_of_kind" || (k == "kind" && strings.HasPrefix(path, "granted_by.races[")) || (k == "of_kind" && strings.HasPrefix(path, "starting_equipment_options[")) {
 				continue
 			}
 			key := k
-			if k == "index" {
-				key = "slug"
-			}
 			if k == "desc" {
 				if _, exists := object[k]; !exists {
 					key = "description"

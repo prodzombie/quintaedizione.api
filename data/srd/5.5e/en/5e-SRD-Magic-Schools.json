@@ -1,50 +1,42 @@
 [
   {
-    "index": "abjuration",
+    "slug": "abjuration",
     "name": "Abjuration",
-    "description": "Prevents or reverses harmful effects",
-    "url": "/api/2024/magic-schools/abjuration"
+    "description": "Prevents or reverses harmful effects"
   },
   {
-    "index": "conjuration",
+    "slug": "conjuration",
     "name": "Conjuration",
-    "description": "Transports creatures or objects",
-    "url": "/api/2024/magic-schools/conjuration"
+    "description": "Transports creatures or objects"
   },
   {
-    "index": "divination",
+    "slug": "divination",
     "name": "Divination",
-    "description": "Reveals information",
-    "url": "/api/2024/magic-schools/divination"
+    "description": "Reveals information"
   },
   {
-    "index": "enchantment",
+    "slug": "enchantment",
     "name": "Enchantment",
-    "description": "Influences minds",
-    "url": "/api/2024/magic-schools/enchantment"
+    "description": "Influences minds"
   },
   {
-    "index": "evocation",
+    "slug": "evocation",
     "name": "Evocation",
-    "description": "Channels energy to create effects that are often destructive",
-    "url": "/api/2024/magic-schools/evocation"
+    "description": "Channels energy to create effects that are often destructive"
   },
   {
-    "index": "illusion",
+    "slug": "illusion",
     "name": "Illusion",
-    "description": "Deceives the mind or senses",
-    "url": "/api/2024/magic-schools/illusion"
+    "description": "Deceives the mind or senses"
   },
   {
-    "index": "necromancy",
+    "slug": "necromancy",
     "name": "Necromancy",
-    "description": "Manipulates life and death",
-    "url": "/api/2024/magic-schools/necromancy"
+    "description": "Manipulates life and death"
   },
   {
-    "index": "transmutation",
+    "slug": "transmutation",
     "name": "Transmutation",
-    "description": "Transforms creatures or objects",
-    "url": "/api/2024/magic-schools/transmutation"
+    "description": "Transforms creatures or objects"
   }
 ]

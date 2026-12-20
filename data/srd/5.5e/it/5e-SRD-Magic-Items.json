@@ -1,13 +1,11 @@
 [
   {
-    "index": "adamantine-armor",
-    "url": "/api/2024/magic-items/adamantine-armor",
-    "image": "/api/images/magic-items/adamantine-armor.png",
+    "slug": "adamantine-armor",
+    "image_asset": "magic-items:adamantine-armor",
     "name": "Armatura adamantina",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -21,30 +19,25 @@
     ]
   },
   {
-    "index": "ammunition",
-    "url": "/api/2024/magic-items/ammunition",
-    "image": "/api/images/magic-items/ammunition.png",
+    "slug": "ammunition",
+    "image_asset": "magic-items:ammunition",
     "name": "Munizione",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [
       {
-        "index": "ammunition-1",
-        "name": "Munizione +1",
-        "url": "/api/2024/magic-items/ammunition-1"
+        "slug": "ammunition-1",
+        "name": "Munizione +1"
       },
       {
-        "index": "ammunition-2",
-        "name": "Munizione +2",
-        "url": "/api/2024/magic-items/ammunition-2"
+        "slug": "ammunition-2",
+        "name": "Munizione +2"
       },
       {
-        "index": "ammunition-3",
-        "name": "Munizione +3",
-        "url": "/api/2024/magic-items/ammunition-3"
+        "slug": "ammunition-3",
+        "name": "Munizione +3"
       }
     ],
     "variant": false,
@@ -59,14 +52,12 @@
     ]
   },
   {
-    "index": "ammunition-1",
-    "url": "/api/2024/magic-items/ammunition-1",
-    "image": "/api/images/magic-items/ammunition.png",
+    "slug": "ammunition-1",
+    "image_asset": "magic-items:ammunition",
     "name": "Munizione +1",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -81,14 +72,12 @@
     ]
   },
   {
-    "index": "ammunition-2",
-    "url": "/api/2024/magic-items/ammunition-2",
-    "image": "/api/images/magic-items/ammunition.png",
+    "slug": "ammunition-2",
+    "image_asset": "magic-items:ammunition",
     "name": "Munizione +2",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -103,14 +92,12 @@
     ]
   },
   {
-    "index": "ammunition-3",
-    "url": "/api/2024/magic-items/ammunition-3",
-    "image": "/api/images/magic-items/ammunition.png",
+    "slug": "ammunition-3",
+    "image_asset": "magic-items:ammunition",
     "name": "Munizione +3",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -125,14 +112,12 @@
     ]
   },
   {
-    "index": "ammunition-of-slaying",
-    "url": "/api/2024/magic-items/ammunition-of-slaying",
-    "image": "/api/images/magic-items/ammunition-of-slaying.png",
+    "slug": "ammunition-of-slaying",
+    "image_asset": "magic-items:ammunition-of-slaying",
     "name": "Munizione assassina",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -163,14 +148,12 @@
     ]
   },
   {
-    "index": "amulet-of-health",
-    "url": "/api/2024/magic-items/amulet-of-health",
-    "image": "/api/images/magic-items/amulet-of-health.png",
+    "slug": "amulet-of-health",
+    "image_asset": "magic-items:amulet-of-health",
     "name": "Amuleto della salute",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -184,14 +167,12 @@
     ]
   },
   {
-    "index": "amulet-of-proof-against-detection-and-location",
-    "url": "/api/2024/magic-items/amulet-of-proof-against-detection-and-location",
-    "image": "/api/images/magic-items/amulet-of-proof-against-detection-and-location.png",
+    "slug": "amulet-of-proof-against-detection-and-location",
+    "image_asset": "magic-items:amulet-of-proof-against-detection-and-location",
     "name": "Amuleto anti-individuazione e localizzazione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -205,14 +186,12 @@
     ]
   },
   {
-    "index": "amulet-of-the-planes",
-    "url": "/api/2024/magic-items/amulet-of-the-planes",
-    "image": "/api/images/magic-items/amulet-of-the-planes.png",
+    "slug": "amulet-of-the-planes",
+    "image_asset": "magic-items:amulet-of-the-planes",
     "name": "Amuleto dei piani",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -233,14 +212,12 @@
     ]
   },
   {
-    "index": "animated-shield",
-    "url": "/api/2024/magic-items/animated-shield",
-    "image": "/api/images/magic-items/animated-shield.png",
+    "slug": "animated-shield",
+    "image_asset": "magic-items:animated-shield",
     "name": "Scudo animato",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -254,14 +231,12 @@
     ]
   },
   {
-    "index": "apparatus-of-the-crab",
-    "url": "/api/2024/magic-items/apparatus-of-the-crab",
-    "image": "/api/images/magic-items/apparatus-of-the-crab.png",
+    "slug": "apparatus-of-the-crab",
+    "image_asset": "magic-items:apparatus-of-the-crab",
     "name": "Apparatus del granchio",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -292,29 +267,24 @@
     ]
   },
   {
-    "index": "armor",
-    "url": "/api/2024/magic-items/armor",
-    "image": "/api/images/magic-items/armor.png",
+    "slug": "armor",
+    "image_asset": "magic-items:armor",
     "name": "Armatura",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [
       {
-        "index": "armor-1",
-        "url": "/api/2024/magic-items/armor-1",
+        "slug": "armor-1",
         "name": "Armatura +1"
       },
       {
-        "index": "armor-2",
-        "url": "/api/2024/magic-items/armor-2",
+        "slug": "armor-2",
         "name": "Armatura +2"
       },
       {
-        "index": "armor-3",
-        "url": "/api/2024/magic-items/armor-3",
+        "slug": "armor-3",
         "name": "Armatura +3"
       }
     ],
@@ -329,14 +299,12 @@
     ]
   },
   {
-    "index": "armor-1",
-    "url": "/api/2024/magic-items/armor-1",
-    "image": "/api/images/magic-items/armor.png",
+    "slug": "armor-1",
+    "image_asset": "magic-items:armor",
     "name": "Armatura +1",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -350,14 +318,12 @@
     ]
   },
   {
-    "index": "armor-2",
-    "url": "/api/2024/magic-items/armor-2",
-    "image": "/api +2/images/magic-items/armor.png",
+    "slug": "armor-2",
+    "image_asset": "magic-items:armor",
     "name": "Armatura +2",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -371,14 +337,12 @@
     ]
   },
   {
-    "index": "armor-3",
-    "url": "/api/2024/magic-items/armor-3",
-    "image": "/api/images/magic-items/armor.png",
+    "slug": "armor-3",
+    "image_asset": "magic-items:armor",
     "name": "Armatura +3",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -392,14 +356,12 @@
     ]
   },
   {
-    "index": "armor-of-invulnerability",
-    "url": "/api/2024/magic-items/armor-of-invulnerability",
-    "image": "/api/images/magic-items/armor-of-invulnerability.png",
+    "slug": "armor-of-invulnerability",
+    "image_asset": "magic-items:armor-of-invulnerability",
     "name": "Armatura dell'invulnerabilità",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -414,14 +376,12 @@
     ]
   },
   {
-    "index": "armor-of-resistance",
-    "url": "/api/2024/magic-items/armor-of-resistance",
-    "image": "/api/images/magic-items/armor-of-resistance.png",
+    "slug": "armor-of-resistance",
+    "image_asset": "magic-items:armor-of-resistance",
     "name": "Armatura della resistenza",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -447,14 +407,12 @@
     ]
   },
   {
-    "index": "armor-of-vulnerability",
-    "url": "/api/2024/magic-items/armor-of-vulnerability",
-    "image": "/api/images/magic-items/armor-of-vulnerability.png",
+    "slug": "armor-of-vulnerability",
+    "image_asset": "magic-items:armor-of-vulnerability",
     "name": "Armatura della vulnerabilità",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -469,14 +427,12 @@
     ]
   },
   {
-    "index": "arrow-catching-shield",
-    "url": "/api/2024/magic-items/arrow-catching-shield",
-    "image": "/api/images/magic-items/arrow-catching-shield.png",
+    "slug": "arrow-catching-shield",
+    "image_asset": "magic-items:arrow-catching-shield",
     "name": "Scudo catturafrecce",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -491,14 +447,12 @@
     ]
   },
   {
-    "index": "bag-of-beans",
-    "url": "/api/2024/magic-items/bag-of-beans",
-    "image": "/api/images/magic-items/bag-of-beans.png",
+    "slug": "bag-of-beans",
+    "image_asset": "magic-items:bag-of-beans",
     "name": "Borsa dei fagioli magici",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -528,14 +482,12 @@
     ]
   },
   {
-    "index": "bag-of-devouring",
-    "url": "/api/2024/magic-items/bag-of-devouring",
-    "image": "/api/images/magic-items/bag-of-devouring.png",
+    "slug": "bag-of-devouring",
+    "image_asset": "magic-items:bag-of-devouring",
     "name": "Borsa divorante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -552,14 +504,12 @@
     ]
   },
   {
-    "index": "bag-of-holding",
-    "url": "/api/2024/magic-items/bag-of-holding",
-    "image": "/api/images/magic-items/bag-of-holding.png",
+    "slug": "bag-of-holding",
+    "image_asset": "magic-items:bag-of-holding",
     "name": "Borsa conservante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -575,14 +525,12 @@
     ]
   },
   {
-    "index": "bag-of-tricks",
-    "url": "/api/2024/magic-items/bag-of-tricks",
-    "image": "/api/images/magic-items/bag-of-tricks.png",
+    "slug": "bag-of-tricks",
+    "image_asset": "magic-items:bag-of-tricks",
     "name": "Borsa dei trucchi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -632,14 +580,12 @@
     ]
   },
   {
-    "index": "bead-of-force",
-    "url": "/api/2024/magic-items/bead-of-force",
-    "image": "/api/images/magic-items/bead-of-force.png",
+    "slug": "bead-of-force",
+    "image_asset": "magic-items:bead-of-force",
     "name": "Biglia di forza",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -655,14 +601,12 @@
     ]
   },
   {
-    "index": "bead-of-nourishment",
-    "url": "/api/2024/magic-items/bead-of-nourishment",
-    "image": "/api/images/magic-items/bead-of-nourishment.png",
+    "slug": "bead-of-nourishment",
+    "image_asset": "magic-items:bead-of-nourishment",
     "name": "Perla nutriente",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -676,14 +620,12 @@
     ]
   },
   {
-    "index": "belt-of-dwarvenkind",
-    "url": "/api/2024/magic-items/belt-of-dwarvenkind",
-    "image": "/api/images/magic-items/belt-of-dwarvenkind.png",
+    "slug": "belt-of-dwarvenkind",
+    "image_asset": "magic-items:belt-of-dwarvenkind",
     "name": "Cintura nanica",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -697,14 +639,12 @@
     ]
   },
   {
-    "index": "belt-of-giant-strength",
-    "url": "/api/2024/magic-items/belt-of-giant-strength",
-    "image": "/api/images/magic-items/belt-of-giant-strength.png",
+    "slug": "belt-of-giant-strength",
+    "image_asset": "magic-items:belt-of-giant-strength",
     "name": "Cintura della forza dei giganti",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -725,14 +665,12 @@
     ]
   },
   {
-    "index": "berserker-axe",
-    "url": "/api/2024/magic-items/berserker-axe",
-    "image": "/api/images/magic-items/berserker-axe.png",
+    "slug": "berserker-axe",
+    "image_asset": "magic-items:berserker-axe",
     "name": "Ascia del berserker",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -749,14 +687,12 @@
     ]
   },
   {
-    "index": "boots-of-elvenkind",
-    "url": "/api/2024/magic-items/boots-of-elvenkind",
-    "image": "/api/images/magic-items/boots-of-elvenkind.png",
+    "slug": "boots-of-elvenkind",
+    "image_asset": "magic-items:boots-of-elvenkind",
     "name": "Stivali elfici",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -770,14 +706,12 @@
     ]
   },
   {
-    "index": "boots-of-levitation",
-    "url": "/api/2024/magic-items/boots-of-levitation",
-    "image": "/api/images/magic-items/boots-of-levitation.png",
+    "slug": "boots-of-levitation",
+    "image_asset": "magic-items:boots-of-levitation",
     "name": "Stivali della levitazione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -791,14 +725,12 @@
     ]
   },
   {
-    "index": "boots-of-speed",
-    "url": "/api/2024/magic-items/boots-of-speed",
-    "image": "/api/images/magic-items/boots-of-speed.png",
+    "slug": "boots-of-speed",
+    "image_asset": "magic-items:boots-of-speed",
     "name": "Stivali della velocità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -813,14 +745,12 @@
     ]
   },
   {
-    "index": "boots-of-striding-and-springing",
-    "url": "/api/2024/magic-items/boots-of-striding-and-springing",
-    "image": "/api/images/magic-items/boots-of-striding-and-springing.png",
+    "slug": "boots-of-striding-and-springing",
+    "image_asset": "magic-items:boots-of-striding-and-springing",
     "name": "Stivali molleggiati",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -835,14 +765,12 @@
     ]
   },
   {
-    "index": "boots-of-the-winterlands",
-    "url": "/api/2024/magic-items/boots-of-the-winterlands",
-    "image": "/api/images/magic-items/boots-of-the-winterlands.png",
+    "slug": "boots-of-the-winterlands",
+    "image_asset": "magic-items:boots-of-the-winterlands",
     "name": "Stivali dell'inverno",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -858,14 +786,12 @@
     ]
   },
   {
-    "index": "bowl-of-commanding-water-elementals",
-    "url": "/api/2024/magic-items/bowl-of-commanding-water-elementals",
-    "image": "/api/images/magic-items/bowl-of-commanding-water-elementals.png",
+    "slug": "bowl-of-commanding-water-elementals",
+    "image_asset": "magic-items:bowl-of-commanding-water-elementals",
     "name": "Boccia del comando degli elementali dell'acqua",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -880,14 +806,12 @@
     ]
   },
   {
-    "index": "bracers-of-archery",
-    "url": "/api/2024/magic-items/bracers-of-archery",
-    "image": "/api/images/magic-items/bracers-of-archery.png",
+    "slug": "bracers-of-archery",
+    "image_asset": "magic-items:bracers-of-archery",
     "name": "Bracciali dell'arciere",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -901,14 +825,12 @@
     ]
   },
   {
-    "index": "bracers-of-defense",
-    "url": "/api/2024/magic-items/bracers-of-defense",
-    "image": "/api/images/magic-items/bracers-of-defense.png",
+    "slug": "bracers-of-defense",
+    "image_asset": "magic-items:bracers-of-defense",
     "name": "Bracciali della difesa",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -922,14 +844,12 @@
     ]
   },
   {
-    "index": "brazier-of-commanding-fire-elementals",
-    "url": "/api/2024/magic-items/brazier-of-commanding-fire-elementals",
-    "image": "/api/images/magic-items/brazier-of-commanding-fire-elementals.png",
+    "slug": "brazier-of-commanding-fire-elementals",
+    "image_asset": "magic-items:brazier-of-commanding-fire-elementals",
     "name": "Braciere del comando degli elementali del fuoco",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -943,14 +863,12 @@
     ]
   },
   {
-    "index": "brooch-of-shielding",
-    "url": "/api/2024/magic-items/brooch-of-shielding",
-    "image": "/api/images/magic-items/brooch-of-shielding.png",
+    "slug": "brooch-of-shielding",
+    "image_asset": "magic-items:brooch-of-shielding",
     "name": "Fermaglio dello scudo",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -964,14 +882,12 @@
     ]
   },
   {
-    "index": "broom-of-flying",
-    "url": "/api/2024/magic-items/broom-of-flying",
-    "image": "/api/images/magic-items/broom-of-flying.png",
+    "slug": "broom-of-flying",
+    "image_asset": "magic-items:broom-of-flying",
     "name": "Scopa volante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -986,14 +902,12 @@
     ]
   },
   {
-    "index": "candle-of-invocation",
-    "url": "/api/2024/magic-items/candle-of-invocation",
-    "image": "/api/images/magic-items/candle-of-invocation.png",
+    "slug": "candle-of-invocation",
+    "image_asset": "magic-items:candle-of-invocation",
     "name": "Candela dell'invocazione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1027,14 +941,12 @@
     ]
   },
   {
-    "index": "cape-of-the-mountebank",
-    "url": "/api/2024/magic-items/cape-of-the-mountebank",
-    "image": "/api/images/magic-items/cape-of-the-mountebank.png",
+    "slug": "cape-of-the-mountebank",
+    "image_asset": "magic-items:cape-of-the-mountebank",
     "name": "Cappa del saltimbanco",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1049,14 +961,12 @@
     ]
   },
   {
-    "index": "carpet-of-flying",
-    "url": "/api/2024/magic-items/carpet-of-flying",
-    "image": "/api/images/magic-items/carpet-of-flying.png",
+    "slug": "carpet-of-flying",
+    "image_asset": "magic-items:carpet-of-flying",
     "name": "Tappeto volante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1077,14 +987,12 @@
     ]
   },
   {
-    "index": "censer-of-controlling-air-elementals",
-    "url": "/api/2024/magic-items/censer-of-controlling-air-elementals",
-    "image": "/api/images/magic-items/censer-of-controlling-air-elementals.png",
+    "slug": "censer-of-controlling-air-elementals",
+    "image_asset": "magic-items:censer-of-controlling-air-elementals",
     "name": "Incensiere del controllo degli elementali dell'aria",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1098,14 +1006,12 @@
     ]
   },
   {
-    "index": "chime-of-opening",
-    "url": "/api/2024/magic-items/chime-of-opening",
-    "image": "/api/images/magic-items/chime-of-opening.png",
+    "slug": "chime-of-opening",
+    "image_asset": "magic-items:chime-of-opening",
     "name": "Campana dell'apertura",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1120,14 +1026,12 @@
     ]
   },
   {
-    "index": "circlet-of-blasting",
-    "url": "/api/2024/magic-items/circlet-of-blasting",
-    "image": "/api/images/magic-items/circlet-of-blasting.png",
+    "slug": "circlet-of-blasting",
+    "image_asset": "magic-items:circlet-of-blasting",
     "name": "Diadema incandescente",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1141,14 +1045,12 @@
     ]
   },
   {
-    "index": "cloak-of-arachnida",
-    "url": "/api/2024/magic-items/cloak-of-arachnida",
-    "image": "/api/images/magic-items/cloak-of-arachnida.png",
+    "slug": "cloak-of-arachnida",
+    "image_asset": "magic-items:cloak-of-arachnida",
     "name": "Mantello dell'aracnide",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1166,14 +1068,12 @@
     ]
   },
   {
-    "index": "cloak-of-displacement",
-    "url": "/api/2024/magic-items/cloak-of-displacement",
-    "image": "/api/images/magic-items/cloak-of-displacement.png",
+    "slug": "cloak-of-displacement",
+    "image_asset": "magic-items:cloak-of-displacement",
     "name": "Mantello distorcente",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1187,14 +1087,12 @@
     ]
   },
   {
-    "index": "cloak-of-elvenkind",
-    "url": "/api/2024/magic-items/cloak-of-elvenkind",
-    "image": "/api/images/magic-items/cloak-of-elvenkind.png",
+    "slug": "cloak-of-elvenkind",
+    "image_asset": "magic-items:cloak-of-elvenkind",
     "name": "Mantello elfico",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1208,14 +1106,12 @@
     ]
   },
   {
-    "index": "cloak-of-invisibility",
-    "url": "/api/2024/magic-items/cloak-of-invisibility",
-    "image": "/api/images/magic-items/cloak-of-invisibility.png",
+    "slug": "cloak-of-invisibility",
+    "image_asset": "magic-items:cloak-of-invisibility",
     "name": "Mantello dell'invisibilità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1229,14 +1125,12 @@
     ]
   },
   {
-    "index": "cloak-of-protection",
-    "url": "/api/2024/magic-items/cloak-of-protection",
-    "image": "/api/images/magic-items/cloak-of-protection.png",
+    "slug": "cloak-of-protection",
+    "image_asset": "magic-items:cloak-of-protection",
     "name": "Mantello della protezione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1250,14 +1144,12 @@
     ]
   },
   {
-    "index": "cloak-of-the-bat",
-    "url": "/api/2024/magic-items/cloak-of-the-bat",
-    "image": "/api/images/magic-items/cloak-of-the-bat.png",
+    "slug": "cloak-of-the-bat",
+    "image_asset": "magic-items:cloak-of-the-bat",
     "name": "Mantello del pipistrello",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1272,14 +1164,12 @@
     ]
   },
   {
-    "index": "cloak-of-the-manta-ray",
-    "url": "/api/2024/magic-items/cloak-of-the-manta-ray",
-    "image": "/api/images/magic-items/cloak-of-the-manta-ray.png",
+    "slug": "cloak-of-the-manta-ray",
+    "image_asset": "magic-items:cloak-of-the-manta-ray",
     "name": "Mantello della manta",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1293,14 +1183,12 @@
     ]
   },
   {
-    "index": "crystal-ball",
-    "url": "/api/2024/magic-items/crystal-ball",
-    "image": "/api/images/magic-items/crystal-ball.png",
+    "slug": "crystal-ball",
+    "image_asset": "magic-items:crystal-ball",
     "name": "Sfera di cristallo",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1314,14 +1202,12 @@
     ]
   },
   {
-    "index": "crystal-ball-of-mind-reading",
-    "url": "/api/2024/magic-items/crystal-ball-of-mind-reading",
-    "image": "/api/images/magic-items/crystal-ball-of-mind-reading.png",
+    "slug": "crystal-ball-of-mind-reading",
+    "image_asset": "magic-items:crystal-ball-of-mind-reading",
     "name": "Sfera di cristallo della lettura del pensiero",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1335,14 +1221,12 @@
     ]
   },
   {
-    "index": "crystal-ball-of-telepathy",
-    "url": "/api/2024/magic-items/crystal-ball-of-telepathy",
-    "image": "/api/images/magic-items/crystal-ball-of-telepathy.png",
+    "slug": "crystal-ball-of-telepathy",
+    "image_asset": "magic-items:crystal-ball-of-telepathy",
     "name": "Sfera di cristallo della telepatia",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1356,14 +1240,12 @@
     ]
   },
   {
-    "index": "crystal-ball-of-true-seeing",
-    "url": "/api/2024/magic-items/crystal-ball-of-true-seeing",
-    "image": "/api/images/magic-items/crystal-ball-of-true-seeing.png",
+    "slug": "crystal-ball-of-true-seeing",
+    "image_asset": "magic-items:crystal-ball-of-true-seeing",
     "name": "Sfera di cristallo della visione del vero",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1377,14 +1259,12 @@
     ]
   },
   {
-    "index": "cube-of-force",
-    "url": "/api/2024/magic-items/cube-of-force",
-    "image": "/api/images/magic-items/cube-of-force.png",
+    "slug": "cube-of-force",
+    "image_asset": "magic-items:cube-of-force",
     "name": "Cubo di forza",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1408,14 +1288,12 @@
     ]
   },
   {
-    "index": "cubic-gate",
-    "url": "/api/2024/magic-items/cubic-gate",
-    "image": "/api/images/magic-items/cubic-gate.png",
+    "slug": "cubic-gate",
+    "image_asset": "magic-items:cubic-gate",
     "name": "Cubo dei portali",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1432,14 +1310,12 @@
     ]
   },
   {
-    "index": "dagger-of-venom",
-    "url": "/api/2024/magic-items/dagger-of-venom",
-    "image": "/api/images/magic-items/dagger-of-venom.png",
+    "slug": "dagger-of-venom",
+    "image_asset": "magic-items:dagger-of-venom",
     "name": "Pugnale avvelenato",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1454,14 +1330,12 @@
     ]
   },
   {
-    "index": "dancing-sword",
-    "url": "/api/2024/magic-items/dancing-sword",
-    "image": "/api/images/magic-items/dancing-sword.png",
+    "slug": "dancing-sword",
+    "image_asset": "magic-items:dancing-sword",
     "name": "Spada danzante",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1476,14 +1350,12 @@
     ]
   },
   {
-    "index": "decanter-of-endless-water",
-    "url": "/api/2024/magic-items/decanter-of-endless-water",
-    "image": "/api/images/magic-items/decanter-of-endless-water.png",
+    "slug": "decanter-of-endless-water",
+    "image_asset": "magic-items:decanter-of-endless-water",
     "name": "Caraffa dell'acqua eterna",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1498,14 +1370,12 @@
     ]
   },
   {
-    "index": "deck-of-illusions",
-    "url": "/api/2024/magic-items/deck-of-illusions",
-    "image": "/api/images/magic-items/deck-of-illusions.png",
+    "slug": "deck-of-illusions",
+    "image_asset": "magic-items:deck-of-illusions",
     "name": "Mazzo delle illusioni",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1558,14 +1428,12 @@
     ]
   },
   {
-    "index": "defender",
-    "url": "/api/2024/magic-items/defender",
-    "image": "/api/images/magic-items/defender.png",
+    "slug": "defender",
+    "image_asset": "magic-items:defender",
     "name": "Difensiva",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1580,14 +1448,12 @@
     ]
   },
   {
-    "index": "demon-armor",
-    "url": "/api/2024/magic-items/demon-armor",
-    "image": "/api/images/magic-items/demon-armor.png",
+    "slug": "demon-armor",
+    "image_asset": "magic-items:demon-armor",
     "name": "Armatura demoniaca",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -1602,14 +1468,12 @@
     ]
   },
   {
-    "index": "dimensional-shackles",
-    "url": "/api/2024/magic-items/dimensional-shackles",
-    "image": "/api/images/magic-items/dimensional-shackles.png",
+    "slug": "dimensional-shackles",
+    "image_asset": "magic-items:dimensional-shackles",
     "name": "Manette dimensionali",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1624,14 +1488,12 @@
     ]
   },
   {
-    "index": "dragon-orb",
-    "url": "/api/2024/magic-items/dragon-orb",
-    "image": "/api/images/magic-items/dragon-orb.png",
+    "slug": "dragon-orb",
+    "image_asset": "magic-items:dragon-orb",
     "name": "Sfera del drago",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1657,14 +1519,12 @@
     ]
   },
   {
-    "index": "dragon-scale-mail",
-    "url": "/api/2024/magic-items/dragon-scale-mail",
-    "image": "/api/images/magic-items/dragon-scale-mail.png",
+    "slug": "dragon-scale-mail",
+    "image_asset": "magic-items:dragon-scale-mail",
     "name": "Corazza di scaglie di drago",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -1692,14 +1552,12 @@
     ]
   },
   {
-    "index": "dragon-slayer",
-    "url": "/api/2024/magic-items/dragon-slayer",
-    "image": "/api/images/magic-items/dragon-slayer.png",
+    "slug": "dragon-slayer",
+    "image_asset": "magic-items:dragon-slayer",
     "name": "Ammazzadraghi",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1714,14 +1572,12 @@
     ]
   },
   {
-    "index": "dust-of-disappearance",
-    "url": "/api/2024/magic-items/dust-of-disappearance",
-    "image": "/api/images/magic-items/dust-of-disappearance.png",
+    "slug": "dust-of-disappearance",
+    "image_asset": "magic-items:dust-of-disappearance",
     "name": "Polvere dell'invisibilità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1735,14 +1591,12 @@
     ]
   },
   {
-    "index": "dust-of-dryness",
-    "url": "/api/2024/magic-items/dust-of-dryness",
-    "image": "/api/images/magic-items/dust-of-dryness.png",
+    "slug": "dust-of-dryness",
+    "image_asset": "magic-items:dust-of-dryness",
     "name": "Polvere prosciugante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1757,14 +1611,12 @@
     ]
   },
   {
-    "index": "dust-of-sneezing-and-choking",
-    "url": "/api/2024/magic-items/dust-of-sneezing-and-choking",
-    "image": "/api/images/magic-items/dust-of-sneezing-and-choking.png",
+    "slug": "dust-of-sneezing-and-choking",
+    "image_asset": "magic-items:dust-of-sneezing-and-choking",
     "name": "Polvere dello starnuto e del soffocamento",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1780,14 +1632,12 @@
     ]
   },
   {
-    "index": "dwarven-plate",
-    "url": "/api/2024/magic-items/dwarven-plate",
-    "image": "/api/images/magic-items/dwarven-plate.png",
+    "slug": "dwarven-plate",
+    "image_asset": "magic-items:dwarven-plate",
     "name": "Armatura nanica",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -1801,14 +1651,12 @@
     ]
   },
   {
-    "index": "dwarven-thrower",
-    "url": "/api/2024/magic-items/dwarven-thrower",
-    "image": "/api/images/magic-items/dwarven-thrower.png",
+    "slug": "dwarven-thrower",
+    "image_asset": "magic-items:dwarven-thrower",
     "name": "Martello nanico da lancio",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1823,14 +1671,12 @@
     ]
   },
   {
-    "index": "efficient-quiver",
-    "url": "/api/2024/magic-items/efficient-quiver",
-    "image": "/api/images/magic-items/efficient-quiver.png",
+    "slug": "efficient-quiver",
+    "image_asset": "magic-items:efficient-quiver",
     "name": "Faretra efficiente",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1845,14 +1691,12 @@
     ]
   },
   {
-    "index": "efreeti-bottle",
-    "url": "/api/2024/magic-items/efreeti-bottle",
-    "image": "/api/images/magic-items/efreeti-bottle.png",
+    "slug": "efreeti-bottle",
+    "image_asset": "magic-items:efreeti-bottle",
     "name": "Bottiglia dell'efreeti",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1872,14 +1716,12 @@
     ]
   },
   {
-    "index": "elemental-gem",
-    "url": "/api/2024/magic-items/elemental-gem",
-    "image": "/api/images/magic-items/elemental-gem.png",
+    "slug": "elemental-gem",
+    "image_asset": "magic-items:elemental-gem",
     "name": "Gemma elementale",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1899,14 +1741,12 @@
     ]
   },
   {
-    "index": "elixir-of-health",
-    "url": "/api/2024/magic-items/elixir-of-health",
-    "image": "/api/images/magic-items/elixir-of-health.png",
+    "slug": "elixir-of-health",
+    "image_asset": "magic-items:elixir-of-health",
     "name": "Elisir della salute",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -1921,14 +1761,12 @@
     ]
   },
   {
-    "index": "elven-chain",
-    "url": "/api/2024/magic-items/elven-chain",
-    "image": "/api/images/magic-items/elven-chain.png",
+    "slug": "elven-chain",
+    "image_asset": "magic-items:elven-chain",
     "name": "Giaco di maglia elfico",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -1942,14 +1780,12 @@
     ]
   },
   {
-    "index": "energy-bow",
-    "url": "/api/2024/magic-items/energy-bow",
-    "image": "/api/images/magic-items/energy-bow.png",
+    "slug": "energy-bow",
+    "image_asset": "magic-items:energy-bow",
     "name": "Arco energetico",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -1967,14 +1803,12 @@
     ]
   },
   {
-    "index": "eversmoking-bottle",
-    "url": "/api/2024/magic-items/eversmoking-bottle",
-    "image": "/api/images/magic-items/eversmoking-bottle.png",
+    "slug": "eversmoking-bottle",
+    "image_asset": "magic-items:eversmoking-bottle",
     "name": "Bottiglia del fumo perenne",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -1990,14 +1824,12 @@
     ]
   },
   {
-    "index": "eyes-of-charming",
-    "url": "/api/2024/magic-items/eyes-of-charming",
-    "image": "/api/images/magic-items/eyes-of-charming.png",
+    "slug": "eyes-of-charming",
+    "image_asset": "magic-items:eyes-of-charming",
     "name": "Lenti dello charme",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2011,14 +1843,12 @@
     ]
   },
   {
-    "index": "eyes-of-minute-seeing",
-    "url": "/api/2024/magic-items/eyes-of-minute-seeing",
-    "image": "/api/images/magic-items/eyes-of-minute-seeing.png",
+    "slug": "eyes-of-minute-seeing",
+    "image_asset": "magic-items:eyes-of-minute-seeing",
     "name": "Lenti della visione dettagliata",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2032,14 +1862,12 @@
     ]
   },
   {
-    "index": "eyes-of-the-eagle",
-    "url": "/api/2024/magic-items/eyes-of-the-eagle",
-    "image": "/api/images/magic-items/eyes-of-the-eagle.png",
+    "slug": "eyes-of-the-eagle",
+    "image_asset": "magic-items:eyes-of-the-eagle",
     "name": "Lenti dell'aquila",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2053,14 +1881,12 @@
     ]
   },
   {
-    "index": "feather-token",
-    "url": "/api/2024/magic-items/feather-token",
-    "image": "/api/images/magic-items/feather-token.png",
+    "slug": "feather-token",
+    "image_asset": "magic-items:feather-token",
     "name": "Piuma di Quaal",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2090,14 +1916,12 @@
     ]
   },
   {
-    "index": "figurine-of-wondrous-power",
-    "url": "/api/2024/magic-items/figurine-of-wondrous-power",
-    "image": "/api/images/magic-items/figurine-of-wondrous-power.png",
+    "slug": "figurine-of-wondrous-power",
+    "image_asset": "magic-items:figurine-of-wondrous-power",
     "name": "Statuina del potere meraviglioso",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2123,14 +1947,12 @@
     ]
   },
   {
-    "index": "flame-tongue",
-    "url": "/api/2024/magic-items/flame-tongue",
-    "image": "/api/images/magic-items/flame-tongue.png",
+    "slug": "flame-tongue",
+    "image_asset": "magic-items:flame-tongue",
     "name": "Lingua di fiamme",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -2144,14 +1966,12 @@
     ]
   },
   {
-    "index": "folding-boat",
-    "url": "/api/2024/magic-items/folding-boat",
-    "image": "/api/images/magic-items/folding-boat.png",
+    "slug": "folding-boat",
+    "image_asset": "magic-items:folding-boat",
     "name": "Barca pieghevole",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2166,14 +1986,12 @@
     ]
   },
   {
-    "index": "frost-brand",
-    "url": "/api/2024/magic-items/frost-brand",
-    "image": "/api/images/magic-items/frost-brand.png",
+    "slug": "frost-brand",
+    "image_asset": "magic-items:frost-brand",
     "name": "Spadone del gelo",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -2189,14 +2007,12 @@
     ]
   },
   {
-    "index": "gauntlets-of-ogre-power",
-    "url": "/api/2024/magic-items/gauntlets-of-ogre-power",
-    "image": "/api/images/magic-items/gauntlets-of-ogre-power.png",
+    "slug": "gauntlets-of-ogre-power",
+    "image_asset": "magic-items:gauntlets-of-ogre-power",
     "name": "Guanti del potere orchesco",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2210,14 +2026,12 @@
     ]
   },
   {
-    "index": "gem-of-brightness",
-    "url": "/api/2024/magic-items/gem-of-brightness",
-    "image": "/api/images/magic-items/gem-of-brightness.png",
+    "slug": "gem-of-brightness",
+    "image_asset": "magic-items:gem-of-brightness",
     "name": "Gemma della luminosità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2231,14 +2045,12 @@
     ]
   },
   {
-    "index": "gem-of-seeing",
-    "url": "/api/2024/magic-items/gem-of-seeing",
-    "image": "/api/images/magic-items/gem-of-seeing.png",
+    "slug": "gem-of-seeing",
+    "image_asset": "magic-items:gem-of-seeing",
     "name": "Gemma della visione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2253,14 +2065,12 @@
     ]
   },
   {
-    "index": "giant-slayer",
-    "url": "/api/2024/magic-items/giant-slayer",
-    "image": "/api/images/magic-items/giant-slayer.png",
+    "slug": "giant-slayer",
+    "image_asset": "magic-items:giant-slayer",
     "name": "Ammazzagiganti",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -2275,14 +2085,12 @@
     ]
   },
   {
-    "index": "glamoured-studded-leather",
-    "url": "/api/2024/magic-items/glamoured-studded-leather",
-    "image": "/api/images/magic-items/glamoured-studded-leather.png",
+    "slug": "glamoured-studded-leather",
+    "image_asset": "magic-items:glamoured-studded-leather",
     "name": "Armatura di cuoio borchiato incantata",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -2296,14 +2104,12 @@
     ]
   },
   {
-    "index": "gloves-of-missile-snaring",
-    "url": "/api/2024/magic-items/gloves-of-missile-snaring",
-    "image": "/api/images/magic-items/gloves-of-missile-snaring.png",
+    "slug": "gloves-of-missile-snaring",
+    "image_asset": "magic-items:gloves-of-missile-snaring",
     "name": "Guanti catturaproiettili",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2317,14 +2123,12 @@
     ]
   },
   {
-    "index": "gloves-of-swimming-and-climbing",
-    "url": "/api/2024/magic-items/gloves-of-swimming-and-climbing",
-    "image": "/api/images/magic-items/gloves-of-swimming-and-climbing.png",
+    "slug": "gloves-of-swimming-and-climbing",
+    "image_asset": "magic-items:gloves-of-swimming-and-climbing",
     "name": "Guanti del nuotare e scalare",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2338,14 +2142,12 @@
     ]
   },
   {
-    "index": "gloves-of-thievery",
-    "url": "/api/2024/magic-items/gloves-of-thievery",
-    "image": "/api/images/magic-items/gloves-of-thievery.png",
+    "slug": "gloves-of-thievery",
+    "image_asset": "magic-items:gloves-of-thievery",
     "name": "Guanti ladreschi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2359,14 +2161,12 @@
     ]
   },
   {
-    "index": "goggles-of-night",
-    "url": "/api/2024/magic-items/goggles-of-night",
-    "image": "/api/images/magic-items/goggles-of-night.png",
+    "slug": "goggles-of-night",
+    "image_asset": "magic-items:goggles-of-night",
     "name": "Occhiali della notte",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2380,14 +2180,12 @@
     ]
   },
   {
-    "index": "hammer-of-thunderbolts",
-    "url": "/api/2024/magic-items/hammer-of-thunderbolts",
-    "image": "/api/images/magic-items/hammer-of-thunderbolts.png",
+    "slug": "hammer-of-thunderbolts",
+    "image_asset": "magic-items:hammer-of-thunderbolts",
     "name": "Martello dei fulmini",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -2403,14 +2201,12 @@
     ]
   },
   {
-    "index": "handy-haversack",
-    "url": "/api/2024/magic-items/handy-haversack",
-    "image": "/api/images/magic-items/handy-haversack.png",
+    "slug": "handy-haversack",
+    "image_asset": "magic-items:handy-haversack",
     "name": "Zainetto pratico",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2428,14 +2224,12 @@
     ]
   },
   {
-    "index": "hat-of-disguise",
-    "url": "/api/2024/magic-items/hat-of-disguise",
-    "image": "/api/images/magic-items/hat-of-disguise.png",
+    "slug": "hat-of-disguise",
+    "image_asset": "magic-items:hat-of-disguise",
     "name": "Cappello del camuffamento",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2449,14 +2243,12 @@
     ]
   },
   {
-    "index": "hat-of-many-spells",
-    "url": "/api/2024/magic-items/hat-of-many-spells",
-    "image": "/api/images/magic-items/hat-of-many-spells.png",
+    "slug": "hat-of-many-spells",
+    "image_asset": "magic-items:hat-of-many-spells",
     "name": "Cappello dei molti incantesimi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2487,14 +2279,12 @@
     ]
   },
   {
-    "index": "headband-of-intellect",
-    "url": "/api/2024/magic-items/headband-of-intellect",
-    "image": "/api/images/magic-items/headband-of-intellect.png",
+    "slug": "headband-of-intellect",
+    "image_asset": "magic-items:headband-of-intellect",
     "name": "Fascia dell'intelletto",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2508,14 +2298,12 @@
     ]
   },
   {
-    "index": "helm-of-brilliance",
-    "url": "/api/2024/magic-items/helm-of-brilliance",
-    "image": "/api/images/magic-items/helm-of-brilliance.png",
+    "slug": "helm-of-brilliance",
+    "image_asset": "magic-items:helm-of-brilliance",
     "name": "Elmo della luminosità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2534,14 +2322,12 @@
     ]
   },
   {
-    "index": "helm-of-comprehending-languages",
-    "url": "/api/2024/magic-items/helm-of-comprehending-languages",
-    "image": "/api/images/magic-items/helm-of-comprehending-languages.png",
+    "slug": "helm-of-comprehending-languages",
+    "image_asset": "magic-items:helm-of-comprehending-languages",
     "name": "Elmo della comprensione dei linguaggi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2555,14 +2341,12 @@
     ]
   },
   {
-    "index": "helm-of-telepathy",
-    "url": "/api/2024/magic-items/helm-of-telepathy",
-    "image": "/api/images/magic-items/helm-of-telepathy.png",
+    "slug": "helm-of-telepathy",
+    "image_asset": "magic-items:helm-of-telepathy",
     "name": "Elmo della telepatia",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2576,14 +2360,12 @@
     ]
   },
   {
-    "index": "helm-of-teleportation",
-    "url": "/api/2024/magic-items/helm-of-teleportation",
-    "image": "/api/images/magic-items/helm-of-teleportation.png",
+    "slug": "helm-of-teleportation",
+    "image_asset": "magic-items:helm-of-teleportation",
     "name": "Elmo del teletrasporto",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2597,14 +2379,12 @@
     ]
   },
   {
-    "index": "holy-avenger",
-    "url": "/api/2024/magic-items/holy-avenger",
-    "image": "/api/images/magic-items/holy-avenger.png",
+    "slug": "holy-avenger",
+    "image_asset": "magic-items:holy-avenger",
     "name": "Sacro vendicatore",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -2619,14 +2399,12 @@
     ]
   },
   {
-    "index": "horn-of-blasting",
-    "url": "/api/2024/magic-items/horn-of-blasting",
-    "image": "/api/images/magic-items/horn-of-blasting.png",
+    "slug": "horn-of-blasting",
+    "image_asset": "magic-items:horn-of-blasting",
     "name": "Corno della distruzione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2641,34 +2419,28 @@
     ]
   },
   {
-    "index": "horn-of-valhalla",
-    "url": "/api/2024/magic-items/horn-of-valhalla",
-    "image": "/api/images/magic-items/horn-of-valhalla.png",
+    "slug": "horn-of-valhalla",
+    "image_asset": "magic-items:horn-of-valhalla",
     "name": "Corno del Valhalla",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [
       {
-        "index": "horn-of-valhalla-1",
-        "url": "/api/2024/magic-items/horn-of-valhalla-1",
+        "slug": "horn-of-valhalla-1",
         "name": "Corno del Valhalla d'argento"
       },
       {
-        "index": "horn-of-valhalla-2",
-        "url": "/api/2024/magic-items/horn-of-valhalla-2",
+        "slug": "horn-of-valhalla-2",
         "name": "Corno del Valhalla d'ottone"
       },
       {
-        "index": "horn-of-valhalla-3",
-        "url": "/api/2024/magic-items/horn-of-valhalla-3",
+        "slug": "horn-of-valhalla-3",
         "name": "Corno del Valhalla di bronzo"
       },
       {
-        "index": "horn-of-valhalla-4",
-        "url": "/api/2024/magic-items/horn-of-valhalla-4",
+        "slug": "horn-of-valhalla-4",
         "name": "Corno del Valhalla di ferro"
       }
     ],
@@ -2691,14 +2463,12 @@
     ]
   },
   {
-    "index": "horn-of-valhalla-1",
-    "url": "/api/2024/magic-items/horn-of-valhalla-1",
-    "image": "/api/images/magic-items/horn-of-valhalla.png",
+    "slug": "horn-of-valhalla-1",
+    "image_asset": "magic-items:horn-of-valhalla",
     "name": "Corno del Valhalla d'argento",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": true,
@@ -2721,14 +2491,12 @@
     ]
   },
   {
-    "index": "horn-of-valhalla-2",
-    "url": "/api/2024/magic-items/horn-of-valhalla-2",
-    "image": "/api/images/magic-items/horn-of-valhalla.png",
+    "slug": "horn-of-valhalla-2",
+    "image_asset": "magic-items:horn-of-valhalla",
     "name": "Corno del Valhalla d'ottone",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": true,
@@ -2751,14 +2519,12 @@
     ]
   },
   {
-    "index": "horn-of-valhalla-3",
-    "url": "/api/2024/magic-items/horn-of-valhalla-3",
-    "image": "/api/images/magic-items/horn-of-valhalla.png",
+    "slug": "horn-of-valhalla-3",
+    "image_asset": "magic-items:horn-of-valhalla",
     "name": "Corno del Valhalla di bronzo",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": true,
@@ -2781,14 +2547,12 @@
     ]
   },
   {
-    "index": "horn-of-valhalla-4",
-    "url": "/api/2024/magic-items/horn-of-valhalla-4",
-    "image": "/api/images/magic-items/horn-of-valhalla.png",
+    "slug": "horn-of-valhalla-4",
+    "image_asset": "magic-items:horn-of-valhalla",
     "name": "Corno del Valhalla di ferro",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": true,
@@ -2811,14 +2575,12 @@
     ]
   },
   {
-    "index": "horseshoes-of-a-zephyr",
-    "url": "/api/2024/magic-items/horseshoes-of-a-zephyr",
-    "image": "/api/images/magic-items/horseshoes-of-a-zephyr.png",
+    "slug": "horseshoes-of-a-zephyr",
+    "image_asset": "magic-items:horseshoes-of-a-zephyr",
     "name": "Ferri dello zefiro",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2833,14 +2595,12 @@
     ]
   },
   {
-    "index": "horseshoes-of-speed",
-    "url": "/api/2024/magic-items/horseshoes-of-speed",
-    "image": "/api/images/magic-items/horseshoes-of-speed.png",
+    "slug": "horseshoes-of-speed",
+    "image_asset": "magic-items:horseshoes-of-speed",
     "name": "Ferri della velocità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2855,14 +2615,12 @@
     ]
   },
   {
-    "index": "immovable-rod",
-    "url": "/api/2024/magic-items/immovable-rod",
-    "image": "/api/images/magic-items/immovable-rod.png",
+    "slug": "immovable-rod",
+    "image_asset": "magic-items:immovable-rod",
     "name": "Verga inamovibile",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2876,14 +2634,12 @@
     ]
   },
   {
-    "index": "instant-fortress",
-    "url": "/api/2024/magic-items/instant-fortress",
-    "image": "/api/images/magic-items/instant-fortress.png",
+    "slug": "instant-fortress",
+    "image_asset": "magic-items:instant-fortress",
     "name": "Fortezza istantanea",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2899,14 +2655,12 @@
     ]
   },
   {
-    "index": "ioun-stone",
-    "url": "/api/2024/magic-items/ioun-stone",
-    "image": "/api/images/magic-items/ioun-stone.png",
+    "slug": "ioun-stone",
+    "image_asset": "magic-items:ioun-stone",
     "name": "Pietra di Ioun",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2940,14 +2694,12 @@
     ]
   },
   {
-    "index": "iron-bands",
-    "url": "/api/2024/magic-items/iron-bands",
-    "image": "/api/images/magic-items/iron-bands.png",
+    "slug": "iron-bands",
+    "image_asset": "magic-items:iron-bands",
     "name": "Fasce metalliche",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2964,14 +2716,12 @@
     ]
   },
   {
-    "index": "iron-flask",
-    "url": "/api/2024/magic-items/iron-flask",
-    "image": "/api/images/magic-items/iron-flask.png",
+    "slug": "iron-flask",
+    "image_asset": "magic-items:iron-flask",
     "name": "Ampolla di ferro",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -2987,14 +2737,12 @@
     ]
   },
   {
-    "index": "javelin-of-lightning",
-    "url": "/api/2024/magic-items/javelin-of-lightning",
-    "image": "/api/images/magic-items/javelin-of-lightning.png",
+    "slug": "javelin-of-lightning",
+    "image_asset": "magic-items:javelin-of-lightning",
     "name": "Giavellotto del fulmine",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3009,14 +2757,12 @@
     ]
   },
   {
-    "index": "lantern-of-revealing",
-    "url": "/api/2024/magic-items/lantern-of-revealing",
-    "image": "/api/images/magic-items/lantern-of-revealing.png",
+    "slug": "lantern-of-revealing",
+    "image_asset": "magic-items:lantern-of-revealing",
     "name": "Lanterna della rivelazione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3030,14 +2776,12 @@
     ]
   },
   {
-    "index": "luck-blade",
-    "url": "/api/2024/magic-items/luck-blade",
-    "image": "/api/images/magic-items/luck-blade.png",
+    "slug": "luck-blade",
+    "image_asset": "magic-items:luck-blade",
     "name": "Lama della fortuna",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3053,14 +2797,12 @@
     ]
   },
   {
-    "index": "mace-of-disruption",
-    "url": "/api/2024/magic-items/mace-of-disruption",
-    "image": "/api/images/magic-items/mace-of-disruption.png",
+    "slug": "mace-of-disruption",
+    "image_asset": "magic-items:mace-of-disruption",
     "name": "Mazza della distruzione",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3075,14 +2817,12 @@
     ]
   },
   {
-    "index": "mace-of-smiting",
-    "url": "/api/2024/magic-items/mace-of-smiting",
-    "image": "/api/images/magic-items/mace-of-smiting.png",
+    "slug": "mace-of-smiting",
+    "image_asset": "magic-items:mace-of-smiting",
     "name": "Mazza della punizione",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3097,14 +2837,12 @@
     ]
   },
   {
-    "index": "mace-of-terror",
-    "url": "/api/2024/magic-items/mace-of-terror",
-    "image": "/api/images/magic-items/mace-of-terror.png",
+    "slug": "mace-of-terror",
+    "image_asset": "magic-items:mace-of-terror",
     "name": "Mazza del terrore",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3118,14 +2856,12 @@
     ]
   },
   {
-    "index": "mantle-of-spell-resistance",
-    "url": "/api/2024/magic-items/mantle-of-spell-resistance",
-    "image": "/api/images/magic-items/mantle-of-spell-resistance.png",
+    "slug": "mantle-of-spell-resistance",
+    "image_asset": "magic-items:mantle-of-spell-resistance",
     "name": "Mantello della resistenza agli incantesimi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3139,14 +2875,12 @@
     ]
   },
   {
-    "index": "manual-of-bodily-health",
-    "url": "/api/2024/magic-items/manual-of-bodily-health",
-    "image": "/api/images/magic-items/manual-of-bodily-health.png",
+    "slug": "manual-of-bodily-health",
+    "image_asset": "magic-items:manual-of-bodily-health",
     "name": "Manuale della salute",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3160,14 +2894,12 @@
     ]
   },
   {
-    "index": "manual-of-gainful-exercise",
-    "url": "/api/2024/magic-items/manual-of-gainful-exercise",
-    "image": "/api/images/magic-items/manual-of-gainful-exercise.png",
+    "slug": "manual-of-gainful-exercise",
+    "image_asset": "magic-items:manual-of-gainful-exercise",
     "name": "Manuale dell'esercizio fisico",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3181,14 +2913,12 @@
     ]
   },
   {
-    "index": "manual-of-golems",
-    "url": "/api/2024/magic-items/manual-of-golems",
-    "image": "/api/images/magic-items/manual-of-golems.png",
+    "slug": "manual-of-golems",
+    "image_asset": "magic-items:manual-of-golems",
     "name": "Manuale dei golem",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3210,14 +2940,12 @@
     ]
   },
   {
-    "index": "manual-of-quickness-of-action",
-    "url": "/api/2024/magic-items/manual-of-quickness-of-action",
-    "image": "/api/images/magic-items/manual-of-quickness-of-action.png",
+    "slug": "manual-of-quickness-of-action",
+    "image_asset": "magic-items:manual-of-quickness-of-action",
     "name": "Manuale della velocità di azione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3231,14 +2959,12 @@
     ]
   },
   {
-    "index": "marvelous-pigments",
-    "url": "/api/2024/magic-items/marvelous-pigments",
-    "image": "/api/images/magic-items/marvelous-pigments.png",
+    "slug": "marvelous-pigments",
+    "image_asset": "magic-items:marvelous-pigments",
     "name": "Pigmenti meravigliosi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3256,14 +2982,12 @@
     ]
   },
   {
-    "index": "medallion-of-thoughts",
-    "url": "/api/2024/magic-items/medallion-of-thoughts",
-    "image": "/api/images/magic-items/medallion-of-thoughts.png",
+    "slug": "medallion-of-thoughts",
+    "image_asset": "magic-items:medallion-of-thoughts",
     "name": "Medaglione dei pensieri",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3277,14 +3001,12 @@
     ]
   },
   {
-    "index": "mirror-of-life-trapping",
-    "url": "/api/2024/magic-items/mirror-of-life-trapping",
-    "image": "/api/images/magic-items/mirror-of-life-trapping.png",
+    "slug": "mirror-of-life-trapping",
+    "image_asset": "magic-items:mirror-of-life-trapping",
     "name": "Specchio imprigionante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3305,14 +3027,12 @@
     ]
   },
   {
-    "index": "mithral-armor",
-    "url": "/api/2024/magic-items/mithral-armor",
-    "image": "/api/images/magic-items/mithral-armor.png",
+    "slug": "mithral-armor",
+    "image_asset": "magic-items:mithral-armor",
     "name": "Armatura in mithral",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -3326,14 +3046,12 @@
     ]
   },
   {
-    "index": "mysterious-deck",
-    "url": "/api/2024/magic-items/mysterious-deck",
-    "image": "/api/images/magic-items/mysterious-deck.png",
+    "slug": "mysterious-deck",
+    "image_asset": "magic-items:mysterious-deck",
     "name": "Mazzo delle meraviglie",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3421,14 +3139,12 @@
     ]
   },
   {
-    "index": "necklace-of-adaptation",
-    "url": "/api/2024/magic-items/necklace-of-adaptation",
-    "image": "/api/images/magic-items/necklace-of-adaptation.png",
+    "slug": "necklace-of-adaptation",
+    "image_asset": "magic-items:necklace-of-adaptation",
     "name": "Collana dell'adattamento",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3442,14 +3158,12 @@
     ]
   },
   {
-    "index": "necklace-of-fireballs",
-    "url": "/api/2024/magic-items/necklace-of-fireballs",
-    "image": "/api/images/magic-items/necklace-of-fireballs.png",
+    "slug": "necklace-of-fireballs",
+    "image_asset": "magic-items:necklace-of-fireballs",
     "name": "Collana delle palle di fuoco",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3464,14 +3178,12 @@
     ]
   },
   {
-    "index": "necklace-of-prayer-beads",
-    "url": "/api/2024/magic-items/necklace-of-prayer-beads",
-    "image": "/api/images/magic-items/necklace-of-prayer-beads.png",
+    "slug": "necklace-of-prayer-beads",
+    "image_asset": "magic-items:necklace-of-prayer-beads",
     "name": "Collana del rosario",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3495,14 +3207,12 @@
     ]
   },
   {
-    "index": "nine-lives-stealer",
-    "url": "/api/2024/magic-items/nine-lives-stealer",
-    "image": "/api/images/magic-items/nine-lives-stealer.png",
+    "slug": "nine-lives-stealer",
+    "image_asset": "magic-items:nine-lives-stealer",
     "name": "Ruba nove vite",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3517,14 +3227,12 @@
     ]
   },
   {
-    "index": "oathbow",
-    "url": "/api/2024/magic-items/oathbow",
-    "image": "/api/images/magic-items/oathbow.png",
+    "slug": "oathbow",
+    "image_asset": "magic-items:oathbow",
     "name": "Arco del giuramento",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -3540,14 +3248,12 @@
     ]
   },
   {
-    "index": "oil-of-etherealness",
-    "url": "/api/2024/magic-items/oil-of-etherealness",
-    "image": "/api/images/magic-items/oil-of-etherealness.png",
+    "slug": "oil-of-etherealness",
+    "image_asset": "magic-items:oil-of-etherealness",
     "name": "Olio della forma eterea",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3562,14 +3268,12 @@
     ]
   },
   {
-    "index": "oil-of-sharpness",
-    "url": "/api/2024/magic-items/oil-of-sharpness",
-    "image": "/api/images/magic-items/oil-of-sharpness.png",
+    "slug": "oil-of-sharpness",
+    "image_asset": "magic-items:oil-of-sharpness",
     "name": "Olio dell'affilatura",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3584,14 +3288,12 @@
     ]
   },
   {
-    "index": "oil-of-slipperiness",
-    "url": "/api/2024/magic-items/oil-of-slipperiness",
-    "image": "/api/images/magic-items/oil-of-slipperiness.png",
+    "slug": "oil-of-slipperiness",
+    "image_asset": "magic-items:oil-of-slipperiness",
     "name": "Olio della scivolosità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3606,14 +3308,12 @@
     ]
   },
   {
-    "index": "pearl-of-power",
-    "url": "/api/2024/magic-items/pearl-of-power",
-    "image": "/api/images/magic-items/pearl-of-power.png",
+    "slug": "pearl-of-power",
+    "image_asset": "magic-items:pearl-of-power",
     "name": "Perla del potere",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3628,14 +3328,12 @@
     ]
   },
   {
-    "index": "periapt-of-health",
-    "url": "/api/2024/magic-items/periapt-of-health",
-    "image": "/api/images/magic-items/periapt-of-health.png",
+    "slug": "periapt-of-health",
+    "image_asset": "magic-items:periapt-of-health",
     "name": "Talismano della salute",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3650,14 +3348,12 @@
     ]
   },
   {
-    "index": "periapt-of-proof-against-poison",
-    "url": "/api/2024/magic-items/periapt-of-proof-against-poison",
-    "image": "/api/images/magic-items/periapt-of-proof-against-poison.png",
+    "slug": "periapt-of-proof-against-poison",
+    "image_asset": "magic-items:periapt-of-proof-against-poison",
     "name": "Talismano anti-veleno",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3671,14 +3367,12 @@
     ]
   },
   {
-    "index": "periapt-of-wound-closure",
-    "url": "/api/2024/magic-items/periapt-of-wound-closure",
-    "image": "/api/images/magic-items/periapt-of-wound-closure.png",
+    "slug": "periapt-of-wound-closure",
+    "image_asset": "magic-items:periapt-of-wound-closure",
     "name": "Talismano della rimarginazione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3694,14 +3388,12 @@
     ]
   },
   {
-    "index": "philter-of-love",
-    "url": "/api/2024/magic-items/philter-of-love",
-    "image": "/api/images/magic-items/philter-of-love.png",
+    "slug": "philter-of-love",
+    "image_asset": "magic-items:philter-of-love",
     "name": "Filtro d'amore",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3716,14 +3408,12 @@
     ]
   },
   {
-    "index": "pipes-of-haunting",
-    "url": "/api/2024/magic-items/pipes-of-haunting",
-    "image": "/api/images/magic-items/pipes-of-haunting.png",
+    "slug": "pipes-of-haunting",
+    "image_asset": "magic-items:pipes-of-haunting",
     "name": "Flauto incantatore",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3737,14 +3427,12 @@
     ]
   },
   {
-    "index": "pipes-of-the-sewers",
-    "url": "/api/2024/magic-items/pipes-of-the-sewers",
-    "image": "/api/images/magic-items/pipes-of-the-sewers.png",
+    "slug": "pipes-of-the-sewers",
+    "image_asset": "magic-items:pipes-of-the-sewers",
     "name": "Flauto dei topi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3760,14 +3448,12 @@
     ]
   },
   {
-    "index": "plate-armor-of-etherealness",
-    "url": "/api/2024/magic-items/plate-armor-of-etherealness",
-    "image": "/api/images/magic-items/plate-armor-of-etherealness.png",
+    "slug": "plate-armor-of-etherealness",
+    "image_asset": "magic-items:plate-armor-of-etherealness",
     "name": "Armatura a piastre della forma eterea",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -3781,14 +3467,12 @@
     ]
   },
   {
-    "index": "portable-hole",
-    "url": "/api/2024/magic-items/portable-hole",
-    "image": "/api/images/magic-items/portable-hole.png",
+    "slug": "portable-hole",
+    "image_asset": "magic-items:portable-hole",
     "name": "Buco portatile",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -3806,14 +3490,12 @@
     ]
   },
   {
-    "index": "potion-of-animal-friendship",
-    "url": "/api/2024/magic-items/potion-of-animal-friendship",
-    "image": "/api/images/magic-items/potion-of-animal-friendship.png",
+    "slug": "potion-of-animal-friendship",
+    "image_asset": "magic-items:potion-of-animal-friendship",
     "name": "Pozione di amicizia con gli animali",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3827,14 +3509,12 @@
     ]
   },
   {
-    "index": "potion-of-clairvoyance",
-    "url": "/api/2024/magic-items/potion-of-clairvoyance",
-    "image": "/api/images/magic-items/potion-of-clairvoyance.png",
+    "slug": "potion-of-clairvoyance",
+    "image_asset": "magic-items:potion-of-clairvoyance",
     "name": "Pozione di chiaroveggenza",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3849,14 +3529,12 @@
     ]
   },
   {
-    "index": "potion-of-climbing",
-    "url": "/api/2024/magic-items/potion-of-climbing",
-    "image": "/api/images/magic-items/potion-of-climbing.png",
+    "slug": "potion-of-climbing",
+    "image_asset": "magic-items:potion-of-climbing",
     "name": "Pozione di scalare",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3871,14 +3549,12 @@
     ]
   },
   {
-    "index": "potion-of-diminution",
-    "url": "/api/2024/magic-items/potion-of-diminution",
-    "image": "/api/images/magic-items/potion-of-diminution.png",
+    "slug": "potion-of-diminution",
+    "image_asset": "magic-items:potion-of-diminution",
     "name": "Pozione di diminuzione",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3893,14 +3569,12 @@
     ]
   },
   {
-    "index": "potion-of-flying",
-    "url": "/api/2024/magic-items/potion-of-flying",
-    "image": "/api/images/magic-items/potion-of-flying.png",
+    "slug": "potion-of-flying",
+    "image_asset": "magic-items:potion-of-flying",
     "name": "Pozione di volare",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3914,14 +3588,12 @@
     ]
   },
   {
-    "index": "potion-of-growth",
-    "url": "/api/2024/magic-items/potion-of-growth",
-    "image": "/api/images/magic-items/potion-of-growth.png",
+    "slug": "potion-of-growth",
+    "image_asset": "magic-items:potion-of-growth",
     "name": "Pozione di crescita",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3936,14 +3608,12 @@
     ]
   },
   {
-    "index": "potions-of-healing",
-    "url": "/api/2024/magic-items/potions-of-healing",
-    "image": "/api/images/magic-items/potions-of-healing.png",
+    "slug": "potions-of-healing",
+    "image_asset": "magic-items:potions-of-healing",
     "name": "Pozioni di guarigione",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3964,14 +3634,12 @@
     ]
   },
   {
-    "index": "potion-of-gaseous-form",
-    "url": "/api/2024/magic-items/potion-of-gaseous-form",
-    "image": "/api/images/magic-items/potion-of-gaseous-form.png",
+    "slug": "potion-of-gaseous-form",
+    "image_asset": "magic-items:potion-of-gaseous-form",
     "name": "Pozione della forma gassosa",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -3986,14 +3654,12 @@
     ]
   },
   {
-    "index": "potion-of-heroism",
-    "url": "/api/2024/magic-items/potion-of-heroism",
-    "image": "/api/images/magic-items/potion-of-heroism.png",
+    "slug": "potion-of-heroism",
+    "image_asset": "magic-items:potion-of-heroism",
     "name": "Pozione di eroismo",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4008,14 +3674,12 @@
     ]
   },
   {
-    "index": "potion-of-giant-strength",
-    "url": "/api/2024/magic-items/potion-of-giant-strength",
-    "image": "/api/images/magic-items/potion-of-giant-strength.png",
+    "slug": "potion-of-giant-strength",
+    "image_asset": "magic-items:potion-of-giant-strength",
     "name": "Pozione della forza dei giganti",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4037,14 +3701,12 @@
     ]
   },
   {
-    "index": "potion-of-invisibility",
-    "url": "/api/2024/magic-items/potion-of-invisibility",
-    "image": "/api/images/magic-items/potion-of-invisibility.png",
+    "slug": "potion-of-invisibility",
+    "image_asset": "magic-items:potion-of-invisibility",
     "name": "Pozione di invisibilità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4058,14 +3720,12 @@
     ]
   },
   {
-    "index": "potion-of-invulnerability",
-    "url": "/api/2024/magic-items/potion-of-invulnerability",
-    "image": "/api/images/magic-items/potion-of-invulnerability.png",
+    "slug": "potion-of-invulnerability",
+    "image_asset": "magic-items:potion-of-invulnerability",
     "name": "Pozione di invulnerabilità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4080,14 +3740,12 @@
     ]
   },
   {
-    "index": "potion-of-longevity",
-    "url": "/api/2024/magic-items/potion-of-longevity",
-    "image": "/api/images/magic-items/potion-of-longevity.png",
+    "slug": "potion-of-longevity",
+    "image_asset": "magic-items:potion-of-longevity",
     "name": "Pozione di longevità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4102,14 +3760,12 @@
     ]
   },
   {
-    "index": "potion-of-mind-reading",
-    "url": "/api/2024/magic-items/potion-of-mind-reading",
-    "image": "/api/images/magic-items/potion-of-mind-reading.png",
+    "slug": "potion-of-mind-reading",
+    "image_asset": "magic-items:potion-of-mind-reading",
     "name": "Pozione di lettura della mente",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4123,14 +3779,12 @@
     ]
   },
   {
-    "index": "potion-of-poison",
-    "url": "/api/2024/magic-items/potion-of-poison",
-    "image": "/api/images/magic-items/potion-of-poison.png",
+    "slug": "potion-of-poison",
+    "image_asset": "magic-items:potion-of-poison",
     "name": "Pozione velenosa",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4145,14 +3799,12 @@
     ]
   },
   {
-    "index": "potion-of-resistance",
-    "url": "/api/2024/magic-items/potion-of-resistance",
-    "image": "/api/images/magic-items/potion-of-resistance.png",
+    "slug": "potion-of-resistance",
+    "image_asset": "magic-items:potion-of-resistance",
     "name": "Pozione di resistenza",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4178,14 +3830,12 @@
     ]
   },
   {
-    "index": "potion-of-speed",
-    "url": "/api/2024/magic-items/potion-of-speed",
-    "image": "/api/images/magic-items/potion-of-speed.png",
+    "slug": "potion-of-speed",
+    "image_asset": "magic-items:potion-of-speed",
     "name": "Pozione di velocità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4199,14 +3849,12 @@
     ]
   },
   {
-    "index": "potion-of-vitality",
-    "url": "/api/2024/magic-items/potion-of-vitality",
-    "image": "/api/images/magic-items/potion-of-vitality.png",
+    "slug": "potion-of-vitality",
+    "image_asset": "magic-items:potion-of-vitality",
     "name": "Pozione di vitalità",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4221,14 +3869,12 @@
     ]
   },
   {
-    "index": "potion-of-water-breathing",
-    "url": "/api/2024/magic-items/potion-of-water-breathing",
-    "image": "/api/images/magic-items/potion-of-water-breathing.png",
+    "slug": "potion-of-water-breathing",
+    "image_asset": "magic-items:potion-of-water-breathing",
     "name": "Pozione del respirare sott'acqua",
     "equipment_category": {
-      "index": "potions",
-      "name": "Pozioni",
-      "url": "/api/2024/equipment-categories/potions"
+      "slug": "potions",
+      "name": "Pozioni"
     },
     "variants": [],
     "variant": false,
@@ -4243,14 +3889,12 @@
     ]
   },
   {
-    "index": "quarterstaff-of-the-acrobat",
-    "url": "/api/2024/magic-items/quarterstaff-of-the-acrobat",
-    "image": "/api/images/magic-items/quarterstaff-of-the-acrobat.png",
+    "slug": "quarterstaff-of-the-acrobat",
+    "image_asset": "magic-items:quarterstaff-of-the-acrobat",
     "name": "Bastone ferrato dell'acrobata",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -4270,14 +3914,12 @@
     ]
   },
   {
-    "index": "ring-of-animal-influence",
-    "url": "/api/2024/magic-items/ring-of-animal-influence",
-    "image": "/api/images/magic-items/ring-of-animal-influence.png",
+    "slug": "ring-of-animal-influence",
+    "image_asset": "magic-items:ring-of-animal-influence",
     "name": "Anello di influenza sugli animali",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4291,14 +3933,12 @@
     ]
   },
   {
-    "index": "ring-of-djinni-summoning",
-    "url": "/api/2024/magic-items/ring-of-djinni-summoning",
-    "image": "/api/images/magic-items/ring-of-djinni-summoning.png",
+    "slug": "ring-of-djinni-summoning",
+    "image_asset": "magic-items:ring-of-djinni-summoning",
     "name": "Anello di richiamo del djinni",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4315,14 +3955,12 @@
     ]
   },
   {
-    "index": "ring-of-elemental-command",
-    "url": "/api/2024/magic-items/ring-of-elemental-command",
-    "image": "/api/images/magic-items/ring-of-elemental-command.png",
+    "slug": "ring-of-elemental-command",
+    "image_asset": "magic-items:ring-of-elemental-command",
     "name": "Anello del comando degli elementali",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4351,14 +3989,12 @@
     ]
   },
   {
-    "index": "ring-of-evasion",
-    "url": "/api/2024/magic-items/ring-of-evasion",
-    "image": "/api/images/magic-items/ring-of-evasion.png",
+    "slug": "ring-of-evasion",
+    "image_asset": "magic-items:ring-of-evasion",
     "name": "Anello di eludere",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4372,14 +4008,12 @@
     ]
   },
   {
-    "index": "ring-of-feather-falling",
-    "url": "/api/2024/magic-items/ring-of-feather-falling",
-    "image": "/api/images/magic-items/ring-of-feather-falling.png",
+    "slug": "ring-of-feather-falling",
+    "image_asset": "magic-items:ring-of-feather-falling",
     "name": "Anello della caduta morbida",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4393,14 +4027,12 @@
     ]
   },
   {
-    "index": "ring-of-free-action",
-    "url": "/api/2024/magic-items/ring-of-free-action",
-    "image": "/api/images/magic-items/ring-of-free-action.png",
+    "slug": "ring-of-free-action",
+    "image_asset": "magic-items:ring-of-free-action",
     "name": "Anello della libertà di azione",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4414,14 +4046,12 @@
     ]
   },
   {
-    "index": "ring-of-invisibility",
-    "url": "/api/2024/magic-items/ring-of-invisibility",
-    "image": "/api/images/magic-items/ring-of-invisibility.png",
+    "slug": "ring-of-invisibility",
+    "image_asset": "magic-items:ring-of-invisibility",
     "name": "Anello di invisibilità",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4435,14 +4065,12 @@
     ]
   },
   {
-    "index": "ring-of-jumping",
-    "url": "/api/2024/magic-items/ring-of-jumping",
-    "image": "/api/images/magic-items/ring-of-jumping.png",
+    "slug": "ring-of-jumping",
+    "image_asset": "magic-items:ring-of-jumping",
     "name": "Anello del saltare",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4456,14 +4084,12 @@
     ]
   },
   {
-    "index": "ring-of-mind-shielding",
-    "url": "/api/2024/magic-items/ring-of-mind-shielding",
-    "image": "/api/images/magic-items/ring-of-mind-shielding.png",
+    "slug": "ring-of-mind-shielding",
+    "image_asset": "magic-items:ring-of-mind-shielding",
     "name": "Anello di scudo mentale",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4479,14 +4105,12 @@
     ]
   },
   {
-    "index": "ring-of-protection",
-    "url": "/api/2024/magic-items/ring-of-protection",
-    "image": "/api/images/magic-items/ring-of-protection.png",
+    "slug": "ring-of-protection",
+    "image_asset": "magic-items:ring-of-protection",
     "name": "Anello di protezione",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4500,14 +4124,12 @@
     ]
   },
   {
-    "index": "ring-of-regeneration",
-    "url": "/api/2024/magic-items/ring-of-regeneration",
-    "image": "/api/images/magic-items/ring-of-regeneration.png",
+    "slug": "ring-of-regeneration",
+    "image_asset": "magic-items:ring-of-regeneration",
     "name": "Anello di rigenerazione",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4521,14 +4143,12 @@
     ]
   },
   {
-    "index": "ring-of-resistance",
-    "url": "/api/2024/magic-items/ring-of-resistance",
-    "image": "/api/images/magic-items/ring-of-resistance.png",
+    "slug": "ring-of-resistance",
+    "image_asset": "magic-items:ring-of-resistance",
     "name": "Anello di resistenza",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4554,14 +4174,12 @@
     ]
   },
   {
-    "index": "ring-of-shooting-stars",
-    "url": "/api/2024/magic-items/ring-of-shooting-stars",
-    "image": "/api/images/magic-items/ring-of-shooting-stars.png",
+    "slug": "ring-of-shooting-stars",
+    "image_asset": "magic-items:ring-of-shooting-stars",
     "name": "Anello di stelle cadenti",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4585,14 +4203,12 @@
     ]
   },
   {
-    "index": "ring-of-spell-storing",
-    "url": "/api/2024/magic-items/ring-of-spell-storing",
-    "image": "/api/images/magic-items/ring-of-spell-storing.png",
+    "slug": "ring-of-spell-storing",
+    "image_asset": "magic-items:ring-of-spell-storing",
     "name": "Anello accumula incantesimi",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4608,14 +4224,12 @@
     ]
   },
   {
-    "index": "ring-of-spell-turning",
-    "url": "/api/2024/magic-items/ring-of-spell-turning",
-    "image": "/api/images/magic-items/ring-of-spell-turning.png",
+    "slug": "ring-of-spell-turning",
+    "image_asset": "magic-items:ring-of-spell-turning",
     "name": "Anello rifletti incantesimo",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4629,14 +4243,12 @@
     ]
   },
   {
-    "index": "ring-of-swimming",
-    "url": "/api/2024/magic-items/ring-of-swimming",
-    "image": "/api/images/magic-items/ring-of-swimming.png",
+    "slug": "ring-of-swimming",
+    "image_asset": "magic-items:ring-of-swimming",
     "name": "Anello del nuotare",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4650,14 +4262,12 @@
     ]
   },
   {
-    "index": "ring-of-telekinesis",
-    "url": "/api/2024/magic-items/ring-of-telekinesis",
-    "image": "/api/images/magic-items/ring-of-telekinesis.png",
+    "slug": "ring-of-telekinesis",
+    "image_asset": "magic-items:ring-of-telekinesis",
     "name": "Anello di telecinesi",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4671,14 +4281,12 @@
     ]
   },
   {
-    "index": "ring-of-the-ram",
-    "url": "/api/2024/magic-items/ring-of-the-ram",
-    "image": "/api/images/magic-items/ring-of-the-ram.png",
+    "slug": "ring-of-the-ram",
+    "image_asset": "magic-items:ring-of-the-ram",
     "name": "Anello dell'ariete",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4693,14 +4301,12 @@
     ]
   },
   {
-    "index": "ring-of-three-wishes",
-    "url": "/api/2024/magic-items/ring-of-three-wishes",
-    "image": "/api/images/magic-items/ring-of-three-wishes.png",
+    "slug": "ring-of-three-wishes",
+    "image_asset": "magic-items:ring-of-three-wishes",
     "name": "Anello dei tre desideri",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4714,14 +4320,12 @@
     ]
   },
   {
-    "index": "ring-of-warmth",
-    "url": "/api/2024/magic-items/ring-of-warmth",
-    "image": "/api/images/magic-items/ring-of-warmth.png",
+    "slug": "ring-of-warmth",
+    "image_asset": "magic-items:ring-of-warmth",
     "name": "Anello del calore",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4736,14 +4340,12 @@
     ]
   },
   {
-    "index": "ring-of-water-walking",
-    "url": "/api/2024/magic-items/ring-of-water-walking",
-    "image": "/api/images/magic-items/ring-of-water-walking.png",
+    "slug": "ring-of-water-walking",
+    "image_asset": "magic-items:ring-of-water-walking",
     "name": "Anello del camminare sull'acqua",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4757,14 +4359,12 @@
     ]
   },
   {
-    "index": "ring-of-x-ray-vision",
-    "url": "/api/2024/magic-items/ring-of-x-ray-vision",
-    "image": "/api/images/magic-items/ring-of-x-ray-vision.png",
+    "slug": "ring-of-x-ray-vision",
+    "image_asset": "magic-items:ring-of-x-ray-vision",
     "name": "Anello della vista a raggi X",
     "equipment_category": {
-      "index": "rings",
-      "name": "Anelli",
-      "url": "/api/2024/equipment-categories/rings"
+      "slug": "rings",
+      "name": "Anelli"
     },
     "variants": [],
     "variant": false,
@@ -4779,14 +4379,12 @@
     ]
   },
   {
-    "index": "robe-of-eyes",
-    "url": "/api/2024/magic-items/robe-of-eyes",
-    "image": "/api/images/magic-items/robe-of-eyes.png",
+    "slug": "robe-of-eyes",
+    "image_asset": "magic-items:robe-of-eyes",
     "name": "Tunica degli occhi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4801,14 +4399,12 @@
     ]
   },
   {
-    "index": "robe-of-scintillating-colors",
-    "url": "/api/2024/magic-items/robe-of-scintillating-colors",
-    "image": "/api/images/magic-items/robe-of-scintillating-colors.png",
+    "slug": "robe-of-scintillating-colors",
+    "image_asset": "magic-items:robe-of-scintillating-colors",
     "name": "Tunica dei colori scintillanti",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4822,14 +4418,12 @@
     ]
   },
   {
-    "index": "robe-of-stars",
-    "url": "/api/2024/magic-items/robe-of-stars",
-    "image": "/api/images/magic-items/robe-of-stars.png",
+    "slug": "robe-of-stars",
+    "image_asset": "magic-items:robe-of-stars",
     "name": "Tunica delle stelle",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4845,14 +4439,12 @@
     ]
   },
   {
-    "index": "robe-of-the-archmagi",
-    "url": "/api/2024/magic-items/robe-of-the-archmagi",
-    "image": "/api/images/magic-items/robe-of-the-archmagi.png",
+    "slug": "robe-of-the-archmagi",
+    "image_asset": "magic-items:robe-of-the-archmagi",
     "name": "Tunica dell'arcimago",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4871,14 +4463,12 @@
     ]
   },
   {
-    "index": "robe-of-useful-items",
-    "url": "/api/2024/magic-items/robe-of-useful-items",
-    "image": "/api/images/magic-items/robe-of-useful-items.png",
+    "slug": "robe-of-useful-items",
+    "image_asset": "magic-items:robe-of-useful-items",
     "name": "Tunica degli oggetti utili",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4915,14 +4505,12 @@
     ]
   },
   {
-    "index": "rod-of-absorption",
-    "url": "/api/2024/magic-items/rod-of-absorption",
-    "image": "/api/images/magic-items/rod-of-absorption.png",
+    "slug": "rod-of-absorption",
+    "image_asset": "magic-items:rod-of-absorption",
     "name": "Verga dell'assorbimento",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4939,14 +4527,12 @@
     ]
   },
   {
-    "index": "rod-of-alertness",
-    "url": "/api/2024/magic-items/rod-of-alertness",
-    "image": "/api/images/magic-items/rod-of-alertness.png",
+    "slug": "rod-of-alertness",
+    "image_asset": "magic-items:rod-of-alertness",
     "name": "Verga dell'allerta",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4964,14 +4550,12 @@
     ]
   },
   {
-    "index": "rod-of-lordly-might",
-    "url": "/api/2024/magic-items/rod-of-lordly-might",
-    "image": "/api/images/magic-items/rod-of-lordly-might.png",
+    "slug": "rod-of-lordly-might",
+    "image_asset": "magic-items:rod-of-lordly-might",
     "name": "Verga della potenza divina",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -4989,14 +4573,12 @@
     ]
   },
   {
-    "index": "rod-of-resurrection",
-    "url": "/api/2024/magic-items/rod-of-resurrection",
-    "image": "/api/images/magic-items/rod-of-resurrection.png",
+    "slug": "rod-of-resurrection",
+    "image_asset": "magic-items:rod-of-resurrection",
     "name": "Verga della resurrezione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5011,14 +4593,12 @@
     ]
   },
   {
-    "index": "rod-of-rulership",
-    "url": "/api/2024/magic-items/rod-of-rulership",
-    "image": "/api/images/magic-items/rod-of-rulership.png",
+    "slug": "rod-of-rulership",
+    "image_asset": "magic-items:rod-of-rulership",
     "name": "Verga della sovranità",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5032,14 +4612,12 @@
     ]
   },
   {
-    "index": "rod-of-security",
-    "url": "/api/2024/magic-items/rod-of-security",
-    "image": "/api/images/magic-items/rod-of-security.png",
+    "slug": "rod-of-security",
+    "image_asset": "magic-items:rod-of-security",
     "name": "Verga della sicurezza",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5055,14 +4633,12 @@
     ]
   },
   {
-    "index": "rope-of-climbing",
-    "url": "/api/2024/magic-items/rope-of-climbing",
-    "image": "/api/images/magic-items/rope-of-climbing.png",
+    "slug": "rope-of-climbing",
+    "image_asset": "magic-items:rope-of-climbing",
     "name": "Corda per scalare",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5077,14 +4653,12 @@
     ]
   },
   {
-    "index": "rope-of-entanglement",
-    "url": "/api/2024/magic-items/rope-of-entanglement",
-    "image": "/api/images/magic-items/rope-of-entanglement.png",
+    "slug": "rope-of-entanglement",
+    "image_asset": "magic-items:rope-of-entanglement",
     "name": "Corda intralciante",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5100,14 +4674,12 @@
     ]
   },
   {
-    "index": "scarab-of-protection",
-    "url": "/api/2024/magic-items/scarab-of-protection",
-    "image": "/api/images/magic-items/scarab-of-protection.png",
+    "slug": "scarab-of-protection",
+    "image_asset": "magic-items:scarab-of-protection",
     "name": "Scarabeo di protezione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5123,14 +4695,12 @@
     ]
   },
   {
-    "index": "scimitar-of-speed",
-    "url": "/api/2024/magic-items/scimitar-of-speed",
-    "image": "/api/images/magic-items/scimitar-of-speed.png",
+    "slug": "scimitar-of-speed",
+    "image_asset": "magic-items:scimitar-of-speed",
     "name": "Scimitarra della velocità",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -5144,29 +4714,24 @@
     ]
   },
   {
-    "index": "shield",
-    "url": "/api/2024/magic-items/shield",
-    "image": "/api/images/magic-items/shield.png",
+    "slug": "shield",
+    "image_asset": "magic-items:shield",
     "name": "Scudo",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [
       {
-        "index": "shield-1",
-        "url": "/api/2024/magic-items/shield-1",
+        "slug": "shield-1",
         "name": "Scudo +1"
       },
       {
-        "index": "shield-2",
-        "url": "/api/2024/magic-items/shield-2",
+        "slug": "shield-2",
         "name": "Scudo +2"
       },
       {
-        "index": "shield-3",
-        "url": "/api/2024/magic-items/shield-3",
+        "slug": "shield-3",
         "name": "Scudo +3"
       }
     ],
@@ -5181,14 +4746,12 @@
     ]
   },
   {
-    "index": "shield-1",
-    "url": "/api/2024/magic-items/shield-1",
-    "image": "/api/images/magic-items/shield.png",
+    "slug": "shield-1",
+    "image_asset": "magic-items:shield",
     "name": "Scudo +1",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -5202,14 +4765,12 @@
     ]
   },
   {
-    "index": "shield-2",
-    "url": "/api/2024/magic-items/shield-2",
-    "image": "/api/images/magic-items/shield.png",
+    "slug": "shield-2",
+    "image_asset": "magic-items:shield",
     "name": "Scudo +2",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -5223,14 +4784,12 @@
     ]
   },
   {
-    "index": "shield-3",
-    "url": "/api/2024/magic-items/shield-3",
-    "image": "/api/images/magic-items/shield.png",
+    "slug": "shield-3",
+    "image_asset": "magic-items:shield",
     "name": "Scudo +3",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": true,
@@ -5244,14 +4803,12 @@
     ]
   },
   {
-    "index": "sending-stones",
-    "url": "/api/2024/magic-items/sending-stones",
-    "image": "/api/images/magic-items/sending-stones.png",
+    "slug": "sending-stones",
+    "image_asset": "magic-items:sending-stones",
     "name": "Pietre parlanti",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5266,14 +4823,12 @@
     ]
   },
   {
-    "index": "sentinel-shield",
-    "url": "/api/2024/magic-items/sentinel-shield",
-    "image": "/api/images/magic-items/sentinel-shield.png",
+    "slug": "sentinel-shield",
+    "image_asset": "magic-items:sentinel-shield",
     "name": "Scudo sentinella",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -5287,14 +4842,12 @@
     ]
   },
   {
-    "index": "shield-of-missile-attraction",
-    "url": "/api/2024/magic-items/shield-of-missile-attraction",
-    "image": "/api/images/magic-items/shield-of-missile-attraction.png",
+    "slug": "shield-of-missile-attraction",
+    "image_asset": "magic-items:shield-of-missile-attraction",
     "name": "Scudo attiraproiettili",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -5309,14 +4862,12 @@
     ]
   },
   {
-    "index": "shield-of-the-cavalier",
-    "url": "/api/2024/magic-items/shield-of-the-cavalier",
-    "image": "/api/images/magic-items/shield-of-the-cavalier.png",
+    "slug": "shield-of-the-cavalier",
+    "image_asset": "magic-items:shield-of-the-cavalier",
     "name": "Scudo del cavaliere",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -5333,14 +4884,12 @@
     ]
   },
   {
-    "index": "slippers-of-spider-climbing",
-    "url": "/api/2024/magic-items/slippers-of-spider-climbing",
-    "image": "/api/images/magic-items/slippers-of-spider-climbing.png",
+    "slug": "slippers-of-spider-climbing",
+    "image_asset": "magic-items:slippers-of-spider-climbing",
     "name": "Pantofole del ragno",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5354,14 +4903,12 @@
     ]
   },
   {
-    "index": "sovereign-glue",
-    "url": "/api/2024/magic-items/sovereign-glue",
-    "image": "/api/images/magic-items/sovereign-glue.png",
+    "slug": "sovereign-glue",
+    "image_asset": "magic-items:sovereign-glue",
     "name": "Colla meravigliosa",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5376,14 +4923,12 @@
     ]
   },
   {
-    "index": "spellguard-shield",
-    "url": "/api/2024/magic-items/spellguard-shield",
-    "image": "/api/images/magic-items/spellguard-shield.png",
+    "slug": "spellguard-shield",
+    "image_asset": "magic-items:spellguard-shield",
     "name": "Scudo anti-incantesimi",
     "equipment_category": {
-      "index": "armor",
-      "name": "Armature",
-      "url": "/api/2024/equipment-categories/armor"
+      "slug": "armor",
+      "name": "Armature"
     },
     "variants": [],
     "variant": false,
@@ -5397,14 +4942,12 @@
     ]
   },
   {
-    "index": "spell-scroll",
-    "url": "/api/2024/magic-items/spell-scroll",
-    "image": "/api/images/magic-items/spell-scroll.png",
+    "slug": "spell-scroll",
+    "image_asset": "magic-items:spell-scroll",
     "name": "Pergamena magica",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5433,14 +4976,12 @@
     ]
   },
   {
-    "index": "sphere-of-annihilation",
-    "url": "/api/2024/magic-items/sphere-of-annihilation",
-    "image": "/api/images/magic-items/sphere-of-annihilation.png",
+    "slug": "sphere-of-annihilation",
+    "image_asset": "magic-items:sphere-of-annihilation",
     "name": "Sfera annientatrice",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5463,14 +5004,12 @@
     ]
   },
   {
-    "index": "staff-of-charming",
-    "url": "/api/2024/magic-items/staff-of-charming",
-    "image": "/api/images/magic-items/staff-of-charming.png",
+    "slug": "staff-of-charming",
+    "image_asset": "magic-items:staff-of-charming",
     "name": "Bastone dello charme",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5486,14 +5025,12 @@
     ]
   },
   {
-    "index": "staff-of-fire",
-    "url": "/api/2024/magic-items/staff-of-fire",
-    "image": "/api/images/magic-items/staff-of-fire.png",
+    "slug": "staff-of-fire",
+    "image_asset": "magic-items:staff-of-fire",
     "name": "Bastone del fuoco",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5515,14 +5052,12 @@
     ]
   },
   {
-    "index": "staff-of-frost",
-    "url": "/api/2024/magic-items/staff-of-frost",
-    "image": "/api/images/magic-items/staff-of-frost.png",
+    "slug": "staff-of-frost",
+    "image_asset": "magic-items:staff-of-frost",
     "name": "Bastone del gelo",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5545,14 +5080,12 @@
     ]
   },
   {
-    "index": "staff-of-healing",
-    "url": "/api/2024/magic-items/staff-of-healing",
-    "image": "/api/images/magic-items/staff-of-healing.png",
+    "slug": "staff-of-healing",
+    "image_asset": "magic-items:staff-of-healing",
     "name": "Bastone della guarigione",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5573,14 +5106,12 @@
     ]
   },
   {
-    "index": "staff-of-power",
-    "url": "/api/2024/magic-items/staff-of-power",
-    "image": "/api/images/magic-items/staff-of-power.png",
+    "slug": "staff-of-power",
+    "image_asset": "magic-items:staff-of-power",
     "name": "Bastone del potere",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5609,14 +5140,12 @@
     ]
   },
   {
-    "index": "staff-of-striking",
-    "url": "/api/2024/magic-items/staff-of-striking",
-    "image": "/api/images/magic-items/staff-of-striking.png",
+    "slug": "staff-of-striking",
+    "image_asset": "magic-items:staff-of-striking",
     "name": "Bastone del colpo possente",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5632,14 +5161,12 @@
     ]
   },
   {
-    "index": "staff-of-swarming-insects",
-    "url": "/api/2024/magic-items/staff-of-swarming-insects",
-    "image": "/api/images/magic-items/staff-of-swarming-insects.png",
+    "slug": "staff-of-swarming-insects",
+    "image_asset": "magic-items:staff-of-swarming-insects",
     "name": "Bastone dello sciame di insetti",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5661,14 +5188,12 @@
     ]
   },
   {
-    "index": "staff-of-the-magi",
-    "url": "/api/2024/magic-items/staff-of-the-magi",
-    "image": "/api/images/magic-items/staff-of-the-magi.png",
+    "slug": "staff-of-the-magi",
+    "image_asset": "magic-items:staff-of-the-magi",
     "name": "Bastone dei magi",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5708,14 +5233,12 @@
     ]
   },
   {
-    "index": "staff-of-the-python",
-    "url": "/api/2024/magic-items/staff-of-the-python",
-    "image": "/api/images/magic-items/staff-of-the-python.png",
+    "slug": "staff-of-the-python",
+    "image_asset": "magic-items:staff-of-the-python",
     "name": "Bastone del pitone",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5731,14 +5254,12 @@
     ]
   },
   {
-    "index": "staff-of-the-woodlands",
-    "url": "/api/2024/magic-items/staff-of-the-woodlands",
-    "image": "/api/images/magic-items/staff-of-the-woodlands.png",
+    "slug": "staff-of-the-woodlands",
+    "image_asset": "magic-items:staff-of-the-woodlands",
     "name": "Bastone dei boschi",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5766,14 +5287,12 @@
     ]
   },
   {
-    "index": "staff-of-thunder-and-lightning",
-    "url": "/api/2024/magic-items/staff-of-thunder-and-lightning",
-    "image": "/api/images/magic-items/staff-of-thunder-and-lightning.png",
+    "slug": "staff-of-thunder-and-lightning",
+    "image_asset": "magic-items:staff-of-thunder-and-lightning",
     "name": "Bastone dei tuoni e fulmini",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5792,14 +5311,12 @@
     ]
   },
   {
-    "index": "staff-of-withering",
-    "url": "/api/2024/magic-items/staff-of-withering",
-    "image": "/api/images/magic-items/staff-of-withering.png",
+    "slug": "staff-of-withering",
+    "image_asset": "magic-items:staff-of-withering",
     "name": "Bastone del deperimento",
     "equipment_category": {
-      "index": "staffs",
-      "name": "Bastoni",
-      "url": "/api/2024/equipment-categories/staffs"
+      "slug": "staffs",
+      "name": "Bastoni"
     },
     "variants": [],
     "variant": false,
@@ -5814,14 +5331,12 @@
     ]
   },
   {
-    "index": "stone-of-controlling-earth-elementals",
-    "url": "/api/2024/magic-items/stone-of-controlling-earth-elementals",
-    "image": "/api/images/magic-items/stone-of-controlling-earth-elementals.png",
+    "slug": "stone-of-controlling-earth-elementals",
+    "image_asset": "magic-items:stone-of-controlling-earth-elementals",
     "name": "Pietra del controllo degli elementali della terra",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5835,14 +5350,12 @@
     ]
   },
   {
-    "index": "stone-of-good-luck-luckstone",
-    "url": "/api/2024/magic-items/stone-of-good-luck-luckstone",
-    "image": "/api/images/magic-items/stone-of-good-luck-luckstone.png",
+    "slug": "stone-of-good-luck-luckstone",
+    "image_asset": "magic-items:stone-of-good-luck-luckstone",
     "name": "Pietra della buona fortuna (pietrafortuna)",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5856,14 +5369,12 @@
     ]
   },
   {
-    "index": "sun-blade",
-    "url": "/api/2024/magic-items/sun-blade",
-    "image": "/api/images/magic-items/sun-blade.png",
+    "slug": "sun-blade",
+    "image_asset": "magic-items:sun-blade",
     "name": "Lama del sole",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -5880,14 +5391,12 @@
     ]
   },
   {
-    "index": "sword-of-life-stealing",
-    "url": "/api/2024/magic-items/sword-of-life-stealing",
-    "image": "/api/images/magic-items/sword-of-life-stealing.png",
+    "slug": "sword-of-life-stealing",
+    "image_asset": "magic-items:sword-of-life-stealing",
     "name": "Spada del furto vitale",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -5901,14 +5410,12 @@
     ]
   },
   {
-    "index": "sword-of-sharpness",
-    "url": "/api/2024/magic-items/sword-of-sharpness",
-    "image": "/api/images/magic-items/sword-of-sharpness.png",
+    "slug": "sword-of-sharpness",
+    "image_asset": "magic-items:sword-of-sharpness",
     "name": "Spada affilata",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -5923,14 +5430,12 @@
     ]
   },
   {
-    "index": "sword-of-wounding",
-    "url": "/api/2024/magic-items/sword-of-wounding",
-    "image": "/api/images/magic-items/sword-of-wounding.png",
+    "slug": "sword-of-wounding",
+    "image_asset": "magic-items:sword-of-wounding",
     "name": "Spada del ferimento",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -5944,14 +5449,12 @@
     ]
   },
   {
-    "index": "talisman-of-pure-good",
-    "url": "/api/2024/magic-items/talisman-of-pure-good",
-    "image": "/api/images/magic-items/talisman-of-pure-good.png",
+    "slug": "talisman-of-pure-good",
+    "image_asset": "magic-items:talisman-of-pure-good",
     "name": "Talismano del bene puro",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5968,14 +5471,12 @@
     ]
   },
   {
-    "index": "talisman-of-the-sphere",
-    "url": "/api/2024/magic-items/talisman-of-the-sphere",
-    "image": "/api/images/magic-items/talisman-of-the-sphere.png",
+    "slug": "talisman-of-the-sphere",
+    "image_asset": "magic-items:talisman-of-the-sphere",
     "name": "Talismano della sfera",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -5989,14 +5490,12 @@
     ]
   },
   {
-    "index": "talisman-of-ultimate-evil",
-    "url": "/api/2024/magic-items/talisman-of-ultimate-evil",
-    "image": "/api/images/magic-items/talisman-of-ultimate-evil.png",
+    "slug": "talisman-of-ultimate-evil",
+    "image_asset": "magic-items:talisman-of-ultimate-evil",
     "name": "Talismano del male estremo",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6012,14 +5511,12 @@
     ]
   },
   {
-    "index": "thunderous-greatclub",
-    "url": "/api/2024/magic-items/thunderous-greatclub",
-    "image": "/api/images/magic-items/thunderous-greatclub.png",
+    "slug": "thunderous-greatclub",
+    "image_asset": "magic-items:thunderous-greatclub",
     "name": "Randello pesante del tuono",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -6036,14 +5533,12 @@
     ]
   },
   {
-    "index": "tome-of-clear-thought",
-    "url": "/api/2024/magic-items/tome-of-clear-thought",
-    "image": "/api/images/magic-items/tome-of-clear-thought.png",
+    "slug": "tome-of-clear-thought",
+    "image_asset": "magic-items:tome-of-clear-thought",
     "name": "Tomo del nitido pensiero",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6057,14 +5552,12 @@
     ]
   },
   {
-    "index": "tome-of-leadership-and-influence",
-    "url": "/api/2024/magic-items/tome-of-leadership-and-influence",
-    "image": "/api/images/magic-items/tome-of-leadership-and-influence.png",
+    "slug": "tome-of-leadership-and-influence",
+    "image_asset": "magic-items:tome-of-leadership-and-influence",
     "name": "Tomo del comando e dell'influenza",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6078,14 +5571,12 @@
     ]
   },
   {
-    "index": "tome-of-understanding",
-    "url": "/api/2024/magic-items/tome-of-understanding",
-    "image": "/api/images/magic-items/tome-of-understanding.png",
+    "slug": "tome-of-understanding",
+    "image_asset": "magic-items:tome-of-understanding",
     "name": "Tomo della comprensione",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6099,14 +5590,12 @@
     ]
   },
   {
-    "index": "trident-of-fish-command",
-    "url": "/api/2024/magic-items/trident-of-fish-command",
-    "image": "/api/images/magic-items/trident-of-fish-command.png",
+    "slug": "trident-of-fish-command",
+    "image_asset": "magic-items:trident-of-fish-command",
     "name": "Tridente del comando dei pesci",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -6120,14 +5609,12 @@
     ]
   },
   {
-    "index": "universal-solvent",
-    "url": "/api/2024/magic-items/universal-solvent",
-    "image": "/api/images/magic-items/universal-solvent.png",
+    "slug": "universal-solvent",
+    "image_asset": "magic-items:universal-solvent",
     "name": "Solvente universale",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6142,14 +5629,12 @@
     ]
   },
   {
-    "index": "vicious-weapon",
-    "url": "/api/2024/magic-items/vicious-weapon",
-    "image": "/api/images/magic-items/vicious-weapon.png",
+    "slug": "vicious-weapon",
+    "image_asset": "magic-items:vicious-weapon",
     "name": "Arma spietata",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -6163,14 +5648,12 @@
     ]
   },
   {
-    "index": "vorpal-sword",
-    "url": "/api/2024/magic-items/vorpal-sword",
-    "image": "/api/images/magic-items/vorpal-sword.png",
+    "slug": "vorpal-sword",
+    "image_asset": "magic-items:vorpal-sword",
     "name": "Spada vorpal",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -6185,14 +5668,12 @@
     ]
   },
   {
-    "index": "wand-of-binding",
-    "url": "/api/2024/magic-items/wand-of-binding",
-    "image": "/api/images/magic-items/wand-of-binding.png",
+    "slug": "wand-of-binding",
+    "image_asset": "magic-items:wand-of-binding",
     "name": "Bacchetta del legame",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6212,14 +5693,12 @@
     ]
   },
   {
-    "index": "wand-of-enemy-detection",
-    "url": "/api/2024/magic-items/wand-of-enemy-detection",
-    "image": "/api/images/magic-items/wand-of-enemy-detection.png",
+    "slug": "wand-of-enemy-detection",
+    "image_asset": "magic-items:wand-of-enemy-detection",
     "name": "Bacchetta di individuazione dei nemici",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6234,14 +5713,12 @@
     ]
   },
   {
-    "index": "wand-of-fear",
-    "url": "/api/2024/magic-items/wand-of-fear",
-    "image": "/api/images/magic-items/wand-of-fear.png",
+    "slug": "wand-of-fear",
+    "image_asset": "magic-items:wand-of-fear",
     "name": "Bacchetta della paura",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6261,14 +5738,12 @@
     ]
   },
   {
-    "index": "wand-of-fireballs",
-    "url": "/api/2024/magic-items/wand-of-fireballs",
-    "image": "/api/images/magic-items/wand-of-fireballs.png",
+    "slug": "wand-of-fireballs",
+    "image_asset": "magic-items:wand-of-fireballs",
     "name": "Bacchetta delle palle di fuoco",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6284,14 +5759,12 @@
     ]
   },
   {
-    "index": "wand-of-lightning-bolts",
-    "url": "/api/2024/magic-items/wand-of-lightning-bolts",
-    "image": "/api/images/magic-items/wand-of-lightning-bolts.png",
+    "slug": "wand-of-lightning-bolts",
+    "image_asset": "magic-items:wand-of-lightning-bolts",
     "name": "Bacchetta dei fulmini",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6307,14 +5780,12 @@
     ]
   },
   {
-    "index": "wand-of-magic-detection",
-    "url": "/api/2024/magic-items/wand-of-magic-detection",
-    "image": "/api/images/magic-items/wand-of-magic-detection.png",
+    "slug": "wand-of-magic-detection",
+    "image_asset": "magic-items:wand-of-magic-detection",
     "name": "Bacchetta di individuazione del magico",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6328,14 +5799,12 @@
     ]
   },
   {
-    "index": "wand-of-magic-missiles",
-    "url": "/api/2024/magic-items/wand-of-magic-missiles",
-    "image": "/api/images/magic-items/wand-of-magic-missiles.png",
+    "slug": "wand-of-magic-missiles",
+    "image_asset": "magic-items:wand-of-magic-missiles",
     "name": "Bacchetta di dardi incantati",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6350,14 +5819,12 @@
     ]
   },
   {
-    "index": "wand-of-paralysis",
-    "url": "/api/2024/magic-items/wand-of-paralysis",
-    "image": "/api/images/magic-items/wand-of-paralysis.png",
+    "slug": "wand-of-paralysis",
+    "image_asset": "magic-items:wand-of-paralysis",
     "name": "Bacchetta della paralisi",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6373,14 +5840,12 @@
     ]
   },
   {
-    "index": "wand-of-polymorph",
-    "url": "/api/2024/magic-items/wand-of-polymorph",
-    "image": "/api/images/magic-items/wand-of-polymorph.png",
+    "slug": "wand-of-polymorph",
+    "image_asset": "magic-items:wand-of-polymorph",
     "name": "Bacchetta della metamorfosi",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6396,14 +5861,12 @@
     ]
   },
   {
-    "index": "wand-of-secrets",
-    "url": "/api/2024/magic-items/wand-of-secrets",
-    "image": "/api/images/magic-items/wand-of-secrets.png",
+    "slug": "wand-of-secrets",
+    "image_asset": "magic-items:wand-of-secrets",
     "name": "Bacchetta dei segreti",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6417,29 +5880,24 @@
     ]
   },
   {
-    "index": "wand-of-the-war-mage",
-    "url": "/api/2024/magic-items/wand-of-the-war-mage",
-    "image": "/api/images/magic-items/wand-of-the-war-mage.png",
+    "slug": "wand-of-the-war-mage",
+    "image_asset": "magic-items:wand-of-the-war-mage",
     "name": "Bacchetta del mago da guerra",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [
       {
-        "index": "wand-of-the-war-mage-1",
-        "url": "/api/2024/magic-items/wand-of-the-war-mage-1",
+        "slug": "wand-of-the-war-mage-1",
         "name": "Bacchetta del mago da guerra +1"
       },
       {
-        "index": "wand-of-the-war-mage-2",
-        "url": "/api/2024/magic-items/wand-of-the-war-mage-2",
+        "slug": "wand-of-the-war-mage-2",
         "name": "Bacchetta del mago da guerra +2"
       },
       {
-        "index": "wand-of-the-war-mage-3",
-        "url": "/api/2024/magic-items/wand-of-the-war-mage-3",
+        "slug": "wand-of-the-war-mage-3",
         "name": "Bacchetta del mago da guerra +3"
       }
     ],
@@ -6455,14 +5913,12 @@
     ]
   },
   {
-    "index": "wand-of-the-war-mage-1",
-    "url": "/api/2024/magic-items/wand-of-the-war-mage-1",
-    "image": "/api/images/magic-items/wand-of-the-war-mage.png",
+    "slug": "wand-of-the-war-mage-1",
+    "image_asset": "magic-items:wand-of-the-war-mage",
     "name": "Bacchetta del mago da guerra +1",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": true,
@@ -6478,14 +5934,12 @@
     ]
   },
   {
-    "index": "wand-of-the-war-mage-2",
-    "url": "/api/2024/magic-items/wand-of-the-war-mage-2",
-    "image": "/api/images/magic-items/wand-of-the-war-mage.png",
+    "slug": "wand-of-the-war-mage-2",
+    "image_asset": "magic-items:wand-of-the-war-mage",
     "name": "Bacchetta del mago da guerra +2",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": true,
@@ -6501,14 +5955,12 @@
     ]
   },
   {
-    "index": "wand-of-the-war-mage-3",
-    "url": "/api/2024/magic-items/wand-of-the-war-mage-3",
-    "image": "/api/images/magic-items/wand-of-the-war-mage.png",
+    "slug": "wand-of-the-war-mage-3",
+    "image_asset": "magic-items:wand-of-the-war-mage",
     "name": "Bacchetta del mago da guerra +3",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": true,
@@ -6524,14 +5976,12 @@
     ]
   },
   {
-    "index": "wand-of-web",
-    "url": "/api/2024/magic-items/wand-of-web",
-    "image": "/api/images/magic-items/wand-of-web.png",
+    "slug": "wand-of-web",
+    "image_asset": "magic-items:wand-of-web",
     "name": "Bacchetta della ragnatela",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6547,14 +5997,12 @@
     ]
   },
   {
-    "index": "wand-of-wonder",
-    "url": "/api/2024/magic-items/wand-of-wonder",
-    "image": "/api/images/magic-items/wand-of-wonder.png",
+    "slug": "wand-of-wonder",
+    "image_asset": "magic-items:wand-of-wonder",
     "name": "Bacchetta delle meraviglie",
     "equipment_category": {
-      "index": "wands",
-      "name": "Bacchette",
-      "url": "/api/2024/equipment-categories/wands"
+      "slug": "wands",
+      "name": "Bacchette"
     },
     "variants": [],
     "variant": false,
@@ -6590,29 +6038,24 @@
     ]
   },
   {
-    "index": "weapon",
-    "url": "/api/2024/magic-items/weapon",
-    "image": "/api/images/magic-items/weapon.png",
+    "slug": "weapon",
+    "image_asset": "magic-items:weapon",
     "name": "Arma",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [
       {
-        "index": "weapon-1",
-        "url": "/api/2024/magic-items/weapon-1",
+        "slug": "weapon-1",
         "name": "Arma +1"
       },
       {
-        "index": "weapon-2",
-        "url": "/api/2024/magic-items/weapon-2",
+        "slug": "weapon-2",
         "name": "Arma +2"
       },
       {
-        "index": "weapon-3",
-        "url": "/api/2024/magic-items/weapon-3",
+        "slug": "weapon-3",
         "name": "Arma +3"
       }
     ],
@@ -6627,14 +6070,12 @@
     ]
   },
   {
-    "index": "weapon-1",
-    "url": "/api/2024/magic-items/weapon-1",
-    "image": "/api/images/magic-items/weapon.png",
+    "slug": "weapon-1",
+    "image_asset": "magic-items:weapon",
     "name": "Arma +1",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -6649,14 +6090,12 @@
     ]
   },
   {
-    "index": "weapon-2",
-    "url": "/api/2024/magic-items/weapon-2",
-    "image": "/api/images/magic-items/weapon.png",
+    "slug": "weapon-2",
+    "image_asset": "magic-items:weapon",
     "name": "Arma +2",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -6671,14 +6110,12 @@
     ]
   },
   {
-    "index": "weapon-3",
-    "url": "/api/2024/magic-items/weapon-3",
-    "image": "/api/images/magic-items/weapon.png",
+    "slug": "weapon-3",
+    "image_asset": "magic-items:weapon",
     "name": "Arma +3",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": true,
@@ -6693,14 +6130,12 @@
     ]
   },
   {
-    "index": "weapon-of-warning",
-    "url": "/api/2024/magic-items/weapon-of-warning",
-    "image": "/api/images/magic-items/weapon-of-warning.png",
+    "slug": "weapon-of-warning",
+    "image_asset": "magic-items:weapon-of-warning",
     "name": "Arma dell'avvertimento",
     "equipment_category": {
-      "index": "weapons",
-      "name": "Armi",
-      "url": "/api/2024/equipment-categories/weapons"
+      "slug": "weapons",
+      "name": "Armi"
     },
     "variants": [],
     "variant": false,
@@ -6716,14 +6151,12 @@
     ]
   },
   {
-    "index": "well-of-many-worlds",
-    "url": "/api/2024/magic-items/well-of-many-worlds",
-    "image": "/api/images/magic-items/well-of-many-worlds.png",
+    "slug": "well-of-many-worlds",
+    "image_asset": "magic-items:well-of-many-worlds",
     "name": "Pozzo dei mondi",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6739,14 +6172,12 @@
     ]
   },
   {
-    "index": "wind-fan",
-    "url": "/api/2024/magic-items/wind-fan",
-    "image": "/api/images/magic-items/wind-fan.png",
+    "slug": "wind-fan",
+    "image_asset": "magic-items:wind-fan",
     "name": "Ventaglio",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6760,14 +6191,12 @@
     ]
   },
   {
-    "index": "winged-boots",
-    "url": "/api/2024/magic-items/winged-boots",
-    "image": "/api/images/magic-items/winged-boots.png",
+    "slug": "winged-boots",
+    "image_asset": "magic-items:winged-boots",
     "name": "Stivali alati",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,
@@ -6781,14 +6210,12 @@
     ]
   },
   {
-    "index": "wings-of-flying",
-    "url": "/api/2024/magic-items/wings-of-flying",
-    "image": "/api/images/magic-items/wings-of-flying.png",
+    "slug": "wings-of-flying",
+    "image_asset": "magic-items:wings-of-flying",
     "name": "Ali del volo",
     "equipment_category": {
-      "index": "wondrous-items",
-      "name": "Oggetti meravigliosi",
-      "url": "/api/2024/equipment-categories/wondrous-items"
+      "slug": "wondrous-items",
+      "name": "Oggetti meravigliosi"
     },
     "variants": [],
     "variant": false,

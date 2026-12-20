@@ -1,135 +1,116 @@
 [
   {
-    "index": "common",
+    "slug": "common",
     "name": "Common",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/common"
+    "note": ""
   },
   {
-    "index": "common-sign-language",
+    "slug": "common-sign-language",
     "name": "Common Sign Language",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/common-sign-language"
+    "note": ""
   },
   {
-    "index": "draconic",
+    "slug": "draconic",
     "name": "Draconic",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/draconic"
+    "note": ""
   },
   {
-    "index": "dwarvish",
+    "slug": "dwarvish",
     "name": "Dwarvish",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/dwarvish"
+    "note": ""
   },
   {
-    "index": "elvish",
+    "slug": "elvish",
     "name": "Elvish",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/elvish"
+    "note": ""
   },
   {
-    "index": "giant",
+    "slug": "giant",
     "name": "Giant",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/giant"
+    "note": ""
   },
   {
-    "index": "gnomish",
+    "slug": "gnomish",
     "name": "Gnomish",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/gnomish"
+    "note": ""
   },
   {
-    "index": "goblin",
+    "slug": "goblin",
     "name": "Goblin",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/goblin"
+    "note": ""
   },
   {
-    "index": "halfling",
+    "slug": "halfling",
     "name": "Halfling",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/halfling"
+    "note": ""
   },
   {
-    "index": "orc",
+    "slug": "orc",
     "name": "Orc",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/orc"
+    "note": ""
   },
   {
-    "index": "abyssal",
+    "slug": "abyssal",
     "name": "Abyssal",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/abyssal"
+    "note": ""
   },
   {
-    "index": "celestial",
+    "slug": "celestial",
     "name": "Celestial",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/celestial"
+    "note": ""
   },
   {
-    "index": "deep-speech",
+    "slug": "deep-speech",
     "name": "Deep Speech",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/deep-speech"
+    "note": ""
   },
   {
-    "index": "druidic",
+    "slug": "druidic",
     "name": "Druidic",
     "is_rare": false,
-    "note": "",
-    "url": "/api/2024/languages/druidic"
+    "note": ""
   },
   {
-    "index": "infernal",
+    "slug": "infernal",
     "name": "Infernal",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/infernal"
+    "note": ""
   },
   {
-    "index": "primordial",
+    "slug": "primordial",
     "name": "Primordial",
     "is_rare": true,
-    "note": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one.",
-    "url": "/api/2024/languages/primordial"
+    "note": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
   },
   {
-    "index": "sylvan",
+    "slug": "sylvan",
     "name": "Sylvan",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/sylvan"
+    "note": ""
   },
   {
-    "index": "thieves-cant",
+    "slug": "thieves-cant",
     "name": "Thieves' Cant",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/thieves-cant"
+    "note": ""
   },
   {
-    "index": "undercommon",
+    "slug": "undercommon",
     "name": "Undercommon",
     "is_rare": true,
-    "note": "",
-    "url": "/api/2024/languages/undercommon"
+    "note": ""
   }
 ]

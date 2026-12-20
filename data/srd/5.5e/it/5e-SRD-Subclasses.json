@@ -1,11 +1,9 @@
 [
   {
-    "index": "path-of-the-berserker",
-    "url": "/api/2024/subclasses/path-of-the-berserker",
+    "slug": "path-of-the-berserker",
     "name": "Cammino del berserker",
     "class": {
-      "index": "barbarian",
-      "url": "/api/2024/classes/barbarian",
+      "slug": "barbarian",
       "name": "Barbaro"
     },
     "summary": "Incanala l'ira in furia violenta",
@@ -34,12 +32,10 @@
     ]
   },
   {
-    "index": "college-of-lore",
-    "url": "/api/2024/subclasses/college-of-lore",
+    "slug": "college-of-lore",
     "name": "Collegio della Sapienza",
     "class": {
-      "index": "bard",
-      "url": "/api/2024/classes/bard",
+      "slug": "bard",
       "name": "Bardo"
     },
     "summary": "Scandaglia le profondità della conoscenza magica",
@@ -68,12 +64,10 @@
     ]
   },
   {
-    "index": "life-domain",
-    "url": "/api/2024/subclasses/life-domain",
+    "slug": "life-domain",
     "name": "Dominio della Vita",
     "class": {
-      "index": "cleric",
-      "url": "/api/2024/classes/cleric",
+      "slug": "cleric",
       "name": "Chierico"
     },
     "summary": "Allevia le ferite del mondo",
@@ -107,12 +101,10 @@
     ]
   },
   {
-    "index": "circle-of-the-land",
-    "url": "/api/2024/subclasses/circle-of-the-land",
+    "slug": "circle-of-the-land",
     "name": "Circolo della Terra",
     "class": {
-      "index": "druid",
-      "url": "/api/2024/classes/druid",
+      "slug": "druid",
       "name": "Druido"
     },
     "summary": "Celebra la connessione con il mondo naturale",
@@ -146,12 +138,10 @@
     ]
   },
   {
-    "index": "champion",
-    "url": "/api/2024/subclasses/champion",
+    "slug": "champion",
     "name": "Campione",
     "class": {
-      "index": "fighter",
-      "url": "/api/2024/classes/fighter",
+      "slug": "fighter",
       "name": "Guerriero"
     },
     "summary": "Raggiungi l'eccellenza fisica nel combattimento",
@@ -190,12 +180,10 @@
     ]
   },
   {
-    "index": "warrior-of-the-open-hand",
-    "url": "/api/2024/subclasses/warrior-of-the-open-hand",
+    "slug": "warrior-of-the-open-hand",
     "name": "Guerriero della Mano Aperta",
     "class": {
-      "index": "monk",
-      "url": "/api/2024/classes/monk",
+      "slug": "monk",
       "name": "Monaco"
     },
     "summary": "Padroneggia le tecniche di combattimento senz'armi",
@@ -224,12 +212,10 @@
     ]
   },
   {
-    "index": "oath-of-devotion",
-    "url": "/api/2024/subclasses/oath-of-devotion",
+    "slug": "oath-of-devotion",
     "name": "Giuramento di devozione",
     "class": {
-      "index": "paladin",
-      "url": "/api/2024/classes/paladin",
+      "slug": "paladin",
       "name": "Paladino"
     },
     "summary": "Tieni fede agli ideali di giustizia e ordine",
@@ -263,12 +249,10 @@
     ]
   },
   {
-    "index": "hunter",
-    "url": "/api/2024/subclasses/hunter",
+    "slug": "hunter",
     "name": "Cacciatore",
     "class": {
-      "index": "ranger",
-      "url": "/api/2024/classes/ranger",
+      "slug": "ranger",
       "name": "Ranger"
     },
     "summary": "Proteggi la natura e le persone dalla distruzione",
@@ -302,12 +286,10 @@
     ]
   },
   {
-    "index": "thief",
-    "url": "/api/2024/subclasses/thief",
+    "slug": "thief",
     "name": "Furfante",
     "class": {
-      "index": "rogue",
-      "url": "/api/2024/classes/rogue",
+      "slug": "rogue",
       "name": "Ladro"
     },
     "summary": "Vai a caccia di tesori nei panni di un autentico avventuriero",
@@ -341,12 +323,10 @@
     ]
   },
   {
-    "index": "draconic-sorcery",
-    "url": "/api/2024/subclasses/draconic-sorcery",
+    "slug": "draconic-sorcery",
     "name": "Stregoneria draconica",
     "class": {
-      "index": "sorcerer",
-      "url": "/api/2024/classes/sorcerer",
+      "slug": "sorcerer",
       "name": "Stregone"
     },
     "summary": "Lasciati inebriare dalla magia dei draghi",
@@ -380,12 +360,10 @@
     ]
   },
   {
-    "index": "fiend-patron",
-    "url": "/api/2024/subclasses/fiend-patron",
+    "slug": "fiend-patron",
     "name": "Patrono immondo",
     "class": {
-      "index": "warlock",
-      "url": "/api/2024/classes/warlock",
+      "slug": "warlock",
       "name": "Warlock"
     },
     "summary": "Stringi un patto con i Piani Inferiori",
@@ -419,12 +397,10 @@
     ]
   },
   {
-    "index": "evoker",
-    "url": "/api/2024/subclasses/evoker",
+    "slug": "evoker",
     "name": "Invocatore",
     "class": {
-      "index": "wizard",
-      "url": "/api/2024/classes/wizard",
+      "slug": "wizard",
       "name": "Mago"
     },
     "summary": "Crea effetti elementali esplosivi",

@@ -154,7 +154,7 @@ func TestTypedMongoFieldsCoverClassAndSubclassCorpora(t *testing.T) {
 				if err := json.Unmarshal(encoded, &fields); err != nil {
 					t.Fatalf("decode typed class fields for %v: %v", data["slug"], err)
 				}
-				assertTypedSourceKeys(t, data, fields, "slug", "name", "hit_die")
+				assertTypedSourceKeys(t, data, fields, "slug", "name", "hit_die", "spell_list_declared")
 			}
 
 			subclassRecords := loadSourceCorpus(t, edition, "5e-SRD-Subclasses.json")

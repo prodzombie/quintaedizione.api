@@ -80,17 +80,17 @@ func spellSavingThrows(t *testing.T, item map[string]any) [][2]string {
 			continue
 		}
 		ability, _ := save["dc_type"].(map[string]any)
-		index, _ := ability["index"].(string)
+		index, _ := ability["slug"].(string)
 		success, _ := save["dc_success"].(string)
 		if len(additional) > 0 {
 			trigger, _ := save["trigger"].(string)
 			trigger = strings.TrimSpace(trigger)
 			if trigger == "" || triggers[trigger] {
-				t.Errorf("spell %v: missing or repeated trigger %q", item["index"], trigger)
+				t.Errorf("spell %v: missing or repeated trigger %q", item["slug"], trigger)
 			}
 			triggers[trigger] = true
 			if index == "" || !slices.Contains([]string{"none", "half", "other", "ends"}, success) {
-				t.Errorf("spell %v: invalid saving throw %v", item["index"], save)
+				t.Errorf("spell %v: invalid saving throw %v", item["slug"], save)
 			}
 		}
 		saves = append(saves, [2]string{index, success})
