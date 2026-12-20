@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/signal"
 	"path"
-	"regexp"
 	"slices"
 	"strings"
 	"syscall"
@@ -160,67 +159,17 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	return err
 }
 
-func normalizeSourceData(value any, collection string) any {
-	switch value := value.(type) {
-	case bson.D:
-		if collection == "monsters" {
-			value = preserveSpellSlug(value)
-		}
-		for _, field := range value {
-			if field.Key == "image_asset" {
-				asset, _ := field.Value.(string)
-				if kind, name, found := strings.Cut(asset, ":"); found && kind == collection && name != "" {
-					value = append(value, bson.E{Key: "image", Value: path.Join("/api/images", kind, name+".png")})
-				}
+func normalizeSourceData(value bson.D, collection string) bson.D {
+	value = slices.DeleteFunc(value, func(field bson.E) bool {
+		return field.Key == "from_pdf"
+	})
+	for _, field := range value {
+		if field.Key == "image_asset" {
+			asset, _ := field.Value.(string)
+			if kind, name, found := strings.Cut(asset, ":"); found && kind == collection && name != "" {
+				value = append(value, bson.E{Key: "image", Value: path.Join("/api/images", kind, name+".png")})
 			}
 		}
-		value = slices.DeleteFunc(value, func(field bson.E) bool {
-			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"
-		})
-		for i := range value {
-			if value[i].Key == "index" {
-				value[i].Key = "slug"
-			}
-			if collection == "backgrounds" && value[i].Key == "of" {
-				// The collection in the source URL distinguishes an equipment
-				// choice from a category. The URL itself stays out of the import.
-				ref, _ := value[i].Value.(bson.D)
-				for _, field := range ref {
-					if field.Key == "url" {
-						source, _ := field.Value.(string)
-						if kind := path.Base(path.Dir(source)); kind == "equipment" || kind == "equipment-categories" {
-							value = append(value, bson.E{Key: "of_kind", Value: kind})
-						}
-					}
-				}
-			}
-			value[i].Value = normalizeSourceData(value[i].Value, collection)
-		}
-		return value
-	case bson.A:
-		for i := range value {
-			value[i] = normalizeSourceData(value[i], collection)
-		}
-		return value
-	default:
-		return value
 	}
-}
-
-var spellReferenceURL = regexp.MustCompile(`^/api/[0-9]{4}/spells/([a-zA-Z0-9_-]+)$`)
-
-func preserveSpellSlug(fields bson.D) bson.D {
-	var source string
-	for _, field := range fields {
-		switch field.Key {
-		case "index", "slug":
-			return fields
-		case "url":
-			source, _ = field.Value.(string)
-		}
-	}
-	if match := spellReferenceURL.FindStringSubmatch(source); match != nil {
-		return append(fields, bson.E{Key: "slug", Value: match[1]})
-	}
-	return fields
+	return value
 }
