@@ -21,3 +21,18 @@ func TestPoisonAndIceKnife(t *testing.T) {
 		t.Fatalf("missing independent damage: %v", s)
 	}
 }
+
+func TestMonsterUsesLocalReferences(t *testing.T) {
+	m := Project("5.5e", "it", "monsters", map[string]any{
+		"actions": []any{
+			map[string]any{"id": "multi", "name": "Multiattacco", "actions": []any{
+				map[string]any{"action_id": "bite", "action_name": "localized text", "count": 2.0},
+				map[string]any{"spell_slug": "fireball", "action_name": "localized spell text", "count": 1.0},
+			}},
+			map[string]any{"id": "bite", "name": "Morso", "attack_bonus": 7.0},
+		},
+	})
+	if m.Actions[0].Id != "multi" || len(m.Actions[0].Sequence) != 2 || m.Actions[0].Sequence[0].ActionId != "bite" || m.Actions[0].Sequence[1].Spell.GetSlug() != "fireball" {
+		t.Fatalf("local action references not preserved: %v", m.Actions)
+	}
+}

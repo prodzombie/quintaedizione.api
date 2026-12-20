@@ -3,7 +3,6 @@ package mechanics
 import (
 	"fmt"
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
-	"strings"
 )
 
 var actionGroups = []struct{ key, economy string }{{"actions", "action"}, {"special_abilities", "passive"}, {"bonus_actions", "bonus_action"}, {"reactions", "reaction"}, {"legendary_actions", "legendary_action"}}
@@ -62,34 +61,23 @@ func projectMonster(m *v2.Mechanics, edition, language string, o object) {
 			s.ConditionImmunities = append(s.ConditionImmunities, ri)
 		}
 	}
-	names := map[string][]string{}
-	spellNames := map[string]*v2.Reference{}
-	for _, group := range actionGroups {
-		for i, a := range objects(o[group.key]) {
-			id := fmt.Sprintf("%s-%d", group.key, i+1)
-			name := strings.ToLower(str(a["name"]))
-			names[name] = append(names[name], id)
-			for _, sp := range objects(obj(a["spellcasting"])["spells"]) {
-				spellNames[strings.ToLower(str(sp["name"]))] = ref("spells", sp)
-			}
-		}
-	}
 	actionRef := func(a object) *v2.ActionUse {
-		name := str(a["action_name"])
-		matches := names[strings.ToLower(name)]
-		u := &v2.ActionUse{Count: integer(a["count"]), Note: str(a["desc"])}
-		if len(matches) == 1 {
-			u.ActionId = matches[0]
-		} else if sp := spellNames[strings.ToLower(name)]; sp != nil {
-			u.Spell = sp
-		} else {
-			u.Note = name + " " + u.Note
+		u := &v2.ActionUse{ActionId: str(a["action_id"]), Count: integer(a["count"]), Note: str(a["desc"])}
+		if spell := str(a["spell_slug"]); spell != "" {
+			u.Spell = &v2.Reference{Kind: "spells", Slug: spell}
+		}
+		if u.ActionId == "" && u.Spell == nil {
+			u.Note = str(a["action_name"])
 		}
 		return u
 	}
+
 	for _, group := range actionGroups {
 		for i, a := range objects(o[group.key]) {
-			id := fmt.Sprintf("%s-%d", group.key, i+1)
+			id := str(a["id"])
+			if id == "" {
+				id = fmt.Sprintf("%s-%d", group.key, i+1)
+			}
 			act := &v2.Action{Id: id, Name: str(a["name"]), Activation: &v2.Activation{Economy: group.economy}, Partial: true}
 			if raw := obj(a["usage"]); raw != nil {
 				if r := usage(id, raw); r != nil {
