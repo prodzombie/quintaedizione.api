@@ -35,8 +35,12 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*monsters.M
 		return nil, fmt.Errorf("get monster %q from MongoDB: %w", slug, err)
 	}
 
-	renameDescriptions(record.Data)
-	data, err := bson.Marshal(record.Data)
+	return DecodeSource(record.Slug, record.Data)
+}
+
+func DecodeSource(slug string, source bson.M) (*monsters.Monster, error) {
+	renameDescriptions(source)
+	data, err := bson.Marshal(source)
 	if err != nil {
 		return nil, fmt.Errorf("encode monster %q from MongoDB: %w", slug, err)
 	}
@@ -44,7 +48,7 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*monsters.M
 	if err := bson.Unmarshal(data, &result); err != nil {
 		return nil, fmt.Errorf("decode monster %q from MongoDB: %w", slug, err)
 	}
-	result.Slug = record.Slug
+	result.Slug = slug
 	return &result, nil
 }
 
