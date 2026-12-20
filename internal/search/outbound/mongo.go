@@ -10,6 +10,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
+	searchv1 "github.com/prodzombie/quintaedizione.api/api/proto/search/v1"
 	"github.com/prodzombie/quintaedizione.api/internal/search"
 )
 
@@ -540,4 +541,35 @@ func appendDescription(value any, parts *[]string) {
 	case []string:
 		*parts = append(*parts, value...)
 	}
+}
+
+func ProjectSearchDocument(kind, slug, language string, data any) *searchv1.SearchDocument {
+	name, _ := documentField(data, "name").(string)
+	classSlug, _ := documentField(documentField(data, "class"), "slug").(string)
+	doc := &searchv1.SearchDocument{ResourceType: kind, Slug: slug, Name: name, ClassSlug: classSlug}
+	if kind == "spells" {
+		doc.SpellLevel = int32Pointer(documentField(data, "level"))
+		doc.SpellRange, _ = documentField(data, "range").(string)
+		doc.SpellCastingTime, _ = documentField(data, "casting_time").(string)
+	}
+	if kind == "monsters" {
+		armor := documentField(data, "armor_class")
+		if values := arrayValues(armor); len(values) > 0 {
+			armor = documentField(values[0], "value")
+		}
+		doc.MonsterArmorClass = int32Pointer(armor)
+		doc.MonsterHitPoints = int32Pointer(documentField(data, "hit_points"))
+		doc.MonsterChallengeRating = challengeRatingPointer(documentField(data, "challenge_rating"))
+	}
+	for _, fact := range quickFacts(kind, data) {
+		doc.QuickFacts = append(doc.QuickFacts, &searchv1.QuickFact{Label: fact.Label, Value: fact.Value})
+	}
+	sections := visibleSections(data)
+	if kind == "rules" {
+		sections = ruleSections(data)
+	}
+	for _, section := range sections {
+		doc.Sections = append(doc.Sections, &searchv1.SearchSection{SectionId: section.ID, Heading: section.Heading, Text: section.Text})
+	}
+	return doc
 }
