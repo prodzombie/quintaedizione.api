@@ -16,6 +16,7 @@ run: build docker-up
 
 test:
 	go test ./internal/...
+	go test -short ./cmd/import-srd
 
 test-e2e:
 	go test -tags 'e2e queryacceptance' -v . ./internal/app
