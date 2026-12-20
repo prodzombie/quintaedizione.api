@@ -14125,7 +14125,7 @@
           "spells": [
             {
               "name": "Luci danzanti",
-              "level": 1,
+              "level": 0,
               "url": "/api/2014/spells/dancing-lights",
               "usage": {
                 "type": "at will"
@@ -14389,7 +14389,6 @@
             "url": "/api/2014/ability-scores/cha"
           },
           "dc": 11,
-          "modifier": 0,
           "components_required": [
             "V",
             "S"

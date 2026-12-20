@@ -27,24 +27,15 @@ func TestMonsterSpellReferences(t *testing.T) {
 
 func importedSpellLinks(t *testing.T, edition, language string) []string {
 	t.Helper()
-	read := func(kind string, dest any) {
-		t.Helper()
-		raw, err := os.ReadFile(path.Join("../../data/srd", edition, language, "5e-SRD-"+kind+".json"))
-		if err != nil {
-			t.Fatal(err)
-		}
-		if err := bson.UnmarshalExtJSON(raw, false, dest); err != nil {
-			t.Fatal(err)
-		}
-	}
-	var spells []struct{ Index, Name string }
-	read("Spells", &spells)
-	names := make(map[string]string)
-	for _, spell := range spells {
-		names[spell.Index] = spell.Name
+	spells := catalogItems(t, edition, language, "Spells")
+	raw, err := os.ReadFile(path.Join("../../data/srd", edition, language, "5e-SRD-Monsters.json"))
+	if err != nil {
+		t.Fatal(err)
 	}
 	var records []bson.D
-	read("Monsters", &records)
+	if err := bson.UnmarshalExtJSON(raw, false, &records); err != nil {
+		t.Fatal(err)
+	}
 	var links []string
 	for _, source := range records {
 		raw, err := bson.Marshal(normalizeSourceData(source, "monsters"))
@@ -64,8 +55,13 @@ func importedSpellLinks(t *testing.T, edition, language string) []string {
 					continue
 				}
 				for _, spell := range action.Spellcasting.Spells {
-					if name, ok := names[spell.Slug]; !ok || !strings.EqualFold(name, spell.Name) {
+					row, ok := spells[spell.Slug]
+					if !ok || !strings.EqualFold(row["name"].(string), spell.Name) {
 						t.Fatalf("%s/%s: spell %q has missing or inconsistent slug %q", language, monster.Slug, spell.Name, spell.Slug)
+					}
+					baseLevel := int32(row["level"].(float64))
+					if spell.Level < baseLevel || (baseLevel == 0 && spell.Level != 0) {
+						t.Errorf("%s/%s: spell %q at level %d, base level %d", language, monster.Slug, spell.Slug, spell.Level, baseLevel)
 					}
 					links = append(links, monster.Slug+"/"+spell.Slug)
 				}
