@@ -507,126 +507,144 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Skill: Acrobatics"
+                "name": "Skill: Acrobatics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Skill: Animal Handling"
+                "name": "Skill: Animal Handling",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Skill: Arcana"
+                "name": "Skill: Arcana",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Skill: Athletics"
+                "name": "Skill: Athletics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Skill: Deception"
+                "name": "Skill: Deception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Skill: History"
+                "name": "Skill: History",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Skill: Insight"
+                "name": "Skill: Insight",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Skill: Intimidation"
+                "name": "Skill: Intimidation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Skill: Investigation"
+                "name": "Skill: Investigation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Skill: Medicine"
+                "name": "Skill: Medicine",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Skill: Nature"
+                "name": "Skill: Nature",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Skill: Perception"
+                "name": "Skill: Perception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Skill: Performance"
+                "name": "Skill: Performance",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Skill: Persuasion"
+                "name": "Skill: Persuasion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Skill: Religion"
+                "name": "Skill: Religion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Skill: Sleight of Hand"
+                "name": "Skill: Sleight of Hand",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Skill: Stealth"
+                "name": "Skill: Stealth",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Skill: Survival"
+                "name": "Skill: Survival",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -783,126 +801,144 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Skill: Acrobatics"
+                "name": "Skill: Acrobatics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Skill: Animal Handling"
+                "name": "Skill: Animal Handling",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Skill: Arcana"
+                "name": "Skill: Arcana",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Skill: Athletics"
+                "name": "Skill: Athletics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Skill: Deception"
+                "name": "Skill: Deception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Skill: History"
+                "name": "Skill: History",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Skill: Insight"
+                "name": "Skill: Insight",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Skill: Intimidation"
+                "name": "Skill: Intimidation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Skill: Investigation"
+                "name": "Skill: Investigation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Skill: Medicine"
+                "name": "Skill: Medicine",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Skill: Nature"
+                "name": "Skill: Nature",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Skill: Perception"
+                "name": "Skill: Perception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Skill: Performance"
+                "name": "Skill: Performance",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Skill: Persuasion"
+                "name": "Skill: Persuasion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Skill: Religion"
+                "name": "Skill: Religion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Skill: Sleight of Hand"
+                "name": "Skill: Sleight of Hand",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Skill: Stealth"
+                "name": "Skill: Stealth",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Skill: Survival"
+                "name": "Skill: Survival",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -1645,49 +1681,56 @@
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-arctic",
-                "name": "Circle of the Land: Arctic"
+                "name": "Circle of the Land: Arctic",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-coast",
-                "name": "Circle of the Land: Coast"
+                "name": "Circle of the Land: Coast",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-desert",
-                "name": "Circle of the Land: Desert"
+                "name": "Circle of the Land: Desert",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-forest",
-                "name": "Circle of the Land: Forest"
+                "name": "Circle of the Land: Forest",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-grassland",
-                "name": "Circle of the Land: Grassland"
+                "name": "Circle of the Land: Grassland",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-mountain",
-                "name": "Circle of the Land: Mountain"
+                "name": "Circle of the Land: Mountain",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-swamp",
-                "name": "Circle of the Land: Swamp"
+                "name": "Circle of the Land: Swamp",
+                "kind": "features"
               }
             }
           ]
@@ -2214,42 +2257,48 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-archery",
-                "name": "Fighting Style: Archery"
+                "name": "Fighting Style: Archery",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-defense",
-                "name": "Fighting Style: Defense"
+                "name": "Fighting Style: Defense",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-dueling",
-                "name": "Fighting Style: Dueling"
+                "name": "Fighting Style: Dueling",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-great-weapon-fighting",
-                "name": "Fighting Style: Great Weapon Fighting"
+                "name": "Fighting Style: Great Weapon Fighting",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-protection",
-                "name": "Fighting Style: Protection"
+                "name": "Fighting Style: Protection",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-two-weapon-fighting",
-                "name": "Fighting Style: Two-Weapon Fighting"
+                "name": "Fighting Style: Two-Weapon Fighting",
+                "kind": "features"
               }
             }
           ]
@@ -2538,42 +2587,48 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-archery",
-                "name": "Fighting Style: Archery"
+                "name": "Fighting Style: Archery",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-defense",
-                "name": "Fighting Style: Defense"
+                "name": "Fighting Style: Defense",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-dueling",
-                "name": "Fighting Style: Dueling"
+                "name": "Fighting Style: Dueling",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-great-weapon-fighting",
-                "name": "Fighting Style: Great Weapon Fighting"
+                "name": "Fighting Style: Great Weapon Fighting",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-protection",
-                "name": "Fighting Style: Protection"
+                "name": "Fighting Style: Protection",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-two-weapon-fighting",
-                "name": "Fighting Style: Two-Weapon Fighting"
+                "name": "Fighting Style: Two-Weapon Fighting",
+                "kind": "features"
               }
             }
           ]
@@ -3301,28 +3356,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-defense",
-                "name": "Fighting Style: Defense"
+                "name": "Fighting Style: Defense",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-dueling",
-                "name": "Fighting Style: Dueling"
+                "name": "Fighting Style: Dueling",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-great-weapon-fighting",
-                "name": "Fighting Style: Great Weapon Fighting"
+                "name": "Fighting Style: Great Weapon Fighting",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-protection",
-                "name": "Fighting Style: Protection"
+                "name": "Fighting Style: Protection",
+                "kind": "features"
               }
             }
           ]
@@ -3869,28 +3928,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-archery",
-                "name": "Fighting Style: Archery"
+                "name": "Fighting Style: Archery",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-defense",
-                "name": "Fighting Style: Defense"
+                "name": "Fighting Style: Defense",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-dueling",
-                "name": "Fighting Style: Dueling"
+                "name": "Fighting Style: Dueling",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-two-weapon-fighting",
-                "name": "Fighting Style: Two-Weapon Fighting"
+                "name": "Fighting Style: Two-Weapon Fighting",
+                "kind": "features"
               }
             }
           ]
@@ -4027,21 +4090,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-colossus-slayer",
-                "name": "Hunter's Prey: Colossus Slayer"
+                "name": "Hunter's Prey: Colossus Slayer",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-giant-killer",
-                "name": "Hunter's Prey: Giant Killer"
+                "name": "Hunter's Prey: Giant Killer",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-horde-breaker",
-                "name": "Hunter's Prey: Horde Breaker"
+                "name": "Hunter's Prey: Horde Breaker",
+                "kind": "features"
               }
             }
           ]
@@ -4277,21 +4343,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-escape-the-horde",
-                "name": "Defensive Tactics: Escape the Horde"
+                "name": "Defensive Tactics: Escape the Horde",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-multiattack-defense",
-                "name": "Defensive Tactics: Multiattack Defense"
+                "name": "Defensive Tactics: Multiattack Defense",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-steel-will",
-                "name": "Defensive Tactics: Steel Will"
+                "name": "Defensive Tactics: Steel Will",
+                "kind": "features"
               }
             }
           ]
@@ -4485,14 +4554,16 @@
               "option_type": "reference",
               "item": {
                 "slug": "multiattack-volley",
-                "name": "Multiattack: Volley"
+                "name": "Multiattack: Volley",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "multiattack-whirlwind-attack",
-                "name": "Multiattack: Whirlwind Attack"
+                "name": "Multiattack: Whirlwind Attack",
+                "kind": "features"
               }
             }
           ]
@@ -4654,21 +4725,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-evasion",
-                "name": "Superior Hunter's Defense: Evasion"
+                "name": "Superior Hunter's Defense: Evasion",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-stand-against-the-tide",
-                "name": "Superior Hunter's Defense: Stand Against the Tide"
+                "name": "Superior Hunter's Defense: Stand Against the Tide",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-uncanny-dodge",
-                "name": "Superior Hunter's Defense: Uncanny Dodge"
+                "name": "Superior Hunter's Defense: Uncanny Dodge",
+                "kind": "features"
               }
             }
           ]
@@ -4824,126 +4898,144 @@
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-acrobatics",
-                        "name": "Skill: Acrobatics"
+                        "name": "Skill: Acrobatics",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-animal-handling",
-                        "name": "Skill: Animal Handling"
+                        "name": "Skill: Animal Handling",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-arcana",
-                        "name": "Skill: Arcana"
+                        "name": "Skill: Arcana",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-athletics",
-                        "name": "Skill: Athletics"
+                        "name": "Skill: Athletics",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-deception",
-                        "name": "Skill: Deception"
+                        "name": "Skill: Deception",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-history",
-                        "name": "Skill: History"
+                        "name": "Skill: History",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-insight",
-                        "name": "Skill: Insight"
+                        "name": "Skill: Insight",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-intimidation",
-                        "name": "Skill: Intimidation"
+                        "name": "Skill: Intimidation",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-investigation",
-                        "name": "Skill: Investigation"
+                        "name": "Skill: Investigation",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-medicine",
-                        "name": "Skill: Medicine"
+                        "name": "Skill: Medicine",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-nature",
-                        "name": "Skill: Nature"
+                        "name": "Skill: Nature",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-perception",
-                        "name": "Skill: Perception"
+                        "name": "Skill: Perception",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-performance",
-                        "name": "Skill: Performance"
+                        "name": "Skill: Performance",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-persuasion",
-                        "name": "Skill: Persuasion"
+                        "name": "Skill: Persuasion",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-religion",
-                        "name": "Skill: Religion"
+                        "name": "Skill: Religion",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-sleight-of-hand",
-                        "name": "Skill: Sleight of Hand"
+                        "name": "Skill: Sleight of Hand",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-stealth",
-                        "name": "Skill: Stealth"
+                        "name": "Skill: Stealth",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-survival",
-                        "name": "Skill: Survival"
+                        "name": "Skill: Survival",
+                        "kind": "proficiencies"
                       }
                     }
                   ]
@@ -4965,126 +5057,144 @@
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-acrobatics",
-                            "name": "Skill: Acrobatics"
+                            "name": "Skill: Acrobatics",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-animal-handling",
-                            "name": "Skill: Animal Handling"
+                            "name": "Skill: Animal Handling",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-arcana",
-                            "name": "Skill: Arcana"
+                            "name": "Skill: Arcana",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-athletics",
-                            "name": "Skill: Athletics"
+                            "name": "Skill: Athletics",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-deception",
-                            "name": "Skill: Deception"
+                            "name": "Skill: Deception",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-history",
-                            "name": "Skill: History"
+                            "name": "Skill: History",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-insight",
-                            "name": "Skill: Insight"
+                            "name": "Skill: Insight",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-intimidation",
-                            "name": "Skill: Intimidation"
+                            "name": "Skill: Intimidation",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-investigation",
-                            "name": "Skill: Investigation"
+                            "name": "Skill: Investigation",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-medicine",
-                            "name": "Skill: Medicine"
+                            "name": "Skill: Medicine",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-nature",
-                            "name": "Skill: Nature"
+                            "name": "Skill: Nature",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-perception",
-                            "name": "Skill: Perception"
+                            "name": "Skill: Perception",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-performance",
-                            "name": "Skill: Performance"
+                            "name": "Skill: Performance",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-persuasion",
-                            "name": "Skill: Persuasion"
+                            "name": "Skill: Persuasion",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-religion",
-                            "name": "Skill: Religion"
+                            "name": "Skill: Religion",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-sleight-of-hand",
-                            "name": "Skill: Sleight of Hand"
+                            "name": "Skill: Sleight of Hand",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-stealth",
-                            "name": "Skill: Stealth"
+                            "name": "Skill: Stealth",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-survival",
-                            "name": "Skill: Survival"
+                            "name": "Skill: Survival",
+                            "kind": "proficiencies"
                           }
                         }
                       ]
@@ -5095,7 +5205,8 @@
                   "option_type": "reference",
                   "item": {
                     "slug": "thieves-tools",
-                    "name": "Thieves' Tools"
+                    "name": "Thieves' Tools",
+                    "kind": "proficiencies"
                   }
                 }
               ]
@@ -5245,133 +5356,152 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Skill: Acrobatics"
+                "name": "Skill: Acrobatics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Skill: Animal Handling"
+                "name": "Skill: Animal Handling",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Skill: Arcana"
+                "name": "Skill: Arcana",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Skill: Athletics"
+                "name": "Skill: Athletics",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Skill: Deception"
+                "name": "Skill: Deception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Skill: History"
+                "name": "Skill: History",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Skill: Insight"
+                "name": "Skill: Insight",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Skill: Intimidation"
+                "name": "Skill: Intimidation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Skill: Investigation"
+                "name": "Skill: Investigation",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Skill: Medicine"
+                "name": "Skill: Medicine",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Skill: Nature"
+                "name": "Skill: Nature",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Skill: Perception"
+                "name": "Skill: Perception",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Skill: Performance"
+                "name": "Skill: Performance",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Skill: Persuasion"
+                "name": "Skill: Persuasion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Skill: Religion"
+                "name": "Skill: Religion",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Skill: Sleight of Hand"
+                "name": "Skill: Sleight of Hand",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Skill: Stealth"
+                "name": "Skill: Stealth",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Skill: Survival"
+                "name": "Skill: Survival",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "thieves-tools",
-                "name": "Thieves' Tools"
+                "name": "Thieves' Tools",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -5673,70 +5803,80 @@
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-black---acid-damage",
-                "name": "Dragon Ancestor: Black - Acid Damage"
+                "name": "Dragon Ancestor: Black - Acid Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-blue---lightning-damage",
-                "name": "Dragon Ancestor: Blue - Lightning Damage"
+                "name": "Dragon Ancestor: Blue - Lightning Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-brass---fire-damage",
-                "name": "Dragon Ancestor: Brass - Fire Damage"
+                "name": "Dragon Ancestor: Brass - Fire Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-bronze---lightning-damage",
-                "name": "Dragon Ancestor: Bronze - Lightning Damage"
+                "name": "Dragon Ancestor: Bronze - Lightning Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-copper---acid-damage",
-                "name": "Dragon Ancestor: Copper - Acid Damage"
+                "name": "Dragon Ancestor: Copper - Acid Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-gold---fire-damage",
-                "name": "Dragon Ancestor: Gold - Fire Damage"
+                "name": "Dragon Ancestor: Gold - Fire Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-green---poison-damage",
-                "name": "Dragon Ancestor: Green - Poison Damage"
+                "name": "Dragon Ancestor: Green - Poison Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-red---fire-damage",
-                "name": "Dragon Ancestor: Red - Fire Damage"
+                "name": "Dragon Ancestor: Red - Fire Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-silver---cold-damage",
-                "name": "Dragon Ancestor: Silver - Cold Damage"
+                "name": "Dragon Ancestor: Silver - Cold Damage",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-white---cold-damage",
-                "name": "Dragon Ancestor: White - Cold Damage"
+                "name": "Dragon Ancestor: White - Cold Damage",
+                "kind": "features"
               }
             }
           ]
@@ -6048,56 +6188,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagic: Careful Spell"
+                "name": "Metamagic: Careful Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagic: Distant Spell"
+                "name": "Metamagic: Distant Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagic: Empowered Spell"
+                "name": "Metamagic: Empowered Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagic: Extended Spell"
+                "name": "Metamagic: Extended Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagic: Heightened Spell"
+                "name": "Metamagic: Heightened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagic: Quickened Spell"
+                "name": "Metamagic: Quickened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagic: Subtle Spell"
+                "name": "Metamagic: Subtle Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagic: Twinned Spell"
+                "name": "Metamagic: Twinned Spell",
+                "kind": "features"
               }
             }
           ]
@@ -6325,56 +6473,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagic: Careful Spell"
+                "name": "Metamagic: Careful Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagic: Distant Spell"
+                "name": "Metamagic: Distant Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagic: Empowered Spell"
+                "name": "Metamagic: Empowered Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagic: Extended Spell"
+                "name": "Metamagic: Extended Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagic: Heightened Spell"
+                "name": "Metamagic: Heightened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagic: Quickened Spell"
+                "name": "Metamagic: Quickened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagic: Subtle Spell"
+                "name": "Metamagic: Subtle Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagic: Twinned Spell"
+                "name": "Metamagic: Twinned Spell",
+                "kind": "features"
               }
             }
           ]
@@ -6464,56 +6620,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagic: Careful Spell"
+                "name": "Metamagic: Careful Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagic: Distant Spell"
+                "name": "Metamagic: Distant Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagic: Empowered Spell"
+                "name": "Metamagic: Empowered Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagic: Extended Spell"
+                "name": "Metamagic: Extended Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagic: Heightened Spell"
+                "name": "Metamagic: Heightened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagic: Quickened Spell"
+                "name": "Metamagic: Quickened Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagic: Subtle Spell"
+                "name": "Metamagic: Subtle Spell",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagic: Twinned Spell"
+                "name": "Metamagic: Twinned Spell",
+                "kind": "features"
               }
             }
           ]
@@ -7498,21 +7662,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-chain",
-                "name": "Pact of the Chain"
+                "name": "Pact of the Chain",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-blade",
-                "name": "Pact of the Blade"
+                "name": "Pact of the Blade",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-tome",
-                "name": "Pact of the Tome"
+                "name": "Pact of the Tome",
+                "kind": "features"
               }
             }
           ]

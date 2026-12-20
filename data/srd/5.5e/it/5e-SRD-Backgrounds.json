@@ -370,28 +370,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "tool-dice",
-                "name": "Strumento: Dadi"
+                "name": "Strumento: Dadi",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-dragonchess",
-                "name": "Strumento: Scacchi dei draghi"
+                "name": "Strumento: Scacchi dei draghi",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-playing-cards",
-                "name": "Strumento: Carte da gioco"
+                "name": "Strumento: Carte da gioco",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-three-dragon-ante",
-                "name": "Strumento: Tre draghi al buio"
+                "name": "Strumento: Tre draghi al buio",
+                "kind": "proficiencies"
               }
             }
           ]

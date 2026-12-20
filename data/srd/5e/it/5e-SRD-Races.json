@@ -226,105 +226,120 @@
             "option_type": "reference",
             "item": {
               "slug": "dwarvish",
-              "name": "Nanico"
+              "name": "Nanico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "elvish",
-              "name": "Elfico"
+              "name": "Elfico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "giant",
-              "name": "Gigante"
+              "name": "Gigante",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "gnomish",
-              "name": "Gnomesco"
+              "name": "Gnomesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "goblin",
-              "name": "Goblin"
+              "name": "Goblin",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "halfling",
-              "name": "Halfling"
+              "name": "Halfling",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "orc",
-              "name": "Orchesco"
+              "name": "Orchesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "abyssal",
-              "name": "Abissale"
+              "name": "Abissale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "celestial",
-              "name": "Celestiale"
+              "name": "Celestiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "draconic",
-              "name": "Draconico"
+              "name": "Draconico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "deep-speech",
-              "name": "Gergo delle profondità"
+              "name": "Gergo delle profondità",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "infernal",
-              "name": "Infernale"
+              "name": "Infernale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "primordial",
-              "name": "Primordiale"
+              "name": "Primordiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "sylvan",
-              "name": "Silvano"
+              "name": "Silvano",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "undercommon",
-              "name": "Sottocomune"
+              "name": "Sottocomune",
+              "kind": "languages"
             }
           }
         ]
@@ -516,98 +531,112 @@
             "option_type": "reference",
             "item": {
               "slug": "dwarvish",
-              "name": "Nanico"
+              "name": "Nanico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "giant",
-              "name": "Gigante"
+              "name": "Gigante",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "gnomish",
-              "name": "Gnomesco"
+              "name": "Gnomesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "goblin",
-              "name": "Goblin"
+              "name": "Goblin",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "halfling",
-              "name": "Halfling"
+              "name": "Halfling",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "orc",
-              "name": "Orchesco"
+              "name": "Orchesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "abyssal",
-              "name": "Abissale"
+              "name": "Abissale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "celestial",
-              "name": "Celestiale"
+              "name": "Celestiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "draconic",
-              "name": "Draconico"
+              "name": "Draconico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "deep-speech",
-              "name": "Gergo delle profondità"
+              "name": "Gergo delle profondità",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "infernal",
-              "name": "Infernale"
+              "name": "Infernale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "primordial",
-              "name": "Primordiale"
+              "name": "Primordiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "sylvan",
-              "name": "Silvano"
+              "name": "Silvano",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "undercommon",
-              "name": "Sottocomune"
+              "name": "Sottocomune",
+              "kind": "languages"
             }
           }
         ]

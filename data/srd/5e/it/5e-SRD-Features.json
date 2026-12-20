@@ -507,126 +507,144 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Abilità: Acrobazia"
+                "name": "Abilità: Acrobazia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Abilità: Addestrare animali"
+                "name": "Abilità: Addestrare animali",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Abilità: Arcano"
+                "name": "Abilità: Arcano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Abilità: Atletica"
+                "name": "Abilità: Atletica",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Abilità: Inganno"
+                "name": "Abilità: Inganno",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Abilità: Storia"
+                "name": "Abilità: Storia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Abilità: Intuizione"
+                "name": "Abilità: Intuizione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Abilità: Intimidire"
+                "name": "Abilità: Intimidire",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Abilità: Indagare"
+                "name": "Abilità: Indagare",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Abilità: Medicina"
+                "name": "Abilità: Medicina",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Abilità: Natura"
+                "name": "Abilità: Natura",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Abilità: Percezione"
+                "name": "Abilità: Percezione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Abilità: Intrattenere"
+                "name": "Abilità: Intrattenere",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Abilità: Persuasione"
+                "name": "Abilità: Persuasione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Abilità: Religione"
+                "name": "Abilità: Religione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Abilità: Rapidità di mano"
+                "name": "Abilità: Rapidità di mano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Abilità: Furtività"
+                "name": "Abilità: Furtività",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Abilità: Sopravvivenza"
+                "name": "Abilità: Sopravvivenza",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -783,126 +801,144 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Abilità: Acrobazia"
+                "name": "Abilità: Acrobazia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Abilità: Addestrare animali"
+                "name": "Abilità: Addestrare animali",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Abilità: Arcano"
+                "name": "Abilità: Arcano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Abilità: Atletica"
+                "name": "Abilità: Atletica",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Abilità: Inganno"
+                "name": "Abilità: Inganno",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Abilità: Storia"
+                "name": "Abilità: Storia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Abilità: Intuizione"
+                "name": "Abilità: Intuizione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Abilità: Intimidire"
+                "name": "Abilità: Intimidire",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Abilità: Indagare"
+                "name": "Abilità: Indagare",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Abilità: Medicina"
+                "name": "Abilità: Medicina",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Abilità: Natura"
+                "name": "Abilità: Natura",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Abilità: Percezione"
+                "name": "Abilità: Percezione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Abilità: Intrattenere"
+                "name": "Abilità: Intrattenere",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Abilità: Persuasione"
+                "name": "Abilità: Persuasione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Abilità: Religione"
+                "name": "Abilità: Religione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Abilità: Rapidità di mano"
+                "name": "Abilità: Rapidità di mano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Abilità: Furtività"
+                "name": "Abilità: Furtività",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Abilità: Sopravvivenza"
+                "name": "Abilità: Sopravvivenza",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -1645,49 +1681,56 @@
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-arctic",
-                "name": "Circolo della Terra: Artico"
+                "name": "Circolo della Terra: Artico",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-coast",
-                "name": "Circolo della Terra: Costa"
+                "name": "Circolo della Terra: Costa",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-desert",
-                "name": "Circolo della Terra: Deserto"
+                "name": "Circolo della Terra: Deserto",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-forest",
-                "name": "Circolo della Terra: Foresta"
+                "name": "Circolo della Terra: Foresta",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-grassland",
-                "name": "Circolo della Terra: Prateria"
+                "name": "Circolo della Terra: Prateria",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-mountain",
-                "name": "Circolo della Terra: Montagna"
+                "name": "Circolo della Terra: Montagna",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "circle-of-the-land-swamp",
-                "name": "Circolo della Terra: Palude"
+                "name": "Circolo della Terra: Palude",
+                "kind": "features"
               }
             }
           ]
@@ -2214,42 +2257,48 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-archery",
-                "name": "Stile di Combattimento: Tiro"
+                "name": "Stile di Combattimento: Tiro",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-defense",
-                "name": "Stile di Combattimento: Difesa"
+                "name": "Stile di Combattimento: Difesa",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-dueling",
-                "name": "Stile di Combattimento: Duellare"
+                "name": "Stile di Combattimento: Duellare",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-great-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Armi Possenti"
+                "name": "Stile di Combattimento: Combattere con Armi Possenti",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-protection",
-                "name": "Stile di Combattimento: Protezione"
+                "name": "Stile di Combattimento: Protezione",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-two-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Due Armi"
+                "name": "Stile di Combattimento: Combattere con Due Armi",
+                "kind": "features"
               }
             }
           ]
@@ -2538,42 +2587,48 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-archery",
-                "name": "Stile di Combattimento: Tiro"
+                "name": "Stile di Combattimento: Tiro",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-defense",
-                "name": "Stile di Combattimento: Difesa"
+                "name": "Stile di Combattimento: Difesa",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-dueling",
-                "name": "Stile di Combattimento: Duellare"
+                "name": "Stile di Combattimento: Duellare",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-great-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Armi Possenti"
+                "name": "Stile di Combattimento: Combattere con Armi Possenti",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-protection",
-                "name": "Stile di Combattimento: Protezione"
+                "name": "Stile di Combattimento: Protezione",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighter-fighting-style-two-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Due Armi"
+                "name": "Stile di Combattimento: Combattere con Due Armi",
+                "kind": "features"
               }
             }
           ]
@@ -3301,28 +3356,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-defense",
-                "name": "Stile di Combattimento: Difesa"
+                "name": "Stile di Combattimento: Difesa",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-dueling",
-                "name": "Stile di Combattimento: Duellare"
+                "name": "Stile di Combattimento: Duellare",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-great-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Armi Possenti"
+                "name": "Stile di Combattimento: Combattere con Armi Possenti",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fighting-style-protection",
-                "name": "Stile di Combattimento: Protezione"
+                "name": "Stile di Combattimento: Protezione",
+                "kind": "features"
               }
             }
           ]
@@ -3869,28 +3928,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-archery",
-                "name": "Stile di Combattimento: Tiro"
+                "name": "Stile di Combattimento: Tiro",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-defense",
-                "name": "Stile di Combattimento: Difesa"
+                "name": "Stile di Combattimento: Difesa",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-dueling",
-                "name": "Stile di Combattimento: Duellare"
+                "name": "Stile di Combattimento: Duellare",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ranger-fighting-style-two-weapon-fighting",
-                "name": "Stile di Combattimento: Combattere con Due Armi"
+                "name": "Stile di Combattimento: Combattere con Due Armi",
+                "kind": "features"
               }
             }
           ]
@@ -4027,21 +4090,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-colossus-slayer",
-                "name": "Preda del Cacciatore"
+                "name": "Preda del Cacciatore",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-giant-killer",
-                "name": "Preda del Cacciatore"
+                "name": "Preda del Cacciatore",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "hunters-prey-horde-breaker",
-                "name": "Preda del Cacciatore"
+                "name": "Preda del Cacciatore",
+                "kind": "features"
               }
             }
           ]
@@ -4277,21 +4343,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-escape-the-horde",
-                "name": "Sfuggire all'Orda"
+                "name": "Sfuggire all'Orda",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-multiattack-defense",
-                "name": "Difesa contro Multiattacco"
+                "name": "Difesa contro Multiattacco",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "defensive-tactics-steel-will",
-                "name": "Volontà d’Acciaio"
+                "name": "Volontà d’Acciaio",
+                "kind": "features"
               }
             }
           ]
@@ -4485,14 +4554,16 @@
               "option_type": "reference",
               "item": {
                 "slug": "multiattack-volley",
-                "name": "Multiattacco"
+                "name": "Multiattacco",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "multiattack-whirlwind-attack",
-                "name": "Multiattacco"
+                "name": "Multiattacco",
+                "kind": "features"
               }
             }
           ]
@@ -4654,21 +4725,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-evasion",
-                "name": "Elusione"
+                "name": "Elusione",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-stand-against-the-tide",
-                "name": "Opporsi alla marea"
+                "name": "Opporsi alla marea",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "superior-hunters-defense-uncanny-dodge",
-                "name": "Schivata Prodigiosa"
+                "name": "Schivata Prodigiosa",
+                "kind": "features"
               }
             }
           ]
@@ -4824,126 +4898,144 @@
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-acrobatics",
-                        "name": "Abilità: Acrobazia"
+                        "name": "Abilità: Acrobazia",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-animal-handling",
-                        "name": "Abilità: Addestrare animali"
+                        "name": "Abilità: Addestrare animali",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-arcana",
-                        "name": "Abilità: Arcano"
+                        "name": "Abilità: Arcano",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-athletics",
-                        "name": "Abilità: Atletica"
+                        "name": "Abilità: Atletica",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-deception",
-                        "name": "Abilità: Inganno"
+                        "name": "Abilità: Inganno",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-history",
-                        "name": "Abilità: Storia"
+                        "name": "Abilità: Storia",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-insight",
-                        "name": "Abilità: Intuizione"
+                        "name": "Abilità: Intuizione",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-intimidation",
-                        "name": "Abilità: Intimidire"
+                        "name": "Abilità: Intimidire",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-investigation",
-                        "name": "Abilità: Indagare"
+                        "name": "Abilità: Indagare",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-medicine",
-                        "name": "Abilità: Medicina"
+                        "name": "Abilità: Medicina",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-nature",
-                        "name": "Abilità: Natura"
+                        "name": "Abilità: Natura",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-perception",
-                        "name": "Abilità: Percezione"
+                        "name": "Abilità: Percezione",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-performance",
-                        "name": "Abilità: Intrattenere"
+                        "name": "Abilità: Intrattenere",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-persuasion",
-                        "name": "Abilità: Persuasione"
+                        "name": "Abilità: Persuasione",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-religion",
-                        "name": "Abilità: Religione"
+                        "name": "Abilità: Religione",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-sleight-of-hand",
-                        "name": "Abilità: Rapidità di mano"
+                        "name": "Abilità: Rapidità di mano",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-stealth",
-                        "name": "Abilità: Furtività"
+                        "name": "Abilità: Furtività",
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
                         "slug": "skill-survival",
-                        "name": "Abilità: Sopravvivenza"
+                        "name": "Abilità: Sopravvivenza",
+                        "kind": "proficiencies"
                       }
                     }
                   ]
@@ -4965,126 +5057,144 @@
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-acrobatics",
-                            "name": "Abilità: Acrobazia"
+                            "name": "Abilità: Acrobazia",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-animal-handling",
-                            "name": "Abilità: Addestrare animali"
+                            "name": "Abilità: Addestrare animali",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-arcana",
-                            "name": "Abilità: Arcano"
+                            "name": "Abilità: Arcano",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-athletics",
-                            "name": "Abilità: Atletica"
+                            "name": "Abilità: Atletica",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-deception",
-                            "name": "Abilità: Inganno"
+                            "name": "Abilità: Inganno",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-history",
-                            "name": "Abilità: Storia"
+                            "name": "Abilità: Storia",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-insight",
-                            "name": "Abilità: Intuizione"
+                            "name": "Abilità: Intuizione",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-intimidation",
-                            "name": "Abilità: Intimidire"
+                            "name": "Abilità: Intimidire",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-investigation",
-                            "name": "Abilità: Indagare"
+                            "name": "Abilità: Indagare",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-medicine",
-                            "name": "Abilità: Medicina"
+                            "name": "Abilità: Medicina",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-nature",
-                            "name": "Abilità: Natura"
+                            "name": "Abilità: Natura",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-perception",
-                            "name": "Abilità: Percezione"
+                            "name": "Abilità: Percezione",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-performance",
-                            "name": "Abilità: Intrattenere"
+                            "name": "Abilità: Intrattenere",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-persuasion",
-                            "name": "Abilità: Persuasione"
+                            "name": "Abilità: Persuasione",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-religion",
-                            "name": "Abilità: Religione"
+                            "name": "Abilità: Religione",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-sleight-of-hand",
-                            "name": "Abilità: Rapidità di mano"
+                            "name": "Abilità: Rapidità di mano",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-stealth",
-                            "name": "Abilità: Furtività"
+                            "name": "Abilità: Furtività",
+                            "kind": "proficiencies"
                           }
                         },
                         {
                           "option_type": "reference",
                           "item": {
                             "slug": "skill-survival",
-                            "name": "Abilità: Sopravvivenza"
+                            "name": "Abilità: Sopravvivenza",
+                            "kind": "proficiencies"
                           }
                         }
                       ]
@@ -5095,7 +5205,8 @@
                   "option_type": "reference",
                   "item": {
                     "slug": "thieves-tools",
-                    "name": "Arnesi da scasso"
+                    "name": "Arnesi da scasso",
+                    "kind": "proficiencies"
                   }
                 }
               ]
@@ -5245,133 +5356,152 @@
               "option_type": "reference",
               "item": {
                 "slug": "skill-acrobatics",
-                "name": "Abilità: Acrobazia"
+                "name": "Abilità: Acrobazia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-animal-handling",
-                "name": "Abilità: Addestrare animali"
+                "name": "Abilità: Addestrare animali",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-arcana",
-                "name": "Abilità: Arcano"
+                "name": "Abilità: Arcano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-athletics",
-                "name": "Abilità: Atletica"
+                "name": "Abilità: Atletica",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-deception",
-                "name": "Abilità: Inganno"
+                "name": "Abilità: Inganno",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-history",
-                "name": "Abilità: Storia"
+                "name": "Abilità: Storia",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-insight",
-                "name": "Abilità: Intuizione"
+                "name": "Abilità: Intuizione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-intimidation",
-                "name": "Abilità: Intimidire"
+                "name": "Abilità: Intimidire",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-investigation",
-                "name": "Abilità: Indagare"
+                "name": "Abilità: Indagare",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-medicine",
-                "name": "Abilità: Medicina"
+                "name": "Abilità: Medicina",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-nature",
-                "name": "Abilità: Natura"
+                "name": "Abilità: Natura",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-perception",
-                "name": "Abilità: Percezione"
+                "name": "Abilità: Percezione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-performance",
-                "name": "Abilità: Intrattenere"
+                "name": "Abilità: Intrattenere",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-persuasion",
-                "name": "Abilità: Persuasione"
+                "name": "Abilità: Persuasione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-religion",
-                "name": "Abilità: Religione"
+                "name": "Abilità: Religione",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-sleight-of-hand",
-                "name": "Abilità: Rapidità di mano"
+                "name": "Abilità: Rapidità di mano",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-stealth",
-                "name": "Abilità: Furtività"
+                "name": "Abilità: Furtività",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "skill-survival",
-                "name": "Abilità: Sopravvivenza"
+                "name": "Abilità: Sopravvivenza",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "thieves-tools",
-                "name": "Arnesi da scasso"
+                "name": "Arnesi da scasso",
+                "kind": "proficiencies"
               }
             }
           ]
@@ -5673,70 +5803,80 @@
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-black---acid-damage",
-                "name": "Antenato draconico: Nero – Danni da acido"
+                "name": "Antenato draconico: Nero – Danni da acido",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-blue---lightning-damage",
-                "name": "Antenato draconico: Blu – Danni da fulmine"
+                "name": "Antenato draconico: Blu – Danni da fulmine",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-brass---fire-damage",
-                "name": "Antenato draconico: Ottone – Danni da fuoco"
+                "name": "Antenato draconico: Ottone – Danni da fuoco",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-bronze---lightning-damage",
-                "name": "Antenato draconico: Bronzo – Danni da fulmine"
+                "name": "Antenato draconico: Bronzo – Danni da fulmine",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-copper---acid-damage",
-                "name": "Antenato draconico: Rame – Danni da acido"
+                "name": "Antenato draconico: Rame – Danni da acido",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-gold---fire-damage",
-                "name": "Antenato draconico: Oro – Danni da fuoco"
+                "name": "Antenato draconico: Oro – Danni da fuoco",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-green---poison-damage",
-                "name": "Antenato draconico: Verde – Danni da veleno"
+                "name": "Antenato draconico: Verde – Danni da veleno",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-red---fire-damage",
-                "name": "Antenato draconico: Rosso – Danni da fuoco"
+                "name": "Antenato draconico: Rosso – Danni da fuoco",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-silver---cold-damage",
-                "name": "Antenato draconico: Argento – Danni da freddo"
+                "name": "Antenato draconico: Argento – Danni da freddo",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dragon-ancestor-white---cold-damage",
-                "name": "Antenato draconico: Bianco – Danni da freddo"
+                "name": "Antenato draconico: Bianco – Danni da freddo",
+                "kind": "features"
               }
             }
           ]
@@ -6048,56 +6188,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             }
           ]
@@ -6325,56 +6473,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             }
           ]
@@ -6464,56 +6620,64 @@
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-careful-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-distant-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-empowered-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-extended-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-heightened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-quickened-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-subtle-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "metamagic-twinned-spell",
-                "name": "Metamagia"
+                "name": "Metamagia",
+                "kind": "features"
               }
             }
           ]
@@ -7498,21 +7662,24 @@
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-chain",
-                "name": "Patto della Catena"
+                "name": "Patto della Catena",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-blade",
-                "name": "Patto della Lama"
+                "name": "Patto della Lama",
+                "kind": "features"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "pact-of-the-tome",
-                "name": "Patto del Tomo"
+                "name": "Patto del Tomo",
+                "kind": "features"
               }
             }
           ]

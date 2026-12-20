@@ -370,28 +370,32 @@
               "option_type": "reference",
               "item": {
                 "slug": "tool-dice",
-                "name": "Tool: Dice"
+                "name": "Tool: Dice",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-dragonchess",
-                "name": "Tool: Dragonchess"
+                "name": "Tool: Dragonchess",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-playing-cards",
-                "name": "Tool: Playing Cards"
+                "name": "Tool: Playing Cards",
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "tool-three-dragon-ante",
-                "name": "Tool: Three-Dragon Ante"
+                "name": "Tool: Three-Dragon Ante",
+                "kind": "proficiencies"
               }
             }
           ]

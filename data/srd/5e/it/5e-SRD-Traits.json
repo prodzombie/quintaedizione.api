@@ -269,98 +269,112 @@
               "option_type": "reference",
               "item": {
                 "slug": "light",
-                "name": "Luce"
+                "name": "Luce",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "mage-hand",
-                "name": "Mano magica"
+                "name": "Mano magica",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "mending",
-                "name": "Riparare"
+                "name": "Riparare",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "message",
-                "name": "Messaggio"
+                "name": "Messaggio",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "minor-illusion",
-                "name": "Illusione minore"
+                "name": "Illusione minore",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "acid-splash",
-                "name": "Fiotto acido"
+                "name": "Fiotto acido",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "prestidigitation",
-                "name": "Prestidigitazione"
+                "name": "Prestidigitazione",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ray-of-frost",
-                "name": "Raggio di gelo"
+                "name": "Raggio di gelo",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "shocking-grasp",
-                "name": "Stretta folgorante"
+                "name": "Stretta folgorante",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "true-strike",
-                "name": "Colpo accurato"
+                "name": "Colpo accurato",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "chill-touch",
-                "name": "Tocco gelido"
+                "name": "Tocco gelido",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dancing-lights",
-                "name": "Luci danzanti"
+                "name": "Luci danzanti",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fire-bolt",
-                "name": "Dardo di fuoco"
+                "name": "Dardo di fuoco",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "poison-spray",
-                "name": "Spruzzo velenoso"
+                "name": "Spruzzo velenoso",
+                "kind": "spells"
               }
             }
           ]
@@ -393,98 +407,112 @@
             "option_type": "reference",
             "item": {
               "slug": "dwarvish",
-              "name": "Nanico"
+              "name": "Nanico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "giant",
-              "name": "Gigante"
+              "name": "Gigante",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "gnomish",
-              "name": "Gnomesco"
+              "name": "Gnomesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "goblin",
-              "name": "Goblin"
+              "name": "Goblin",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "halfling",
-              "name": "Halfling"
+              "name": "Halfling",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "orc",
-              "name": "Orchesco"
+              "name": "Orchesco",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "abyssal",
-              "name": "Abissale"
+              "name": "Abissale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "celestial",
-              "name": "Celestiale"
+              "name": "Celestiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "draconic",
-              "name": "Draconico"
+              "name": "Draconico",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "deep-speech",
-              "name": "Gergo delle profondità"
+              "name": "Gergo delle profondità",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "infernal",
-              "name": "Infernale"
+              "name": "Infernale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "primordial",
-              "name": "Primordiale"
+              "name": "Primordiale",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "sylvan",
-              "name": "Silvano"
+              "name": "Silvano",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "undercommon",
-              "name": "Sottocomune"
+              "name": "Sottocomune",
+              "kind": "languages"
             }
           }
         ]
@@ -575,70 +603,80 @@
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-black",
-                "name": "Discendenza draconica (Nero)"
+                "name": "Discendenza draconica (Nero)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-blue",
-                "name": "Discendenza draconica (Blu)"
+                "name": "Discendenza draconica (Blu)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-brass",
-                "name": "Discendenza draconica (Ottone)"
+                "name": "Discendenza draconica (Ottone)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-bronze",
-                "name": "Discendenza draconica (Bronzo)"
+                "name": "Discendenza draconica (Bronzo)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-copper",
-                "name": "Discendenza draconica (Rame)"
+                "name": "Discendenza draconica (Rame)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-gold",
-                "name": "Discendenza draconica (Oro)"
+                "name": "Discendenza draconica (Oro)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-green",
-                "name": "Discendenza draconica (Verde)"
+                "name": "Discendenza draconica (Verde)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-red",
-                "name": "Discendenza draconica (Rosso)"
+                "name": "Discendenza draconica (Rosso)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-silver",
-                "name": "Discendenza draconica (Argento)"
+                "name": "Discendenza draconica (Argento)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-white",
-                "name": "Discendenza draconica (Bianco)"
+                "name": "Discendenza draconica (Bianco)",
+                "kind": "traits"
               }
             }
           ]

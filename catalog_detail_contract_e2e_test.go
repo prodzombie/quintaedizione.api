@@ -203,7 +203,7 @@ func requireSourceValue(path string, source, public any) error {
 			return fmt.Errorf("%s: expected object, got %T", path, public)
 		}
 		for k, v := range src {
-			if k == "all_of_kind" || (k == "kind" && strings.HasPrefix(path, "granted_by.races[")) || (k == "of_kind" && strings.HasPrefix(path, "starting_equipment_options[")) {
+			if k == "all_of_kind" || (k == "kind" && (strings.HasPrefix(path, "granted_by.races[") || strings.HasSuffix(path, ".item"))) || (k == "of_kind" && strings.HasPrefix(path, "starting_equipment_options[")) {
 				continue
 			}
 			key := k

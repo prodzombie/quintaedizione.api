@@ -112,6 +112,11 @@ func checkTypedReference(t *testing.T, catalog map[string]map[string]map[string]
 	}
 	switch v := value.(type) {
 	case map[string]any:
+		if item, ok := v["item"].(map[string]any); ok && v["option_type"] == "reference" {
+			if kind, _ := item["kind"].(string); kind == "" {
+				t.Errorf("%s has an option without a destination kind", path)
+			}
+		}
 		if kind, ok := v["kind"].(string); ok {
 			if slug, ok := v["slug"].(string); ok {
 				check(kind, slug)

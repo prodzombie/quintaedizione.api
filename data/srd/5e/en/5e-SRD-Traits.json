@@ -269,98 +269,112 @@
               "option_type": "reference",
               "item": {
                 "slug": "light",
-                "name": "Light"
+                "name": "Light",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "mage-hand",
-                "name": "Mage Hand"
+                "name": "Mage Hand",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "mending",
-                "name": "Mending"
+                "name": "Mending",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "message",
-                "name": "Message"
+                "name": "Message",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "minor-illusion",
-                "name": "Minor Illusion"
+                "name": "Minor Illusion",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "acid-splash",
-                "name": "Acid Splash"
+                "name": "Acid Splash",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "prestidigitation",
-                "name": "Prestidigitation"
+                "name": "Prestidigitation",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "ray-of-frost",
-                "name": "Ray of Frost"
+                "name": "Ray of Frost",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "shocking-grasp",
-                "name": "Shocking Grasp"
+                "name": "Shocking Grasp",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "true-strike",
-                "name": "True Strike"
+                "name": "True Strike",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "chill-touch",
-                "name": "Chill Touch"
+                "name": "Chill Touch",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "dancing-lights",
-                "name": "Dancing Lights"
+                "name": "Dancing Lights",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "fire-bolt",
-                "name": "Fire Bolt"
+                "name": "Fire Bolt",
+                "kind": "spells"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "poison-spray",
-                "name": "Poison Spray"
+                "name": "Poison Spray",
+                "kind": "spells"
               }
             }
           ]
@@ -393,98 +407,112 @@
             "option_type": "reference",
             "item": {
               "slug": "dwarvish",
-              "name": "Dwarvish"
+              "name": "Dwarvish",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "giant",
-              "name": "Giant"
+              "name": "Giant",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "gnomish",
-              "name": "Gnomish"
+              "name": "Gnomish",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "goblin",
-              "name": "Goblin"
+              "name": "Goblin",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "halfling",
-              "name": "Halfling"
+              "name": "Halfling",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "orc",
-              "name": "Orc"
+              "name": "Orc",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "abyssal",
-              "name": "Abyssal"
+              "name": "Abyssal",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "celestial",
-              "name": "Celestial"
+              "name": "Celestial",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "draconic",
-              "name": "Draconic"
+              "name": "Draconic",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "deep-speech",
-              "name": "Deep Speech"
+              "name": "Deep Speech",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "infernal",
-              "name": "Infernal"
+              "name": "Infernal",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "primordial",
-              "name": "Primordial"
+              "name": "Primordial",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "sylvan",
-              "name": "Sylvan"
+              "name": "Sylvan",
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
               "slug": "undercommon",
-              "name": "Undercommon"
+              "name": "Undercommon",
+              "kind": "languages"
             }
           }
         ]
@@ -575,70 +603,80 @@
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-black",
-                "name": "Draconic Ancestry (Black)"
+                "name": "Draconic Ancestry (Black)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-blue",
-                "name": "Draconic Ancestry (Blue)"
+                "name": "Draconic Ancestry (Blue)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-brass",
-                "name": "Draconic Ancestry (Brass)"
+                "name": "Draconic Ancestry (Brass)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-bronze",
-                "name": "Draconic Ancestry (Bronze)"
+                "name": "Draconic Ancestry (Bronze)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-copper",
-                "name": "Draconic Ancestry (Copper)"
+                "name": "Draconic Ancestry (Copper)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-gold",
-                "name": "Draconic Ancestry (Gold)"
+                "name": "Draconic Ancestry (Gold)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-green",
-                "name": "Draconic Ancestry (Green)"
+                "name": "Draconic Ancestry (Green)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-red",
-                "name": "Draconic Ancestry (Red)"
+                "name": "Draconic Ancestry (Red)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-silver",
-                "name": "Draconic Ancestry (Silver)"
+                "name": "Draconic Ancestry (Silver)",
+                "kind": "traits"
               }
             },
             {
               "option_type": "reference",
               "item": {
                 "slug": "draconic-ancestry-white",
-                "name": "Draconic Ancestry (White)"
+                "name": "Draconic Ancestry (White)",
+                "kind": "traits"
               }
             }
           ]
