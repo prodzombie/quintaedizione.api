@@ -55,15 +55,6 @@ func supplement(m *v2.Mechanics, edition, kind, slug string) {
 }
 func projectItem(m *v2.Mechanics, edition, language string, o object) {
 	m.Attunement = boolPtr(o["attunement"])
-	if m.Attunement == nil {
-		if desc := arr(o["desc"]); len(desc) > 0 {
-			header := strings.ToLower(str(desc[0]))
-			if strings.Contains(header, "requires attunement") || strings.Contains(header, "richiede sintonia") {
-				b := true
-				m.Attunement = &b
-			}
-		}
-	}
 	if limit := str(o["limited-to"]); limit != "" {
 		if strings.EqualFold(limit, "spellcaster") || strings.EqualFold(limit, "incantatore") {
 			m.Requirements = append(m.Requirements, requirementCondition("spellcaster"))

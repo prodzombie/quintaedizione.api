@@ -393,7 +393,7 @@ func projectSpell(m *v2.Mechanics, edition, language string, o object) {
 	saves := objects(o["dc"])
 	saves = append(saves, objects(o["additional_saving_throws"])...)
 	for i, save := range saves {
-		m.Events = append(m.Events, &v2.Event{Id: fmt.Sprintf("save-%d", i+1), Check: checkSave(save, true), Note: str(save["trigger"]), Partial: true})
+		m.Events = append(m.Events, &v2.Event{Id: fmt.Sprintf("save-%d", i+1), Check: checkSave(save, true), Note: str(save["trigger"]), Success: str(save["dc_success"]), Partial: true})
 	}
 	if attack := str(o["attack_type"]); attack != "" {
 		m.Events = append(m.Events, &v2.Event{Id: "attack", Check: &v2.Check{Actor: "caster", Check: &v2.Check_Attack{Attack: &v2.Attack{Type: attack}}}, Partial: true})

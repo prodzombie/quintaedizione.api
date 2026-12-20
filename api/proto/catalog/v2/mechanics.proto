@@ -112,14 +112,22 @@ message Check {
     Save save = 1;
     Attack attack = 2;
     AbilityCheck ability = 3;
+    RandomCheck random = 5;
   }
   string actor = 4;
+}
+message RandomCheck {
+  Dice roll = 1;
+  repeated int32 matching_results = 2;
 }
 message Area {
   string id = 1;
   string shape = 2;
   Measure size = 3;
   string measurement = 4;
+  repeated Area alternatives = 5;
+  repeated StatValue dimensions = 6;
+  repeated StatValue statistics = 7;
 }
 message Damage {
   string type = 1;
@@ -158,6 +166,7 @@ message Effect {
   string outcome = 7;
   string success = 8;
   Duration duration = 9;
+  Value duration_roll = 10;
 }
 message Limit {
   int32 times = 1;
@@ -174,6 +183,7 @@ message Event {
   Limit limit = 7;
   bool partial = 8;
   string note = 9;
+  string success = 10;
 }
 message Recovery {
   string when = 1;

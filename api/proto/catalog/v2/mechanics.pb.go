@@ -1302,6 +1302,7 @@ type Check struct {
 	//	*Check_Save
 	//	*Check_Attack
 	//	*Check_Ability
+	//	*Check_Random
 	Check         isCheck_Check `protobuf_oneof:"check"`
 	Actor         string        `protobuf:"bytes,4,opt,name=actor,proto3" json:"actor,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1372,6 +1373,15 @@ func (x *Check) GetAbility() *AbilityCheck {
 	return nil
 }
 
+func (x *Check) GetRandom() *RandomCheck {
+	if x != nil {
+		if x, ok := x.Check.(*Check_Random); ok {
+			return x.Random
+		}
+	}
+	return nil
+}
+
 func (x *Check) GetActor() string {
 	if x != nil {
 		return x.Actor
@@ -1395,11 +1405,69 @@ type Check_Ability struct {
 	Ability *AbilityCheck `protobuf:"bytes,3,opt,name=ability,proto3,oneof"`
 }
 
+type Check_Random struct {
+	Random *RandomCheck `protobuf:"bytes,5,opt,name=random,proto3,oneof"`
+}
+
 func (*Check_Save) isCheck_Check() {}
 
 func (*Check_Attack) isCheck_Check() {}
 
 func (*Check_Ability) isCheck_Check() {}
+
+func (*Check_Random) isCheck_Check() {}
+
+type RandomCheck struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Roll            *Dice                  `protobuf:"bytes,1,opt,name=roll,proto3" json:"roll,omitempty"`
+	MatchingResults []int32                `protobuf:"varint,2,rep,packed,name=matching_results,json=matchingResults,proto3" json:"matching_results,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *RandomCheck) Reset() {
+	*x = RandomCheck{}
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RandomCheck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RandomCheck) ProtoMessage() {}
+
+func (x *RandomCheck) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RandomCheck.ProtoReflect.Descriptor instead.
+func (*RandomCheck) Descriptor() ([]byte, []int) {
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *RandomCheck) GetRoll() *Dice {
+	if x != nil {
+		return x.Roll
+	}
+	return nil
+}
+
+func (x *RandomCheck) GetMatchingResults() []int32 {
+	if x != nil {
+		return x.MatchingResults
+	}
+	return nil
+}
 
 type Area struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1407,13 +1475,16 @@ type Area struct {
 	Shape         string                 `protobuf:"bytes,2,opt,name=shape,proto3" json:"shape,omitempty"`
 	Size          *Measure               `protobuf:"bytes,3,opt,name=size,proto3" json:"size,omitempty"`
 	Measurement   string                 `protobuf:"bytes,4,opt,name=measurement,proto3" json:"measurement,omitempty"`
+	Alternatives  []*Area                `protobuf:"bytes,5,rep,name=alternatives,proto3" json:"alternatives,omitempty"`
+	Dimensions    []*StatValue           `protobuf:"bytes,6,rep,name=dimensions,proto3" json:"dimensions,omitempty"`
+	Statistics    []*StatValue           `protobuf:"bytes,7,rep,name=statistics,proto3" json:"statistics,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Area) Reset() {
 	*x = Area{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[19]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1425,7 +1496,7 @@ func (x *Area) String() string {
 func (*Area) ProtoMessage() {}
 
 func (x *Area) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[19]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1438,7 +1509,7 @@ func (x *Area) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Area.ProtoReflect.Descriptor instead.
 func (*Area) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{19}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Area) GetId() string {
@@ -1469,6 +1540,27 @@ func (x *Area) GetMeasurement() string {
 	return ""
 }
 
+func (x *Area) GetAlternatives() []*Area {
+	if x != nil {
+		return x.Alternatives
+	}
+	return nil
+}
+
+func (x *Area) GetDimensions() []*StatValue {
+	if x != nil {
+		return x.Dimensions
+	}
+	return nil
+}
+
+func (x *Area) GetStatistics() []*StatValue {
+	if x != nil {
+		return x.Statistics
+	}
+	return nil
+}
+
 type Damage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1479,7 +1571,7 @@ type Damage struct {
 
 func (x *Damage) Reset() {
 	*x = Damage{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[20]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1491,7 +1583,7 @@ func (x *Damage) String() string {
 func (*Damage) ProtoMessage() {}
 
 func (x *Damage) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[20]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1504,7 +1596,7 @@ func (x *Damage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Damage.ProtoReflect.Descriptor instead.
 func (*Damage) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{20}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *Damage) GetType() string {
@@ -1531,7 +1623,7 @@ type Healing struct {
 
 func (x *Healing) Reset() {
 	*x = Healing{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[21]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1543,7 +1635,7 @@ func (x *Healing) String() string {
 func (*Healing) ProtoMessage() {}
 
 func (x *Healing) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[21]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1556,7 +1648,7 @@ func (x *Healing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Healing.ProtoReflect.Descriptor instead.
 func (*Healing) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{21}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Healing) GetAmount() *Value {
@@ -1583,7 +1675,7 @@ type ConditionEffect struct {
 
 func (x *ConditionEffect) Reset() {
 	*x = ConditionEffect{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[22]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1595,7 +1687,7 @@ func (x *ConditionEffect) String() string {
 func (*ConditionEffect) ProtoMessage() {}
 
 func (x *ConditionEffect) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[22]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1608,7 +1700,7 @@ func (x *ConditionEffect) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConditionEffect.ProtoReflect.Descriptor instead.
 func (*ConditionEffect) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{22}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ConditionEffect) GetCondition() string {
@@ -1635,7 +1727,7 @@ type Movement struct {
 
 func (x *Movement) Reset() {
 	*x = Movement{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[23]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1647,7 +1739,7 @@ func (x *Movement) String() string {
 func (*Movement) ProtoMessage() {}
 
 func (x *Movement) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[23]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1660,7 +1752,7 @@ func (x *Movement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Movement.ProtoReflect.Descriptor instead.
 func (*Movement) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{23}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Movement) GetMode() string {
@@ -1692,7 +1784,7 @@ type Modifier struct {
 
 func (x *Modifier) Reset() {
 	*x = Modifier{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[24]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1704,7 +1796,7 @@ func (x *Modifier) String() string {
 func (*Modifier) ProtoMessage() {}
 
 func (x *Modifier) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[24]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1717,7 +1809,7 @@ func (x *Modifier) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Modifier.ProtoReflect.Descriptor instead.
 func (*Modifier) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{24}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Modifier) GetStatistic() string {
@@ -1783,13 +1875,14 @@ type Effect struct {
 	Outcome       string          `protobuf:"bytes,7,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	Success       string          `protobuf:"bytes,8,opt,name=success,proto3" json:"success,omitempty"`
 	Duration      *Duration       `protobuf:"bytes,9,opt,name=duration,proto3" json:"duration,omitempty"`
+	DurationRoll  *Value          `protobuf:"bytes,10,opt,name=duration_roll,json=durationRoll,proto3" json:"duration_roll,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Effect) Reset() {
 	*x = Effect{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[25]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1801,7 +1894,7 @@ func (x *Effect) String() string {
 func (*Effect) ProtoMessage() {}
 
 func (x *Effect) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[25]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1814,7 +1907,7 @@ func (x *Effect) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Effect.ProtoReflect.Descriptor instead.
 func (*Effect) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{25}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Effect) GetEffect() isEffect_Effect {
@@ -1899,6 +1992,13 @@ func (x *Effect) GetDuration() *Duration {
 	return nil
 }
 
+func (x *Effect) GetDurationRoll() *Value {
+	if x != nil {
+		return x.DurationRoll
+	}
+	return nil
+}
+
 type isEffect_Effect interface {
 	isEffect_Effect()
 }
@@ -1950,7 +2050,7 @@ type Limit struct {
 
 func (x *Limit) Reset() {
 	*x = Limit{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[26]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1962,7 +2062,7 @@ func (x *Limit) String() string {
 func (*Limit) ProtoMessage() {}
 
 func (x *Limit) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[26]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1975,7 +2075,7 @@ func (x *Limit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Limit.ProtoReflect.Descriptor instead.
 func (*Limit) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{26}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *Limit) GetTimes() int32 {
@@ -2010,13 +2110,14 @@ type Event struct {
 	Limit         *Limit                 `protobuf:"bytes,7,opt,name=limit,proto3" json:"limit,omitempty"`
 	Partial       bool                   `protobuf:"varint,8,opt,name=partial,proto3" json:"partial,omitempty"`
 	Note          string                 `protobuf:"bytes,9,opt,name=note,proto3" json:"note,omitempty"`
+	Success       string                 `protobuf:"bytes,10,opt,name=success,proto3" json:"success,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[27]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2028,7 +2129,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[27]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2041,7 +2142,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{27}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Event) GetId() string {
@@ -2107,6 +2208,13 @@ func (x *Event) GetNote() string {
 	return ""
 }
 
+func (x *Event) GetSuccess() string {
+	if x != nil {
+		return x.Success
+	}
+	return ""
+}
+
 type Recovery struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	When          string                 `protobuf:"bytes,1,opt,name=when,proto3" json:"when,omitempty"`
@@ -2118,7 +2226,7 @@ type Recovery struct {
 
 func (x *Recovery) Reset() {
 	*x = Recovery{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[28]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2130,7 +2238,7 @@ func (x *Recovery) String() string {
 func (*Recovery) ProtoMessage() {}
 
 func (x *Recovery) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[28]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2143,7 +2251,7 @@ func (x *Recovery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Recovery.ProtoReflect.Descriptor instead.
 func (*Recovery) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{28}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Recovery) GetWhen() string {
@@ -2179,7 +2287,7 @@ type Resource struct {
 
 func (x *Resource) Reset() {
 	*x = Resource{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[29]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2191,7 +2299,7 @@ func (x *Resource) String() string {
 func (*Resource) ProtoMessage() {}
 
 func (x *Resource) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[29]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2204,7 +2312,7 @@ func (x *Resource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Resource.ProtoReflect.Descriptor instead.
 func (*Resource) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{29}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *Resource) GetId() string {
@@ -2245,7 +2353,7 @@ type SlotCost struct {
 
 func (x *SlotCost) Reset() {
 	*x = SlotCost{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[30]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2257,7 +2365,7 @@ func (x *SlotCost) String() string {
 func (*SlotCost) ProtoMessage() {}
 
 func (x *SlotCost) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[30]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2270,7 +2378,7 @@ func (x *SlotCost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SlotCost.ProtoReflect.Descriptor instead.
 func (*SlotCost) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{30}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SlotCost) GetCost() int32 {
@@ -2304,7 +2412,7 @@ type Cast struct {
 
 func (x *Cast) Reset() {
 	*x = Cast{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[31]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2316,7 +2424,7 @@ func (x *Cast) String() string {
 func (*Cast) ProtoMessage() {}
 
 func (x *Cast) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[31]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2329,7 +2437,7 @@ func (x *Cast) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Cast.ProtoReflect.Descriptor instead.
 func (*Cast) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{31}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Cast) GetSpell() *Reference {
@@ -2413,7 +2521,7 @@ type Grant struct {
 
 func (x *Grant) Reset() {
 	*x = Grant{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[32]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2425,7 +2533,7 @@ func (x *Grant) String() string {
 func (*Grant) ProtoMessage() {}
 
 func (x *Grant) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[32]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2438,7 +2546,7 @@ func (x *Grant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Grant.ProtoReflect.Descriptor instead.
 func (*Grant) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{32}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *Grant) GetGrant() isGrant_Grant {
@@ -2551,7 +2659,7 @@ type Selection struct {
 
 func (x *Selection) Reset() {
 	*x = Selection{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[33]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2563,7 +2671,7 @@ func (x *Selection) String() string {
 func (*Selection) ProtoMessage() {}
 
 func (x *Selection) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[33]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2576,7 +2684,7 @@ func (x *Selection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Selection.ProtoReflect.Descriptor instead.
 func (*Selection) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{33}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *Selection) GetGrants() []*Grant {
@@ -2661,7 +2769,7 @@ type Choice struct {
 
 func (x *Choice) Reset() {
 	*x = Choice{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[34]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2673,7 +2781,7 @@ func (x *Choice) String() string {
 func (*Choice) ProtoMessage() {}
 
 func (x *Choice) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[34]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2686,7 +2794,7 @@ func (x *Choice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Choice.ProtoReflect.Descriptor instead.
 func (*Choice) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{34}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *Choice) GetCount() int32 {
@@ -2729,7 +2837,7 @@ type ActionUse struct {
 
 func (x *ActionUse) Reset() {
 	*x = ActionUse{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[35]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2741,7 +2849,7 @@ func (x *ActionUse) String() string {
 func (*ActionUse) ProtoMessage() {}
 
 func (x *ActionUse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[35]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2754,7 +2862,7 @@ func (x *ActionUse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionUse.ProtoReflect.Descriptor instead.
 func (*ActionUse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{35}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ActionUse) GetActionId() string {
@@ -2801,7 +2909,7 @@ type Action struct {
 
 func (x *Action) Reset() {
 	*x = Action{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[36]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2813,7 +2921,7 @@ func (x *Action) String() string {
 func (*Action) ProtoMessage() {}
 
 func (x *Action) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[36]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2826,7 +2934,7 @@ func (x *Action) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Action.ProtoReflect.Descriptor instead.
 func (*Action) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{36}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Action) GetId() string {
@@ -2898,7 +3006,7 @@ type Defense struct {
 
 func (x *Defense) Reset() {
 	*x = Defense{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[37]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2910,7 +3018,7 @@ func (x *Defense) String() string {
 func (*Defense) ProtoMessage() {}
 
 func (x *Defense) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[37]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2923,7 +3031,7 @@ func (x *Defense) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Defense.ProtoReflect.Descriptor instead.
 func (*Defense) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{37}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Defense) GetValue() int32 {
@@ -2971,7 +3079,7 @@ type StatValue struct {
 
 func (x *StatValue) Reset() {
 	*x = StatValue{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[38]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2983,7 +3091,7 @@ func (x *StatValue) String() string {
 func (*StatValue) ProtoMessage() {}
 
 func (x *StatValue) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[38]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2996,7 +3104,7 @@ func (x *StatValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatValue.ProtoReflect.Descriptor instead.
 func (*StatValue) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{38}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *StatValue) GetStatistic() string {
@@ -3035,7 +3143,7 @@ type MonsterStats struct {
 
 func (x *MonsterStats) Reset() {
 	*x = MonsterStats{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[39]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3047,7 +3155,7 @@ func (x *MonsterStats) String() string {
 func (*MonsterStats) ProtoMessage() {}
 
 func (x *MonsterStats) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[39]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3060,7 +3168,7 @@ func (x *MonsterStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonsterStats.ProtoReflect.Descriptor instead.
 func (*MonsterStats) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{39}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MonsterStats) GetArmorClass() []*Defense {
@@ -3180,7 +3288,7 @@ type EquipmentStats struct {
 
 func (x *EquipmentStats) Reset() {
 	*x = EquipmentStats{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[40]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3192,7 +3300,7 @@ func (x *EquipmentStats) String() string {
 func (*EquipmentStats) ProtoMessage() {}
 
 func (x *EquipmentStats) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[40]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3205,7 +3313,7 @@ func (x *EquipmentStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EquipmentStats.ProtoReflect.Descriptor instead.
 func (*EquipmentStats) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{40}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *EquipmentStats) GetCost() *Measure {
@@ -3313,7 +3421,7 @@ type Mechanics struct {
 
 func (x *Mechanics) Reset() {
 	*x = Mechanics{}
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[41]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3325,7 +3433,7 @@ func (x *Mechanics) String() string {
 func (*Mechanics) ProtoMessage() {}
 
 func (x *Mechanics) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_mechanics_proto_msgTypes[41]
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3338,7 +3446,7 @@ func (x *Mechanics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Mechanics.ProtoReflect.Descriptor instead.
 func (*Mechanics) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{41}
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *Mechanics) GetActivations() []*Activation {
@@ -3575,18 +3683,29 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\fAbilityCheck\x12\x18\n" +
 	"\aability\x18\x01 \x01(\tR\aability\x127\n" +
 	"\vproficiency\x18\x02 \x01(\v2\x15.catalog.v2.ReferenceR\vproficiency\x12\x1e\n" +
-	"\x02dc\x18\x03 \x01(\v2\x0e.catalog.v2.DCR\x02dc\"\xb2\x01\n" +
+	"\x02dc\x18\x03 \x01(\v2\x0e.catalog.v2.DCR\x02dc\"\xe5\x01\n" +
 	"\x05Check\x12&\n" +
 	"\x04save\x18\x01 \x01(\v2\x10.catalog.v2.SaveH\x00R\x04save\x12,\n" +
 	"\x06attack\x18\x02 \x01(\v2\x12.catalog.v2.AttackH\x00R\x06attack\x124\n" +
-	"\aability\x18\x03 \x01(\v2\x18.catalog.v2.AbilityCheckH\x00R\aability\x12\x14\n" +
+	"\aability\x18\x03 \x01(\v2\x18.catalog.v2.AbilityCheckH\x00R\aability\x121\n" +
+	"\x06random\x18\x05 \x01(\v2\x17.catalog.v2.RandomCheckH\x00R\x06random\x12\x14\n" +
 	"\x05actor\x18\x04 \x01(\tR\x05actorB\a\n" +
-	"\x05check\"w\n" +
+	"\x05check\"^\n" +
+	"\vRandomCheck\x12$\n" +
+	"\x04roll\x18\x01 \x01(\v2\x10.catalog.v2.DiceR\x04roll\x12)\n" +
+	"\x10matching_results\x18\x02 \x03(\x05R\x0fmatchingResults\"\x9b\x02\n" +
 	"\x04Area\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05shape\x18\x02 \x01(\tR\x05shape\x12'\n" +
 	"\x04size\x18\x03 \x01(\v2\x13.catalog.v2.MeasureR\x04size\x12 \n" +
-	"\vmeasurement\x18\x04 \x01(\tR\vmeasurement\"G\n" +
+	"\vmeasurement\x18\x04 \x01(\tR\vmeasurement\x124\n" +
+	"\falternatives\x18\x05 \x03(\v2\x10.catalog.v2.AreaR\falternatives\x125\n" +
+	"\n" +
+	"dimensions\x18\x06 \x03(\v2\x15.catalog.v2.StatValueR\n" +
+	"dimensions\x125\n" +
+	"\n" +
+	"statistics\x18\a \x03(\v2\x15.catalog.v2.StatValueR\n" +
+	"statistics\"G\n" +
 	"\x06Damage\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12)\n" +
 	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\"R\n" +
@@ -3606,7 +3725,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\vrequirement\x18\x04 \x01(\v2\x17.catalog.v2.RequirementR\vrequirement\x120\n" +
 	"\bduration\x18\x05 \x01(\v2\x14.catalog.v2.DurationR\bduration\x12\x1a\n" +
 	"\bstacking\x18\x06 \x01(\tR\bstacking\x12\x16\n" +
-	"\x06target\x18\a \x01(\tR\x06target\"\x90\x03\n" +
+	"\x06target\x18\a \x01(\tR\x06target\"\xc8\x03\n" +
 	"\x06Effect\x12,\n" +
 	"\x06damage\x18\x01 \x01(\v2\x12.catalog.v2.DamageH\x00R\x06damage\x12/\n" +
 	"\ahealing\x18\x02 \x01(\v2\x13.catalog.v2.HealingH\x00R\ahealing\x12;\n" +
@@ -3616,12 +3735,14 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x03end\x18\x06 \x01(\tH\x00R\x03end\x12\x18\n" +
 	"\aoutcome\x18\a \x01(\tR\aoutcome\x12\x18\n" +
 	"\asuccess\x18\b \x01(\tR\asuccess\x120\n" +
-	"\bduration\x18\t \x01(\v2\x14.catalog.v2.DurationR\bdurationB\b\n" +
+	"\bduration\x18\t \x01(\v2\x14.catalog.v2.DurationR\bduration\x126\n" +
+	"\rduration_roll\x18\n" +
+	" \x01(\v2\x11.catalog.v2.ValueR\fdurationRollB\b\n" +
 	"\x06effect\"E\n" +
 	"\x05Limit\x12\x14\n" +
 	"\x05times\x18\x01 \x01(\x05R\x05times\x12\x10\n" +
 	"\x03per\x18\x02 \x01(\tR\x03per\x12\x14\n" +
-	"\x05scope\x18\x03 \x01(\tR\x05scope\"\x85\x02\n" +
+	"\x05scope\x18\x03 \x01(\tR\x05scope\"\x9f\x02\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04when\x18\x02 \x01(\tR\x04when\x12\x12\n" +
@@ -3631,7 +3752,9 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\aeffects\x18\x06 \x03(\v2\x12.catalog.v2.EffectR\aeffects\x12'\n" +
 	"\x05limit\x18\a \x01(\v2\x11.catalog.v2.LimitR\x05limit\x12\x18\n" +
 	"\apartial\x18\b \x01(\bR\apartial\x12\x12\n" +
-	"\x04note\x18\t \x01(\tR\x04note\"\x82\x01\n" +
+	"\x04note\x18\t \x01(\tR\x04note\x12\x18\n" +
+	"\asuccess\x18\n" +
+	" \x01(\tR\asuccess\"\x82\x01\n" +
 	"\bRecovery\x12\x12\n" +
 	"\x04when\x18\x01 \x01(\tR\x04when\x12)\n" +
 	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\x12&\n" +
@@ -3804,7 +3927,7 @@ func file_catalog_v2_mechanics_proto_rawDescGZIP() []byte {
 	return file_catalog_v2_mechanics_proto_rawDescData
 }
 
-var file_catalog_v2_mechanics_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_catalog_v2_mechanics_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_catalog_v2_mechanics_proto_goTypes = []any{
 	(*Reference)(nil),            // 0: catalog.v2.Reference
 	(*DiceTerm)(nil),             // 1: catalog.v2.DiceTerm
@@ -3825,29 +3948,30 @@ var file_catalog_v2_mechanics_proto_goTypes = []any{
 	(*Attack)(nil),               // 16: catalog.v2.Attack
 	(*AbilityCheck)(nil),         // 17: catalog.v2.AbilityCheck
 	(*Check)(nil),                // 18: catalog.v2.Check
-	(*Area)(nil),                 // 19: catalog.v2.Area
-	(*Damage)(nil),               // 20: catalog.v2.Damage
-	(*Healing)(nil),              // 21: catalog.v2.Healing
-	(*ConditionEffect)(nil),      // 22: catalog.v2.ConditionEffect
-	(*Movement)(nil),             // 23: catalog.v2.Movement
-	(*Modifier)(nil),             // 24: catalog.v2.Modifier
-	(*Effect)(nil),               // 25: catalog.v2.Effect
-	(*Limit)(nil),                // 26: catalog.v2.Limit
-	(*Event)(nil),                // 27: catalog.v2.Event
-	(*Recovery)(nil),             // 28: catalog.v2.Recovery
-	(*Resource)(nil),             // 29: catalog.v2.Resource
-	(*SlotCost)(nil),             // 30: catalog.v2.SlotCost
-	(*Cast)(nil),                 // 31: catalog.v2.Cast
-	(*Grant)(nil),                // 32: catalog.v2.Grant
-	(*Selection)(nil),            // 33: catalog.v2.Selection
-	(*Choice)(nil),               // 34: catalog.v2.Choice
-	(*ActionUse)(nil),            // 35: catalog.v2.ActionUse
-	(*Action)(nil),               // 36: catalog.v2.Action
-	(*Defense)(nil),              // 37: catalog.v2.Defense
-	(*StatValue)(nil),            // 38: catalog.v2.StatValue
-	(*MonsterStats)(nil),         // 39: catalog.v2.MonsterStats
-	(*EquipmentStats)(nil),       // 40: catalog.v2.EquipmentStats
-	(*Mechanics)(nil),            // 41: catalog.v2.Mechanics
+	(*RandomCheck)(nil),          // 19: catalog.v2.RandomCheck
+	(*Area)(nil),                 // 20: catalog.v2.Area
+	(*Damage)(nil),               // 21: catalog.v2.Damage
+	(*Healing)(nil),              // 22: catalog.v2.Healing
+	(*ConditionEffect)(nil),      // 23: catalog.v2.ConditionEffect
+	(*Movement)(nil),             // 24: catalog.v2.Movement
+	(*Modifier)(nil),             // 25: catalog.v2.Modifier
+	(*Effect)(nil),               // 26: catalog.v2.Effect
+	(*Limit)(nil),                // 27: catalog.v2.Limit
+	(*Event)(nil),                // 28: catalog.v2.Event
+	(*Recovery)(nil),             // 29: catalog.v2.Recovery
+	(*Resource)(nil),             // 30: catalog.v2.Resource
+	(*SlotCost)(nil),             // 31: catalog.v2.SlotCost
+	(*Cast)(nil),                 // 32: catalog.v2.Cast
+	(*Grant)(nil),                // 33: catalog.v2.Grant
+	(*Selection)(nil),            // 34: catalog.v2.Selection
+	(*Choice)(nil),               // 35: catalog.v2.Choice
+	(*ActionUse)(nil),            // 36: catalog.v2.ActionUse
+	(*Action)(nil),               // 37: catalog.v2.Action
+	(*Defense)(nil),              // 38: catalog.v2.Defense
+	(*StatValue)(nil),            // 39: catalog.v2.StatValue
+	(*MonsterStats)(nil),         // 40: catalog.v2.MonsterStats
+	(*EquipmentStats)(nil),       // 41: catalog.v2.EquipmentStats
+	(*Mechanics)(nil),            // 42: catalog.v2.Mechanics
 }
 var file_catalog_v2_mechanics_proto_depIdxs = []int32{
 	1,   // 0: catalog.v2.Dice.terms:type_name -> catalog.v2.DiceTerm
@@ -3877,89 +4001,95 @@ var file_catalog_v2_mechanics_proto_depIdxs = []int32{
 	15,  // 24: catalog.v2.Check.save:type_name -> catalog.v2.Save
 	16,  // 25: catalog.v2.Check.attack:type_name -> catalog.v2.Attack
 	17,  // 26: catalog.v2.Check.ability:type_name -> catalog.v2.AbilityCheck
-	3,   // 27: catalog.v2.Area.size:type_name -> catalog.v2.Measure
-	4,   // 28: catalog.v2.Damage.amount:type_name -> catalog.v2.Value
-	4,   // 29: catalog.v2.Healing.amount:type_name -> catalog.v2.Value
-	4,   // 30: catalog.v2.Movement.distance:type_name -> catalog.v2.Value
-	4,   // 31: catalog.v2.Modifier.value:type_name -> catalog.v2.Value
-	8,   // 32: catalog.v2.Modifier.requirement:type_name -> catalog.v2.Requirement
-	11,  // 33: catalog.v2.Modifier.duration:type_name -> catalog.v2.Duration
-	20,  // 34: catalog.v2.Effect.damage:type_name -> catalog.v2.Damage
-	21,  // 35: catalog.v2.Effect.healing:type_name -> catalog.v2.Healing
-	22,  // 36: catalog.v2.Effect.condition:type_name -> catalog.v2.ConditionEffect
-	23,  // 37: catalog.v2.Effect.movement:type_name -> catalog.v2.Movement
-	24,  // 38: catalog.v2.Effect.modifier:type_name -> catalog.v2.Modifier
-	11,  // 39: catalog.v2.Effect.duration:type_name -> catalog.v2.Duration
-	18,  // 40: catalog.v2.Event.check:type_name -> catalog.v2.Check
-	25,  // 41: catalog.v2.Event.effects:type_name -> catalog.v2.Effect
-	26,  // 42: catalog.v2.Event.limit:type_name -> catalog.v2.Limit
-	4,   // 43: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
-	4,   // 44: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
-	28,  // 45: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
-	27,  // 46: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
-	0,   // 47: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
-	14,  // 48: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
-	30,  // 49: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
-	31,  // 50: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
-	0,   // 51: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
-	24,  // 52: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
-	8,   // 53: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
-	12,  // 54: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
-	32,  // 55: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
-	35,  // 56: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
-	33,  // 57: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
-	0,   // 58: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
-	25,  // 59: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
-	8,   // 60: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
-	34,  // 61: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
-	3,   // 62: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
-	33,  // 63: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
-	0,   // 64: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
-	12,  // 65: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
-	27,  // 66: catalog.v2.Action.events:type_name -> catalog.v2.Event
-	35,  // 67: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
-	34,  // 68: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
-	32,  // 69: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
-	0,   // 70: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
-	0,   // 71: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
-	8,   // 72: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
-	4,   // 73: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
-	37,  // 74: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
-	2,   // 75: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
-	38,  // 76: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
-	38,  // 77: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
-	38,  // 78: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
-	38,  // 79: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
-	0,   // 80: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
-	3,   // 81: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
-	3,   // 82: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
-	3,   // 83: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
-	3,   // 84: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
-	20,  // 85: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
-	20,  // 86: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
-	0,   // 87: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
-	0,   // 88: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
-	12,  // 89: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
-	11,  // 90: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
-	27,  // 91: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
-	19,  // 92: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
-	29,  // 93: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
-	32,  // 94: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
-	24,  // 95: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
-	34,  // 96: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
-	8,   // 97: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
-	7,   // 98: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
-	36,  // 99: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
-	39,  // 100: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
-	40,  // 101: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
-	3,   // 102: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
-	38,  // 103: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
-	30,  // 104: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
-	105, // [105:105] is the sub-list for method output_type
-	105, // [105:105] is the sub-list for method input_type
-	105, // [105:105] is the sub-list for extension type_name
-	105, // [105:105] is the sub-list for extension extendee
-	0,   // [0:105] is the sub-list for field type_name
+	19,  // 27: catalog.v2.Check.random:type_name -> catalog.v2.RandomCheck
+	2,   // 28: catalog.v2.RandomCheck.roll:type_name -> catalog.v2.Dice
+	3,   // 29: catalog.v2.Area.size:type_name -> catalog.v2.Measure
+	20,  // 30: catalog.v2.Area.alternatives:type_name -> catalog.v2.Area
+	39,  // 31: catalog.v2.Area.dimensions:type_name -> catalog.v2.StatValue
+	39,  // 32: catalog.v2.Area.statistics:type_name -> catalog.v2.StatValue
+	4,   // 33: catalog.v2.Damage.amount:type_name -> catalog.v2.Value
+	4,   // 34: catalog.v2.Healing.amount:type_name -> catalog.v2.Value
+	4,   // 35: catalog.v2.Movement.distance:type_name -> catalog.v2.Value
+	4,   // 36: catalog.v2.Modifier.value:type_name -> catalog.v2.Value
+	8,   // 37: catalog.v2.Modifier.requirement:type_name -> catalog.v2.Requirement
+	11,  // 38: catalog.v2.Modifier.duration:type_name -> catalog.v2.Duration
+	21,  // 39: catalog.v2.Effect.damage:type_name -> catalog.v2.Damage
+	22,  // 40: catalog.v2.Effect.healing:type_name -> catalog.v2.Healing
+	23,  // 41: catalog.v2.Effect.condition:type_name -> catalog.v2.ConditionEffect
+	24,  // 42: catalog.v2.Effect.movement:type_name -> catalog.v2.Movement
+	25,  // 43: catalog.v2.Effect.modifier:type_name -> catalog.v2.Modifier
+	11,  // 44: catalog.v2.Effect.duration:type_name -> catalog.v2.Duration
+	4,   // 45: catalog.v2.Effect.duration_roll:type_name -> catalog.v2.Value
+	18,  // 46: catalog.v2.Event.check:type_name -> catalog.v2.Check
+	26,  // 47: catalog.v2.Event.effects:type_name -> catalog.v2.Effect
+	27,  // 48: catalog.v2.Event.limit:type_name -> catalog.v2.Limit
+	4,   // 49: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
+	4,   // 50: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
+	29,  // 51: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
+	28,  // 52: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
+	0,   // 53: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
+	14,  // 54: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
+	31,  // 55: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
+	32,  // 56: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
+	0,   // 57: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
+	25,  // 58: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
+	8,   // 59: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
+	12,  // 60: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
+	33,  // 61: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
+	36,  // 62: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
+	34,  // 63: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
+	0,   // 64: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
+	26,  // 65: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
+	8,   // 66: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
+	35,  // 67: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
+	3,   // 68: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
+	34,  // 69: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
+	0,   // 70: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
+	12,  // 71: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
+	28,  // 72: catalog.v2.Action.events:type_name -> catalog.v2.Event
+	36,  // 73: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
+	35,  // 74: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
+	33,  // 75: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
+	0,   // 76: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
+	0,   // 77: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
+	8,   // 78: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
+	4,   // 79: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
+	38,  // 80: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
+	2,   // 81: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
+	39,  // 82: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
+	39,  // 83: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
+	39,  // 84: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
+	39,  // 85: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
+	0,   // 86: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
+	3,   // 87: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
+	3,   // 88: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
+	3,   // 89: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
+	3,   // 90: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
+	21,  // 91: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
+	21,  // 92: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
+	0,   // 93: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
+	0,   // 94: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
+	12,  // 95: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
+	11,  // 96: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
+	28,  // 97: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
+	20,  // 98: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
+	30,  // 99: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
+	33,  // 100: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
+	25,  // 101: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
+	35,  // 102: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
+	8,   // 103: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
+	7,   // 104: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
+	37,  // 105: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
+	40,  // 106: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
+	41,  // 107: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
+	3,   // 108: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
+	39,  // 109: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
+	31,  // 110: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
+	111, // [111:111] is the sub-list for method output_type
+	111, // [111:111] is the sub-list for method input_type
+	111, // [111:111] is the sub-list for extension type_name
+	111, // [111:111] is the sub-list for extension extendee
+	0,   // [0:111] is the sub-list for field type_name
 }
 
 func init() { file_catalog_v2_mechanics_proto_init() }
@@ -3992,8 +4122,9 @@ func file_catalog_v2_mechanics_proto_init() {
 		(*Check_Save)(nil),
 		(*Check_Attack)(nil),
 		(*Check_Ability)(nil),
+		(*Check_Random)(nil),
 	}
-	file_catalog_v2_mechanics_proto_msgTypes[25].OneofWrappers = []any{
+	file_catalog_v2_mechanics_proto_msgTypes[26].OneofWrappers = []any{
 		(*Effect_Damage)(nil),
 		(*Effect_Healing)(nil),
 		(*Effect_Condition)(nil),
@@ -4001,25 +4132,25 @@ func file_catalog_v2_mechanics_proto_init() {
 		(*Effect_Modifier)(nil),
 		(*Effect_End)(nil),
 	}
-	file_catalog_v2_mechanics_proto_msgTypes[28].OneofWrappers = []any{}
-	file_catalog_v2_mechanics_proto_msgTypes[31].OneofWrappers = []any{}
-	file_catalog_v2_mechanics_proto_msgTypes[32].OneofWrappers = []any{
+	file_catalog_v2_mechanics_proto_msgTypes[29].OneofWrappers = []any{}
+	file_catalog_v2_mechanics_proto_msgTypes[32].OneofWrappers = []any{}
+	file_catalog_v2_mechanics_proto_msgTypes[33].OneofWrappers = []any{
 		(*Grant_Cast)(nil),
 		(*Grant_Reference)(nil),
 		(*Grant_ActionId)(nil),
 		(*Grant_Modifier)(nil),
 	}
-	file_catalog_v2_mechanics_proto_msgTypes[34].OneofWrappers = []any{}
-	file_catalog_v2_mechanics_proto_msgTypes[39].OneofWrappers = []any{}
+	file_catalog_v2_mechanics_proto_msgTypes[35].OneofWrappers = []any{}
 	file_catalog_v2_mechanics_proto_msgTypes[40].OneofWrappers = []any{}
 	file_catalog_v2_mechanics_proto_msgTypes[41].OneofWrappers = []any{}
+	file_catalog_v2_mechanics_proto_msgTypes[42].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_v2_mechanics_proto_rawDesc), len(file_catalog_v2_mechanics_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   42,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
