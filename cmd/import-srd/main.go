@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"path"
+	"regexp"
 	"slices"
 	"strings"
 	"syscall"
@@ -235,8 +236,8 @@ func normalizeSourceData(value any, collection string) any {
 	}
 }
 
-// Some monster spell lists identify a spell only by its catalog URL.
-// Recover that identifier before discarding URLs, keeping explicit IDs intact.
+var spellReferenceURL = regexp.MustCompile(`^/api/[0-9]{4}/spells/([a-zA-Z0-9_-]+)$`)
+
 func preserveSpellSlug(fields bson.D) bson.D {
 	var source string
 	for _, field := range fields {
@@ -247,8 +248,8 @@ func preserveSpellSlug(fields bson.D) bson.D {
 			source, _ = field.Value.(string)
 		}
 	}
-	if path.Base(path.Dir(source)) == "spells" && path.IsAbs(source) && path.Clean(source) == source {
-		return append(fields, bson.E{Key: "slug", Value: path.Base(source)})
+	if match := spellReferenceURL.FindStringSubmatch(source); match != nil {
+		return append(fields, bson.E{Key: "slug", Value: match[1]})
 	}
 	return fields
 }

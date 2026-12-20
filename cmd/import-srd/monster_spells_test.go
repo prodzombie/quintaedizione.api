@@ -75,3 +75,22 @@ func importedSpellLinks(t *testing.T, edition, language string) []string {
 	slices.Sort(links)
 	return links
 }
+
+func TestMonsterSpellLinkFormat(t *testing.T) {
+	for _, url := range []string{
+		"/other/spells/light", "/api/2014/spells/light?foo=bar",
+		"/api/2014/spells/", "/api/2014/monsters/light", "/api/2014/spells/../light",
+	} {
+		got := normalizeSourceData(bson.D{{Key: "url", Value: url}}, "monsters").(bson.D)
+		if len(got) != 0 {
+			t.Errorf("unexpected reference from %q: %v", url, got)
+		}
+	}
+	for _, key := range []string{"slug", "index"} {
+		ref := bson.D{{Key: "url", Value: "/api/2014/spells/light"}, {Key: key, Value: "daylight"}}
+		got := normalizeSourceData(ref, "monsters").(bson.D)
+		if len(got) != 1 || got[0].Key != "slug" || got[0].Value != "daylight" {
+			t.Errorf("expected a single explicit identifier, got %v", got)
+		}
+	}
+}
