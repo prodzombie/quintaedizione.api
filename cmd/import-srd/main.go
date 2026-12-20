@@ -199,6 +199,9 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 func normalizeSourceData(value any, collection string) any {
 	switch value := value.(type) {
 	case bson.D:
+		if collection == "monsters" {
+			value = preserveSpellSlug(value)
+		}
 		value = slices.DeleteFunc(value, func(field bson.E) bool {
 			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"
 		})
@@ -230,4 +233,22 @@ func normalizeSourceData(value any, collection string) any {
 	default:
 		return value
 	}
+}
+
+// Some monster spell lists identify a spell only by its catalog URL.
+// Recover that identifier before discarding URLs, keeping explicit IDs intact.
+func preserveSpellSlug(fields bson.D) bson.D {
+	var source string
+	for _, field := range fields {
+		switch field.Key {
+		case "index", "slug":
+			return fields
+		case "url":
+			source, _ = field.Value.(string)
+		}
+	}
+	if path.Base(path.Dir(source)) == "spells" && path.IsAbs(source) && path.Clean(source) == source {
+		return append(fields, bson.E{Key: "slug", Value: path.Base(source)})
+	}
+	return fields
 }
