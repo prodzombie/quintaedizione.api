@@ -75,6 +75,10 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 		}
 	}
 	if kind == "traits" {
+		specific := obj(o["trait_specific"])
+		if breath := obj(specific["breath_weapon"]); breath != nil {
+			projectBreathWeapon(m, breath, refSlug(specific["damage_type"]))
+		}
 		for _, s := range objects(o["spells"]) {
 			if r := ref("spells", s["spell"]); r != nil {
 				cast := &v2.Cast{Spell: r}
@@ -97,6 +101,36 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 			}
 		}
 	}
+}
+func projectBreathWeapon(m *v2.Mechanics, breath object, resistance string) {
+	a := &v2.Action{Id: "breath-weapon", Name: str(breath["name"]), Activation: &v2.Activation{Economy: "action"}, Partial: true}
+	save := obj(breath["dc"])
+	e := &v2.Event{Id: "breath", Check: checkSave(save, false), Partial: true}
+	if raw := obj(breath["area_of_effect"]); raw != nil {
+		area := &v2.Area{Id: "breath-weapon-area", Shape: str(raw["type"])}
+		if n, ok := number(raw["size"]); ok {
+			area.Size = measure(n, "ft", "length")
+		}
+		m.Areas = append(m.Areas, area)
+		e.Area = area.Id
+	}
+	for _, raw := range objects(breath["damage"]) {
+		if d := damage(raw); d != nil {
+			e.Effects = append(e.Effects, hurt(d, "failure", str(save["success_type"])))
+		}
+	}
+	if usage := obj(breath["usage"]); str(usage["type"]) == "per rest" {
+		if capacity := value(usage["times"]); capacity != nil {
+			r := &v2.Resource{Id: a.Id, Capacity: capacity, Recovery: []*v2.Recovery{{When: "short_rest", Amount: capacity}, {When: "long_rest", Amount: capacity}}}
+			m.Resources = append(m.Resources, r)
+			a.Activation.Costs = []*v2.Cost{{Resource: r.Id, Amount: fixed(1)}}
+		}
+	}
+	if resistance != "" {
+		m.Modifiers = append(m.Modifiers, &v2.Modifier{Statistic: "damage_resistance." + resistance, Operation: "grant", Value: value(true), Target: "self", Stacking: "same_source_once"})
+	}
+	a.Events = append(a.Events, e)
+	m.Actions = append(m.Actions, a)
 }
 func requirementCondition(s string) *v2.Requirement {
 	return &v2.Requirement{Rule: &v2.Requirement_Condition{Condition: s}}
