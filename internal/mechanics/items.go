@@ -3,6 +3,7 @@ package mechanics
 import (
 	_ "embed"
 	"encoding/json"
+	"maps"
 	"strings"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
@@ -33,6 +34,11 @@ func loadSupplements() map[string]map[string]map[string]*v2.Mechanics {
 				out[edition][kind][slug] = mechanics
 			}
 		}
+	}
+	shared := out["shared"]["spells"]
+	delete(out, "shared")
+	for _, kinds := range out {
+		maps.Copy(kinds["spells"], shared)
 	}
 	return out
 }
