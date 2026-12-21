@@ -7199,23 +7199,17 @@
                   "id": "agility",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "dexterity",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "dexterity",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7235,23 +7229,17 @@
                   "id": "fortitude",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "constitution",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "constitution",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7285,23 +7273,17 @@
                   "id": "insight",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "wisdom",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "wisdom",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7310,23 +7292,17 @@
                   "id": "intellect",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "intelligence",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "intelligence",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7335,23 +7311,17 @@
                   "id": "leadership",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "charisma",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "charisma",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7369,6 +7339,45 @@
                         "target": "self",
                         "stacking": "same_source_once"
                       }
+                    }
+                  ]
+                },
+                {
+                  "id": "protection",
+                  "effects": [
+                    {
+                      "modifier": {
+                        "statistic": "armor_class",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 1
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "orbiting"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "regeneration",
+                  "events": [
+                    {
+                      "id": "regenerate",
+                      "when": "end_of_each_hour",
+                      "effects": [
+                        {
+                          "healing": {
+                            "amount": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      ],
+                      "partial": true,
+                      "target": "self_with_at_least_1_hp"
                     }
                   ]
                 },
@@ -7391,6 +7400,20 @@
                             "value": {
                               "fixed": 3
                             }
+                          },
+                          {
+                            "statistic": "initial_levels",
+                            "value": {
+                              "dice": {
+                                "terms": [
+                                  {
+                                    "count": 1,
+                                    "sides": 4
+                                  }
+                                ],
+                                "bonus": -1
+                              }
+                            }
                           }
                         ]
                       }
@@ -7407,23 +7430,17 @@
                   "id": "strength",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "strength",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "strength",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -7485,32 +7502,18 @@
       ]
     },
     "ioun-stone-of-agility": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "dexterity",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "dexterity",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
@@ -7531,32 +7534,18 @@
       ]
     },
     "ioun-stone-of-fortitude": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "constitution",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "constitution",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
@@ -7599,113 +7588,66 @@
       ]
     },
     "ioun-stone-of-insight": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "wisdom",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "wisdom",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
     "ioun-stone-of-intellect": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "intelligence",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "intelligence",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
     "ioun-stone-of-leadership": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "charisma",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "charisma",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
     "ioun-stone-of-mastery": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "proficiency_bonus",
+          "operation": "add",
+          "value": {
+            "fixed": 1
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "modifier": {
-                "statistic": "proficiency_bonus",
-                "operation": "add",
-                "value": {
-                  "fixed": 1
-                },
-                "target": "self",
-                "stacking": "same_source_once"
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "orbiting"
+          }
         }
       ]
     },
@@ -7731,14 +7673,30 @@
                     "value": {
                       "fixed": 3
                     }
+                  },
+                  {
+                    "statistic": "initial_levels",
+                    "value": {
+                      "dice": {
+                        "terms": [
+                          {
+                            "count": 1,
+                            "sides": 4
+                          }
+                        ],
+                        "bonus": -1
+                      }
+                    }
                   }
-                ]
+                ],
+                "paragraphs": [5, 6]
               }
             },
             {
               "rule": {
                 "kind": "cast",
-                "subject": "stored_spell"
+                "subject": "stored_spell",
+                "paragraphs": [7]
               }
             }
           ]
@@ -7746,32 +7704,18 @@
       ]
     },
     "ioun-stone-of-strength": {
-      "events": [
+      "modifiers": [
         {
+          "statistic": "strength",
+          "operation": "add",
+          "value": {
+            "fixed": 2
+          },
           "target": "self",
-          "when": "orbiting",
-          "effects": [
-            {
-              "rule": {
-                "kind": "change",
-                "subject": "strength",
-                "parameters": [
-                  {
-                    "statistic": "increase",
-                    "value": {
-                      "fixed": 2
-                    }
-                  },
-                  {
-                    "statistic": "maximum",
-                    "value": {
-                      "fixed": 20
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "maximum_score_20"
+          }
         }
       ]
     },
@@ -13008,23 +12952,17 @@
                   "id": "agility",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "dexterity",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "dexterity",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -13050,23 +12988,17 @@
                   "id": "fortitude",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "constitution",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "constitution",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -13088,7 +13020,7 @@
                           {
                             "statistic": "capacity",
                             "value": {
-                              "fixed": 50
+                              "fixed": 20
                             }
                           }
                         ]
@@ -13100,23 +13032,17 @@
                   "id": "insight",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "wisdom",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "wisdom",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -13125,23 +13051,17 @@
                   "id": "intellect",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "intelligence",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "intelligence",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -13150,23 +13070,17 @@
                   "id": "leadership",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "charisma",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "charisma",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]
@@ -13188,6 +13102,45 @@
                   ]
                 },
                 {
+                  "id": "protection",
+                  "effects": [
+                    {
+                      "modifier": {
+                        "statistic": "armor_class",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 1
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "orbiting"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "regeneration",
+                  "events": [
+                    {
+                      "id": "regenerate",
+                      "when": "end_of_each_hour",
+                      "effects": [
+                        {
+                          "healing": {
+                            "amount": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      ],
+                      "partial": true,
+                      "target": "self_with_at_least_1_hp"
+                    }
+                  ]
+                },
+                {
                   "id": "reserve",
                   "effects": [
                     {
@@ -13198,22 +13151,37 @@
                           {
                             "statistic": "capacity",
                             "value": {
-                              "fixed": 3
+                              "fixed": 4
                             }
                           },
                           {
                             "statistic": "max_level",
                             "value": {
-                              "fixed": 3
+                              "fixed": 4
+                            }
+                          },
+                          {
+                            "statistic": "initial_levels",
+                            "value": {
+                              "dice": {
+                                "terms": [
+                                  {
+                                    "count": 1,
+                                    "sides": 4
+                                  }
+                                ]
+                              }
                             }
                           }
-                        ]
+                        ],
+                        "paragraphs": [18, 19]
                       }
                     },
                     {
                       "rule": {
                         "kind": "cast",
-                        "subject": "stored_spell"
+                        "subject": "stored_spell",
+                        "paragraphs": [20]
                       }
                     }
                   ]
@@ -13222,23 +13190,17 @@
                   "id": "strength",
                   "effects": [
                     {
-                      "rule": {
-                        "kind": "change",
-                        "subject": "strength",
-                        "parameters": [
-                          {
-                            "statistic": "increase",
-                            "value": {
-                              "fixed": 2
-                            }
-                          },
-                          {
-                            "statistic": "maximum",
-                            "value": {
-                              "fixed": 20
-                            }
-                          }
-                        ]
+                      "modifier": {
+                        "statistic": "strength",
+                        "operation": "add",
+                        "value": {
+                          "fixed": 2
+                        },
+                        "target": "self",
+                        "stacking": "same_source_once",
+                        "requirement": {
+                          "condition": "maximum_score_20"
+                        }
                       }
                     }
                   ]

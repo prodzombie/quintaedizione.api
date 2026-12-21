@@ -129,3 +129,48 @@ func TestItemSavingThrows(t *testing.T) {
 		}
 	}
 }
+
+func TestIounStoneBenefits(t *testing.T) {
+	abilities := map[string]string{"agility": "dexterity", "fortitude": "constitution", "insight": "wisdom", "intellect": "intelligence", "leadership": "charisma", "strength": "strength"}
+	for _, tc := range []struct {
+		edition             string
+		absorption, reserve int32
+	}{{"5e", 50, 3}, {"5.5e", 20, 4}} {
+		options := Project(tc.edition, "magic-items", map[string]any{"slug": "ioun-stone"}).Actions[0].Choices[0].Options
+		if len(options) != 14 {
+			t.Errorf("%s has %d stones", tc.edition, len(options))
+		}
+		for _, option := range options {
+			if ability, ok := abilities[option.Id]; ok {
+				mod := option.Effects[0].GetModifier()
+				if mod.GetStatistic() != ability || mod.Operation != "add" || mod.Value.GetFixed() != 2 {
+					t.Errorf("%s %s benefit = %v", tc.edition, option.Id, option.Effects)
+				}
+				if tc.edition == "5e" {
+					variant := Project(tc.edition, "magic-items", map[string]any{"slug": "ioun-stone-of-" + option.Id})
+					if len(variant.Modifiers) != 1 || variant.Modifiers[0].Statistic != ability || variant.Modifiers[0].Requirement.GetCondition() != "maximum_score_20" {
+						t.Errorf("%s variant = %v", option.Id, variant)
+					}
+				}
+			}
+			switch option.Id {
+			case "greater_absorption":
+				if option.Effects[0].GetRule().Parameters[1].Value.GetFixed() != tc.absorption {
+					t.Errorf("%s absorption = %v", tc.edition, option)
+				}
+			case "reserve":
+				if option.Effects[0].GetRule().Parameters[0].Value.GetFixed() != tc.reserve {
+					t.Errorf("%s reserve = %v", tc.edition, option)
+				}
+			case "protection":
+				if option.Effects[0].GetModifier().GetStatistic() != "armor_class" {
+					t.Errorf("protection = %v", option)
+				}
+			case "regeneration":
+				if option.Events[0].When != "end_of_each_hour" || option.Events[0].Effects[0].GetHealing().Amount.GetFixed() != 15 {
+					t.Errorf("regeneration = %v", option)
+				}
+			}
+		}
+	}
+}
