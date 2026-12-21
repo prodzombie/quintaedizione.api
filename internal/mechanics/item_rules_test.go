@@ -231,3 +231,13 @@ func TestExtradimensionalGates(t *testing.T) {
 		}
 	}
 }
+
+func TestDustOfDrynessCost(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		m := Project(edition, "magic-items", map[string]any{"slug": "dust-of-dryness"})
+		costs := m.Actions[0].Activation.Costs
+		if len(costs) != 1 || costs[0].Resource != "pinches" || costs[0].Amount.GetFixed() != 1 {
+			t.Errorf("%s costs = %v", edition, costs)
+		}
+	}
+}

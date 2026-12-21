@@ -5650,7 +5650,15 @@
         {
           "id": "use",
           "activation": {
-            "economy": "action"
+            "economy": "action",
+            "costs": [
+              {
+                "resource": "pinches",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
           },
           "choices": [
             {
@@ -12629,7 +12637,15 @@
         {
           "id": "use",
           "activation": {
-            "economy": "utilize_action"
+            "economy": "utilize_action",
+            "costs": [
+              {
+                "resource": "pinches",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
           },
           "choices": [
             {
