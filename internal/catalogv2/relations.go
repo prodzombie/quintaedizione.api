@@ -117,6 +117,9 @@ func relationsFor(p *snapshot, r Record) []*pb.CatalogRelation {
 				add(ref.Kind, ref.Slug, fmt.Sprintf("%s[%d].cast", path, i), "")
 				if len(result) > before {
 					result[len(result)-1].Relation = "grants"
+					if g.GetCast().GetMode() == "available" {
+						result[len(result)-1].Relation = "available"
+					}
 					if g.GetRequirement() != nil {
 						result[len(result)-1].Condition = g.GetRequirement().String()
 					}
