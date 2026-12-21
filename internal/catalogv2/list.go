@@ -238,13 +238,17 @@ func validFilters(kind string, f *pb.Filters) error {
 	}
 	return err
 }
-func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
-	save := slices.Concat(f.GetSavingThrowAbility(), f.GetSavingThrow())
-	events := append([]*pb.Event{}, m.GetEvents()...)
+func mechanicEvents(m *pb.Mechanics) []*pb.Event {
+	events := slices.Clone(m.GetEvents())
 	for _, a := range m.GetActions() {
 		events = append(events, a.GetEvents()...)
 	}
-	for _, e := range events {
+	return events
+}
+
+func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
+	save := slices.Concat(f.GetSavingThrowAbility(), f.GetSavingThrow())
+	for _, e := range mechanicEvents(m) {
 		if len(save) > 0 && !slices.Contains(save, e.GetCheck().GetSave().GetAbility()) {
 			continue
 		}
@@ -258,17 +262,64 @@ func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
 			if len(f.GetDamageType()) > 0 && !slices.Contains(f.GetDamageType(), effect.GetDamage().GetType()) {
 				continue
 			}
-			if f.HalfOnSave != nil && (effect.GetSuccess() == "" || (effect.GetSuccess() == "half") != *f.HalfOnSave) {
+			if f.HalfOnSave != nil && (e.GetCheck().GetSave() == nil || effect.GetSuccess() == "" || (effect.GetSuccess() == "half") != *f.HalfOnSave) {
 				continue
 			}
 			return true
 		}
 	}
-	if len(save) == 0 && f.HalfOnSave == nil && m.GetEquipment().GetDamage() != nil {
-		return slices.Contains(f.GetDamageType(), m.GetEquipment().GetDamage().GetType())
+	if len(save) == 0 && f.HalfOnSave == nil {
+		return slices.Contains(f.GetDamageType(), m.GetEquipment().GetDamage().GetType()) ||
+			slices.Contains(f.GetDamageType(), m.GetEquipment().GetTwoHandedDamage().GetType())
 	}
 	return false
 }
+func facetValues(r Record, field string, filters *pb.Filters) []string {
+	if field != "saving_throw_ability" && field != "damage_type" && field != "half_on_save" && (field != "saving_throw" || r.Kind == "classes") {
+		return fieldValues(r, field)
+	}
+	m := r.Resource.GetMechanics()
+	var candidates []string
+	switch field {
+	case "saving_throw", "saving_throw_ability":
+		for _, e := range mechanicEvents(m) {
+			candidates = append(candidates, e.GetCheck().GetSave().GetAbility())
+		}
+	case "damage_type":
+		for _, e := range mechanicEvents(m) {
+			for _, effect := range e.GetEffects() {
+				candidates = append(candidates, effect.GetDamage().GetType())
+			}
+		}
+		candidates = append(candidates, m.GetEquipment().GetDamage().GetType(), m.GetEquipment().GetTwoHandedDamage().GetType())
+	case "half_on_save":
+		candidates = []string{"true", "false"}
+	}
+	query := &pb.Filters{}
+	if filters != nil {
+		query = proto.Clone(filters).(*pb.Filters)
+	}
+	var results []string
+	for _, candidate := range candidates {
+		if candidate == "" || slices.Contains(results, candidate) {
+			continue
+		}
+		switch field {
+		case "saving_throw", "saving_throw_ability":
+			query.SavingThrow = nil
+			query.SavingThrowAbility = []string{candidate}
+		case "damage_type":
+			query.DamageType = []string{candidate}
+		case "half_on_save":
+			query.HalfOnSave = proto.Bool(candidate == "true")
+		}
+		if eventsMatch(m, query) {
+			results = append(results, candidate)
+		}
+	}
+	return results
+}
+
 func matches(r, canonical Record, f *pb.Filters) bool {
 	if f == nil {
 		return true
@@ -380,7 +431,7 @@ func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListRespon
 			if field == "requires_attunement" {
 				canonical = r
 			}
-			for _, v := range fieldValues(canonical, field) {
+			for _, v := range facetValues(canonical, field, req.GetFilters()) {
 				if v != "" && !seen[v] {
 					counts[field][v]++
 					seen[v] = true

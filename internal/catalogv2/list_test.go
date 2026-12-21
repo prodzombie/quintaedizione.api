@@ -89,3 +89,46 @@ func facetCount(response *pb.ListResponse, field, value string) int32 {
 	}
 	return 0
 }
+
+func TestListCombatFacetsRespectSameEventFilters(t *testing.T) {
+	rows := []Record{
+		{Kind: "spells", Slug: "mixed", Language: "en", Data: map[string]any{"name": "Mixed"}},
+		{Kind: "spells", Slug: "unknown", Language: "en", Data: map[string]any{"name": "Unknown"}},
+	}
+	event := func(ability, damageType, success string) *pb.Event {
+		return &pb.Event{
+			Check:   &pb.Check{Check: &pb.Check_Save{Save: &pb.Save{Ability: ability}}},
+			Effects: []*pb.Effect{{Effect: &pb.Effect_Damage{Damage: &pb.Damage{Type: damageType}}, Success: success}},
+		}
+	}
+	s := New("5e", func(context.Context) ([]Record, error) { return rows, nil }, func(_ context.Context, r *pb.CatalogResource) error {
+		if r.Reference.Slug == "mixed" {
+			r.Mechanics.Events = []*pb.Event{event("dex", "fire", "half"), event("wis", "poison", "none")}
+		} else {
+			r.Mechanics.Events = []*pb.Event{event("dex", "fire", "")}
+		}
+		return nil
+	})
+	result, err := s.List(t.Context(), &pb.ListRequest{Kind: "spells", Filters: &pb.Filters{DamageType: []string{"fire"}}})
+	if err != nil || result.GetTotalCount() != 2 {
+		t.Fatalf("fire list = %v, %v", result, err)
+	}
+	for _, tc := range []struct {
+		field, value string
+		count        int32
+	}{
+		{"saving_throw_ability", "dex", 2},
+		{"saving_throw_ability", "wis", 0},
+		{"half_on_save", "true", 1},
+		{"half_on_save", "false", 0},
+	} {
+		if got := facetCount(result, tc.field, tc.value); got != tc.count {
+			t.Errorf("%s=%s count %d, want %d", tc.field, tc.value, got, tc.count)
+		}
+	}
+	no := false
+	result, err = s.List(t.Context(), &pb.ListRequest{Kind: "spells", Filters: &pb.Filters{HalfOnSave: &no}})
+	if err != nil || result.GetTotalCount() != 1 || facetCount(result, "damage_type", "poison") != 1 || facetCount(result, "damage_type", "fire") != 0 {
+		t.Errorf("half_on_save=false = %v, %v", result, err)
+	}
+}
