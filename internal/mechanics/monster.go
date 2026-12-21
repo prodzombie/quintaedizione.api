@@ -250,16 +250,8 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 							if fact := breaths[id][index]; fact != nil && len(s.Events) > 0 {
 								proto.Merge(s.Events[0], fact)
 							}
-							c.Options = append(c.Options, s)
-							continue
-						}
-						if d := damage(op); d != nil {
-							s.Effects = append(s.Effects, hurt(d, "", ""))
-						}
-						for _, raw := range objects(op["damage"]) {
-							if d := damage(raw); d != nil {
-								s.Effects = append(s.Effects, hurt(d, "", ""))
-							}
+						} else if key == "damage" {
+							addActionEvents(&s.Events, object{"attack_bonus": a["attack_bonus"], "damage": op}, attacks[id], false)
 						}
 						c.Options = append(c.Options, s)
 					}

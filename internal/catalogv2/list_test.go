@@ -170,3 +170,19 @@ func TestDragonBreathChoiceCombatFilters(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterWeaponChoiceCombatFilters(t *testing.T) {
+	rows := sourceRecords(t, "5e", "monsters", "Monsters", "guard")
+	s := New("5e", func(context.Context) ([]Record, error) { return rows, nil }, nil)
+	for _, loc := range []string{"en", "it"} {
+		ctx := cataloglanguage.WithLanguage(t.Context(), loc)
+		result, err := s.List(ctx, &pb.ListRequest{Kind: "monsters", Filters: &pb.Filters{DamageType: []string{"piercing"}}})
+		if err != nil || result.GetTotalCount() != 1 || facetCount(result, "damage_type", "piercing") != 1 || facetCount(result, "half_on_save", "true") != 0 {
+			t.Fatalf("%s piercing = %v, %v", loc, result, err)
+		}
+		result, err = s.List(ctx, &pb.ListRequest{Kind: "monsters", Filters: &pb.Filters{DamageType: []string{"piercing"}, SavingThrowAbility: []string{"dex"}}})
+		if err != nil || result.GetTotalCount() != 0 {
+			t.Fatalf("%s piercing/dex = %v, %v", loc, result, err)
+		}
+	}
+}
