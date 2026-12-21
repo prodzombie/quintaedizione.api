@@ -41,13 +41,31 @@ func supplement(m *v2.Mechanics, edition, kind, slug string) {
 	if s == nil {
 		return
 	}
-	if len(s.Events) > 0 {
+	var triggers map[string][]string
+	if kind == "spells" && len(s.Events) > 0 {
+		triggers = map[string][]string{}
+		for _, e := range m.Events {
+			if save := e.GetCheck().GetSave(); save != nil {
+				triggers[save.Ability] = append(triggers[save.Ability], e.Note)
+			}
+		}
 		m.Events = nil
 	}
 	if len(s.Areas) > 0 {
 		m.Areas = nil
 	}
 	proto.Merge(m, s)
+	if len(triggers) > 0 {
+		for _, e := range m.Events {
+			ability := e.GetCheck().GetSave().GetAbility()
+			if notes := triggers[ability]; len(notes) > 0 {
+				e.Note = notes[0]
+				if len(notes) > 1 {
+					triggers[ability] = notes[1:]
+				}
+			}
+		}
+	}
 }
 func projectItem(m *v2.Mechanics, o object) {
 	m.Attunement = boolPtr(o["attunement"])

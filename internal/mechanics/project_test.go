@@ -5,8 +5,10 @@ import (
 )
 
 func TestWallOfIceEvents(t *testing.T) {
-	m := Project("5e", "spells", map[string]any{"slug": "wall-of-ice", "level": 6.0})
-	if len(m.Events) != 2 || m.Events[0].Check.GetSave().Ability != "dex" || m.Events[1].Check.GetSave().Ability != "con" || m.Events[1].Effects[0].GetDamage().Amount.GetProgression().Thresholds[0].Value.GetDice().Terms[0].Count != 5 {
+	m := Project("5e", "spells", map[string]any{"slug": "wall-of-ice", "level": 6.0,
+		"dc":                       map[string]any{"dc_type": map[string]any{"slug": "dex"}, "trigger": "Appears"},
+		"additional_saving_throws": []any{map[string]any{"dc_type": map[string]any{"slug": "con"}, "trigger": "Crosses"}}})
+	if len(m.Events) != 2 || m.Events[0].Note != "Appears" || m.Events[1].Note != "Crosses" || m.Events[0].Check.GetSave().Ability != "dex" || m.Events[1].Check.GetSave().Ability != "con" || m.Events[1].Effects[0].GetDamage().Amount.GetProgression().Thresholds[0].Value.GetDice().Terms[0].Count != 5 {
 		t.Fatalf("unpaired wall effects: %v", m)
 	}
 }
