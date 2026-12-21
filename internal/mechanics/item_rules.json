@@ -1778,6 +1778,82 @@
           ]
         }
       ]
+    },
+    "dragon-slayer": {
+      "events": [
+        {
+          "id": "extra-damage",
+          "when": "weapon_hit",
+          "target": "target_dragon",
+          "effects": [
+            {
+              "damage": {
+                "type_source": "weapon",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 3,
+                        "sides": 6
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
+            }
+          ]
+        }
+      ]
+    },
+    "giant-slayer": {
+      "events": [
+        {
+          "id": "extra-damage",
+          "when": "weapon_hit",
+          "target": "target_giant",
+          "effects": [
+            {
+              "damage": {
+                "type_source": "weapon",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 2,
+                        "sides": 6
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
+            }
+          ]
+        },
+        {
+          "id": "knockdown",
+          "when": "weapon_hit",
+          "target": "target_giant",
+          "check": {
+            "save": {
+              "ability": "str",
+              "dc": {
+                "fixed": 15
+              }
+            },
+            "actor": "target"
+          },
+          "effects": [
+            {
+              "outcome": "failure",
+              "condition": {
+                "condition": "prone"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "5e": {

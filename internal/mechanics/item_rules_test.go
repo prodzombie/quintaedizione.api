@@ -203,3 +203,30 @@ func TestExtradimensionalGates(t *testing.T) {
 		}
 	}
 }
+
+func TestSlayerWeapons(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for creature, count := range map[string]int32{"dragon": 3, "giant": 2} {
+			m := Project(edition, "magic-items", map[string]any{"slug": creature + "-slayer"})
+			if len(m.Events) == 0 {
+				t.Errorf("%s %s slayer missing hit", edition, creature)
+				continue
+			}
+			hit := m.Events[0]
+			damage := hit.Effects[0].GetDamage()
+			if hit.When != "weapon_hit" || hit.Target != "target_"+creature || hit.Check != nil || damage.GetTypeSource() != "weapon" || damage.Amount.GetDice().Terms[0].Count != count || damage.Amount.GetDice().Terms[0].Sides != 6 {
+				t.Errorf("%s %s hit = %v", edition, creature, hit)
+			}
+			if creature == "giant" {
+				if len(m.Events) != 2 {
+					t.Fatalf("%s knockdown missing", edition)
+				}
+				knockdown := m.Events[1]
+				save := knockdown.Check.GetSave()
+				if knockdown.When != hit.When || knockdown.Target != hit.Target || save.GetAbility() != "str" || save.GetDc().GetFixed() != 15 || knockdown.Effects[0].Outcome != "failure" || knockdown.Effects[0].GetCondition().GetCondition() != "prone" {
+					t.Errorf("%s knockdown = %v", edition, knockdown)
+				}
+			}
+		}
+	}
+}
