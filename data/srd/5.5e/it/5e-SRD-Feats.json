@@ -148,7 +148,7 @@
     "type": "epic-boon",
     "prerequisites": {
       "minimum_level": 19,
-      "feature_named": "Stile di combattimento"
+      "feature_named": "Incantesimi"
     },
     "description": "Il personaggio ottiene i seguenti benefici. \n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Intelligenza, Saggezza o Carisma aumenta di 1, fino a un massimo di 30. \n**Lancio libero.** Quando lancia un incantesimo con uno slot di livello da 1 a 4, tira 1d4. Se il risultato corrisponde al livello dello slot, questo non verrà consumato."
   },

@@ -29,3 +29,40 @@ func TestGrapplerScoreRequirements(t *testing.T) {
 		}
 	}
 }
+
+func TestNamedFeatureRequirements(t *testing.T) {
+	for _, language := range []string{"en", "it"} {
+		features := map[string]bool{}
+		for _, record := range catalogRecords(t, "5.5e", language, "Features") {
+			features[str(record["name"])] = true
+		}
+		count := 0
+		for _, record := range catalogRecords(t, "5.5e", language, "Feats") {
+			name := str(obj(record["prerequisites"])["feature_named"])
+			if name == "" {
+				continue
+			}
+			count++
+			if !features[name] {
+				t.Fatalf("%s %s: missing feature title %q", language, slug(record), name)
+			}
+			want := "feature_named.fighting_style"
+			if slug(record) == "boon-of-spell-recall" {
+				want = "feature_named.spellcasting"
+			}
+			m := Project("5.5e", "feats", record)
+			found := false
+			for _, r := range m.Requirements {
+				if r.GetCondition() == want {
+					found = true
+				}
+			}
+			if !found {
+				t.Fatalf("%s %s: expected %s: %v", language, slug(record), want, m.Requirements)
+			}
+		}
+		if count != 5 {
+			t.Fatalf("%s named prerequisites checked = %d", language, count)
+		}
+	}
+}

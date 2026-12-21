@@ -96,6 +96,12 @@ func abilityBonus(o object) *v2.Modifier {
 func requirements(v any) []*v2.Requirement {
 	var out []*v2.Requirement
 	for _, p := range objects(v) {
+		switch str(p["feature_named"]) {
+		case "Fighting Style", "Stile di combattimento":
+			out = append(out, requirementCondition("feature_named.fighting_style"))
+		case "Spellcasting", "Incantesimi":
+			out = append(out, requirementCondition("feature_named.spellcasting"))
+		}
 		if a := refSlug(p["ability_score"]); a != "" {
 			if n := value(p["minimum_score"]); n != nil {
 				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: a, Comparison: "at_least", Value: n}}})
