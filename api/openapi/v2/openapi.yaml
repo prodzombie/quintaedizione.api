@@ -858,6 +858,9 @@
           },
           "type": {
             "type": "string"
+          },
+          "type_source": {
+            "type": "string"
           }
         },
         "type": "object"

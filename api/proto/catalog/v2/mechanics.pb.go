@@ -1565,6 +1565,7 @@ type Damage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	Amount        *Value                 `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	TypeSource    string                 `protobuf:"bytes,3,opt,name=type_source,json=typeSource,proto3" json:"type_source,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1611,6 +1612,13 @@ func (x *Damage) GetAmount() *Value {
 		return x.Amount
 	}
 	return nil
+}
+
+func (x *Damage) GetTypeSource() string {
+	if x != nil {
+		return x.TypeSource
+	}
+	return ""
 }
 
 type Healing struct {
@@ -3729,10 +3737,12 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"dimensions\x125\n" +
 	"\n" +
 	"statistics\x18\a \x03(\v2\x15.catalog.v2.StatValueR\n" +
-	"statistics\"G\n" +
+	"statistics\"h\n" +
 	"\x06Damage\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12)\n" +
-	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\"R\n" +
+	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\x12\x1f\n" +
+	"\vtype_source\x18\x03 \x01(\tR\n" +
+	"typeSource\"R\n" +
 	"\aHealing\x12)\n" +
 	"\x06amount\x18\x01 \x01(\v2\x11.catalog.v2.ValueR\x06amount\x12\x1c\n" +
 	"\ttemporary\x18\x02 \x01(\bR\ttemporary\"G\n" +

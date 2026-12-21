@@ -15788,7 +15788,7 @@
             "effects": [
               {
                 "damage": {
-                  "type": "weapon",
+                  "type_source": "weapon",
                   "amount": {
                     "dice": {
                       "terms": [
@@ -22450,7 +22450,6 @@
             "effects": [
               {
                 "damage": {
-                  "type": "",
                   "amount": {
                     "statistic": "damage_taken_by_target"
                   }
@@ -26194,7 +26193,6 @@
             "effects": [
               {
                 "damage": {
-                  "type": "",
                   "amount": {
                     "dice": {
                       "terms": [
@@ -42605,7 +42603,7 @@
             "effects": [
               {
                 "damage": {
-                  "type": "weapon",
+                  "type_source": "weapon",
                   "amount": {
                     "dice": {
                       "terms": [
@@ -49650,7 +49648,6 @@
             "effects": [
               {
                 "damage": {
-                  "type": "",
                   "amount": {
                     "statistic": "damage_taken_by_target"
                   }

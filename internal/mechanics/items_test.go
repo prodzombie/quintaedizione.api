@@ -46,3 +46,13 @@ func TestMagicItemEffects(t *testing.T) {
 		t.Fatalf("2024 healing variants = %v", potions)
 	}
 }
+
+func TestWeaponDamageType(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		m := Project(edition, "magic-items", map[string]any{"slug": "vicious-weapon"})
+		damage := m.Events[0].Effects[0].GetDamage()
+		if damage.GetType() != "" || damage.GetTypeSource() != "weapon" {
+			t.Errorf("%s vicious weapon damage = %v", edition, damage)
+		}
+	}
+}

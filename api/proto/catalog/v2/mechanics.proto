@@ -132,6 +132,7 @@ message Area {
 message Damage {
   string type = 1;
   Value amount = 2;
+  string type_source = 3;
 }
 message Healing {
   Value amount = 1;
