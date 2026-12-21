@@ -920,35 +920,6 @@
               "condition": "active"
             }
           }
-        ],
-        "resources": [
-          {
-            "id": "minutes",
-            "capacity": {
-              "fixed": 10
-            },
-            "recovery": [
-              {
-                "when": "long_rest",
-                "amount": {
-                  "fixed": 10
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "minutes",
-                "amount": {
-                  "statistic": "minutes_used"
-                }
-              }
-            ]
-          }
         ]
       },
       "boots-of-striding-and-springing": {
@@ -6280,72 +6251,10 @@
       },
       "nine-lives-stealer": {
         "attunement": true,
-        "modifiers": [
-          {
-            "statistic": "attack_bonus",
-            "operation": "add",
-            "value": {
-              "fixed": 2
-            },
-            "target": "weapon",
-            "stacking": "same_source_once"
-          },
-          {
-            "statistic": "attack_damage",
-            "operation": "add",
-            "value": {
-              "fixed": 2
-            },
-            "target": "weapon",
-            "stacking": "same_source_once"
-          }
-        ],
-        "resources": [
-          {
-            "id": "charges",
-            "capacity": {
-              "dice": {
-                "terms": [
-                  {
-                    "count": 1,
-                    "sides": 8
-                  }
-                ],
-                "bonus": 1
-              }
-            }
-          }
-        ],
         "events": [
           {
             "id": "life-steal",
-            "when": "critical_hit",
-            "effects": [
-              {
-                "end": "kill",
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "nonconstruct_nonundead_below_100_hp",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                },
-                "when": "target_slain"
-              }
-            ]
+            "when": "critical_hit"
           }
         ]
       },
@@ -24216,35 +24125,6 @@
               "condition": "active"
             }
           }
-        ],
-        "resources": [
-          {
-            "id": "minutes",
-            "capacity": {
-              "fixed": 10
-            },
-            "recovery": [
-              {
-                "when": "long_rest",
-                "amount": {
-                  "fixed": 10
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "minutes",
-                "amount": {
-                  "statistic": "minutes_used"
-                }
-              }
-            ]
-          }
         ]
       },
       "winged-boots": {
@@ -30860,72 +30740,10 @@
         ]
       },
       "nine-lives-stealer": {
-        "modifiers": [
-          {
-            "statistic": "attack_bonus",
-            "operation": "add",
-            "value": {
-              "fixed": 2
-            },
-            "target": "weapon",
-            "stacking": "same_source_once"
-          },
-          {
-            "statistic": "attack_damage",
-            "operation": "add",
-            "value": {
-              "fixed": 2
-            },
-            "target": "weapon",
-            "stacking": "same_source_once"
-          }
-        ],
-        "resources": [
-          {
-            "id": "charges",
-            "capacity": {
-              "dice": {
-                "terms": [
-                  {
-                    "count": 1,
-                    "sides": 8
-                  }
-                ],
-                "bonus": 1
-              }
-            }
-          }
-        ],
         "events": [
           {
             "id": "life-steal",
-            "when": "natural_20",
-            "effects": [
-              {
-                "end": "kill",
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "nonconstruct_nonundead_below_100_hp",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                },
-                "when": "target_slain"
-              }
-            ]
+            "when": "natural_20"
           }
         ]
       },
