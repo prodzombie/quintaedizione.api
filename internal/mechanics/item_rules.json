@@ -1733,6 +1733,7 @@
             {
               "count": 2,
               "id": "lever",
+              "up_to": true,
               "options": [
                 {
                   "id": "lever_1_up",
@@ -10173,6 +10174,7 @@
             {
               "count": 2,
               "id": "lever",
+              "up_to": true,
               "options": [
                 {
                   "id": "lever_1_up",

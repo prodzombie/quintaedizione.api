@@ -180,7 +180,7 @@ func TestApparatusLevers(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		m := Project(edition, "magic-items", map[string]any{"slug": "apparatus-of-the-crab"})
 		choices := m.Actions[0].Choices
-		if len(choices) != 1 || choices[0].Count != 2 || len(choices[0].Options) != 20 {
+		if len(choices) != 1 || choices[0].Count != 2 || !choices[0].UpTo || len(choices[0].Options) != 20 {
 			t.Errorf("%s levers = %v", edition, choices)
 			continue
 		}
