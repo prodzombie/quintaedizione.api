@@ -2,6 +2,7 @@ package catalogv2
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
@@ -61,7 +62,7 @@ func (s *Service) Search(ctx context.Context, req *pb.SearchRequest) (*pb.Search
 	docs := p.documents[cataloglanguage.FromContext(ctx)]
 	seen := map[string]bool{}
 	for _, doc := range docs {
-		if len(req.GetKinds()) > 0 && !includes(req.GetKinds(), doc.ResourceType) {
+		if len(req.GetKinds()) > 0 && !slices.Contains(req.GetKinds(), doc.ResourceType) {
 			continue
 		}
 		for _, text := range []string{doc.Name, doc.Slug, doc.EnglishName} {
@@ -76,7 +77,7 @@ func (s *Service) Search(ctx context.Context, req *pb.SearchRequest) (*pb.Search
 		}
 	}
 	for _, doc := range docs {
-		if len(req.GetKinds()) > 0 && !includes(req.GetKinds(), doc.ResourceType) {
+		if len(req.GetKinds()) > 0 && !slices.Contains(req.GetKinds(), doc.ResourceType) {
 			continue
 		}
 		if seen[doc.ResourceType+":"+doc.Slug] {

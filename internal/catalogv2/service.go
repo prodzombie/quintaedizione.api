@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -25,7 +26,8 @@ var Kinds = []string{"ability-scores", "alignments", "backgrounds", "classes", "
 type Record struct {
 	Kind, Slug, Language string
 	Edition              string
-	Data                 map[string]any
+	Data                 map[string]any `json:"-"`
+	Resource             *pb.CatalogResource
 	Document             *searchpb.SearchDocument
 }
 
@@ -57,12 +59,7 @@ func New(edition string, load Loader, detail DetailLoader) *Service {
 func key(lang, kind, slug string) string { return lang + "\x00" + kind + "\x00" + slug }
 
 func knownKind(kind string) bool {
-	for _, k := range Kinds {
-		if k == kind {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(Kinds, kind)
 }
 
 func validReference(ref *pb.Reference) error {
@@ -92,15 +89,20 @@ func (s *Service) current(ctx context.Context) (*snapshot, error) {
 	sort.Slice(rows, func(i, j int) bool {
 		return key(rows[i].Language, rows[i].Kind, rows[i].Slug) < key(rows[j].Language, rows[j].Kind, rows[j].Slug)
 	})
+	for i := range rows {
+		r := &rows[i]
+		r.Edition = s.edition
+		r.Resource, err = s.resource(cataloglanguage.WithLanguage(ctx, r.Language), *r)
+		if err != nil {
+			return nil, err
+		}
+	}
 	encoded, err := json.Marshal(rows)
 	if err != nil {
 		return nil, status.Error(codes.Internal, "cannot encode catalog revision")
 	}
 	digest := sha256.Sum256(append([]byte(s.edition+"\x00"), encoded...))
 	p := &snapshot{revision: fmt.Sprintf("%x", digest), records: map[string][]Record{}, byID: map[string]Record{}, outgoing: map[string][]*pb.CatalogRelation{}, incoming: map[string][]*pb.CatalogRelation{}, documents: map[string][]*searchpb.SearchDocument{}}
-	for i := range rows {
-		rows[i].Edition = s.edition
-	}
 	for _, r := range rows {
 		p.records[r.Language] = append(p.records[r.Language], r)
 		p.byID[key(r.Language, r.Kind, r.Slug)] = r
@@ -200,11 +202,7 @@ func (s *Service) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse,
 	if !ok {
 		return nil, status.Error(codes.NotFound, "resource not found")
 	}
-	result, err := s.resource(ctx, row)
-	if err != nil {
-		return nil, err
-	}
-	return &pb.GetResponse{Resource: result, Revision: p.revision}, nil
+	return &pb.GetResponse{Resource: row.Resource, Revision: p.revision}, nil
 }
 
 func (s *Service) BatchGet(ctx context.Context, req *pb.BatchGetRequest) (*pb.BatchGetResponse, error) {
@@ -222,18 +220,12 @@ func (s *Service) BatchGet(ctx context.Context, req *pb.BatchGetRequest) (*pb.Ba
 	}
 	lang := cataloglanguage.FromContext(ctx)
 	response := &pb.BatchGetResponse{Revision: p.revision}
-	loaded := map[string]*pb.CatalogResource{}
+
 	for _, ref := range req.GetReferences() {
 		id := key(lang, ref.Kind, ref.Slug)
 		item := &pb.BatchGetItem{Reference: ref}
 		if row, ok := p.byID[id]; ok {
-			if loaded[id] == nil {
-				loaded[id], err = s.resource(ctx, row)
-				if err != nil {
-					return nil, err
-				}
-			}
-			item.Resource = loaded[id]
+			item.Resource = row.Resource
 		} else {
 			item.Missing = true
 		}

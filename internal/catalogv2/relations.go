@@ -4,12 +4,13 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
-	"github.com/prodzombie/quintaedizione.api/internal/mechanics"
+
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
@@ -108,7 +109,7 @@ func relationsFor(p *snapshot, r Record) []*pb.CatalogRelation {
 		}
 	}
 	walk(r.Data, "", "")
-	m := mechanics.Project(r.Edition, r.Language, r.Kind, r.Data)
+	m := r.Resource.Mechanics
 	addGrants := func(grants []*pb.Grant, path string) {
 		for i, g := range grants {
 			if ref := g.GetCast().GetSpell(); ref != nil {
@@ -144,11 +145,11 @@ func (s *Service) ListRelated(ctx context.Context, req *pb.ListRelatedRequest) (
 		return nil, err
 	}
 	lang := cataloglanguage.FromContext(ctx)
-	if _, ok := p.byID[key(lang, ref.Kind, ref.Slug)]; !ok {
+	id := key(lang, ref.Kind, ref.Slug)
+	if _, ok := p.byID[id]; !ok {
 		return nil, status.Error(codes.NotFound, "resource not found")
 	}
 	rows := []*pb.CatalogRelation{}
-	id := key(lang, ref.Kind, ref.Slug)
 	candidates := []*pb.CatalogRelation{}
 	if direction != "incoming" {
 		candidates = append(candidates, p.outgoing[id]...)
@@ -157,12 +158,10 @@ func (s *Service) ListRelated(ctx context.Context, req *pb.ListRelatedRequest) (
 		candidates = append(candidates, p.incoming[id]...)
 	}
 	for _, r := range candidates {
-		if len(req.GetRelations()) > 0 && !includes(req.GetRelations(), r.Relation) {
+		if len(req.GetRelations()) > 0 && !slices.Contains(req.GetRelations(), r.Relation) {
 			continue
 		}
-		if ((direction != "incoming") && proto.Equal(r.Source, ref)) || ((direction == "incoming" || direction == "both") && proto.Equal(r.Target, ref)) {
-			rows = append(rows, r)
-		}
+		rows = append(rows, r)
 	}
 	scope := proto.Clone(req).(*pb.ListRelatedRequest)
 	scope.PageToken = ""
@@ -197,7 +196,8 @@ func (s *Service) GetProgression(ctx context.Context, req *pb.GetProgressionRequ
 		return nil, err
 	}
 	lang := cataloglanguage.FromContext(ctx)
-	if _, ok := p.byID[key(lang, ref.Kind, ref.Slug)]; !ok {
+	id := key(lang, ref.Kind, ref.Slug)
+	if _, ok := p.byID[id]; !ok {
 		return nil, status.Error(codes.NotFound, "resource not found")
 	}
 	result := &pb.GetProgressionResponse{Revision: p.revision}
@@ -237,10 +237,7 @@ func (s *Service) GetProgression(ctx context.Context, req *pb.GetProgressionRequ
 	})
 	seen := map[string]bool{}
 	for _, r := range rows {
-		res, err := s.resource(ctx, r)
-		if err != nil {
-			return nil, err
-		}
+		res := r.Resource
 		if r.Kind == "levels" {
 			result.Events = append(result.Events, res)
 		} else {
@@ -249,12 +246,9 @@ func (s *Service) GetProgression(ctx context.Context, req *pb.GetProgressionRequ
 		}
 	}
 	for _, r := range rows {
-		for _, rel := range relationsFor(p, r) {
+		for _, rel := range p.outgoing[key(lang, r.Kind, r.Slug)] {
 			if rel.Target.Kind == "features" && !seen[rel.Target.Slug] {
-				res, err := s.resource(ctx, p.byID[key(lang, "features", rel.Target.Slug)])
-				if err != nil {
-					return nil, err
-				}
+				res := p.byID[key(lang, "features", rel.Target.Slug)].Resource
 				result.Definitions = append(result.Definitions, res)
 				seen[rel.Target.Slug] = true
 			}

@@ -41,7 +41,7 @@ func TestListCursorAndBatchIdentity(t *testing.T) {
 	if err != nil || len(batch.GetItems()) != 3 || !batch.GetItems()[2].GetMissing() {
 		t.Fatalf("batch = %v, %v", batch, err)
 	}
-	if batch.GetItems()[0].GetResource().GetData().GetFields()["level"].GetNumberValue() != 0 || batch.GetItems()[1].GetResource().GetReference().GetKind() != "weapon-properties" {
+	if batch.GetItems()[0].GetResource().GetData().GetFields()["level"].AsInterface() != float64(0) || batch.GetItems()[1].GetResource().GetReference().GetKind() != "weapon-properties" {
 		t.Fatal("lost typed identity or zero")
 	}
 }
@@ -69,6 +69,7 @@ func TestHTTPAndGRPCShareSnapshotAndFilters(t *testing.T) {
 	router := chi.NewRouter()
 	router.Use(platformhttp.CatalogLanguage)
 	srv.MountHTTP(router)
+	doc, info := &pb.GetResponse{}, &pb.GetCatalogInfoResponse{}
 	for _, tc := range []struct {
 		path   string
 		result proto.Message
@@ -80,10 +81,10 @@ func TestHTTPAndGRPCShareSnapshotAndFilters(t *testing.T) {
 		{"/catalog/rules/combat/related", &pb.ListRelatedResponse{}, func() (proto.Message, error) {
 			return c.ListRelated(ctx, &pb.ListRelatedRequest{Reference: &pb.Reference{Kind: "rules", Slug: "combat"}})
 		}},
-		{"/catalog/spells/light", &pb.GetResponse{}, func() (proto.Message, error) {
+		{"/catalog/spells/light", doc, func() (proto.Message, error) {
 			return c.Get(ctx, &pb.GetRequest{Reference: &pb.Reference{Kind: "spells", Slug: "light"}})
 		}},
-		{"/catalog:info", &pb.GetCatalogInfoResponse{}, func() (proto.Message, error) { return c.GetCatalogInfo(ctx, &pb.GetCatalogInfoRequest{}) }},
+		{"/catalog:info", info, func() (proto.Message, error) { return c.GetCatalogInfo(ctx, &pb.GetCatalogInfoRequest{}) }},
 		{"/catalog:searchDocuments", &pb.ListSearchDocumentsResponse{}, func() (proto.Message, error) { return c.ListSearchDocuments(ctx, &pb.ListSearchDocumentsRequest{}) }},
 		{"/catalog:search?q=light", &pb.SearchResponse{}, func() (proto.Message, error) { return c.Search(ctx, &pb.SearchRequest{Query: "light"}) }},
 	} {
@@ -104,12 +105,7 @@ func TestHTTPAndGRPCShareSnapshotAndFilters(t *testing.T) {
 			}
 		})
 	}
-	info, err := c.GetCatalogInfo(ctx, &pb.GetCatalogInfoRequest{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	doc, err := c.Get(ctx, &pb.GetRequest{Reference: &pb.Reference{Kind: "spells", Slug: "light"}})
-	if err != nil || doc.GetRevision() != info.GetRevision() || doc.GetResource().GetName() != "Luce" {
+	if doc.GetRevision() != info.GetRevision() || doc.GetResource().GetName() != "Luce" {
 		t.Fatalf("snapshot: %v %v", doc, err)
 	}
 }
@@ -123,5 +119,28 @@ func TestContainerContentsResolveToEquipment(t *testing.T) {
 	related, err := s.ListRelated(t.Context(), &pb.ListRelatedRequest{Reference: &pb.Reference{Kind: "equipment", Slug: "pack"}})
 	if err != nil || len(related.GetItems()) != 1 || related.GetItems()[0].GetTarget().GetSlug() != "rope" {
 		t.Fatalf("related: %v %v", related, err)
+	}
+}
+
+func TestCatalogRevisionIncludesTypedDetails(t *testing.T) {
+	name := "First"
+	load := func(context.Context) ([]Record, error) {
+		return []Record{{Kind: "traits", Slug: "alert", Language: "en", Data: map[string]any{"slug": "alert"}}}, nil
+	}
+	detail := func(_ context.Context, r *pb.CatalogResource) error { r.GetTrait().Name = name; return nil }
+	s := New("5e", load, detail)
+	info, err := s.GetCatalogInfo(t.Context(), &pb.GetCatalogInfoRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	name = "Second"
+	req := &pb.GetRequest{Reference: &pb.Reference{Kind: "traits", Slug: "alert"}}
+	first, err := s.Get(t.Context(), req)
+	if err != nil || first.GetRevision() != info.Revision || first.GetResource().GetTrait().GetName() != "First" {
+		t.Fatalf("old revision = %v, %v", first, err)
+	}
+	second, err := New("5e", load, detail).Get(t.Context(), req)
+	if err != nil || second.GetRevision() == info.Revision {
+		t.Fatalf("new revision = %v, %v", second, err)
 	}
 }

@@ -4,13 +4,14 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
-	"github.com/prodzombie/quintaedizione.api/internal/mechanics"
+
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
@@ -114,12 +115,7 @@ func allowedFilter(kind, field string) bool {
 	if field == "name" || field == "source" || field == "type" {
 		return true
 	}
-	for _, k := range filterKinds[field] {
-		if k == kind {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(filterKinds[field], kind)
 }
 func values(v any) []string {
 	if a := array(v); a != nil {
@@ -177,14 +173,6 @@ func fieldValues(r Record, field string) []string {
 	}
 	return values(d[field])
 }
-func includes(values []string, expected string) bool {
-	for _, v := range values {
-		if v == expected {
-			return true
-		}
-	}
-	return false
-}
 func listValues(l protoreflect.List) []string {
 	out := make([]string, 0, l.Len())
 	for i := 0; i < l.Len(); i++ {
@@ -228,8 +216,8 @@ func validFilters(kind string, f *pb.Filters) error {
 			return status.Error(codes.InvalidArgument, "filters.challenge_rating: out of range")
 		}
 	}
-	for _, ability := range append(append([]string{}, f.Ability...), append(f.SavingThrow, f.SavingThrowAbility...)...) {
-		if !includes([]string{"str", "dex", "con", "int", "wis", "cha"}, ability) {
+	for _, ability := range slices.Concat(f.Ability, f.SavingThrow, f.SavingThrowAbility) {
+		if !slices.Contains([]string{"str", "dex", "con", "int", "wis", "cha"}, ability) {
 			return status.Error(codes.InvalidArgument, "filters.ability: invalid abbreviation")
 		}
 	}
@@ -239,16 +227,13 @@ func validFilters(kind string, f *pb.Filters) error {
 	return err
 }
 func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
-	save := append(append([]string{}, f.GetSavingThrowAbility()...), f.GetSavingThrow()...)
-	if len(save) == 0 && len(f.GetDamageType()) == 0 && f.HalfOnSave == nil {
-		return true
-	}
+	save := slices.Concat(f.GetSavingThrowAbility(), f.GetSavingThrow())
 	events := append([]*pb.Event{}, m.GetEvents()...)
 	for _, a := range m.GetActions() {
 		events = append(events, a.GetEvents()...)
 	}
 	for _, e := range events {
-		if len(save) > 0 && !includes(save, e.GetCheck().GetSave().GetAbility()) {
+		if len(save) > 0 && !slices.Contains(save, e.GetCheck().GetSave().GetAbility()) {
 			continue
 		}
 		if len(f.GetDamageType()) == 0 && f.HalfOnSave == nil {
@@ -258,7 +243,7 @@ func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
 			if effect.GetDamage() == nil {
 				continue
 			}
-			if len(f.GetDamageType()) > 0 && !includes(f.GetDamageType(), effect.GetDamage().GetType()) {
+			if len(f.GetDamageType()) > 0 && !slices.Contains(f.GetDamageType(), effect.GetDamage().GetType()) {
 				continue
 			}
 			if f.HalfOnSave != nil && (effect.GetSuccess() == "" || (effect.GetSuccess() == "half") != *f.HalfOnSave) {
@@ -268,11 +253,11 @@ func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
 		}
 	}
 	if len(save) == 0 && f.HalfOnSave == nil && m.GetEquipment().GetDamage() != nil {
-		return includes(f.GetDamageType(), m.GetEquipment().GetDamage().GetType())
+		return slices.Contains(f.GetDamageType(), m.GetEquipment().GetDamage().GetType())
 	}
 	return false
 }
-func matches(edition string, r Record, f *pb.Filters) bool {
+func matches(r Record, f *pb.Filters) bool {
 	if f == nil {
 		return true
 	}
@@ -281,35 +266,25 @@ func matches(edition string, r Record, f *pb.Filters) bool {
 		name := string(d.Name())
 		switch name {
 		case "saving_throw":
-			if r.Kind == "classes" {
-				valid = false
-				for _, option := range fieldValues(r, name) {
-					if includes(f.GetSavingThrow(), option) {
-						valid = true
-						break
-					}
-				}
-				return valid
+			if r.Kind != "classes" {
+				return true
 			}
-			return true
+			fallthrough
+		default:
+			options := fieldValues(r, name)
+			valid = false
+			for _, wanted := range listValues(v.List()) {
+				if name == "name" && strings.Contains(strings.ToLower(recordName(r)), strings.ToLower(wanted)) || slices.Contains(options, invariant(wanted)) {
+					valid = true
+					break
+				}
+			}
 		case "saving_throw_ability", "damage_type", "half_on_save":
 			return true
 		case "min_cr", "max_cr":
 			n := number(r.Data["challenge_rating"])
 			valid = n != nil && ((name == "min_cr" && *n >= v.Float()) || (name == "max_cr" && *n <= v.Float()))
-		default:
-			options := fieldValues(r, name)
-			valid = false
-			for _, wanted := range listValues(v.List()) {
-				if name == "name" && strings.Contains(strings.ToLower(recordName(r)), strings.ToLower(wanted)) {
-					valid = true
-					break
-				}
-				if includes(options, invariant(wanted)) {
-					valid = true
-					break
-				}
-			}
+
 		}
 		return valid
 	})
@@ -322,7 +297,7 @@ func matches(edition string, r Record, f *pb.Filters) bool {
 	if len(f.SavingThrow) == 0 && len(f.SavingThrowAbility) == 0 && len(f.DamageType) == 0 && f.HalfOnSave == nil {
 		return true
 	}
-	return eventsMatch(mechanics.Project(edition, r.Language, r.Kind, r.Data), f)
+	return eventsMatch(r.Resource.Mechanics, f)
 }
 
 func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListResponse, error) {
@@ -344,7 +319,7 @@ func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListRespon
 	lang := cataloglanguage.FromContext(ctx)
 	rows := []Record{}
 	for _, r := range p.records[lang] {
-		if r.Kind == kind && matches(s.edition, r, req.GetFilters()) {
+		if r.Kind == kind && matches(r, req.GetFilters()) {
 			rows = append(rows, r)
 		}
 	}
