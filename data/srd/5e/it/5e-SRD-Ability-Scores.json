@@ -1,6 +1,6 @@
 [
   {
-    "index": "str",
+    "slug": "str",
     "name": "FOR",
     "full_name": "Forza",
     "desc": [
@@ -10,14 +10,12 @@
     "skills": [
       {
         "name": "Atletica",
-        "index": "athletics",
-        "url": "/api/2014/skills/athletics"
+        "slug": "athletics"
       }
-    ],
-    "url": "/api/2014/ability-scores/str"
+    ]
   },
   {
-    "index": "dex",
+    "slug": "dex",
     "name": "DES",
     "full_name": "Destrezza",
     "desc": [
@@ -27,35 +25,30 @@
     "skills": [
       {
         "name": "Acrobazia",
-        "index": "acrobatics",
-        "url": "/api/2014/skills/acrobatics"
+        "slug": "acrobatics"
       },
       {
         "name": "Rapidità di Mano",
-        "index": "sleight-of-hand",
-        "url": "/api/2014/skills/sleight-of-hand"
+        "slug": "sleight-of-hand"
       },
       {
         "name": "Furtività",
-        "index": "stealth",
-        "url": "/api/2014/skills/stealth"
+        "slug": "stealth"
       }
-    ],
-    "url": "/api/2014/ability-scores/dex"
+    ]
   },
   {
-    "index": "con",
+    "slug": "con",
     "name": "COS",
     "full_name": "Costituzione",
     "desc": [
       "La Costituzione misura la salute, la resistenza fisica e l'energia vitale del personaggio.",
       "Le prove di Costituzione sono rare: nessuna abilità viene applicata a queste prove, in quanto la resistenza rappresentata da questa caratteristica è principalmente una dote passiva e non richiede uno sforzo specifico da parte di un personaggio o di un mostro."
     ],
-    "skills": [],
-    "url": "/api/2014/ability-scores/con"
+    "skills": []
   },
   {
-    "index": "int",
+    "slug": "int",
     "name": "INT",
     "full_name": "Intelligenza",
     "desc": [
@@ -65,34 +58,28 @@
     "skills": [
       {
         "name": "Arcano",
-        "index": "arcana",
-        "url": "/api/2014/skills/arcana"
+        "slug": "arcana"
       },
       {
         "name": "Storia",
-        "index": "history",
-        "url": "/api/2014/skills/history"
+        "slug": "history"
       },
       {
         "name": "Indagare",
-        "index": "investigation",
-        "url": "/api/2014/skills/investigation"
+        "slug": "investigation"
       },
       {
         "name": "Natura",
-        "index": "nature",
-        "url": "/api/2014/skills/nature"
+        "slug": "nature"
       },
       {
         "name": "Religione",
-        "index": "religion",
-        "url": "/api/2014/skills/religion"
+        "slug": "religion"
       }
-    ],
-    "url": "/api/2014/ability-scores/int"
+    ]
   },
   {
-    "index": "wis",
+    "slug": "wis",
     "name": "SAG",
     "full_name": "Saggezza",
     "desc": [
@@ -102,34 +89,28 @@
     "skills": [
       {
         "name": "Addestrare Animali",
-        "index": "animal-handling",
-        "url": "/api/2014/skills/animal-handling"
+        "slug": "animal-handling"
       },
       {
         "name": "Intuizione",
-        "index": "insight",
-        "url": "/api/2014/skills/insight"
+        "slug": "insight"
       },
       {
         "name": "Medicina",
-        "index": "medicine",
-        "url": "/api/2014/skills/medicine"
+        "slug": "medicine"
       },
       {
         "name": "Percezione",
-        "index": "perception",
-        "url": "/api/2014/skills/perception"
+        "slug": "perception"
       },
       {
         "name": "Sopravvivenza",
-        "index": "survival",
-        "url": "/api/2014/skills/survival"
+        "slug": "survival"
       }
-    ],
-    "url": "/api/2014/ability-scores/wis"
+    ]
   },
   {
-    "index": "cha",
+    "slug": "cha",
     "name": "CAR",
     "full_name": "Carisma",
     "desc": [
@@ -139,25 +120,20 @@
     "skills": [
       {
         "name": "Inganno",
-        "index": "deception",
-        "url": "/api/2014/skills/deception"
+        "slug": "deception"
       },
       {
         "name": "Intimidire",
-        "index": "intimidation",
-        "url": "/api/2014/skills/intimidation"
+        "slug": "intimidation"
       },
       {
         "name": "Intrattenere",
-        "index": "performance",
-        "url": "/api/2014/skills/performance"
+        "slug": "performance"
       },
       {
         "name": "Persuasione",
-        "index": "persuasion",
-        "url": "/api/2014/skills/persuasion"
+        "slug": "persuasion"
       }
-    ],
-    "url": "/api/2014/ability-scores/cha"
+    ]
   }
 ]

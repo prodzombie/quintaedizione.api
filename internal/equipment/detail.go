@@ -3,7 +3,9 @@ package equipment
 func (item Equipment) Detail() map[string]any {
 	result := make(map[string]any, len(item))
 	for key, value := range item {
-		result[key] = value
+		if key != "image_asset" {
+			result[key] = value
+		}
 	}
 	if text, ok := result["description"].(string); ok {
 		result["description"] = []string{text}

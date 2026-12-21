@@ -16,7 +16,7 @@ func requireItalianMagicItemTable(t *testing.T, slug, heading, keys string) {
 		t.Fatal(err)
 	}
 	var items []struct {
-		Slug string   `json:"index"`
+		Slug string   `json:"slug"`
 		Desc []string `json:"desc"`
 	}
 	if err := json.Unmarshal(data, &items); err != nil {

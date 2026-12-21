@@ -1,17 +1,15 @@
 [
   {
-    "index": "acolyte",
+    "slug": "acolyte",
     "name": "Acolyte",
     "starting_proficiencies": [
       {
-        "index": "skill-insight",
-        "name": "Skill: Insight",
-        "url": "/api/2014/proficiencies/skill-insight"
+        "slug": "skill-insight",
+        "name": "Skill: Insight"
       },
       {
-        "index": "skill-religion",
-        "name": "Skill: Religion",
-        "url": "/api/2014/proficiencies/skill-religion"
+        "slug": "skill-religion",
+        "name": "Skill: Religion"
       }
     ],
     "language_options": {
@@ -19,23 +17,21 @@
       "type": "languages",
       "from": {
         "option_set_type": "resource_list",
-        "resource_list_url": "/api/2014/languages"
+        "all_of_kind": "languages"
       }
     },
     "starting_equipment": [
       {
         "equipment": {
-          "index": "clothes-common",
-          "name": "Clothes, common",
-          "url": "/api/2014/equipment/clothes-common"
+          "slug": "clothes-common",
+          "name": "Clothes, common"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "pouch",
-          "name": "Pouch",
-          "url": "/api/2014/equipment/pouch"
+          "slug": "pouch",
+          "name": "Pouch"
         },
         "quantity": 1
       }
@@ -51,9 +47,8 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "holy-symbols",
-            "name": "Holy Symbols",
-            "url": "/api/2014/equipment-categories/holy-symbols"
+            "slug": "holy-symbols",
+            "name": "Holy Symbols"
           }
         }
       }
@@ -117,19 +112,16 @@
             "desc": "Tradition. The ancient traditions of worship and sacrifice must be preserved and upheld.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Lawful Good",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Lawful Good"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Lawful Neutral",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Lawful Neutral"
               },
               {
-                "index": "lawful-evil",
-                "name": "Lawful Evil",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Lawful Evil"
               }
             ]
           },
@@ -138,19 +130,16 @@
             "desc": "Charity. I always try to help those in need, no matter what the personal cost.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Lawful Good",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Lawful Good"
               },
               {
-                "index": "neutral-good",
-                "name": "Neutral Good",
-                "url": "/api/2014/alignments/neutral-good"
+                "slug": "neutral-good",
+                "name": "Neutral Good"
               },
               {
-                "index": "chaotic-good",
-                "name": "Chaotic Good",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Chaotic Good"
               }
             ]
           },
@@ -159,19 +148,16 @@
             "desc": "Change. We must help bring about the changes the gods are constantly working in the world.",
             "alignments": [
               {
-                "index": "chaotic-good",
-                "name": "Chaotic Good",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Chaotic Good"
               },
               {
-                "index": "chaotic-neutral",
-                "name": "Chaotic Neutral",
-                "url": "/api/2014/alignments/chaotic-neutral"
+                "slug": "chaotic-neutral",
+                "name": "Chaotic Neutral"
               },
               {
-                "index": "chaotic-evil",
-                "name": "Chaotic Evil",
-                "url": "/api/2014/alignments/chaotic-evil"
+                "slug": "chaotic-evil",
+                "name": "Chaotic Evil"
               }
             ]
           },
@@ -180,19 +166,16 @@
             "desc": "Power. I hope to one day rise to the top of my faith's religious hierarchy.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Lawful Good",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Lawful Good"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Lawful Neutral",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Lawful Neutral"
               },
               {
-                "index": "lawful-evil",
-                "name": "Lawful Evil",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Lawful Evil"
               }
             ]
           },
@@ -201,19 +184,16 @@
             "desc": "Faith. I trust that my deity will guide my actions. I have faith that if I work hard, things will go well.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Lawful Good",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Lawful Good"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Lawful Neutral",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Lawful Neutral"
               },
               {
-                "index": "lawful-evil",
-                "name": "Lawful Evil",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Lawful Evil"
               }
             ]
           },
@@ -222,49 +202,40 @@
             "desc": "Aspiration. I seek to prove myself worthy of my god's favor by matching my actions against his or her teachings.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Lawful Good",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Lawful Good"
               },
               {
-                "index": "neutral-good",
-                "name": "Neutral Good",
-                "url": "/api/2014/alignments/neutral-good"
+                "slug": "neutral-good",
+                "name": "Neutral Good"
               },
               {
-                "index": "chaotic-good",
-                "name": "Chaotic Good",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Chaotic Good"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Lawful Neutral",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Lawful Neutral"
               },
               {
-                "index": "neutral",
-                "name": "Neutral",
-                "url": "/api/2014/alignments/neutral"
+                "slug": "neutral",
+                "name": "Neutral"
               },
               {
-                "index": "chaotic-neutral",
-                "name": "Chaotic Neutral",
-                "url": "/api/2014/alignments/chaotic-neutral"
+                "slug": "chaotic-neutral",
+                "name": "Chaotic Neutral"
               },
               {
-                "index": "lawful-evil",
-                "name": "Lawful Evil",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Lawful Evil"
               },
               {
-                "index": "neutral-evil",
-                "name": "Neutral Evil",
-                "url": "/api/2014/alignments/neutral-evil"
+                "slug": "neutral-evil",
+                "name": "Neutral Evil"
               },
               {
-                "index": "chaotic-evil",
-                "name": "Chaotic Evil",
-                "url": "/api/2014/alignments/chaotic-evil"
+                "slug": "chaotic-evil",
+                "name": "Chaotic Evil"
               }
             ]
           }
@@ -336,7 +307,6 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/backgrounds/acolyte"
+    }
   }
 ]

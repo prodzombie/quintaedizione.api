@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/signal"
 	"path"
-	"regexp"
 	"slices"
 	"strings"
 	"syscall"
@@ -112,7 +111,7 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	seen := make(map[string]bool, len(records))
 	for _, record := range records {
 		var identity struct {
-			Slug    string `json:"index"`
+			Slug    string `json:"slug"`
 			FromPDF bool   `json:"from_pdf"`
 		}
 		if err := json.Unmarshal(record, &identity); err != nil {
@@ -129,43 +128,6 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 		id, err := uuid.NewV7()
 		if err != nil {
 			return err
-		}
-		if collection.Name() == "proficiencies" {
-			var subject struct {
-				Reference struct{ URL string }
-			}
-			if err := json.Unmarshal(record, &subject); err != nil {
-				return err
-			}
-			if subject.Reference.URL != "" {
-				data = append(data, bson.E{Key: "subject_kind", Value: path.Base(path.Dir(subject.Reference.URL))})
-			}
-		}
-		if collection.Name() == "equipment-categories" {
-			for _, field := range data {
-				if field.Key != "equipment" {
-					continue
-				}
-				members, ok := field.Value.(bson.A)
-				if !ok {
-					return fmt.Errorf("%s: expected equipment array", identity.Slug)
-				}
-				for _, member := range members {
-					ref, ok := member.(bson.D)
-					if !ok {
-						return fmt.Errorf("%s: expected equipment reference", identity.Slug)
-					}
-					for i, entry := range ref {
-						if entry.Key == "url" {
-							url, ok := entry.Value.(string)
-							if !ok {
-								return fmt.Errorf("%s: invalid equipment reference URL", identity.Slug)
-							}
-							ref[i] = bson.E{Key: "kind", Value: path.Base(path.Dir(url))}
-						}
-					}
-				}
-			}
 		}
 		revision := dataset.recordRevision(identity.FromPDF)
 		dataLiteral := bson.M{"$literal": normalizeSourceData(data, collection.Name())}
@@ -197,59 +159,17 @@ func importCollection(ctx context.Context, source fs.FS, filename string, datase
 	return err
 }
 
-func normalizeSourceData(value any, collection string) any {
-	switch value := value.(type) {
-	case bson.D:
-		if collection == "monsters" {
-			value = preserveSpellSlug(value)
-		}
-		value = slices.DeleteFunc(value, func(field bson.E) bool {
-			return field.Key == "url" || field.Key == "class_levels" || field.Key == "from_pdf"
-		})
-		for i := range value {
-			if value[i].Key == "index" {
-				value[i].Key = "slug"
+func normalizeSourceData(value bson.D, collection string) bson.D {
+	value = slices.DeleteFunc(value, func(field bson.E) bool {
+		return field.Key == "from_pdf"
+	})
+	for _, field := range value {
+		if field.Key == "image_asset" {
+			asset, _ := field.Value.(string)
+			if kind, name, found := strings.Cut(asset, ":"); found && kind == collection && name != "" {
+				value = append(value, bson.E{Key: "image", Value: path.Join("/api/images", kind, name+".png")})
 			}
-			if collection == "backgrounds" && value[i].Key == "of" {
-				// The collection in the source URL distinguishes an equipment
-				// choice from a category. The URL itself stays out of the import.
-				ref, _ := value[i].Value.(bson.D)
-				for _, field := range ref {
-					if field.Key == "url" {
-						source, _ := field.Value.(string)
-						if kind := path.Base(path.Dir(source)); kind == "equipment" || kind == "equipment-categories" {
-							value = append(value, bson.E{Key: "of_kind", Value: kind})
-						}
-					}
-				}
-			}
-			value[i].Value = normalizeSourceData(value[i].Value, collection)
-		}
-		return value
-	case bson.A:
-		for i := range value {
-			value[i] = normalizeSourceData(value[i], collection)
-		}
-		return value
-	default:
-		return value
-	}
-}
-
-var spellReferenceURL = regexp.MustCompile(`^/api/[0-9]{4}/spells/([a-zA-Z0-9_-]+)$`)
-
-func preserveSpellSlug(fields bson.D) bson.D {
-	var source string
-	for _, field := range fields {
-		switch field.Key {
-		case "index", "slug":
-			return fields
-		case "url":
-			source, _ = field.Value.(string)
 		}
 	}
-	if match := spellReferenceURL.FindStringSubmatch(source); match != nil {
-		return append(fields, bson.E{Key: "slug", Value: match[1]})
-	}
-	return fields
+	return value
 }

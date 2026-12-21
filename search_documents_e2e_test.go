@@ -317,7 +317,7 @@ func importedSourceRecord(t *testing.T, edition, language, resource, slug string
 		t.Fatalf("decode source records %s: %v", path, err)
 	}
 	for _, record := range records {
-		if record["index"] == slug {
+		if record["slug"] == slug {
 			return record
 		}
 	}
@@ -346,14 +346,14 @@ func sourceIdentities(t *testing.T, edition, language string) map[string]string 
 			kind = "equipment-categories"
 		}
 		for _, record := range records {
-			slug, _ := record["index"].(string)
+			slug, _ := record["slug"].(string)
 			if slug == "" {
 				continue
 			}
 			parent := ""
 			if resource == "Subclasses" {
 				class, _ := record["class"].(map[string]any)
-				parent, _ = class["index"].(string)
+				parent, _ = class["slug"].(string)
 			}
 			name, _ := record["name"].(string)
 			out[documentIdentity(kind, slug, parent)] = name

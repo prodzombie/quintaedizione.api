@@ -1,0 +1,324 @@
+syntax = "proto3";
+package catalog.v2;
+option go_package = "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2;catalogv2";
+
+message Reference {
+  string kind = 1;
+  string slug = 2;
+}
+
+message DiceTerm {
+  int32 count = 1;
+  int32 sides = 2;
+}
+message Dice {
+  repeated DiceTerm terms = 1;
+  int32 bonus = 2;
+  string statistic_bonus = 3;
+}
+message Measure {
+  double quantity = 1;
+  string unit = 2;
+  string dimension = 3;
+}
+
+message Value {
+  oneof value {
+    int32 fixed = 1;
+    Dice dice = 2;
+    Measure measure = 3;
+    bool unlimited = 4;
+    string statistic = 5;
+    Progression progression = 6;
+    bool flag = 7;
+  }
+}
+message Threshold {
+  int32 level = 1;
+  Value value = 2;
+}
+message Progression {
+  string axis = 1;
+  repeated Threshold thresholds = 2;
+  bool exact = 3;
+}
+message Series {
+  string id = 1;
+  Progression progression = 2;
+}
+
+message Requirement {
+  oneof rule {
+    RequirementGroup all = 1;
+    RequirementGroup any = 2;
+    Reference possession = 3;
+    StatisticRequirement statistic = 4;
+    string condition = 5;
+  }
+}
+message RequirementGroup {
+  repeated Requirement requirements = 1;
+}
+message StatisticRequirement {
+  string statistic = 1;
+  string comparison = 2;
+  Value value = 3;
+}
+
+message Duration {
+  Measure time = 1;
+  bool concentration = 2;
+  bool up_to = 3;
+  string kind = 4;
+}
+message Activation {
+  string economy = 1;
+  Measure time = 2;
+  string trigger = 3;
+  repeated Cost costs = 4;
+  bool ritual = 5;
+  string text = 6;
+}
+message Cost {
+  string resource = 1;
+  Value amount = 2;
+}
+message DC {
+  oneof value {
+    int32 fixed = 1;
+    bool casting = 2;
+  }
+}
+message Save {
+  string ability = 1;
+  DC dc = 2;
+}
+message Attack {
+  string type = 1;
+  optional int32 bonus = 2;
+  string ability = 3;
+  Measure reach = 4;
+  Measure range = 5;
+  Measure long_range = 6;
+  Reference weapon = 7;
+}
+message AbilityCheck {
+  string ability = 1;
+  Reference proficiency = 2;
+  DC dc = 3;
+}
+message Check {
+  oneof check {
+    Save save = 1;
+    Attack attack = 2;
+    AbilityCheck ability = 3;
+    RandomCheck random = 5;
+  }
+  string actor = 4;
+}
+message RandomCheck {
+  Dice roll = 1;
+  repeated int32 matching_results = 2;
+}
+message Area {
+  string id = 1;
+  string shape = 2;
+  Measure size = 3;
+  string measurement = 4;
+  repeated Area alternatives = 5;
+  repeated StatValue dimensions = 6;
+  repeated StatValue statistics = 7;
+}
+message Damage {
+  string type = 1;
+  Value amount = 2;
+  string type_source = 3;
+}
+message Healing {
+  Value amount = 1;
+  bool temporary = 2;
+}
+message ConditionEffect {
+  string condition = 1;
+  bool remove = 2;
+}
+message Movement {
+  string mode = 1;
+  Value distance = 2;
+}
+message Modifier {
+  string statistic = 1;
+  string operation = 2;
+  Value value = 3;
+  Requirement requirement = 4;
+  Duration duration = 5;
+  string stacking = 6;
+  string target = 7;
+}
+message Effect {
+  oneof effect {
+    Damage damage = 1;
+    Healing healing = 2;
+    ConditionEffect condition = 3;
+    Movement movement = 4;
+    Modifier modifier = 5;
+    string end = 6;
+  }
+  string outcome = 7;
+  string success = 8;
+  Duration duration = 9;
+  Value duration_roll = 10;
+}
+message Limit {
+  int32 times = 1;
+  string per = 2;
+  string scope = 3;
+}
+message Event {
+  string id = 1;
+  string when = 2;
+  string area = 3;
+  string target = 4;
+  Check check = 5;
+  repeated Effect effects = 6;
+  Limit limit = 7;
+  bool partial = 8;
+  string note = 9;
+  string success = 10;
+}
+message Recovery {
+  string when = 1;
+  Value amount = 2;
+  optional int32 minimum_roll = 3;
+}
+message Resource {
+  string id = 1;
+  Value capacity = 2;
+  repeated Recovery recovery = 3;
+  repeated Event depletion = 4;
+}
+message SlotCost {
+  int32 cost = 1;
+  int32 level = 2;
+}
+message Cast {
+  Reference spell = 1;
+  DC save_dc = 2;
+  string ability = 3;
+  optional int32 attack_bonus = 4;
+  optional int32 level = 5;
+  repeated SlotCost slot_by_cost = 6;
+  string resource = 7;
+  string mode = 8;
+  repeated string components = 9;
+}
+message Grant {
+  oneof grant {
+    Cast cast = 1;
+    Reference reference = 2;
+    string action_id = 3;
+    Modifier modifier = 4;
+  }
+  Requirement requirement = 5;
+  Activation activation = 6;
+  optional int32 quantity = 7;
+}
+message Selection {
+  repeated Grant grants = 1;
+  repeated ActionUse actions = 2;
+  repeated Selection items = 3;
+  string all_of_kind = 4;
+  Reference category = 5;
+  repeated Effect effects = 6;
+  Requirement requirement = 7;
+  string note = 8;
+  Choice choice = 9;
+  Measure money = 10;
+  string name = 11;
+  repeated Event events = 12;
+}
+message Choice {
+  int32 count = 1;
+  repeated Selection options = 2;
+  string id = 3;
+  optional bool repeatable = 4;
+}
+message ActionUse {
+  string action_id = 1;
+  int32 count = 2;
+  Reference spell = 3;
+  string note = 4;
+  Value count_formula = 5;
+}
+message Action {
+  string id = 1;
+  string name = 2;
+  Activation activation = 3;
+  repeated Event events = 4;
+  repeated ActionUse sequence = 5;
+  repeated Choice choices = 6;
+  repeated Grant grants = 7;
+  bool partial = 8;
+}
+message Defense {
+  int32 value = 1;
+  string type = 2;
+  repeated Reference equipment = 3;
+  Reference spell = 4;
+  Requirement requirement = 5;
+}
+message StatValue {
+  string statistic = 1;
+  Value value = 2;
+}
+message MonsterStats {
+  repeated Defense armor_class = 1;
+  optional int32 hit_points = 2;
+  Dice hit_roll = 3;
+  repeated StatValue abilities = 4;
+  repeated StatValue speeds = 5;
+  repeated StatValue senses = 6;
+  optional double challenge_rating = 7;
+  optional int32 xp = 8;
+  optional int32 proficiency_bonus = 9;
+  repeated StatValue proficiencies = 10;
+  repeated string resistances = 11;
+  repeated string immunities = 12;
+  repeated string vulnerabilities = 13;
+  repeated Reference condition_immunities = 14;
+}
+message EquipmentStats {
+  Measure cost = 1;
+  Measure weight = 2;
+  Measure range = 3;
+  Measure long_range = 4;
+  Damage damage = 5;
+  Damage two_handed_damage = 6;
+  repeated Reference properties = 7;
+  Reference mastery = 8;
+  optional int32 armor_class = 9;
+  optional bool dex_bonus = 10;
+  optional int32 max_dex_bonus = 11;
+}
+message Mechanics {
+  repeated Activation activations = 1;
+  Duration duration = 2;
+  repeated Event events = 3;
+  repeated Area areas = 4;
+  repeated Resource resources = 5;
+  repeated Grant grants = 6;
+  repeated Modifier modifiers = 7;
+  repeated Choice choices = 8;
+  repeated Requirement requirements = 9;
+  repeated Series series = 10;
+  repeated Action actions = 11;
+  MonsterStats monster = 12;
+  EquipmentStats equipment = 13;
+  optional bool attunement = 14;
+  bool partial = 15;
+  Measure range = 16;
+  optional int32 level = 17;
+  repeated StatValue statistics = 18;
+  string range_kind = 19;
+  repeated SlotCost slot_creation_costs = 20;
+}

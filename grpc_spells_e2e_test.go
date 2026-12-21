@@ -3,10 +3,15 @@
 package e2e_test
 
 import (
+	"encoding/json"
+	"net/http"
 	"testing"
 
+	catalogv1 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v1"
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/spells/v1"
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 )
 
 func TestE2E_GRPCListSpellsContinuation(t *testing.T) {
@@ -52,14 +57,76 @@ func TestE2E_GRPCListSpells(t *testing.T) {
 
 func TestE2E_GRPCGetSpell(t *testing.T) {
 	api.clearCollections(t)
-	api.insertDocument(t, "spells", "acid-arrow", bson.M{"slug": "acid-arrow", "name": "Acid Arrow", "range": "90 feet", "school": bson.M{"slug": "evocation"}})
+	api.insertDocument(t, "spells", "fireball", bson.M{
+		"slug": "fireball", "name": "Fireball", "range": "150 feet", "school": bson.M{"slug": "evocation"},
+		"dc": bson.M{"dc_type": bson.M{"slug": "dex", "name": "DEX"}, "dc_success": "half"},
+	})
 	ctx, conn := newCatalogGRPCClient(t)
-	response, err := pb.NewSpellsServiceClient(conn).GetSpell(ctx, &pb.GetSpellRequest{Slug: "acid-arrow"})
+	response, err := pb.NewSpellsServiceClient(conn).GetSpell(ctx, &pb.GetSpellRequest{Slug: "fireball"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	detail := response.GetSpell()
-	if detail.GetSlug() != "acid-arrow" || detail.GetName() != "Acid Arrow" || detail.GetTargeting().GetRange() != "90 feet" || detail.GetSchool().GetSlug() != "evocation" {
-		t.Fatalf("GetSpell = %v, want Acid Arrow with range %q", detail, "90 feet")
+	if detail.GetSlug() != "fireball" || detail.GetName() != "Fireball" || detail.GetTargeting().GetRange() != "150 feet" || detail.GetSchool().GetSlug() != "evocation" {
+		t.Fatalf("GetSpell = %v, want Fireball with range %q", detail, "150 feet")
+	}
+	want := &pb.Effects{SavingThrow: &pb.Save{
+		DcType:    &catalogv1.Reference{Slug: "dex", Name: "DEX"},
+		DcSuccess: proto.String("half"),
+	}}
+	if got := detail.GetEffects(); !proto.Equal(want, got) {
+		t.Fatalf("legacy spell effects = %v, want %v", got, want)
+	}
+}
+
+func TestE2E_GRPCGetSpellConditionalSavingThrows(t *testing.T) {
+	api.clearCollections(t)
+	api.insertDocument(t, "spells", "conditional-save", bson.M{
+		"name": "Conditional Save",
+		"dc": bson.M{
+			"dc_type": bson.M{"slug": "dex", "name": "DEX"}, "dc_success": "half", "trigger": "When cast",
+		},
+		"additional_saving_throws": bson.A{
+			bson.M{"dc_type": bson.M{"slug": "con", "name": "CON"}, "dc_success": "none", "trigger": "On the next turn", "desc": "Avoid the lingering effect"},
+			bson.M{"dc_type": bson.M{"slug": "wis", "name": "WIS"}, "trigger": "On entering the area"},
+		},
+	})
+	ctx, conn := newCatalogGRPCClient(t)
+	client := pb.NewSpellsServiceClient(conn)
+	response, err := client.GetSpell(ctx, &pb.GetSpellRequest{Slug: "conditional-save"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := &pb.Effects{
+		SavingThrow: &pb.Save{
+			DcType:    &catalogv1.Reference{Slug: "dex", Name: "DEX"},
+			DcSuccess: proto.String("half"),
+			Trigger:   proto.String("When cast"),
+		},
+		AdditionalSavingThrows: []*pb.Save{
+			{
+				DcType:      &catalogv1.Reference{Slug: "con", Name: "CON"},
+				DcSuccess:   proto.String("none"),
+				Trigger:     proto.String("On the next turn"),
+				Description: proto.String("Avoid the lingering effect"),
+			},
+			{
+				DcType:  &catalogv1.Reference{Slug: "wis", Name: "WIS"},
+				Trigger: proto.String("On entering the area"),
+			},
+		},
+	}
+	if got := response.GetSpell().GetEffects(); !proto.Equal(want, got) {
+		t.Fatalf("spell effects = %v, want %v", got, want)
+	}
+
+	var body json.RawMessage
+	api.get(t, "/v1/spells/conditional-save", http.StatusOK, &body)
+	var httpDetail pb.Spell
+	if err := protojson.Unmarshal(body, &httpDetail); err != nil {
+		t.Fatal(err)
+	}
+	if !proto.Equal(response.GetSpell(), &httpDetail) {
+		t.Fatalf("HTTP detail %v differs from gRPC detail %v", &httpDetail, response.GetSpell())
 	}
 }

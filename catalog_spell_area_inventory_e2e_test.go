@@ -68,7 +68,7 @@ func spellAreaInventory(t *testing.T, db *mongo.Database) map[string]map[string]
 			want := map[string]any{}
 			for _, record := range records {
 				if area, ok := record["area_of_effect"]; ok {
-					want[record["index"].(string)] = normalizeAreaNumbers(t, area)
+					want[record["slug"].(string)] = normalizeAreaNumbers(t, area)
 				}
 			}
 			if len(want) != wantCount {

@@ -1,40 +1,33 @@
 [
   {
-    "index": "berserker",
+    "slug": "berserker",
     "class": {
-      "index": "barbarian",
-      "name": "Barbaro",
-      "url": "/api/2014/classes/barbarian"
+      "slug": "barbarian",
+      "name": "Barbaro"
     },
     "name": "Berserker",
     "subclass_flavor": "Cammino Primordiale",
     "desc": [
       "Per alcuni barbari, l'ira è un mezzo per raggiungere un fine, e quel fine è la violenza. Il Cammino del Berserker è un percorso di furia sfrenata, grondante di sangue. Quando entri nell'ira del berserker, ti esalti nel caos della battaglia, incurante della tua salute e del tuo benessere."
-    ],
-    "subclass_levels": "/api/2014/subclasses/berserker/levels",
-    "url": "/api/2014/subclasses/berserker"
+    ]
   },
   {
-    "index": "lore",
+    "slug": "lore",
     "class": {
-      "index": "bard",
-      "name": "Bardo",
-      "url": "/api/2014/classes/bard"
+      "slug": "bard",
+      "name": "Bardo"
     },
     "name": "Sapienza",
     "subclass_flavor": "Collegio Bardico",
     "desc": [
       "I bardi del Collegio della Sapienza conoscono qualcosa di quasi ogni argomento e raccolgono frammenti di conoscenza da fonti disparate, dai tomi accademici ai racconti dei contadini. Che cantino ballate popolari nelle taverne o composizioni elaborate alle corti reali, questi bardi usano i loro doni per tenere il pubblico incantato. Quando gli applausi si spengono, gli spettatori potrebbero ritrovarsi a mettere in dubbio tutto ciò che credevano vero, dalla fede nel sacerdozio del tempio locale alla lealtà verso il re. La lealtà di questi bardi è rivolta alla ricerca della bellezza e della verità, non a un monarca né ai precetti di una divinità. Un nobile che tiene un simile bardo come araldo o consigliere sa che il bardo preferirebbe essere sincero piuttosto che diplomatico. I membri del collegio si riuniscono nelle biblioteche e talvolta in veri e propri collegi, dotati di aule e dormitori, per condividere le proprie conoscenze. Si incontrano anche a festival e ricevimenti di stato, dove possono denunciare la corruzione, smascherare le bugie e prendersi gioco delle autorità presuntuose."
-    ],
-    "subclass_levels": "/api/2014/subclasses/lore/levels",
-    "url": "/api/2014/subclasses/lore"
+    ]
   },
   {
-    "index": "life",
+    "slug": "life",
     "class": {
-      "index": "cleric",
-      "name": "Chierico",
-      "url": "/api/2014/classes/cleric"
+      "slug": "cleric",
+      "name": "Chierico"
     },
     "name": "Vita",
     "subclass_flavor": "Dominio Divino",
@@ -45,148 +38,127 @@
       {
         "prerequisites": [
           {
-            "index": "cleric-1",
+            "slug": "cleric-1",
             "type": "level",
-            "name": "Chierico 1° livello",
-            "url": "/api/2014/classes/cleric/levels/1"
+            "name": "Chierico 1° livello"
           }
         ],
         "spell": {
-          "index": "bless",
-          "name": "Benedizione",
-          "url": "/api/2014/spells/bless"
+          "slug": "bless",
+          "name": "Benedizione"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-1",
+            "slug": "cleric-1",
             "type": "level",
-            "name": "Chierico 1° livello",
-            "url": "/api/2014/classes/cleric/levels/1"
+            "name": "Chierico 1° livello"
           }
         ],
         "spell": {
-          "index": "cure-wounds",
-          "name": "Cura ferite",
-          "url": "/api/2014/spells/cure-wounds"
+          "slug": "cure-wounds",
+          "name": "Cura ferite"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-3",
+            "slug": "cleric-3",
             "type": "level",
-            "name": "Chierico 3° livello",
-            "url": "/api/2014/classes/cleric/levels/3"
+            "name": "Chierico 3° livello"
           }
         ],
         "spell": {
-          "index": "lesser-restoration",
-          "name": "Ristorare inferiore",
-          "url": "/api/2014/spells/lesser-restoration"
+          "slug": "lesser-restoration",
+          "name": "Ristorare inferiore"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-3",
+            "slug": "cleric-3",
             "type": "level",
-            "name": "Chierico 3° livello",
-            "url": "/api/2014/classes/cleric/levels/3"
+            "name": "Chierico 3° livello"
           }
         ],
         "spell": {
-          "index": "spiritual-weapon",
-          "name": "Arma spirituale",
-          "url": "/api/2014/spells/spiritual-weapon"
+          "slug": "spiritual-weapon",
+          "name": "Arma spirituale"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-5",
+            "slug": "cleric-5",
             "type": "level",
-            "name": "Chierico 5° livello",
-            "url": "/api/2014/classes/cleric/levels/5"
+            "name": "Chierico 5° livello"
           }
         ],
         "spell": {
-          "index": "beacon-of-hope",
-          "name": "Faro di speranza",
-          "url": "/api/2014/spells/beacon-of-hope"
+          "slug": "beacon-of-hope",
+          "name": "Faro di speranza"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-5",
+            "slug": "cleric-5",
             "type": "level",
-            "name": "Chierico 5° livello",
-            "url": "/api/2014/classes/cleric/levels/5"
+            "name": "Chierico 5° livello"
           }
         ],
         "spell": {
-          "index": "revivify",
-          "name": "Rinascita",
-          "url": "/api/2014/spells/revivify"
+          "slug": "revivify",
+          "name": "Rinascita"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-7",
+            "slug": "cleric-7",
             "type": "level",
-            "name": "Chierico 7° livello",
-            "url": "/api/2014/classes/cleric/levels/7"
+            "name": "Chierico 7° livello"
           }
         ],
         "spell": {
-          "index": "death-ward",
-          "name": "Interdizione alla morte",
-          "url": "/api/2014/spells/death-ward"
+          "slug": "death-ward",
+          "name": "Interdizione alla morte"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-9",
+            "slug": "cleric-9",
             "type": "level",
-            "name": "Chierico 9° livello",
-            "url": "/api/2014/classes/cleric/levels/9"
+            "name": "Chierico 9° livello"
           }
         ],
         "spell": {
-          "index": "mass-cure-wounds",
-          "name": "Cura ferite di massa",
-          "url": "/api/2014/spells/mass-cure-wounds"
+          "slug": "mass-cure-wounds",
+          "name": "Cura ferite di massa"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "cleric-9",
+            "slug": "cleric-9",
             "type": "level",
-            "name": "Chierico 9° livello",
-            "url": "/api/2014/classes/cleric/levels/9"
+            "name": "Chierico 9° livello"
           }
         ],
         "spell": {
-          "index": "raise-dead",
-          "name": "Rianimare morti",
-          "url": "/api/2014/spells/raise-dead"
+          "slug": "raise-dead",
+          "name": "Rianimare morti"
         }
       }
-    ],
-    "subclass_levels": "/api/2014/subclasses/life/levels",
-    "url": "/api/2014/subclasses/life"
+    ]
   },
   {
-    "index": "land",
+    "slug": "land",
     "class": {
-      "index": "druid",
-      "name": "Druido",
-      "url": "/api/2014/classes/druid"
+      "slug": "druid",
+      "name": "Druido"
     },
     "name": "Terra",
     "subclass_flavor": "Circolo Druidico",
@@ -197,1219 +169,1042 @@
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "hold-person",
-          "name": "Blocca persone",
-          "url": "/api/2014/spells/hold-person"
+          "slug": "hold-person",
+          "name": "Blocca persone"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "spike-growth",
-          "name": "Crescita di spine",
-          "url": "/api/2014/spells/spike-growth"
+          "slug": "spike-growth",
+          "name": "Crescita di spine"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "sleet-storm",
-          "name": "Tempesta di nevischio",
-          "url": "/api/2014/spells/sleet-storm"
+          "slug": "sleet-storm",
+          "name": "Tempesta di nevischio"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "slow",
-          "name": "Lentezza",
-          "url": "/api/2014/spells/slow"
+          "slug": "slow",
+          "name": "Lentezza"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "ice-storm",
-          "name": "Tempesta di ghiaccio",
-          "url": "/api/2014/spells/ice-storm"
+          "slug": "ice-storm",
+          "name": "Tempesta di ghiaccio"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "commune-with-nature",
-          "name": "Comunione con la natura",
-          "url": "/api/2014/spells/commune-with-nature"
+          "slug": "commune-with-nature",
+          "name": "Comunione con la natura"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-arctic",
+            "slug": "circle-of-the-land-arctic",
             "type": "feature",
-            "name": "Circolo della Terra: Artico",
-            "url": "/api/2014/features/circle-of-the-land-arctic"
+            "name": "Circolo della Terra: Artico"
           }
         ],
         "spell": {
-          "index": "cone-of-cold",
-          "name": "Cono di freddo",
-          "url": "/api/2014/spells/cone-of-cold"
+          "slug": "cone-of-cold",
+          "name": "Cono di freddo"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "mirror-image",
-          "name": "Immagine speculare",
-          "url": "/api/2014/spells/mirror-image"
+          "slug": "mirror-image",
+          "name": "Immagine speculare"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "misty-step",
-          "name": "Passo velato",
-          "url": "/api/2014/spells/misty-step"
+          "slug": "misty-step",
+          "name": "Passo velato"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "water-breathing",
-          "name": "Respirare sott'acqua",
-          "url": "/api/2014/spells/water-breathing"
+          "slug": "water-breathing",
+          "name": "Respirare sott'acqua"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "water-walk",
-          "name": "Camminare sull'acqua",
-          "url": "/api/2014/spells/water-walk"
+          "slug": "water-walk",
+          "name": "Camminare sull'acqua"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "control-water",
-          "name": "Controllare acqua",
-          "url": "/api/2014/spells/control-water"
+          "slug": "control-water",
+          "name": "Controllare acqua"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "conjure-elemental",
-          "name": "Evoca elementale",
-          "url": "/api/2014/spells/conjure-elemental"
+          "slug": "conjure-elemental",
+          "name": "Evoca elementale"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-coast",
+            "slug": "circle-of-the-land-coast",
             "type": "feature",
-            "name": "Circolo della Terra: Costa",
-            "url": "/api/2014/features/circle-of-the-land-coast"
+            "name": "Circolo della Terra: Costa"
           }
         ],
         "spell": {
-          "index": "scrying",
-          "name": "Scrutare",
-          "url": "/api/2014/spells/scrying"
+          "slug": "scrying",
+          "name": "Scrutare"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "blur",
-          "name": "Sfocatura",
-          "url": "/api/2014/spells/blur"
+          "slug": "blur",
+          "name": "Sfocatura"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "silence",
-          "name": "Silenzio",
-          "url": "/api/2014/spells/silence"
+          "slug": "silence",
+          "name": "Silenzio"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "create-food-and-water",
-          "name": "Creare cibo e acqua",
-          "url": "/api/2014/spells/create-food-and-water"
+          "slug": "create-food-and-water",
+          "name": "Creare cibo e acqua"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "protection-from-energy",
-          "name": "Protezione dall'energia",
-          "url": "/api/2014/spells/protection-from-energy"
+          "slug": "protection-from-energy",
+          "name": "Protezione dall'energia"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "blight",
-          "name": "Inaridire",
-          "url": "/api/2014/spells/blight"
+          "slug": "blight",
+          "name": "Inaridire"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "hallucinatory-terrain",
-          "name": "Terreno illusorio",
-          "url": "/api/2014/spells/hallucinatory-terrain"
+          "slug": "hallucinatory-terrain",
+          "name": "Terreno illusorio"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "insect-plague",
-          "name": "Piaga degli insetti",
-          "url": "/api/2014/spells/insect-plague"
+          "slug": "insect-plague",
+          "name": "Piaga degli insetti"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-desert",
+            "slug": "circle-of-the-land-desert",
             "type": "feature",
-            "name": "Circolo della Terra: Deserto",
-            "url": "/api/2014/features/circle-of-the-land-desert"
+            "name": "Circolo della Terra: Deserto"
           }
         ],
         "spell": {
-          "index": "wall-of-stone",
-          "name": "Muro di pietra",
-          "url": "/api/2014/spells/wall-of-stone"
+          "slug": "wall-of-stone",
+          "name": "Muro di pietra"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "barkskin",
-          "name": "Pelle coriacea",
-          "url": "/api/2014/spells/barkskin"
+          "slug": "barkskin",
+          "name": "Pelle coriacea"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "spider-climb",
-          "name": "Movimenti del ragno",
-          "url": "/api/2014/spells/spider-climb"
+          "slug": "spider-climb",
+          "name": "Movimenti del ragno"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "call-lightning",
-          "name": "Invocare il fulmine",
-          "url": "/api/2014/spells/call-lightning"
+          "slug": "call-lightning",
+          "name": "Invocare il fulmine"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "plant-growth",
-          "name": "Crescita vegetale",
-          "url": "/api/2014/spells/plant-growth"
+          "slug": "plant-growth",
+          "name": "Crescita vegetale"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "divination",
-          "name": "Divinazione",
-          "url": "/api/2014/spells/divination"
+          "slug": "divination",
+          "name": "Divinazione"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "commune-with-nature",
-          "name": "Comunione con la natura",
-          "url": "/api/2014/spells/commune-with-nature"
+          "slug": "commune-with-nature",
+          "name": "Comunione con la natura"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-forest",
+            "slug": "circle-of-the-land-forest",
             "type": "feature",
-            "name": "Circolo della Terra: Foresta",
-            "url": "/api/2014/features/circle-of-the-land-forest"
+            "name": "Circolo della Terra: Foresta"
           }
         ],
         "spell": {
-          "index": "tree-stride",
-          "name": "Traslazione arborea",
-          "url": "/api/2014/spells/tree-stride"
+          "slug": "tree-stride",
+          "name": "Traslazione arborea"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "invisibility",
-          "name": "Invisibilità",
-          "url": "/api/2014/spells/invisibility"
+          "slug": "invisibility",
+          "name": "Invisibilità"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "pass-without-trace",
-          "name": "Passare senza tracce",
-          "url": "/api/2014/spells/pass-without-trace"
+          "slug": "pass-without-trace",
+          "name": "Passare senza tracce"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "daylight",
-          "name": "Luce diurna",
-          "url": "/api/2014/spells/daylight"
+          "slug": "daylight",
+          "name": "Luce diurna"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "haste",
-          "name": "Velocità",
-          "url": "/api/2014/spells/haste"
+          "slug": "haste",
+          "name": "Velocità"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "divination",
-          "name": "Divinazione",
-          "url": "/api/2014/spells/divination"
+          "slug": "divination",
+          "name": "Divinazione"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "dream",
-          "name": "Sogno",
-          "url": "/api/2014/spells/dream"
+          "slug": "dream",
+          "name": "Sogno"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-grassland",
+            "slug": "circle-of-the-land-grassland",
             "type": "feature",
-            "name": "Circolo della Terra: Prateria",
-            "url": "/api/2014/features/circle-of-the-land-grassland"
+            "name": "Circolo della Terra: Prateria"
           }
         ],
         "spell": {
-          "index": "insect-plague",
-          "name": "Piaga degli insetti",
-          "url": "/api/2014/spells/insect-plague"
+          "slug": "insect-plague",
+          "name": "Piaga degli insetti"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "spider-climb",
-          "name": "Movimenti del ragno",
-          "url": "/api/2014/spells/spider-climb"
+          "slug": "spider-climb",
+          "name": "Movimenti del ragno"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "spike-growth",
-          "name": "Crescita di spine",
-          "url": "/api/2014/spells/spike-growth"
+          "slug": "spike-growth",
+          "name": "Crescita di spine"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "lightning-bolt",
-          "name": "Fulmine",
-          "url": "/api/2014/spells/lightning-bolt"
+          "slug": "lightning-bolt",
+          "name": "Fulmine"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "meld-into-stone",
-          "name": "Fondersi nella pietra",
-          "url": "/api/2014/spells/meld-into-stone"
+          "slug": "meld-into-stone",
+          "name": "Fondersi nella pietra"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "stone-shape",
-          "name": "Scolpire pietra",
-          "url": "/api/2014/spells/stone-shape"
+          "slug": "stone-shape",
+          "name": "Scolpire pietra"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "stoneskin",
-          "name": "Pelle di pietra",
-          "url": "/api/2014/spells/stoneskin"
+          "slug": "stoneskin",
+          "name": "Pelle di pietra"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "passwall",
-          "name": "Passapareti",
-          "url": "/api/2014/spells/passwall"
+          "slug": "passwall",
+          "name": "Passapareti"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-mountain",
+            "slug": "circle-of-the-land-mountain",
             "type": "feature",
-            "name": "Circolo della Terra: Montagna",
-            "url": "/api/2014/features/circle-of-the-land-mountain"
+            "name": "Circolo della Terra: Montagna"
           }
         ],
         "spell": {
-          "index": "wall-of-stone",
-          "name": "Muro di pietra",
-          "url": "/api/2014/spells/wall-of-stone"
+          "slug": "wall-of-stone",
+          "name": "Muro di pietra"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "acid-arrow",
-          "name": "Freccia acida",
-          "url": "/api/2014/spells/acid-arrow"
+          "slug": "acid-arrow",
+          "name": "Freccia acida"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-3",
+            "slug": "druid-3",
             "type": "level",
-            "name": "Druido 3° livello",
-            "url": "/api/2014/classes/druid/levels/3"
+            "name": "Druido 3° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "darkness",
-          "name": "Oscurità",
-          "url": "/api/2014/spells/darkness"
+          "slug": "darkness",
+          "name": "Oscurità"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "water-walk",
-          "name": "Camminare sull'acqua",
-          "url": "/api/2014/spells/water-walk"
+          "slug": "water-walk",
+          "name": "Camminare sull'acqua"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-5",
+            "slug": "druid-5",
             "type": "level",
-            "name": "Druido 5° livello",
-            "url": "/api/2014/classes/druid/levels/5"
+            "name": "Druido 5° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "stinking-cloud",
-          "name": "Nube maleodorante",
-          "url": "/api/2014/spells/stinking-cloud"
+          "slug": "stinking-cloud",
+          "name": "Nube maleodorante"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-7",
+            "slug": "druid-7",
             "type": "level",
-            "name": "Druido 7° livello",
-            "url": "/api/2014/classes/druid/levels/7"
+            "name": "Druido 7° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "locate-creature",
-          "name": "Localizza creatura",
-          "url": "/api/2014/spells/locate-creature"
+          "slug": "locate-creature",
+          "name": "Localizza creatura"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "insect-plague",
-          "name": "Piaga degli insetti",
-          "url": "/api/2014/spells/insect-plague"
+          "slug": "insect-plague",
+          "name": "Piaga degli insetti"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "druid-9",
+            "slug": "druid-9",
             "type": "level",
-            "name": "Druido 9° livello",
-            "url": "/api/2014/classes/druid/levels/9"
+            "name": "Druido 9° livello"
           },
           {
-            "index": "circle-of-the-land-swamp",
+            "slug": "circle-of-the-land-swamp",
             "type": "feature",
-            "name": "Circolo della Terra: Palude",
-            "url": "/api/2014/features/circle-of-the-land-swamp"
+            "name": "Circolo della Terra: Palude"
           }
         ],
         "spell": {
-          "index": "scrying",
-          "name": "Scrutare",
-          "url": "/api/2014/spells/scrying"
+          "slug": "scrying",
+          "name": "Scrutare"
         }
       }
-    ],
-    "subclass_levels": "/api/2014/subclasses/land/levels",
-    "url": "/api/2014/subclasses/land"
+    ]
   },
   {
-    "index": "champion",
+    "slug": "champion",
     "class": {
-      "index": "fighter",
-      "name": "Guerriero",
-      "url": "/api/2014/classes/fighter"
+      "slug": "fighter",
+      "name": "Guerriero"
     },
     "name": "Campione",
     "subclass_flavor": "Archetipo Marziale",
     "desc": [
       "Il Campione archetipico si concentra sullo sviluppo di una forza fisica pura, affinata fino alla letale perfezione. Coloro che seguono questo archetipo combinano un addestramento rigoroso con l'eccellenza fisica per sferrare colpi devastanti."
-    ],
-    "subclass_levels": "/api/2014/subclasses/champion/levels",
-    "url": "/api/2014/subclasses/champion"
+    ]
   },
   {
-    "index": "open-hand",
+    "slug": "open-hand",
     "class": {
-      "index": "monk",
-      "name": "Monaco",
-      "url": "/api/2014/classes/monk"
+      "slug": "monk",
+      "name": "Monaco"
     },
     "name": "Mano Aperta",
     "subclass_flavor": "Tradizione Monastica",
     "desc": [
       "I monaci della Via della Mano Aperta sono i maestri supremi del combattimento nelle arti marziali, a mani nude o armati. Imparano tecniche per spingere e far cadere gli avversari, manipolano il ki per guarire i danni subiti dal proprio corpo e praticano meditazioni avanzate che li proteggono dai pericoli."
-    ],
-    "subclass_levels": "/api/2014/subclasses/open-hand/levels",
-    "url": "/api/2014/subclasses/open-hand"
+    ]
   },
   {
-    "index": "devotion",
+    "slug": "devotion",
     "class": {
-      "index": "paladin",
-      "name": "Paladino",
-      "url": "/api/2014/classes/paladin"
+      "slug": "paladin",
+      "name": "Paladino"
     },
     "name": "Devozione",
     "subclass_flavor": "Giuramento Sacro",
@@ -1420,208 +1215,176 @@
       {
         "prerequisites": [
           {
-            "index": "paladin-3",
+            "slug": "paladin-3",
             "type": "level",
-            "name": "Paladino 3° livello",
-            "url": "/api/2014/classes/paladin/levels/3"
+            "name": "Paladino 3° livello"
           }
         ],
         "spell": {
-          "index": "protection-from-evil-and-good",
-          "name": "Protezione dal bene e dal male",
-          "url": "/api/2014/spells/protection-from-evil-and-good"
+          "slug": "protection-from-evil-and-good",
+          "name": "Protezione dal bene e dal male"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-3",
+            "slug": "paladin-3",
             "type": "level",
-            "name": "Paladino 3° livello",
-            "url": "/api/2014/classes/paladin/levels/3"
+            "name": "Paladino 3° livello"
           }
         ],
         "spell": {
-          "index": "sanctuary",
-          "name": "Santuario",
-          "url": "/api/2014/spells/sanctuary"
+          "slug": "sanctuary",
+          "name": "Santuario"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-5",
+            "slug": "paladin-5",
             "type": "level",
-            "name": "Paladino 5° livello",
-            "url": "/api/2014/classes/paladin/levels/5"
+            "name": "Paladino 5° livello"
           }
         ],
         "spell": {
-          "index": "lesser-restoration",
-          "name": "Ristorare inferiore",
-          "url": "/api/2014/spells/lesser-restoration"
+          "slug": "lesser-restoration",
+          "name": "Ristorare inferiore"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-5",
+            "slug": "paladin-5",
             "type": "level",
-            "name": "Paladino 5° livello",
-            "url": "/api/2014/classes/paladin/levels/5"
+            "name": "Paladino 5° livello"
           }
         ],
         "spell": {
-          "index": "zone-of-truth",
-          "name": "Zona di verità",
-          "url": "/api/2014/spells/zone-of-truth"
+          "slug": "zone-of-truth",
+          "name": "Zona di verità"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-9",
+            "slug": "paladin-9",
             "type": "level",
-            "name": "Paladino 9° livello",
-            "url": "/api/2014/classes/paladin/levels/9"
+            "name": "Paladino 9° livello"
           }
         ],
         "spell": {
-          "index": "beacon-of-hope",
-          "name": "Faro di speranza",
-          "url": "/api/2014/spells/beacon-of-hope"
+          "slug": "beacon-of-hope",
+          "name": "Faro di speranza"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-9",
+            "slug": "paladin-9",
             "type": "level",
-            "name": "Paladino 9° livello",
-            "url": "/api/2014/classes/paladin/levels/9"
+            "name": "Paladino 9° livello"
           }
         ],
         "spell": {
-          "index": "dispel-magic",
-          "name": "Dissolvi magie",
-          "url": "/api/2014/spells/dispel-magic"
+          "slug": "dispel-magic",
+          "name": "Dissolvi magie"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-13",
+            "slug": "paladin-13",
             "type": "level",
-            "name": "Paladino 13° livello",
-            "url": "/api/2014/classes/paladin/levels/13"
+            "name": "Paladino 13° livello"
           }
         ],
         "spell": {
-          "index": "freedom-of-movement",
-          "name": "Libertà di movimento",
-          "url": "/api/2014/spells/freedom-of-movement"
+          "slug": "freedom-of-movement",
+          "name": "Libertà di movimento"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-13",
+            "slug": "paladin-13",
             "type": "level",
-            "name": "Paladino 13° livello",
-            "url": "/api/2014/classes/paladin/levels/13"
+            "name": "Paladino 13° livello"
           }
         ],
         "spell": {
-          "index": "guardian-of-faith",
-          "name": "Guardiano della fede",
-          "url": "/api/2014/spells/guardian-of-faith"
+          "slug": "guardian-of-faith",
+          "name": "Guardiano della fede"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-17",
+            "slug": "paladin-17",
             "type": "level",
-            "name": "Paladino 17° livello",
-            "url": "/api/2014/classes/paladin/levels/17"
+            "name": "Paladino 17° livello"
           }
         ],
         "spell": {
-          "index": "commune",
-          "name": "Comunione",
-          "url": "/api/2014/spells/commune"
+          "slug": "commune",
+          "name": "Comunione"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "paladin-17",
+            "slug": "paladin-17",
             "type": "level",
-            "name": "Paladino 17° livello",
-            "url": "/api/2014/classes/paladin/levels/17"
+            "name": "Paladino 17° livello"
           }
         ],
         "spell": {
-          "index": "flame-strike",
-          "name": "Colpo infuocato",
-          "url": "/api/2014/spells/flame-strike"
+          "slug": "flame-strike",
+          "name": "Colpo infuocato"
         }
       }
-    ],
-    "subclass_levels": "/api/2014/subclasses/devotion/levels",
-    "url": "/api/2014/subclasses/devotion"
+    ]
   },
   {
-    "index": "hunter",
+    "slug": "hunter",
     "class": {
-      "index": "ranger",
-      "name": "Ranger",
-      "url": "/api/2014/classes/ranger"
+      "slug": "ranger",
+      "name": "Ranger"
     },
     "name": "Cacciatore",
     "subclass_flavor": "Archetipo Ranger",
     "desc": [
       "Seguire l'archetipo del Cacciatore significa accettare il proprio ruolo di baluardo tra la civiltà e gli orrori della natura selvaggia. Lungo il cammino del Cacciatore impari tecniche specializzate per affrontare le minacce che incontri, dagli ogre furiosi e le orde di orchi ai giganti torreggianti e ai draghi terrificanti."
-    ],
-    "subclass_levels": "/api/2014/subclasses/hunter/levels",
-    "url": "/api/2014/subclasses/hunter"
+    ]
   },
   {
-    "index": "thief",
+    "slug": "thief",
     "class": {
-      "index": "rogue",
-      "name": "Ladro",
-      "url": "/api/2014/classes/rogue"
+      "slug": "rogue",
+      "name": "Ladro"
     },
     "name": "Furfante",
     "subclass_flavor": "Archetipo Ladresco",
     "desc": [
       "Affini le tue abilità nelle arti del furto. Questo archetipo è seguito di solito da scassinatori, banditi, tagliaborse e altri criminali, ma anche da ladri che preferiscono considerarsi cacciatori di tesori professionisti, esploratori, razziatori di antiche rovine e investigatori. Oltre a migliorare agilità e furtività, impari abilità utili per esplorare rovine antiche, leggere lingue sconosciute e usare oggetti magici che normalmente non sapresti utilizzare."
-    ],
-    "subclass_levels": "/api/2014/subclasses/thief/levels",
-    "url": "/api/2014/subclasses/thief"
+    ]
   },
   {
-    "index": "draconic",
+    "slug": "draconic",
     "class": {
-      "index": "sorcerer",
-      "name": "Stregone",
-      "url": "/api/2014/classes/sorcerer"
+      "slug": "sorcerer",
+      "name": "Stregone"
     },
     "name": "Draconico",
     "subclass_flavor": "Origine Stregonesca",
     "desc": [
       "La tua magia innata deriva dalla magia draconica che si è mescolata al tuo sangue o a quello dei tuoi antenati. Spesso gli stregoni con questa origine fanno risalire la propria discendenza a un potente stregone dell'antichità che strinse un patto con un drago, o che potrebbe perfino essere stato figlio di un drago. Alcune di queste stirpi sono ben note nel mondo, ma la maggior parte è oscura. Un qualunque stregone potrebbe essere il primo di una nuova stirpe, in seguito a un patto o a un'altra circostanza eccezionale."
-    ],
-    "subclass_levels": "/api/2014/subclasses/draconic/levels",
-    "url": "/api/2014/subclasses/draconic"
+    ]
   },
   {
-    "index": "fiend",
+    "slug": "fiend",
     "class": {
-      "index": "warlock",
-      "name": "Warlock",
-      "url": "/api/2014/classes/warlock"
+      "slug": "warlock",
+      "name": "Warlock"
     },
     "name": "Immondo",
     "subclass_flavor": "Patrono Ultraterreno",
@@ -1632,170 +1395,145 @@
       {
         "prerequisites": [
           {
-            "index": "warlock-1",
+            "slug": "warlock-1",
             "type": "level",
-            "name": "Warlock 1° livello",
-            "url": "/api/2014/classes/warlock/levels/1"
+            "name": "Warlock 1° livello"
           }
         ],
         "spell": {
-          "index": "burning-hands",
-          "name": "Mani brucianti",
-          "url": "/api/2014/spells/burning-hands"
+          "slug": "burning-hands",
+          "name": "Mani brucianti"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-1",
+            "slug": "warlock-1",
             "type": "level",
-            "name": "Warlock 1° livello",
-            "url": "/api/2014/classes/warlock/levels/1"
+            "name": "Warlock 1° livello"
           }
         ],
         "spell": {
-          "index": "command",
-          "name": "Comando",
-          "url": "/api/2014/spells/command"
+          "slug": "command",
+          "name": "Comando"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-3",
+            "slug": "warlock-3",
             "type": "level",
-            "name": "Warlock 3° livello",
-            "url": "/api/2014/classes/warlock/levels/3"
+            "name": "Warlock 3° livello"
           }
         ],
         "spell": {
-          "index": "blindness-deafness",
-          "name": "Cecità/Sordità",
-          "url": "/api/2014/spells/blindness-deafness"
+          "slug": "blindness-deafness",
+          "name": "Cecità/Sordità"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-3",
+            "slug": "warlock-3",
             "type": "level",
-            "name": "Warlock 3° livello",
-            "url": "/api/2014/classes/warlock/levels/3"
+            "name": "Warlock 3° livello"
           }
         ],
         "spell": {
-          "index": "scorching-ray",
-          "name": "Raggio rovente",
-          "url": "/api/2014/spells/scorching-ray"
+          "slug": "scorching-ray",
+          "name": "Raggio rovente"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-5",
+            "slug": "warlock-5",
             "type": "level",
-            "name": "Warlock 5° livello",
-            "url": "/api/2014/classes/warlock/levels/5"
+            "name": "Warlock 5° livello"
           }
         ],
         "spell": {
-          "index": "fireball",
-          "name": "Palla di fuoco",
-          "url": "/api/2014/spells/fireball"
+          "slug": "fireball",
+          "name": "Palla di fuoco"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-5",
+            "slug": "warlock-5",
             "type": "level",
-            "name": "Warlock 5° livello",
-            "url": "/api/2014/classes/warlock/levels/5"
+            "name": "Warlock 5° livello"
           }
         ],
         "spell": {
-          "index": "stinking-cloud",
-          "name": "Nube maleodorante",
-          "url": "/api/2014/spells/stinking-cloud"
+          "slug": "stinking-cloud",
+          "name": "Nube maleodorante"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-7",
+            "slug": "warlock-7",
             "type": "level",
-            "name": "Warlock 7° livello",
-            "url": "/api/2014/classes/warlock/levels/7"
+            "name": "Warlock 7° livello"
           }
         ],
         "spell": {
-          "index": "fire-shield",
-          "name": "Scudo di fuoco",
-          "url": "/api/2014/spells/fire-shield"
+          "slug": "fire-shield",
+          "name": "Scudo di fuoco"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-7",
+            "slug": "warlock-7",
             "type": "level",
-            "name": "Warlock 7° livello",
-            "url": "/api/2014/classes/warlock/levels/7"
+            "name": "Warlock 7° livello"
           }
         ],
         "spell": {
-          "index": "wall-of-fire",
-          "name": "Muro di fuoco",
-          "url": "/api/2014/spells/wall-of-fire"
+          "slug": "wall-of-fire",
+          "name": "Muro di fuoco"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-9",
+            "slug": "warlock-9",
             "type": "level",
-            "name": "Warlock 9° livello",
-            "url": "/api/2014/classes/warlock/levels/9"
+            "name": "Warlock 9° livello"
           }
         ],
         "spell": {
-          "index": "flame-strike",
-          "name": "Colpo infuocato",
-          "url": "/api/2014/spells/flame-strike"
+          "slug": "flame-strike",
+          "name": "Colpo infuocato"
         }
       },
       {
         "prerequisites": [
           {
-            "index": "warlock-9",
+            "slug": "warlock-9",
             "type": "level",
-            "name": "Warlock 9° livello",
-            "url": "/api/2014/classes/warlock/levels/9"
+            "name": "Warlock 9° livello"
           }
         ],
         "spell": {
-          "index": "hallow",
-          "name": "Santificare",
-          "url": "/api/2014/spells/hallow"
+          "slug": "hallow",
+          "name": "Santificare"
         }
       }
-    ],
-    "subclass_levels": "/api/2014/subclasses/fiend/levels",
-    "url": "/api/2014/subclasses/fiend"
+    ]
   },
   {
-    "index": "evocation",
+    "slug": "evocation",
     "class": {
-      "index": "wizard",
-      "name": "Mago",
-      "url": "/api/2014/classes/wizard"
+      "slug": "wizard",
+      "name": "Mago"
     },
     "name": "Invocazione",
     "subclass_flavor": "Tradizione Arcana",
     "desc": [
       "Concentri i tuoi studi sulla magia che crea potenti effetti elementali, come il freddo pungente, le fiamme roventi, il fragore del tuono, i fulmini crepitanti e l'acido corrosivo. Alcuni invocatori trovano impiego nelle forze militari, dove fungono da artiglieria e bombardano da lontano gli eserciti nemici. Altri usano il loro potere spettacolare per proteggere i deboli, mentre alcuni lo mettono al proprio servizio come banditi, avventurieri o aspiranti tiranni."
-    ],
-    "subclass_levels": "/api/2014/subclasses/evocation/levels",
-    "url": "/api/2014/subclasses/evocation"
+    ]
   }
 ]

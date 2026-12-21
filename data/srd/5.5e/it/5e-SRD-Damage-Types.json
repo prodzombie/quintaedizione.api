@@ -1,80 +1,67 @@
 [
   {
-    "index": "acid",
+    "slug": "acid",
     "name": "Acido",
-    "description": "Liquidi corrosivi, enzimi digestivi",
-    "url": "/api/2024/damage-types/acid"
+    "description": "Liquidi corrosivi, enzimi digestivi"
   },
   {
-    "index": "bludgeoning",
+    "slug": "bludgeoning",
     "name": "Contundente",
-    "description": "Oggetti contundenti, stritolamento, caduta",
-    "url": "/api/2024/damage-types/bludgeoning"
+    "description": "Oggetti contundenti, stritolamento, caduta"
   },
   {
-    "index": "cold",
+    "slug": "cold",
     "name": "Freddo",
-    "description": "Acqua gelata, getti ghiacciati",
-    "url": "/api/2024/damage-types/cold"
+    "description": "Acqua gelata, getti ghiacciati"
   },
   {
-    "index": "fire",
+    "slug": "fire",
     "name": "Fuoco",
-    "description": "Fiamme, calore insopportabile",
-    "url": "/api/2024/damage-types/fire"
+    "description": "Fiamme, calore insopportabile"
   },
   {
-    "index": "force",
+    "slug": "force",
     "name": "Forza",
-    "description": "Pura energia magica",
-    "url": "/api/2024/damage-types/force"
+    "description": "Pura energia magica"
   },
   {
-    "index": "lightning",
+    "slug": "lightning",
     "name": "Fulmine",
-    "description": "Elettricità",
-    "url": "/api/2024/damage-types/lightning"
+    "description": "Elettricità"
   },
   {
-    "index": "necrotic",
+    "slug": "necrotic",
     "name": "Necrotico",
-    "description": "Energia in grado di risucchiare la vita",
-    "url": "/api/2024/damage-types/necrotic"
+    "description": "Energia in grado di risucchiare la vita"
   },
   {
-    "index": "piercing",
+    "slug": "piercing",
     "name": "Perforante",
-    "description": "Zanne, oggetti perforanti",
-    "url": "/api/2024/damage-types/piercing"
+    "description": "Zanne, oggetti perforanti"
   },
   {
-    "index": "poison",
+    "slug": "poison",
     "name": "Veleno",
-    "description": "Gas tossico, veleno",
-    "url": "/api/2024/damage-types/poison"
+    "description": "Gas tossico, veleno"
   },
   {
-    "index": "psychic",
+    "slug": "psychic",
     "name": "Psichico",
-    "description": "Energia in grado di spezzare la mente",
-    "url": "/api/2024/damage-types/psychic"
+    "description": "Energia in grado di spezzare la mente"
   },
   {
-    "index": "radiant",
+    "slug": "radiant",
     "name": "Radioso",
-    "description": "Energia sacra, radiazione incandescente",
-    "url": "/api/2024/damage-types/radiant"
+    "description": "Energia sacra, radiazione incandescente"
   },
   {
-    "index": "slashing",
+    "slug": "slashing",
     "name": "Tagliente",
-    "description": "Artigli, oggetti taglienti",
-    "url": "/api/2024/damage-types/slashing"
+    "description": "Artigli, oggetti taglienti"
   },
   {
-    "index": "thunder",
+    "slug": "thunder",
     "name": "Tuono",
-    "description": "Suono concussivo",
-    "url": "/api/2024/damage-types/thunder"
+    "description": "Suono concussivo"
   }
 ]

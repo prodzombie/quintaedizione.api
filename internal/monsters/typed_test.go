@@ -7,6 +7,7 @@ import (
 	"reflect"
 	"sort"
 	"strconv"
+	"strings"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -260,7 +261,7 @@ func TestTypedMonsterCoversEveryPublishedSourceRecord(t *testing.T) {
 			t.Fatalf("decode %s: %v", filename, err)
 		}
 		for _, source := range records {
-			slug, _ := source["index"].(string)
+			slug, _ := source["slug"].(string)
 			normalized := normalizeMonsterSource(source)
 			encoded, err := json.Marshal(normalized)
 			if err != nil {
@@ -329,11 +330,13 @@ func normalizeMonsterSource(value any) any {
 	case map[string]any:
 		result := make(map[string]any, len(fields))
 		for key, child := range fields {
-			if key == "url" || key == "class_levels" || key == "from_pdf" {
+			if key == "from_pdf" || key == "id" || key == "action_id" || key == "spell_slug" {
 				continue
 			}
-			if key == "index" {
-				key = "slug"
+			if key == "image_asset" {
+				key = "image"
+				kind, name, _ := strings.Cut(child.(string), ":")
+				child = "/api/images/" + kind + "/" + name + ".png"
 			}
 			if key == "desc" {
 				key = "description"

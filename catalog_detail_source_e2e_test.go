@@ -4,7 +4,7 @@ package e2e_test
 
 import (
 	"fmt"
-	"path"
+	"strings"
 )
 
 var sourcePaths = map[string]map[string]string{
@@ -20,18 +20,19 @@ var sourcePaths = map[string]map[string]string{
 		"charisma":        "ability_scores.charisma",
 	},
 	"Spells": {
-		"casting_time":       "casting.time",
-		"ritual":             "casting.ritual",
-		"components":         "casting.components.codes",
-		"material":           "casting.components.material",
-		"range":              "targeting.range",
-		"area_of_effect":     "targeting.area_of_effect",
-		"duration":           "duration.text",
-		"concentration":      "duration.concentration",
-		"attack_type":        "effects.attack_type",
-		"dc":                 "effects.saving_throw",
-		"damage":             "effects.damage",
-		"heal_at_slot_level": "effects.heal_at_slot_level",
+		"casting_time":             "casting.time",
+		"ritual":                   "casting.ritual",
+		"components":               "casting.components.codes",
+		"material":                 "casting.components.material",
+		"range":                    "targeting.range",
+		"area_of_effect":           "targeting.area_of_effect",
+		"duration":                 "duration.text",
+		"concentration":            "duration.concentration",
+		"attack_type":              "effects.attack_type",
+		"dc":                       "effects.saving_throw",
+		"additional_saving_throws": "effects.additional_saving_throws",
+		"damage":                   "effects.damage",
+		"heal_at_slot_level":       "effects.heal_at_slot_level",
 	},
 	"Equipment": {
 		"weapon_category":      "weapon.weapon_category",
@@ -110,10 +111,11 @@ var sourcePaths = map[string]map[string]string{
 		"size_options": "size.options",
 	},
 	"Proficiencies": {
-		"reference":   "subject.reference",
-		"classes":     "granted_by.classes",
-		"races":       "granted_by.races",
-		"backgrounds": "granted_by.backgrounds",
+		"reference":    "subject.reference",
+		"subject_kind": "subject.kind",
+		"classes":      "granted_by.classes",
+		"races":        "granted_by.races",
+		"backgrounds":  "granted_by.backgrounds",
 	},
 	"Rules": {
 		"parent":   "navigation.parent",
@@ -123,15 +125,17 @@ var sourcePaths = map[string]map[string]string{
 
 func checkSourceDetail(resource string, source, public map[string]any) error {
 	for key, value := range source {
-		if key == "url" || key == "class_levels" || key == "from_pdf" {
+		if key == "from_pdf" || key == "spell_list_declared" {
 			continue
 		}
 		path := sourcePaths[resource][key]
 		if path == "" {
 			path = key
 		}
-		if key == "index" {
-			path = "slug"
+		if key == "image_asset" {
+			path = "image"
+			kind, name, _ := strings.Cut(value.(string), ":")
+			value = "/api/images/" + kind + "/" + name + ".png"
 		}
 		if key == "desc" {
 			path = "description"
@@ -170,8 +174,8 @@ func categoryTargets(source []any) []any {
 	for _, entry := range source {
 		ref := entry.(map[string]any)
 		targets = append(targets, map[string]any{
-			"kind":      path.Base(path.Dir(ref["url"].(string))),
-			"reference": ref,
+			"kind":      ref["kind"],
+			"reference": map[string]any{"slug": ref["slug"], "name": ref["name"]},
 		})
 	}
 	return targets

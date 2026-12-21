@@ -33,7 +33,7 @@ func (s Spell) Detail() map[string]any {
 	}
 	group(result, "targeting", map[string]string{"range": "range", "area_of_effect": "area_of_effect"})
 	group(result, "duration", map[string]string{"duration": "text", "concentration": "concentration"})
-	effects := group(result, "effects", map[string]string{"attack_type": "attack_type", "dc": "saving_throw", "damage": "damage", "heal_at_slot_level": "heal_at_slot_level"})
+	effects := group(result, "effects", map[string]string{"attack_type": "attack_type", "dc": "saving_throw", "additional_saving_throws": "additional_saving_throws", "damage": "damage", "heal_at_slot_level": "heal_at_slot_level"})
 	switch value := effects["damage"].(type) {
 	case map[string]any, bson.M, bson.D:
 		effects["damage"] = []any{value}

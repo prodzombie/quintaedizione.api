@@ -1,14 +1,13 @@
 [
   {
-    "index": "dwarf",
+    "slug": "dwarf",
     "name": "Nano",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "con",
-          "name": "COS",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "COS"
         },
         "bonus": 2
       }
@@ -19,63 +18,53 @@
     "size_description": "Un nano è alto da 1,2 a 1,5 metri e pesa circa 75 kg. È di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "dwarvish",
-        "name": "Nanico",
-        "url": "/api/2014/languages/dwarvish"
+        "slug": "dwarvish",
+        "name": "Nanico"
       }
     ],
     "language_desc": "Un nano è in grado di parlare, leggere e scrivere in Comune e in Nanico. Il Nanico è una lingua ricca di aspre consonanti e di suoni gutturali, inflessioni che traspaiono anche negli altri linguaggi che il nano potrebbe parlare.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "dwarven-resilience",
-        "name": "Resilienza nanica",
-        "url": "/api/2014/traits/dwarven-resilience"
+        "slug": "dwarven-resilience",
+        "name": "Resilienza nanica"
       },
       {
-        "index": "stonecunning",
-        "name": "Esperto minatore",
-        "url": "/api/2014/traits/stonecunning"
+        "slug": "stonecunning",
+        "name": "Esperto minatore"
       },
       {
-        "index": "dwarven-combat-training",
-        "name": "Addestramento da combattimento nanico",
-        "url": "/api/2014/traits/dwarven-combat-training"
+        "slug": "dwarven-combat-training",
+        "name": "Addestramento da combattimento nanico"
       },
       {
-        "index": "tool-proficiency",
-        "name": "Competenza negli strumenti",
-        "url": "/api/2014/traits/tool-proficiency"
+        "slug": "tool-proficiency",
+        "name": "Competenza negli strumenti"
       }
     ],
     "subraces": [
       {
-        "index": "hill-dwarf",
-        "name": "Nano delle colline",
-        "url": "/api/2014/subraces/hill-dwarf"
+        "slug": "hill-dwarf",
+        "name": "Nano delle colline"
       }
-    ],
-    "url": "/api/2014/races/dwarf"
+    ]
   },
   {
-    "index": "elf",
+    "slug": "elf",
     "name": "Elfo",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DES",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DES"
         },
         "bonus": 2
       }
@@ -86,58 +75,49 @@
     "size_description": "Un elfo ha un’altezza che va da poco meno di 1,5 a poco più di 1,8 metri e una corporatura snella. È di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "elvish",
-        "name": "Elfico",
-        "url": "/api/2014/languages/elvish"
+        "slug": "elvish",
+        "name": "Elfico"
       }
     ],
     "language_desc": "Gli elfi sanno parlare, leggere e scrivere in Comune e in Elfico. L’Elfico è una lingua fluida, dalle tonalità sottili e dalla grammatica complessa. La letteratura elfica è ricca e variegata: i loro canti e i loro poemi sono celebri anche presso le altre razze. Molti bardi imparano la lingua degli elfi per poter aggiungere le ballate elfiche al proprio repertorio.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "fey-ancestry",
-        "name": "Retaggio fatato",
-        "url": "/api/2014/traits/fey-ancestry"
+        "slug": "fey-ancestry",
+        "name": "Retaggio fatato"
       },
       {
-        "index": "trance",
-        "name": "Trance",
-        "url": "/api/2014/traits/trance"
+        "slug": "trance",
+        "name": "Trance"
       },
       {
-        "index": "keen-senses",
-        "name": "Sensi acuti",
-        "url": "/api/2014/traits/keen-senses"
+        "slug": "keen-senses",
+        "name": "Sensi acuti"
       }
     ],
     "subraces": [
       {
-        "index": "high-elf",
-        "name": "Elfo alto",
-        "url": "/api/2014/subraces/high-elf"
+        "slug": "high-elf",
+        "name": "Elfo alto"
       }
-    ],
-    "url": "/api/2014/races/elf"
+    ]
   },
   {
-    "index": "halfling",
+    "slug": "halfling",
     "name": "Halfling",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DES",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DES"
         },
         "bonus": 2
       }
@@ -148,93 +128,80 @@
     "size_description": "Un halfling è alto circa 90 cm e pesa circa 20 kg. È una creatura di taglia Piccola.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "halfling",
-        "name": "Halfling",
-        "url": "/api/2014/languages/halfling"
+        "slug": "halfling",
+        "name": "Halfling"
       }
     ],
     "language_desc": "Un halfling sa parlare, leggere e scrivere in Comune e in Halfling. La lingua Halfling non è segreta, ma gli halfling non la condividono volentieri con i membri delle altre razze. Scrivono poco, quindi la letteratura halfling non è molto ricca. Le loro tradizioni orali, invece, sono molto ricche e diffuse. Quasi tutti gli halfling usano il Comune per comunicare con gli abitanti delle regioni in cui vivono o che attraversano nei loro viaggi.",
     "traits": [
       {
-        "index": "brave",
-        "name": "Coraggioso",
-        "url": "/api/2014/traits/brave"
+        "slug": "brave",
+        "name": "Coraggioso"
       },
       {
-        "index": "halfling-nimbleness",
-        "name": "Agilità halfling",
-        "url": "/api/2014/traits/halfling-nimbleness"
+        "slug": "halfling-nimbleness",
+        "name": "Agilità halfling"
       },
       {
-        "index": "lucky",
-        "name": "Fortunato",
-        "url": "/api/2014/traits/lucky"
+        "slug": "lucky",
+        "name": "Fortunato"
       }
     ],
     "subraces": [
       {
-        "index": "lightfoot-halfling",
-        "name": "Halfling piedelesto",
-        "url": "/api/2014/subraces/lightfoot-halfling"
+        "slug": "lightfoot-halfling",
+        "name": "Halfling piedelesto"
       }
-    ],
-    "url": "/api/2014/races/halfling"
+    ]
   },
   {
-    "index": "human",
+    "slug": "human",
     "name": "Umano",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "FOR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "FOR"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DES",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DES"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "con",
-          "name": "COS",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "COS"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "wis",
-          "name": "SAG",
-          "url": "/api/2014/ability-scores/wis"
+          "slug": "wis",
+          "name": "SAG"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CAR",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CAR"
         },
         "bonus": 1
       }
@@ -245,9 +212,8 @@
     "size_description": "L’altezza e la corporatura degli umani variano notevolmente: possono essere alti da poco meno di 1,5 metri a ben oltre 1,8 metri. A prescindere dalla sua effettiva altezza, un umano è una creatura di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       }
     ],
     "language_options": {
@@ -259,121 +225,121 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "dwarvish",
+              "slug": "dwarvish",
               "name": "Nanico",
-              "url": "/api/2014/languages/dwarvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "elvish",
+              "slug": "elvish",
               "name": "Elfico",
-              "url": "/api/2014/languages/elvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "giant",
+              "slug": "giant",
               "name": "Gigante",
-              "url": "/api/2014/languages/giant"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "gnomish",
+              "slug": "gnomish",
               "name": "Gnomesco",
-              "url": "/api/2014/languages/gnomish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "goblin",
+              "slug": "goblin",
               "name": "Goblin",
-              "url": "/api/2014/languages/goblin"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "halfling",
+              "slug": "halfling",
               "name": "Halfling",
-              "url": "/api/2014/languages/halfling"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "orc",
+              "slug": "orc",
               "name": "Orchesco",
-              "url": "/api/2014/languages/orc"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "abyssal",
+              "slug": "abyssal",
               "name": "Abissale",
-              "url": "/api/2014/languages/abyssal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "celestial",
+              "slug": "celestial",
               "name": "Celestiale",
-              "url": "/api/2014/languages/celestial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "draconic",
+              "slug": "draconic",
               "name": "Draconico",
-              "url": "/api/2014/languages/draconic"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "deep-speech",
+              "slug": "deep-speech",
               "name": "Gergo delle profondità",
-              "url": "/api/2014/languages/deep-speech"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "infernal",
+              "slug": "infernal",
               "name": "Infernale",
-              "url": "/api/2014/languages/infernal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "primordial",
+              "slug": "primordial",
               "name": "Primordiale",
-              "url": "/api/2014/languages/primordial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "sylvan",
+              "slug": "sylvan",
               "name": "Silvano",
-              "url": "/api/2014/languages/sylvan"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "undercommon",
+              "slug": "undercommon",
               "name": "Sottocomune",
-              "url": "/api/2014/languages/undercommon"
+              "kind": "languages"
             }
           }
         ]
@@ -381,27 +347,24 @@
     },
     "language_desc": "Gli umani parlano, leggono e scrivono in Comune e in un linguaggio extra a scelta. In genere imparano la lingua del popolo con cui hanno più contatti, anche quando si tratta di dialetti sconosciuti ai più. Amano impreziosire la loro parlata con parole prese da altri linguaggi: imprecazioni in Orchesco, espressioni elfiche dal suono melodioso, termini militari nanici e così via.",
     "traits": [],
-    "subraces": [],
-    "url": "/api/2014/races/human"
+    "subraces": []
   },
   {
-    "index": "dragonborn",
+    "slug": "dragonborn",
     "name": "Dragonide",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "FOR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "FOR"
         },
         "bonus": 2
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CAR",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CAR"
         },
         "bonus": 1
       }
@@ -412,47 +375,40 @@
     "size_description": "I dragonidi sono più alti e pesanti degli umani: hanno un’altezza superiore a 1,8 metri e un peso medio di 125 kg. Un dragonide è una creatura di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "draconic",
-        "name": "Draconico",
-        "url": "/api/2014/languages/draconic"
+        "slug": "draconic",
+        "name": "Draconico"
       }
     ],
     "language_desc": "Un dragonide sa parlare, leggere e scrivere in Comune e in Draconico. Si ritiene che il Draconico sia uno dei linguaggi più antichi e viene spesso usato nello studio della magia. Ha un suono aspro per la maggior parte delle creature e include numerose consonanti dure e sibilanti.",
     "traits": [
       {
-        "index": "draconic-ancestry",
-        "name": "Discendenza draconica",
-        "url": "/api/2014/traits/draconic-ancestry"
+        "slug": "draconic-ancestry",
+        "name": "Discendenza draconica"
       },
       {
-        "index": "breath-weapon",
-        "name": "Soffio",
-        "url": "/api/2014/traits/breath-weapon"
+        "slug": "breath-weapon",
+        "name": "Soffio"
       },
       {
-        "index": "damage-resistance",
-        "name": "Resistenza ai danni",
-        "url": "/api/2014/traits/damage-resistance"
+        "slug": "damage-resistance",
+        "name": "Resistenza ai danni"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/dragonborn"
+    "subraces": []
   },
   {
-    "index": "gnome",
+    "slug": "gnome",
     "name": "Gnomo",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 2
       }
@@ -463,48 +419,41 @@
     "size_description": "Uno gnomo può essere alto dai 90 ai 120 cm e pesare in media 20 kg. È una creatura di taglia Piccola.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "gnomish",
-        "name": "Gnomesco",
-        "url": "/api/2014/languages/gnomish"
+        "slug": "gnomish",
+        "name": "Gnomesco"
       }
     ],
     "language_desc": "Uno gnomo può parlare, leggere e scrivere in Comune e in Gnomesco. Lo Gnomesco, che usa l’alfabeto Nanico, è rinomato per i suoi trattati tecnici e le sue enciclopedie sul mondo naturale.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "gnome-cunning",
-        "name": "Astuzia gnomesca",
-        "url": "/api/2014/traits/gnome-cunning"
+        "slug": "gnome-cunning",
+        "name": "Astuzia gnomesca"
       }
     ],
     "subraces": [
       {
-        "index": "rock-gnome",
-        "name": "Gnomo delle rocce",
-        "url": "/api/2014/subraces/rock-gnome"
+        "slug": "rock-gnome",
+        "name": "Gnomo delle rocce"
       }
-    ],
-    "url": "/api/2014/races/gnome"
+    ]
   },
   {
-    "index": "half-elf",
+    "slug": "half-elf",
     "name": "Mezzelfo",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CAR",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CAR"
         },
         "bonus": 2
       }
@@ -518,45 +467,40 @@
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "str",
-              "name": "FOR",
-              "url": "/api/2014/ability-scores/str"
+              "slug": "str",
+              "name": "FOR"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "dex",
-              "name": "DES",
-              "url": "/api/2014/ability-scores/dex"
+              "slug": "dex",
+              "name": "DES"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "con",
-              "name": "COS",
-              "url": "/api/2014/ability-scores/con"
+              "slug": "con",
+              "name": "COS"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "int",
-              "name": "INT",
-              "url": "/api/2014/ability-scores/int"
+              "slug": "int",
+              "name": "INT"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "wis",
-              "name": "SAG",
-              "url": "/api/2014/ability-scores/wis"
+              "slug": "wis",
+              "name": "SAG"
             },
             "bonus": 1
           }
@@ -569,14 +513,12 @@
     "size_description": "I mezzelfi hanno all’incirca le stesse dimensioni degli umani e la loro altezza può variare da 1,5 a 1,8 metri. Sono di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "elvish",
-        "name": "Elfico",
-        "url": "/api/2014/languages/elvish"
+        "slug": "elvish",
+        "name": "Elfico"
       }
     ],
     "language_options": {
@@ -588,113 +530,113 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "dwarvish",
+              "slug": "dwarvish",
               "name": "Nanico",
-              "url": "/api/2014/languages/dwarvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "giant",
+              "slug": "giant",
               "name": "Gigante",
-              "url": "/api/2014/languages/giant"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "gnomish",
+              "slug": "gnomish",
               "name": "Gnomesco",
-              "url": "/api/2014/languages/gnomish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "goblin",
+              "slug": "goblin",
               "name": "Goblin",
-              "url": "/api/2014/languages/goblin"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "halfling",
+              "slug": "halfling",
               "name": "Halfling",
-              "url": "/api/2014/languages/halfling"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "orc",
+              "slug": "orc",
               "name": "Orchesco",
-              "url": "/api/2014/languages/orc"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "abyssal",
+              "slug": "abyssal",
               "name": "Abissale",
-              "url": "/api/2014/languages/abyssal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "celestial",
+              "slug": "celestial",
               "name": "Celestiale",
-              "url": "/api/2014/languages/celestial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "draconic",
+              "slug": "draconic",
               "name": "Draconico",
-              "url": "/api/2014/languages/draconic"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "deep-speech",
+              "slug": "deep-speech",
               "name": "Gergo delle profondità",
-              "url": "/api/2014/languages/deep-speech"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "infernal",
+              "slug": "infernal",
               "name": "Infernale",
-              "url": "/api/2014/languages/infernal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "primordial",
+              "slug": "primordial",
               "name": "Primordiale",
-              "url": "/api/2014/languages/primordial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "sylvan",
+              "slug": "sylvan",
               "name": "Silvano",
-              "url": "/api/2014/languages/sylvan"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "undercommon",
+              "slug": "undercommon",
               "name": "Sottocomune",
-              "url": "/api/2014/languages/undercommon"
+              "kind": "languages"
             }
           }
         ]
@@ -703,42 +645,36 @@
     "language_desc": "Un mezzelfo può parlare, leggere e scrivere in Comune, in Elfico e in un linguaggio extra a sua scelta.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "fey-ancestry",
-        "name": "Retaggio fatato",
-        "url": "/api/2014/traits/fey-ancestry"
+        "slug": "fey-ancestry",
+        "name": "Retaggio fatato"
       },
       {
-        "index": "skill-versatility",
-        "name": "Versatilità nelle abilità",
-        "url": "/api/2014/traits/skill-versatility"
+        "slug": "skill-versatility",
+        "name": "Versatilità nelle abilità"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/half-elf"
+    "subraces": []
   },
   {
-    "index": "half-orc",
+    "slug": "half-orc",
     "name": "Mezzorco",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "FOR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "FOR"
         },
         "bonus": 2
       },
       {
         "ability_score": {
-          "index": "con",
-          "name": "COS",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "COS"
         },
         "bonus": 1
       }
@@ -749,60 +685,51 @@
     "size_description": "I mezzorchi sono leggermente più grandi e robusti degli umani: la loro altezza varia da 1,5 metri a ben oltre 1,8 metri. Un mezzorco è una creatura di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "orc",
-        "name": "Orchesco",
-        "url": "/api/2014/languages/orc"
+        "slug": "orc",
+        "name": "Orchesco"
       }
     ],
     "language_desc": "Un mezzorco può parlare, leggere e scrivere in Comune e in Orchesco. L’Orchesco è una lingua dura e sgradevole, dalle consonanti aspre. Non possiede un suo alfabeto, quindi per la forma scritta utilizza l’alfabeto nanico.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "savage-attacks",
-        "name": "Attacchi selvaggi",
-        "url": "/api/2014/traits/savage-attacks"
+        "slug": "savage-attacks",
+        "name": "Attacchi selvaggi"
       },
       {
-        "index": "relentless-endurance",
-        "name": "Resistenza implacabile",
-        "url": "/api/2014/traits/relentless-endurance"
+        "slug": "relentless-endurance",
+        "name": "Resistenza implacabile"
       },
       {
-        "index": "menacing",
-        "name": "Minaccioso",
-        "url": "/api/2014/traits/menacing"
+        "slug": "menacing",
+        "name": "Minaccioso"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/half-orc"
+    "subraces": []
   },
   {
-    "index": "tiefling",
+    "slug": "tiefling",
     "name": "Tiefling",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CAR",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CAR"
         },
         "bonus": 2
       }
@@ -813,35 +740,29 @@
     "size_description": "I tiefling hanno all’incirca le stesse dimensioni e corporatura degli umani. Un tiefling è una creatura di taglia Media.",
     "languages": [
       {
-        "index": "common",
-        "name": "Comune",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Comune"
       },
       {
-        "index": "infernal",
-        "name": "Infernale",
-        "url": "/api/2014/languages/infernal"
+        "slug": "infernal",
+        "name": "Infernale"
       }
     ],
     "language_desc": "Un tiefling può parlare, leggere e scrivere in Comune e in Infernale.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Scurovisione",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Scurovisione"
       },
       {
-        "index": "hellish-resistance",
-        "name": "Resistenza infernale",
-        "url": "/api/2014/traits/hellish-resistance"
+        "slug": "hellish-resistance",
+        "name": "Resistenza infernale"
       },
       {
-        "index": "infernal-legacy",
-        "name": "Eredità infernale",
-        "url": "/api/2014/traits/infernal-legacy"
+        "slug": "infernal-legacy",
+        "name": "Eredità infernale"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/tiefling"
+    "subraces": []
   }
 ]

@@ -1101,6 +1101,7 @@ components:
       properties:
         attack_type: {type: string}
         saving_throw: {$ref: "#/components/schemas/SpellSave"}
+        additional_saving_throws: {type: array, items: {$ref: "#/components/schemas/SpellSave"}}
         damage: {type: array, items: {$ref: "#/components/schemas/SpellDamage"}}
         heal_at_slot_level: {type: object, additionalProperties: {type: string}}
     SpellSave:
@@ -1109,6 +1110,7 @@ components:
         dc_type: {$ref: "#/components/schemas/SRDReference"}
         dc_success: {type: string}
         description: {type: string}
+        trigger: {type: string}
     SpellDamage:
       type: object
       properties:
@@ -1163,6 +1165,7 @@ components:
         gear_category: {$ref: "#/components/schemas/SRDReference"}
         description: {type: array, items: {type: string}}
         weight: {type: number}
+        weight_unit: {type: string}
         quantity: {type: integer, format: int32}
         image: {type: string}
         notes: {type: array, items: {type: string}}
@@ -1768,6 +1771,7 @@ components:
         slug: {type: string}
         name: {type: string}
         note: {type: string}
+        kind: {type: string}
     SubclassDetail:
       type: object
       required: [slug, name]
