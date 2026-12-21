@@ -13069,13 +13069,6 @@
     "concentration": false,
     "casting_time": "1 azione",
     "level": 1,
-    "damage": [
-      {
-        "damage_at_slot_level": {
-          "1": "5d8"
-        }
-      }
-    ],
     "area_of_effect": {
       "type": "sphere",
       "size": 20

@@ -124,3 +124,26 @@ func TestSpellCastingAndDurationAlternatives(t *testing.T) {
 		}
 	}
 }
+
+func TestSleepSelectsCreaturesByHitPointPool(t *testing.T) {
+	for _, locale := range []string{"en", "it"} {
+		row := spellCatalog(t, "5e", locale)["sleep"]
+		if row["damage"] != nil {
+			t.Errorf("%s sleep source contains a damage roll", locale)
+		}
+		m := Project("5e", "spells", row)
+		for _, event := range m.Events {
+			for _, effect := range event.Effects {
+				if effect.GetDamage() != nil {
+					t.Errorf("%s sleep contains a damage effect", locale)
+				}
+			}
+		}
+		if len(m.Statistics) != 1 || m.Statistics[0].Statistic != "hit_point_pool" {
+			t.Fatalf("%s sleep statistics = %v", locale, m.Statistics)
+		}
+		if n, ok := m.Statistics[0].Value.Number(map[string]int32{"slot_level": 2}, nil); !ok || n != 31.5 {
+			t.Errorf("%s sleep pool = %v, %v", locale, n, ok)
+		}
+	}
+}
