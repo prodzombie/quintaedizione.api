@@ -1,9 +1,10 @@
 package mechanics
 
 import (
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"maps"
+	"slices"
 	"strings"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
@@ -11,27 +12,80 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-//go:embed supplements.json
-var rawSupplements []byte
+//go:embed supplements.json spell_rules.json item_rules.json
+var files embed.FS
 
 var supplements = loadSupplements()
+var rules = map[string]map[string]map[string]*v2.Mechanics{
+	"magic-items": loadRules("item_rules.json"),
+	"spells":      loadRules("spell_rules.json"),
+}
+
+func readFacts(name string, entries any) {
+	raw, err := files.ReadFile(name)
+	if err != nil {
+		panic(err)
+	}
+	if err = json.Unmarshal(raw, entries); err != nil {
+		panic(err)
+	}
+}
+
+func facts(payload json.RawMessage, slug string) *v2.Mechanics {
+	m := &v2.Mechanics{}
+	if err := protojson.Unmarshal(payload, m); err != nil {
+		panic(slug + ": " + err.Error())
+	}
+	return m
+}
+
+func loadRules(file string) map[string]map[string]*v2.Mechanics {
+	var entries map[string]map[string]json.RawMessage
+	readFacts(file, &entries)
+	out := map[string]map[string]*v2.Mechanics{}
+	for ed, group := range entries {
+		out[ed] = map[string]*v2.Mechanics{}
+		for slug, raw := range group {
+			out[ed][slug] = facts(raw, slug)
+		}
+	}
+	return out
+}
+
+func addRules(m, extra *v2.Mechanics) {
+	if extra == nil {
+		return
+	}
+	if len(m.Events) == 0 || len(extra.Events) == 0 {
+		proto.Merge(m, extra)
+		return
+	}
+	extra = proto.CloneOf(extra)
+	extra.Events = slices.DeleteFunc(extra.Events, func(e *v2.Event) bool {
+		for _, prior := range m.Events {
+			if e.Id != "" && prior.Id == e.Id {
+				proto.Merge(prior, e)
+				if len(e.Effects) > 0 {
+					prior.Partial = e.Partial
+				}
+				return true
+			}
+		}
+		return false
+	})
+	proto.Merge(m, extra)
+}
 
 func loadSupplements() map[string]map[string]map[string]*v2.Mechanics {
 	var entries map[string]map[string]map[string]json.RawMessage
-	if err := json.Unmarshal(rawSupplements, &entries); err != nil {
-		panic(err)
-	}
+	readFacts("supplements.json", &entries)
 	out := map[string]map[string]map[string]*v2.Mechanics{}
 	for edition, byKind := range entries {
 		out[edition] = map[string]map[string]*v2.Mechanics{}
 		for kind, bySlug := range byKind {
 			out[edition][kind] = map[string]*v2.Mechanics{}
 			for slug, payload := range bySlug {
-				mechanics := &v2.Mechanics{}
-				if err := protojson.Unmarshal(payload, mechanics); err != nil {
-					panic(edition + " " + kind + " " + slug + ": " + err.Error())
-				}
-				out[edition][kind][slug] = mechanics
+				out[edition][kind][slug] = facts(payload, slug)
 			}
 		}
 	}

@@ -189,6 +189,10 @@ func Project(edition, kind string, data map[string]any) *v2.Mechanics {
 		projectGrants(m, kind, data)
 	}
 	supplement(m, edition, kind, slug(data))
+	if group := rules[kind]; group != nil {
+		addRules(m, group["shared"][slug(data)])
+		addRules(m, group[edition][slug(data)])
+	}
 	return m
 }
 

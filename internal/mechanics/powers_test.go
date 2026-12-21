@@ -16,3 +16,11 @@ func TestItemPowerContract(t *testing.T) {
 		t.Fatal(&m)
 	}
 }
+
+func TestSpellRulePreservesSave(t *testing.T) {
+	m := &v2.Mechanics{Events: []*v2.Event{{Id: "save-1", Note: "Quando entra", Partial: true}}}
+	addRules(m, &v2.Mechanics{Events: []*v2.Event{{Id: "save-1", Effects: []*v2.Effect{{Effect: &v2.Effect_End{End: "spell"}}}}}})
+	if len(m.Events) != 1 || m.Events[0].Note != "Quando entra" || m.Events[0].Effects[0].GetEnd() != "spell" || m.Events[0].Partial {
+		t.Fatal(m)
+	}
+}
