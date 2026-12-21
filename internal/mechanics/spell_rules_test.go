@@ -72,3 +72,38 @@ func TestArcaneHandCrush(t *testing.T) {
 		}
 	}
 }
+
+func TestSpellTargetLimits(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		spells := []string{"animal-friendship", "bane", "banishment", "bless", "blindness-deafness", "charm-person", "enhance-ability", "fly", "heroism", "hold-monster", "hold-person", "invisibility", "longstrider"}
+		if ed == "5.5e" {
+			spells = append(spells, "charm-monster", "freedom-of-movement", "gaseous-form", "hideous-laughter", "jump", "spider-climb")
+		}
+		for _, locale := range []string{"en", "it"} {
+			rows := recordsBySlug(t, ed, locale, "Spells")
+			for _, slug := range spells {
+				m := Project(ed, "spells", rows[slug])
+				base := int32(1)
+				if slug == "bane" || slug == "bless" {
+					base = 3
+				}
+				found := false
+				for _, stat := range m.Statistics {
+					if stat.Statistic != "targets" {
+						continue
+					}
+					found = true
+					for slot := m.GetLevel(); slot <= 9; slot++ {
+						n, ok := stat.Value.Number(map[string]int32{"slot_level": slot}, nil)
+						if !ok || n != float64(base+slot-m.GetLevel()) {
+							t.Errorf("%s %s %s slot %d targets %v", ed, locale, slug, slot, n)
+						}
+					}
+				}
+				if !found {
+					t.Errorf("%s %s %s missing target limit", ed, locale, slug)
+				}
+			}
+		}
+	}
+}
