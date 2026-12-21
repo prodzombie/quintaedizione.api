@@ -44,3 +44,31 @@ func TestSpellOptionsHaveDistinctIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestArcaneHandCrush(t *testing.T) {
+	for ed, base := range map[string]int32{"5e": 2, "5.5e": 4} {
+		for _, locale := range []string{"en", "it"} {
+			m := Project(ed, "spells", recordsBySlug(t, ed, locale, "Spells")["arcane-hand"])
+			found := false
+			for _, event := range m.Events {
+				if event.Id != "crush" {
+					continue
+				}
+				found = true
+				damage := event.Effects[0].GetDamage()
+				if event.When != "bonus_action" || event.Target != "creature_grappled_by_hand" || damage.GetType() != "bludgeoning" {
+					t.Errorf("%s %s crush %v", ed, locale, event)
+				}
+				for slot := int32(5); slot <= 9; slot++ {
+					n, ok := damage.GetAmount().Number(map[string]int32{"slot_level": slot}, map[string]float64{"casting_ability_modifier": 3})
+					if !ok || n != float64(base+2*(slot-5))*3.5+3 {
+						t.Errorf("%s %s slot %d crush damage %v", ed, locale, slot, n)
+					}
+				}
+			}
+			if !found {
+				t.Errorf("%s %s missing crush", ed, locale)
+			}
+		}
+	}
+}
