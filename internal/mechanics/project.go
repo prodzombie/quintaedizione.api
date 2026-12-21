@@ -138,7 +138,8 @@ func sequence(axis string, o object, exact bool) *v2.Value {
 func damage(o object) *v2.Damage {
 	d := &v2.Damage{Type: refSlug(o["damage_type"]), Amount: value(o["damage_dice"])}
 	if d.Amount == nil {
-		d.Amount = sequence("slot_level", obj(o["damage_at_slot_level"]), true)
+		slots := obj(o["damage_at_slot_level"])
+		d.Amount = sequence("slot_level", slots, slots["9"] != nil || slots["0"] != nil)
 	}
 	if d.Amount == nil {
 		d.Amount = sequence("character_level", obj(o["damage_at_character_level"]), false)
@@ -183,12 +184,17 @@ func Project(edition, kind string, data map[string]any) *v2.Mechanics {
 		projectEquipment(m, data)
 	case "magic-items":
 		projectItem(m, data)
+		itemEquipment(m, edition, slug(data))
 	case "poisons":
 		projectPoison(m, data)
 	default:
 		projectGrants(m, kind, data)
 	}
 	supplement(m, edition, kind, slug(data))
+	if group := rules[kind]; group != nil {
+		addRules(m, group["shared"][slug(data)])
+		addRules(m, group[edition][slug(data)])
+	}
 	return m
 }
 

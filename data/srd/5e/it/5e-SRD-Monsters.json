@@ -20536,7 +20536,7 @@
       },
       {
         "name": "Arco corto",
-        "desc": "Attacco con arma a distanza: +4 al tiro per colpire, gittata 24/96 m, un bersaglio. Colpito: 5 (1d6 + 2) danni perforanti. Golem",
+        "desc": "Attacco con arma a distanza: +4 al tiro per colpire, gittata 24/96 m, un bersaglio. Colpito: 5 (1d6 + 2) danni perforanti.",
         "attack_bonus": 4,
         "damage": [
           {

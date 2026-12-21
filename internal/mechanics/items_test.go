@@ -56,3 +56,25 @@ func TestWeaponDamageType(t *testing.T) {
 		}
 	}
 }
+
+func TestWebWandSave(t *testing.T) {
+	for ed, dc := range map[string]int32{"5e": 15, "5.5e": 13} {
+		m := Project(ed, "magic-items", object{"slug": "wand-of-web"})
+		if got := m.Grants[0].GetCast().SaveDc.GetFixed(); got != dc {
+			t.Errorf("%s Web DC %d, want %d", ed, got, dc)
+		}
+	}
+}
+
+func TestBootPowers(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		m := Project(ed, "magic-items", object{"slug": "boots-of-speed"})
+		if len(m.Modifiers) != 2 || m.Modifiers[1].Operation != "disadvantage" || m.Modifiers[1].Target != "attacker" || m.Modifiers[1].Requirement.GetCondition() != "active" {
+			t.Errorf("%s missing active opportunity attack penalty", ed)
+		}
+	}
+	m := Project("5.5e", "magic-items", object{"slug": "winged-boots"})
+	if tme := m.Duration.GetTime(); tme.GetQuantity() != 1 || tme.GetUnit() != "hour" {
+		t.Error("flight must end after one hour")
+	}
+}

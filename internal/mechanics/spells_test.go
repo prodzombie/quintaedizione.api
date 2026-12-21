@@ -141,3 +141,34 @@ func TestSpellRepeatedDamageAndEditionSpecificEffects(t *testing.T) {
 		}
 	}
 }
+
+func TestHigherSlotDamage(t *testing.T) {
+	for _, loc := range []string{"en", "it"} {
+		rows := recordsBySlug(t, "5e", loc, "Spells")
+		for slug, want := range map[string]float64{"flame-blade": 21, "disintegrate": 106.5, "freezing-sphere": 45.5, "chain-lightning": 45} {
+			m := Project("5e", "spells", rows[slug])
+			a := m.Events[0].Effects[0].GetDamage().GetAmount()
+			if got, ok := a.Number(map[string]int32{"slot_level": 9}, nil); !ok || got != want {
+				t.Errorf("%s %s at level 9 = %g, want %g", loc, slug, got, want)
+			}
+		}
+	}
+}
+
+func TestFlameStrikeUpcast(t *testing.T) {
+	m := Project("5e", "spells", recordsBySlug(t, "5e", "it", "Spells")["flame-strike"])
+	effects := m.Events[0].Effects
+	if len(effects) != 3 || len(m.Choices) != 1 || m.Choices[0].Count != 1 {
+		t.Fatal(m)
+	}
+	for level, want := range map[int32]float64{5: 28, 6: 31.5, 9: 42} {
+		var total float64
+		for _, effect := range effects {
+			amount, _ := effect.GetDamage().Amount.Number(map[string]int32{"slot_level": level}, nil)
+			total += amount
+		}
+		if total != want {
+			t.Errorf("slot %d total = %v, want %v", level, total, want)
+		}
+	}
+}
