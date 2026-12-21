@@ -39869,6 +39869,75 @@
       }
     },
     "spells": {
+      "bestow-curse": {
+        "events": [
+          {
+            "id": "save-1",
+            "check": {
+              "save": {
+                "ability": "wis",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "save-2",
+            "check": {
+              "save": {
+                "ability": "wis",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          }
+        ]
+      },
+      "arcane-hand": {
+        "events": [
+          {
+            "id": "save-1",
+            "check": {
+              "save": {
+                "ability": "str",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "save-2",
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "attack",
+            "check": {
+              "attack": {
+                "type": "melee"
+              },
+              "actor": "caster"
+            }
+          }
+        ]
+      },
       "haste": {
         "modifiers": [
           {

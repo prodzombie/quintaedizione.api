@@ -45,3 +45,17 @@ func TestWishStressIsCasterDamageFromLaterSpells(t *testing.T) {
 		}
 	}
 }
+
+func TestSpellChecksHaveConsequences(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		for _, locale := range []string{"en", "it"} {
+			for slug, row := range recordsBySlug(t, ed, locale, "Spells") {
+				for _, event := range Project(ed, "spells", row).GetEvents() {
+					if event.Check != nil && len(event.Effects) == 0 {
+						t.Errorf("%s %s %s %s has no consequence", ed, locale, slug, event.Id)
+					}
+				}
+			}
+		}
+	}
+}
