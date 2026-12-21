@@ -425,6 +425,32 @@
               }
             }
           ]
+        },
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -6944,6 +6970,33 @@
               }
             }
           ]
+        },
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ],
+                "paragraphs": [5]
+              }
+            }
+          ]
         }
       ]
     },
@@ -8566,6 +8619,35 @@
                   }
                 }
               ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ],
+                "paragraphs": [6]
+              }
             }
           ]
         }
@@ -13236,6 +13318,33 @@
               }
             }
           ]
+        },
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures_without_total_cover",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ],
+                "paragraphs": [6]
+              }
+            }
+          ]
         }
       ]
     },
@@ -15020,6 +15129,35 @@
             }
           ]
         }
+      ],
+      "events": [
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures_without_total_cover",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ],
+                "paragraphs": [6]
+              }
+            }
+          ]
+        }
       ]
     },
     "potion-of-clairvoyance": {
@@ -16315,6 +16453,37 @@
                   }
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "mirror-of-life-trapping": {
+      "events": [
+        {
+          "when": "placed_in_extradimensional_space",
+          "target": "creatures_without_total_cover",
+          "effects": [
+            {
+              "rule": {
+                "kind": "destroy",
+                "subject": "both_items"
+              }
+            },
+            {
+              "rule": {
+                "kind": "transport",
+                "subject": "astral_plane",
+                "parameters": [
+                  {
+                    "statistic": "radius_ft",
+                    "value": {
+                      "fixed": 10
+                    }
+                  }
+                ],
+                "paragraphs": [9]
+              }
             }
           ]
         }

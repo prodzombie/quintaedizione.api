@@ -205,3 +205,29 @@ func TestApparatusLevers(t *testing.T) {
 		}
 	}
 }
+
+func TestExtradimensionalGates(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, slug := range []string{"bag-of-holding", "handy-haversack", "portable-hole", "mirror-of-life-trapping"} {
+			m := Project(edition, "magic-items", map[string]any{"slug": slug})
+			found := false
+			for _, event := range m.Events {
+				if event.When != "placed_in_extradimensional_space" {
+					continue
+				}
+				found = true
+				destroy, transport := event.Effects[0].GetRule(), event.Effects[1].GetRule()
+				if destroy.Subject != "both_items" || transport.Subject != "astral_plane" || transport.Parameters[0].Value.GetFixed() != 10 {
+					t.Errorf("%s %s gate = %v", edition, slug, event)
+				}
+				cover := edition == "5.5e" && slug != "bag-of-holding"
+				if (event.Target == "creatures_without_total_cover") != cover {
+					t.Errorf("%s %s target = %v", edition, slug, event.Target)
+				}
+			}
+			if found != (edition == "5.5e" || slug != "mirror-of-life-trapping") {
+				t.Errorf("%s %s gate present = %t", edition, slug, found)
+			}
+		}
+	}
+}
