@@ -114,3 +114,43 @@ func TestMonsterDamageDefenseInventory(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterSaveAndEscapeEffects(t *testing.T) {
+	for _, loc := range []string{"en", "it"} {
+		for _, tc := range []struct {
+			edition, slug, action, condition, outcome string
+			saveDC, escapeDC                          int32
+		}{
+			{"5e", "adult-red-dragon", "actions-5", "frightened", "failure", 19, 0},
+			{"5.5e", "aboleth", "actions-4", "charmed", "failure", 16, 0},
+			{"5.5e", "aboleth", "actions-2", "grappled", "hit", 0, 14},
+			{"5.5e", "constrictor-snake", "actions-2", "grappled", "failure", 12, 12},
+			{"5e", "kraken", "actions-3", "grappled", "hit", 0, 18},
+		} {
+			for _, source := range monsterInventory(t, tc.edition, loc) {
+				if slug(source) != tc.slug {
+					continue
+				}
+				act := monsterAction(Project(tc.edition, "monsters", source), tc.action)
+				var condition bool
+				var saveDC, escapeDC int32
+				for _, event := range act.GetEvents() {
+					if save := event.GetCheck().GetSave(); save != nil {
+						saveDC = save.GetDc().GetFixed()
+					}
+					if event.When == "escape_attempt" {
+						escapeDC = event.GetCheck().GetAbility().GetDc().GetFixed()
+					}
+					for _, effect := range event.Effects {
+						if effect.GetCondition().GetCondition() == tc.condition && effect.Outcome == tc.outcome {
+							condition = true
+						}
+					}
+				}
+				if !condition || saveDC != tc.saveDC || escapeDC != tc.escapeDC {
+					t.Fatalf("%s %s %s: %v", tc.edition, tc.slug, loc, act)
+				}
+			}
+		}
+	}
+}

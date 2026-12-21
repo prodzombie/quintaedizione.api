@@ -32,8 +32,40 @@ func loadMonsterAttacks() map[string]map[string]map[string]monsterAttackFact {
 	return facts
 }
 
+type monsterConditionFact struct {
+	EscapeDC          int32
+	DCIsEscape        bool
+	HitConditions     []string
+	HitTarget         string
+	FailureConditions []string
+	Save              *struct {
+		Ability string
+		DC      int32
+	}
+	SaveWhen   string
+	SaveTarget string
+	Duration   *struct {
+		Quantity float64
+		Unit     string
+	}
+}
+
+//go:embed monster_conditions.json
+var rawMonsterConditions []byte
+
+var monsterConditions = loadMonsterConditions()
+
+func loadMonsterConditions() map[string]map[string]map[string]monsterConditionFact {
+	var facts map[string]map[string]map[string]monsterConditionFact
+	if err := json.Unmarshal(rawMonsterConditions, &facts); err != nil {
+		panic(err)
+	}
+	return facts
+}
+
 func projectMonster(m *v2.Mechanics, edition string, o object) {
 	attacks := monsterAttacks[edition][slug(o)]
+	conditions := monsterConditions[edition][slug(o)]
 	s := &v2.MonsterStats{HitPoints: ptr(o["hit_points"]), Xp: ptr(o["xp"]), ProficiencyBonus: ptr(o["proficiency_bonus"])}
 	m.Monster = s
 	s.HitRoll = value(o["hit_points_roll"]).GetDice()
@@ -97,10 +129,12 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 					act.Activation.Costs = append(act.Activation.Costs, &v2.Cost{Resource: r.Id, Amount: fixed(1)})
 				}
 			}
-			addActionEvents(act, a, attacks[id])
+			conditionFact := conditions[id]
+			addActionEvents(act, a, attacks[id], conditionFact.DCIsEscape)
 			for _, nested := range objects(a["attacks"]) {
-				addActionEvents(act, nested, monsterAttackFact{})
+				addActionEvents(act, nested, monsterAttackFact{}, false)
 			}
+			addMonsterConditions(act, conditionFact)
 			for _, use := range objects(a["actions"]) {
 				act.Sequence = append(act.Sequence, actionRef(use))
 			}
@@ -171,7 +205,7 @@ func stringList(v any) []string {
 	return out
 }
 
-func addActionEvents(act *v2.Action, a object, fact monsterAttackFact) {
+func addActionEvents(act *v2.Action, a object, fact monsterAttackFact, dcIsEscape bool) {
 	event := &v2.Event{Id: fmt.Sprintf("event-%d", len(act.Events)+1), Partial: true}
 	if b := ptr(a["attack_bonus"]); b != nil && !fact.NotAttack {
 		attack := &v2.Attack{Bonus: b, Type: fact.Type, Weapon: ref("equipment", fact.Weapon)}
@@ -187,6 +221,9 @@ func addActionEvents(act *v2.Action, a object, fact monsterAttackFact) {
 		event.Check = &v2.Check{Actor: "actor", Check: &v2.Check_Attack{Attack: attack}}
 	}
 	save := obj(a["dc"])
+	if dcIsEscape {
+		save = nil
+	}
 	if save != nil && event.Check == nil {
 		event.Check = checkSave(save, false)
 	}
@@ -213,6 +250,45 @@ func addActionEvents(act *v2.Action, a object, fact monsterAttackFact) {
 		act.Events = append(act.Events, &v2.Event{Id: "save", Check: checkSave(save, false), Partial: true})
 	}
 }
+func addMonsterConditions(act *v2.Action, fact monsterConditionFact) {
+	var attack, save *v2.Event
+	for _, event := range act.Events {
+		if event.GetCheck().GetAttack() != nil {
+			attack = event
+		}
+		if event.GetCheck().GetSave() != nil {
+			save = event
+		}
+	}
+	if fact.Save != nil {
+		save = &v2.Event{Id: "condition-save", When: fact.SaveWhen, Target: fact.SaveTarget, Partial: true, Check: &v2.Check{Actor: "target", Check: &v2.Check_Save{Save: &v2.Save{Ability: fact.Save.Ability, Dc: &v2.DC{Value: &v2.DC_Fixed{Fixed: fact.Save.DC}}}}}}
+		act.Events = append(act.Events, save)
+	}
+	if save != nil {
+		for _, condition := range fact.FailureConditions {
+			effect := &v2.Effect{Outcome: "failure", Effect: &v2.Effect_Condition{Condition: &v2.ConditionEffect{Condition: condition}}}
+			if fact.Duration != nil {
+				effect.Duration = &v2.Duration{Kind: "timed", UpTo: true, Time: measure(fact.Duration.Quantity, fact.Duration.Unit, "time")}
+			}
+			save.Effects = append(save.Effects, effect)
+		}
+	}
+	if attack != nil && len(fact.HitConditions) > 0 {
+		if fact.HitTarget != "" {
+			attack = &v2.Event{Id: "hit-conditions", When: "hit", Target: fact.HitTarget, Partial: true}
+			act.Events = append(act.Events, attack)
+		}
+		for _, condition := range fact.HitConditions {
+			attack.Effects = append(attack.Effects, &v2.Effect{Outcome: "hit", Effect: &v2.Effect_Condition{Condition: &v2.ConditionEffect{Condition: condition}}})
+		}
+	}
+	if fact.EscapeDC > 0 {
+		act.Events = append(act.Events, &v2.Event{Id: "escape", When: "escape_attempt", Target: "grappled_creature", Partial: true,
+			Check:   &v2.Check{Actor: "target", Check: &v2.Check_Ability{Ability: &v2.AbilityCheck{Dc: &v2.DC{Value: &v2.DC_Fixed{Fixed: fact.EscapeDC}}}}},
+			Effects: []*v2.Effect{{Outcome: "success", Effect: &v2.Effect_Condition{Condition: &v2.ConditionEffect{Condition: "grappled", Remove: true}}}}})
+	}
+}
+
 func usage(id string, o object) *v2.Resource {
 	r := &v2.Resource{Id: id}
 	switch str(o["type"]) {
