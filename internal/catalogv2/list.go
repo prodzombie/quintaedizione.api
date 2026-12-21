@@ -81,16 +81,16 @@ func invariant(v any) string {
 	return strings.ReplaceAll(s, " ", "-")
 }
 
-func summarize(r Record) *pb.Summary {
+func summarize(r, canonical Record) *pb.Summary {
 	d := r.Data
 	out := &pb.Summary{Reference: reference(r), Name: recordName(r)}
 	switch r.Kind {
 	case "spells":
 		out.Details = &pb.Summary_Spell{Spell: &pb.SpellSummary{Level: integer(d["level"]), School: refSlug(d["school"]), CastingTime: str(d["casting_time"]), Concentration: boolean(d["concentration"]), Ritual: boolean(d["ritual"])}}
 	case "magic-items":
-		out.Details = &pb.Summary_MagicItem{MagicItem: &pb.MagicItemSummary{Rarity: invariant(d["rarity"]), RequiresAttunement: boolean(d["attunement"])}}
+		out.Details = &pb.Summary_MagicItem{MagicItem: &pb.MagicItemSummary{Rarity: invariant(canonical.Data["rarity"]), RequiresAttunement: r.Resource.GetMechanics().Attunement}}
 	case "monsters":
-		m := &pb.MonsterSummary{ChallengeRating: number(d["challenge_rating"]), HitPoints: integer(d["hit_points"]), Size: invariant(d["size"]), Type: invariant(d["type"])}
+		m := &pb.MonsterSummary{ChallengeRating: number(d["challenge_rating"]), HitPoints: integer(d["hit_points"]), Size: invariant(canonical.Data["size"]), Type: invariant(canonical.Data["type"])}
 		for _, ac := range array(d["armor_class"]) {
 			a := object(ac)
 			m.ArmorClasses = append(m.ArmorClasses, &pb.ArmorClass{Value: integer(a["value"]), Type: str(a["type"]), Note: str(a["desc"])})
@@ -104,6 +104,7 @@ func summarize(r Record) *pb.Summary {
 }
 
 var filterKinds = map[string][]string{
+	"source": nil, "type": nil,
 	"level": {"spells", "features", "levels"}, "school": {"spells"}, "class": {"spells", "subclasses", "features", "levels", "proficiencies"},
 	"ritual": {"spells"}, "concentration": {"spells"}, "rarity": {"magic-items"}, "requires_attunement": {"magic-items"}, "challenge_rating": {"monsters"}, "min_cr": {"monsters"}, "max_cr": {"monsters"},
 	"category": {"equipment", "magic-items", "backgrounds", "feats"}, "size": {"races", "species", "monsters", "subraces", "subspecies"}, "ability": {"skills"}, "parent": {"rules"},
@@ -152,13 +153,24 @@ func fieldValues(r Record, field string) []string {
 	case "class":
 		return append(values(d["class"]), values(d["classes"])...)
 	case "category":
-		return append(values(d["category"]), values(d["equipment_category"])...)
+		return slices.Concat(values(d["category"]), values(d["equipment_category"]), values(d["equipment_categories"]))
 	case "ability":
 		return values(d["ability_score"])
 	case "saving_throw":
 		return values(d["saving_throws"])
 	case "requires_attunement":
-		return values(d["attunement"])
+		if b := r.Resource.GetMechanics().Attunement; b != nil {
+			return []string{strconv.FormatBool(*b)}
+		}
+		return nil
+	case "casting_time":
+		var result []string
+		for _, a := range r.Resource.GetMechanics().GetActivations() {
+			if !a.GetRitual() && a.GetEconomy() != "" {
+				result = append(result, a.GetEconomy())
+			}
+		}
+		return result
 	case "language_type":
 		return values(d["type"])
 	case "rare":
@@ -257,7 +269,7 @@ func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
 	}
 	return false
 }
-func matches(r Record, f *pb.Filters) bool {
+func matches(r, canonical Record, f *pb.Filters) bool {
 	if f == nil {
 		return true
 	}
@@ -271,7 +283,10 @@ func matches(r Record, f *pb.Filters) bool {
 			}
 			fallthrough
 		default:
-			options := fieldValues(r, name)
+			options := fieldValues(canonical, name)
+			if name == "name" || name == "requires_attunement" {
+				options = fieldValues(r, name)
+			}
 			valid = false
 			for _, wanted := range listValues(v.List()) {
 				if name == "name" && strings.Contains(strings.ToLower(recordName(r)), strings.ToLower(wanted)) || slices.Contains(options, invariant(wanted)) {
@@ -297,7 +312,7 @@ func matches(r Record, f *pb.Filters) bool {
 	if len(f.SavingThrow) == 0 && len(f.SavingThrowAbility) == 0 && len(f.DamageType) == 0 && f.HalfOnSave == nil {
 		return true
 	}
-	return eventsMatch(r.Resource.Mechanics, f)
+	return eventsMatch(canonical.Resource.GetMechanics(), f)
 }
 
 func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListResponse, error) {
@@ -319,7 +334,7 @@ func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListRespon
 	lang := cataloglanguage.FromContext(ctx)
 	rows := []Record{}
 	for _, r := range p.records[lang] {
-		if r.Kind == kind && matches(r, req.GetFilters()) {
+		if r.Kind == kind && matches(r, p.canonicalRecord(r), req.GetFilters()) {
 			rows = append(rows, r)
 		}
 	}
@@ -361,7 +376,11 @@ func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListRespon
 		counts[field] = map[string]int32{}
 		for _, r := range rows {
 			seen := map[string]bool{}
-			for _, v := range fieldValues(r, field) {
+			canonical := p.canonicalRecord(r)
+			if field == "requires_attunement" {
+				canonical = r
+			}
+			for _, v := range fieldValues(canonical, field) {
 				if v != "" && !seen[v] {
 					counts[field][v]++
 					seen[v] = true
@@ -379,7 +398,7 @@ func (s *Service) List(ctx context.Context, req *pb.ListRequest) (*pb.ListRespon
 		return a.Field+":"+a.Value < b.Field+":"+b.Value
 	})
 	for _, r := range rows[start:end] {
-		out.Items = append(out.Items, summarize(r))
+		out.Items = append(out.Items, summarize(r, p.canonicalRecord(r)))
 	}
 	return out, nil
 }

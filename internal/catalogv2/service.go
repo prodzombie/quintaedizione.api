@@ -157,6 +157,13 @@ func (s *Service) current(ctx context.Context) (*snapshot, error) {
 	return p, nil
 }
 
+func (p *snapshot) canonicalRecord(r Record) Record {
+	if english, ok := p.byID[key("en", r.Kind, r.Slug)]; ok {
+		return english
+	}
+	return r
+}
+
 func recordName(r Record) string {
 	if name := str(r.Data["name"]); name != "" {
 		return name
