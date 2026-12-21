@@ -75,9 +75,9 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 	for _, p := range objects(o["proficiencies"]) {
 		s.Proficiencies = append(s.Proficiencies, stat(refSlug(p["proficiency"]), value(p["value"])))
 	}
-	s.Resistances = stringList(o["damage_resistances"])
-	s.Immunities = stringList(o["damage_immunities"])
-	s.Vulnerabilities = stringList(o["damage_vulnerabilities"])
+	s.Resistances = damageDefenses(o["damage_resistances"])
+	s.Immunities = damageDefenses(o["damage_immunities"])
+	s.Vulnerabilities = damageDefenses(o["damage_vulnerabilities"])
 	for _, r := range arr(o["condition_immunities"]) {
 		if ri := ref("conditions", r); ri != nil {
 			s.ConditionImmunities = append(s.ConditionImmunities, ri)
@@ -145,6 +145,20 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 			m.Actions = append(m.Actions, act)
 		}
 	}
+}
+
+var damageTypeAliases = map[string]string{
+	"acido": "acid", "contundente": "bludgeoning", "freddo": "cold", "fuoco": "fire", "forza": "force", "fulmine": "lightning", "necrotico": "necrotic", "perforante": "piercing", "veleno": "poison", "psichico": "psychic", "radiante": "radiant", "radioso": "radiant", "tagliente": "slashing", "tuono": "thunder",
+}
+
+func damageDefenses(raw any) []string {
+	defenses := stringList(raw)
+	for i, defense := range defenses {
+		if slug := damageTypeAliases[defense]; slug != "" {
+			defenses[i] = slug
+		}
+	}
+	return defenses
 }
 
 func stringList(v any) []string {

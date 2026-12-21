@@ -82,3 +82,35 @@ func TestMonsterAttackExamples(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterDamageDefenseInventory(t *testing.T) {
+	simple := map[string]bool{"acid": true, "bludgeoning": true, "cold": true, "fire": true, "force": true, "lightning": true, "necrotic": true, "piercing": true, "poison": true, "psychic": true, "radiant": true, "slashing": true, "thunder": true}
+	for _, edition := range []string{"5e", "5.5e"} {
+		english := map[string]object{}
+		for _, source := range monsterInventory(t, edition, "en") {
+			english[slug(source)] = source
+		}
+		for _, source := range monsterInventory(t, edition, "it") {
+			stats := Project(edition, "monsters", source).GetMonster()
+			for _, group := range []struct {
+				key    string
+				actual []string
+			}{{"damage_resistances", stats.Resistances}, {"damage_immunities", stats.Immunities}, {"damage_vulnerabilities", stats.Vulnerabilities}} {
+				original := stringList(english[slug(source)][group.key])
+				local := stringList(source[group.key])
+				if len(group.actual) != len(original) || len(local) != len(original) {
+					t.Fatalf("%s %s %s: mismatched defense counts", edition, slug(source), group.key)
+				}
+				for i, en := range original {
+					want := local[i]
+					if simple[en] {
+						want = en
+					}
+					if got := group.actual[i]; got != want {
+						t.Fatalf("%s %s %s = %q, want %q", edition, slug(source), group.key, got, want)
+					}
+				}
+			}
+		}
+	}
+}
