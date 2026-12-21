@@ -150,3 +150,57 @@ func TestEldritchBlastBeams(t *testing.T) {
 		}
 	}
 }
+
+func TestTeleportOutcomes(t *testing.T) {
+	thresholds := map[string][3]int32{
+		"permanent_circle": {}, "linked_object": {}, "very_familiar": {5, 13, 24},
+		"seen_casually": {33, 43, 53}, "viewed_once_or_described": {43, 53, 73}, "false_destination": {50, 100, 100},
+	}
+	for _, ed := range []string{"5e", "5.5e"} {
+		for _, locale := range []string{"en", "it"} {
+			m := Project(ed, "spells", recordsBySlug(t, ed, locale, "Spells")["teleport"])
+			if len(m.Events) != 2 || len(m.Choices) != 1 || len(m.Choices[0].Options) != len(thresholds) {
+				t.Errorf("%s %s missing Teleport table or event", ed, locale)
+				continue
+			}
+			for _, row := range m.Choices[0].Options {
+				cuts, ok := thresholds[row.Id]
+				table := row.Choice
+				if !ok || table == nil || len(table.Roll.GetTerms()) != 1 || table.Roll.Terms[0].Sides != 100 || table.Roll.Terms[0].Count != 1 {
+					t.Fatalf("invalid familiarity %v", row)
+				}
+				outcomes := map[int32]string{}
+				for _, option := range table.Options {
+					for _, n := range option.Results {
+						if n < 1 || n > 100 || outcomes[n] != "" {
+							t.Fatalf("invalid roll %d for %s", n, row.Id)
+						}
+						outcomes[n] = option.Id
+					}
+				}
+				for n := int32(1); n <= 100; n++ {
+					want := "on_target"
+					switch {
+					case n <= cuts[0]:
+						want = "mishap"
+					case n <= cuts[1]:
+						want = "similar_area"
+					case n <= cuts[2]:
+						want = "off_target"
+					}
+					if outcomes[n] != want {
+						t.Fatalf("%s %s %s roll %d = %s", ed, locale, row.Id, n, outcomes[n])
+					}
+				}
+			}
+			mishap := m.Events[1]
+			if m.Events[0].Effects[0].GetRule().GetKind() != "teleport" || mishap.When != "mishap" || mishap.Target != "teleporting_creature_or_object" || len(mishap.Effects) != 2 || mishap.Effects[1].GetRule().GetKind() != "reroll" {
+				t.Fatalf("unexpected Teleport events %v", m.Events)
+			}
+			damage := mishap.Effects[0].GetDamage()
+			if n, ok := damage.GetAmount().Number(nil, nil); !ok || n != 16.5 || damage.GetType() != "force" {
+				t.Errorf("mishap damage %v", damage)
+			}
+		}
+	}
+}
