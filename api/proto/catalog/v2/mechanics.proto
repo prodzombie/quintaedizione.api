@@ -233,6 +233,8 @@ message Selection {
   string note = 8;
   Choice choice = 9;
   Measure money = 10;
+  string name = 11;
+  repeated Event events = 12;
 }
 message Choice {
   int32 count = 1;

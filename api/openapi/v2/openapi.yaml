@@ -2248,6 +2248,12 @@
             },
             "type": "array"
           },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array"
+          },
           "grants": {
             "items": {
               "$ref": "#/components/schemas/Grant"
@@ -2262,6 +2268,9 @@
           },
           "money": {
             "$ref": "#/components/schemas/Measure"
+          },
+          "name": {
+            "type": "string"
           },
           "note": {
             "type": "string"

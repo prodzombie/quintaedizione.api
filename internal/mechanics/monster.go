@@ -182,9 +182,9 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 				}
 			}
 			conditionFact := conditions[id]
-			addActionEvents(act, a, attacks[id], conditionFact.DCIsEscape)
+			addActionEvents(&act.Events, a, attacks[id], conditionFact.DCIsEscape)
 			for _, nested := range objects(a["attacks"]) {
-				addActionEvents(act, nested, monsterAttackFact{}, false)
+				addActionEvents(&act.Events, nested, monsterAttackFact{}, false)
 			}
 			addMonsterConditions(act, conditionFact)
 			for _, use := range objects(a["actions"]) {
@@ -211,7 +211,12 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 					}
 					c := &v2.Choice{Id: key, Count: integer(options["choose"])}
 					for _, op := range objects(obj(options["from"])["options"]) {
-						s := &v2.Selection{Note: str(op["notes"])}
+						s := &v2.Selection{Name: str(op["name"]), Note: str(op["notes"])}
+						if op["dc"] != nil {
+							addActionEvents(&s.Events, op, monsterAttackFact{}, false)
+							c.Options = append(c.Options, s)
+							continue
+						}
 						if d := damage(op); d != nil {
 							s.Effects = append(s.Effects, hurt(d, "", ""))
 						}
@@ -257,8 +262,8 @@ func stringList(v any) []string {
 	return out
 }
 
-func addActionEvents(act *v2.Action, a object, fact monsterAttackFact, dcIsEscape bool) {
-	event := &v2.Event{Id: fmt.Sprintf("event-%d", len(act.Events)+1), Partial: true}
+func addActionEvents(events *[]*v2.Event, a object, fact monsterAttackFact, dcIsEscape bool) {
+	event := &v2.Event{Id: fmt.Sprintf("event-%d", len(*events)+1), Partial: true}
 	if b := ptr(a["attack_bonus"]); b != nil && !fact.NotAttack {
 		attack := &v2.Attack{Bonus: b, Type: fact.Type, Weapon: ref("equipment", fact.Weapon)}
 		if fact.Reach != nil {
@@ -285,21 +290,22 @@ func addActionEvents(act *v2.Action, a object, fact monsterAttackFact, dcIsEscap
 	} else if event.Check.GetSave() != nil {
 		outcome = "failure"
 		success = str(save["success_type"])
+		event.Success = success
 	}
 	for _, raw := range objects(a["damage"]) {
 		if d := damage(raw); d != nil {
 			if specific := obj(raw["dc"]); specific != nil {
-				act.Events = append(act.Events, &v2.Event{Id: fmt.Sprintf("damage-%d", len(act.Events)+1), Check: checkSave(specific, false), Effects: []*v2.Effect{hurt(d, "failure", str(specific["success_type"]))}, Partial: true})
+				*events = append(*events, &v2.Event{Id: fmt.Sprintf("damage-%d", len(*events)+1), Check: checkSave(specific, false), Effects: []*v2.Effect{hurt(d, "failure", str(specific["success_type"]))}, Partial: true})
 			} else {
 				event.Effects = append(event.Effects, hurt(d, outcome, success))
 			}
 		}
 	}
 	if event.Check != nil || len(event.Effects) > 0 {
-		act.Events = append(act.Events, event)
+		*events = append(*events, event)
 	}
 	if save != nil && event.Check.GetAttack() != nil {
-		act.Events = append(act.Events, &v2.Event{Id: "save", Check: checkSave(save, false), Partial: true})
+		*events = append(*events, &v2.Event{Id: "save", Check: checkSave(save, false), Partial: true})
 	}
 }
 func addMonsterConditions(act *v2.Action, fact monsterConditionFact) {

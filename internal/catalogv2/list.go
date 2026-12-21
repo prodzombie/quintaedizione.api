@@ -238,10 +238,32 @@ func validFilters(kind string, f *pb.Filters) error {
 	}
 	return err
 }
+func choiceEvents(choices []*pb.Choice) []*pb.Event {
+	var events []*pb.Event
+	var addSelection func(*pb.Selection)
+	addSelection = func(s *pb.Selection) {
+		events = append(events, s.GetEvents()...)
+		for _, item := range s.GetItems() {
+			addSelection(item)
+		}
+		for _, option := range s.GetChoice().GetOptions() {
+			addSelection(option)
+		}
+	}
+	for _, choice := range choices {
+		for _, option := range choice.GetOptions() {
+			addSelection(option)
+		}
+	}
+	return events
+}
+
 func mechanicEvents(m *pb.Mechanics) []*pb.Event {
 	events := slices.Clone(m.GetEvents())
+	events = append(events, choiceEvents(m.GetChoices())...)
 	for _, a := range m.GetActions() {
 		events = append(events, a.GetEvents()...)
+		events = append(events, choiceEvents(a.GetChoices())...)
 	}
 	return events
 }

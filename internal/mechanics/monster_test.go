@@ -244,3 +244,43 @@ func TestMonsterActionCounts(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterBreathOptions(t *testing.T) {
+	for _, loc := range []string{"en", "it"} {
+		count := 0
+		for _, source := range monsterInventory(t, "5e", loc) {
+			m := Project("5e", "monsters", source)
+			for _, raw := range objects(source["actions"]) {
+				options := obj(raw["options"])
+				if options == nil {
+					continue
+				}
+				act := monsterAction(m, str(raw["id"]))
+				if len(act.Choices) != 1 || act.Choices[0].Count != 1 || len(act.Choices[0].Options) != 2 || len(act.Events) != 0 {
+					t.Fatalf("%s %s: %v", loc, slug(source), act)
+				}
+				for i, op := range objects(obj(options["from"])["options"]) {
+					selection := act.Choices[0].Options[i]
+					if selection.GetName() != str(op["name"]) || len(selection.GetEvents()) != 1 || len(selection.Effects) != 0 {
+						t.Fatalf("%s %s option %d: %v", loc, slug(source), i, selection)
+					}
+					event := selection.GetEvents()[0]
+					wantDC := obj(op["dc"])
+					save := event.GetCheck().GetSave()
+					if save.GetAbility() != refSlug(wantDC["dc_type"]) || save.GetDc().GetFixed() != integer(wantDC["dc_value"]) {
+						t.Fatalf("%s %s option %d: %v", loc, slug(source), i, event)
+					}
+					for _, rawDamage := range objects(op["damage"]) {
+						if len(event.Effects) != 1 || event.Effects[0].GetDamage().GetType() != refSlug(rawDamage["damage_type"]) || event.Effects[0].Outcome != "failure" || event.Effects[0].Success != "half" {
+							t.Fatalf("%s %s option %d: %v", loc, slug(source), i, event)
+						}
+					}
+				}
+				count++
+			}
+		}
+		if count != 20 {
+			t.Fatalf("%s: %d breath choices, want 20", loc, count)
+		}
+	}
+}

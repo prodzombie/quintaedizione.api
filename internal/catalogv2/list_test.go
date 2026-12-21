@@ -150,3 +150,23 @@ func TestEquipmentMeasurementsRetainLocalWeightsAndCanonicalCurrency(t *testing.
 		}
 	}
 }
+
+func TestDragonBreathChoiceCombatFilters(t *testing.T) {
+	rows := sourceRecords(t, "5e", "monsters", "Monsters", "adult-gold-dragon")
+	s := New("5e", func(context.Context) ([]Record, error) { return rows, nil }, nil)
+	for _, loc := range []string{"en", "it"} {
+		ctx := cataloglanguage.WithLanguage(t.Context(), loc)
+		result, err := s.List(ctx, &pb.ListRequest{Kind: "monsters", Filters: &pb.Filters{DamageType: []string{"fire"}}})
+		if err != nil || result.GetTotalCount() != 1 || facetCount(result, "saving_throw_ability", "dex") != 1 || facetCount(result, "saving_throw_ability", "str") != 0 || facetCount(result, "half_on_save", "true") != 1 {
+			t.Fatalf("%s fire = %v, %v", loc, result, err)
+		}
+		result, err = s.List(ctx, &pb.ListRequest{Kind: "monsters", Filters: &pb.Filters{SavingThrowAbility: []string{"str"}}})
+		if err != nil || result.GetTotalCount() != 1 || facetCount(result, "damage_type", "fire") != 0 {
+			t.Fatalf("%s str = %v, %v", loc, result, err)
+		}
+		result, err = s.List(ctx, &pb.ListRequest{Kind: "monsters", Filters: &pb.Filters{SavingThrowAbility: []string{"str"}, DamageType: []string{"fire"}}})
+		if err != nil || result.GetTotalCount() != 0 {
+			t.Fatalf("%s str/fire = %v, %v", loc, result, err)
+		}
+	}
+}
