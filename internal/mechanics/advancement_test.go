@@ -82,3 +82,57 @@ func TestInvocationLevelPrerequisites(t *testing.T) {
 		}
 	}
 }
+
+func TestSubclassSpellAvailability(t *testing.T) {
+	for _, language := range []string{"en", "it"} {
+		indices := map[string]map[string]bool{}
+		for kind, file := range map[string]string{"spells": "Spells", "levels": "Levels", "features": "Features"} {
+			indices[kind] = map[string]bool{}
+			for _, record := range catalogRecords(t, "5e", language, file) {
+				indices[kind][slug(record)] = true
+			}
+		}
+		count := 0
+		for _, record := range catalogRecords(t, "5e", language, "Subclasses") {
+			spells := objects(record["spells"])
+			if len(spells) == 0 {
+				continue
+			}
+			m := Project("5e", "subclasses", record)
+			var grants []*v2.Grant
+			for _, g := range m.Grants {
+				if g.GetCast() != nil {
+					grants = append(grants, g)
+				}
+			}
+			if len(grants) != len(spells) {
+				t.Fatalf("%s %s: spell grants = %d, want %d", language, slug(record), len(grants), len(spells))
+			}
+			for i, spell := range spells {
+				count++
+				cast := grants[i].GetCast()
+				if cast.Mode != "available" || cast.Spell.GetKind() != "spells" || cast.Spell.GetSlug() != refSlug(spell["spell"]) || !indices["spells"][cast.Spell.GetSlug()] {
+					t.Fatalf("%s %s: unresolved available spell: %v", language, slug(record), cast)
+				}
+				prerequisites := objects(spell["prerequisites"])
+				reqs := []*v2.Requirement{grants[i].Requirement}
+				if len(prerequisites) > 1 {
+					reqs = grants[i].Requirement.GetAll().GetRequirements()
+				}
+				if len(reqs) != len(prerequisites) {
+					t.Fatalf("%s %s: missing spell prerequisites: %v", language, slug(record), grants[i])
+				}
+				for j, p := range prerequisites {
+					r := reqs[j].GetPossession()
+					kind := str(p["type"]) + "s"
+					if r.GetKind() != kind || r.GetSlug() != slug(p) || !indices[kind][r.GetSlug()] {
+						t.Fatalf("%s %s: unresolved spell prerequisite: %v", language, slug(record), r)
+					}
+				}
+			}
+		}
+		if count != 85 {
+			t.Fatalf("%s subclass spell entries checked = %d", language, count)
+		}
+	}
+}

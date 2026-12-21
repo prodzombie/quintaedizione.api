@@ -58,6 +58,22 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 	if n, ok := number(o["speed"]); ok {
 		m.Modifiers = append(m.Modifiers, &v2.Modifier{Statistic: "speed.walk", Operation: "replace", Value: measured(n, "ft", "length"), Target: "self"})
 	}
+	if kind == "subclasses" {
+		for _, s := range objects(o["spells"]) {
+			if r := ref("spells", s["spell"]); r != nil {
+				g := castGrant(&v2.Cast{Spell: r, Mode: "available"})
+				reqs := requirements(s["prerequisites"])
+				switch len(reqs) {
+				case 0:
+				case 1:
+					g.Requirement = reqs[0]
+				default:
+					g.Requirement = &v2.Requirement{Rule: &v2.Requirement_All{All: &v2.RequirementGroup{Requirements: reqs}}}
+				}
+				m.Grants = append(m.Grants, g)
+			}
+		}
+	}
 	if kind == "traits" {
 		for _, s := range objects(o["spells"]) {
 			if r := ref("spells", s["spell"]); r != nil {
@@ -96,6 +112,12 @@ func abilityBonus(o object) *v2.Modifier {
 func requirements(v any) []*v2.Requirement {
 	var out []*v2.Requirement
 	for _, p := range objects(v) {
+		switch str(p["type"]) {
+		case "level", "feature", "spell":
+			if slug(p) != "" {
+				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: ref(str(p["type"])+"s", p)}})
+			}
+		}
 		switch str(p["feature_named"]) {
 		case "Fighting Style", "Stile di combattimento":
 			out = append(out, requirementCondition("feature_named.fighting_style"))
