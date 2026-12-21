@@ -36,3 +36,14 @@ func TestMonsterUsesLocalReferences(t *testing.T) {
 		t.Fatalf("local action references not preserved: %v", m.Actions)
 	}
 }
+
+func TestHealingWithCastingModifier(t *testing.T) {
+	m := Project("5e", "en", "spells", map[string]any{"heal_at_slot_level": map[string]any{"1": "1d8 + MOD"}})
+	if len(m.Events) != 1 {
+		t.Fatalf("healing events = %v", m.Events)
+	}
+	amount := m.Events[0].Effects[0].GetHealing().Amount
+	if n, ok := amount.Number(map[string]int32{"slot_level": 1}, map[string]float64{"casting_ability_modifier": 3}); !ok || n != 7.5 {
+		t.Fatalf("average = %v, %v", n, ok)
+	}
+}

@@ -113,7 +113,7 @@ func dc(v any) *v2.DC {
 	return &v2.DC{Value: &v2.DC_Casting{Casting: true}}
 }
 
-var rollPattern = regexp.MustCompile(`^(\d+)d(\d+)([+-]\d+)?([+]MOD)?$`)
+var rollPattern = regexp.MustCompile(`^(\d+)D(\d+)([+-]\d+)?([+]MOD)?$`)
 
 func value(v any) *v2.Value {
 	if b, ok := v.(bool); ok {
@@ -129,7 +129,6 @@ func value(v any) *v2.Value {
 		return die(integer(o["dice_count"]), integer(o["dice_value"]), 0)
 	}
 	s := strings.ToUpper(strings.ReplaceAll(str(v), " ", ""))
-	s = strings.ReplaceAll(s, "D", "d")
 	s = strings.ReplaceAll(s, "−", "-")
 	if a := rollPattern.FindStringSubmatch(s); a != nil {
 		d := die(integer(a[1]), integer(a[2]), integer(a[3]))
