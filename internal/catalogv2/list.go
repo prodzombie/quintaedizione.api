@@ -275,13 +275,13 @@ func eventsMatch(m *pb.Mechanics, f *pb.Filters) bool {
 	return false
 }
 func facetValues(r Record, field string, filters *pb.Filters) []string {
-	if field != "saving_throw_ability" && field != "damage_type" && field != "half_on_save" && (field != "saving_throw" || r.Kind == "classes") {
-		return fieldValues(r, field)
-	}
 	m := r.Resource.GetMechanics()
 	var candidates []string
 	switch field {
 	case "saving_throw", "saving_throw_ability":
+		if r.Kind == "classes" {
+			return fieldValues(r, field)
+		}
 		for _, e := range mechanicEvents(m) {
 			candidates = append(candidates, e.GetCheck().GetSave().GetAbility())
 		}
@@ -294,10 +294,12 @@ func facetValues(r Record, field string, filters *pb.Filters) []string {
 		candidates = append(candidates, m.GetEquipment().GetDamage().GetType(), m.GetEquipment().GetTwoHandedDamage().GetType())
 	case "half_on_save":
 		candidates = []string{"true", "false"}
+	default:
+		return fieldValues(r, field)
 	}
-	query := &pb.Filters{}
+	query := &pb.Filters{SavingThrowAbility: slices.Concat(filters.GetSavingThrow(), filters.GetSavingThrowAbility()), DamageType: filters.GetDamageType()}
 	if filters != nil {
-		query = proto.Clone(filters).(*pb.Filters)
+		query.HalfOnSave = filters.HalfOnSave
 	}
 	var results []string
 	for _, candidate := range candidates {
@@ -306,7 +308,6 @@ func facetValues(r Record, field string, filters *pb.Filters) []string {
 		}
 		switch field {
 		case "saving_throw", "saving_throw_ability":
-			query.SavingThrow = nil
 			query.SavingThrowAbility = []string{candidate}
 		case "damage_type":
 			query.DamageType = []string{candidate}
