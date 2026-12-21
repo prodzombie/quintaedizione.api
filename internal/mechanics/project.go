@@ -203,7 +203,9 @@ func projectLevel(m *v2.Mechanics, o object) {
 	for _, k := range []string{"prof_bonus", "ability_score_bonuses"} {
 		put(k, value(o[k]))
 	}
-	specifics := obj(o["class_specific"])
+	specifics := object{}
+	maps.Copy(specifics, obj(o["class_specific"]))
+	maps.Copy(specifics, obj(o["subclass_specific"]))
 	for _, k := range keys(specifics) {
 		v := value(specifics[k])
 		switch k {
