@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"encoding/json"
+
 	"github.com/prodzombie/quintaedizione.api/internal/equipment"
 	magicitemsout "github.com/prodzombie/quintaedizione.api/internal/magicitems/outbound"
 	monstersout "github.com/prodzombie/quintaedizione.api/internal/monsters/outbound"
@@ -11,8 +12,6 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
-	"path"
-	"strings"
 
 	abilitiesv1 "github.com/prodzombie/quintaedizione.api/api/proto/abilities/v1"
 	alignmentsv1 "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
@@ -186,15 +185,12 @@ func (a *App) catalogV2Detail(ctx context.Context, r *pb.CatalogResource) error 
 	case "spells":
 		data := r.GetData().AsMap()
 		renameV2Description(data)
-		if dc, ok := data["dc"].(map[string]any); ok {
+		dc, _ := data["dc"].(map[string]any)
+		renameV2Description(dc)
+		saves, _ := data["additional_saving_throws"].([]any)
+		for _, save := range saves {
+			dc, _ := save.(map[string]any)
 			renameV2Description(dc)
-		}
-		if saves, ok := data["additional_saving_throws"].([]any); ok {
-			for _, save := range saves {
-				if dc, ok := save.(map[string]any); ok {
-					renameV2Description(dc)
-				}
-			}
 		}
 		spell := &spellsv1.Spell{}
 		if err := decodeV2Detail(spells.Spell(data).Detail(), spell); err != nil {
@@ -221,14 +217,7 @@ func decodeV2Detail(data any, target proto.Message) error {
 }
 
 func snapshotBSON(r *pb.CatalogResource) (bson.M, error) {
-	data := r.GetData().AsMap()
-	if asset, ok := data["image_asset"].(string); ok {
-		kind, name, found := strings.Cut(asset, ":")
-		if found && kind == r.GetReference().GetKind() {
-			data["image"] = path.Join("/api/images", kind, name+".png")
-		}
-	}
-	raw, err := json.Marshal(data)
+	raw, err := json.Marshal(r.GetData().AsMap())
 	if err != nil {
 		return nil, err
 	}
