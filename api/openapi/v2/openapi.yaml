@@ -3100,6 +3100,9 @@
       },
       "catalog.v1.Reference": {
         "properties": {
+          "kind": {
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },

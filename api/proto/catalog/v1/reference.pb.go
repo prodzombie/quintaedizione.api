@@ -26,6 +26,7 @@ type Reference struct {
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Note          *string                `protobuf:"bytes,3,opt,name=note,proto3,oneof" json:"note,omitempty"`
+	Kind          *string                `protobuf:"bytes,4,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -77,6 +78,13 @@ func (x *Reference) GetName() string {
 func (x *Reference) GetNote() string {
 	if x != nil && x.Note != nil {
 		return *x.Note
+	}
+	return ""
+}
+
+func (x *Reference) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
 	}
 	return ""
 }
@@ -138,12 +146,14 @@ var File_catalog_v1_reference_proto protoreflect.FileDescriptor
 const file_catalog_v1_reference_proto_rawDesc = "" +
 	"\n" +
 	"\x1acatalog/v1/reference.proto\x12\n" +
-	"catalog.v1\"U\n" +
+	"catalog.v1\"w\n" +
 	"\tReference\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
-	"\x04note\x18\x03 \x01(\tH\x00R\x04note\x88\x01\x01B\a\n" +
-	"\x05_note\"Y\n" +
+	"\x04note\x18\x03 \x01(\tH\x00R\x04note\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\x04 \x01(\tH\x01R\x04kind\x88\x01\x01B\a\n" +
+	"\x05_noteB\a\n" +
+	"\x05_kind\"Y\n" +
 	"\x0eTypedReference\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x123\n" +
 	"\treference\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\treferenceBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/catalog/v1;catalogv1b\x06proto3"

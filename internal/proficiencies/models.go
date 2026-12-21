@@ -14,4 +14,5 @@ type Proficiency struct {
 type Reference struct {
 	Slug string `json:"slug" bson:"slug"`
 	Name string `json:"name" bson:"name"`
+	Kind string `json:"kind,omitempty" bson:"kind,omitempty"`
 }

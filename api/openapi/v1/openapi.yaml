@@ -1770,6 +1770,7 @@ components:
         slug: {type: string}
         name: {type: string}
         note: {type: string}
+        kind: {type: string}
     SubclassDetail:
       type: object
       required: [slug, name]
