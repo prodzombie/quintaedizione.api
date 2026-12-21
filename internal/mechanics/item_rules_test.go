@@ -92,3 +92,30 @@ func TestItemActivationCosts(t *testing.T) {
 		}
 	}
 }
+
+func TestItemPowers(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		staff := Project(edition, "magic-items", map[string]any{"slug": "staff-of-thunder-and-lightning"})
+		if len(staff.Actions) != 5 || len(staff.Events) != 0 {
+			t.Fatalf("%s staff has %d actions and %d standalone events", edition, len(staff.Actions), len(staff.Events))
+		}
+		combined := staff.Actions[4]
+		first, second := "lightning-strike", "thunderclap"
+		if edition == "5.5e" {
+			first, second = "lightning", "thunder"
+		}
+		if len(combined.Activation.Costs) != 1 || combined.Activation.Costs[0].Resource != "thunder-and-lightning" || len(combined.Events) != 2 || combined.Events[0].Id != first || combined.Events[1].Id != second {
+			t.Errorf("%s combined power = %v", edition, combined)
+		}
+		striking := Project(edition, "magic-items", map[string]any{"slug": "staff-of-striking"})
+		if len(striking.Actions) != 3 {
+			t.Fatalf("%s strikes = %v", edition, striking.Actions)
+		}
+		for i, a := range striking.Actions {
+			charges := int32(i + 1)
+			if a.Activation.Costs[0].Amount.GetFixed() != charges || a.Events[0].Effects[0].GetDamage().Amount.GetDice().Terms[0].Count != charges {
+				t.Errorf("%s %d-charge strike = %v", edition, charges, a)
+			}
+		}
+	}
+}

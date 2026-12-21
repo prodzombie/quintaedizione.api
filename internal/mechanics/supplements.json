@@ -3916,36 +3916,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "trigger": "first_command_word"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "second_command_word"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 5
-                }
-              }
-            ],
-            "trigger": "third_command_word"
-          }
-        ],
         "areas": [
           {
             "id": "flash",
@@ -3958,118 +3928,187 @@
             "measurement": "length"
           }
         ],
-        "events": [
+        "actions": [
+          {
+            "id": "light",
+            "activation": {
+              "economy": "action",
+              "trigger": "first_command_word"
+            },
+            "events": [
+              {
+                "target": "gem",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "light",
+                      "parameters": [
+                        {
+                          "statistic": "bright_ft",
+                          "value": {
+                            "fixed": 30
+                          }
+                        },
+                        {
+                          "statistic": "dim_ft",
+                          "value": {
+                            "fixed": 30
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
           {
             "id": "beam",
-            "when": "second_command_word",
-            "effects": [
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "second_command_word"
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "blinded"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "beam",
+                "when": "second_command_word",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature_within_60_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                }
+              },
+              {
+                "id": "beam-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature_within_60_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "visible_creature_within_60_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "beam-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "blinded",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature_within_60_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
+            ]
           },
           {
             "id": "flash",
-            "when": "third_command_word",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "blinded"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 5
                   }
                 }
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
+              ],
+              "trigger": "third_command_word"
             },
-            "area": "flash"
-          },
-          {
-            "id": "flash-repeat",
-            "when": "end_target_turn",
-            "effects": [
+            "events": [
               {
-                "condition": {
-                  "condition": "blinded",
-                  "remove": true
+                "id": "flash",
+                "when": "third_command_word",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
                 },
-                "outcome": "success"
+                "area": "flash"
+              },
+              {
+                "id": "flash-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "flash"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "flash"
+            ]
           }
         ]
       },
@@ -10648,229 +10687,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "lightning_spheres"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          }
-        ],
-        "events": [
-          {
-            "id": "lightning-spheres-1",
-            "when": "creature_within_5_feet_of_sphere_when_1_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 12
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "none"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-2",
-            "when": "creature_within_5_feet_of_sphere_when_2_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 5,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "none"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-3",
-            "when": "creature_within_5_feet_of_sphere_when_3_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "none"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-4",
-            "when": "creature_within_5_feet_of_sphere_when_4_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "none"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "shooting-star",
-            "when": "each_shooting_star",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 5,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "shooting-stars"
-          }
-        ],
         "areas": [
           {
             "id": "shooting-stars",
@@ -10881,6 +10697,558 @@
               "dimension": "length"
             },
             "measurement": "side"
+          }
+        ],
+        "actions": [
+          {
+            "id": "lightning-spheres",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ],
+              "trigger": "lightning_spheres"
+            },
+            "choices": [
+              {
+                "count": 1,
+                "id": "spheres",
+                "options": [
+                  {
+                    "id": "lightning-spheres-1",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-1",
+                        "when": "creature_within_5_feet_of_sphere_when_1_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 4,
+                                      "sides": 12
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "none"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-2",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 2
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-2",
+                        "when": "creature_within_5_feet_of_sphere_when_2_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 5,
+                                      "sides": 4
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "none"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-3",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 3
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-3",
+                        "when": "creature_within_5_feet_of_sphere_when_3_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 2,
+                                      "sides": 6
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "none"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-4",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 4
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-4",
+                        "when": "creature_within_5_feet_of_sphere_when_4_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 2,
+                                      "sides": 4
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "none"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "timing": "use"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-1",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 1
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-2",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 2
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-3",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 3
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 3
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
           }
         ]
       },
@@ -10975,188 +11343,327 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "ram-1",
-            "when": "activation_spending_1_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 1
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 5,
+                "id": "ram-1",
+                "when": "activation_spending_1_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 5,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
           },
           {
             "id": "ram-2",
-            "when": "activation_spending_2_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 2
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 10,
+                "id": "ram-2",
+                "when": "activation_spending_2_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 4,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 10,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
           },
           {
             "id": "ram-3",
-            "when": "activation_spending_3_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 6,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 3
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 15,
+                "id": "ram-3",
+                "when": "activation_spending_3_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 6,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 15,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
+          },
+          {
+            "id": "break-1",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 5
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "break-2",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 10
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "break-3",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 3
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 15
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -11615,184 +12122,212 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "drain-life",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "paralyze",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "terrify",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "drain-life",
-            "when": "drain_life_hit",
-            "effects": [
-              {
-                "damage": {
-                  "type": "necrotic",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "drain-life",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 6
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "drain-life",
+                "when": "drain_life_hit",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "necrotic",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 4,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure"
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
                     }
                   }
-                },
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
                 }
+              },
+              {
+                "target": "self",
+                "when": "drain_life_damage",
+                "effects": [
+                  {
+                    "healing": {
+                      "amount": {
+                        "statistic": "half_necrotic_damage_dealt"
+                      }
+                    }
+                  }
+                ]
               }
-            }
+            ]
           },
           {
             "id": "paralyze",
-            "when": "paralyze_hit",
-            "effects": [
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "paralyze",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "paralyzed"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "paralyze",
+                "when": "paralyze_hit",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "paralyzed"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "str",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              },
+              {
+                "id": "paralyze-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "paralyzed",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "str",
+                    "dc": {
+                      "fixed": 17
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "str",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "paralyze-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "paralyzed",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "str",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
+            ]
           },
           {
             "id": "terrify",
-            "when": "terrify",
-            "effects": [
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "terrify",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "frightened"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "terrify",
+                "when": "terrify",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "frightened"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creatures_within_30_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "wis",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              },
+              {
+                "id": "terrify-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "frightened",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creatures_within_30_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "wis",
+                    "dc": {
+                      "fixed": 17
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "visible_creatures_within_30_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "wis",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "terrify-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "frightened",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creatures_within_30_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "wis",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
+            ]
           }
         ]
       },
@@ -13595,116 +14130,129 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "strike-1",
-            "when": "melee_hit_spending_1_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 1,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 1
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-1",
+                "when": "melee_hit_spending_1_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 1,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           },
           {
             "id": "strike-2",
-            "when": "melee_hit_spending_2_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 2
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-2",
+                "when": "melee_hit_spending_2_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           },
           {
             "id": "strike-3",
-            "when": "melee_hit_spending_3_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 3,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 3
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-3",
+                "when": "melee_hit_spending_3_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 3,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           }
         ]
       },
@@ -14733,199 +15281,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "lightning",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "thunder",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "lightning-strike",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "thunderclap",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "thunder-and-lightning",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
-          {
-            "id": "lightning",
-            "when": "melee_hit",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "target"
-          },
-          {
-            "id": "thunder",
-            "when": "melee_hit",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "stunned"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "until_end_next_actor_turn"
-                }
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-strike",
-            "when": "lightning_strike",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 9,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            },
-            "area": "bolt"
-          },
-          {
-            "id": "thunderclap",
-            "when": "thunderclap",
-            "effects": [
-              {
-                "damage": {
-                  "type": "thunder",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              },
-              {
-                "condition": {
-                  "condition": "deafened"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
-                  }
-                }
-              }
-            ],
-            "partial": true,
-            "target": "creatures_except_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            },
-            "area": "thunderclap"
-          }
-        ],
         "areas": [
           {
             "id": "bolt",
@@ -14958,6 +15313,308 @@
               "dimension": "length"
             },
             "measurement": "radius"
+          }
+        ],
+        "actions": [
+          {
+            "id": "lightning",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "lightning",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "lightning",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
+              }
+            ]
+          },
+          {
+            "id": "thunder",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "thunder",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "thunder",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "stunned"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "until_end_next_actor_turn"
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "lightning-strike",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "lightning-strike",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "lightning-strike",
+                "when": "lightning_strike",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 9,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "bolt"
+              }
+            ]
+          },
+          {
+            "id": "thunderclap",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "thunderclap",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "thunderclap",
+                "when": "thunderclap",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "thunder",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  },
+                  {
+                    "condition": {
+                      "condition": "deafened"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_except_wielder",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "thunderclap"
+              }
+            ]
+          },
+          {
+            "id": "thunder-and-lightning",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "thunder-and-lightning",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "lightning-strike",
+                "when": "lightning_strike",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 9,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "bolt"
+              },
+              {
+                "id": "thunderclap",
+                "when": "thunderclap",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "thunder",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  },
+                  {
+                    "condition": {
+                      "condition": "deafened"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_except_wielder",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "thunderclap"
+              }
+            ]
           }
         ]
       },
@@ -25838,229 +26495,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "lightning_spheres"
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "shooting_stars"
-          }
-        ],
-        "events": [
-          {
-            "id": "lightning-spheres-1",
-            "when": "creature_within_5_feet_of_sphere_when_1_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 12
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-2",
-            "when": "creature_within_5_feet_of_sphere_when_2_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 5,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-3",
-            "when": "creature_within_5_feet_of_sphere_when_3_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-spheres-4",
-            "when": "creature_within_5_feet_of_sphere_when_4_created",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creature_other_than_wielder",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "shooting-star",
-            "when": "each_shooting_star",
-            "effects": [
-              {
-                "damage": {
-                  "type": "radiant",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 5,
-                          "sides": 4
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "shooting-stars"
-          }
-        ],
         "areas": [
           {
             "id": "shooting-stars",
@@ -26071,6 +26505,558 @@
               "dimension": "length"
             },
             "measurement": "side"
+          }
+        ],
+        "actions": [
+          {
+            "id": "lightning-spheres",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ],
+              "trigger": "lightning_spheres"
+            },
+            "choices": [
+              {
+                "count": 1,
+                "id": "spheres",
+                "options": [
+                  {
+                    "id": "lightning-spheres-1",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-1",
+                        "when": "creature_within_5_feet_of_sphere_when_1_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 4,
+                                      "sides": 12
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "half"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-2",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 2
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-2",
+                        "when": "creature_within_5_feet_of_sphere_when_2_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 5,
+                                      "sides": 4
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "half"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-3",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 3
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-3",
+                        "when": "creature_within_5_feet_of_sphere_when_3_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 2,
+                                      "sides": 6
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "half"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lightning-spheres-4",
+                    "effects": [
+                      {
+                        "rule": {
+                          "kind": "create",
+                          "subject": "lightning_spheres",
+                          "parameters": [
+                            {
+                              "statistic": "quantity",
+                              "value": {
+                                "fixed": 4
+                              }
+                            },
+                            {
+                              "statistic": "range_ft",
+                              "value": {
+                                "fixed": 120
+                              }
+                            },
+                            {
+                              "statistic": "minutes",
+                              "value": {
+                                "fixed": 1
+                              }
+                            },
+                            {
+                              "statistic": "concentration",
+                              "value": {
+                                "flag": true
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "events": [
+                      {
+                        "id": "lightning-spheres-4",
+                        "when": "creature_within_5_feet_of_sphere_when_4_created",
+                        "effects": [
+                          {
+                            "damage": {
+                              "type": "lightning",
+                              "amount": {
+                                "dice": {
+                                  "terms": [
+                                    {
+                                      "count": 2,
+                                      "sides": 4
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "outcome": "failure",
+                            "success": "half"
+                          }
+                        ],
+                        "partial": true,
+                        "target": "creature_other_than_wielder",
+                        "check": {
+                          "actor": "target",
+                          "save": {
+                            "ability": "dex",
+                            "dc": {
+                              "fixed": 15
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "timing": "use"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-1",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 1
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "radiant",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-2",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 2
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "radiant",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
+          },
+          {
+            "id": "shooting-stars-3",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 3
+                  }
+                }
+              ],
+              "trigger": "shooting_stars"
+            },
+            "events": [
+              {
+                "target": "space",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "shooting_stars",
+                      "parameters": [
+                        {
+                          "statistic": "quantity",
+                          "value": {
+                            "fixed": 3
+                          }
+                        },
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shooting-star",
+                "when": "each_shooting_star",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "radiant",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 5,
+                              "sides": 4
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "shooting-stars"
+              }
+            ]
           }
         ]
       },
@@ -29965,184 +30951,212 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "drain-life",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "paralyze",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "terrify",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "drain-life",
-            "when": "drain_life_hit",
-            "effects": [
-              {
-                "damage": {
-                  "type": "necrotic",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "drain-life",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 6
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "drain-life",
+                "when": "drain_life_hit",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "necrotic",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 4,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure"
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
                     }
                   }
-                },
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
                 }
+              },
+              {
+                "target": "self",
+                "when": "drain_life_damage",
+                "effects": [
+                  {
+                    "healing": {
+                      "amount": {
+                        "statistic": "half_necrotic_damage_dealt"
+                      }
+                    }
+                  }
+                ]
               }
-            }
+            ]
           },
           {
             "id": "paralyze",
-            "when": "paralyze_hit",
-            "effects": [
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "paralyze",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "paralyzed"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "paralyze",
+                "when": "paralyze_hit",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "paralyzed"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "str",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              },
+              {
+                "id": "paralyze-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "paralyzed",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "str",
+                    "dc": {
+                      "fixed": 17
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "str",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "paralyze-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "paralyzed",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "str",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
+            ]
           },
           {
             "id": "terrify",
-            "when": "terrify",
-            "effects": [
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "terrify",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "frightened"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "terrify",
+                "when": "terrify",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "frightened"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creatures_within_30_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "wis",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              },
+              {
+                "id": "terrify-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "frightened",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creatures_within_30_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "wis",
+                    "dc": {
+                      "fixed": 17
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "visible_creatures_within_30_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "wis",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "terrify-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "frightened",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creatures_within_30_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "wis",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
+            ]
           }
         ]
       },
@@ -30242,116 +31256,129 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "melee_hit"
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "strike-1",
-            "when": "melee_hit_spending_1_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 1,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 1
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-1",
+                "when": "melee_hit_spending_1_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 1,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           },
           {
             "id": "strike-2",
-            "when": "melee_hit_spending_2_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 2
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-2",
+                "when": "melee_hit_spending_2_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           },
           {
             "id": "strike-3",
-            "when": "melee_hit_spending_3_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 3,
-                          "sides": 6
-                        }
-                      ]
-                    }
+                    "fixed": 3
                   }
-                },
-                "outcome": "hit"
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "strike-3",
+                "when": "melee_hit_spending_3_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 3,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
               }
-            ],
-            "partial": true,
-            "target": "target"
+            ]
           }
         ]
       },
@@ -30448,199 +31475,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "lightning",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "no_action",
-            "costs": [
-              {
-                "resource": "thunder",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "lightning-strike",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "thunderclap",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "thunder-and-lightning",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
-          {
-            "id": "lightning",
-            "when": "melee_hit",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "target"
-          },
-          {
-            "id": "thunder",
-            "when": "melee_hit",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "stunned"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "until_end_next_actor_turn"
-                }
-              }
-            ],
-            "partial": true,
-            "target": "target",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            }
-          },
-          {
-            "id": "lightning-strike",
-            "when": "lightning_strike",
-            "effects": [
-              {
-                "damage": {
-                  "type": "lightning",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 9,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            },
-            "area": "bolt"
-          },
-          {
-            "id": "thunderclap",
-            "when": "thunderclap",
-            "effects": [
-              {
-                "damage": {
-                  "type": "thunder",
-                  "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 6
-                        }
-                      ]
-                    }
-                  }
-                },
-                "outcome": "failure",
-                "success": "half"
-              },
-              {
-                "condition": {
-                  "condition": "deafened"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
-                  }
-                }
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 17
-                }
-              }
-            },
-            "area": "thunderclap"
-          }
-        ],
         "areas": [
           {
             "id": "bolt",
@@ -30673,6 +31507,275 @@
               "dimension": "length"
             },
             "measurement": "radius"
+          }
+        ],
+        "actions": [
+          {
+            "id": "lightning",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "lightning",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "lightning",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
+              }
+            ]
+          },
+          {
+            "id": "thunder",
+            "activation": {
+              "economy": "no_action",
+              "costs": [
+                {
+                  "resource": "thunder",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "thunder",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "stunned"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "until_end_next_actor_turn"
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "lightning-strike",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "lightning-strike",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "lightning-strike",
+                "when": "lightning_strike",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 9,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "bolt"
+              }
+            ]
+          },
+          {
+            "id": "thunderclap",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "thunderclap",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "thunderclap",
+                "when": "thunderclap",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "thunder",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  },
+                  {
+                    "condition": {
+                      "condition": "deafened"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                },
+                "area": "thunderclap"
+              }
+            ]
+          },
+          {
+            "id": "thunder-and-lightning",
+            "activation": {
+              "economy": "bonus_action",
+              "costs": [
+                {
+                  "resource": "thunder-and-lightning",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "melee_hit"
+            },
+            "events": [
+              {
+                "id": "lightning",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "lightning",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 6
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "target"
+              },
+              {
+                "id": "thunder",
+                "when": "melee_hit",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "stunned"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "until_end_next_actor_turn"
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "target",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 17
+                    }
+                  }
+                }
+              }
+            ]
           }
         ]
       },
@@ -34597,36 +35700,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "trigger": "first_command_word"
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "second_command_word"
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 5
-                }
-              }
-            ],
-            "trigger": "third_command_word"
-          }
-        ],
         "areas": [
           {
             "id": "flash",
@@ -34639,118 +35712,187 @@
             "measurement": "length"
           }
         ],
-        "events": [
+        "actions": [
+          {
+            "id": "light",
+            "activation": {
+              "economy": "magic_action",
+              "trigger": "first_command_word"
+            },
+            "events": [
+              {
+                "target": "gem",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "light",
+                      "parameters": [
+                        {
+                          "statistic": "bright_ft",
+                          "value": {
+                            "fixed": 30
+                          }
+                        },
+                        {
+                          "statistic": "dim_ft",
+                          "value": {
+                            "fixed": 30
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
           {
             "id": "beam",
-            "when": "second_command_word",
-            "effects": [
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ],
+              "trigger": "second_command_word"
+            },
+            "events": [
               {
-                "condition": {
-                  "condition": "blinded"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+                "id": "beam",
+                "when": "second_command_word",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature_within_60_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                }
+              },
+              {
+                "id": "beam-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature_within_60_feet",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
                   }
                 }
               }
-            ],
-            "partial": true,
-            "target": "visible_creature_within_60_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
-          },
-          {
-            "id": "beam-repeat",
-            "when": "end_target_turn",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "blinded",
-                  "remove": true
-                },
-                "outcome": "success"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature_within_60_feet",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            }
+            ]
           },
           {
             "id": "flash",
-            "when": "third_command_word",
-            "effects": [
-              {
-                "condition": {
-                  "condition": "blinded"
-                },
-                "outcome": "failure",
-                "duration": {
-                  "kind": "timed",
-                  "time": {
-                    "quantity": 1,
-                    "unit": "minute",
-                    "dimension": "time"
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 5
                   }
                 }
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
+              ],
+              "trigger": "third_command_word"
             },
-            "area": "flash"
-          },
-          {
-            "id": "flash-repeat",
-            "when": "end_target_turn",
-            "effects": [
+            "events": [
               {
-                "condition": {
-                  "condition": "blinded",
-                  "remove": true
+                "id": "flash",
+                "when": "third_command_word",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded"
+                    },
+                    "outcome": "failure",
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 1,
+                        "unit": "minute",
+                        "dimension": "time"
+                      }
+                    }
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
                 },
-                "outcome": "success"
+                "area": "flash"
+              },
+              {
+                "id": "flash-repeat",
+                "when": "end_target_turn",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "blinded",
+                      "remove": true
+                    },
+                    "outcome": "success"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "flash"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "flash"
+            ]
           }
         ]
       },
@@ -34778,188 +35920,327 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "ram-1",
-            "when": "activation_spending_1_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 2,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 1
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 5,
+                "id": "ram-1",
+                "when": "activation_spending_1_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 2,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 5,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged_spell",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged_spell",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
           },
           {
             "id": "ram-2",
-            "when": "activation_spending_2_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 4,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 2
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 10,
+                "id": "ram-2",
+                "when": "activation_spending_2_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 4,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 10,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged_spell",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged_spell",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
           },
           {
             "id": "ram-3",
-            "when": "activation_spending_3_charges",
-            "effects": [
-              {
-                "damage": {
-                  "type": "force",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 6,
-                          "sides": 10
-                        }
-                      ]
-                    }
+                    "fixed": 3
                   }
-                },
-                "outcome": "hit"
-              },
+                }
+              ]
+            },
+            "events": [
               {
-                "movement": {
-                  "mode": "push",
-                  "distance": {
-                    "measure": {
-                      "quantity": 15,
+                "id": "ram-3",
+                "when": "activation_spending_3_charges",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "force",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 6,
+                              "sides": 10
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  },
+                  {
+                    "movement": {
+                      "mode": "push",
+                      "distance": {
+                        "measure": {
+                          "quantity": 15,
+                          "unit": "ft",
+                          "dimension": "length"
+                        }
+                      }
+                    },
+                    "outcome": "hit"
+                  }
+                ],
+                "partial": true,
+                "target": "visible_creature",
+                "check": {
+                  "actor": "actor",
+                  "attack": {
+                    "type": "ranged_spell",
+                    "bonus": 7,
+                    "range": {
+                      "quantity": 60,
                       "unit": "ft",
                       "dimension": "length"
                     }
                   }
-                },
-                "outcome": "hit"
-              }
-            ],
-            "partial": true,
-            "target": "visible_creature",
-            "check": {
-              "actor": "actor",
-              "attack": {
-                "type": "ranged_spell",
-                "bonus": 7,
-                "range": {
-                  "quantity": 60,
-                  "unit": "ft",
-                  "dimension": "length"
                 }
               }
-            }
+            ]
+          },
+          {
+            "id": "break-1",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_nonmagical_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 5
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "break-2",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 2
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_nonmagical_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 10
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "break-3",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "charges",
+                  "amount": {
+                    "fixed": 3
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "target": "visible_nonmagical_object",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "destroy",
+                      "subject": "object",
+                      "parameters": [
+                        {
+                          "statistic": "range_ft",
+                          "value": {
+                            "fixed": 60
+                          }
+                        },
+                        {
+                          "statistic": "strength_check_bonus",
+                          "value": {
+                            "fixed": 15
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -35042,238 +36323,261 @@
             "measurement": "radius"
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "beads",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "beads",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "beads",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "beads",
-                "amount": {
-                  "fixed": 4
-                }
-              }
-            ]
-          },
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "beads",
-                "amount": {
-                  "fixed": 5
-                }
-              }
-            ]
-          }
-        ],
-        "events": [
+        "actions": [
           {
             "id": "fireball-1",
-            "when": "throw_1_beads",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "beads",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 8,
-                          "sides": 6
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "fireball-1",
+                "when": "throw_1_beads",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 8,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "half"
+                "area": "fireball"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "fireball"
+            ]
           },
           {
             "id": "fireball-2",
-            "when": "throw_2_beads",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "beads",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 9,
-                          "sides": 6
+                    "fixed": 2
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "fireball-2",
+                "when": "throw_2_beads",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 9,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "half"
+                "area": "fireball"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "fireball"
+            ]
           },
           {
             "id": "fireball-3",
-            "when": "throw_3_beads",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "beads",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 10,
-                          "sides": 6
+                    "fixed": 3
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "fireball-3",
+                "when": "throw_3_beads",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 10,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "half"
+                "area": "fireball"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "fireball"
+            ]
           },
           {
             "id": "fireball-4",
-            "when": "throw_4_beads",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "beads",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 11,
-                          "sides": 6
+                    "fixed": 4
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "fireball-4",
+                "when": "throw_4_beads",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 11,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "half"
+                "area": "fireball"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "fireball"
+            ]
           },
           {
             "id": "fireball-5",
-            "when": "throw_5_or_more_beads",
-            "effects": [
-              {
-                "damage": {
-                  "type": "fire",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "beads",
                   "amount": {
-                    "dice": {
-                      "terms": [
-                        {
-                          "count": 12,
-                          "sides": 6
+                    "fixed": 5
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "fireball-5",
+                "when": "throw_5_or_more_beads",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "fire",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 12,
+                              "sides": 6
+                            }
+                          ]
                         }
-                      ]
+                      }
+                    },
+                    "outcome": "failure",
+                    "success": "half"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 15
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "half"
+                "area": "fireball"
               }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 15
-                }
-              }
-            },
-            "area": "fireball"
+            ]
           }
         ]
       },
@@ -38291,6 +39595,213 @@
             "stacking": "same_source_once"
           }
         ],
+        "areas": [
+          {
+            "id": "clap",
+            "shape": "cone",
+            "size": {
+              "quantity": 30,
+              "unit": "ft",
+              "dimension": "length"
+            },
+            "measurement": "length"
+          },
+          {
+            "id": "earthquake",
+            "shape": "sphere",
+            "size": {
+              "quantity": 50,
+              "unit": "ft",
+              "dimension": "length"
+            },
+            "measurement": "radius"
+          }
+        ],
+        "actions": [
+          {
+            "id": "clap-of-thunder",
+            "activation": {
+              "economy": "magic_action",
+              "trigger": "clap_of_thunder"
+            },
+            "events": [
+              {
+                "id": "prone",
+                "when": "clap_of_thunder",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "prone"
+                    },
+                    "outcome": "failure"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "str",
+                    "dc": {
+                      "fixed": 15
+                    }
+                  }
+                },
+                "area": "clap"
+              },
+              {
+                "target": "unattended_nonmagical_objects",
+                "when": "use",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "thunder",
+                      "amount": {
+                        "dice": {
+                          "terms": [
+                            {
+                              "count": 3,
+                              "sides": 8
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "area": "clap",
+                "id": "object-damage"
+              }
+            ]
+          },
+          {
+            "id": "earthquake",
+            "activation": {
+              "economy": "magic_action",
+              "trigger": "earthquake",
+              "costs": [
+                {
+                  "resource": "earthquake",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
+            },
+            "events": [
+              {
+                "id": "earthquake",
+                "when": "earthquake",
+                "effects": [
+                  {
+                    "condition": {
+                      "condition": "prone"
+                    },
+                    "outcome": "failure"
+                  }
+                ],
+                "partial": true,
+                "target": "creatures_on_ground_in_area",
+                "check": {
+                  "actor": "target",
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 20
+                    }
+                  }
+                },
+                "area": "earthquake"
+              },
+              {
+                "target": "structures_on_ground",
+                "when": "use",
+                "effects": [
+                  {
+                    "damage": {
+                      "type": "bludgeoning",
+                      "amount": {
+                        "fixed": 50
+                      }
+                    }
+                  }
+                ],
+                "area": "earthquake",
+                "id": "structure-damage"
+              },
+              {
+                "target": "concentrating_creatures",
+                "when": "use",
+                "effects": [
+                  {
+                    "end": "concentration",
+                    "outcome": "failure"
+                  }
+                ],
+                "area": "earthquake",
+                "id": "concentration",
+                "check": {
+                  "save": {
+                    "ability": "con",
+                    "dc": {
+                      "fixed": 20
+                    }
+                  }
+                }
+              },
+              {
+                "target": "ground",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "create",
+                      "subject": "fissure",
+                      "parameters": [
+                        {
+                          "statistic": "depth_ft",
+                          "value": {
+                            "fixed": 30
+                          }
+                        },
+                        {
+                          "statistic": "width_ft",
+                          "value": {
+                            "fixed": 10
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "area": "earthquake",
+                "id": "fissure"
+              },
+              {
+                "target": "creatures_on_fissure",
+                "when": "use",
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "move",
+                      "subject": "into_fissure"
+                    },
+                    "outcome": "failure"
+                  }
+                ],
+                "id": "fall",
+                "check": {
+                  "save": {
+                    "ability": "dex",
+                    "dc": {
+                      "fixed": 20
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
         "events": [
           {
             "id": "thunder",
@@ -38317,84 +39828,42 @@
             "target": "creature"
           },
           {
-            "id": "prone",
-            "when": "clap_of_thunder",
+            "target": "unattended_object",
+            "when": "weapon_hit",
             "effects": [
               {
-                "condition": {
-                  "condition": "prone"
-                },
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "str",
-                "dc": {
-                  "fixed": 15
+                "damage": {
+                  "type": "thunder",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 3,
+                          "sides": 8
+                        }
+                      ]
+                    }
+                  }
                 }
               }
-            },
-            "area": "clap"
-          },
+            ],
+            "id": "object-hit"
+          }
+        ],
+        "resources": [
           {
             "id": "earthquake",
-            "when": "earthquake",
-            "effects": [
+            "capacity": {
+              "fixed": 1
+            },
+            "recovery": [
               {
-                "condition": {
-                  "condition": "prone"
-                },
-                "outcome": "failure"
-              }
-            ],
-            "partial": true,
-            "target": "creatures_on_ground_in_area",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "fixed": 20
+                "when": "dawn",
+                "amount": {
+                  "fixed": 1
                 }
               }
-            },
-            "area": "earthquake"
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "trigger": "clap_of_thunder"
-          },
-          {
-            "economy": "magic_action",
-            "trigger": "earthquake"
-          }
-        ],
-        "areas": [
-          {
-            "id": "clap",
-            "shape": "cone",
-            "size": {
-              "quantity": 30,
-              "unit": "ft",
-              "dimension": "length"
-            },
-            "measurement": "length"
-          },
-          {
-            "id": "earthquake",
-            "shape": "sphere",
-            "size": {
-              "quantity": 50,
-              "unit": "ft",
-              "dimension": "length"
-            },
-            "measurement": "radius"
+            ]
           }
         ]
       }
