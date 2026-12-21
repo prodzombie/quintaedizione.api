@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"slices"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
@@ -63,9 +64,35 @@ func loadMonsterConditions() map[string]map[string]map[string]monsterConditionFa
 	return facts
 }
 
+type monsterLegendaryFact struct {
+	CapacityInLair int32
+	Costs          map[string]int32
+	Cooldowns      []string
+}
+
+//go:embed monster_legendary.json
+var rawMonsterLegendary []byte
+
+var monsterLegendary = loadMonsterLegendary()
+
+func loadMonsterLegendary() map[string]map[string]monsterLegendaryFact {
+	var facts map[string]map[string]monsterLegendaryFact
+	if err := json.Unmarshal(rawMonsterLegendary, &facts); err != nil {
+		panic(err)
+	}
+	return facts
+}
+
 func projectMonster(m *v2.Mechanics, edition string, o object) {
 	attacks := monsterAttacks[edition][slug(o)]
 	conditions := monsterConditions[edition][slug(o)]
+	legendary := monsterLegendary[edition][slug(o)]
+	if len(objects(o["legendary_actions"])) > 0 {
+		m.Resources = append(m.Resources, turnResource("legendary-actions", 3))
+		if legendary.CapacityInLair > 0 {
+			m.Statistics = append(m.Statistics, stat("legendary_actions_in_lair", fixed(legendary.CapacityInLair)))
+		}
+	}
 	s := &v2.MonsterStats{HitPoints: ptr(o["hit_points"]), Xp: ptr(o["xp"]), ProficiencyBonus: ptr(o["proficiency_bonus"])}
 	m.Monster = s
 	s.HitRoll = value(o["hit_points_roll"]).GetDice()
@@ -123,6 +150,19 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 		for _, a := range objects(o[group.key]) {
 			id := str(a["id"])
 			act := &v2.Action{Id: id, Name: str(a["name"]), Activation: &v2.Activation{Economy: group.economy}, Partial: true}
+			if group.economy == "legendary_action" {
+				cost := legendary.Costs[id]
+				if cost == 0 {
+					cost = 1
+				}
+				act.Activation.Costs = append(act.Activation.Costs, &v2.Cost{Resource: "legendary-actions", Amount: fixed(cost)})
+				act.Activation.Trigger = "end_of_another_creatures_turn"
+				if slices.Contains(legendary.Cooldowns, id) {
+					cooldown := id + "-cooldown"
+					m.Resources = append(m.Resources, turnResource(cooldown, 1))
+					act.Activation.Costs = append(act.Activation.Costs, &v2.Cost{Resource: cooldown, Amount: fixed(1)})
+				}
+			}
 			if raw := obj(a["usage"]); raw != nil {
 				if r := usage(id, raw); r != nil {
 					m.Resources = append(m.Resources, r)
@@ -289,6 +329,10 @@ func addMonsterConditions(act *v2.Action, fact monsterConditionFact) {
 	}
 }
 
+func turnResource(id string, capacity int32) *v2.Resource {
+	return &v2.Resource{Id: id, Capacity: fixed(capacity), Recovery: []*v2.Recovery{{When: "start_of_turn", Amount: fixed(capacity)}}}
+}
+
 func usage(id string, o object) *v2.Resource {
 	r := &v2.Resource{Id: id}
 	switch str(o["type"]) {
@@ -336,9 +380,9 @@ func projectCasting(m *v2.Mechanics, act *v2.Action, o object) {
 			cast.Mode = "at_will"
 		}
 		g := castGrant(cast)
-		g.Activation = &v2.Activation{Economy: act.Activation.Economy}
+		g.Activation = &v2.Activation{Economy: act.Activation.Economy, Trigger: act.Activation.Trigger, Costs: append([]*v2.Cost(nil), act.Activation.Costs...)}
 		if cast.Resource != "" {
-			g.Activation.Costs = []*v2.Cost{{Resource: cast.Resource, Amount: fixed(1)}}
+			g.Activation.Costs = append(g.Activation.Costs, &v2.Cost{Resource: cast.Resource, Amount: fixed(1)})
 		}
 		act.Grants = append(act.Grants, g)
 	}

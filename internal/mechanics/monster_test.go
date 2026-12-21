@@ -154,3 +154,57 @@ func TestMonsterSaveAndEscapeEffects(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterLegendaryActionCosts(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, loc := range []string{"en", "it"} {
+			for _, source := range monsterInventory(t, edition, loc) {
+				if len(objects(source["legendary_actions"])) == 0 {
+					continue
+				}
+				mechanics := Project(edition, "monsters", source)
+				resources := map[string]*v2.Resource{}
+				for _, r := range mechanics.Resources {
+					resources[r.Id] = r
+				}
+				pool := resources["legendary-actions"]
+				if pool.GetCapacity().GetFixed() != 3 || len(pool.GetRecovery()) != 1 || pool.Recovery[0].When != "start_of_turn" {
+					t.Fatalf("%s %s: %v", edition, slug(source), pool)
+				}
+				if edition == "5.5e" && slug(source) == "aboleth" {
+					found := false
+					for _, stat := range mechanics.Statistics {
+						if stat.Statistic == "legendary_actions_in_lair" && stat.GetValue().GetFixed() == 4 {
+							found = true
+						}
+					}
+					if !found {
+						t.Fatalf("missing lair capacity: %v", mechanics.Statistics)
+					}
+				}
+				if edition == "5.5e" && slug(source) == "lich" {
+					action := monsterAction(mechanics, "legendary_actions-3")
+					cooldown := resources["legendary_actions-3-cooldown"]
+					if cooldown.GetCapacity().GetFixed() != 1 || cooldown.GetRecovery()[0].When != "start_of_turn" || len(action.GetActivation().GetCosts()) != 2 || len(action.GetGrants()[0].GetActivation().GetCosts()) != 2 {
+						t.Fatalf("lich legendary spell costs: %v", action)
+					}
+				}
+				for _, a := range objects(source["legendary_actions"]) {
+					action := monsterAction(mechanics, str(a["id"]))
+					found := false
+					for _, c := range action.GetActivation().GetCosts() {
+						if c.Resource == pool.Id && c.GetAmount().GetFixed() > 0 {
+							found = true
+						}
+					}
+					if !found {
+						t.Fatalf("%s %s %s lacks shared cost", edition, slug(source), action.Id)
+					}
+					if slug(source) == "aboleth" && action.Id == "legendary_actions-3" && edition == "5e" && action.Activation.Costs[0].GetAmount().GetFixed() != 2 {
+						t.Fatalf("psychic drain cost: %v", action.Activation.Costs)
+					}
+				}
+			}
+		}
+	}
+}
