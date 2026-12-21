@@ -2,7 +2,9 @@ package mechanics
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -31,14 +33,6 @@ func number(v any) (float64, bool) {
 	switch n := v.(type) {
 	case float64:
 		return n, true
-	case float32:
-		return float64(n), true
-	case int:
-		return float64(n), true
-	case int32:
-		return float64(n), true
-	case int64:
-		return float64(n), true
 	case string:
 		f, e := strconv.ParseFloat(n, 64)
 		return f, e == nil
@@ -61,16 +55,8 @@ func boolPtr(v any) *bool {
 	}
 	return &b
 }
-func flag(v any) bool { b, _ := v.(bool); return b }
-func slug(o object) string {
-	if s := str(o["slug"]); s != "" {
-		return s
-	}
-	if s := str(o["index"]); s != "" {
-		return s
-	}
-	return ""
-}
+func flag(v any) bool      { b, _ := v.(bool); return b }
+func slug(o object) string { return str(o["slug"]) }
 func ref(kind string, v any) *v2.Reference {
 	o := obj(v)
 	s := slug(o)
@@ -85,15 +71,8 @@ func ref(kind string, v any) *v2.Reference {
 	}
 	return &v2.Reference{Kind: kind, Slug: s}
 }
-func refSlug(v any) string { return slug(obj(v)) }
-func keys(o object) []string {
-	out := make([]string, 0, len(o))
-	for k := range o {
-		out = append(out, k)
-	}
-	sort.Strings(out)
-	return out
-}
+func refSlug(v any) string         { return slug(obj(v)) }
+func keys(o object) []string       { return slices.Sorted(maps.Keys(o)) }
 func fixed(n int32) *v2.Value      { return &v2.Value{Value: &v2.Value_Fixed{Fixed: n}} }
 func unlimited() *v2.Value         { return &v2.Value{Value: &v2.Value_Unlimited{Unlimited: true}} }
 func statistic(s string) *v2.Value { return &v2.Value{Value: &v2.Value_Statistic{Statistic: s}} }
@@ -141,7 +120,7 @@ func value(v any) *v2.Value {
 }
 func sequence(axis string, o object, exact bool) *v2.Value {
 	p := &v2.Progression{Axis: axis, Exact: exact}
-	for _, k := range keys(o) {
+	for k := range o {
 		level, err := strconv.Atoi(k)
 		if err != nil {
 			continue
@@ -191,23 +170,23 @@ func grant(r *v2.Reference) *v2.Grant {
 	return &v2.Grant{Grant: &v2.Grant_Reference{Reference: r}}
 }
 func stat(key string, v *v2.Value) *v2.StatValue { return &v2.StatValue{Statistic: key, Value: v} }
-func Project(edition, language, kind string, data map[string]any) *v2.Mechanics {
+func Project(edition, kind string, data map[string]any) *v2.Mechanics {
 	m := &v2.Mechanics{Partial: true}
 	switch kind {
 	case "levels":
 		projectLevel(m, data)
 	case "spells":
-		projectSpell(m, edition, language, data)
+		projectSpell(m, data)
 	case "monsters":
-		projectMonster(m, edition, language, data)
+		projectMonster(m, data)
 	case "equipment":
 		projectEquipment(m, data)
 	case "magic-items":
-		projectItem(m, edition, language, data)
+		projectItem(m, data)
 	case "poisons":
 		projectPoison(m, data)
 	default:
-		projectGrants(m, edition, kind, data)
+		projectGrants(m, kind, data)
 	}
 	supplement(m, edition, kind, slug(data))
 	return m
@@ -356,7 +335,7 @@ func activations(s string, ritual bool) []*v2.Activation {
 	}
 	return out
 }
-func projectSpell(m *v2.Mechanics, edition, language string, o object) {
+func projectSpell(m *v2.Mechanics, o object) {
 	m.Level = ptr(o["level"])
 	m.Activations = activations(str(o["casting_time"]), flag(o["ritual"]))
 	m.Duration = spellDuration(o)

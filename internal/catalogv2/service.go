@@ -179,7 +179,7 @@ func (s *Service) resource(ctx context.Context, r Record) (*pb.CatalogResource, 
 	if err != nil {
 		return nil, status.Error(codes.Internal, "invalid source data")
 	}
-	result := &pb.CatalogResource{Reference: reference(r), Name: recordName(r), Data: data, Mechanics: mechanics.Project(s.edition, r.Language, r.Kind, r.Data)}
+	result := &pb.CatalogResource{Reference: reference(r), Name: recordName(r), Data: data, Mechanics: mechanics.Project(s.edition, r.Kind, r.Data)}
 	projectDefinition(result, r)
 	if s.detail != nil {
 		if err := s.detail(ctx, result); err != nil {

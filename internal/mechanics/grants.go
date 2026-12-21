@@ -2,11 +2,12 @@ package mechanics
 
 import (
 	"fmt"
-	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 	"strings"
+
+	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
 
-func projectGrants(m *v2.Mechanics, edition, kind string, o object) {
+func projectGrants(m *v2.Mechanics, kind string, o object) {
 	for _, field := range []struct{ key, kind string }{{"proficiencies", "proficiencies"}, {"starting_proficiencies", "proficiencies"}, {"languages", "languages"}, {"traits", "traits"}, {"racial_traits", "traits"}, {"saving_throws", "ability-scores"}, {"feat", "feats"}} {
 		for _, r := range objects(o[field.key]) {
 			if g := grant(ref(field.kind, r)); g != nil {
@@ -22,7 +23,7 @@ func projectGrants(m *v2.Mechanics, edition, kind string, o object) {
 	}
 	for _, key := range []string{"proficiency_choices", "language_options", "ability_bonus_options", "starting_equipment_options", "equipment_options", "size_options", "prerequisite_options"} {
 		for i, raw := range objects(o[key]) {
-			m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), raw, ""))
+			m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), raw))
 		}
 	}
 	for _, specific := range []string{"trait_specific", "feature_specific"} {
@@ -30,7 +31,7 @@ func projectGrants(m *v2.Mechanics, edition, kind string, o object) {
 			raw := obj(o[specific])[key]
 			for i, x := range objects(raw) {
 				if x["choose"] != nil {
-					m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), x, ""))
+					m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), x))
 				}
 			}
 		}
@@ -101,11 +102,8 @@ func requirements(v any) []*v2.Requirement {
 	}
 	return out
 }
-func choice(id string, o object, kind string) *v2.Choice {
+func choice(id string, o object) *v2.Choice {
 	c := &v2.Choice{Id: id, Count: integer(o["choose"]), Repeatable: boolPtr(o["repeatable"])}
-	if k := str(o["type"]); k != "" {
-		kind = k
-	}
 	source := obj(o["from"])
 	if cat := ref("equipment-categories", source["equipment_category"]); cat != nil {
 		c.Options = append(c.Options, &v2.Selection{Category: cat})
@@ -114,32 +112,24 @@ func choice(id string, o object, kind string) *v2.Choice {
 		c.Options = append(c.Options, &v2.Selection{AllOfKind: all})
 	}
 	for _, raw := range objects(source["options"]) {
-		c.Options = append(c.Options, selection(raw, kind))
+		c.Options = append(c.Options, selection(raw))
 	}
 	return c
 }
-func selection(o object, kind string) *v2.Selection {
+func selection(o object) *v2.Selection {
 	s := &v2.Selection{Note: str(o["desc"])}
 	if q := obj(o["choice"]); q != nil {
-		s.Choice = choice("nested", q, kind)
+		s.Choice = choice("nested", q)
 	}
 	for _, item := range objects(o["items"]) {
-		s.Items = append(s.Items, selection(item, kind))
+		s.Items = append(s.Items, selection(item))
 	}
-	if raw := o["of"]; raw != nil {
-		k := str(o["of_kind"])
-		if k == "" {
-			k = kind
-		}
-		if g := grant(ref(k, raw)); g != nil {
-			g.Quantity = ptr(o["count"])
-			s.Grants = append(s.Grants, g)
-		}
+	if g := grant(ref(str(o["of_kind"]), o["of"])); g != nil {
+		g.Quantity = ptr(o["count"])
+		s.Grants = append(s.Grants, g)
 	}
-	if raw := o["item"]; raw != nil {
-		if g := grant(ref(kind, raw)); g != nil {
-			s.Grants = append(s.Grants, g)
-		}
+	if g := grant(ref("", o["item"])); g != nil {
+		s.Grants = append(s.Grants, g)
 	}
 	if raw := abilityBonus(o); raw != nil {
 		s.Grants = append(s.Grants, &v2.Grant{Grant: &v2.Grant_Modifier{Modifier: raw}})

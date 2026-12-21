@@ -2,21 +2,18 @@ package mechanics
 
 import (
 	"fmt"
+
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
 
 var actionGroups = []struct{ key, economy string }{{"actions", "action"}, {"special_abilities", "passive"}, {"bonus_actions", "bonus_action"}, {"reactions", "reaction"}, {"legendary_actions", "legendary_action"}}
 
-func projectMonster(m *v2.Mechanics, edition, language string, o object) {
+func projectMonster(m *v2.Mechanics, o object) {
 	s := &v2.MonsterStats{HitPoints: ptr(o["hit_points"]), Xp: ptr(o["xp"]), ProficiencyBonus: ptr(o["proficiency_bonus"])}
 	m.Monster = s
-	if v := value(o["hit_points_roll"]); v != nil {
-		s.HitRoll = v.GetDice()
-	}
+	s.HitRoll = value(o["hit_points_roll"]).GetDice()
 	if s.HitRoll == nil {
-		if v := value(o["hit_dice"]); v != nil {
-			s.HitRoll = v.GetDice()
-		}
+		s.HitRoll = value(o["hit_dice"]).GetDice()
 	}
 	if cr, ok := number(o["challenge_rating"]); ok {
 		s.ChallengeRating = &cr
@@ -62,22 +59,12 @@ func projectMonster(m *v2.Mechanics, edition, language string, o object) {
 		}
 	}
 	actionRef := func(a object) *v2.ActionUse {
-		u := &v2.ActionUse{ActionId: str(a["action_id"]), Count: integer(a["count"]), Note: str(a["desc"])}
-		if spell := str(a["spell_slug"]); spell != "" {
-			u.Spell = &v2.Reference{Kind: "spells", Slug: spell}
-		}
-		if u.ActionId == "" && u.Spell == nil {
-			u.Note = str(a["action_name"])
-		}
-		return u
+		return &v2.ActionUse{ActionId: str(a["action_id"]), Spell: ref("spells", a["spell_slug"]), Count: integer(a["count"]), Note: str(a["desc"])}
 	}
 
 	for _, group := range actionGroups {
-		for i, a := range objects(o[group.key]) {
+		for _, a := range objects(o[group.key]) {
 			id := str(a["id"])
-			if id == "" {
-				id = fmt.Sprintf("%s-%d", group.key, i+1)
-			}
 			act := &v2.Action{Id: id, Name: str(a["name"]), Activation: &v2.Activation{Economy: group.economy}, Partial: true}
 			if raw := obj(a["usage"]); raw != nil {
 				if r := usage(id, raw); r != nil {

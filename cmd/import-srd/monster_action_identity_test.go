@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"reflect"
 	"testing"
 )
@@ -17,12 +16,13 @@ func TestMonsterActionIdentities(t *testing.T) {
 				spells := make(map[string]bool)
 				for _, group := range []string{"actions", "special_abilities", "bonus_actions", "reactions", "legendary_actions"} {
 					actions, _ := monster[group].([]any)
-					for ix, entry := range actions {
+					for _, entry := range actions {
 						action := entry.(map[string]any)
-						id := fmt.Sprintf("%s-%d", group, ix+1)
-						if action["id"] != id {
-							t.Fatalf("%s/%s/%s action identity: got %v, want %s", edition, language, slug, action["id"], id)
+						id, _ := action["id"].(string)
+						if id == "" || ids[id] {
+							t.Fatalf("%s/%s/%s invalid or repeated action id %q", edition, language, slug, id)
 						}
+						translations[slug] = append(translations[slug], id)
 						ids[id] = true
 						casting, _ := action["spellcasting"].(map[string]any)
 						refs, _ := casting["spells"].([]any)
@@ -32,7 +32,7 @@ func TestMonsterActionIdentities(t *testing.T) {
 					}
 				}
 				actions, _ := monster["actions"].([]any)
-				translations[slug] = monsterActionTargets(t, actions, ids, spells)
+				translations[slug] = append(translations[slug], monsterActionTargets(t, actions, ids, spells)...)
 			}
 			if first == nil {
 				first = translations

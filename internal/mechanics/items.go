@@ -1,7 +1,7 @@
 package mechanics
 
 import (
-	"embed"
+	_ "embed"
 	"encoding/json"
 	"strings"
 
@@ -11,17 +11,13 @@ import (
 )
 
 //go:embed supplements.json
-var supplementsFS embed.FS
+var rawSupplements []byte
 
 var supplements = loadSupplements()
 
 func loadSupplements() map[string]map[string]map[string]*v2.Mechanics {
-	raw, err := supplementsFS.ReadFile("supplements.json")
-	if err != nil {
-		panic(err)
-	}
 	var entries map[string]map[string]map[string]json.RawMessage
-	if err = json.Unmarshal(raw, &entries); err != nil {
+	if err := json.Unmarshal(rawSupplements, &entries); err != nil {
 		panic(err)
 	}
 	out := map[string]map[string]map[string]*v2.Mechanics{}
@@ -53,7 +49,7 @@ func supplement(m *v2.Mechanics, edition, kind, slug string) {
 	}
 	proto.Merge(m, s)
 }
-func projectItem(m *v2.Mechanics, edition, language string, o object) {
+func projectItem(m *v2.Mechanics, o object) {
 	m.Attunement = boolPtr(o["attunement"])
 	if limit := str(o["limited-to"]); limit != "" {
 		if strings.EqualFold(limit, "spellcaster") || strings.EqualFold(limit, "incantatore") {
