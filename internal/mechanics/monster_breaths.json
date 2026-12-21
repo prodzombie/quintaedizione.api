@@ -1,0 +1,204 @@
+{
+  "5e": {
+    "adult-brass-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "unconscious"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 10, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "adult-bronze-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"movement": {"mode": "push_away", "distance": {"measure": {"quantity": 60, "unit": "ft", "dimension": "length"}}}, "outcome": "failure"}
+          ]
+        }
+      }
+    },
+    "adult-copper-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "speed.all", "operation": "multiply", "value": {"measure": {"quantity": 0.5, "dimension": "scalar"}}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "reactions", "operation": "maximum", "value": {"fixed": 0}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "attacks_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "actions_and_bonus_actions_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "adult-gold-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "attack_roll.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "ability_check.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "saving_throw.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "adult-silver-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "paralyzed"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "ancient-brass-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "unconscious"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 10, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "ancient-bronze-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"movement": {"mode": "push_away", "distance": {"measure": {"quantity": 60, "unit": "ft", "dimension": "length"}}}, "outcome": "failure"}
+          ]
+        }
+      }
+    },
+    "ancient-copper-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "speed.all", "operation": "multiply", "value": {"measure": {"quantity": 0.5, "dimension": "scalar"}}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "reactions", "operation": "maximum", "value": {"fixed": 0}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "attacks_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "actions_and_bonus_actions_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "ancient-gold-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "attack_roll.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "ability_check.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "saving_throw.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "ancient-silver-dragon": {
+      "actions-6": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "paralyzed"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "brass-dragon-wyrmling": {
+      "actions-2": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "unconscious"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "bronze-dragon-wyrmling": {
+      "actions-2": {
+        "1": {
+          "effects": [
+              {"movement": {"mode": "push_away", "distance": {"measure": {"quantity": 30, "unit": "ft", "dimension": "length"}}}, "outcome": "failure"}
+          ]
+        }
+      }
+    },
+    "copper-dragon-wyrmling": {
+      "actions-2": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "speed.all", "operation": "multiply", "value": {"measure": {"quantity": 0.5, "dimension": "scalar"}}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "reactions", "operation": "maximum", "value": {"fixed": 0}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "attacks_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "actions_and_bonus_actions_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "gold-dragon-wyrmling": {
+      "actions-2": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "attack_roll.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "ability_check.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "saving_throw.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "silver-dragon-wyrmling": {
+      "actions-2": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "paralyzed"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "young-brass-dragon": {
+      "actions-4": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "unconscious"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 5, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "young-bronze-dragon": {
+      "actions-4": {
+        "1": {
+          "effects": [
+              {"movement": {"mode": "push_away", "distance": {"measure": {"quantity": 40, "unit": "ft", "dimension": "length"}}}, "outcome": "failure"}
+          ]
+        }
+      }
+    },
+    "young-copper-dragon": {
+      "actions-4": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "speed.all", "operation": "multiply", "value": {"measure": {"quantity": 0.5, "dimension": "scalar"}}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "reactions", "operation": "maximum", "value": {"fixed": 0}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "attacks_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "actions_and_bonus_actions_per_turn", "operation": "maximum", "value": {"fixed": 1}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "young-gold-dragon": {
+      "actions-4": {
+        "1": {
+          "effects": [
+              {"modifier": {"statistic": "attack_roll.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "ability_check.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}},
+              {"modifier": {"statistic": "saving_throw.str", "operation": "disadvantage", "value": {"flag": true}, "target": "creature"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    },
+    "young-silver-dragon": {
+      "actions-4": {
+        "1": {
+          "effects": [
+              {"condition": {"condition": "paralyzed"}, "outcome": "failure", "duration": {"kind": "timed", "up_to": true, "time": {"quantity": 1, "unit": "minute", "dimension": "time"}}}
+          ]
+        }
+      }
+    }
+  }
+}

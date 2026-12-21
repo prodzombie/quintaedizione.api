@@ -8,6 +8,8 @@ import (
 	"strings"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 )
 
 var actionGroups = []struct{ key, economy string }{{"actions", "action"}, {"special_abilities", "passive"}, {"bonus_actions", "bonus_action"}, {"reactions", "reaction"}, {"legendary_actions", "legendary_action"}}
@@ -84,10 +86,41 @@ func loadMonsterLegendary() map[string]map[string]monsterLegendaryFact {
 	return facts
 }
 
+//go:embed monster_breaths.json
+var rawMonsterBreaths []byte
+
+var monsterBreaths = loadMonsterBreaths()
+
+func loadMonsterBreaths() map[string]map[string]map[string]map[int]*v2.Event {
+	var source map[string]map[string]map[string]map[int]json.RawMessage
+	if err := json.Unmarshal(rawMonsterBreaths, &source); err != nil {
+		panic(err)
+	}
+	facts := map[string]map[string]map[string]map[int]*v2.Event{}
+	for edition, monsters := range source {
+		facts[edition] = map[string]map[string]map[int]*v2.Event{}
+		for slug, actions := range monsters {
+			facts[edition][slug] = map[string]map[int]*v2.Event{}
+			for id, options := range actions {
+				facts[edition][slug][id] = map[int]*v2.Event{}
+				for index, raw := range options {
+					event := &v2.Event{}
+					if err := protojson.Unmarshal(raw, event); err != nil {
+						panic(err)
+					}
+					facts[edition][slug][id][index] = event
+				}
+			}
+		}
+	}
+	return facts
+}
+
 func projectMonster(m *v2.Mechanics, edition string, o object) {
 	attacks := monsterAttacks[edition][slug(o)]
 	conditions := monsterConditions[edition][slug(o)]
 	legendary := monsterLegendary[edition][slug(o)]
+	breaths := monsterBreaths[edition][slug(o)]
 	if len(objects(o["legendary_actions"])) > 0 {
 		m.Resources = append(m.Resources, turnResource("legendary-actions", 3))
 		if legendary.CapacityInLair > 0 {
@@ -210,10 +243,13 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 						continue
 					}
 					c := &v2.Choice{Id: key, Count: integer(options["choose"])}
-					for _, op := range objects(obj(options["from"])["options"]) {
+					for index, op := range objects(obj(options["from"])["options"]) {
 						s := &v2.Selection{Name: str(op["name"]), Note: str(op["notes"])}
 						if op["dc"] != nil {
 							addActionEvents(&s.Events, op, monsterAttackFact{}, false)
+							if fact := breaths[id][index]; fact != nil && len(s.Events) > 0 {
+								proto.Merge(s.Events[0], fact)
+							}
 							c.Options = append(c.Options, s)
 							continue
 						}

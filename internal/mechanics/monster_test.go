@@ -284,3 +284,51 @@ func TestMonsterBreathOptions(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterNonDamagingBreathEffects(t *testing.T) {
+	for _, loc := range []string{"en", "it"} {
+		for _, source := range monsterInventory(t, "5e", loc) {
+			for _, raw := range objects(source["actions"]) {
+				if obj(raw["options"]) == nil {
+					continue
+				}
+				action := monsterAction(Project("5e", "monsters", source), str(raw["id"]))
+				option := action.Choices[0].Options[1]
+				effects := option.Events[0].Effects
+				if len(effects) == 0 {
+					t.Fatalf("%s %s: missing breath effect", loc, slug(source))
+				}
+				for _, effect := range effects {
+					if effect.Outcome != "failure" || effect.GetDamage() != nil {
+						t.Fatalf("%s %s: %v", loc, slug(source), effect)
+					}
+				}
+				switch slug(source) {
+				case "brass-dragon-wyrmling", "young-brass-dragon", "adult-brass-dragon", "ancient-brass-dragon":
+					minutes := map[string]float64{"brass-dragon-wyrmling": 1, "young-brass-dragon": 5, "adult-brass-dragon": 10, "ancient-brass-dragon": 10}
+					if effects[0].GetCondition().GetCondition() != "unconscious" || effects[0].GetDuration().GetTime().GetQuantity() != minutes[slug(source)] {
+						t.Fatalf("%s %s: %v", loc, slug(source), effects)
+					}
+				case "bronze-dragon-wyrmling", "young-bronze-dragon", "adult-bronze-dragon", "ancient-bronze-dragon":
+					feet := map[string]float64{"bronze-dragon-wyrmling": 30, "young-bronze-dragon": 40, "adult-bronze-dragon": 60, "ancient-bronze-dragon": 60}
+					move := effects[0].GetMovement()
+					if move.GetMode() != "push_away" || move.GetDistance().GetMeasure().GetQuantity() != feet[slug(source)] || move.GetDistance().GetMeasure().GetUnit() != "ft" {
+						t.Fatalf("%s %s: %v", loc, slug(source), effects)
+					}
+				case "copper-dragon-wyrmling", "young-copper-dragon", "adult-copper-dragon", "ancient-copper-dragon":
+					if len(effects) != 4 || effects[0].GetModifier().GetStatistic() != "speed.all" || effects[0].GetModifier().GetValue().GetMeasure().GetQuantity() != 0.5 {
+						t.Fatalf("%s %s: %v", loc, slug(source), effects)
+					}
+				case "gold-dragon-wyrmling", "young-gold-dragon", "adult-gold-dragon", "ancient-gold-dragon":
+					if len(effects) != 3 || effects[0].GetModifier().GetOperation() != "disadvantage" {
+						t.Fatalf("%s %s: %v", loc, slug(source), effects)
+					}
+				case "silver-dragon-wyrmling", "young-silver-dragon", "adult-silver-dragon", "ancient-silver-dragon":
+					if effects[0].GetCondition().GetCondition() != "paralyzed" || effects[0].GetDuration().GetTime().GetQuantity() != 1 {
+						t.Fatalf("%s %s: %v", loc, slug(source), effects)
+					}
+				}
+			}
+		}
+	}
+}
