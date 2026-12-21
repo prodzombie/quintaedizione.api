@@ -50,3 +50,34 @@ func TestBottleOutcomesByEdition(t *testing.T) {
 		}
 	}
 }
+
+func TestDeckOfIllusionsDraws(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		action := Project(edition, "magic-items", map[string]any{"slug": "deck-of-illusions"}).Actions[0]
+		if len(action.Choices) != 1 {
+			t.Fatalf("%s draw = %v", edition, action)
+		}
+		draw := action.Choices[0]
+		if draw.Timing != "random" || len(draw.Options) != 33 {
+			t.Fatalf("%s draw = %v", edition, draw)
+		}
+		if edition == "5e" {
+			if draw.Roll != nil || draw.Options[0].Id != "ace_of_hearts" || draw.Options[0].Effects[0].GetRule().Subject != "red_dragon" {
+				t.Errorf("card draw = %v", draw.Options[0])
+			}
+			continue
+		}
+		var result int32
+		for _, option := range draw.Options {
+			for _, n := range option.Results {
+				result++
+				if n != result {
+					t.Fatalf("%s has roll %d, want %d", option.Id, n, result)
+				}
+			}
+		}
+		if result != 100 || draw.Options[0].Effects[0].GetRule().References[0].Slug != "adult-red-dragon" {
+			t.Errorf("percentile draw = %v", draw)
+		}
+	}
+}

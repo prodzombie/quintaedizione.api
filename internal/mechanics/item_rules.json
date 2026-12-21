@@ -4003,6 +4003,530 @@
                 }
               ]
             }
+          ],
+          "choices": [
+            {
+              "count": 1,
+              "id": "illusion",
+              "options": [
+                {
+                  "id": "ace_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "red_dragon"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "king_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "knight_and_four_guards"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "queen_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "succubus_or_incubus"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "jack_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "druid",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "druid"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ten_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "cloud_giant",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "cloud-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "nine_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "ettin",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "ettin"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "eight_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "bugbear",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "bugbear"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "two_of_hearts",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "goblin",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "goblin"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ace_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "beholder"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "king_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "archmage_and_apprentice"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "queen_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "night_hag",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "night-hag"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "jack_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "assassin",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "assassin"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ten_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "fire_giant",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "fire-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "nine_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "ogre_mage"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "eight_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "gnoll",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "gnoll"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "two_of_diamonds",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "kobold",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "kobold"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ace_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "lich",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "lich"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "king_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "priest_and_two_acolytes"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "queen_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "medusa",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "medusa"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "jack_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "veteran",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "veteran"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ten_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "frost_giant",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "frost-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "nine_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "troll",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "troll"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "eight_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "hobgoblin",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "hobgoblin"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "two_of_spades",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "goblin",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "goblin"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ace_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "iron_golem",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "iron-golem"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "king_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "bandit_captain_and_three_bandits"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "queen_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "erinyes",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "erinyes"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "jack_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "berserker",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "berserker"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ten_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "hill_giant",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "hill-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "nine_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "ogre",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "ogre"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "eight_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "orc",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "orc"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "two_of_clubs",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "kobold",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "kobold"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "jokers",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "deck_owner",
+                        "parameters": [
+                          {
+                            "statistic": "cards",
+                            "value": {
+                              "fixed": 2
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "timing": "random"
+            }
           ]
         }
       ]
@@ -10518,6 +11042,611 @@
                   }
                 }
               ]
+            }
+          ],
+          "choices": [
+            {
+              "count": 1,
+              "id": "illusion",
+              "options": [
+                {
+                  "id": "adult_red_dragon",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "adult-red-dragon"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [1, 2, 3]
+                },
+                {
+                  "id": "archmage",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "archmage"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [4, 5, 6]
+                },
+                {
+                  "id": "assassin",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "assassin"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [7, 8, 9]
+                },
+                {
+                  "id": "bandit_captain",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "bandit-captain"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [10, 11, 12]
+                },
+                {
+                  "id": "basilisk",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "basilisk"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [13, 14, 15]
+                },
+                {
+                  "id": "berserker",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "berserker"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [16, 17, 18]
+                },
+                {
+                  "id": "bugbear_warrior",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "bugbear-warrior"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [19, 20, 21]
+                },
+                {
+                  "id": "cloud_giant",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "cloud-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [22, 23, 24]
+                },
+                {
+                  "id": "druid",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "druid"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [25, 26, 27]
+                },
+                {
+                  "id": "erinyes",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "erinyes"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [28, 29, 30]
+                },
+                {
+                  "id": "ettin",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "ettin"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [31, 32, 33]
+                },
+                {
+                  "id": "fire_giant",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "fire-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [34, 35, 36]
+                },
+                {
+                  "id": "frost_giant",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "frost-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [37, 38, 39]
+                },
+                {
+                  "id": "gnoll_warrior",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "gnoll-warrior"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [40, 41, 42]
+                },
+                {
+                  "id": "goblin_warrior",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "goblin-warrior"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [43, 44, 45]
+                },
+                {
+                  "id": "guardian_naga",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "guardian-naga"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [46, 47, 48]
+                },
+                {
+                  "id": "hill_giant",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "hill-giant"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [49, 50, 51]
+                },
+                {
+                  "id": "hobgoblin_warrior",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "hobgoblin-warrior"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [52, 53, 54]
+                },
+                {
+                  "id": "incubus",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "incubus"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [55, 56, 57]
+                },
+                {
+                  "id": "iron_golem",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "iron-golem"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [58, 59, 60]
+                },
+                {
+                  "id": "knight",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "knight"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [61, 62, 63]
+                },
+                {
+                  "id": "kobold_warrior",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "kobold-warrior"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [64, 65, 66]
+                },
+                {
+                  "id": "lich",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "lich"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [67, 68, 69]
+                },
+                {
+                  "id": "medusa",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "medusa"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [70, 71, 72]
+                },
+                {
+                  "id": "night_hag",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "night-hag"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [73, 74, 75]
+                },
+                {
+                  "id": "ogre",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "ogre"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [76, 77, 78]
+                },
+                {
+                  "id": "oni",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "oni"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [79, 80, 81]
+                },
+                {
+                  "id": "priest",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "priest"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [82, 83, 84]
+                },
+                {
+                  "id": "succubus",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "succubus"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [85, 86, 87]
+                },
+                {
+                  "id": "troll",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "troll"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [88, 89, 90]
+                },
+                {
+                  "id": "warrior_veteran",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "warrior-veteran"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [91, 92, 93]
+                },
+                {
+                  "id": "wyvern",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "illusory_creature",
+                        "references": [
+                          {
+                            "kind": "monsters",
+                            "slug": "wyvern"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "results": [94, 95, 96]
+                },
+                {
+                  "id": "drawer",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "create",
+                        "subject": "card_drawer"
+                      }
+                    }
+                  ],
+                  "results": [97, 98, 99, 100]
+                }
+              ],
+              "timing": "random",
+              "roll": {
+                "terms": [
+                  {
+                    "count": 1,
+                    "sides": 100
+                  }
+                ]
+              }
             }
           ]
         }
