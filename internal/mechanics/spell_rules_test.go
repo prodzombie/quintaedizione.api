@@ -107,3 +107,25 @@ func TestSpellTargetLimits(t *testing.T) {
 		}
 	}
 }
+
+func TestMeldIntoStoneExpulsion(t *testing.T) {
+	for ed, kind := range map[string]string{"5e": "bludgeoning", "5.5e": "force"} {
+		for _, locale := range []string{"en", "it"} {
+			m := Project(ed, "spells", recordsBySlug(t, ed, locale, "Spells")["meld-into-stone"])
+			want := map[string]float64{"stone_partially_destroyed_or_no_longer_fits": 21, "stone_destroyed_or_transmuted": 50}
+			for _, event := range m.Events {
+				if event.Id == "cast" && len(event.Effects) == 1 && event.Effects[0].GetRule().GetSubject() == "stone" {
+					continue
+				}
+				n, ok := event.Effects[0].GetDamage().GetAmount().Number(map[string]int32{"slot_level": 9}, nil)
+				if !ok || n != want[event.When] || event.Target != "caster" || event.Effects[0].GetDamage().GetType() != kind || len(event.Effects) != 2 || event.Effects[1].GetCondition().GetCondition() != "prone" {
+					t.Errorf("%s %s unexpected event %v", ed, locale, event)
+				}
+				delete(want, event.When)
+			}
+			if len(want) != 0 {
+				t.Errorf("%s %s missing expulsion %v", ed, locale, want)
+			}
+		}
+	}
+}
