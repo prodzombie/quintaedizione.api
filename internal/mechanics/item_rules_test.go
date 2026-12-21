@@ -251,3 +251,26 @@ func TestDwarvenThrowerDamage(t *testing.T) {
 		}
 	}
 }
+
+func TestDefensiveItemReactions(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, tc := range []struct {
+			slug, trigger, kind, stat string
+			feet                      int32
+		}{
+			{"dwarven-plate", "forced_movement_along_ground", "reduce", "max_reduction_ft", 10},
+			{"arrow-catching-shield", "ranged_attack_against_nearby_target", "redirect", "target_within_ft", 5},
+		} {
+			m := Project(edition, "magic-items", map[string]any{"slug": tc.slug})
+			if len(m.Actions) != 1 {
+				t.Errorf("%s %s reactions = %v", edition, tc.slug, m.Actions)
+				continue
+			}
+			a := m.Actions[0]
+			rule := a.Events[0].Effects[0].GetRule()
+			if a.Activation.Economy != "reaction" || a.Activation.Trigger != tc.trigger || a.Events[0].Target != "self" || rule.Kind != tc.kind || rule.Parameters[0].Statistic != tc.stat || rule.Parameters[0].Value.GetFixed() != tc.feet {
+				t.Errorf("%s %s reaction = %v", edition, tc.slug, a)
+			}
+		}
+	}
+}

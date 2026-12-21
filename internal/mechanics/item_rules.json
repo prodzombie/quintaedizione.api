@@ -1854,6 +1854,72 @@
           ]
         }
       ]
+    },
+    "dwarven-plate": {
+      "actions": [
+        {
+          "id": "reduce-forced-movement",
+          "activation": {
+            "economy": "reaction",
+            "trigger": "forced_movement_along_ground"
+          },
+          "events": [
+            {
+              "target": "self",
+              "when": "use",
+              "effects": [
+                {
+                  "rule": {
+                    "kind": "reduce",
+                    "subject": "forced_movement",
+                    "parameters": [
+                      {
+                        "statistic": "max_reduction_ft",
+                        "value": {
+                          "fixed": 10
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arrow-catching-shield": {
+      "actions": [
+        {
+          "id": "redirect-ranged-attack",
+          "activation": {
+            "economy": "reaction",
+            "trigger": "ranged_attack_against_nearby_target"
+          },
+          "events": [
+            {
+              "target": "self",
+              "when": "use",
+              "effects": [
+                {
+                  "rule": {
+                    "kind": "redirect",
+                    "subject": "ranged_attack",
+                    "parameters": [
+                      {
+                        "statistic": "target_within_ft",
+                        "value": {
+                          "fixed": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   "5e": {
