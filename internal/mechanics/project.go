@@ -178,7 +178,7 @@ func Project(edition, kind string, data map[string]any) *v2.Mechanics {
 	case "spells":
 		projectSpell(m, data)
 	case "monsters":
-		projectMonster(m, data)
+		projectMonster(m, edition, data)
 	case "equipment":
 		projectEquipment(m, data)
 	case "magic-items":

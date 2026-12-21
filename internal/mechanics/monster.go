@@ -1,6 +1,8 @@
 package mechanics
 
 import (
+	_ "embed"
+	"encoding/json"
 	"fmt"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
@@ -8,7 +10,30 @@ import (
 
 var actionGroups = []struct{ key, economy string }{{"actions", "action"}, {"special_abilities", "passive"}, {"bonus_actions", "bonus_action"}, {"reactions", "reaction"}, {"legendary_actions", "legendary_action"}}
 
-func projectMonster(m *v2.Mechanics, o object) {
+type monsterAttackFact struct {
+	Type      string
+	Reach     *float64
+	Range     *float64
+	LongRange *float64
+	Weapon    string
+	NotAttack bool
+}
+
+//go:embed monster_attacks.json
+var rawMonsterAttacks []byte
+
+var monsterAttacks = loadMonsterAttacks()
+
+func loadMonsterAttacks() map[string]map[string]map[string]monsterAttackFact {
+	var facts map[string]map[string]map[string]monsterAttackFact
+	if err := json.Unmarshal(rawMonsterAttacks, &facts); err != nil {
+		panic(err)
+	}
+	return facts
+}
+
+func projectMonster(m *v2.Mechanics, edition string, o object) {
+	attacks := monsterAttacks[edition][slug(o)]
 	s := &v2.MonsterStats{HitPoints: ptr(o["hit_points"]), Xp: ptr(o["xp"]), ProficiencyBonus: ptr(o["proficiency_bonus"])}
 	m.Monster = s
 	s.HitRoll = value(o["hit_points_roll"]).GetDice()
@@ -72,9 +97,9 @@ func projectMonster(m *v2.Mechanics, o object) {
 					act.Activation.Costs = append(act.Activation.Costs, &v2.Cost{Resource: r.Id, Amount: fixed(1)})
 				}
 			}
-			addActionEvents(act, a)
+			addActionEvents(act, a, attacks[id])
 			for _, nested := range objects(a["attacks"]) {
-				addActionEvents(act, nested)
+				addActionEvents(act, nested, monsterAttackFact{})
 			}
 			for _, use := range objects(a["actions"]) {
 				act.Sequence = append(act.Sequence, actionRef(use))
@@ -132,10 +157,20 @@ func stringList(v any) []string {
 	return out
 }
 
-func addActionEvents(act *v2.Action, a object) {
+func addActionEvents(act *v2.Action, a object, fact monsterAttackFact) {
 	event := &v2.Event{Id: fmt.Sprintf("event-%d", len(act.Events)+1), Partial: true}
-	if b := ptr(a["attack_bonus"]); b != nil {
-		event.Check = &v2.Check{Actor: "actor", Check: &v2.Check_Attack{Attack: &v2.Attack{Bonus: b}}}
+	if b := ptr(a["attack_bonus"]); b != nil && !fact.NotAttack {
+		attack := &v2.Attack{Bonus: b, Type: fact.Type, Weapon: ref("equipment", fact.Weapon)}
+		if fact.Reach != nil {
+			attack.Reach = measure(*fact.Reach, "ft", "length")
+		}
+		if fact.Range != nil {
+			attack.Range = measure(*fact.Range, "ft", "length")
+		}
+		if fact.LongRange != nil {
+			attack.LongRange = measure(*fact.LongRange, "ft", "length")
+		}
+		event.Check = &v2.Check{Actor: "actor", Check: &v2.Check_Attack{Attack: attack}}
 	}
 	save := obj(a["dc"])
 	if save != nil && event.Check == nil {
