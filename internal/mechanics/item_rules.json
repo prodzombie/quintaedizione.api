@@ -1672,11 +1672,446 @@
                         "value": {
                           "fixed": 2
                         }
+                      },
+                      {
+                        "statistic": "depth_ft",
+                        "value": {
+                          "fixed": 900
+                        }
+                      },
+                      {
+                        "statistic": "investigation_dc",
+                        "value": {
+                          "fixed": 20
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rule": {
+                    "kind": "immunity",
+                    "subject": "poison"
+                  }
+                },
+                {
+                  "rule": {
+                    "kind": "immunity",
+                    "subject": "psychic"
+                  }
+                }
+              ]
+            }
+          ],
+          "choices": [
+            {
+              "count": 2,
+              "id": "lever",
+              "options": [
+                {
+                  "id": "lever_1_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extend",
+                        "subject": "legs",
+                        "parameters": [
+                          {
+                            "statistic": "walk_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          },
+                          {
+                            "statistic": "swim_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_1_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "retract",
+                        "subject": "legs",
+                        "parameters": [
+                          {
+                            "statistic": "walk_ft",
+                            "value": {
+                              "fixed": 0
+                            }
+                          },
+                          {
+                            "statistic": "swim_ft",
+                            "value": {
+                              "fixed": 0
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "rule": {
+                        "kind": "prevent",
+                        "subject": "speed_bonuses"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_2_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "front_shutter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_2_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "front_shutter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_3_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "side_shutters"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_3_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "side_shutters"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_4_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extend",
+                        "subject": "claws",
+                        "parameters": [
+                          {
+                            "statistic": "count",
+                            "value": {
+                              "fixed": 2
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_4_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "retract",
+                        "subject": "claws"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_5_up",
+                  "events": [
+                    {
+                      "when": "each_extended_claw",
+                      "target": "one_target",
+                      "check": {
+                        "attack": {
+                          "type": "melee",
+                          "bonus": 8,
+                          "reach": {
+                            "quantity": 5,
+                            "unit": "ft",
+                            "dimension": "length"
+                          }
+                        }
+                      },
+                      "effects": [
+                        {
+                          "damage": {
+                            "type": "bludgeoning",
+                            "amount": {
+                              "dice": {
+                                "terms": [
+                                  {
+                                    "count": 2,
+                                    "sides": 6
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "outcome": "hit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_5_down",
+                  "events": [
+                    {
+                      "when": "each_extended_claw",
+                      "target": "one_target",
+                      "check": {
+                        "attack": {
+                          "type": "melee",
+                          "bonus": 8,
+                          "reach": {
+                            "quantity": 5,
+                            "unit": "ft",
+                            "dimension": "length"
+                          }
+                        }
+                      },
+                      "effects": [
+                        {
+                          "condition": {
+                            "condition": "grappled"
+                          },
+                          "outcome": "hit"
+                        },
+                        {
+                          "rule": {
+                            "kind": "escape",
+                            "subject": "grapple",
+                            "parameters": [
+                              {
+                                "statistic": "escape_dc",
+                                "value": {
+                                  "fixed": 15
+                                }
+                              }
+                            ]
+                          },
+                          "outcome": "hit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_6_up",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "move",
+                        "subject": "forward"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_6_down",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "move",
+                        "subject": "backward"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_7_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "turn",
+                        "subject": "left",
+                        "parameters": [
+                          {
+                            "statistic": "degrees",
+                            "value": {
+                              "fixed": 90
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_7_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "turn",
+                        "subject": "right",
+                        "parameters": [
+                          {
+                            "statistic": "degrees",
+                            "value": {
+                              "fixed": 90
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_8_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "illuminate",
+                        "subject": "lights",
+                        "parameters": [
+                          {
+                            "statistic": "bright_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          },
+                          {
+                            "statistic": "dim_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_8_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extinguish",
+                        "subject": "lights"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_9_up",
+                  "requirement": {
+                    "condition": "in_liquid"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "sink",
+                        "subject": "vehicle",
+                        "parameters": [
+                          {
+                            "statistic": "move_ft",
+                            "value": {
+                              "fixed": 20
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_9_down",
+                  "requirement": {
+                    "condition": "in_liquid"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "rise",
+                        "subject": "vehicle",
+                        "parameters": [
+                          {
+                            "statistic": "move_ft",
+                            "value": {
+                              "fixed": 20
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_10_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "rear_hatch"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_10_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "rear_hatch"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "timing": "use"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "when": "pressure_per_minute_below_900_ft",
+          "target": "vehicle",
+          "effects": [
+            {
+              "damage": {
+                "type": "bludgeoning",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 2,
+                        "sides": 6
                       }
                     ]
                   }
                 }
-              ]
+              }
             }
           ]
         }
@@ -9612,11 +10047,453 @@
                         "value": {
                           "fixed": 2
                         }
+                      },
+                      {
+                        "statistic": "depth_ft",
+                        "value": {
+                          "fixed": 900
+                        }
+                      },
+                      {
+                        "statistic": "investigation_dc",
+                        "value": {
+                          "fixed": 20
+                        }
+                      }
+                    ],
+                    "paragraphs": [2, 3, 4, 5, 6]
+                  }
+                },
+                {
+                  "rule": {
+                    "kind": "immunity",
+                    "subject": "poison"
+                  }
+                },
+                {
+                  "rule": {
+                    "kind": "immunity",
+                    "subject": "psychic"
+                  }
+                }
+              ]
+            }
+          ],
+          "choices": [
+            {
+              "count": 2,
+              "id": "lever",
+              "options": [
+                {
+                  "id": "lever_1_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extend",
+                        "subject": "legs",
+                        "parameters": [
+                          {
+                            "statistic": "walk_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          },
+                          {
+                            "statistic": "swim_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_1_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "retract",
+                        "subject": "legs",
+                        "parameters": [
+                          {
+                            "statistic": "walk_ft",
+                            "value": {
+                              "fixed": 0
+                            }
+                          },
+                          {
+                            "statistic": "swim_ft",
+                            "value": {
+                              "fixed": 0
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "rule": {
+                        "kind": "prevent",
+                        "subject": "speed_bonuses"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_2_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "front_shutter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_2_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "front_shutter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_3_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "side_shutters"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_3_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "side_shutters"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_4_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extend",
+                        "subject": "claws",
+                        "parameters": [
+                          {
+                            "statistic": "count",
+                            "value": {
+                              "fixed": 2
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_4_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "retract",
+                        "subject": "claws"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_5_up",
+                  "events": [
+                    {
+                      "when": "each_extended_claw",
+                      "target": "one_target",
+                      "check": {
+                        "attack": {
+                          "type": "melee",
+                          "bonus": 8,
+                          "reach": {
+                            "quantity": 5,
+                            "unit": "ft",
+                            "dimension": "length"
+                          }
+                        }
+                      },
+                      "effects": [
+                        {
+                          "damage": {
+                            "type": "bludgeoning",
+                            "amount": {
+                              "dice": {
+                                "terms": [
+                                  {
+                                    "count": 2,
+                                    "sides": 6
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "outcome": "hit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_5_down",
+                  "events": [
+                    {
+                      "when": "each_extended_claw",
+                      "target": "one_target",
+                      "check": {
+                        "attack": {
+                          "type": "melee",
+                          "bonus": 8,
+                          "reach": {
+                            "quantity": 5,
+                            "unit": "ft",
+                            "dimension": "length"
+                          }
+                        }
+                      },
+                      "effects": [
+                        {
+                          "condition": {
+                            "condition": "grappled"
+                          },
+                          "outcome": "hit"
+                        },
+                        {
+                          "rule": {
+                            "kind": "escape",
+                            "subject": "grapple",
+                            "parameters": [
+                              {
+                                "statistic": "escape_dc",
+                                "value": {
+                                  "fixed": 15
+                                }
+                              }
+                            ]
+                          },
+                          "outcome": "hit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_6_up",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "move",
+                        "subject": "forward"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_6_down",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "move",
+                        "subject": "backward"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_7_up",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "turn",
+                        "subject": "left",
+                        "parameters": [
+                          {
+                            "statistic": "degrees",
+                            "value": {
+                              "fixed": 90
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_7_down",
+                  "requirement": {
+                    "condition": "legs_extended"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "turn",
+                        "subject": "right",
+                        "parameters": [
+                          {
+                            "statistic": "degrees",
+                            "value": {
+                              "fixed": 90
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_8_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "illuminate",
+                        "subject": "lights",
+                        "parameters": [
+                          {
+                            "statistic": "bright_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          },
+                          {
+                            "statistic": "dim_ft",
+                            "value": {
+                              "fixed": 30
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_8_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "extinguish",
+                        "subject": "lights"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_9_up",
+                  "requirement": {
+                    "condition": "in_liquid"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "sink",
+                        "subject": "vehicle",
+                        "parameters": [
+                          {
+                            "statistic": "move_ft",
+                            "value": {
+                              "fixed": 20
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_9_down",
+                  "requirement": {
+                    "condition": "in_liquid"
+                  },
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "rise",
+                        "subject": "vehicle",
+                        "parameters": [
+                          {
+                            "statistic": "move_ft",
+                            "value": {
+                              "fixed": 20
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_10_up",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "open",
+                        "subject": "rear_hatch"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "lever_10_down",
+                  "effects": [
+                    {
+                      "rule": {
+                        "kind": "close",
+                        "subject": "rear_hatch"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "timing": "use"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "when": "pressure_per_minute_below_900_ft",
+          "target": "vehicle",
+          "effects": [
+            {
+              "damage": {
+                "type": "bludgeoning",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 2,
+                        "sides": 6
                       }
                     ]
                   }
                 }
-              ]
+              }
             }
           ]
         }

@@ -2,6 +2,7 @@ package mechanics
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"testing"
 )
@@ -171,6 +172,36 @@ func TestIounStoneBenefits(t *testing.T) {
 					t.Errorf("regeneration = %v", option)
 				}
 			}
+		}
+	}
+}
+
+func TestApparatusLevers(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		m := Project(edition, "magic-items", map[string]any{"slug": "apparatus-of-the-crab"})
+		choices := m.Actions[0].Choices
+		if len(choices) != 1 || choices[0].Count != 2 || len(choices[0].Options) != 20 {
+			t.Errorf("%s levers = %v", edition, choices)
+			continue
+		}
+		for i, option := range choices[0].Options {
+			want := fmt.Sprintf("lever_%d_%s", i/2+1, []string{"up", "down"}[i%2])
+			if option.Id != want || len(option.Effects)+len(option.Events) == 0 {
+				t.Errorf("%s %s = %v", edition, want, option)
+			}
+		}
+		claws := choices[0].Options[8:10]
+		for _, claw := range claws {
+			attack := claw.Events[0].Check.GetAttack()
+			if attack.GetBonus() != 8 || attack.Reach.Quantity != 5 {
+				t.Errorf("claw attack = %v", attack)
+			}
+		}
+		damage := claws[0].Events[0].Effects[0].GetDamage()
+		dice := damage.Amount.GetDice().Terms[0]
+		grapple := claws[1].Events[0].Effects
+		if damage.Type != "bludgeoning" || dice.Count != 2 || dice.Sides != 6 || grapple[0].GetCondition().Condition != "grappled" || grapple[1].GetRule().Parameters[0].Value.GetFixed() != 15 {
+			t.Errorf("%s claws = %v", edition, claws)
 		}
 	}
 }
