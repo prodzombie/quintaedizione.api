@@ -168,6 +168,13 @@ func recordName(r Record) string {
 	if name := str(r.Data["name"]); name != "" {
 		return name
 	}
+	if r.Kind == "levels" {
+		for _, field := range []string{"subclass", "class"} {
+			if owner := str(object(r.Data[field])["name"]); owner != "" {
+				return fmt.Sprint(owner, " ", r.Data["level"])
+			}
+		}
+	}
 	return r.Slug
 }
 func str(v any) string            { s, _ := v.(string); return s }

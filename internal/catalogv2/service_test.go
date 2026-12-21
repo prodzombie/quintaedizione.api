@@ -144,3 +144,10 @@ func TestCatalogRevisionIncludesTypedDetails(t *testing.T) {
 		t.Fatalf("new revision = %v, %v", second, err)
 	}
 }
+
+func TestLevelNameUsesTranslatedOwner(t *testing.T) {
+	r := Record{Kind: "levels", Slug: "evocation-10", Data: map[string]any{"class": map[string]any{"name": "Mago"}, "subclass": map[string]any{"name": "Invocazione"}, "level": 10.0}}
+	if got := recordName(r); got != "Invocazione 10" {
+		t.Fatal(got)
+	}
+}
