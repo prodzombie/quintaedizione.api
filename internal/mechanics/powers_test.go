@@ -24,3 +24,39 @@ func TestSpellRulePreservesSave(t *testing.T) {
 		t.Fatal(m)
 	}
 }
+
+func TestArmorPowers(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		m := Project(ed, "magic-items", object{"slug": "armor-of-invulnerability"})
+		want := 1
+		if ed == "5.5e" {
+			want = 3
+		}
+		if m.BaseEquipment.GetSlug() != "plate-armor" || len(m.Modifiers) != want || len(m.Actions) != 1 {
+			t.Fatal(ed, m)
+		}
+		a := m.Actions[0]
+		if a.Activation.Costs[0].Resource != m.Resources[0].Id || len(a.Events[0].Effects) != want || a.Events[0].Effects[0].Duration.Time.Quantity != 10 || a.Events[0].Effects[0].Duration.EndsWhen[0] != "unequipped" {
+			t.Fatal(a)
+		}
+		eq := recordsBySlug(t, ed, "it", "Equipment")
+		for _, r := range recordsBySlug(t, ed, "it", "Magic-Items") {
+			m := Project(ed, "magic-items", r)
+			if base := m.BaseEquipment; base != nil && eq[base.Slug] == nil {
+				t.Errorf("%s %s base %v", ed, slug(r), base)
+			}
+			for _, c := range m.Choices {
+				if c.Timing != "creation" {
+					continue
+				}
+				seen := map[string]bool{}
+				for _, o := range c.Options {
+					if o.Id == "" || seen[o.Id] {
+						t.Fatalf("%s invalid choice %v", slug(r), o)
+					}
+					seen[o.Id] = true
+				}
+			}
+		}
+	}
+}

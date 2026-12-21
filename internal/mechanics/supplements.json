@@ -209,19 +209,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "metal_shell",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "modifiers": [
           {
             "statistic": "damage_resistance.nonmagical",
@@ -231,26 +218,50 @@
             },
             "target": "self",
             "stacking": "same_source_once"
-          },
+          }
+        ],
+        "actions": [
           {
-            "statistic": "damage_immunity.nonmagical",
-            "operation": "grant",
-            "value": {
-              "flag": true
+            "id": "metal_shell",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "metal_shell",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
             },
-            "target": "self",
-            "stacking": "same_source_once",
-            "requirement": {
-              "condition": "metal_shell_active"
-            },
-            "duration": {
-              "kind": "timed",
-              "time": {
-                "quantity": 10,
-                "unit": "minute",
-                "dimension": "time"
+            "events": [
+              {
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_immunity.nonmagical",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "target": "self",
+                      "stacking": "same_source_once"
+                    },
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 10,
+                        "unit": "minute",
+                        "dimension": "time"
+                      },
+                      "ends_when": [
+                        "unequipped"
+                      ]
+                    }
+                  }
+                ]
               }
-            }
+            ]
           }
         ]
       },
@@ -274,7 +285,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -289,7 +301,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -304,7 +317,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -319,7 +333,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -334,7 +349,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -349,7 +365,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -364,7 +381,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -379,7 +397,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -394,7 +413,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -409,9 +429,11 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -2239,15 +2261,211 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "dragon_type",
+            "count": 1,
+            "timing": "creation",
+            "options": [
+              {
+                "id": "black",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.acid",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "blue",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.lightning",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "brass",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "bronze",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.lightning",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "copper",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.acid",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "gold",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "green",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.poison",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "red",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "silver",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.cold",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "white",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.cold",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2303,15 +2521,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2367,15 +2612,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2431,15 +2703,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2495,15 +2794,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2559,15 +2885,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2623,15 +2976,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2687,15 +3067,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2751,15 +3158,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2815,15 +3249,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -2879,15 +3340,42 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -6728,7 +7216,8 @@
                     }
                   }
                 ],
-                "note": "hill"
+                "note": "hill",
+                "id": "hill"
               },
               {
                 "effects": [
@@ -6752,7 +7241,8 @@
                     }
                   }
                 ],
-                "note": "frost"
+                "note": "frost",
+                "id": "frost"
               },
               {
                 "effects": [
@@ -6776,7 +7266,8 @@
                     }
                   }
                 ],
-                "note": "stone"
+                "note": "stone",
+                "id": "stone"
               },
               {
                 "effects": [
@@ -6800,7 +7291,8 @@
                     }
                   }
                 ],
-                "note": "fire"
+                "note": "fire",
+                "id": "fire"
               },
               {
                 "effects": [
@@ -6824,7 +7316,8 @@
                     }
                   }
                 ],
-                "note": "cloud"
+                "note": "cloud",
+                "id": "cloud"
               },
               {
                 "effects": [
@@ -6848,9 +7341,11 @@
                     }
                   }
                 ],
-                "note": "storm"
+                "note": "storm",
+                "id": "storm"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -7197,7 +7692,8 @@
                     }
                   }
                 ],
-                "note": "common"
+                "note": "common",
+                "id": "common"
               },
               {
                 "effects": [
@@ -7217,7 +7713,8 @@
                     }
                   }
                 ],
-                "note": "greater"
+                "note": "greater",
+                "id": "greater"
               },
               {
                 "effects": [
@@ -7237,7 +7734,8 @@
                     }
                   }
                 ],
-                "note": "superior"
+                "note": "superior",
+                "id": "superior"
               },
               {
                 "effects": [
@@ -7257,9 +7755,11 @@
                     }
                   }
                 ],
-                "note": "supreme"
+                "note": "supreme",
+                "id": "supreme"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -7765,7 +8265,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -7788,7 +8289,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -7811,7 +8313,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -7834,7 +8337,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -7857,7 +8361,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -7880,7 +8385,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -7903,7 +8409,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -7926,7 +8433,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -7949,7 +8457,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -7972,9 +8481,11 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ],
         "resources": [
@@ -10115,7 +10626,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -10130,7 +10642,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -10145,7 +10658,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -10160,7 +10674,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -10175,7 +10690,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -10190,7 +10706,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -10205,7 +10722,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -10220,7 +10738,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -10235,7 +10754,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -10250,9 +10770,11 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -30929,15 +31451,211 @@
             ]
           }
         ],
-        "activations": [
+        "actions": [
           {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "detect_dragon",
-                "amount": {
-                  "fixed": 1
+            "id": "detect_dragon",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "detect_dragon",
+                  "amount": {
+                    "fixed": 1
+                  }
                 }
+              ]
+            },
+            "events": [
+              {
+                "effects": [
+                  {
+                    "rule": {
+                      "kind": "detect",
+                      "subject": "nearest_matching_dragon",
+                      "parameters": [
+                        {
+                          "statistic": "range",
+                          "value": {
+                            "measure": {
+                              "quantity": 30,
+                              "unit": "mile",
+                              "dimension": "length"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "dragon_type",
+            "count": 1,
+            "timing": "creation",
+            "options": [
+              {
+                "id": "black",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.acid",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "blue",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.lightning",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "brass",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "bronze",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.lightning",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "copper",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.acid",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "gold",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "green",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.poison",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "red",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.fire",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "silver",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.cold",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "white",
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_resistance.cold",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "stacking": "same_source_once",
+                      "target": "self"
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -31809,7 +32527,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -31824,7 +32543,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -31839,7 +32559,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -31854,7 +32575,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -31869,7 +32591,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -31884,7 +32607,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -31899,7 +32623,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -31914,7 +32639,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -31929,7 +32655,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -31944,9 +32671,11 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -31969,7 +32698,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -31984,7 +32714,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -31999,7 +32730,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -32014,7 +32746,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -32029,7 +32762,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -32044,7 +32778,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -32059,7 +32794,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -32074,7 +32810,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -32089,7 +32826,8 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -32104,9 +32842,11 @@
                       "stacking": "same_source_once"
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -32137,7 +32877,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "acid"
               },
               {
                 "effects": [
@@ -32160,7 +32901,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "cold"
               },
               {
                 "effects": [
@@ -32183,7 +32925,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "fire"
               },
               {
                 "effects": [
@@ -32206,7 +32949,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "force"
               },
               {
                 "effects": [
@@ -32229,7 +32973,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "lightning"
               },
               {
                 "effects": [
@@ -32252,7 +32997,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "necrotic"
               },
               {
                 "effects": [
@@ -32275,7 +33021,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "poison"
               },
               {
                 "effects": [
@@ -32298,7 +33045,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "psychic"
               },
               {
                 "effects": [
@@ -32321,7 +33069,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "radiant"
               },
               {
                 "effects": [
@@ -32344,9 +33093,11 @@
                       }
                     }
                   }
-                ]
+                ],
+                "id": "thunder"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ],
         "resources": [
@@ -32416,7 +33167,8 @@
                     }
                   }
                 ],
-                "note": "common"
+                "note": "common",
+                "id": "common"
               },
               {
                 "effects": [
@@ -32436,7 +33188,8 @@
                     }
                   }
                 ],
-                "note": "greater"
+                "note": "greater",
+                "id": "greater"
               },
               {
                 "effects": [
@@ -32456,7 +33209,8 @@
                     }
                   }
                 ],
-                "note": "superior"
+                "note": "superior",
+                "id": "superior"
               },
               {
                 "effects": [
@@ -32476,9 +33230,11 @@
                     }
                   }
                 ],
-                "note": "supreme"
+                "note": "supreme",
+                "id": "supreme"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -33120,7 +33876,8 @@
                     }
                   }
                 ],
-                "note": "hill"
+                "note": "hill",
+                "id": "hill"
               },
               {
                 "effects": [
@@ -33144,7 +33901,8 @@
                     }
                   }
                 ],
-                "note": "frost"
+                "note": "frost",
+                "id": "frost"
               },
               {
                 "effects": [
@@ -33168,7 +33926,8 @@
                     }
                   }
                 ],
-                "note": "stone"
+                "note": "stone",
+                "id": "stone"
               },
               {
                 "effects": [
@@ -33192,7 +33951,8 @@
                     }
                   }
                 ],
-                "note": "fire"
+                "note": "fire",
+                "id": "fire"
               },
               {
                 "effects": [
@@ -33216,7 +33976,8 @@
                     }
                   }
                 ],
-                "note": "cloud"
+                "note": "cloud",
+                "id": "cloud"
               },
               {
                 "effects": [
@@ -33240,9 +34001,11 @@
                     }
                   }
                 ],
-                "note": "storm"
+                "note": "storm",
+                "id": "storm"
               }
-            ]
+            ],
+            "timing": "creation"
           }
         ]
       },
@@ -35108,19 +35871,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "metal_shell",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "modifiers": [
           {
             "statistic": "damage_resistance.bludgeoning",
@@ -35132,26 +35882,6 @@
             "stacking": "same_source_once"
           },
           {
-            "statistic": "damage_immunity.bludgeoning",
-            "operation": "grant",
-            "value": {
-              "flag": true
-            },
-            "target": "self",
-            "stacking": "same_source_once",
-            "requirement": {
-              "condition": "metal_shell_active"
-            },
-            "duration": {
-              "kind": "timed",
-              "time": {
-                "quantity": 10,
-                "unit": "minute",
-                "dimension": "time"
-              }
-            }
-          },
-          {
             "statistic": "damage_resistance.piercing",
             "operation": "grant",
             "value": {
@@ -35161,26 +35891,6 @@
             "stacking": "same_source_once"
           },
           {
-            "statistic": "damage_immunity.piercing",
-            "operation": "grant",
-            "value": {
-              "flag": true
-            },
-            "target": "self",
-            "stacking": "same_source_once",
-            "requirement": {
-              "condition": "metal_shell_active"
-            },
-            "duration": {
-              "kind": "timed",
-              "time": {
-                "quantity": 10,
-                "unit": "minute",
-                "dimension": "time"
-              }
-            }
-          },
-          {
             "statistic": "damage_resistance.slashing",
             "operation": "grant",
             "value": {
@@ -35188,26 +35898,94 @@
             },
             "target": "self",
             "stacking": "same_source_once"
-          },
+          }
+        ],
+        "actions": [
           {
-            "statistic": "damage_immunity.slashing",
-            "operation": "grant",
-            "value": {
-              "flag": true
+            "id": "metal_shell",
+            "activation": {
+              "economy": "magic_action",
+              "costs": [
+                {
+                  "resource": "metal_shell",
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              ]
             },
-            "target": "self",
-            "stacking": "same_source_once",
-            "requirement": {
-              "condition": "metal_shell_active"
-            },
-            "duration": {
-              "kind": "timed",
-              "time": {
-                "quantity": 10,
-                "unit": "minute",
-                "dimension": "time"
+            "events": [
+              {
+                "effects": [
+                  {
+                    "modifier": {
+                      "statistic": "damage_immunity.bludgeoning",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "target": "self",
+                      "stacking": "same_source_once"
+                    },
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 10,
+                        "unit": "minute",
+                        "dimension": "time"
+                      },
+                      "ends_when": [
+                        "unequipped"
+                      ]
+                    }
+                  },
+                  {
+                    "modifier": {
+                      "statistic": "damage_immunity.piercing",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "target": "self",
+                      "stacking": "same_source_once"
+                    },
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 10,
+                        "unit": "minute",
+                        "dimension": "time"
+                      },
+                      "ends_when": [
+                        "unequipped"
+                      ]
+                    }
+                  },
+                  {
+                    "modifier": {
+                      "statistic": "damage_immunity.slashing",
+                      "operation": "grant",
+                      "value": {
+                        "flag": true
+                      },
+                      "target": "self",
+                      "stacking": "same_source_once"
+                    },
+                    "duration": {
+                      "kind": "timed",
+                      "time": {
+                        "quantity": 10,
+                        "unit": "minute",
+                        "dimension": "time"
+                      },
+                      "ends_when": [
+                        "unequipped"
+                      ]
+                    }
+                  }
+                ]
               }
-            }
+            ]
           }
         ]
       },

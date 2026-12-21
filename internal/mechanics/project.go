@@ -183,6 +183,7 @@ func Project(edition, kind string, data map[string]any) *v2.Mechanics {
 		projectEquipment(m, data)
 	case "magic-items":
 		projectItem(m, data)
+		itemEquipment(m, edition, slug(data))
 	case "poisons":
 		projectPoison(m, data)
 	default:
