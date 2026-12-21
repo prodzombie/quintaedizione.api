@@ -65,6 +65,9 @@
             "format": "int32",
             "type": "integer"
           },
+          "count_formula": {
+            "$ref": "#/components/schemas/Value"
+          },
           "note": {
             "type": "string"
           },

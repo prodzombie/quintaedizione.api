@@ -245,6 +245,7 @@ message ActionUse {
   int32 count = 2;
   Reference spell = 3;
   string note = 4;
+  Value count_formula = 5;
 }
 message Action {
   string id = 1;

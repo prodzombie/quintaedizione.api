@@ -208,3 +208,39 @@ func TestMonsterLegendaryActionCosts(t *testing.T) {
 		}
 	}
 }
+
+func TestMonsterActionCounts(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, loc := range []string{"en", "it"} {
+			for _, source := range monsterInventory(t, edition, loc) {
+				m := Project(edition, "monsters", source)
+				for _, action := range m.Actions {
+					uses := append([]*v2.ActionUse{}, action.Sequence...)
+					for _, choice := range action.Choices {
+						for _, option := range choice.Options {
+							uses = append(uses, option.Actions...)
+						}
+					}
+					for _, use := range uses {
+						count := use.GetCountFormula()
+						switch {
+						case slug(source) == "hydra" && action.Id == "actions-1":
+							if count.GetStatistic() != "number_of_heads" || use.Count != 0 {
+								t.Fatalf("%s %s: %v", edition, loc, use)
+							}
+						case slug(source) == "violet-fungus" && action.Id == "actions-1" && edition == "5e":
+							terms := count.GetDice().GetTerms()
+							if len(terms) != 1 || terms[0].Count != 1 || terms[0].Sides != 4 || use.Count != 0 {
+								t.Fatalf("%s %s: %v", edition, loc, use)
+							}
+						default:
+							if use.Count <= 0 || count != nil {
+								t.Fatalf("%s %s %s %s: %v", edition, loc, slug(source), action.Id, use)
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

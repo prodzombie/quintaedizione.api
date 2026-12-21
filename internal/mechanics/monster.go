@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"slices"
+	"strings"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
@@ -143,7 +144,18 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 		}
 	}
 	actionRef := func(a object) *v2.ActionUse {
-		return &v2.ActionUse{ActionId: str(a["action_id"]), Spell: ref("spells", a["spell_slug"]), Count: integer(a["count"]), Note: str(a["desc"])}
+		use := &v2.ActionUse{ActionId: str(a["action_id"]), Spell: ref("spells", a["spell_slug"]), Note: str(a["desc"])}
+		count := value(a["count"])
+		switch strings.ToLower(str(a["count"])) {
+		case "number of heads", "numero di teste":
+			count = statistic("number_of_heads")
+		}
+		if _, ok := count.GetValue().(*v2.Value_Fixed); ok {
+			use.Count = count.GetFixed()
+		} else {
+			use.CountFormula = count
+		}
+		return use
 	}
 
 	for _, group := range actionGroups {
