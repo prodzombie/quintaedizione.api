@@ -289,3 +289,28 @@ func TestScimitarOfSpeedBonusAttack(t *testing.T) {
 		}
 	}
 }
+
+func TestManualOfGolemsUnqualifiedReader(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		slugs := []string{"manual-of-golems"}
+		if edition == "5e" {
+			for _, kind := range []string{"clay", "flesh", "iron", "stone"} {
+				slugs = append(slugs, "manual-of-golems-"+kind)
+			}
+		}
+		for _, slug := range slugs {
+			m := Project(edition, "magic-items", map[string]any{"slug": slug})
+			found := false
+			for _, event := range m.Events {
+				if event.When != "attempt_to_read_without_qualification" {
+					continue
+				}
+				term := event.Effects[0].GetDamage().Amount.GetDice().Terms[0]
+				found = event.Target == "reader" && event.Effects[0].GetDamage().Type == "psychic" && term.Count == 6 && term.Sides == 6
+			}
+			if !found {
+				t.Errorf("%s %s lacks reader damage", edition, slug)
+			}
+		}
+	}
+}
