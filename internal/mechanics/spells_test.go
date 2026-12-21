@@ -1,0 +1,103 @@
+package mechanics
+
+import (
+	"encoding/json"
+	"os"
+	"testing"
+
+	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
+	"google.golang.org/protobuf/proto"
+)
+
+func spellCatalog(t *testing.T, edition, locale string) map[string]object {
+	t.Helper()
+	data, err := os.ReadFile("../../data/srd/" + edition + "/" + locale + "/5e-SRD-Spells.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rows []object
+	if err := json.Unmarshal(data, &rows); err != nil {
+		t.Fatal(err)
+	}
+	catalog := make(map[string]object, len(rows))
+	for _, row := range rows {
+		catalog[slug(row)] = row
+	}
+	return catalog
+}
+
+func TestSpellSemanticOutcomes(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		t.Run(edition, func(t *testing.T) {
+			for _, locale := range []string{"en", "it"} {
+				t.Run(locale, func(t *testing.T) {
+					catalog := spellCatalog(t, edition, locale)
+					spell := func(name string) *v2.Mechanics {
+						t.Helper()
+						row := catalog[name]
+						if row == nil {
+							t.Fatalf("missing spell %s", name)
+						}
+						return Project(edition, "spells", row)
+					}
+					hold := spell("hold-person").GetEvents()
+					if len(hold) != 2 || hold[0].GetCheck().GetSave().GetAbility() != "wis" || hold[0].GetEffects()[0].GetCondition().GetCondition() != "paralyzed" || hold[1].GetWhen() != "end_target_turn" || !hold[1].GetEffects()[0].GetCondition().GetRemove() {
+						t.Errorf("hold person = %v", hold)
+					}
+					gain := spell("false-life").GetEvents()[0].GetEffects()[0].GetHealing()
+					want := 16.5
+					if edition == "5.5e" {
+						want = 19
+					}
+					if n, ok := gain.GetAmount().Number(map[string]int32{"slot_level": 3}, nil); !gain.GetTemporary() || !ok || n != want {
+						t.Errorf("false life = %v, %v, %v", gain, n, ok)
+					}
+					bark := spell("barkskin").GetModifiers()
+					minimum := float64(16)
+					if edition == "5.5e" {
+						minimum = 17
+					}
+					if len(bark) != 1 {
+						t.Errorf("barkskin = %v", bark)
+					} else if n, ok := bark[0].ApplyNumeric(12, nil, nil); !ok || n != minimum {
+						t.Errorf("barkskin AC = %v, %v", n, ok)
+					}
+					step := spell("misty-step").GetEvents()
+					if len(step) != 1 || step[0].GetEffects()[0].GetMovement().GetMode() != "teleport" || step[0].GetEffects()[0].GetMovement().GetDistance().GetMeasure().GetQuantity() != 30 {
+						t.Errorf("misty step = %v", step)
+					}
+					acid := spell("acid-arrow").GetEvents()
+					if len(acid) != 2 || acid[0].GetEffects()[0].GetSuccess() != "half" || acid[1].GetWhen() != "end_next_target_turn" || acid[1].GetEffects()[0].GetDamage().GetAmount().GetProgression().GetThresholds()[0].GetValue().GetDice().GetTerms()[0].GetCount() != 2 {
+						t.Errorf("acid arrow = %v", acid)
+					}
+				})
+			}
+		})
+	}
+}
+
+func TestSpellSupplementsAreLocaleIndependent(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		en, it := spellCatalog(t, edition, "en"), spellCatalog(t, edition, "it")
+		for name, supplement := range supplements[edition]["spells"] {
+			if en[name] == nil || it[name] == nil {
+				t.Errorf("%s %s missing from source catalog", edition, name)
+				continue
+			}
+			english, italian := Project(edition, "spells", en[name]), Project(edition, "spells", it[name])
+			if len(supplement.Events) > 0 {
+				for _, result := range []*v2.Mechanics{english, italian} {
+					for i, event := range result.GetEvents() {
+						event.Note = supplement.Events[i].Note
+					}
+				}
+				if !proto.Equal(&v2.Mechanics{Events: english.Events}, &v2.Mechanics{Events: italian.Events}) {
+					t.Errorf("%s %s has different events across locales", edition, name)
+				}
+			}
+			if !proto.Equal(&v2.Mechanics{Modifiers: english.Modifiers, Choices: english.Choices}, &v2.Mechanics{Modifiers: italian.Modifiers, Choices: italian.Choices}) {
+				t.Errorf("%s %s has different modifiers or choices across locales", edition, name)
+			}
+		}
+	}
+}
