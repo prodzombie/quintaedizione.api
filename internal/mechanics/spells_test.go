@@ -147,3 +147,32 @@ func TestSleepSelectsCreaturesByHitPointPool(t *testing.T) {
 		}
 	}
 }
+
+func TestSpellRepeatedDamageAndEditionSpecificEffects(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, locale := range []string{"en", "it"} {
+			t.Run(edition+"/"+locale, func(t *testing.T) {
+				catalog := spellCatalog(t, edition, locale)
+				missile := Project(edition, "spells", catalog["magic-missile"])
+				amount := missile.GetEvents()[0].GetEffects()[0].GetDamage().GetAmount()
+				if n, ok := amount.Number(map[string]int32{"slot_level": 2}, nil); !ok || n != 14 {
+					t.Errorf("magic missile total = %v, %v", n, ok)
+				}
+				growth := Project(edition, "spells", catalog["spike-growth"])
+				if len(growth.GetEvents()) < 1 || growth.GetEvents()[0].GetWhen() != "each_5_ft_traveled_in_area" || growth.GetEvents()[0].GetEffects()[0].GetDamage().GetType() != "piercing" {
+					t.Errorf("spike growth events = %v", growth.Events)
+				}
+				word := Project(edition, "spells", catalog["power-word-kill"])
+				if len(word.Events) < 1 || word.Events[0].GetEffects()[0].GetEnd() != "life" {
+					t.Errorf("power word kill events = %v", word.Events)
+				}
+				if edition == "5.5e" {
+					counter := Project(edition, "spells", catalog["counterspell"])
+					if len(counter.Events) != 1 || counter.Events[0].GetCheck().GetSave().GetAbility() != "con" || counter.Events[0].GetEffects()[0].GetEnd() != "casting" {
+						t.Errorf("counterspell events = %v", counter.Events)
+					}
+				}
+			})
+		}
+	}
+}

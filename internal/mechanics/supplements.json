@@ -2056,6 +2056,18 @@
             "requirement": {
               "condition": "active"
             }
+          },
+          {
+            "statistic": "magic_missile_damage",
+            "operation": "replace",
+            "value": {
+              "fixed": 0
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
           }
         ]
       },
@@ -2744,6 +2756,17 @@
                 },
                 "outcome": "failure",
                 "success": "ends"
+              },
+              {
+                "condition": {
+                  "condition": "frightened",
+                  "remove": true
+                },
+                "outcome": "success"
+              },
+              {
+                "end": "spell",
+                "outcome": "success"
               }
             ],
             "success": "ends",
@@ -3005,17 +3028,9 @@
       "storm-of-vengeance": {
         "events": [
           {
-            "id": "appearance",
+            "id": "thunder",
             "when": "area_created",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "casting": true
-                }
-              }
-            },
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -3027,13 +3042,11 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "none"
+                "outcome": "failure"
               },
               {
                 "condition": {
@@ -3050,12 +3063,22 @@
                 }
               }
             ],
-            "success": "none",
-            "partial": true
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
           },
           {
-            "id": "round-2",
-            "when": "round_2",
+            "id": "acid",
+            "when": "caster_turn_2",
+            "target": "creature_or_object_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -3067,29 +3090,18 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
           },
           {
-            "id": "round-3",
-            "when": "round_3",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "casting": true
-                }
-              }
-            },
+            "id": "lightning",
+            "when": "caster_turn_3",
+            "target": "one_of_six_selected_targets",
             "effects": [
               {
                 "damage": {
@@ -3101,8 +3113,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -3110,12 +3121,22 @@
                 "success": "half"
               }
             ],
-            "success": "half",
-            "partial": true
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "half"
           },
           {
-            "id": "round-4",
-            "when": "round_4",
+            "id": "hail",
+            "when": "caster_turn_4",
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -3127,20 +3148,18 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
           },
           {
-            "id": "round-5-10",
-            "when": "rounds_5_10",
+            "id": "cold",
+            "when": "caster_turns_5_to_10",
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -3152,13 +3171,10 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
@@ -3325,6 +3341,17 @@
                 },
                 "outcome": "failure",
                 "success": "ends"
+              },
+              {
+                "condition": {
+                  "condition": "frightened",
+                  "remove": true
+                },
+                "outcome": "success"
+              },
+              {
+                "end": "spell",
+                "outcome": "success"
               }
             ],
             "success": "ends",
@@ -6074,7 +6101,18 @@
                     }
                   },
                   "target": "target",
-                  "stacking": "same_source_once"
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "active"
+                  },
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 8,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
                 }
               },
               {
@@ -6138,7 +6176,18 @@
                     }
                   },
                   "target": "target",
-                  "stacking": "same_source_once"
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "active"
+                  },
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 8,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
                 }
               }
             ],
@@ -6349,15 +6398,6 @@
         ]
       },
       "lesser-restoration": {
-        "events": [
-          {
-            "id": "effect",
-            "when": "cast",
-            "target": "creature",
-            "effects": [],
-            "partial": true
-          }
-        ],
         "choices": [
           {
             "id": "effect",
@@ -8937,22 +8977,145 @@
       "magic-missile": {
         "events": [
           {
-            "id": "dart",
+            "id": "darts",
             "when": "cast",
-            "target": "creature_per_dart",
+            "target": "all_darts",
             "effects": [
               {
                 "damage": {
                   "type": "force",
                   "amount": {
-                    "dice": {
-                      "terms": [
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
                         {
-                          "count": 1,
-                          "sides": 4
+                          "level": 1,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 3,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 3
+                            }
+                          }
+                        },
+                        {
+                          "level": 2,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 4,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 4
+                            }
+                          }
+                        },
+                        {
+                          "level": 3,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 5,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 5
+                            }
+                          }
+                        },
+                        {
+                          "level": 4,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 6,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 6
+                            }
+                          }
+                        },
+                        {
+                          "level": 5,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 7,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 7
+                            }
+                          }
+                        },
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 8,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 8
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 9,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 9
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 10,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 10
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 11,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 11
+                            }
+                          }
                         }
-                      ],
-                      "bonus": 1
+                      ]
                     }
                   }
                 }
@@ -9024,6 +9187,20 @@
                     }
                   }
                 ]
+              }
+            }
+          },
+          {
+            "statistic": "damage_per_dart",
+            "value": {
+              "dice": {
+                "terms": [
+                  {
+                    "count": 1,
+                    "sides": 4
+                  }
+                ],
+                "bonus": 1
               }
             }
           }
@@ -10443,6 +10620,1989 @@
             "partial": true
           }
         ]
+      },
+      "spike-growth": {
+        "events": [
+          {
+            "id": "movement_damage",
+            "when": "each_5_ft_traveled_in_area",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "damage": {
+                  "type": "piercing",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 2,
+                          "sides": 4
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "damage_interval",
+            "value": {
+              "measure": {
+                "quantity": 5,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            }
+          }
+        ]
+      },
+      "hunters-mark": {
+        "events": [
+          {
+            "id": "damage",
+            "when": "caster_hits_marked_target_with_weapon",
+            "target": "marked_creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 1,
+                          "sides": 6
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "modifiers": [
+          {
+            "statistic": "ability_check.perception",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "finding_marked_creature"
+            }
+          },
+          {
+            "statistic": "ability_check.survival",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "finding_marked_creature"
+            }
+          }
+        ]
+      },
+      "dispel-magic": {
+        "events": [
+          {
+            "id": "automatic",
+            "when": "cast",
+            "target": "ongoing_spell_at_or_below_slot_level",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "check",
+            "when": "cast",
+            "target": "ongoing_spell_above_slot_level",
+            "effects": [
+              {
+                "end": "spell",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "ability": {
+                "ability": "casting_ability"
+              }
+            }
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "check_dc_base",
+            "value": {
+              "fixed": 10
+            }
+          },
+          {
+            "statistic": "check_dc_bonus",
+            "value": {
+              "statistic": "target_spell_level"
+            }
+          }
+        ]
+      },
+      "counterspell": {
+        "events": [
+          {
+            "id": "automatic",
+            "when": "cast",
+            "target": "triggering_spell_at_or_below_slot_level",
+            "effects": [
+              {
+                "end": "casting"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "check",
+            "when": "cast",
+            "target": "triggering_spell_above_slot_level",
+            "effects": [
+              {
+                "end": "casting",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "ability": {
+                "ability": "casting_ability"
+              }
+            }
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "check_dc_base",
+            "value": {
+              "fixed": 10
+            }
+          },
+          {
+            "statistic": "check_dc_bonus",
+            "value": {
+              "statistic": "target_spell_level"
+            }
+          }
+        ]
+      },
+      "power-word-kill": {
+        "events": [
+          {
+            "id": "kill",
+            "when": "cast",
+            "target": "creature_at_or_below_100_hit_points",
+            "effects": [
+              {
+                "end": "life"
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "hit_point_threshold",
+            "value": {
+              "fixed": 100
+            }
+          }
+        ]
+      },
+      "power-word-stun": {
+        "events": [
+          {
+            "id": "stun",
+            "when": "cast",
+            "target": "creature_at_or_below_150_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "stunned"
+                }
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "repeat",
+            "when": "end_target_turn",
+            "target": "stunned_creature",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "stunned",
+                  "remove": true
+                },
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "ends"
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "hit_point_threshold",
+            "value": {
+              "fixed": 150
+            }
+          }
+        ]
+      },
+      "feather-fall": {
+        "modifiers": [
+          {
+            "statistic": "fall_speed",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length_per_round"
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "landing",
+            "when": "target_lands",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "falling_damage",
+                  "operation": "replace",
+                  "value": {
+                    "fixed": 0
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "heroes-feast": {
+        "events": [
+          {
+            "id": "benefits",
+            "when": "feast_consumed",
+            "target": "feast_participant",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "hit_point_maximum",
+                  "operation": "add",
+                  "value": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 2,
+                          "sides": 10
+                        }
+                      ]
+                    }
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "hit_points",
+                  "operation": "add",
+                  "value": {
+                    "statistic": "hit_point_maximum_increase"
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_immunity.frightened",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "damage_immunity.poison",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_immunity.poisoned",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "saving_throw.wis",
+                  "operation": "advantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "participant_count",
+            "value": {
+              "fixed": 12
+            }
+          },
+          {
+            "statistic": "consumption_time",
+            "value": {
+              "measure": {
+                "quantity": 1,
+                "unit": "hour",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "mirror-image": {
+        "events": [
+          {
+            "id": "redirect-3",
+            "when": "caster_targeted_by_attack",
+            "target": "caster_with_3_remaining_duplicates",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "attack_target",
+                  "operation": "replace",
+                  "value": {
+                    "statistic": "duplicate"
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "random": {
+                "roll": {
+                  "terms": [
+                    {
+                      "count": 1,
+                      "sides": 20
+                    }
+                  ]
+                },
+                "matching_results": [
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            }
+          },
+          {
+            "id": "redirect-2",
+            "when": "caster_targeted_by_attack",
+            "target": "caster_with_2_remaining_duplicates",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "attack_target",
+                  "operation": "replace",
+                  "value": {
+                    "statistic": "duplicate"
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "random": {
+                "roll": {
+                  "terms": [
+                    {
+                      "count": 1,
+                      "sides": 20
+                    }
+                  ]
+                },
+                "matching_results": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            }
+          },
+          {
+            "id": "redirect-1",
+            "when": "caster_targeted_by_attack",
+            "target": "caster_with_1_remaining_duplicates",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "attack_target",
+                  "operation": "replace",
+                  "value": {
+                    "statistic": "duplicate"
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "random": {
+                "roll": {
+                  "terms": [
+                    {
+                      "count": 1,
+                      "sides": 20
+                    }
+                  ]
+                },
+                "matching_results": [
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              }
+            }
+          },
+          {
+            "id": "destroy",
+            "when": "attack_hits_duplicate",
+            "target": "duplicate",
+            "effects": [
+              {
+                "end": "one_duplicate"
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "duplicate_base_armor_class",
+            "value": {
+              "fixed": 10
+            }
+          },
+          {
+            "statistic": "duplicate_armor_class_bonus",
+            "value": {
+              "statistic": "dexterity_modifier"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "duplicates",
+            "capacity": {
+              "fixed": 3
+            }
+          }
+        ]
+      },
+      "revivify": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 1,
+                "unit": "minute",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "raise-dead": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 10,
+                "unit": "day",
+                "dimension": "time"
+              }
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "statistic": "attack_rolls",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "ability_checks",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          }
+        ]
+      },
+      "resurrection": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "statistic": "hit_point_maximum"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 100,
+                "unit": "year",
+                "dimension": "time"
+              }
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "statistic": "attack_rolls",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "ability_checks",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          }
+        ]
+      },
+      "true-resurrection": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "statistic": "hit_point_maximum"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 200,
+                "unit": "year",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "spare-the-dying": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "living_creature_at_zero_hit_points",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "stable",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "faerie-fire": {
+        "events": [
+          {
+            "id": "outlined",
+            "when": "targeted",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "incoming_attack_rolls",
+                  "operation": "advantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "attacker_can_see_target"
+                  }
+                },
+                "outcome": "failure"
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_benefit.invisible",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "object",
+            "when": "cast",
+            "target": "object_in_area",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "incoming_attack_rolls",
+                  "operation": "advantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "attacker_can_see_target"
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_benefit.invisible",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "death-ward": {
+        "events": [
+          {
+            "id": "damage",
+            "when": "target_would_drop_to_zero_hit_points",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "hit_points",
+                  "operation": "replace",
+                  "value": {
+                    "fixed": 1
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "death",
+            "when": "target_would_die_instantly_without_damage",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "instant_death",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "sanctuary": {
+        "events": [
+          {
+            "id": "ward",
+            "when": "attack_or_spell_targets_warded_creature",
+            "target": "attacker",
+            "effects": [],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "wis",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "end",
+            "when": "warded_creature_attacks_or_casts_spell_affecting_enemy",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "sleet-storm": {
+        "events": [
+          {
+            "id": "fall",
+            "when": "enter_area_or_start_target_turn_in_area",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "prone"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "concentration",
+            "when": "concentrating_in_area",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "end": "concentration",
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          }
+        ]
+      },
+      "arcane-sword": {
+        "events": [
+          {
+            "id": "attack",
+            "when": "cast_or_bonus_action",
+            "target": "creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "force",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 3,
+                          "sides": 10
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "hit"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "attack": {
+                "type": "melee"
+              }
+            }
+          },
+          {
+            "id": "move",
+            "when": "bonus_action",
+            "target": "spectral_sword",
+            "effects": [
+              {
+                "movement": {
+                  "mode": "move",
+                  "distance": {
+                    "measure": {
+                      "quantity": 20,
+                      "unit": "ft",
+                      "dimension": "length"
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "faithful-hound": {
+        "events": [
+          {
+            "id": "bite",
+            "when": "start_caster_turn",
+            "target": "enemy_within_5_ft_of_hound",
+            "effects": [
+              {
+                "damage": {
+                  "type": "piercing",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 4,
+                          "sides": 8
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "hit"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "hound",
+              "attack": {
+                "type": "melee"
+              }
+            }
+          }
+        ]
+      },
+      "guardian-of-faith": {
+        "events": [
+          {
+            "id": "damage",
+            "when": "enter_within_10_ft",
+            "target": "hostile_creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "radiant",
+                  "amount": {
+                    "fixed": 20
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "half"
+          },
+          {
+            "id": "depletion",
+            "when": "total_damage_reaches_60",
+            "target": "guardian",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_total_damage",
+            "value": {
+              "fixed": 60
+            }
+          }
+        ]
+      },
+      "ray-of-enfeeblement": {
+        "events": [
+          {
+            "id": "attack",
+            "when": "cast",
+            "target": "creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "strength_weapon_damage",
+                  "operation": "multiply",
+                  "value": {
+                    "measure": {
+                      "quantity": 0.5,
+                      "unit": "",
+                      "dimension": "scalar"
+                    }
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "hit"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "attack": {
+                "type": "ranged"
+              }
+            }
+          },
+          {
+            "id": "repeat",
+            "when": "end_target_turn",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "end": "spell",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "ends"
+          }
+        ]
+      },
+      "contact-other-plane": {
+        "events": [
+          {
+            "id": "contact",
+            "when": "cast",
+            "target": "self",
+            "effects": [
+              {
+                "damage": {
+                  "type": "psychic",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 6,
+                          "sides": 6
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure"
+              },
+              {
+                "modifier": {
+                  "statistic": "actions",
+                  "operation": "replace",
+                  "value": {
+                    "fixed": 0
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "until_long_rest"
+                  }
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "save": {
+                "ability": "int",
+                "dc": {
+                  "fixed": 15
+                }
+              }
+            }
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "question_count",
+            "value": {
+              "fixed": 5
+            }
+          }
+        ]
+      },
+      "shillelagh": {
+        "modifiers": [
+          {
+            "statistic": "weapon_damage_die",
+            "operation": "replace",
+            "value": {
+              "dice": {
+                "terms": [
+                  {
+                    "count": 1,
+                    "sides": 8
+                  }
+                ]
+              }
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "weapon_attack_ability",
+            "operation": "replace",
+            "value": {
+              "statistic": "casting_ability"
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "weapon_damage_ability",
+            "operation": "replace",
+            "value": {
+              "statistic": "casting_ability"
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "branding-smite": {
+        "events": [
+          {
+            "id": "hit",
+            "when": "next_weapon_hit",
+            "target": "creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "radiant",
+                  "amount": {
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
+                        {
+                          "level": 2,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 2,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 3,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 3,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 4,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 4,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 5,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 5,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 6,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 7,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 8,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 9,
+                                  "sides": 6
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "invisible",
+                  "remove": true
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_immunity.invisible",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "divine-word": {
+        "events": [
+          {
+            "id": "kill",
+            "when": "targeted",
+            "target": "creature_with_0_to_20_hit_points",
+            "effects": [
+              {
+                "end": "life",
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "stun",
+            "when": "targeted",
+            "target": "creature_with_21_to_30_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "blinded"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "stunned"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "blind",
+            "when": "targeted",
+            "target": "creature_with_31_to_40_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "blinded"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 10,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 10,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "deafen",
+            "when": "targeted",
+            "target": "creature_with_41_to_50_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "banish",
+            "when": "targeted",
+            "target": "celestial_elemental_fey_or_fiend",
+            "effects": [
+              {
+                "movement": {
+                  "mode": "banish"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          }
+        ]
       }
     },
     "traits": {
@@ -11312,6 +13472,18 @@
             "requirement": {
               "condition": "active"
             }
+          },
+          {
+            "statistic": "magic_missile_damage",
+            "operation": "replace",
+            "value": {
+              "fixed": 0
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
           }
         ]
       },
@@ -12117,6 +14289,17 @@
                 },
                 "outcome": "failure",
                 "success": "ends"
+              },
+              {
+                "condition": {
+                  "condition": "frightened",
+                  "remove": true
+                },
+                "outcome": "success"
+              },
+              {
+                "end": "spell",
+                "outcome": "success"
               }
             ],
             "success": "ends",
@@ -12383,17 +14566,9 @@
       "storm-of-vengeance": {
         "events": [
           {
-            "id": "appearance",
+            "id": "thunder",
             "when": "area_created",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "con",
-                "dc": {
-                  "casting": true
-                }
-              }
-            },
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -12405,13 +14580,11 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
-                "outcome": "failure",
-                "success": "none"
+                "outcome": "failure"
               },
               {
                 "condition": {
@@ -12420,12 +14593,22 @@
                 "outcome": "failure"
               }
             ],
-            "success": "none",
-            "partial": true
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
           },
           {
-            "id": "round-2",
-            "when": "round_2",
+            "id": "acid",
+            "when": "caster_turn_2",
+            "target": "creature_or_object_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -12437,29 +14620,18 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
           },
           {
-            "id": "round-3",
-            "when": "round_3",
-            "check": {
-              "actor": "target",
-              "save": {
-                "ability": "dex",
-                "dc": {
-                  "casting": true
-                }
-              }
-            },
+            "id": "lightning",
+            "when": "caster_turn_3",
+            "target": "one_of_six_selected_targets",
             "effects": [
               {
                 "damage": {
@@ -12471,8 +14643,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -12480,12 +14651,22 @@
                 "success": "half"
               }
             ],
-            "success": "half",
-            "partial": true
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "half"
           },
           {
-            "id": "round-4",
-            "when": "round_4",
+            "id": "hail",
+            "when": "caster_turn_4",
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -12497,20 +14678,18 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
           },
           {
-            "id": "round-5-10",
-            "when": "rounds_5_10",
+            "id": "cold",
+            "when": "caster_turns_5_to_10",
+            "target": "creature_below_cloud",
             "effects": [
               {
                 "damage": {
@@ -12522,13 +14701,10 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
-                },
-                "outcome": "always",
-                "success": ""
+                }
               }
             ],
             "partial": true
@@ -12692,6 +14868,17 @@
                 },
                 "outcome": "failure",
                 "success": "ends"
+              },
+              {
+                "condition": {
+                  "condition": "frightened",
+                  "remove": true
+                },
+                "outcome": "success"
+              },
+              {
+                "end": "spell",
+                "outcome": "success"
               }
             ],
             "success": "ends",
@@ -15808,7 +17995,18 @@
                     }
                   },
                   "target": "target",
-                  "stacking": "same_source_once"
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "active"
+                  },
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 8,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
                 }
               },
               {
@@ -15872,7 +18070,18 @@
                     }
                   },
                   "target": "target",
-                  "stacking": "same_source_once"
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "active"
+                  },
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 8,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
                 }
               }
             ],
@@ -16838,15 +19047,6 @@
         ]
       },
       "lesser-restoration": {
-        "events": [
-          {
-            "id": "effect",
-            "when": "cast",
-            "target": "creature",
-            "effects": [],
-            "partial": true
-          }
-        ],
         "choices": [
           {
             "id": "effect",
@@ -19674,22 +21874,145 @@
       "magic-missile": {
         "events": [
           {
-            "id": "dart",
+            "id": "darts",
             "when": "cast",
-            "target": "creature_per_dart",
+            "target": "all_darts",
             "effects": [
               {
                 "damage": {
                   "type": "force",
                   "amount": {
-                    "dice": {
-                      "terms": [
+                    "progression": {
+                      "axis": "slot_level",
+                      "exact": true,
+                      "thresholds": [
                         {
-                          "count": 1,
-                          "sides": 4
+                          "level": 1,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 3,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 3
+                            }
+                          }
+                        },
+                        {
+                          "level": 2,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 4,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 4
+                            }
+                          }
+                        },
+                        {
+                          "level": 3,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 5,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 5
+                            }
+                          }
+                        },
+                        {
+                          "level": 4,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 6,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 6
+                            }
+                          }
+                        },
+                        {
+                          "level": 5,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 7,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 7
+                            }
+                          }
+                        },
+                        {
+                          "level": 6,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 8,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 8
+                            }
+                          }
+                        },
+                        {
+                          "level": 7,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 9,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 9
+                            }
+                          }
+                        },
+                        {
+                          "level": 8,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 10,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 10
+                            }
+                          }
+                        },
+                        {
+                          "level": 9,
+                          "value": {
+                            "dice": {
+                              "terms": [
+                                {
+                                  "count": 11,
+                                  "sides": 4
+                                }
+                              ],
+                              "bonus": 11
+                            }
+                          }
                         }
-                      ],
-                      "bonus": 1
+                      ]
                     }
                   }
                 }
@@ -19761,6 +22084,20 @@
                     }
                   }
                 ]
+              }
+            }
+          },
+          {
+            "statistic": "damage_per_dart",
+            "value": {
+              "dice": {
+                "terms": [
+                  {
+                    "count": 1,
+                    "sides": 4
+                  }
+                ],
+                "bonus": 1
               }
             }
           }
@@ -22582,6 +24919,32 @@
             ],
             "partial": true
           }
+        ],
+        "modifiers": [
+          {
+            "statistic": "ability_check.perception",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "finding_marked_creature"
+            }
+          },
+          {
+            "statistic": "ability_check.survival",
+            "operation": "advantage",
+            "value": {
+              "flag": true
+            },
+            "target": "self",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "finding_marked_creature"
+            }
+          }
         ]
       },
       "divine-smite": {
@@ -22746,6 +25109,1797 @@
               }
             ],
             "partial": true
+          }
+        ]
+      },
+      "spike-growth": {
+        "events": [
+          {
+            "id": "movement_damage",
+            "when": "each_5_ft_traveled_in_area",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "damage": {
+                  "type": "piercing",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 2,
+                          "sides": 4
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "damage_interval",
+            "value": {
+              "measure": {
+                "quantity": 5,
+                "unit": "ft",
+                "dimension": "length"
+              }
+            }
+          }
+        ]
+      },
+      "dispel-magic": {
+        "events": [
+          {
+            "id": "automatic",
+            "when": "cast",
+            "target": "ongoing_spell_at_or_below_slot_level",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "check",
+            "when": "cast",
+            "target": "ongoing_spell_above_slot_level",
+            "effects": [
+              {
+                "end": "spell",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "ability": {
+                "ability": "casting_ability"
+              }
+            }
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "check_dc_base",
+            "value": {
+              "fixed": 10
+            }
+          },
+          {
+            "statistic": "check_dc_bonus",
+            "value": {
+              "statistic": "target_spell_level"
+            }
+          }
+        ]
+      },
+      "counterspell": {
+        "events": [
+          {
+            "id": "interrupt",
+            "when": "target_casts_spell",
+            "target": "caster_of_triggering_spell",
+            "effects": [
+              {
+                "end": "casting",
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          }
+        ]
+      },
+      "power-word-kill": {
+        "events": [
+          {
+            "id": "kill",
+            "when": "cast",
+            "target": "creature_at_or_below_100_hit_points",
+            "effects": [
+              {
+                "end": "life"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "damage",
+            "when": "cast",
+            "target": "creature_above_100_hit_points",
+            "effects": [
+              {
+                "damage": {
+                  "type": "psychic",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 12,
+                          "sides": 12
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "hit_point_threshold",
+            "value": {
+              "fixed": 100
+            }
+          }
+        ]
+      },
+      "power-word-stun": {
+        "events": [
+          {
+            "id": "stun",
+            "when": "cast",
+            "target": "creature_at_or_below_150_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "stunned"
+                }
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "repeat",
+            "when": "end_target_turn",
+            "target": "stunned_creature",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "stunned",
+                  "remove": true
+                },
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "ends"
+          },
+          {
+            "id": "slow",
+            "when": "cast",
+            "target": "creature_above_150_hit_points",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "speed.all",
+                  "operation": "replace",
+                  "value": {
+                    "measure": {
+                      "quantity": 0,
+                      "unit": "ft",
+                      "dimension": "length"
+                    }
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "start_next_caster_turn"
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "hit_point_threshold",
+            "value": {
+              "fixed": 150
+            }
+          }
+        ]
+      },
+      "feather-fall": {
+        "modifiers": [
+          {
+            "statistic": "fall_speed",
+            "operation": "replace",
+            "value": {
+              "measure": {
+                "quantity": 60,
+                "unit": "ft",
+                "dimension": "length_per_round"
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "landing",
+            "when": "target_lands",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "falling_damage",
+                  "operation": "replace",
+                  "value": {
+                    "fixed": 0
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "heroes-feast": {
+        "events": [
+          {
+            "id": "benefits",
+            "when": "feast_consumed",
+            "target": "feast_participant",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "hit_point_maximum",
+                  "operation": "add",
+                  "value": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 2,
+                          "sides": 10
+                        }
+                      ]
+                    }
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "hit_points",
+                  "operation": "add",
+                  "value": {
+                    "statistic": "hit_point_maximum_increase"
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_immunity.frightened",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "damage_resistance.poison",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_immunity.poisoned",
+                  "operation": "grant",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "duration": {
+                    "kind": "timed",
+                    "time": {
+                      "quantity": 24,
+                      "unit": "hour",
+                      "dimension": "time"
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "participant_count",
+            "value": {
+              "fixed": 12
+            }
+          },
+          {
+            "statistic": "consumption_time",
+            "value": {
+              "measure": {
+                "quantity": 1,
+                "unit": "hour",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "mirror-image": {
+        "events": [
+          {
+            "id": "redirect",
+            "when": "attack_roll_hits_caster",
+            "target": "one_roll_per_remaining_duplicate",
+            "effects": [
+              {
+                "end": "one_duplicate",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "random": {
+                "roll": {
+                  "terms": [
+                    {
+                      "count": 1,
+                      "sides": 6
+                    }
+                  ]
+                },
+                "matching_results": [
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "duplicates",
+            "capacity": {
+              "fixed": 3
+            }
+          }
+        ]
+      },
+      "revivify": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 1,
+                "unit": "minute",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "raise-dead": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "fixed": 1
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 10,
+                "unit": "day",
+                "dimension": "time"
+              }
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "statistic": "attack_rolls",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "ability_checks",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          }
+        ]
+      },
+      "resurrection": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "statistic": "hit_point_maximum"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 100,
+                "unit": "year",
+                "dimension": "time"
+              }
+            }
+          }
+        ],
+        "modifiers": [
+          {
+            "statistic": "attack_rolls",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "ability_checks",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          },
+          {
+            "statistic": "saving_throws",
+            "operation": "add",
+            "value": {
+              "progression": {
+                "axis": "long_rests_since_revival",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 0,
+                    "value": {
+                      "fixed": -4
+                    }
+                  },
+                  {
+                    "level": 1,
+                    "value": {
+                      "fixed": -3
+                    }
+                  },
+                  {
+                    "level": 2,
+                    "value": {
+                      "fixed": -2
+                    }
+                  },
+                  {
+                    "level": 3,
+                    "value": {
+                      "fixed": -1
+                    }
+                  },
+                  {
+                    "level": 4,
+                    "value": {
+                      "fixed": 0
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "target",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "revived"
+            }
+          }
+        ]
+      },
+      "true-resurrection": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "dead_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "alive",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "healing": {
+                  "amount": {
+                    "statistic": "hit_point_maximum"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "poisoned",
+                  "remove": true
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_time_dead",
+            "value": {
+              "measure": {
+                "quantity": 200,
+                "unit": "year",
+                "dimension": "time"
+              }
+            }
+          }
+        ]
+      },
+      "spare-the-dying": {
+        "events": [
+          {
+            "id": "effect",
+            "when": "cast",
+            "target": "living_creature_at_zero_hit_points",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "stable",
+                  "operation": "replace",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "range",
+            "value": {
+              "progression": {
+                "axis": "character_level",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 1,
+                    "value": {
+                      "measure": {
+                        "quantity": 15,
+                        "unit": "ft",
+                        "dimension": "length"
+                      }
+                    }
+                  },
+                  {
+                    "level": 5,
+                    "value": {
+                      "measure": {
+                        "quantity": 30,
+                        "unit": "ft",
+                        "dimension": "length"
+                      }
+                    }
+                  },
+                  {
+                    "level": 11,
+                    "value": {
+                      "measure": {
+                        "quantity": 60,
+                        "unit": "ft",
+                        "dimension": "length"
+                      }
+                    }
+                  },
+                  {
+                    "level": 17,
+                    "value": {
+                      "measure": {
+                        "quantity": 120,
+                        "unit": "ft",
+                        "dimension": "length"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "faerie-fire": {
+        "events": [
+          {
+            "id": "outlined",
+            "when": "targeted",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "incoming_attack_rolls",
+                  "operation": "advantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "attacker_can_see_target"
+                  }
+                },
+                "outcome": "failure"
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_benefit.invisible",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "object",
+            "when": "cast",
+            "target": "object_in_area",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "incoming_attack_rolls",
+                  "operation": "advantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "attacker_can_see_target"
+                  }
+                }
+              },
+              {
+                "modifier": {
+                  "statistic": "condition_benefit.invisible",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "death-ward": {
+        "events": [
+          {
+            "id": "damage",
+            "when": "target_would_drop_to_zero_hit_points",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "hit_points",
+                  "operation": "replace",
+                  "value": {
+                    "fixed": 1
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          },
+          {
+            "id": "death",
+            "when": "target_would_die_instantly_without_damage",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "instant_death",
+                  "operation": "prevent",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                }
+              },
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "sanctuary": {
+        "events": [
+          {
+            "id": "ward",
+            "when": "attack_or_spell_targets_warded_creature",
+            "target": "attacker",
+            "effects": [],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "wis",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "end",
+            "when": "warded_creature_attacks_casts_or_deals_damage",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "sleet-storm": {
+        "events": [
+          {
+            "id": "fall",
+            "when": "enter_area_or_start_target_turn_in_area",
+            "target": "creature_in_area",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "prone"
+                },
+                "outcome": "failure"
+              },
+              {
+                "end": "concentration",
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          }
+        ]
+      },
+      "arcane-sword": {
+        "events": [
+          {
+            "id": "attack",
+            "when": "cast_or_bonus_action",
+            "target": "creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "force",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 4,
+                          "sides": 12
+                        }
+                      ],
+                      "statistic_bonus": "casting_ability_modifier"
+                    }
+                  }
+                },
+                "outcome": "hit"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "attack": {
+                "type": "melee"
+              }
+            }
+          },
+          {
+            "id": "move",
+            "when": "bonus_action",
+            "target": "spectral_sword",
+            "effects": [
+              {
+                "movement": {
+                  "mode": "move",
+                  "distance": {
+                    "measure": {
+                      "quantity": 30,
+                      "unit": "ft",
+                      "dimension": "length"
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "faithful-hound": {
+        "events": [
+          {
+            "id": "bite",
+            "when": "start_caster_turn",
+            "target": "enemy_within_5_ft_of_hound",
+            "effects": [
+              {
+                "damage": {
+                  "type": "force",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 4,
+                          "sides": 8
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "move",
+            "when": "magic_action",
+            "target": "hound",
+            "effects": [
+              {
+                "movement": {
+                  "mode": "move",
+                  "distance": {
+                    "measure": {
+                      "quantity": 30,
+                      "unit": "ft",
+                      "dimension": "length"
+                    }
+                  }
+                }
+              }
+            ],
+            "partial": true
+          }
+        ]
+      },
+      "guardian-of-faith": {
+        "events": [
+          {
+            "id": "damage",
+            "when": "enter_within_10_ft_or_start_target_turn",
+            "target": "hostile_creature",
+            "effects": [
+              {
+                "damage": {
+                  "type": "radiant",
+                  "amount": {
+                    "fixed": 20
+                  }
+                },
+                "outcome": "failure",
+                "success": "half"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "dex",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "half"
+          },
+          {
+            "id": "depletion",
+            "when": "total_damage_reaches_60",
+            "target": "guardian",
+            "effects": [
+              {
+                "end": "spell"
+              }
+            ],
+            "partial": true
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "maximum_total_damage",
+            "value": {
+              "fixed": 60
+            }
+          }
+        ]
+      },
+      "ray-of-enfeeblement": {
+        "events": [
+          {
+            "id": "initial",
+            "when": "targeted",
+            "target": "creature",
+            "effects": [
+              {
+                "modifier": {
+                  "statistic": "attack_rolls",
+                  "operation": "disadvantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once",
+                  "requirement": {
+                    "condition": "next_attack_before_duration_ends"
+                  },
+                  "duration": {
+                    "kind": "start_next_caster_turn"
+                  }
+                },
+                "outcome": "success"
+              },
+              {
+                "modifier": {
+                  "statistic": "strength_d20_tests",
+                  "operation": "disadvantage",
+                  "value": {
+                    "flag": true
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "failure"
+              },
+              {
+                "modifier": {
+                  "statistic": "damage_rolls",
+                  "operation": "subtract",
+                  "value": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 1,
+                          "sides": 8
+                        }
+                      ]
+                    }
+                  },
+                  "target": "target",
+                  "stacking": "same_source_once"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "repeat",
+            "when": "end_target_turn",
+            "target": "affected_creature",
+            "effects": [
+              {
+                "end": "spell",
+                "outcome": "success"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "con",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "ends"
+          }
+        ]
+      },
+      "contact-other-plane": {
+        "events": [
+          {
+            "id": "contact",
+            "when": "cast",
+            "target": "self",
+            "effects": [
+              {
+                "damage": {
+                  "type": "psychic",
+                  "amount": {
+                    "dice": {
+                      "terms": [
+                        {
+                          "count": 6,
+                          "sides": 6
+                        }
+                      ]
+                    }
+                  }
+                },
+                "outcome": "failure"
+              },
+              {
+                "condition": {
+                  "condition": "incapacitated"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "until_long_rest"
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "actor": "caster",
+              "save": {
+                "ability": "int",
+                "dc": {
+                  "fixed": 15
+                }
+              }
+            }
+          }
+        ],
+        "statistics": [
+          {
+            "statistic": "question_count",
+            "value": {
+              "fixed": 5
+            }
+          }
+        ]
+      },
+      "shillelagh": {
+        "modifiers": [
+          {
+            "statistic": "weapon_damage_die",
+            "operation": "replace",
+            "value": {
+              "progression": {
+                "axis": "character_level",
+                "exact": false,
+                "thresholds": [
+                  {
+                    "level": 1,
+                    "value": {
+                      "dice": {
+                        "terms": [
+                          {
+                            "count": 1,
+                            "sides": 8
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "level": 5,
+                    "value": {
+                      "dice": {
+                        "terms": [
+                          {
+                            "count": 1,
+                            "sides": 10
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "level": 11,
+                    "value": {
+                      "dice": {
+                        "terms": [
+                          {
+                            "count": 1,
+                            "sides": 12
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "level": 17,
+                    "value": {
+                      "dice": {
+                        "terms": [
+                          {
+                            "count": 2,
+                            "sides": 6
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "weapon_attack_ability",
+            "operation": "replace",
+            "value": {
+              "statistic": "casting_ability"
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          },
+          {
+            "statistic": "weapon_damage_ability",
+            "operation": "replace",
+            "value": {
+              "statistic": "casting_ability"
+            },
+            "target": "weapon",
+            "stacking": "same_source_once",
+            "requirement": {
+              "condition": "active"
+            }
+          }
+        ]
+      },
+      "divine-word": {
+        "events": [
+          {
+            "id": "kill",
+            "when": "targeted",
+            "target": "creature_with_0_to_20_hit_points",
+            "effects": [
+              {
+                "end": "life",
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "stun",
+            "when": "targeted",
+            "target": "creature_with_21_to_30_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "blinded"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "stunned"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "hour",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "blind",
+            "when": "targeted",
+            "target": "creature_with_31_to_40_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "blinded"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 10,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              },
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 10,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "deafen",
+            "when": "targeted",
+            "target": "creature_with_41_to_50_hit_points",
+            "effects": [
+              {
+                "condition": {
+                  "condition": "deafened"
+                },
+                "outcome": "failure",
+                "duration": {
+                  "kind": "timed",
+                  "time": {
+                    "quantity": 1,
+                    "unit": "minute",
+                    "dimension": "time"
+                  }
+                }
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
+          },
+          {
+            "id": "banish",
+            "when": "targeted",
+            "target": "celestial_elemental_fey_or_fiend",
+            "effects": [
+              {
+                "movement": {
+                  "mode": "banish"
+                },
+                "outcome": "failure"
+              }
+            ],
+            "partial": true,
+            "check": {
+              "save": {
+                "ability": "cha",
+                "dc": {
+                  "casting": true
+                }
+              },
+              "actor": "target"
+            },
+            "success": "none"
           }
         ]
       }
