@@ -13,6 +13,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
   },
   {
@@ -29,6 +30,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist's Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
   },
   {
@@ -102,7 +104,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "amulet",
@@ -122,7 +125,8 @@
       "unit": "gp"
     },
     "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "antitoxin",
@@ -138,6 +142,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
   },
   {
@@ -158,7 +163,8 @@
       "slug": "quiver",
       "name": "Quiver"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "backpack",
@@ -174,7 +180,8 @@
       "unit": "gp"
     },
     "description": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bagpipes",
@@ -221,7 +228,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "ball-bearings",
@@ -237,6 +245,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings.",
     "image_asset": "equipment:ball-bearings-bag-of-1000"
   },
@@ -254,6 +263,7 @@
       "unit": "gp"
     },
     "weight": 70,
+    "weight_unit": "lb",
     "description": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
   },
   {
@@ -270,6 +280,7 @@
       "unit": "sp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "A Basket holds up to 40 pounds within 2 cubic feet."
   },
   {
@@ -308,6 +319,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -340,6 +352,7 @@
       "unit": "gp"
     },
     "weight": 7,
+    "weight_unit": "lb",
     "description": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
   },
   {
@@ -356,6 +369,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
   },
   {
@@ -372,6 +386,7 @@
       "unit": "sp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "description": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
   },
   {
@@ -388,6 +403,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "description": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
   },
   {
@@ -431,6 +447,7 @@
       "long": 100
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -460,7 +477,8 @@
       "unit": "gp"
     },
     "description": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bolts",
@@ -480,7 +498,8 @@
       "slug": "case-crossbow-bolt",
       "name": "Case, Crossbow Bolt"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bottle-glass",
@@ -496,6 +515,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "A Glass Bottle holds up to 11/2 pints."
   },
   {
@@ -524,7 +544,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "brewers-supplies",
@@ -577,7 +598,8 @@
         }
       }
     ],
-    "weight": 9
+    "weight": 9,
+    "weight_unit": "lb"
   },
   {
     "slug": "bucket",
@@ -593,6 +615,7 @@
       "unit": "cp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "A Bucket holds up to half a cubic foot of contents."
   },
   {
@@ -613,7 +636,8 @@
       "slug": "pouch",
       "name": "Pouch"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bullets-sling",
@@ -633,7 +657,8 @@
       "slug": "pouch",
       "name": "Pouch"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "burglars-pack",
@@ -732,7 +757,8 @@
       }
     ],
     "description": "A Burglar's Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin.",
-    "weight": 42
+    "weight": 42,
+    "weight_unit": "lb"
   },
   {
     "slug": "calligraphers-supplies",
@@ -782,7 +808,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "caltrops",
@@ -798,6 +825,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
   },
   {
@@ -814,6 +842,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
   },
   {
@@ -888,7 +917,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "cartographer-tools",
@@ -930,7 +960,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "case-crossbow-bolt",
@@ -946,7 +977,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "case-map-or-scroll",
@@ -962,6 +994,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
   },
   {
@@ -978,6 +1011,7 @@
       "unit": "gp"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "description": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
   },
   {
@@ -1006,7 +1040,8 @@
     "doff_time": "5 minutes",
     "stealth_disadvantage": true,
     "str_minimum": 13,
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "chain-shirt",
@@ -1034,7 +1069,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "chest",
@@ -1050,6 +1086,7 @@
       "unit": "gp"
     },
     "weight": 25,
+    "weight_unit": "lb",
     "description": "A Chest holds up to 12 cubic feet of contents."
   },
   {
@@ -1066,6 +1103,7 @@
       "unit": "gp"
     },
     "weight": 12,
+    "weight_unit": "lb",
     "description": "A Climber's Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber's Kit to anchor yourself; when you do, you can't fall more than 25 feet from the anchor point, and you can't move more than 25 feet from there without undoing the anchor as a Bonus Action."
   },
   {
@@ -1082,6 +1120,7 @@
       "unit": "gp"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "description": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
   },
   {
@@ -1098,6 +1137,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "Traveler's Clothes are resilient garments designed for travel in various environments."
   },
   {
@@ -1145,7 +1185,8 @@
       "slug": "slow",
       "name": "Slow"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "cobblers-tools",
@@ -1187,7 +1228,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "component-pouch",
@@ -1203,7 +1245,8 @@
       "unit": "gp"
     },
     "description": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "cooks-utensils",
@@ -1256,7 +1299,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "costume",
@@ -1272,6 +1316,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
   },
   {
@@ -1288,6 +1333,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "description": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar's leverage can be applied."
   },
   {
@@ -1307,7 +1353,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "dagger",
@@ -1366,7 +1413,8 @@
       "normal": 20,
       "long": 60
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "dart",
@@ -1405,6 +1453,7 @@
       "long": 60
     },
     "weight": 0.25,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1469,7 +1518,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "diplomat-pack",
@@ -1568,7 +1618,8 @@
       }
     ],
     "description": "A Diplomat's Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox.",
-    "weight": 39
+    "weight": 39,
+    "weight_unit": "lb"
   },
   {
     "slug": "disguise-kit",
@@ -1610,7 +1661,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "dragonchess",
@@ -1657,7 +1709,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "drum",
@@ -1704,7 +1757,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "dulcimer",
@@ -1751,7 +1805,8 @@
         }
       }
     ],
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "dungeoneer-pack",
@@ -1836,7 +1891,8 @@
       }
     ],
     "description": "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "emblem",
@@ -1856,7 +1912,8 @@
       "unit": "gp"
     },
     "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "entertainers-pack",
@@ -1948,7 +2005,8 @@
       }
     ],
     "description": "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin.",
-    "weight": 58.5
+    "weight": 58.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "explorers-pack",
@@ -2026,7 +2084,8 @@
       "unit": "gp"
     },
     "description": "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "flail",
@@ -2064,6 +2123,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -2084,7 +2144,8 @@
       "unit": "cp"
     },
     "description": "A Flask holds up to 1 pint.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "flute",
@@ -2131,7 +2192,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "forgery-kit",
@@ -2178,7 +2240,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "glaive",
@@ -2216,6 +2279,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2274,7 +2338,8 @@
         "name": "Vial"
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "grappling-hook",
@@ -2290,6 +2355,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
   },
   {
@@ -2328,6 +2394,7 @@
       "normal": 5
     },
     "weight": 7,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2379,6 +2446,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "two-handed",
@@ -2426,6 +2494,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2477,6 +2546,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2522,7 +2592,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 40
+    "weight": 40,
+    "weight_unit": "lb"
   },
   {
     "slug": "hand-crossbow",
@@ -2561,6 +2632,7 @@
       "long": 120
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2620,6 +2692,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -2653,7 +2726,8 @@
       "unit": "gp"
     },
     "description": "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check.",
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "heavy-crossbow",
@@ -2692,6 +2766,7 @@
       "long": 400
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2772,7 +2847,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "hide-armor",
@@ -2800,7 +2876,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 12
+    "weight": 12,
+    "weight_unit": "lb"
   },
   {
     "slug": "holy-water",
@@ -2816,7 +2893,8 @@
       "unit": "gp"
     },
     "description": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "horn",
@@ -2863,7 +2941,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "hunting-trap",
@@ -2879,7 +2958,8 @@
       "unit": "gp"
     },
     "description": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature.",
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink",
@@ -2895,7 +2975,8 @@
       "unit": "gp"
     },
     "description": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-pen",
@@ -2911,7 +2992,8 @@
       "unit": "cp"
     },
     "description": "Using Ink, an Ink Pen is used to write or draw.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "javelin",
@@ -2949,6 +3031,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -3036,7 +3119,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "jug",
@@ -3052,7 +3136,8 @@
       "unit": "cp"
     },
     "description": "A Jug holds up to 1 gallon.",
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "ladder",
@@ -3068,7 +3153,8 @@
       "unit": "sp"
     },
     "description": "A Ladder is 10 feet tall. You must climb to move up or down it. Lamp (5 SP)",
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "lamp",
@@ -3084,7 +3170,8 @@
       "unit": "sp"
     },
     "description": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "lance",
@@ -3125,6 +3212,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -3158,7 +3246,8 @@
       "unit": "gp"
     },
     "description": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "lantern-hooded",
@@ -3174,7 +3263,8 @@
       "unit": "gp"
     },
     "description": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "leather-armor",
@@ -3201,7 +3291,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "leatherworkers-tools",
@@ -3287,7 +3378,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "light-crossbow",
@@ -3326,6 +3418,7 @@
       "long": 320
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3385,6 +3478,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -3418,7 +3512,8 @@
       "unit": "gp"
     },
     "description": "A Lock comes with a key. Without the key, a creature can use Thieves' Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "longbow",
@@ -3457,6 +3552,7 @@
       "long": 600
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3516,6 +3612,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -3579,7 +3676,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "lyre",
@@ -3626,7 +3724,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "mace",
@@ -3664,6 +3763,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -3684,7 +3784,8 @@
       "unit": "gp"
     },
     "description": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "manacles",
@@ -3700,7 +3801,8 @@
       "unit": "gp"
     },
     "description": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves' Tools to pick the Manacles' lock with a successful DC 15 Dexterity (Sleight of Hand) check.",
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "masons-tools",
@@ -3742,7 +3844,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "map",
@@ -3758,7 +3861,8 @@
       "unit": "gp"
     },
     "description": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "mirror",
@@ -3774,7 +3878,8 @@
       "unit": "gp"
     },
     "description": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "maul",
@@ -3812,6 +3917,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -3863,6 +3969,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -3906,6 +4013,7 @@
       "long": 120
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3974,7 +4082,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "needles",
@@ -3994,7 +4103,8 @@
       "slug": "pouch",
       "name": "Pouch"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "net",
@@ -4010,7 +4120,8 @@
       "unit": "gp"
     },
     "description": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect.",
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "oil",
@@ -4026,7 +4137,8 @@
       "unit": "sp"
     },
     "description": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n**Fuel.**  Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "orb",
@@ -4045,7 +4157,8 @@
       "quantity": 20,
       "unit": "gp"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "padded-armor",
@@ -4072,7 +4185,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "painters-supplies",
@@ -4138,7 +4252,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "pan-flute",
@@ -4185,7 +4300,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "paper",
@@ -4201,7 +4317,8 @@
       "unit": "sp"
     },
     "description": "One sheet of Paper can hold about 250 handwritten words.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "parchment",
@@ -4217,7 +4334,8 @@
       "unit": "sp"
     },
     "description": "One sheet of Parchment can hold about 250 handwritten words.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "perfume",
@@ -4233,7 +4351,8 @@
       "unit": "gp"
     },
     "description": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pike",
@@ -4271,6 +4390,7 @@
       "normal": 5
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -4327,6 +4447,7 @@
       "long": 90
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -4386,7 +4507,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "plate-armor",
@@ -4414,7 +4536,8 @@
     "doff_time": "5 minutes",
     "stealth_disadvantage": true,
     "str_minimum": 15,
-    "weight": 65
+    "weight": 65,
+    "weight_unit": "lb"
   },
   {
     "slug": "playing-cards",
@@ -4461,7 +4584,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "poison-basic",
@@ -4477,7 +4601,8 @@
       "unit": "gp"
     },
     "description": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pole",
@@ -4493,7 +4618,8 @@
       "unit": "cp"
     },
     "description": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check.",
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "pot-iron",
@@ -4509,7 +4635,8 @@
       "unit": "gp"
     },
     "description": "An Iron Pot holds up to 1 gallon.",
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "potion-of-healing",
@@ -4525,7 +4652,8 @@
       "unit": "gp"
     },
     "description": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "potters-tools",
@@ -4571,7 +4699,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "pouch",
@@ -4587,7 +4716,8 @@
       "quantity": 5,
       "unit": "sp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "priests-pack",
@@ -4658,7 +4788,8 @@
       "unit": "gp"
     },
     "description": "A Priest's Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox.",
-    "weight": 29
+    "weight": 29,
+    "weight_unit": "lb"
   },
   {
     "slug": "quarterstaff",
@@ -4704,6 +4835,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -4736,7 +4868,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "ram-portable",
@@ -4752,7 +4885,8 @@
       "unit": "gp"
     },
     "description": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check.",
-    "weight": 35
+    "weight": 35,
+    "weight_unit": "lb"
   },
   {
     "slug": "rapier",
@@ -4790,6 +4924,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -4815,7 +4950,8 @@
       "unit": "sp"
     },
     "description": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "reliquary",
@@ -4835,7 +4971,8 @@
       "unit": "gp"
     },
     "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "ring-mail",
@@ -4863,7 +5000,8 @@
     "doff_time": "5 minutes",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 40
+    "weight": 40,
+    "weight_unit": "lb"
   },
   {
     "slug": "robe",
@@ -4879,7 +5017,8 @@
       "unit": "gp"
     },
     "description": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols.",
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "rod",
@@ -4898,7 +5037,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "rope",
@@ -4914,7 +5054,8 @@
       "unit": "gp"
     },
     "description": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n You can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sack",
@@ -4930,7 +5071,8 @@
       "unit": "cp"
     },
     "description": "A Sack holds up to 30 pounds within 1 cubic foot.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "scale-mail",
@@ -4958,7 +5100,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 45
+    "weight": 45,
+    "weight_unit": "lb"
   },
   {
     "slug": "scholars-pack",
@@ -5036,7 +5179,8 @@
       "unit": "gp"
     },
     "description": "A Scholar's Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox.",
-    "weight": 22
+    "weight": 22,
+    "weight_unit": "lb"
   },
   {
     "slug": "scimitar",
@@ -5074,6 +5218,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -5134,7 +5279,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "shield",
@@ -5159,7 +5305,8 @@
     },
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "shortbow",
@@ -5215,7 +5362,8 @@
       "slug": "vex",
       "name": "Vex"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "shortsword",
@@ -5253,6 +5401,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -5282,7 +5431,8 @@
       "unit": "gp"
     },
     "description": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sickle",
@@ -5320,6 +5470,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -5345,7 +5496,8 @@
       "unit": "cp"
     },
     "description": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "sling",
@@ -5388,6 +5540,7 @@
       "long": 120
     },
     "weight": 0,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -5583,7 +5736,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "spear",
@@ -5621,6 +5775,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -5661,6 +5816,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "description": "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
   },
   {
@@ -5677,7 +5833,8 @@
       "unit": "gp"
     },
     "description": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spell-scroll-level-1",
@@ -5693,7 +5850,8 @@
       "unit": "gp"
     },
     "description": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spikes-iron",
@@ -5709,7 +5867,8 @@
       "unit": "gp"
     },
     "description": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "splint-armor",
@@ -5737,7 +5896,8 @@
     "doff_time": "5 minutes",
     "stealth_disadvantage": true,
     "str_minimum": 15,
-    "weight": 60
+    "weight": 60,
+    "weight_unit": "lb"
   },
   {
     "slug": "sprig-of-mistletoe",
@@ -5756,7 +5916,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spyglass",
@@ -5772,7 +5933,8 @@
       "unit": "gp"
     },
     "description": "Objects viewed through a Spyglass are magnified to twice their size.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "staff",
@@ -5795,7 +5957,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "string",
@@ -5811,7 +5974,8 @@
       "unit": "sp"
     },
     "description": "String is 10 feet long. You can tie a knot in it as a Utilize action.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "studded-leather-armor",
@@ -5838,7 +6002,8 @@
     "doff_time": "1 minute",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 13
+    "weight": 13,
+    "weight_unit": "lb"
   },
   {
     "slug": "tent",
@@ -5854,7 +6019,8 @@
       "unit": "gp"
     },
     "description": "A Tent sleeps up to two Small or Medium creatures.",
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "thieves-tools",
@@ -5901,7 +6067,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "three-dragon-ante",
@@ -5948,7 +6115,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "tinderbox",
@@ -5964,7 +6132,8 @@
       "unit": "sp"
     },
     "description": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "tinkers-tools",
@@ -6054,7 +6223,8 @@
         }
       }
     ],
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "torch",
@@ -6070,7 +6240,8 @@
       "unit": "cp"
     },
     "description": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "trident",
@@ -6108,6 +6279,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -6148,7 +6320,8 @@
       "unit": "gp"
     },
     "description": "A Vial holds up to 4 ounces.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "viol",
@@ -6195,7 +6368,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "wand",
@@ -6214,7 +6388,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "warhammer",
@@ -6252,6 +6427,7 @@
       "normal": 5
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -6306,6 +6482,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -6338,7 +6515,8 @@
       "unit": "sp"
     },
     "description": "A Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration (see “Rules Glossary”).",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "weavers-tools",
@@ -6435,7 +6613,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "whip",
@@ -6473,6 +6652,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -6616,7 +6796,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "yew-wand",
@@ -6635,7 +6816,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "from_pdf": true,
@@ -6788,6 +6970,7 @@
       "unit": "gp"
     },
     "weight": 100,
+    "weight_unit": "lb",
     "vehicle_category": "Tack, Harness, and Drawn Vehicles"
   },
   {
@@ -6805,6 +6988,7 @@
       "unit": "gp"
     },
     "weight": 200,
+    "weight_unit": "lb",
     "vehicle_category": "Tack, Harness, and Drawn Vehicles"
   },
   {
@@ -6822,6 +7006,7 @@
       "unit": "gp"
     },
     "weight": 400,
+    "weight_unit": "lb",
     "vehicle_category": "Tack, Harness, and Drawn Vehicles"
   },
   {
@@ -6839,6 +7024,7 @@
       "unit": "gp"
     },
     "weight": 600,
+    "weight_unit": "lb",
     "vehicle_category": "Tack, Harness, and Drawn Vehicles"
   },
   {
@@ -6856,6 +7042,7 @@
       "unit": "gp"
     },
     "weight": 25,
+    "weight_unit": "lb",
     "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
   },
   {
@@ -6873,6 +7060,7 @@
       "unit": "gp"
     },
     "weight": 40,
+    "weight_unit": "lb",
     "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
   },
   {
@@ -6890,6 +7078,7 @@
       "unit": "gp"
     },
     "weight": 30,
+    "weight_unit": "lb",
     "description": "A saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount."
   },
   {
@@ -6907,6 +7096,7 @@
       "unit": "gp"
     },
     "weight": 300,
+    "weight_unit": "lb",
     "vehicle_category": "Tack, Harness, and Drawn Vehicles"
   },
   {
@@ -6923,7 +7113,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "from_pdf": true,

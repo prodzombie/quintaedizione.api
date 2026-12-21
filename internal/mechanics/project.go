@@ -358,7 +358,7 @@ func projectSpell(m *v2.Mechanics, o object) {
 	if a := obj(o["area_of_effect"]); a != nil {
 		area := &v2.Area{Id: "area", Shape: str(a["type"])}
 		if n, ok := number(a["size"]); ok {
-			area.Size = measure(n, "", "length")
+			area.Size = measure(n, "ft", "length")
 		}
 		if mm := obj(a["measurement"]); mm != nil {
 			area.Measurement = str(mm["kind"])

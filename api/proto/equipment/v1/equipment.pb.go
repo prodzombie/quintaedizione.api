@@ -41,6 +41,7 @@ type Equipment struct {
 	Tool                *Tool                  `protobuf:"bytes,15,opt,name=tool,proto3" json:"tool,omitempty"`
 	Vehicle             *Vehicle               `protobuf:"bytes,16,opt,name=vehicle,proto3" json:"vehicle,omitempty"`
 	Container           *Container             `protobuf:"bytes,17,opt,name=container,proto3" json:"container,omitempty"`
+	WeightUnit          *string                `protobuf:"bytes,18,opt,name=weight_unit,json=weightUnit,proto3,oneof" json:"weight_unit,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -192,6 +193,13 @@ func (x *Equipment) GetContainer() *Container {
 		return x.Container
 	}
 	return nil
+}
+
+func (x *Equipment) GetWeightUnit() string {
+	if x != nil && x.WeightUnit != nil {
+		return *x.WeightUnit
+	}
+	return ""
 }
 
 type Weapon struct {
@@ -958,7 +966,7 @@ var File_equipment_v1_equipment_proto protoreflect.FileDescriptor
 
 const file_equipment_v1_equipment_proto_rawDesc = "" +
 	"\n" +
-	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x1acatalog/v1/reference.proto\x1a\x16catalog/v1/money.proto\"\xdc\x05\n" +
+	"\x1cequipment/v1/equipment.proto\x12\fequipment.v1\x1a\x1acatalog/v1/reference.proto\x1a\x16catalog/v1/money.proto\"\x92\x06\n" +
 	"\tEquipment\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
@@ -977,10 +985,13 @@ const file_equipment_v1_equipment_proto_rawDesc = "" +
 	"\x05armor\x18\x0e \x01(\v2\x13.equipment.v1.ArmorR\x05armor\x12&\n" +
 	"\x04tool\x18\x0f \x01(\v2\x12.equipment.v1.ToolR\x04tool\x12/\n" +
 	"\avehicle\x18\x10 \x01(\v2\x15.equipment.v1.VehicleR\avehicle\x125\n" +
-	"\tcontainer\x18\x11 \x01(\v2\x17.equipment.v1.ContainerR\tcontainerB\t\n" +
+	"\tcontainer\x18\x11 \x01(\v2\x17.equipment.v1.ContainerR\tcontainer\x12$\n" +
+	"\vweight_unit\x18\x12 \x01(\tH\x03R\n" +
+	"weightUnit\x88\x01\x01B\t\n" +
 	"\a_weightB\v\n" +
 	"\t_quantityB\b\n" +
-	"\x06_image\"\xb2\x04\n" +
+	"\x06_imageB\x0e\n" +
+	"\f_weight_unit\"\xb2\x04\n" +
 	"\x06Weapon\x12,\n" +
 	"\x0fweapon_category\x18\x01 \x01(\tH\x00R\x0eweaponCategory\x88\x01\x01\x12&\n" +
 	"\fweapon_range\x18\x02 \x01(\tH\x01R\vweaponRange\x88\x01\x01\x12*\n" +

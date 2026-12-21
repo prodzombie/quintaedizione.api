@@ -25,6 +25,7 @@ message Equipment {
   Tool tool = 15;
   Vehicle vehicle = 16;
   Container container = 17;
+  optional string weight_unit = 18;
 }
 
 message Weapon {

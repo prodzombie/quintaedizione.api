@@ -13,6 +13,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una fiala di acido. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d6 danni da acido."
   },
   {
@@ -29,6 +30,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di fuoco dell'alchimista. Può prendere di mira una creatura o un oggetto che egli è in grado di vedere entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 1d4 danni da fuoco e sarà in fiamme (vedi \"Glossario delle regole\")."
   },
   {
@@ -102,7 +104,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "amulet",
@@ -122,7 +125,8 @@
       "unit": "mo"
     },
     "description": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore. La tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "antitoxin",
@@ -138,6 +142,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "Come azione bonus, per evitare di essere avvelenato o interrompere tale condizione, il personaggio può bere una fiala di antitossina per ottenere vantaggio ai relativi tiri salvezza."
   },
   {
@@ -158,7 +163,8 @@
       "slug": "quiver",
       "name": "Faretra"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "backpack",
@@ -174,7 +180,8 @@
       "unit": "mo"
     },
     "description": "Uno zaino può contenere fino a 15 chilogrammi all'interno di un cubo con spigolo di 30 centimetri. Può fungere anche da bisaccia.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bagpipes",
@@ -221,7 +228,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "ball-bearings",
@@ -237,6 +245,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "Con un'azione di Utilizzo, il personaggio può far cadere delle sfere metalliche dalla sua borsa. Queste si diffonderanno per coprire una superficie piana di 3 metri quadrati entro 3 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 10, altrimenti cadrà prono. Per recuperare le sfere metalliche sono necessari 10 minuti.",
     "image_asset": "equipment:ball-bearings-bag-of-1000"
   },
@@ -254,6 +263,7 @@
       "unit": "mo"
     },
     "weight": 70,
+    "weight_unit": "lb",
     "description": "Un barile può contenere fino a 16 litri di liquido o 4 cubi con spigolo di 30 centimetri di merci essiccate."
   },
   {
@@ -270,6 +280,7 @@
       "unit": "ma"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "Un cesto può contenere fino a 20 chilogrammi entro 2 cubi con spigolo di 30 centimetri."
   },
   {
@@ -308,6 +319,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -340,6 +352,7 @@
       "unit": "mo"
     },
     "weight": 7,
+    "weight_unit": "lb",
     "description": "Su un giaciglio può dormire una creatura di taglia Piccola o Media. Finché il personaggio si trova in un giaciglio, supera automaticamente i tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\")."
   },
   {
@@ -356,6 +369,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "Come azione di Utilizzo, la campana può essere suonata affinché produca un suono udibile fino a 18 metri di distanza."
   },
   {
@@ -372,6 +386,7 @@
       "unit": "ma"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "description": "Finché il personaggio è avvolto dalla coperta, dispone di vantaggio ai tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\")."
   },
   {
@@ -388,6 +403,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "description": "Carrucola e paranco consentono al personaggio di sollevare fino a quattro volte il peso massimo che solleverebbe normalmente."
   },
   {
@@ -431,6 +447,7 @@
       "long": 100
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -460,7 +477,8 @@
       "unit": "mo"
     },
     "description": "I libri possono contenere sia opere di finzione che di carattere divulgativo. Se il personaggio ne consulta uno che tratta di un determinato argomento, ottiene un bonus di +5 alle prove di Intelligenza (Arcano, Storia, Natura o Religione) eseguite su tale argomento.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bolts",
@@ -480,7 +498,8 @@
       "slug": "case-crossbow-bolt",
       "name": "Custodia per quadrelli da balestra"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "bottle-glass",
@@ -496,6 +515,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "Una bottiglia di vetro ha una capacità di 0,75 litri."
   },
   {
@@ -524,7 +544,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "brewers-supplies",
@@ -577,7 +598,8 @@
         }
       }
     ],
-    "weight": 9
+    "weight": 9,
+    "weight_unit": "lb"
   },
   {
     "slug": "bucket",
@@ -593,6 +615,7 @@
       "unit": "mr"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "Un secchio ha una capacità di 14 litri."
   },
   {
@@ -613,7 +636,8 @@
       "slug": "pouch",
       "name": "Borsa"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bullets-sling",
@@ -633,7 +657,8 @@
       "slug": "pouch",
       "name": "Borsa"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "burglars-pack",
@@ -732,7 +757,8 @@
       }
     ],
     "description": "Una dotazione da scassinatore comprende i seguenti oggetti: zaino, sfere metalliche, campana, 10 candele, piede di porco, lanterna schermabile, 7 ampolle di olio, 5 razioni giornaliere, corda, acciarino con pietra focaia e un otre.",
-    "weight": 42
+    "weight": 42,
+    "weight_unit": "lb"
   },
   {
     "slug": "calligraphers-supplies",
@@ -782,7 +808,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "caltrops",
@@ -798,6 +825,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "description": "Come azione di Utilizzo, il personaggio può spargere triboli dalla sua borsa per coprire una superficie di 1,5 metri quadrati entro 1,5 metri da sé. Chiunque entri in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 15, altrimenti subirà 1 danno perforante e la sua velocità sarà ridotta a 0 fino all'inizio del proprio turno successivo. Per recuperare i triboli sono necessari 10 minuti."
   },
   {
@@ -814,6 +842,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "description": "Per 1 ora, una candela accesa proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri."
   },
   {
@@ -888,7 +917,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "cartographer-tools",
@@ -930,7 +960,8 @@
         }
       }
     ],
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "case-crossbow-bolt",
@@ -946,7 +977,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "case-map-or-scroll",
@@ -962,6 +994,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "description": "Una custodia per mappe o pergamene può contenere fino a 10 fogli di carta o 5 di pergamena."
   },
   {
@@ -978,6 +1011,7 @@
       "unit": "mo"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "description": "Come azione di Utilizzo, se supera una prova di Forza (Atletica) con CD 13, il personaggio può avvolgere la catena attorno a una creatura non consenziente entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla catena è necessario superare una prova di Destrezza (Acrobazia) con CD 18 con un'azione. Rompere la catena richiede il superamento di una prova di Forza (Atletica) con CD 20 con un'azione."
   },
   {
@@ -1006,7 +1040,8 @@
     "doff_time": "5 minuti",
     "stealth_disadvantage": true,
     "str_minimum": 13,
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "chain-shirt",
@@ -1034,7 +1069,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "chest",
@@ -1050,6 +1086,7 @@
       "unit": "mo"
     },
     "weight": 25,
+    "weight_unit": "lb",
     "description": "Un forziere ha una capacità di 12 cubi con spigolo di 30 centimetri."
   },
   {
@@ -1066,6 +1103,7 @@
       "unit": "mo"
     },
     "weight": 12,
+    "weight_unit": "lb",
     "description": "Un kit da scalatore è composto da punte per stivali, guanti, chiodi da rocciatore e un'imbragatura. Come azione di Utilizzo, il personaggio può usare gli attrezzi da scalatore per ancorarsi; quando lo fa, non può cadere per più di 7,5 metri dal punto in cui si è ancorato e non può arrampicarsi per più di 7,5 metri dal quel punto senza disfare l'ancoraggio come azione bonus."
   },
   {
@@ -1082,6 +1120,7 @@
       "unit": "mo"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "description": "Gli abiti eleganti sono realizzati con stoffe pregiate e decorati con dettagli raffinati. Alcuni eventi e luoghi consentono l'accesso solo a chi li indossa."
   },
   {
@@ -1098,6 +1137,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "Gli abiti da viaggiatore sono resistenti e progettati per sopportare svariati ambienti."
   },
   {
@@ -1145,7 +1185,8 @@
       "slug": "slow",
       "name": "Lentezza"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "cobblers-tools",
@@ -1187,7 +1228,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "component-pouch",
@@ -1203,7 +1245,8 @@
       "unit": "mo"
     },
     "description": "Una borsa per componenti è impermeabile e piena di scompartimenti in cui sono conservate tutte le componenti materiali sfuse degli incantesimi del personaggio.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "cooks-utensils",
@@ -1256,7 +1299,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "costume",
@@ -1272,6 +1316,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "Quando il personaggio indossa un costume, dispone di vantaggio a qualsiasi prova di caratteristica effettuata per impersonare qualcuno o una specifica tipologia di persona."
   },
   {
@@ -1288,6 +1333,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "description": "Utilizzando un piede di porco, il personaggio ottiene vantaggio alle prove di Forza in cui è possibile applicare la sua leva."
   },
   {
@@ -1307,7 +1353,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "dagger",
@@ -1366,7 +1413,8 @@
       "normal": 20,
       "long": 60
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "dart",
@@ -1405,6 +1453,7 @@
       "long": 60
     },
     "weight": 0.25,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1469,7 +1518,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "diplomat-pack",
@@ -1568,7 +1618,8 @@
       }
     ],
     "description": "Una dotazione da diplomatico contiene i seguenti oggetti: forziere, abiti eleganti, inchiostro, 5 pennini, lampada, 2 custodie per mappe o pergamene, 4 ampolle di olio, 5 fogli di carta, 5 fogli di pergamena, profumo e acciarino con pietra focaia.",
-    "weight": 39
+    "weight": 39,
+    "weight_unit": "lb"
   },
   {
     "slug": "disguise-kit",
@@ -1610,7 +1661,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "dragonchess",
@@ -1657,7 +1709,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "drum",
@@ -1704,7 +1757,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "dulcimer",
@@ -1751,7 +1805,8 @@
         }
       }
     ],
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "dungeoneer-pack",
@@ -1836,7 +1891,8 @@
       }
     ],
     "description": "Una dotazione da avventuriero contiene i seguenti oggetti: zaino, triboli, piede di porco, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "emblem",
@@ -1856,7 +1912,8 @@
       "unit": "mo"
     },
     "description": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore. La tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "entertainers-pack",
@@ -1948,7 +2005,8 @@
       }
     ],
     "description": "Una dotazione da intrattenitore contiene i seguenti i oggetti: zaino, giaciglio, campana, lanterna a lente sporgente, 3 costumi, specchio, 8 ampolle di olio, 9 razioni giornaliere e un otre.",
-    "weight": 58.5
+    "weight": 58.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "explorers-pack",
@@ -2026,7 +2084,8 @@
       "unit": "mo"
     },
     "description": "Una dotazione da esploratore contiene i seguenti oggetti: zaino, giaciglio, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
-    "weight": 55
+    "weight": 55,
+    "weight_unit": "lb"
   },
   {
     "slug": "flail",
@@ -2064,6 +2123,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -2084,7 +2144,8 @@
       "unit": "mr"
     },
     "description": "Un'ampolla ha una capacità di 0,5 litri.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "flute",
@@ -2131,7 +2192,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "forgery-kit",
@@ -2178,7 +2240,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "glaive",
@@ -2216,6 +2279,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2274,7 +2338,8 @@
         "name": "Fiala"
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "grappling-hook",
@@ -2290,6 +2355,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "description": "Come azione di Utilizzo, il personaggio può lanciare il rampino verso una ringhiera, una sporgenza o un altro appiglio entro 15 metri da sé. Per far sì che il gancio faccia presa è necessario superare una prova di Destrezza (Acrobazia) con CD 13. Se al gancio viene legata una corda, è possibile arrampicarsi."
   },
   {
@@ -2328,6 +2394,7 @@
       "normal": 5
     },
     "weight": 7,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2379,6 +2446,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "two-handed",
@@ -2426,6 +2494,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2477,6 +2546,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -2522,7 +2592,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 40
+    "weight": 40,
+    "weight_unit": "lb"
   },
   {
     "slug": "hand-crossbow",
@@ -2561,6 +2632,7 @@
       "long": 120
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2620,6 +2692,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -2653,7 +2726,8 @@
       "unit": "mo"
     },
     "description": "La borsa del guaritore è utilizzabile dieci volte. Come azione di Utilizzo, il personaggio può consumarne un uso per stabilizzare una creatura priva di sensi con 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina).",
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "heavy-crossbow",
@@ -2692,6 +2766,7 @@
       "long": 400
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2772,7 +2847,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "hide-armor",
@@ -2800,7 +2876,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 12
+    "weight": 12,
+    "weight_unit": "lb"
   },
   {
     "slug": "holy-water",
@@ -2816,7 +2893,8 @@
       "unit": "mo"
     },
     "description": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di acqua santa verso una creatura che egli è in grado di vedere entro un raggio di 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d8 danni radiosi se è un immondo o un non morto.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "horn",
@@ -2863,7 +2941,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "hunting-trap",
@@ -2879,7 +2958,8 @@
       "unit": "mo"
     },
     "description": "Come azione di Utilizzo, il personaggio può piazzare una tagliola, ovvero un anello metallico dentellato che si chiude di scatto qualora una creatura calpesti la piastra a pressione collocata al centro. La trappola viene fissata a una pesante catena o a un oggetto immobile come un albero o un palo piantato a terra. Quando una creatura mette un piede sulla piastra, deve superare un tiro salvezza su Destrezza con CD 13, altrimenti subisce 1d4 danni perforanti e la sua velocità scende a 0 fino all'inizio del turno successivo. A quel punto, finché non si libera dalla trappola, il suo movimento è limitato dalla lunghezza della catena (solitamente 90 centimetri). Una creatura può usare la sua azione per effettuare una prova di Forza (Atletica) con CD 13 e liberare se stessa o qualcun altro a portata in caso di successo. Ogni prova fallita infligge 1 danno perforante alla creatura intrappolata.",
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink",
@@ -2895,7 +2975,8 @@
       "unit": "mo"
     },
     "description": "L'inchiostro è reperibile in boccette da 30 grammi ciascuna, con abbastanza materiale per scrivere circa 500 pagine.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-pen",
@@ -2911,7 +2992,8 @@
       "unit": "mr"
     },
     "description": "Usando pennino e inchiostro è possibile scrivere o disegnare.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "javelin",
@@ -2949,6 +3031,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -3036,7 +3119,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "jug",
@@ -3052,7 +3136,8 @@
       "unit": "mr"
     },
     "description": "Una brocca ha una capacità di 4 litri.",
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "ladder",
@@ -3068,7 +3153,8 @@
       "unit": "ma"
     },
     "description": "Una scala a pioli è alta 3 metri. Per scendere dalla scala o salirci è necessario arrampicarsi.",
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "lamp",
@@ -3084,7 +3170,8 @@
       "unit": "ma"
     },
     "description": "Una lampada brucia olio per proiettare luce intensa in un raggio di 4,5 metri e luce fioca per ulteriori 9 metri.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "lance",
@@ -3125,6 +3212,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -3158,7 +3246,8 @@
       "unit": "mo"
     },
     "description": "Una lanterna a lente sporgente sfrutta l'olio come combustibile per proiettare luce intensa in un cono di 18 metri e luce fioca per ulteriori 18 metri.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "lantern-hooded",
@@ -3174,7 +3263,8 @@
       "unit": "mo"
     },
     "description": "Una lanterna schermabile brucia olio per proiettare luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Come azione bonus, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri o riaprirla.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "leather-armor",
@@ -3201,7 +3291,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "leatherworkers-tools",
@@ -3287,7 +3378,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "light-crossbow",
@@ -3326,6 +3418,7 @@
       "long": 320
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3385,6 +3478,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -3418,7 +3512,8 @@
       "unit": "mo"
     },
     "description": "Ogni serratura è dotata della sua chiave. Senza tale chiave, una creatura può scassinarla utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "longbow",
@@ -3457,6 +3552,7 @@
       "long": 600
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3516,6 +3612,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -3579,7 +3676,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "lyre",
@@ -3626,7 +3724,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "mace",
@@ -3664,6 +3763,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -3684,7 +3784,8 @@
       "unit": "mo"
     },
     "description": "Una lente d'ingrandimento conferisce vantaggio a ogni prova di caratteristica effettuata per valutare o ispezionare un oggetto estremamente dettagliato. Per accendere un fuoco con la lente d'ingrandimento è necessaria una luce da concentrare intensa quanto quella del sole, dei rametti da accendere e circa 5 minuti affinché il fuoco attecchisca.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "manacles",
@@ -3700,7 +3801,8 @@
       "unit": "mo"
     },
     "description": "Come azione di Utilizzo, se supera una prova di Destrezza (Rapidità di mano) con CD 13, il personaggio può usare le manette per bloccare una creatura non consenziente di taglia Piccola o Media entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Mentre è ammanettata, la creatura ha svantaggio ai tiri per colpire ed è trattenuta se le manette sono attaccate a una catena o un gancio fissi in posizione. Per liberarsi è necessario superare una prova di Destrezza (Rapidità di mano) con CD 20 con un'azione. Per romperle bisogna invece superare una prova di Forza (Atletica) con CD 25 con un'azione. Ogni coppia di manette ha la sua chiave. Senza di essa, una creatura può scassinarne la serratura utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "masons-tools",
@@ -3742,7 +3844,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "map",
@@ -3758,7 +3861,8 @@
       "unit": "mo"
     },
     "description": "Se il personaggio consulta una mappa accurata, ottiene un bonus di +5 alle prove di Saggezza (Sopravvivenza) effettuate per tracciare un percorso nel luogo che raffigura.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "mirror",
@@ -3774,7 +3878,8 @@
       "unit": "mo"
     },
     "description": "Uno specchio d'acciaio portatile è utile sia per la cura della persona che per sbirciare dietro gli angoli o riflettere la luce per mandare un segnale a qualcuno.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "maul",
@@ -3812,6 +3917,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -3863,6 +3969,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [],
     "mastery": {
       "slug": "sap",
@@ -3906,6 +4013,7 @@
       "long": 120
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -3974,7 +4082,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "needles",
@@ -3994,7 +4103,8 @@
       "slug": "pouch",
       "name": "Borsa"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "net",
@@ -4010,7 +4120,8 @@
       "unit": "mo"
     },
     "description": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una rete verso una creatura che egli è in grado di vedere entro un raggio di 4,5 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà trattenuto finché non riuscirà a liberarsi. Se il bersaglio è di taglia Enorme o superiore, supera automaticamente la prova. Per fuggire, il bersaglio o una creatura entro 1,5 metri da lui deve effettuare un'azione per eseguire una prova di Forza (Atletica) con CD 10, liberando la creatura trattenuta in caso di successo. È possibile ottenere il medesimo risultato distruggendo la rete (CA 10; 5 PF; immunità a danni contundenti, da veleno e psichici).",
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "oil",
@@ -4026,7 +4137,8 @@
       "unit": "ma"
     },
     "description": "Il personaggio può gettare olio su una creatura, un oggetto o un'area. In alternativa, può usarlo come combustibile, come descritto sotto. _**Gettare olio su una creatura o un oggetto.**_ Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di un'ampolla di olio verso una creatura o un oggetto entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà coperto di olio. Se il bersaglio subisce danni da fuoco prima che l'olio si asciughi (dopo 1 minuto), subisce 5 danni da fuoco extra a causa dell'olio incendiato. _**Gettare olio su una superficie.**_ Come azione di Utilizzo, il personaggio può versare un'ampolla di olio su una superficie piana per coprire una zona di 1,5 metri quadrati entro 1,5 metri da sé. Se incendiato, l'olio brucia per 2 round fino al termine del turno (o 12 secondi) e infligge 5 danni da fuoco a qualsiasi creatura entri in quell'area o finisca lì il suo turno. Una creatura può subire questi danni solo una volta per turno. _**Combustibile.**_ L'olio è utilizzabile come combustibile per lampade e lanterne. Una volta versata un'ampolla di olio in una lampada o una lanterna, questo brucerà per 6 ore. Tale durata non deve necessariamente essere consecutiva: è possibile spegnere il fuoco (come azione di Utilizzo) e riaccenderlo finché la durata totale della combustione non raggiunge le 6 ore.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "orb",
@@ -4045,7 +4157,8 @@
       "quantity": 20,
       "unit": "mo"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "padded-armor",
@@ -4072,7 +4185,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "painters-supplies",
@@ -4138,7 +4252,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "pan-flute",
@@ -4185,7 +4300,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "paper",
@@ -4201,7 +4317,8 @@
       "unit": "ma"
     },
     "description": "Un foglio di carta può contenere circa 250 parole scritte a mano.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "parchment",
@@ -4217,7 +4334,8 @@
       "unit": "ma"
     },
     "description": "Un foglio di pergamena può contenere circa 250 parole scritte a mano.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "perfume",
@@ -4233,7 +4351,8 @@
       "unit": "mo"
     },
     "description": "I profumi sono disponibili in ampolle con capacità di 120 millilitri. Dopo che il personaggio ha applicato su di sé il profumo, per 1 ora avrà vantaggio alle prove di Carisma (Persuasione) effettuate per influenzare un umanoide indifferente entro 1,5 metri da sé.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pike",
@@ -4271,6 +4390,7 @@
       "normal": 5
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -4327,6 +4447,7 @@
       "long": 90
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -4386,7 +4507,8 @@
         }
       }
     ],
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "plate-armor",
@@ -4414,7 +4536,8 @@
     "doff_time": "5 minuti",
     "stealth_disadvantage": true,
     "str_minimum": 15,
-    "weight": 65
+    "weight": 65,
+    "weight_unit": "lb"
   },
   {
     "slug": "playing-cards",
@@ -4461,7 +4584,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "poison-basic",
@@ -4477,7 +4601,8 @@
       "unit": "mo"
     },
     "description": "Come azione bonus, il personaggio può cospargere un'arma o fino a tre munizioni col contenuto di una fiala di veleno base. Una creatura che subisce danni perforanti o taglienti da armi o munizioni avvelenate subisce 1d4 danni da veleno extra. Una volta applicato, il veleno preserva le sue proprietà per 1 minuto o finché non vengono inflitti dei danni, a seconda dell'opzione che si verifica per prima.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pole",
@@ -4493,7 +4618,8 @@
       "unit": "mr"
     },
     "description": "Un'asta è lunga 3 metri. Il personaggio può usarla per toccare qualcosa a massimo 3 metri di distanza da sé. Se deve effettuare una prova di Forza (Atletica) come parte di un salto in alto o in lungo, può effettuarla con vantaggio sfruttando l'asta.",
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "pot-iron",
@@ -4509,7 +4635,8 @@
       "unit": "mo"
     },
     "description": "Una pentola di ferro ha una capacità di 4 litri.",
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "potion-of-healing",
@@ -4525,7 +4652,8 @@
       "unit": "mo"
     },
     "description": "Questa pozione è un oggetto magico. Come azione bonus, il personaggio può berne una o somministrarla a un'altra creatura entro 1,5 metri da sé. Chi beve il fluido magico rosso contenuto in questa fiala recupera 2d4 + 2 punti ferita.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "potters-tools",
@@ -4571,7 +4699,8 @@
         }
       }
     ],
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "pouch",
@@ -4587,7 +4716,8 @@
       "quantity": 5,
       "unit": "ma"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "priests-pack",
@@ -4658,7 +4788,8 @@
       "unit": "mo"
     },
     "description": "Una dotazione da sacerdote contiene i seguenti oggetti: zaino, coperta, acqua santa, lampada, 7 razioni giornaliere, tunica e acciarino con pietra focaia.",
-    "weight": 29
+    "weight": 29,
+    "weight_unit": "lb"
   },
   {
     "slug": "quarterstaff",
@@ -4704,6 +4835,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -4736,7 +4868,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "ram-portable",
@@ -4752,7 +4885,8 @@
       "unit": "mo"
     },
     "description": "Un ariete portatile può essere usato per sfondare le porte e conferisce un bonus di +4 alla prova di Forza del personaggio. Un altro personaggio può aiutare il primo a usare l'ariete, nel qual caso quest'ultimo dispone di vantaggio alla prova.",
-    "weight": 35
+    "weight": 35,
+    "weight_unit": "lb"
   },
   {
     "slug": "rapier",
@@ -4790,6 +4924,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -4815,7 +4950,8 @@
       "unit": "ma"
     },
     "description": "Le razioni sono composte da cibo da viaggio, come carne secca, frutta secca, gallette e noci. Per scoprire i rischi del digiuno, consulta la sezione \"Malnutrizione\" nel \"Glossario delle regole\".",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "reliquary",
@@ -4835,7 +4971,8 @@
       "unit": "mo"
     },
     "description": "Un simbolo sacro può assumere una delle forme elencate nella tabella Simbolo sacro ed è adornato o dipinto in modo che incanali l'energia divina. Un chierico o un paladino possono usare un simbolo sacro come focus da incantatore. La tabella indica se il simbolo sacro deve essere tenuto in mano, indossato o portato su un tessuto (tabarro o striscione) o su uno scudo.",
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "ring-mail",
@@ -4863,7 +5000,8 @@
     "doff_time": "5 minuti",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 40
+    "weight": 40,
+    "weight_unit": "lb"
   },
   {
     "slug": "robe",
@@ -4879,7 +5017,8 @@
       "unit": "mo"
     },
     "description": "Una tunica può avere un significato cerimoniale o professionale. In alcuni luoghi ed eventi sono ammesse solo persone che indossano una tunica di un determinato colore e recante uno specifico simbolo.",
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "rod",
@@ -4898,7 +5037,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "rope",
@@ -4914,7 +5054,8 @@
       "unit": "mo"
     },
     "description": "Come azione di Utilizzo, il personaggio può stringere un nodo con la corda se supera una prova di Destrezza (Rapidità di mano) con CD 10. La corda può essere spezzata superando una prova di Forza (Atletica) con CD 20. Il personaggio può legare una creatura non consenziente con la corda solo se questa è afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla corda è necessario superare una prova di Destrezza (Acrobazia) con CD 15 con un'azione.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sack",
@@ -4930,7 +5071,8 @@
       "unit": "mr"
     },
     "description": "Un sacco può contenere fino a 15 chilogrammi all'interno di 1 cubo con spigolo di 30 centimetri.",
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "scale-mail",
@@ -4958,7 +5100,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": true,
     "str_minimum": 0,
-    "weight": 45
+    "weight": 45,
+    "weight_unit": "lb"
   },
   {
     "slug": "scholars-pack",
@@ -5036,7 +5179,8 @@
       "unit": "mo"
     },
     "description": "Una dotazione da studioso contiene i seguenti oggetti: zaino, libro, inchiostro, pennino, lampada, 10 ampolle di olio, 10 fogli di pergamena e acciarino con pietra focaia.",
-    "weight": 22
+    "weight": 22,
+    "weight_unit": "lb"
   },
   {
     "slug": "scimitar",
@@ -5074,6 +5218,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -5134,7 +5279,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "shield",
@@ -5159,7 +5305,8 @@
     },
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "shortbow",
@@ -5215,7 +5362,8 @@
       "slug": "vex",
       "name": "Vessazione"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "shortsword",
@@ -5253,6 +5401,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -5282,7 +5431,8 @@
       "unit": "mo"
     },
     "description": "Se il personaggio impiega 1 ora di lavoro, può usare la pala per scavare una buca nel terreno di 1,5 metri per lato.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sickle",
@@ -5320,6 +5470,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -5345,7 +5496,8 @@
       "unit": "mr"
     },
     "description": "Se il personaggio soffia al suo interno con un'azione di Utilizzo, il fischietto da richiamo produce un suono udibile fino a 180 metri di distanza.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "sling",
@@ -5388,6 +5540,7 @@
       "long": 120
     },
     "weight": 0,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -5583,7 +5736,8 @@
         }
       }
     ],
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "spear",
@@ -5621,6 +5775,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -5661,6 +5816,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "description": "Essenziale per i maghi, un libro degli incantesimi è un tomo rilegato in pelle con 100 pagine bianche di pergamena adatte a trascrivere incantesimi."
   },
   {
@@ -5677,7 +5833,8 @@
       "unit": "mo"
     },
     "description": "Una *pergamena magica* (trucchetto) o una *pergamena magica* (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali. Se l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spell-scroll-level-1",
@@ -5693,7 +5850,8 @@
       "unit": "mo"
     },
     "description": "Una *pergamena magica* (trucchetto) o una *pergamena magica* (livello 1) sono oggetti magici contenenti rispettivamente le parole di un trucchetto o un incantesimo di livello 1, che variano in base al volere del loro creatore. Se l'incantesimo è nella lista degli incantesimi della classe del personaggio, quest'ultimo può leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire componenti materiali. Se l'incantesimo richiede di effettuare un tiro salvezza o un tiro per colpire, la CD del tiro salvezza sull'incantesimo è 13, mentre il bonus di attacco è +5. Una volta terminato il lancio, la pergamena si disintegra.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spikes-iron",
@@ -5709,7 +5867,8 @@
       "unit": "mo"
     },
     "description": "Gli spuntoni di ferro sono ottenibili in gruppi di dieci. Come azione di Utilizzo, il personaggio può usare un oggetto contundente come un martello leggero per conficcare gli spuntoni nel legno, nel terreno o in altri materiali simili. Tale azione è utile per bloccare una porta o per avere un supporto a cui legare una corda o una catena.",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "splint-armor",
@@ -5737,7 +5896,8 @@
     "doff_time": "5 minuti",
     "stealth_disadvantage": true,
     "str_minimum": 15,
-    "weight": 60
+    "weight": 60,
+    "weight_unit": "lb"
   },
   {
     "slug": "sprig-of-mistletoe",
@@ -5756,7 +5916,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spyglass",
@@ -5772,7 +5933,8 @@
       "unit": "mo"
     },
     "description": "Gli oggetti osservati attraverso un cannocchiale appaiono grandi il doppio della loro taglia.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "staff",
@@ -5795,7 +5957,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "string",
@@ -5811,7 +5974,8 @@
       "unit": "ma"
     },
     "description": "Una matassa di spago è lunga 3 metri. Come azione di Utilizzo, il personaggio può utilizzarlo per stringere un nodo.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "studded-leather-armor",
@@ -5838,7 +6002,8 @@
     "doff_time": "1 minuto",
     "stealth_disadvantage": false,
     "str_minimum": 0,
-    "weight": 13
+    "weight": 13,
+    "weight_unit": "lb"
   },
   {
     "slug": "tent",
@@ -5854,7 +6019,8 @@
       "unit": "mo"
     },
     "description": "In una tenda possono dormire un massimo di due creature di taglia Piccola o Media.",
-    "weight": 20
+    "weight": 20,
+    "weight_unit": "lb"
   },
   {
     "slug": "thieves-tools",
@@ -5901,7 +6067,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "three-dragon-ante",
@@ -5948,7 +6115,8 @@
         }
       }
     ],
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "tinderbox",
@@ -5964,7 +6132,8 @@
       "unit": "ma"
     },
     "description": "Si tratta di un piccolo contenitore usato per accendere il fuoco, che contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci essiccati e bagnati d'olio). Utilizzarlo per accendere una candela, una lampada, una lanterna, una torcia o qualunque altra cosa con sopra materiale infiammabile richiede un'azione bonus. Per accendere un fuoco di qualsiasi altro tipo è richiesto 1 minuto.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "tinkers-tools",
@@ -6054,7 +6223,8 @@
         }
       }
     ],
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "torch",
@@ -6070,7 +6240,8 @@
       "unit": "mr"
     },
     "description": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "trident",
@@ -6108,6 +6279,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -6148,7 +6320,8 @@
       "unit": "mo"
     },
     "description": "Una fiala ha una capacità di 120 millilitri.",
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "viol",
@@ -6195,7 +6368,8 @@
         }
       }
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "wand",
@@ -6214,7 +6388,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "warhammer",
@@ -6252,6 +6427,7 @@
       "normal": 5
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -6306,6 +6482,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -6338,7 +6515,8 @@
       "unit": "ma"
     },
     "description": "Un otre ha una capacità di 2 litri. Se il personaggio non beve abbastanza acqua, corre il rischio di disidratazione (vedi \"Glossario delle regole\").",
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "weavers-tools",
@@ -6435,7 +6613,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "whip",
@@ -6473,6 +6652,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -6616,7 +6796,8 @@
         }
       }
     ],
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "yew-wand",
@@ -6635,7 +6816,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "camel",
@@ -6779,6 +6961,7 @@
       "unit": "mo"
     },
     "weight": 50,
+    "weight_unit": "kg",
     "vehicle_category": "Finimenti e veicoli da tiro"
   },
   {
@@ -6795,6 +6978,7 @@
       "unit": "mo"
     },
     "weight": 100,
+    "weight_unit": "kg",
     "vehicle_category": "Finimenti e veicoli da tiro"
   },
   {
@@ -6811,6 +6995,7 @@
       "unit": "mo"
     },
     "weight": 200,
+    "weight_unit": "kg",
     "vehicle_category": "Finimenti e veicoli da tiro"
   },
   {
@@ -6827,6 +7012,7 @@
       "unit": "mo"
     },
     "weight": 300,
+    "weight_unit": "kg",
     "vehicle_category": "Finimenti e veicoli da tiro"
   },
   {
@@ -6843,6 +7029,7 @@
       "unit": "mo"
     },
     "weight": 12.5,
+    "weight_unit": "kg",
     "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
   },
   {
@@ -6859,6 +7046,7 @@
       "unit": "mo"
     },
     "weight": 20,
+    "weight_unit": "kg",
     "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
   },
   {
@@ -6875,6 +7063,7 @@
       "unit": "mo"
     },
     "weight": 15,
+    "weight_unit": "kg",
     "description": "Una sella include un morso, una briglia, delle redini e qualunque altra attrezzatura necessaria per il suo utilizzo. Una sella militare conferisce vantaggio a qualsiasi prova di caratteristica effettuata per non farsi disarcionare. È necessaria una sella esotica per cavalcare una creatura acquatica o volante."
   },
   {
@@ -6891,6 +7080,7 @@
       "unit": "mo"
     },
     "weight": 150,
+    "weight_unit": "kg",
     "vehicle_category": "Finimenti e veicoli da tiro"
   },
   {
@@ -6906,7 +7096,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "kg"
   },
   {
     "slug": "stabling-per-day",

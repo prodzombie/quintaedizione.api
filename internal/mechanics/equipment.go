@@ -5,13 +5,21 @@ import v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 func projectEquipment(m *v2.Mechanics, o object) {
 	s := &v2.EquipmentStats{Damage: damage(obj(o["damage"])), TwoHandedDamage: damage(obj(o["two_handed_damage"])), Mastery: ref("weapon-mastery-properties", o["mastery"])}
 	m.Equipment = s
-	if c := obj(o["cost"]); c != nil {
-		if q, ok := number(c["quantity"]); ok {
-			s.Cost = measure(q, str(c["unit"]), "currency")
+	c := obj(o["cost"])
+	if q, ok := number(c["quantity"]); ok {
+		unit := str(c["unit"])
+		switch unit {
+		case "mo":
+			unit = "gp"
+		case "ma":
+			unit = "sp"
+		case "mr":
+			unit = "cp"
 		}
+		s.Cost = measure(q, unit, "currency")
 	}
 	if n, ok := number(o["weight"]); ok {
-		s.Weight = measure(n, "", "mass")
+		s.Weight = measure(n, str(o["weight_unit"]), "mass")
 	}
 	r := obj(o["range"])
 	if n, ok := number(r["normal"]); ok {

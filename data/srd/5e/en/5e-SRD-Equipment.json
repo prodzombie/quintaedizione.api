@@ -42,6 +42,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -96,6 +97,7 @@
       "normal": 5
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -162,6 +164,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "two-handed",
@@ -212,6 +215,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -274,6 +278,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -332,6 +337,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -394,6 +400,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "monk",
@@ -444,6 +451,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -505,6 +513,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -559,6 +568,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -629,6 +639,7 @@
       "long": 320
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -688,6 +699,7 @@
       "long": 60
     },
     "weight": 0.25,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -747,6 +759,7 @@
       "long": 320
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -802,6 +815,7 @@
       "long": 120
     },
     "weight": 0,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -852,6 +866,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -909,6 +924,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -954,6 +970,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1012,6 +1029,7 @@
       "normal": 5
     },
     "weight": 7,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1066,6 +1084,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1120,6 +1139,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1178,6 +1198,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "reach",
@@ -1235,6 +1256,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -1292,6 +1314,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1346,6 +1369,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -1391,6 +1415,7 @@
       "normal": 5
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1449,6 +1474,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1499,6 +1525,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1553,6 +1580,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1611,6 +1639,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -1676,6 +1705,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -1721,6 +1751,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -1778,6 +1809,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1833,6 +1865,7 @@
       "long": 100
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -1888,6 +1921,7 @@
       "long": 120
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -1947,6 +1981,7 @@
       "long": 400
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2011,6 +2046,7 @@
       "long": 600
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2063,6 +2099,7 @@
       "long": 15
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -2106,6 +2143,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 8,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 5,
       "unit": "gp"
@@ -2136,6 +2174,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 10,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "gp"
@@ -2166,6 +2205,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 13,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 45,
       "unit": "gp"
@@ -2197,6 +2237,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 12,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "gp"
@@ -2228,6 +2269,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 20,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 50,
       "unit": "gp"
@@ -2259,6 +2301,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 45,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 50,
       "unit": "gp"
@@ -2290,6 +2333,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 20,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 400,
       "unit": "gp"
@@ -2321,6 +2365,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 40,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 750,
       "unit": "gp"
@@ -2351,6 +2396,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 40,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 30,
       "unit": "gp"
@@ -2381,6 +2427,7 @@
     "str_minimum": 13,
     "stealth_disadvantage": true,
     "weight": 55,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 75,
       "unit": "gp"
@@ -2411,6 +2458,7 @@
     "str_minimum": 15,
     "stealth_disadvantage": true,
     "weight": 60,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 200,
       "unit": "gp"
@@ -2441,6 +2489,7 @@
     "str_minimum": 15,
     "stealth_disadvantage": true,
     "weight": 65,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 1500,
       "unit": "gp"
@@ -2471,6 +2520,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 6,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "gp"
@@ -2501,7 +2551,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "acid-vial",
@@ -2529,6 +2580,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon.",
       "On a hit, the target takes 2d6 acid damage."
@@ -2564,7 +2616,8 @@
       "As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon.",
       "On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames."
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "alms-box",
@@ -2592,6 +2645,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A small box for alms, typically found in a priest's pack."
     ]
@@ -2626,7 +2680,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "block-of-incense",
@@ -2654,6 +2709,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A block of incense, typically found in a priest's pack."
     ]
@@ -2688,7 +2744,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "censer",
@@ -2716,6 +2773,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A censer, typically found in a priest's pack."
     ]
@@ -2750,7 +2808,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sling-bullet",
@@ -2782,7 +2841,8 @@
       "quantity": 4,
       "unit": "cp"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "amulet",
@@ -2810,6 +2870,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
       "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
@@ -2841,6 +2902,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefit to undead or constructs."
     ]
@@ -2871,6 +2933,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
     ]
@@ -2901,6 +2964,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
     ]
@@ -2931,6 +2995,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
     ]
@@ -2961,6 +3026,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
     ]
@@ -2991,6 +3057,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
     ]
@@ -3020,7 +3087,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "ball-bearings-bag-of-1000",
@@ -3048,6 +3116,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "As an action, you can spill these tiny metal balls from their pouch to cover a level, square area that is 10 feet on a side.",
       "A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone.",
@@ -3080,7 +3149,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 70
+    "weight": 70,
+    "weight_unit": "lb"
   },
   {
     "slug": "basket",
@@ -3107,7 +3177,8 @@
       "quantity": 4,
       "unit": "sp"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bedroll",
@@ -3134,7 +3205,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "bell",
@@ -3161,7 +3233,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "blanket",
@@ -3188,7 +3261,8 @@
       "quantity": 5,
       "unit": "sp"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "block-and-tackle",
@@ -3216,6 +3290,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift."
     ]
@@ -3246,6 +3321,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook (described later in this section)."
     ]
@@ -3275,7 +3351,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bucket",
@@ -3302,7 +3379,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "caltrops",
@@ -3330,6 +3408,7 @@
       "unit": "cp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "As an action, you can spread a bag of caltrops to cover a square area that is 5 feet on a side.",
       "Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage.",
@@ -3363,6 +3442,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for an additional 5 feet."
     ]
@@ -3393,6 +3473,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "This wooden case can hold up to twenty crossbow bolts."
     ]
@@ -3423,6 +3504,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "This cylindrical leather case can hold up to ten rolled-up sheets of paper or five rolled-up sheets of parchment."
     ]
@@ -3453,6 +3535,7 @@
       "unit": "gp"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "A chain has 10 hit points. It can be burst with a successful DC 20 Strength check."
     ]
@@ -3482,7 +3565,8 @@
       "quantity": 1,
       "unit": "cp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "chest",
@@ -3509,7 +3593,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-common",
@@ -3536,7 +3621,8 @@
       "quantity": 5,
       "unit": "sp"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-costume",
@@ -3563,7 +3649,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-fine",
@@ -3590,7 +3677,8 @@
       "quantity": 15,
       "unit": "gp"
     },
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-travelers",
@@ -3617,7 +3705,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "component-pouch",
@@ -3645,6 +3734,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)."
     ]
@@ -3675,6 +3765,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied."
     ]
@@ -3705,6 +3796,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
     ]
@@ -3735,6 +3827,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
     ]
@@ -3765,6 +3858,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
     ]
@@ -3795,6 +3889,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
     ]
@@ -3825,6 +3920,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
       "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
@@ -3856,6 +3952,7 @@
       "unit": "gp"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting."
     ]
@@ -3885,7 +3982,8 @@
       "quantity": 2,
       "unit": "cp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "grappling-hook",
@@ -3912,7 +4010,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "hammer",
@@ -3939,7 +4038,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "hammer-sledge",
@@ -3966,7 +4066,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "holy-water-flask",
@@ -3994,6 +4095,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon.",
       "If the target is a fiend or undead, it takes 2d6 radiant damage.",
@@ -4026,7 +4128,8 @@
       "quantity": 25,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "hunting-trap",
@@ -4058,7 +4161,8 @@
       "A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet long).",
       "A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature."
     ],
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-1-ounce-bottle",
@@ -4085,7 +4189,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-pen",
@@ -4112,7 +4217,8 @@
       "quantity": 2,
       "unit": "cp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "jug-or-pitcher",
@@ -4139,7 +4245,8 @@
       "quantity": 2,
       "unit": "cp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "climbers-kit",
@@ -4167,6 +4274,7 @@
       "unit": "gp"
     },
     "weight": 12,
+    "weight_unit": "lb",
     "desc": [
       "A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor."
     ]
@@ -4197,6 +4305,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "This pouch of cosmetics, hair dye, and small props lets you create disguises that change your physical appearance. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a visual disguise."
     ]
@@ -4227,6 +4336,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "This small box contains a variety of papers and parchments, pens and inks, seals and sealing wax, gold and silver leaf, and other supplies necessary to create convincing forgeries of physical documents. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a physical forgery of a document."
     ]
@@ -4257,6 +4367,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "This kit contains a variety of instruments such as clippers, mortar and pestle, and pouches and vials used by herbalists to create remedies and potions. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to identify or apply herbs. Also, proficiency with this kit is required to create antitoxin and potions of healing."
     ]
@@ -4287,6 +4398,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check."
     ]
@@ -4317,6 +4429,7 @@
       "unit": "sp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl."
     ]
@@ -4347,6 +4460,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "A poisoner's kit includes the vials, chemicals, and other equipment necessary for the creation of poisons. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to craft or use poisons."
     ]
@@ -4376,7 +4490,8 @@
       "quantity": 1,
       "unit": "sp"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "lamp",
@@ -4404,6 +4519,7 @@
       "unit": "sp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
     ]
@@ -4434,6 +4550,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
     ]
@@ -4464,6 +4581,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius."
     ]
@@ -4494,6 +4612,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A small bag of sand, typically found in a scholar's pack."
     ]
@@ -4524,6 +4643,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your GM may decide that better locks are available for higher prices."
     ]
@@ -4554,6 +4674,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "This lens allows a closer look at small objects. It is also useful as a substitute for flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
       "A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed."
@@ -4585,6 +4706,7 @@
       "unit": "gp"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check.",
       "Each set of manacles comes with one key. Without the key, a creature proficient with thieves' tools can pick the manacles' lock with a successful DC 15 Dexterity check. Manacles have 15 hit points."
@@ -4615,7 +4737,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "oil-flask",
@@ -4643,6 +4766,7 @@
       "unit": "sp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Oil usually comes in a clay flask that holds 1 pint.",
       "As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon.",
@@ -4676,7 +4800,8 @@
       "quantity": 2,
       "unit": "sp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "parchment-one-sheet",
@@ -4703,7 +4828,8 @@
       "quantity": 1,
       "unit": "sp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "perfume-vial",
@@ -4730,7 +4856,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pick-miners",
@@ -4757,7 +4884,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "piton",
@@ -4784,7 +4912,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 0.25
+    "weight": 0.25,
+    "weight_unit": "lb"
   },
   {
     "slug": "poison-basic-vial",
@@ -4812,6 +4941,7 @@
       "unit": "gp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying."
     ]
@@ -4841,7 +4971,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "pot-iron",
@@ -4868,7 +4999,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "pouch",
@@ -4896,6 +5028,7 @@
       "unit": "sp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch (described earlier in this section)."
     ]
@@ -4926,6 +5059,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A quiver can hold up to 20 arrows."
     ]
@@ -4956,6 +5090,7 @@
       "unit": "gp"
     },
     "weight": 35,
+    "weight_unit": "lb",
     "desc": [
       "You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check."
     ]
@@ -4986,6 +5121,7 @@
       "unit": "sp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts."
     ]
@@ -5016,6 +5152,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
       "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
@@ -5046,7 +5183,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "rope-hempen-50-feet",
@@ -5074,6 +5212,7 @@
       "unit": "gp"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
     ]
@@ -5104,6 +5243,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
     ]
@@ -5133,7 +5273,8 @@
       "quantity": 1,
       "unit": "cp"
     },
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "scale-merchants",
@@ -5161,6 +5302,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "A scale includes a small balance, pans, and a suitable assortment of weights up to 2 pounds. With it, you can measure the exact weight of small objects, such as raw precious metals or trade goods, to help determine their worth."
     ]
@@ -5190,7 +5332,8 @@
       "quantity": 5,
       "unit": "sp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "shovel",
@@ -5217,7 +5360,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "signal-whistle",
@@ -5244,7 +5388,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "signet-ring",
@@ -5271,7 +5416,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "small-knife",
@@ -5299,6 +5445,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A small knife, typically found in a scholar's pack."
     ]
@@ -5328,7 +5475,8 @@
       "quantity": 2,
       "unit": "cp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spellbook",
@@ -5356,6 +5504,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
     ]
@@ -5385,7 +5534,8 @@
       "quantity": 1,
       "unit": "sp"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "spyglass",
@@ -5413,6 +5563,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Objects viewed through a spyglass are magnified to twice their size."
     ]
@@ -5443,6 +5594,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "A 10-foot length of string, typically found in a burglar's pack."
     ]
@@ -5473,6 +5625,7 @@
       "unit": "gp"
     },
     "weight": 20,
+    "weight_unit": "lb",
     "desc": [
       "A simple and portable canvas shelter, a tent sleeps two."
     ]
@@ -5503,6 +5656,7 @@
       "unit": "sp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "This small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch--or anything else with abundant, exposed fuel--takes an action.",
       "Lighting any other fire takes 1 minute."
@@ -5534,6 +5688,7 @@
       "unit": "cp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage."
     ]
@@ -5564,6 +5719,7 @@
       "unit": "cp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Religious clothing, typically found in a priest's pack."
     ]
@@ -5593,7 +5749,8 @@
       "quantity": 1,
       "unit": "gp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "waterskin",
@@ -5620,7 +5777,8 @@
       "quantity": 2,
       "unit": "sp"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "whetstone",
@@ -5647,7 +5805,8 @@
       "quantity": 1,
       "unit": "cp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "burglars-pack",
@@ -6330,6 +6489,7 @@
       "unit": "gp"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6357,6 +6517,7 @@
       "unit": "gp"
     },
     "weight": 9,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6384,6 +6545,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6411,6 +6573,7 @@
       "unit": "gp"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6438,6 +6601,7 @@
       "unit": "gp"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6465,6 +6629,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6492,6 +6657,7 @@
       "unit": "gp"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6519,6 +6685,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6546,6 +6713,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6573,6 +6741,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6600,6 +6769,7 @@
       "unit": "gp"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6627,6 +6797,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6654,6 +6825,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6681,6 +6853,7 @@
       "unit": "gp"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6708,6 +6881,7 @@
       "unit": "gp"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6735,6 +6909,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6762,6 +6937,7 @@
       "unit": "gp"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
     ]
@@ -6789,6 +6965,7 @@
       "unit": "sp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
     ]
@@ -6816,6 +6993,7 @@
       "unit": "sp"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
     ],
@@ -6844,6 +7022,7 @@
       "unit": "gp"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -6871,6 +7050,7 @@
       "unit": "gp"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -6898,6 +7078,7 @@
       "unit": "gp"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ],
@@ -6926,6 +7107,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -6953,6 +7135,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -6980,6 +7163,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -7007,6 +7191,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -7034,6 +7219,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -7061,6 +7247,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -7088,6 +7275,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
     ]
@@ -7115,6 +7303,7 @@
       "unit": "gp"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "This set of instruments is used for navigation at sea. Proficiency with navigator's tools lets you chart a ship's course and follow navigation charts. In addition, these tools allow you to add your proficiency bonus to any ability check you make to avoid getting lost at sea."
     ]
@@ -7142,6 +7331,7 @@
       "unit": "gp"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "This set of tools includes a small file, a set of lock picks, a small mirror mounted on a metal handle, a set of narrow-bladed scissors, and a pair of pliers. Proficiency with these tools lets you add your proficiency bonus to any ability checks you make to disarm traps or open locks."
     ]
@@ -7421,6 +7611,7 @@
       "unit": "gp"
     },
     "weight": 16,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7448,6 +7639,7 @@
       "unit": "gp"
     },
     "weight": 20,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7475,6 +7667,7 @@
       "unit": "gp"
     },
     "weight": 26,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7502,6 +7695,7 @@
       "unit": "gp"
     },
     "weight": 24,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7529,6 +7723,7 @@
       "unit": "gp"
     },
     "weight": 40,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7556,6 +7751,7 @@
       "unit": "gp"
     },
     "weight": 90,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7583,6 +7779,7 @@
       "unit": "gp"
     },
     "weight": 40,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7610,6 +7807,7 @@
       "unit": "gp"
     },
     "weight": 80,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7637,6 +7835,7 @@
       "unit": "gp"
     },
     "weight": 80,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7664,6 +7863,7 @@
       "unit": "gp"
     },
     "weight": 110,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7691,6 +7891,7 @@
       "unit": "gp"
     },
     "weight": 120,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7718,6 +7919,7 @@
       "unit": "gp"
     },
     "weight": 130,
+    "weight_unit": "lb",
     "desc": [
       "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
     ]
@@ -7744,7 +7946,8 @@
       "quantity": 2,
       "unit": "gp"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "carriage",
@@ -7772,7 +7975,8 @@
       "quantity": 100,
       "unit": "gp"
     },
-    "weight": 600
+    "weight": 600,
+    "weight_unit": "lb"
   },
   {
     "slug": "cart",
@@ -7800,7 +8004,8 @@
       "quantity": 15,
       "unit": "gp"
     },
-    "weight": 200
+    "weight": 200,
+    "weight_unit": "lb"
   },
   {
     "slug": "chariot",
@@ -7828,7 +8033,8 @@
       "quantity": 250,
       "unit": "gp"
     },
-    "weight": 100
+    "weight": 100,
+    "weight_unit": "lb"
   },
   {
     "slug": "animal-feed-1-day",
@@ -7852,7 +8058,8 @@
       "quantity": 5,
       "unit": "cp"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddle-exotic",
@@ -7877,6 +8084,7 @@
       "unit": "gp"
     },
     "weight": 50,
+    "weight_unit": "lb",
     "desc": [
       "An exotic saddle is required for riding any aquatic or flying mount."
     ]
@@ -7904,6 +8112,7 @@
       "unit": "gp"
     },
     "weight": 30,
+    "weight_unit": "lb",
     "desc": [
       "A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted."
     ]
@@ -7930,7 +8139,8 @@
       "quantity": 5,
       "unit": "gp"
     },
-    "weight": 15
+    "weight": 15,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddle-riding",
@@ -7954,7 +8164,8 @@
       "quantity": 10,
       "unit": "gp"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddlebags",
@@ -7978,7 +8189,8 @@
       "quantity": 4,
       "unit": "gp"
     },
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "sled",
@@ -8006,7 +8218,8 @@
       "quantity": 20,
       "unit": "gp"
     },
-    "weight": 300
+    "weight": 300,
+    "weight_unit": "lb"
   },
   {
     "slug": "stabling-1-day",
@@ -8030,7 +8243,8 @@
       "quantity": 5,
       "unit": "sp"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "wagon",
@@ -8058,7 +8272,8 @@
       "quantity": 35,
       "unit": "gp"
     },
-    "weight": 400
+    "weight": 400,
+    "weight_unit": "lb"
   },
   {
     "slug": "galley",

@@ -42,6 +42,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -96,6 +97,7 @@
       "normal": 5
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -162,6 +164,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "two-handed",
@@ -212,6 +215,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -274,6 +278,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -332,6 +337,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -394,6 +400,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "monk",
@@ -444,6 +451,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -505,6 +513,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "light",
@@ -559,6 +568,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -629,6 +639,7 @@
       "long": 320
     },
     "weight": 5,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -688,6 +699,7 @@
       "long": 60
     },
     "weight": 0.25,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -747,6 +759,7 @@
       "long": 320
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -802,6 +815,7 @@
       "long": 120
     },
     "weight": 0,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -852,6 +866,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -909,6 +924,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -954,6 +970,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1012,6 +1029,7 @@
       "normal": 5
     },
     "weight": 7,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1066,6 +1084,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1120,6 +1139,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1178,6 +1198,7 @@
       "normal": 5
     },
     "weight": 6,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "reach",
@@ -1235,6 +1256,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -1292,6 +1314,7 @@
       "normal": 5
     },
     "weight": 10,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1346,6 +1369,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -1391,6 +1415,7 @@
       "normal": 5
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "heavy",
@@ -1449,6 +1474,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1499,6 +1525,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1553,6 +1580,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1611,6 +1639,7 @@
       "normal": 5
     },
     "weight": 4,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -1676,6 +1705,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": []
   },
   {
@@ -1721,6 +1751,7 @@
       "normal": 5
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "versatile",
@@ -1778,6 +1809,7 @@
       "normal": 5
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "finesse",
@@ -1833,6 +1865,7 @@
       "long": 100
     },
     "weight": 1,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -1888,6 +1921,7 @@
       "long": 120
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -1947,6 +1981,7 @@
       "long": 400
     },
     "weight": 18,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2011,6 +2046,7 @@
       "long": 600
     },
     "weight": 2,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "ammunition",
@@ -2063,6 +2099,7 @@
       "long": 15
     },
     "weight": 3,
+    "weight_unit": "lb",
     "properties": [
       {
         "slug": "thrown",
@@ -2106,6 +2143,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 8,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 5,
       "unit": "mo"
@@ -2136,6 +2174,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 10,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "mo"
@@ -2166,6 +2205,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 13,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 45,
       "unit": "mo"
@@ -2197,6 +2237,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 12,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "mo"
@@ -2228,6 +2269,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 20,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 50,
       "unit": "mo"
@@ -2259,6 +2301,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 45,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 50,
       "unit": "mo"
@@ -2290,6 +2333,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 20,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 400,
       "unit": "mo"
@@ -2321,6 +2365,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 40,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 750,
       "unit": "mo"
@@ -2351,6 +2396,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": true,
     "weight": 40,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 30,
       "unit": "mo"
@@ -2381,6 +2427,7 @@
     "str_minimum": 13,
     "stealth_disadvantage": true,
     "weight": 55,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 75,
       "unit": "mo"
@@ -2411,6 +2458,7 @@
     "str_minimum": 15,
     "stealth_disadvantage": true,
     "weight": 60,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 200,
       "unit": "mo"
@@ -2441,6 +2489,7 @@
     "str_minimum": 15,
     "stealth_disadvantage": true,
     "weight": 65,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 1500,
       "unit": "mo"
@@ -2471,6 +2520,7 @@
     "str_minimum": 0,
     "stealth_disadvantage": false,
     "weight": 6,
+    "weight_unit": "lb",
     "cost": {
       "quantity": 10,
       "unit": "mo"
@@ -2501,7 +2551,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "acid-vial",
@@ -2529,6 +2580,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Con un'azione, puoi spruzzare il contenuto di questa fiala su una creatura entro 1,5 metri da te o lanciarla fino a 6 metri, frantumandola all'impatto. In ogni caso, effettua un attacco a distanza contro una creatura o un oggetto, considerando l'acido come un'arma improvvisata.",
       "Se colpisci, il bersaglio subisce 2d6 danni da acido."
@@ -2564,7 +2616,8 @@
       "Con un'azione, puoi lanciare quest'ampolla fino a 6 metri, frantumandola all'impatto. Effettua un attacco a distanza contro una creatura o un oggetto, considerando il fuoco dell'alchimista come un'arma improvvisata.",
       "Se colpisci, il bersaglio subisce 1d4 danni da fuoco all'inizio di ogni suo turno. Una creatura può terminare questi danni usando un'azione per superare una prova di Destrezza con CD 10 ed estinguere le fiamme."
     ],
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "alms-box",
@@ -2592,6 +2645,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Una piccola cassetta per le offerte, che si trova solitamente nella dotazione da sacerdote."
     ]
@@ -2626,7 +2680,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "block-of-incense",
@@ -2654,6 +2709,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un cubetto d'incenso, che si trova solitamente nella dotazione da sacerdote."
     ]
@@ -2688,7 +2744,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "censer",
@@ -2716,6 +2773,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un incensiere, che si trova solitamente nella dotazione da sacerdote."
     ]
@@ -2750,7 +2808,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "sling-bullet",
@@ -2782,7 +2841,8 @@
       "quantity": 4,
       "unit": "mr"
     },
-    "weight": 1.5
+    "weight": 1.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "amulet",
@@ -2810,6 +2870,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Un simbolo sacro rappresenta un dio o un pantheon. Può essere un amuleto che raffigura il simbolo di una divinità, lo stesso simbolo inciso o intarsiato come emblema su uno scudo, oppure una piccola scatola che contiene un frammento di una reliquia sacra.",
       "L'appendice B elenca i simboli comunemente associati a molte divinità del multiverso. Un chierico o un paladino può usare un simbolo sacro come focus da incantatore. Per farlo, l'incantatore deve tenerlo in mano, indossarlo in modo visibile o portarlo su uno scudo."
@@ -2841,6 +2902,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Una creatura che beve questa fiala di liquido dispone di vantaggio ai tiri salvezza contro il veleno per 1 ora. Non conferisce alcun beneficio ai costrutti o ai non morti."
     ]
@@ -2871,6 +2933,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Un focus arcano è un oggetto speciale (come un globo, un cristallo, una verga, un bastone costruito appositamente, una bacchetta di legno o un oggetto simile), progettato per incanalare il potere degli incantesimi arcani. Un sorcerer, un warlock o un mago può usare un oggetto del genere come focus da incantatore."
     ]
@@ -2901,6 +2964,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Un focus arcano è un oggetto speciale (come un globo, un cristallo, una verga, un bastone costruito appositamente, una bacchetta di legno o un oggetto simile), progettato per incanalare il potere degli incantesimi arcani. Un sorcerer, un warlock o un mago può usare un oggetto del genere come focus da incantatore."
     ]
@@ -2931,6 +2995,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Un focus arcano è un oggetto speciale (come un globo, un cristallo, una verga, un bastone costruito appositamente, una bacchetta di legno o un oggetto simile), progettato per incanalare il potere degli incantesimi arcani. Un sorcerer, un warlock o un mago può usare un oggetto del genere come focus da incantatore."
     ]
@@ -2961,6 +3026,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "Un focus arcano è un oggetto speciale (come un globo, un cristallo, una verga, un bastone costruito appositamente, una bacchetta di legno o un oggetto simile), progettato per incanalare il potere degli incantesimi arcani. Un sorcerer, un warlock o un mago può usare un oggetto del genere come focus da incantatore."
     ]
@@ -2991,6 +3057,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Un focus arcano è un oggetto speciale (come un globo, un cristallo, una verga, un bastone costruito appositamente, una bacchetta di legno o un oggetto simile), progettato per incanalare il potere degli incantesimi arcani. Un sorcerer, un warlock o un mago può usare un oggetto del genere come focus da incantatore."
     ]
@@ -3020,7 +3087,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "ball-bearings-bag-of-1000",
@@ -3048,6 +3116,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Con un'azione, puoi spargere queste minuscole sfere metalliche dal sacchetto per coprire un'area quadrata piana di 3 metri di lato.",
       "Una creatura che attraversa l'area deve superare un tiro salvezza su Destrezza con CD 10, altrimenti cade prona.",
@@ -3080,7 +3149,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 70
+    "weight": 70,
+    "weight_unit": "lb"
   },
   {
     "slug": "basket",
@@ -3107,7 +3177,8 @@
       "quantity": 4,
       "unit": "ma"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bedroll",
@@ -3134,7 +3205,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "bell",
@@ -3161,7 +3233,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "blanket",
@@ -3188,7 +3261,8 @@
       "quantity": 5,
       "unit": "ma"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "block-and-tackle",
@@ -3216,6 +3290,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Un sistema di carrucole attraversato da una fune e dotato di un gancio per fissarlo agli oggetti consente di sollevare fino a quattro volte il peso che si riuscirebbe normalmente a sollevare."
     ]
@@ -3246,6 +3321,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Un libro può contenere poesie, resoconti storici, informazioni su un determinato campo del sapere, diagrammi e appunti su congegni gnomeschi o qualsiasi altra cosa possa essere rappresentata con parole o immagini. Un libro di incantesimi è un grimorio (descritto più avanti in questa sezione)."
     ]
@@ -3275,7 +3351,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "bucket",
@@ -3302,7 +3379,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 2
+    "weight": 2,
+    "weight_unit": "lb"
   },
   {
     "slug": "caltrops",
@@ -3330,6 +3408,7 @@
       "unit": "mr"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Con un'azione, puoi spargere un sacchetto di triboli per coprire un'area quadrata di 1,5 metri di lato.",
       "Ogni creatura che entra nell'area deve superare un tiro salvezza su Destrezza con CD 15, altrimenti interrompe il movimento per questo turno e subisce 1 danno perforante.",
@@ -3363,6 +3442,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Per 1 ora, una candela proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri."
     ]
@@ -3393,6 +3473,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Questa custodia in legno può contenere fino a 20 quadrelli da balestra."
     ]
@@ -3423,6 +3504,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Questa custodia cilindrica in cuoio può contenere fino a dieci fogli di carta arrotolati o fino a cinque fogli di pergamena arrotolati."
     ]
@@ -3453,6 +3535,7 @@
       "unit": "mo"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Una catena ha 10 punti ferita. Può essere spezzata superando una prova di Forza con CD 20."
     ]
@@ -3482,7 +3565,8 @@
       "quantity": 1,
       "unit": "mr"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "chest",
@@ -3509,7 +3593,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-common",
@@ -3536,7 +3621,8 @@
       "quantity": 5,
       "unit": "ma"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-costume",
@@ -3563,7 +3649,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-fine",
@@ -3590,7 +3677,8 @@
       "quantity": 15,
       "unit": "mo"
     },
-    "weight": 6
+    "weight": 6,
+    "weight_unit": "lb"
   },
   {
     "slug": "clothes-travelers",
@@ -3617,7 +3705,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "component-pouch",
@@ -3645,6 +3734,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Una borsa per componenti è un piccolo marsupio di cuoio impermeabile, dotato di scomparti dove custodire tutte le componenti materiali e gli altri oggetti speciali di cui il personaggio ha bisogno per lanciare incantesimi, fatta eccezione per le componenti con un costo specifico (come indicato nella descrizione dell'incantesimo)."
     ]
@@ -3675,6 +3765,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "L'utilizzo di un piede di porco conferisce vantaggio alle prove di Forza in cui è possibile usare il piede di porco per fare leva."
     ]
@@ -3705,6 +3796,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un focus druidico potrebbe essere un rametto di vischio o di agrifoglio, una bacchetta o uno scettro di tasso o di qualche altro legno speciale, un bastone preso per intero da un albero vivo, oppure un totem che incorpora piume, pelliccia, ossa e denti di animali sacri. Un druido può usare un oggetto del genere come focus da incantatore."
     ]
@@ -3735,6 +3827,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un focus druidico potrebbe essere un rametto di vischio o di agrifoglio, una bacchetta o uno scettro di tasso o di qualche altro legno speciale, un bastone preso per intero da un albero vivo, oppure un totem che incorpora piume, pelliccia, ossa e denti di animali sacri. Un druido può usare un oggetto del genere come focus da incantatore."
     ]
@@ -3765,6 +3858,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "Un focus druidico potrebbe essere un rametto di vischio o di agrifoglio, una bacchetta o uno scettro di tasso o di qualche altro legno speciale, un bastone preso per intero da un albero vivo, oppure un totem che incorpora piume, pelliccia, ossa e denti di animali sacri. Un druido può usare un oggetto del genere come focus da incantatore."
     ]
@@ -3795,6 +3889,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Un focus druidico potrebbe essere un rametto di vischio o di agrifoglio, una bacchetta o uno scettro di tasso o di qualche altro legno speciale, un bastone preso per intero da un albero vivo, oppure un totem che incorpora piume, pelliccia, ossa e denti di animali sacri. Un druido può usare un oggetto del genere come focus da incantatore."
     ]
@@ -3825,6 +3920,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un simbolo sacro rappresenta un dio o un pantheon. Può essere un amuleto che raffigura il simbolo di una divinità, lo stesso simbolo inciso o intarsiato come emblema su uno scudo, oppure una piccola scatola che contiene un frammento di una reliquia sacra.",
       "L'appendice B elenca i simboli comunemente associati a molte divinità del multiverso. Un chierico o un paladino può usare un simbolo sacro come focus da incantatore. Per farlo, l'incantatore deve tenerlo in mano, indossarlo in modo visibile o portarlo su uno scudo."
@@ -3856,6 +3952,7 @@
       "unit": "mo"
     },
     "weight": 4,
+    "weight_unit": "lb",
     "desc": [
       "Questo kit comprende una canna di legno, una lenza di seta, galleggianti di sughero, ami d'acciaio, piombi, esche e una reticella."
     ]
@@ -3885,7 +3982,8 @@
       "quantity": 2,
       "unit": "mr"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "grappling-hook",
@@ -3912,7 +4010,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "hammer",
@@ -3939,7 +4038,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 3
+    "weight": 3,
+    "weight_unit": "lb"
   },
   {
     "slug": "hammer-sledge",
@@ -3966,7 +4066,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "holy-water-flask",
@@ -3994,6 +4095,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Con un'azione, puoi spruzzare il contenuto di quest'ampolla su una creatura entro 1,5 metri da te o lanciarla fino a 6 metri, frantumandola all'impatto. In entrambi i casi, effettua un attacco a distanza contro una creatura bersaglio, considerando l'acqua santa come un'arma improvvisata.",
       "Se il bersaglio è un immondo o un non morto, subisce 2d6 danni radiosi.",
@@ -4026,7 +4128,8 @@
       "quantity": 25,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "hunting-trap",
@@ -4058,7 +4161,8 @@
       "Una creatura che calpesta la piastra deve superare un tiro salvezza su Destrezza con CD 13, altrimenti subisce 1d4 danni perforanti e smette di muoversi. Finché non si libera dalla trappola, il suo movimento è limitato dalla lunghezza della catena (solitamente 90 centimetri).",
       "Una creatura può usare la propria azione per effettuare una prova di Forza con CD 13 e liberare se stessa o un'altra creatura nel proprio raggio in caso di successo. Ogni prova fallita infligge 1 danno perforante alla creatura intrappolata."
     ],
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-1-ounce-bottle",
@@ -4085,7 +4189,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "ink-pen",
@@ -4112,7 +4217,8 @@
       "quantity": 2,
       "unit": "mr"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "jug-or-pitcher",
@@ -4139,7 +4245,8 @@
       "quantity": 2,
       "unit": "mr"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "climbers-kit",
@@ -4167,6 +4274,7 @@
       "unit": "mo"
     },
     "weight": 12,
+    "weight_unit": "lb",
     "desc": [
       "Gli attrezzi da scalatore includono chiodi da rocciatore speciali, punte per stivali, guanti e un'imbragatura. Con un'azione, un personaggio può usare questi strumenti per ancorarsi; quando lo fa, non può cadere per più di 7,5 metri dal punto in cui si è ancorato e non può arrampicarsi per più di 7,5 metri dal quel punto senza disfare l'ancoraggio."
     ]
@@ -4197,6 +4305,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Questa borsa di cosmetici, tinture per capelli e piccoli accessori consente di creare travestimenti che modificano l'aspetto fisico. La competenza in questo kit consente di aggiungere il bonus di competenza alle prove di caratteristica effettuate per creare un travestimento visivo."
     ]
@@ -4227,6 +4336,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questa piccola scatola contiene vari tipi di carta e pergamena, pennini e inchiostri, sigilli e ceralacca, foglia d'oro e d'argento e altri materiali necessari per creare falsi convincenti di documenti. La competenza in questo kit consente di aggiungere il bonus di competenza alle prove di caratteristica effettuate per falsificare un documento."
     ]
@@ -4257,6 +4367,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Questo kit contiene vari strumenti, come forbici, mortaio e pestello, sacchetti e fiale usati dagli erboristi per creare rimedi e pozioni. La competenza in questo kit consente di aggiungere il bonus di competenza alle prove di caratteristica effettuate per identificare o applicare erbe. Inoltre, è necessaria per creare antitossine e pozioni di guarigione."
     ]
@@ -4287,6 +4398,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Questa borsa in pelle contiene bende, unguenti e stecche di legno. Si può utilizzare dieci volte. Con un'azione, un personaggio può spendere un utilizzo per stabilizzare una creatura scesa a 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina)."
     ]
@@ -4317,6 +4429,7 @@
       "unit": "ma"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Questa scatola di stagno contiene un bicchiere e delle semplici posate. Le due metà della scatola, una volta aperte, possono essere usate rispettivamente come padella e come piatto o scodella."
     ]
@@ -4347,6 +4460,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Le sostanze da avvelenatore comprendono fiale, prodotti chimici e altre attrezzature necessarie per fabbricare veleni. La competenza in questo kit consente di aggiungere il bonus di competenza alle prove di caratteristica effettuate per preparare o usare veleni."
     ]
@@ -4376,7 +4490,8 @@
       "quantity": 1,
       "unit": "ma"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "lamp",
@@ -4404,6 +4519,7 @@
       "unit": "ma"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Una lampada proietta luce intensa in un raggio di 4,5 metri e luce fioca per ulteriori 9 metri. Una volta accesa, arde per 6 ore consumando 1 ampolla (0,5 litri) di olio."
     ]
@@ -4434,6 +4550,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Una lanterna a lente sporgente proietta luce intensa in un cono di 18 metri e luce fioca per ulteriori 18 metri. Una volta accesa, arde per 6 ore consumando 1 ampolla (0,5 litri) di olio."
     ]
@@ -4464,6 +4581,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Una lanterna schermabile proietta luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Una volta accesa, arde per 6 ore consumando 1 ampolla (0,5 litri) di olio. Con un'azione, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri."
     ]
@@ -4494,6 +4612,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un piccolo sacchetto di sabbia, che si trova solitamente nella dotazione da studioso."
     ]
@@ -4524,6 +4643,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Insieme alla serratura viene fornita una chiave. Senza di essa, una creatura competente negli arnesi da scasso può scassinare la serratura superando una prova di Destrezza con CD 15. Il GM può permettere che siano disponibili serrature migliori a prezzi più alti."
     ]
@@ -4554,6 +4674,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Questa lente consente di esaminare da vicino gli oggetti più piccoli. Può essere usata anche al posto di acciarino e pietra focaia per accendere un fuoco. Per farlo occorrono luce intensa come quella del sole da concentrare, esca da incendiare e circa 5 minuti.",
       "Una lente d'ingrandimento conferisce vantaggio alle prove di caratteristica effettuate per valutare o esaminare un oggetto piccolo o molto dettagliato."
@@ -4585,6 +4706,7 @@
       "unit": "mo"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "Queste costrizioni metalliche possono legare una creatura di taglia Piccola o Media. Per liberarsi dalle manette è necessario superare una prova di Destrezza con CD 20. Per romperle è necessario superare una prova di Forza con CD 20.",
       "Ogni paio di manette è fornito di una chiave. Senza la chiave, una creatura competente negli arnesi da scasso può scassinare la serratura superando una prova di Destrezza con CD 15. Le manette hanno 15 punti ferita."
@@ -4615,7 +4737,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "oil-flask",
@@ -4643,6 +4766,7 @@
       "unit": "ma"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "L'olio è solitamente venduto in un'ampolla di argilla che contiene 0,5 litri.",
       "Con un'azione, puoi spruzzare l'olio di quest'ampolla su una creatura entro 1,5 metri da te o lanciarla fino a 6 metri, frantumandola all'impatto. Effettua un attacco a distanza contro una creatura o un oggetto bersaglio, considerando l'olio come un'arma improvvisata.",
@@ -4676,7 +4800,8 @@
       "quantity": 2,
       "unit": "ma"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "parchment-one-sheet",
@@ -4703,7 +4828,8 @@
       "quantity": 1,
       "unit": "ma"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "perfume-vial",
@@ -4730,7 +4856,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "pick-miners",
@@ -4757,7 +4884,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "piton",
@@ -4784,7 +4912,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 0.25
+    "weight": 0.25,
+    "weight_unit": "lb"
   },
   {
     "slug": "poison-basic-vial",
@@ -4812,6 +4941,7 @@
       "unit": "mo"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Puoi usare il veleno contenuto in questa fiala per ricoprire un'arma tagliente o perforante, oppure fino a tre munizioni. Applicare il veleno richiede un'azione. Una creatura colpita dall'arma o dalle munizioni avvelenate deve superare un tiro salvezza su Costituzione con CD 10, altrimenti subisce 1d4 danni da veleno. Una volta applicato, il veleno mantiene la sua efficacia per 1 minuto prima di seccarsi."
     ]
@@ -4841,7 +4971,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 7
+    "weight": 7,
+    "weight_unit": "lb"
   },
   {
     "slug": "pot-iron",
@@ -4868,7 +4999,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "pouch",
@@ -4896,6 +5028,7 @@
       "unit": "ma"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Una borsa di stoffa o di cuoio può contenere fino a 20 proiettili da fionda o 50 aghi da cerbottana, tra le altre cose. Una borsa suddivisa in scomparti per contenere le componenti per incantesimi è chiamata \"borsa per componenti\" (descritta altrove in questa sezione)."
     ]
@@ -4926,6 +5059,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Una faretra può contenere fino a 20 frecce."
     ]
@@ -4956,6 +5090,7 @@
       "unit": "mo"
     },
     "weight": 35,
+    "weight_unit": "lb",
     "desc": [
       "Un ariete portatile può essere usato per sfondare le porte e conferisce un bonus di +4 alla prova di Forza del personaggio. Un altro personaggio può aiutare il primo a usare l'ariete, nel qual caso quest'ultimo dispone di vantaggio alla prova."
     ]
@@ -4986,6 +5121,7 @@
       "unit": "ma"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Le razioni consistono in cibo essiccato adatto a essere trasportato nei lunghi viaggi: carne secca, frutta secca, gallette e noci."
     ]
@@ -5016,6 +5152,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Un simbolo sacro rappresenta un dio o un pantheon. Può essere un amuleto che raffigura il simbolo di una divinità, lo stesso simbolo inciso o intarsiato come emblema su uno scudo, oppure una piccola scatola che contiene un frammento di una reliquia sacra.",
       "L'appendice B elenca i simboli comunemente associati a molte divinità del multiverso. Un chierico o un paladino può usare un simbolo sacro come focus da incantatore. Per farlo, l'incantatore deve tenerlo in mano, indossarlo in modo visibile o portarlo su uno scudo."
@@ -5046,7 +5183,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 4
+    "weight": 4,
+    "weight_unit": "lb"
   },
   {
     "slug": "rope-hempen-50-feet",
@@ -5074,6 +5212,7 @@
       "unit": "mo"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Una corda, che sia di canapa o di seta, possiede 2 punti ferita e può essere spezzata superando una prova di Forza con CD 17."
     ]
@@ -5104,6 +5243,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Una corda, che sia di canapa o di seta, possiede 2 punti ferita e può essere spezzata superando una prova di Forza con CD 17."
     ]
@@ -5133,7 +5273,8 @@
       "quantity": 1,
       "unit": "mr"
     },
-    "weight": 0.5
+    "weight": 0.5,
+    "weight_unit": "lb"
   },
   {
     "slug": "scale-merchants",
@@ -5161,6 +5302,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Una bilancia è composta da un piccolo braccio, due piatti e un assortimento di pesi di varie misure fino a un massimo di 1 kg. Grazie a essa, un personaggio può misurare il peso esatto degli oggetti più piccoli, come i metalli preziosi allo stato grezzo o le merci, per determinarne il valore esatto."
     ]
@@ -5190,7 +5332,8 @@
       "quantity": 5,
       "unit": "ma"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "shovel",
@@ -5217,7 +5360,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "signal-whistle",
@@ -5244,7 +5388,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "signet-ring",
@@ -5271,7 +5416,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "small-knife",
@@ -5299,6 +5445,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un coltellino, che si trova solitamente nella dotazione da studioso."
     ]
@@ -5328,7 +5475,8 @@
       "quantity": 2,
       "unit": "mr"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "spellbook",
@@ -5356,6 +5504,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Un libro degli incantesimi, essenziale per i maghi, è un tomo rilegato in cuoio e composto da 100 pagine pergamenate vuote su cui annotare gli incantesimi."
     ]
@@ -5385,7 +5534,8 @@
       "quantity": 1,
       "unit": "ma"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "spyglass",
@@ -5413,6 +5563,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Gli oggetti osservati attraverso un cannocchiale appaiono grandi il doppio della loro taglia."
     ]
@@ -5443,6 +5594,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Un pezzo di spago lungo 3 metri, che si trova solitamente nella dotazione da scassinatore."
     ]
@@ -5473,6 +5625,7 @@
       "unit": "mo"
     },
     "weight": 20,
+    "weight_unit": "lb",
     "desc": [
       "Un semplice riparo portatile in tela, che può ospitare due persone."
     ]
@@ -5503,6 +5656,7 @@
       "unit": "ma"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Questo piccolo contenitore contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci asciutti imbevuti d'olio) per accendere il fuoco. Usarlo per accendere una torcia o qualsiasi altra cosa con abbondante combustibile esposto richiede un'azione.",
       "Accendere qualsiasi altro tipo di fuoco richiede 1 minuto."
@@ -5534,6 +5688,7 @@
       "unit": "mr"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Una torcia arde per 1 ora, proiettando luce intensa entro un raggio di 6 metri e luce fioca per altri 6 metri. Se colpisci con un attacco in mischia effettuato con una torcia accesa, infliggi 1 danno da fuoco."
     ]
@@ -5564,6 +5719,7 @@
       "unit": "mr"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Abiti religiosi, che si trovano solitamente nella dotazione da sacerdote."
     ]
@@ -5593,7 +5749,8 @@
       "quantity": 1,
       "unit": "mo"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "waterskin",
@@ -5620,7 +5777,8 @@
       "quantity": 2,
       "unit": "ma"
     },
-    "weight": 5
+    "weight": 5,
+    "weight_unit": "lb"
   },
   {
     "slug": "whetstone",
@@ -5647,7 +5805,8 @@
       "quantity": 1,
       "unit": "mr"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "burglars-pack",
@@ -6330,6 +6489,7 @@
       "unit": "mo"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6357,6 +6517,7 @@
       "unit": "mo"
     },
     "weight": 9,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6384,6 +6545,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6411,6 +6573,7 @@
       "unit": "mo"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6438,6 +6601,7 @@
       "unit": "mo"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6465,6 +6629,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6492,6 +6657,7 @@
       "unit": "mo"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6519,6 +6685,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6546,6 +6713,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6573,6 +6741,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6600,6 +6769,7 @@
       "unit": "mo"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6627,6 +6797,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6654,6 +6825,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6681,6 +6853,7 @@
       "unit": "mo"
     },
     "weight": 8,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6708,6 +6881,7 @@
       "unit": "mo"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6735,6 +6909,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6762,6 +6937,7 @@
       "unit": "mo"
     },
     "weight": 5,
+    "weight_unit": "lb",
     "desc": [
       "Questi strumenti speciali includono gli oggetti necessari per praticare un'arte o un mestiere. La tabella contiene alcuni esempi dei tipi di strumento più comuni, ognuno dei quali fornisce gli oggetti relativi a un singolo tipo di mestiere. La competenza in un set di strumenti da artigiano consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata usando gli strumenti del suo mestiere. Ogni tipo di strumenti da artigiano richiede una competenza separata."
     ]
@@ -6789,6 +6965,7 @@
       "unit": "ma"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Questo strumento comprende un assortimento di elementi di gioco, tra cui dadi e mazzi di carte (per giochi come Tre Draghi al Buio). Alcuni esempi comuni compaiono nella tabella \"Strumenti\", ma esistono anche giochi di altro tipo. Se un personaggio è competente in un gioco, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua quando gioca una partita a quel gioco. Ogni tipo di gioco richiede una competenza separata."
     ]
@@ -6816,6 +6993,7 @@
       "unit": "ma"
     },
     "weight": 0,
+    "weight_unit": "lb",
     "desc": [
       "Questo strumento comprende un assortimento di elementi di gioco, tra cui dadi e mazzi di carte (per giochi come Tre Draghi al Buio). Alcuni esempi comuni compaiono nella tabella \"Strumenti\", ma esistono anche giochi di altro tipo. Se un personaggio è competente in un gioco, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua quando gioca una partita a quel gioco. Ogni tipo di gioco richiede una competenza separata."
     ],
@@ -6844,6 +7022,7 @@
       "unit": "mo"
     },
     "weight": 6,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -6871,6 +7050,7 @@
       "unit": "mo"
     },
     "weight": 3,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -6898,6 +7078,7 @@
       "unit": "mo"
     },
     "weight": 10,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ],
@@ -6926,6 +7107,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -6953,6 +7135,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -6980,6 +7163,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -7007,6 +7191,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -7034,6 +7219,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -7061,6 +7247,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -7088,6 +7275,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Alcuni dei tipi più comuni di strumento musicale sono indicati nella tabella come esempi. Se un personaggio è competente in un determinato strumento musicale, può aggiungere il suo bonus di competenza alle prove di caratteristica che effettua per suonare con quello strumento. Un bardo può usare uno strumento musicale come focus da incantatore. Ogni tipo di strumento musicale richiede una competenza separata."
     ]
@@ -7115,6 +7303,7 @@
       "unit": "mo"
     },
     "weight": 2,
+    "weight_unit": "lb",
     "desc": [
       "Questa serie di strumenti viene usata per navigare in mare. La competenza negli strumenti da navigatore consente a un personaggio di tracciare la rotta di una nave e di seguire le carte nautiche. Questi strumenti consentono inoltre a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata per evitare di smarrirsi in mare."
     ]
@@ -7142,6 +7331,7 @@
       "unit": "mo"
     },
     "weight": 1,
+    "weight_unit": "lb",
     "desc": [
       "Questo set di arnesi include una piccola lima, una serie di grimaldelli, uno specchietto montato su una maniglia di metallo, un paio di forbicine e un paio di pinze. La competenza in questi oggetti consente a un personaggio di aggiungere il proprio bonus di competenza a ogni prova di caratteristica effettuata per disattivare trappole o scassinare serrature."
     ]
@@ -7421,6 +7611,7 @@
       "unit": "mo"
     },
     "weight": 16,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7448,6 +7639,7 @@
       "unit": "mo"
     },
     "weight": 20,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7475,6 +7667,7 @@
       "unit": "mo"
     },
     "weight": 26,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7502,6 +7695,7 @@
       "unit": "mo"
     },
     "weight": 24,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7529,6 +7723,7 @@
       "unit": "mo"
     },
     "weight": 40,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7556,6 +7751,7 @@
       "unit": "mo"
     },
     "weight": 90,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7583,6 +7779,7 @@
       "unit": "mo"
     },
     "weight": 40,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7610,6 +7807,7 @@
       "unit": "mo"
     },
     "weight": 80,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7637,6 +7835,7 @@
       "unit": "mo"
     },
     "weight": 80,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7664,6 +7863,7 @@
       "unit": "mo"
     },
     "weight": 110,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7691,6 +7891,7 @@
       "unit": "mo"
     },
     "weight": 120,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7718,6 +7919,7 @@
       "unit": "mo"
     },
     "weight": 130,
+    "weight_unit": "lb",
     "desc": [
       "Una bardatura è un'armatura concepita per proteggere testa, collo, petto e corpo di un animale. Ogni tipo di armatura elencato nella tabella \"Armature\" può essere acquistata come bardatura. Il costo è pari al quadruplo dell'armatura equivalente fabbricata per gli umanoidi, mentre il peso è pari al doppio."
     ]
@@ -7744,7 +7946,8 @@
       "quantity": 2,
       "unit": "mo"
     },
-    "weight": 1
+    "weight": 1,
+    "weight_unit": "lb"
   },
   {
     "slug": "carriage",
@@ -7772,7 +7975,8 @@
       "quantity": 100,
       "unit": "mo"
     },
-    "weight": 600
+    "weight": 600,
+    "weight_unit": "lb"
   },
   {
     "slug": "cart",
@@ -7800,7 +8004,8 @@
       "quantity": 15,
       "unit": "mo"
     },
-    "weight": 200
+    "weight": 200,
+    "weight_unit": "lb"
   },
   {
     "slug": "chariot",
@@ -7828,7 +8033,8 @@
       "quantity": 250,
       "unit": "mo"
     },
-    "weight": 100
+    "weight": 100,
+    "weight_unit": "lb"
   },
   {
     "slug": "animal-feed-1-day",
@@ -7852,7 +8058,8 @@
       "quantity": 5,
       "unit": "mr"
     },
-    "weight": 10
+    "weight": 10,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddle-exotic",
@@ -7877,6 +8084,7 @@
       "unit": "mo"
     },
     "weight": 50,
+    "weight_unit": "lb",
     "desc": [
       "Per cavalcare una cavalcatura acquatica o volante è necessaria una sella esotica."
     ]
@@ -7904,6 +8112,7 @@
       "unit": "mo"
     },
     "weight": 30,
+    "weight_unit": "lb",
     "desc": [
       "Una sella militare sostiene il cavaliere e lo aiuta a rimanere in sella durante una battaglia. Conferisce vantaggio alle prove effettuate per non cadere dalla cavalcatura."
     ]
@@ -7930,7 +8139,8 @@
       "quantity": 5,
       "unit": "mo"
     },
-    "weight": 15
+    "weight": 15,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddle-riding",
@@ -7954,7 +8164,8 @@
       "quantity": 10,
       "unit": "mo"
     },
-    "weight": 25
+    "weight": 25,
+    "weight_unit": "lb"
   },
   {
     "slug": "saddlebags",
@@ -7978,7 +8189,8 @@
       "quantity": 4,
       "unit": "mo"
     },
-    "weight": 8
+    "weight": 8,
+    "weight_unit": "lb"
   },
   {
     "slug": "sled",
@@ -8006,7 +8218,8 @@
       "quantity": 20,
       "unit": "mo"
     },
-    "weight": 300
+    "weight": 300,
+    "weight_unit": "lb"
   },
   {
     "slug": "stabling-1-day",
@@ -8030,7 +8243,8 @@
       "quantity": 5,
       "unit": "ma"
     },
-    "weight": 0
+    "weight": 0,
+    "weight_unit": "lb"
   },
   {
     "slug": "wagon",
@@ -8058,7 +8272,8 @@
       "quantity": 35,
       "unit": "mo"
     },
-    "weight": 400
+    "weight": 400,
+    "weight_unit": "lb"
   },
   {
     "slug": "galley",

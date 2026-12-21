@@ -132,3 +132,21 @@ func TestListCombatFacetsRespectSameEventFilters(t *testing.T) {
 		t.Errorf("half_on_save=false = %v, %v", result, err)
 	}
 }
+
+func TestEquipmentMeasurementsRetainLocalWeightsAndCanonicalCurrency(t *testing.T) {
+	rows := sourceRecords(t, "5.5e", "equipment", "Equipment", "chariot")
+	s := New("5.5e", func(context.Context) ([]Record, error) { return rows, nil }, nil)
+	for _, tc := range []struct {
+		lang, unit string
+		weight     float64
+	}{{"it", "kg", 50}, {"en", "lb", 100}} {
+		got, err := s.Get(cataloglanguage.WithLanguage(t.Context(), tc.lang), &pb.GetRequest{Reference: &pb.Reference{Kind: "equipment", Slug: "chariot"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		e := got.Resource.Mechanics.Equipment
+		if e.Weight.Unit != tc.unit || e.Weight.Quantity != tc.weight || e.Cost.Unit != "gp" {
+			t.Errorf("%s equipment = %v", tc.lang, e)
+		}
+	}
+}

@@ -3892,6 +3892,9 @@
           "weight": {
             "format": "double",
             "type": "number"
+          },
+          "weight_unit": {
+            "type": "string"
           }
         },
         "type": "object"
