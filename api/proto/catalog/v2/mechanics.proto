@@ -83,12 +83,14 @@ message Activation {
 message Cost {
   string resource = 1;
   Value amount = 2;
+  string when = 3;
 }
 message DC {
   oneof value {
     int32 fixed = 1;
     bool casting = 2;
   }
+  string add_statistic = 3;
 }
 message Save {
   string ability = 1;
@@ -194,6 +196,7 @@ message Event {
   bool partial = 8;
   string note = 9;
   string success = 10;
+  repeated Cost costs = 11;
 }
 message Recovery {
   string when = 1;
@@ -256,6 +259,7 @@ message Choice {
   string timing = 5;
   Dice roll = 6;
   bool up_to = 7;
+  repeated Cost costs = 8;
 }
 message ActionUse {
   string action_id = 1;

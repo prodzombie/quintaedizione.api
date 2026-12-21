@@ -84,10 +84,17 @@ func TestCatalogPowerCoverage(t *testing.T) {
 								return
 							}
 						case *v2.Cost:
-							if !resources[v.Resource] {
+							if _, ok := resources[v.Resource]; !ok {
 								t.Errorf("%s unknown cost %s", key, v.Resource)
 							}
+							resources[v.Resource] = false
 						case *v2.Grant:
+							if id := v.GetCast().GetResource(); id != "" {
+								if _, ok := resources[id]; !ok {
+									t.Errorf("%s invalid resource %s", key, id)
+								}
+								resources[id] = false
+							}
 							covered = covered || v.Grant != nil
 						case *v2.Effect:
 							covered = covered || v.Effect != nil
@@ -113,6 +120,11 @@ func TestCatalogPowerCoverage(t *testing.T) {
 						})
 					}
 					check(m.ProtoReflect())
+					for _, r := range m.Resources {
+						if resources[r.Id] {
+							t.Errorf("%s resource %s has no linked use", key, r.Id)
+						}
+					}
 					if !covered {
 						t.Errorf("%s lacks a structured outcome", key)
 					}

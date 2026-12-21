@@ -969,6 +969,7 @@ type Cost struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
 	Amount        *Value                 `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	When          string                 `protobuf:"bytes,3,opt,name=when,proto3" json:"when,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1017,6 +1018,13 @@ func (x *Cost) GetAmount() *Value {
 	return nil
 }
 
+func (x *Cost) GetWhen() string {
+	if x != nil {
+		return x.When
+	}
+	return ""
+}
+
 type DC struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Value:
@@ -1024,6 +1032,7 @@ type DC struct {
 	//	*DC_Fixed
 	//	*DC_Casting
 	Value         isDC_Value `protobuf_oneof:"value"`
+	AddStatistic  string     `protobuf:"bytes,3,opt,name=add_statistic,json=addStatistic,proto3" json:"add_statistic,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1081,6 +1090,13 @@ func (x *DC) GetCasting() bool {
 		}
 	}
 	return false
+}
+
+func (x *DC) GetAddStatistic() string {
+	if x != nil {
+		return x.AddStatistic
+	}
+	return ""
 }
 
 type isDC_Value interface {
@@ -2219,6 +2235,7 @@ type Event struct {
 	Partial       bool                   `protobuf:"varint,8,opt,name=partial,proto3" json:"partial,omitempty"`
 	Note          string                 `protobuf:"bytes,9,opt,name=note,proto3" json:"note,omitempty"`
 	Success       string                 `protobuf:"bytes,10,opt,name=success,proto3" json:"success,omitempty"`
+	Costs         []*Cost                `protobuf:"bytes,11,rep,name=costs,proto3" json:"costs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2321,6 +2338,13 @@ func (x *Event) GetSuccess() string {
 		return x.Success
 	}
 	return ""
+}
+
+func (x *Event) GetCosts() []*Cost {
+	if x != nil {
+		return x.Costs
+	}
+	return nil
 }
 
 type Recovery struct {
@@ -2906,6 +2930,7 @@ type Choice struct {
 	Timing        string                 `protobuf:"bytes,5,opt,name=timing,proto3" json:"timing,omitempty"`
 	Roll          *Dice                  `protobuf:"bytes,6,opt,name=roll,proto3" json:"roll,omitempty"`
 	UpTo          bool                   `protobuf:"varint,7,opt,name=up_to,json=upTo,proto3" json:"up_to,omitempty"`
+	Costs         []*Cost                `protobuf:"bytes,8,rep,name=costs,proto3" json:"costs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2987,6 +3012,13 @@ func (x *Choice) GetUpTo() bool {
 		return x.UpTo
 	}
 	return false
+}
+
+func (x *Choice) GetCosts() []*Cost {
+	if x != nil {
+		return x.Costs
+	}
+	return nil
 }
 
 type ActionUse struct {
@@ -3840,13 +3872,15 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\atrigger\x18\x03 \x01(\tR\atrigger\x12&\n" +
 	"\x05costs\x18\x04 \x03(\v2\x10.catalog.v2.CostR\x05costs\x12\x16\n" +
 	"\x06ritual\x18\x05 \x01(\bR\x06ritual\x12\x12\n" +
-	"\x04text\x18\x06 \x01(\tR\x04text\"M\n" +
+	"\x04text\x18\x06 \x01(\tR\x04text\"a\n" +
 	"\x04Cost\x12\x1a\n" +
 	"\bresource\x18\x01 \x01(\tR\bresource\x12)\n" +
-	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\"A\n" +
+	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\x12\x12\n" +
+	"\x04when\x18\x03 \x01(\tR\x04when\"f\n" +
 	"\x02DC\x12\x16\n" +
 	"\x05fixed\x18\x01 \x01(\x05H\x00R\x05fixed\x12\x1a\n" +
-	"\acasting\x18\x02 \x01(\bH\x00R\acastingB\a\n" +
+	"\acasting\x18\x02 \x01(\bH\x00R\acasting\x12#\n" +
+	"\radd_statistic\x18\x03 \x01(\tR\faddStatisticB\a\n" +
 	"\x05value\"@\n" +
 	"\x04Save\x12\x18\n" +
 	"\aability\x18\x01 \x01(\tR\aability\x12\x1e\n" +
@@ -3938,7 +3972,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x05Limit\x12\x14\n" +
 	"\x05times\x18\x01 \x01(\x05R\x05times\x12\x10\n" +
 	"\x03per\x18\x02 \x01(\tR\x03per\x12\x14\n" +
-	"\x05scope\x18\x03 \x01(\tR\x05scope\"\x9f\x02\n" +
+	"\x05scope\x18\x03 \x01(\tR\x05scope\"\xc7\x02\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04when\x18\x02 \x01(\tR\x04when\x12\x12\n" +
@@ -3950,7 +3984,8 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\apartial\x18\b \x01(\bR\apartial\x12\x12\n" +
 	"\x04note\x18\t \x01(\tR\x04note\x12\x18\n" +
 	"\asuccess\x18\n" +
-	" \x01(\tR\asuccess\"\x82\x01\n" +
+	" \x01(\tR\asuccess\x12&\n" +
+	"\x05costs\x18\v \x03(\v2\x10.catalog.v2.CostR\x05costs\"\x82\x01\n" +
 	"\bRecovery\x12\x12\n" +
 	"\x04when\x18\x01 \x01(\tR\x04when\x12)\n" +
 	"\x06amount\x18\x02 \x01(\v2\x11.catalog.v2.ValueR\x06amount\x12&\n" +
@@ -4006,7 +4041,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x04name\x18\v \x01(\tR\x04name\x12)\n" +
 	"\x06events\x18\f \x03(\v2\x11.catalog.v2.EventR\x06events\x12\x0e\n" +
 	"\x02id\x18\r \x01(\tR\x02id\x12\x18\n" +
-	"\aresults\x18\x0e \x03(\x05R\aresults\"\xe6\x01\n" +
+	"\aresults\x18\x0e \x03(\x05R\aresults\"\x8e\x02\n" +
 	"\x06Choice\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\x12/\n" +
 	"\aoptions\x18\x02 \x03(\v2\x15.catalog.v2.SelectionR\aoptions\x12\x0e\n" +
@@ -4016,7 +4051,8 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"repeatable\x88\x01\x01\x12\x16\n" +
 	"\x06timing\x18\x05 \x01(\tR\x06timing\x12$\n" +
 	"\x04roll\x18\x06 \x01(\v2\x10.catalog.v2.DiceR\x04roll\x12\x13\n" +
-	"\x05up_to\x18\a \x01(\bR\x04upToB\r\n" +
+	"\x05up_to\x18\a \x01(\bR\x04upTo\x12&\n" +
+	"\x05costs\x18\b \x03(\v2\x10.catalog.v2.CostR\x05costsB\r\n" +
 	"\v_repeatable\"\xb7\x01\n" +
 	"\tActionUse\x12\x1b\n" +
 	"\taction_id\x18\x01 \x01(\tR\bactionId\x12\x14\n" +
@@ -4232,77 +4268,79 @@ var file_catalog_v2_mechanics_proto_depIdxs = []int32{
 	18,  // 49: catalog.v2.Event.check:type_name -> catalog.v2.Check
 	27,  // 50: catalog.v2.Event.effects:type_name -> catalog.v2.Effect
 	28,  // 51: catalog.v2.Event.limit:type_name -> catalog.v2.Limit
-	4,   // 52: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
-	4,   // 53: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
-	30,  // 54: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
-	29,  // 55: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
-	0,   // 56: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
-	14,  // 57: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
-	32,  // 58: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
-	33,  // 59: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
-	0,   // 60: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
-	25,  // 61: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
-	8,   // 62: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
-	12,  // 63: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
-	34,  // 64: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
-	37,  // 65: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
-	35,  // 66: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
-	0,   // 67: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
-	27,  // 68: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
-	8,   // 69: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
-	36,  // 70: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
-	3,   // 71: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
-	29,  // 72: catalog.v2.Selection.events:type_name -> catalog.v2.Event
-	35,  // 73: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
-	2,   // 74: catalog.v2.Choice.roll:type_name -> catalog.v2.Dice
-	0,   // 75: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
-	4,   // 76: catalog.v2.ActionUse.count_formula:type_name -> catalog.v2.Value
-	12,  // 77: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
-	29,  // 78: catalog.v2.Action.events:type_name -> catalog.v2.Event
-	37,  // 79: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
-	36,  // 80: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
-	34,  // 81: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
-	0,   // 82: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
-	0,   // 83: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
-	8,   // 84: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
-	4,   // 85: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
-	39,  // 86: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
-	2,   // 87: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
-	40,  // 88: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
-	40,  // 89: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
-	40,  // 90: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
-	40,  // 91: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
-	0,   // 92: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
-	3,   // 93: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
-	3,   // 94: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
-	3,   // 95: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
-	3,   // 96: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
-	21,  // 97: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
-	21,  // 98: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
-	0,   // 99: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
-	0,   // 100: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
-	12,  // 101: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
-	11,  // 102: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
-	29,  // 103: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
-	20,  // 104: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
-	31,  // 105: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
-	34,  // 106: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
-	25,  // 107: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
-	36,  // 108: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
-	8,   // 109: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
-	7,   // 110: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
-	38,  // 111: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
-	41,  // 112: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
-	42,  // 113: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
-	3,   // 114: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
-	40,  // 115: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
-	32,  // 116: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
-	0,   // 117: catalog.v2.Mechanics.base_equipment:type_name -> catalog.v2.Reference
-	118, // [118:118] is the sub-list for method output_type
-	118, // [118:118] is the sub-list for method input_type
-	118, // [118:118] is the sub-list for extension type_name
-	118, // [118:118] is the sub-list for extension extendee
-	0,   // [0:118] is the sub-list for field type_name
+	13,  // 52: catalog.v2.Event.costs:type_name -> catalog.v2.Cost
+	4,   // 53: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
+	4,   // 54: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
+	30,  // 55: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
+	29,  // 56: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
+	0,   // 57: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
+	14,  // 58: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
+	32,  // 59: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
+	33,  // 60: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
+	0,   // 61: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
+	25,  // 62: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
+	8,   // 63: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
+	12,  // 64: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
+	34,  // 65: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
+	37,  // 66: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
+	35,  // 67: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
+	0,   // 68: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
+	27,  // 69: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
+	8,   // 70: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
+	36,  // 71: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
+	3,   // 72: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
+	29,  // 73: catalog.v2.Selection.events:type_name -> catalog.v2.Event
+	35,  // 74: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
+	2,   // 75: catalog.v2.Choice.roll:type_name -> catalog.v2.Dice
+	13,  // 76: catalog.v2.Choice.costs:type_name -> catalog.v2.Cost
+	0,   // 77: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
+	4,   // 78: catalog.v2.ActionUse.count_formula:type_name -> catalog.v2.Value
+	12,  // 79: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
+	29,  // 80: catalog.v2.Action.events:type_name -> catalog.v2.Event
+	37,  // 81: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
+	36,  // 82: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
+	34,  // 83: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
+	0,   // 84: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
+	0,   // 85: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
+	8,   // 86: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
+	4,   // 87: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
+	39,  // 88: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
+	2,   // 89: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
+	40,  // 90: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
+	40,  // 91: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
+	40,  // 92: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
+	40,  // 93: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
+	0,   // 94: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
+	3,   // 95: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
+	3,   // 96: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
+	3,   // 97: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
+	3,   // 98: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
+	21,  // 99: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
+	21,  // 100: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
+	0,   // 101: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
+	0,   // 102: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
+	12,  // 103: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
+	11,  // 104: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
+	29,  // 105: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
+	20,  // 106: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
+	31,  // 107: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
+	34,  // 108: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
+	25,  // 109: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
+	36,  // 110: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
+	8,   // 111: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
+	7,   // 112: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
+	38,  // 113: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
+	41,  // 114: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
+	42,  // 115: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
+	3,   // 116: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
+	40,  // 117: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
+	32,  // 118: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
+	0,   // 119: catalog.v2.Mechanics.base_equipment:type_name -> catalog.v2.Reference
+	120, // [120:120] is the sub-list for method output_type
+	120, // [120:120] is the sub-list for method input_type
+	120, // [120:120] is the sub-list for extension type_name
+	120, // [120:120] is the sub-list for extension extendee
+	0,   // [0:120] is the sub-list for field type_name
 }
 
 func init() { file_catalog_v2_mechanics_proto_init() }

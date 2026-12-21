@@ -766,6 +766,12 @@
       },
       "Choice": {
         "properties": {
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/Cost"
+            },
+            "type": "array"
+          },
           "count": {
             "format": "int32",
             "type": "integer"
@@ -812,6 +818,9 @@
           },
           "resource": {
             "type": "string"
+          },
+          "when": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -850,6 +859,9 @@
           }
         ],
         "properties": {
+          "add_statistic": {
+            "type": "string"
+          },
           "casting": {
             "type": "boolean"
           },
@@ -1197,6 +1209,12 @@
           },
           "check": {
             "$ref": "#/components/schemas/Check"
+          },
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/Cost"
+            },
+            "type": "array"
           },
           "effects": {
             "items": {

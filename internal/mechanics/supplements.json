@@ -939,7 +939,15 @@
         ],
         "activations": [
           {
-            "economy": "bonus_action"
+            "economy": "bonus_action",
+            "costs": [
+              {
+                "resource": "minutes",
+                "amount": {
+                  "statistic": "minutes_used"
+                }
+              }
+            ]
           }
         ]
       },
@@ -6328,7 +6336,16 @@
                   "fixed": 15
                 }
               }
-            }
+            },
+            "costs": [
+              {
+                "resource": "charges",
+                "amount": {
+                  "fixed": 1
+                },
+                "when": "target_slain"
+              }
+            ]
           }
         ]
       },
@@ -17978,6 +17995,19 @@
               }
             ]
           }
+        ],
+        "activations": [
+          {
+            "economy": "no_action",
+            "costs": [
+              {
+                "resource": "minutes",
+                "amount": {
+                  "statistic": "minutes_used"
+                }
+              }
+            ]
+          }
         ]
       },
       "wings-of-flying": {
@@ -23314,7 +23344,15 @@
                 "end": "one_duplicate"
               }
             ],
-            "partial": true
+            "partial": true,
+            "costs": [
+              {
+                "resource": "duplicates",
+                "amount": {
+                  "fixed": 1
+                }
+              }
+            ]
           }
         ],
         "statistics": [
@@ -24197,7 +24235,15 @@
         ],
         "activations": [
           {
-            "economy": "bonus_action"
+            "economy": "bonus_action",
+            "costs": [
+              {
+                "resource": "minutes",
+                "amount": {
+                  "statistic": "minutes_used"
+                }
+              }
+            ]
           }
         ]
       },
@@ -30870,7 +30916,16 @@
                   "fixed": 15
                 }
               }
-            }
+            },
+            "costs": [
+              {
+                "resource": "charges",
+                "amount": {
+                  "fixed": 1
+                },
+                "when": "target_slain"
+              }
+            ]
           }
         ]
       },
@@ -37660,6 +37715,58 @@
               "kind": "classes",
               "slug": "wizard"
             }
+          }
+        ],
+        "events": [
+          {
+            "when": "cast_unknown_spell",
+            "target": "self",
+            "check": {
+              "actor": "self",
+              "ability": {
+                "ability": "int",
+                "proficiency": {
+                  "kind": "skills",
+                  "slug": "arcana"
+                },
+                "dc": {
+                  "fixed": 10,
+                  "add_statistic": "spell_level"
+                }
+              }
+            },
+            "effects": [
+              {
+                "outcome": "success",
+                "rule": {
+                  "kind": "cast",
+                  "subject": "unknown_wizard_spell",
+                  "parameters": [
+                    {
+                      "statistic": "minimum_level",
+                      "value": {
+                        "fixed": 1
+                      }
+                    },
+                    {
+                      "statistic": "requires_spell_slot",
+                      "value": {
+                        "flag": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "costs": [
+              {
+                "resource": "unknown_spell",
+                "amount": {
+                  "fixed": 1
+                },
+                "when": "success"
+              }
+            ]
           }
         ]
       },
@@ -47918,7 +48025,16 @@
                   6
                 ]
               }
-            }
+            },
+            "costs": [
+              {
+                "resource": "duplicates",
+                "amount": {
+                  "fixed": 1
+                },
+                "when": "success"
+              }
+            ]
           }
         ],
         "resources": [
