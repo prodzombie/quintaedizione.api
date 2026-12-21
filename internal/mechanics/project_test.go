@@ -47,3 +47,12 @@ func TestHealingWithCastingModifier(t *testing.T) {
 		t.Fatalf("average = %v, %v", n, ok)
 	}
 }
+
+func TestNativeCastingBelongsToOneAction(t *testing.T) {
+	m := Project("5e", "en", "monsters", map[string]any{
+		"special_abilities": []any{map[string]any{"id": "casting", "spellcasting": map[string]any{"spells": []any{map[string]any{"slug": "light"}}}}},
+	})
+	if len(m.Grants) != 0 || len(m.Actions[0].Grants) != 1 || m.Actions[0].Grants[0].GetCast().GetSpell().GetSlug() != "light" {
+		t.Fatalf("native grants = %v", m)
+	}
+}

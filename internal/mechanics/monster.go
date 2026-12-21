@@ -229,6 +229,5 @@ func projectCasting(m *v2.Mechanics, act *v2.Action, o object) {
 			g.Activation.Costs = []*v2.Cost{{Resource: cast.Resource, Amount: fixed(1)}}
 		}
 		act.Grants = append(act.Grants, g)
-		m.Grants = append(m.Grants, g)
 	}
 }
