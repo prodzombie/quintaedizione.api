@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
 
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	"github.com/prodzombie/quintaedizione.api/internal/magicitems"
@@ -34,28 +35,44 @@ func (r *MongoRepository) GetByID(ctx context.Context, slug string) (*magicitems
 		return nil, fmt.Errorf("get magic item %q from MongoDB: %w", slug, err)
 	}
 
-	variants := make([]magicitems.Reference, 0, len(record.Data.Variants))
-	for _, reference := range record.Data.Variants {
+	return projectSource(record.Slug, record.Data), nil
+}
+
+func DecodeSource(slug string, source bson.M) (*magicitems.MagicItem, error) {
+	encoded, err := bson.Marshal(source)
+	if err != nil {
+		return nil, err
+	}
+	var data mongoMagicItem
+	if err = bson.Unmarshal(encoded, &data); err != nil {
+		return nil, err
+	}
+	return projectSource(slug, data), nil
+}
+
+func projectSource(slug string, data mongoMagicItem) *magicitems.MagicItem {
+	variants := make([]magicitems.Reference, 0, len(data.Variants))
+	for _, reference := range data.Variants {
 		variants = append(variants, reference.toDomain())
 	}
 	result := magicitems.MagicItem{
-		Slug:              record.Slug,
-		Name:              record.Data.Name,
-		Description:       record.Data.Description,
-		EquipmentCategory: record.Data.EquipmentCategory.toDomain(),
-		Rarity:            magicitems.Rarity{Name: record.Data.Rarity.Name},
-		Variants:          magicitems.Variants{IsVariant: record.Data.Variant, Entries: variants},
-		Image:             record.Data.Image,
-		LimitedTo:         record.Data.LimitedTo,
+		Slug:              slug,
+		Name:              data.Name,
+		Description:       data.Description,
+		EquipmentCategory: data.EquipmentCategory.toDomain(),
+		Rarity:            magicitems.Rarity{Name: data.Rarity.Name},
+		Variants:          magicitems.Variants{IsVariant: data.Variant, Entries: variants},
+		Image:             data.Image,
+		LimitedTo:         data.LimitedTo,
 	}
-	if record.Data.Attunement != nil {
-		result.Attunement = &magicitems.Attunement{Required: *record.Data.Attunement}
+	if data.Attunement != nil {
+		result.Attunement = &magicitems.Attunement{Required: *data.Attunement}
 		if result.Attunement.Required {
 			result.Attunement.Restriction = result.LimitedTo
 			result.LimitedTo = nil
 		}
 	}
-	return &result, nil
+	return &result
 }
 
 type mongoReference struct {

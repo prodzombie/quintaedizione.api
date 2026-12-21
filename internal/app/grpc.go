@@ -9,6 +9,7 @@ import (
 	alignmentsv1 "github.com/prodzombie/quintaedizione.api/api/proto/alignments/v1"
 	ancestryv1 "github.com/prodzombie/quintaedizione.api/api/proto/ancestry/v1"
 	backgroundsv1 "github.com/prodzombie/quintaedizione.api/api/proto/backgrounds/v1"
+	catalogv2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 	classesv1 "github.com/prodzombie/quintaedizione.api/api/proto/classes/v1"
 	conditionsv1 "github.com/prodzombie/quintaedizione.api/api/proto/conditions/v1"
 	damagetypesv1 "github.com/prodzombie/quintaedizione.api/api/proto/damagetypes/v1"
@@ -65,6 +66,7 @@ func (a *App) NewGRPCServer() *platformgrpc.Server {
 	rulesv1.RegisterRulesServiceServer(server, rulesin.NewGRPCHandler(a.deps.RulesService, a.catalogList("rules", nil)))
 	spellsv1.RegisterSpellsServiceServer(server, spellsin.NewGRPCHandler(a.deps.SpellsService, a.catalogList("spells", spellsout.ListPredicate)))
 	searchv1.RegisterSearchServiceServer(server, searchin.NewGRPCHandler(a.deps.SearchService))
+	catalogv2.RegisterCatalogServiceServer(server, a.catalogV2)
 	return server
 }
 

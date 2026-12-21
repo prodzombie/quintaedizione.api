@@ -20,7 +20,7 @@ func TestGetProficiency(t *testing.T) {
 		if got != ctx || slug != "light-armor" {
 			t.Fatalf("unexpected lookup context or slug %q", slug)
 		}
-		return &proficiencies.Proficiency{Slug: "light-armor", Name: "Light Armor", Reference: proficiencies.Reference{Slug: "light-armor"}}, nil
+		return &proficiencies.Proficiency{Slug: "light-armor", Name: "Light Armor", Races: &[]proficiencies.Reference{{Slug: "high-elf", Kind: "subraces"}, {Slug: "elf"}}, Reference: proficiencies.Reference{Slug: "light-armor"}}, nil
 	})}
 	resp, err := handler.GetProficiency(ctx, &pb.GetProficiencyRequest{Slug: "light-armor"})
 	if err != nil {
@@ -29,5 +29,9 @@ func TestGetProficiency(t *testing.T) {
 	detail := resp.GetProficiency()
 	if detail.GetSlug() != "light-armor" || detail.GetName() != "Light Armor" || detail.GetSubject().GetReference().GetSlug() != "light-armor" {
 		t.Fatalf("GetProficiency = %v, want Light Armor with reference_slug %q", detail, "light-armor")
+	}
+	races := detail.GetGrantedBy().GetRaces()
+	if len(races) != 2 || races[0].GetKind() != "subraces" || races[1].Kind != nil {
+		t.Fatalf("grantors = %v, want explicit subraces kind only on High Elf", races)
 	}
 }

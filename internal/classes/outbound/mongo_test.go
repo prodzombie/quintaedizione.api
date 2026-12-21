@@ -142,9 +142,7 @@ func TestTypedMongoFieldsCoverClassAndSubclassCorpora(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		t.Run(edition, func(t *testing.T) {
 			classRecords := loadSourceCorpus(t, edition, "5e-SRD-Classes.json")
-			for _, source := range classRecords {
-				normalized := normalizeSourceRecord(source)
-				data := normalized.(map[string]any)
+			for _, data := range classRecords {
 				record := decodeClassRecord(t, data)
 				encoded, err := json.Marshal(record.ClassFields)
 				if err != nil {
@@ -154,13 +152,11 @@ func TestTypedMongoFieldsCoverClassAndSubclassCorpora(t *testing.T) {
 				if err := json.Unmarshal(encoded, &fields); err != nil {
 					t.Fatalf("decode typed class fields for %v: %v", data["slug"], err)
 				}
-				assertTypedSourceKeys(t, data, fields, "slug", "name", "hit_die")
+				assertTypedSourceKeys(t, data, fields, "slug", "name", "hit_die", "spell_list_declared")
 			}
 
 			subclassRecords := loadSourceCorpus(t, edition, "5e-SRD-Subclasses.json")
-			for _, source := range subclassRecords {
-				normalized := normalizeSourceRecord(source)
-				data := normalized.(map[string]any)
+			for _, data := range subclassRecords {
 				record := decodeSubclassRecord(t, data)
 				encoded, err := json.Marshal(record.SubclassFields)
 				if err != nil {
@@ -188,31 +184,6 @@ func loadSourceCorpus(t *testing.T, edition, filename string) []map[string]any {
 		t.Fatalf("decode %s: %v", path, err)
 	}
 	return records
-}
-
-func normalizeSourceRecord(value any) any {
-	switch value := value.(type) {
-	case map[string]any:
-		result := make(map[string]any, len(value))
-		for key, item := range value {
-			if key == "url" || key == "class_levels" {
-				continue
-			}
-			if key == "index" {
-				key = "slug"
-			}
-			result[key] = normalizeSourceRecord(item)
-		}
-		return result
-	case []any:
-		result := make([]any, len(value))
-		for i, item := range value {
-			result[i] = normalizeSourceRecord(item)
-		}
-		return result
-	default:
-		return value
-	}
 }
 
 func decodeClassRecord(t *testing.T, data map[string]any) classes.Class {

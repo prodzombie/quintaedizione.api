@@ -1,80 +1,67 @@
 [
   {
-    "index": "acid",
+    "slug": "acid",
     "name": "Acid",
-    "description": "Corrosive liquids, digestive enzymes",
-    "url": "/api/2024/damage-types/acid"
+    "description": "Corrosive liquids, digestive enzymes"
   },
   {
-    "index": "bludgeoning",
+    "slug": "bludgeoning",
     "name": "Bludgeoning",
-    "description": "Blunt objects, constriction, falling",
-    "url": "/api/2024/damage-types/bludgeoning"
+    "description": "Blunt objects, constriction, falling"
   },
   {
-    "index": "cold",
+    "slug": "cold",
     "name": "Cold",
-    "description": "Freezing water, icy blasts",
-    "url": "/api/2024/damage-types/cold"
+    "description": "Freezing water, icy blasts"
   },
   {
-    "index": "fire",
+    "slug": "fire",
     "name": "Fire",
-    "description": "Flames, unbearable heat",
-    "url": "/api/2024/damage-types/fire"
+    "description": "Flames, unbearable heat"
   },
   {
-    "index": "force",
+    "slug": "force",
     "name": "Force",
-    "description": "Pure magical energy",
-    "url": "/api/2024/damage-types/force"
+    "description": "Pure magical energy"
   },
   {
-    "index": "lightning",
+    "slug": "lightning",
     "name": "Lightning",
-    "description": "Electricity",
-    "url": "/api/2024/damage-types/lightning"
+    "description": "Electricity"
   },
   {
-    "index": "necrotic",
+    "slug": "necrotic",
     "name": "Necrotic",
-    "description": "Life-draining energy",
-    "url": "/api/2024/damage-types/necrotic"
+    "description": "Life-draining energy"
   },
   {
-    "index": "piercing",
+    "slug": "piercing",
     "name": "Piercing",
-    "description": "Fangs, puncturing objects",
-    "url": "/api/2024/damage-types/piercing"
+    "description": "Fangs, puncturing objects"
   },
   {
-    "index": "poison",
+    "slug": "poison",
     "name": "Poison",
-    "description": "Toxic gas, venom",
-    "url": "/api/2024/damage-types/poison"
+    "description": "Toxic gas, venom"
   },
   {
-    "index": "psychic",
+    "slug": "psychic",
     "name": "Psychic",
-    "description": "Mind-rending energy",
-    "url": "/api/2024/damage-types/psychic"
+    "description": "Mind-rending energy"
   },
   {
-    "index": "radiant",
+    "slug": "radiant",
     "name": "Radiant",
-    "description": "Holy energy, searing radiation",
-    "url": "/api/2024/damage-types/radiant"
+    "description": "Holy energy, searing radiation"
   },
   {
-    "index": "slashing",
+    "slug": "slashing",
     "name": "Slashing",
-    "description": "Claws, cutting objects",
-    "url": "/api/2024/damage-types/slashing"
+    "description": "Claws, cutting objects"
   },
   {
-    "index": "thunder",
+    "slug": "thunder",
     "name": "Thunder",
-    "description": "Concussive sound",
-    "url": "/api/2024/damage-types/thunder"
+    "description": "Concussive sound"
   }
 ]

@@ -57,7 +57,7 @@ func load(dir string) []entry {
 		for _, row := range rows {
 			var parts []string
 			descriptions(row, &parts)
-			docs = append(docs, entry{collection + "/" + row["index"].(string), row["name"].(string), strings.Join(parts, "\n")})
+			docs = append(docs, entry{collection + "/" + row["slug"].(string), row["name"].(string), strings.Join(parts, "\n")})
 		}
 	}
 	sort.Slice(docs, func(i, j int) bool {

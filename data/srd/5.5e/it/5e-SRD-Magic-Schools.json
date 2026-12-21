@@ -1,50 +1,42 @@
 [
   {
-    "index": "abjuration",
+    "slug": "abjuration",
     "name": "Abiurazione",
-    "description": "Previene o inverte gli effetti dannosi",
-    "url": "/api/2024/magic-schools/abjuration"
+    "description": "Previene o inverte gli effetti dannosi"
   },
   {
-    "index": "conjuration",
+    "slug": "conjuration",
     "name": "Evocazione",
-    "description": "Trasporta creature od oggetti",
-    "url": "/api/2024/magic-schools/conjuration"
+    "description": "Trasporta creature od oggetti"
   },
   {
-    "index": "divination",
+    "slug": "divination",
     "name": "Divinazione",
-    "description": "Rivela informazioni",
-    "url": "/api/2024/magic-schools/divination"
+    "description": "Rivela informazioni"
   },
   {
-    "index": "enchantment",
+    "slug": "enchantment",
     "name": "Ammaliamento",
-    "description": "Influenza la mente altrui",
-    "url": "/api/2024/magic-schools/enchantment"
+    "description": "Influenza la mente altrui"
   },
   {
-    "index": "evocation",
+    "slug": "evocation",
     "name": "Invocazione",
-    "description": "Canalizza l'energia per creare effetti spesso distruttivi",
-    "url": "/api/2024/magic-schools/evocation"
+    "description": "Canalizza l'energia per creare effetti spesso distruttivi"
   },
   {
-    "index": "illusion",
+    "slug": "illusion",
     "name": "Illusione",
-    "description": "Inganna la mente o i sensi",
-    "url": "/api/2024/magic-schools/illusion"
+    "description": "Inganna la mente o i sensi"
   },
   {
-    "index": "necromancy",
+    "slug": "necromancy",
     "name": "Necromanzia",
-    "description": "Manipola la vita e la morte",
-    "url": "/api/2024/magic-schools/necromancy"
+    "description": "Manipola la vita e la morte"
   },
   {
-    "index": "transmutation",
+    "slug": "transmutation",
     "name": "Trasmutazione",
-    "description": "Trasforma creature od oggetti",
-    "url": "/api/2024/magic-schools/transmutation"
+    "description": "Trasforma creature od oggetti"
   }
 ]

@@ -1,135 +1,154 @@
 [
   {
-    "index": "common",
+    "slug": "common",
     "name": "Common",
     "type": "Standard",
-    "typical_speakers": ["Humans"],
-    "script": "Common",
-    "url": "/api/2014/languages/common"
+    "typical_speakers": [
+      "Humans"
+    ],
+    "script": "Common"
   },
   {
-    "index": "dwarvish",
+    "slug": "dwarvish",
     "name": "Dwarvish",
     "desc": "Dwarvish is full of hard consonants and guttural sounds.",
     "type": "Standard",
-    "typical_speakers": ["Dwarves"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/dwarvish"
+    "typical_speakers": [
+      "Dwarves"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "elvish",
+    "slug": "elvish",
     "name": "Elvish",
     "desc": "Elvish is fluid, with subtle intonations and intricate grammar. Elven literature is rich and varied, and their songs and poems are famous among other races. Many bards learn their language so they can add Elvish ballads to their repertoires.",
     "type": "Standard",
-    "typical_speakers": ["Elves"],
-    "script": "Elvish",
-    "url": "/api/2014/languages/elvish"
+    "typical_speakers": [
+      "Elves"
+    ],
+    "script": "Elvish"
   },
   {
-    "index": "giant",
+    "slug": "giant",
     "name": "Giant",
     "type": "Standard",
-    "typical_speakers": ["Ogres", "Giants"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/giant"
+    "typical_speakers": [
+      "Ogres",
+      "Giants"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "gnomish",
+    "slug": "gnomish",
     "name": "Gnomish",
     "desc": "The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world.",
     "type": "Standard",
-    "typical_speakers": ["Gnomes"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/gnomish"
+    "typical_speakers": [
+      "Gnomes"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "goblin",
+    "slug": "goblin",
     "name": "Goblin",
     "type": "Standard",
-    "typical_speakers": ["Goblinoids"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/goblin"
+    "typical_speakers": [
+      "Goblinoids"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "halfling",
+    "slug": "halfling",
     "name": "Halfling",
     "desc": "The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong.",
     "type": "Standard",
-    "typical_speakers": ["Halflings"],
-    "script": "Common",
-    "url": "/api/2014/languages/halfling"
+    "typical_speakers": [
+      "Halflings"
+    ],
+    "script": "Common"
   },
   {
-    "index": "orc",
+    "slug": "orc",
     "name": "Orc",
     "desc": "Orc is a harsh, grating language with hard consonants. It has no script of its own but is written in the Dwarvish script.",
     "type": "Standard",
-    "typical_speakers": ["Orcs"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/orc"
+    "typical_speakers": [
+      "Orcs"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "abyssal",
+    "slug": "abyssal",
     "name": "Abyssal",
     "type": "Exotic",
-    "typical_speakers": ["Demons"],
-    "script": "Infernal",
-    "url": "/api/2014/languages/abyssal"
+    "typical_speakers": [
+      "Demons"
+    ],
+    "script": "Infernal"
   },
   {
-    "index": "celestial",
+    "slug": "celestial",
     "name": "Celestial",
     "type": "Exotic",
-    "typical_speakers": ["Celestials"],
-    "script": "Celestial",
-    "url": "/api/2014/languages/celestial"
+    "typical_speakers": [
+      "Celestials"
+    ],
+    "script": "Celestial"
   },
   {
-    "index": "draconic",
+    "slug": "draconic",
     "name": "Draconic",
     "desc": "Draconic is thought to be one of the oldest languages and is often used in the study of magic. The language sounds harsh to most other creatures and includes numerous hard consonants and sibilants.",
     "type": "Exotic",
-    "typical_speakers": ["Dragons", "Dragonborn"],
-    "script": "Draconic",
-    "url": "/api/2014/languages/draconic"
+    "typical_speakers": [
+      "Dragons",
+      "Dragonborn"
+    ],
+    "script": "Draconic"
   },
   {
-    "index": "deep-speech",
+    "slug": "deep-speech",
     "name": "Deep Speech",
     "type": "Exotic",
-    "typical_speakers": ["Aboleths", "Cloakers"],
-    "url": "/api/2014/languages/deep-speech"
+    "typical_speakers": [
+      "Aboleths",
+      "Cloakers"
+    ]
   },
   {
-    "index": "infernal",
+    "slug": "infernal",
     "name": "Infernal",
     "type": "Exotic",
-    "typical_speakers": ["Devils"],
-    "script": "Infernal",
-    "url": "/api/2014/languages/infernal"
+    "typical_speakers": [
+      "Devils"
+    ],
+    "script": "Infernal"
   },
   {
-    "index": "primordial",
+    "slug": "primordial",
     "name": "Primordial",
     "type": "Exotic",
-    "typical_speakers": ["Elementals"],
-    "script": "Dwarvish",
-    "url": "/api/2014/languages/primordial"
+    "typical_speakers": [
+      "Elementals"
+    ],
+    "script": "Dwarvish"
   },
   {
-    "index": "sylvan",
+    "slug": "sylvan",
     "name": "Sylvan",
     "type": "Exotic",
-    "typical_speakers": ["Fey creatures"],
-    "script": "Elvish",
-    "url": "/api/2014/languages/sylvan"
+    "typical_speakers": [
+      "Fey creatures"
+    ],
+    "script": "Elvish"
   },
   {
-    "index": "undercommon",
+    "slug": "undercommon",
     "name": "Undercommon",
     "type": "Exotic",
-    "typical_speakers": ["Underdark traders"],
-    "script": "Elvish",
-    "url": "/api/2014/languages/undercommon"
+    "typical_speakers": [
+      "Underdark traders"
+    ],
+    "script": "Elvish"
   }
 ]

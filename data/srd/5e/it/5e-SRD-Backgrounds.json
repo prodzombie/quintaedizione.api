@@ -1,17 +1,15 @@
 [
   {
-    "index": "acolyte",
+    "slug": "acolyte",
     "name": "Accolito",
     "starting_proficiencies": [
       {
-        "index": "skill-insight",
-        "name": "Abilità: Intuizione",
-        "url": "/api/2014/proficiencies/skill-insight"
+        "slug": "skill-insight",
+        "name": "Abilità: Intuizione"
       },
       {
-        "index": "skill-religion",
-        "name": "Abilità: Religione",
-        "url": "/api/2014/proficiencies/skill-religion"
+        "slug": "skill-religion",
+        "name": "Abilità: Religione"
       }
     ],
     "language_options": {
@@ -19,23 +17,21 @@
       "type": "languages",
       "from": {
         "option_set_type": "resource_list",
-        "resource_list_url": "/api/2014/languages"
+        "all_of_kind": "languages"
       }
     },
     "starting_equipment": [
       {
         "equipment": {
-          "index": "clothes-common",
-          "name": "Abito comune",
-          "url": "/api/2014/equipment/clothes-common"
+          "slug": "clothes-common",
+          "name": "Abito comune"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "pouch",
-          "name": "Borsa",
-          "url": "/api/2014/equipment/pouch"
+          "slug": "pouch",
+          "name": "Borsa"
         },
         "quantity": 1
       }
@@ -51,9 +47,8 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "holy-symbols",
-            "name": "Simboli sacri",
-            "url": "/api/2014/equipment-categories/holy-symbols"
+            "slug": "holy-symbols",
+            "name": "Simboli sacri"
           }
         }
       }
@@ -117,19 +112,16 @@
             "desc": "Tradizione. Le antiche tradizioni di preghiera e sacrificio devono essere conservate e sostenute.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Legale Buono",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Legale Buono"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Legale Neutrale",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Legale Neutrale"
               },
               {
-                "index": "lawful-evil",
-                "name": "Legale Malvagio",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Legale Malvagio"
               }
             ]
           },
@@ -138,19 +130,16 @@
             "desc": "Carità. Cerco sempre di aiutare i bisognosi e non esito a sacrificarmi personalmente.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Legale Buono",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Legale Buono"
               },
               {
-                "index": "neutral-good",
-                "name": "Neutrale Buono",
-                "url": "/api/2014/alignments/neutral-good"
+                "slug": "neutral-good",
+                "name": "Neutrale Buono"
               },
               {
-                "index": "chaotic-good",
-                "name": "Caotico Buono",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Caotico Buono"
               }
             ]
           },
@@ -159,19 +148,16 @@
             "desc": "Cambiamento. Devo contribuire alla diffusione dei mutamenti che gli dèi operano costantemente nel mondo.",
             "alignments": [
               {
-                "index": "chaotic-good",
-                "name": "Caotico Buono",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Caotico Buono"
               },
               {
-                "index": "chaotic-neutral",
-                "name": "Caotico Neutrale",
-                "url": "/api/2014/alignments/chaotic-neutral"
+                "slug": "chaotic-neutral",
+                "name": "Caotico Neutrale"
               },
               {
-                "index": "chaotic-evil",
-                "name": "Caotico Malvagio",
-                "url": "/api/2014/alignments/chaotic-evil"
+                "slug": "chaotic-evil",
+                "name": "Caotico Malvagio"
               }
             ]
           },
@@ -180,19 +166,16 @@
             "desc": "Potere. Spero di riuscire un giorno a raggiungere le posizioni più elevate della gerarchia della mia chiesa.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Legale Buono",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Legale Buono"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Legale Neutrale",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Legale Neutrale"
               },
               {
-                "index": "lawful-evil",
-                "name": "Legale Malvagio",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Legale Malvagio"
               }
             ]
           },
@@ -201,19 +184,16 @@
             "desc": "Fede. Sono profondamente convinto che la mia divinità guidi le mie scelte. Credo quindi che, se mi impegnerò a fondo, le cose non potranno che andare bene.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Legale Buono",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Legale Buono"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Legale Neutrale",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Legale Neutrale"
               },
               {
-                "index": "lawful-evil",
-                "name": "Legale Malvagio",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Legale Malvagio"
               }
             ]
           },
@@ -222,49 +202,40 @@
             "desc": "Ambizione. Cerco di dimostrarmi degno del favore della mia divinità e intervengo per correggere le azioni che vanno contro i suoi insegnamenti.",
             "alignments": [
               {
-                "index": "lawful-good",
-                "name": "Legale Buono",
-                "url": "/api/2014/alignments/lawful-good"
+                "slug": "lawful-good",
+                "name": "Legale Buono"
               },
               {
-                "index": "neutral-good",
-                "name": "Neutrale Buono",
-                "url": "/api/2014/alignments/neutral-good"
+                "slug": "neutral-good",
+                "name": "Neutrale Buono"
               },
               {
-                "index": "chaotic-good",
-                "name": "Caotico Buono",
-                "url": "/api/2014/alignments/chaotic-good"
+                "slug": "chaotic-good",
+                "name": "Caotico Buono"
               },
               {
-                "index": "lawful-neutral",
-                "name": "Legale Neutrale",
-                "url": "/api/2014/alignments/lawful-neutral"
+                "slug": "lawful-neutral",
+                "name": "Legale Neutrale"
               },
               {
-                "index": "neutral",
-                "name": "Neutrale Puro",
-                "url": "/api/2014/alignments/neutral"
+                "slug": "neutral",
+                "name": "Neutrale Puro"
               },
               {
-                "index": "chaotic-neutral",
-                "name": "Caotico Neutrale",
-                "url": "/api/2014/alignments/chaotic-neutral"
+                "slug": "chaotic-neutral",
+                "name": "Caotico Neutrale"
               },
               {
-                "index": "lawful-evil",
-                "name": "Legale Malvagio",
-                "url": "/api/2014/alignments/lawful-evil"
+                "slug": "lawful-evil",
+                "name": "Legale Malvagio"
               },
               {
-                "index": "neutral-evil",
-                "name": "Neutrale Malvagio",
-                "url": "/api/2014/alignments/neutral-evil"
+                "slug": "neutral-evil",
+                "name": "Neutrale Malvagio"
               },
               {
-                "index": "chaotic-evil",
-                "name": "Caotico Malvagio",
-                "url": "/api/2014/alignments/chaotic-evil"
+                "slug": "chaotic-evil",
+                "name": "Caotico Malvagio"
               }
             ]
           }
@@ -336,7 +307,6 @@
           }
         ]
       }
-    },
-    "url": "/api/2014/backgrounds/acolyte"
+    }
   }
 ]

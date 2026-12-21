@@ -1,6 +1,6 @@
 [
   {
-    "index": "barbarian",
+    "slug": "barbarian",
     "name": "Barbarian",
     "hit_die": 12,
     "proficiency_choices": [
@@ -14,49 +14,49 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-animal-handling",
+                "slug": "skill-animal-handling",
                 "name": "Skill: Animal Handling",
-                "url": "/api/2014/proficiencies/skill-animal-handling"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-nature",
+                "slug": "skill-nature",
                 "name": "Skill: Nature",
-                "url": "/api/2014/proficiencies/skill-nature"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-survival",
+                "slug": "skill-survival",
                 "name": "Skill: Survival",
-                "url": "/api/2014/proficiencies/skill-survival"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -65,67 +65,56 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "medium-armor",
-        "name": "Medium Armor",
-        "url": "/api/2014/proficiencies/medium-armor"
+        "slug": "medium-armor",
+        "name": "Medium Armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "martial-weapons",
-        "name": "Martial Weapons",
-        "url": "/api/2014/proficiencies/martial-weapons"
+        "slug": "martial-weapons",
+        "name": "Martial Weapons"
       },
       {
-        "index": "saving-throw-str",
-        "name": "Saving Throw: STR",
-        "url": "/api/2014/proficiencies/saving-throw-str"
+        "slug": "saving-throw-str",
+        "name": "Saving Throw: STR"
       },
       {
-        "index": "saving-throw-con",
-        "name": "Saving Throw: CON",
-        "url": "/api/2014/proficiencies/saving-throw-con"
+        "slug": "saving-throw-con",
+        "name": "Saving Throw: CON"
       }
     ],
     "saving_throws": [
       {
-        "index": "str",
-        "name": "STR",
-        "url": "/api/2014/ability-scores/str"
+        "slug": "str",
+        "name": "STR"
       },
       {
-        "index": "con",
-        "name": "CON",
-        "url": "/api/2014/ability-scores/con"
+        "slug": "con",
+        "name": "CON"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "explorers-pack",
-          "name": "Explorer's Pack",
-          "url": "/api/2014/equipment/explorers-pack"
+          "slug": "explorers-pack",
+          "name": "Explorer's Pack"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "javelin",
-          "name": "Javelin",
-          "url": "/api/2014/equipment/javelin"
+          "slug": "javelin",
+          "name": "Javelin"
         },
         "quantity": 4
       }
@@ -141,10 +130,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "greataxe",
-                "name": "Greataxe",
-                "url": "/api/2014/equipment/greataxe"
+                "slug": "greataxe",
+                "name": "Greataxe"
               }
             },
             {
@@ -156,9 +145,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "martial-melee-weapons",
-                    "name": "Martial Melee Weapons",
-                    "url": "/api/2014/equipment-categories/martial-melee-weapons"
+                    "slug": "martial-melee-weapons",
+                    "name": "Martial Melee Weapons"
                   }
                 }
               }
@@ -176,10 +164,10 @@
             {
               "option_type": "counted_reference",
               "count": 2,
+              "of_kind": "equipment",
               "of": {
-                "index": "handaxe",
-                "name": "Handaxe",
-                "url": "/api/2014/equipment/handaxe"
+                "slug": "handaxe",
+                "name": "Handaxe"
               }
             },
             {
@@ -191,9 +179,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -202,47 +189,40 @@
         }
       }
     ],
-    "class_levels": "/api/2014/classes/barbarian/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "str",
-            "name": "STR",
-            "url": "/api/2014/ability-scores/str"
+            "slug": "str",
+            "name": "STR"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         },
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         },
         {
-          "index": "martial-weapons",
-          "name": "Martial Weapons",
-          "url": "/api/2014/proficiencies/martial-weapons"
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "berserker",
-        "name": "Berserker",
-        "url": "/api/2014/subclasses/berserker"
+        "slug": "berserker",
+        "name": "Berserker"
       }
-    ],
-    "url": "/api/2014/classes/barbarian"
+    ]
   },
   {
-    "index": "bard",
+    "slug": "bard",
     "name": "Bard",
     "hit_die": 8,
     "proficiency_choices": [
@@ -256,145 +236,145 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-acrobatics",
+                "slug": "skill-acrobatics",
                 "name": "Skill: Acrobatics",
-                "url": "/api/2014/proficiencies/skill-acrobatics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-animal-handling",
+                "slug": "skill-animal-handling",
                 "name": "Skill: Animal Handling",
-                "url": "/api/2014/proficiencies/skill-animal-handling"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-arcana",
+                "slug": "skill-arcana",
                 "name": "Skill: Arcana",
-                "url": "/api/2014/proficiencies/skill-arcana"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-deception",
+                "slug": "skill-deception",
                 "name": "Skill: Deception",
-                "url": "/api/2014/proficiencies/skill-deception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-investigation",
+                "slug": "skill-investigation",
                 "name": "Skill: Investigation",
-                "url": "/api/2014/proficiencies/skill-investigation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-medicine",
+                "slug": "skill-medicine",
                 "name": "Skill: Medicine",
-                "url": "/api/2014/proficiencies/skill-medicine"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-nature",
+                "slug": "skill-nature",
                 "name": "Skill: Nature",
-                "url": "/api/2014/proficiencies/skill-nature"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-performance",
+                "slug": "skill-performance",
                 "name": "Skill: Performance",
-                "url": "/api/2014/proficiencies/skill-performance"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-persuasion",
+                "slug": "skill-persuasion",
                 "name": "Skill: Persuasion",
-                "url": "/api/2014/proficiencies/skill-persuasion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-sleight-of-hand",
+                "slug": "skill-sleight-of-hand",
                 "name": "Skill: Sleight of Hand",
-                "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-stealth",
+                "slug": "skill-stealth",
                 "name": "Skill: Stealth",
-                "url": "/api/2014/proficiencies/skill-stealth"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-survival",
+                "slug": "skill-survival",
                 "name": "Skill: Survival",
-                "url": "/api/2014/proficiencies/skill-survival"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -410,81 +390,81 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "bagpipes",
+                "slug": "bagpipes",
                 "name": "Bagpipes",
-                "url": "/api/2014/proficiencies/bagpipes"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "drum",
+                "slug": "drum",
                 "name": "Drum",
-                "url": "/api/2014/proficiencies/drum"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "dulcimer",
+                "slug": "dulcimer",
                 "name": "Dulcimer",
-                "url": "/api/2014/proficiencies/dulcimer"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "flute",
+                "slug": "flute",
                 "name": "Flute",
-                "url": "/api/2014/proficiencies/flute"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "lute",
+                "slug": "lute",
                 "name": "Lute",
-                "url": "/api/2014/proficiencies/lute"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "lyre",
+                "slug": "lyre",
                 "name": "Lyre",
-                "url": "/api/2014/proficiencies/lyre"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "horn",
+                "slug": "horn",
                 "name": "Horn",
-                "url": "/api/2014/proficiencies/horn"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "pan-flute",
+                "slug": "pan-flute",
                 "name": "Pan flute",
-                "url": "/api/2014/proficiencies/pan-flute"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "shawm",
+                "slug": "shawm",
                 "name": "Shawm",
-                "url": "/api/2014/proficiencies/shawm"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "viol",
+                "slug": "viol",
                 "name": "Viol",
-                "url": "/api/2014/proficiencies/viol"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -493,72 +473,60 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "longswords",
-        "name": "Longswords",
-        "url": "/api/2014/proficiencies/longswords"
+        "slug": "longswords",
+        "name": "Longswords"
       },
       {
-        "index": "rapiers",
-        "name": "Rapiers",
-        "url": "/api/2014/proficiencies/rapiers"
+        "slug": "rapiers",
+        "name": "Rapiers"
       },
       {
-        "index": "shortswords",
-        "name": "Shortswords",
-        "url": "/api/2014/proficiencies/shortswords"
+        "slug": "shortswords",
+        "name": "Shortswords"
       },
       {
-        "index": "hand-crossbows",
-        "name": "Hand crossbows",
-        "url": "/api/2014/proficiencies/hand-crossbows"
+        "slug": "hand-crossbows",
+        "name": "Hand crossbows"
       },
       {
-        "index": "saving-throw-dex",
-        "name": "Saving Throw: DEX",
-        "url": "/api/2014/proficiencies/saving-throw-dex"
+        "slug": "saving-throw-dex",
+        "name": "Saving Throw: DEX"
       },
       {
-        "index": "saving-throw-cha",
-        "name": "Saving Throw: CHA",
-        "url": "/api/2014/proficiencies/saving-throw-cha"
+        "slug": "saving-throw-cha",
+        "name": "Saving Throw: CHA"
       }
     ],
     "saving_throws": [
       {
-        "index": "dex",
-        "name": "DEX",
-        "url": "/api/2014/ability-scores/dex"
+        "slug": "dex",
+        "name": "DEX"
       },
       {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "leather-armor",
-          "name": "Leather Armor",
-          "url": "/api/2014/equipment/leather-armor"
+          "slug": "leather-armor",
+          "name": "Leather Armor"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "dagger",
-          "name": "Dagger",
-          "url": "/api/2014/equipment/dagger"
+          "slug": "dagger",
+          "name": "Dagger"
         },
         "quantity": 1
       }
@@ -574,19 +542,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "rapier",
-                "name": "Rapier",
-                "url": "/api/2014/equipment/rapier"
+                "slug": "rapier",
+                "name": "Rapier"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "longsword",
-                "name": "Longsword",
-                "url": "/api/2014/equipment/longsword"
+                "slug": "longsword",
+                "name": "Longsword"
               }
             },
             {
@@ -598,9 +566,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -618,19 +585,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "diplomats-pack",
-                "name": "Diplomat's Pack",
-                "url": "/api/2014/equipment/diplomats-pack"
+                "slug": "diplomats-pack",
+                "name": "Diplomat's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "entertainers-pack",
-                "name": "Entertainer's Pack",
-                "url": "/api/2014/equipment/entertainers-pack"
+                "slug": "entertainers-pack",
+                "name": "Entertainer's Pack"
               }
             }
           ]
@@ -646,10 +613,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "lute",
-                "name": "Lute",
-                "url": "/api/2014/equipment/lute"
+                "slug": "lute",
+                "name": "Lute"
               }
             },
             {
@@ -661,9 +628,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "musical-instruments",
-                    "name": "Musical Instruments",
-                    "url": "/api/2014/equipment-categories/musical-instruments"
+                    "slug": "musical-instruments",
+                    "name": "Musical Instruments"
                   }
                 }
               }
@@ -672,23 +638,20 @@
         }
       }
     ],
-    "class_levels": "/api/2014/classes/bard/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "cha",
-            "name": "CHA",
-            "url": "/api/2014/ability-scores/cha"
+            "slug": "cha",
+            "name": "CHA"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         }
       ],
       "proficiency_choices": [
@@ -702,145 +665,145 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics",
+                  "slug": "skill-acrobatics",
                   "name": "Skill: Acrobatics",
-                  "url": "/api/2014/proficiencies/skill-acrobatics"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling",
+                  "slug": "skill-animal-handling",
                   "name": "Skill: Animal Handling",
-                  "url": "/api/2014/proficiencies/skill-animal-handling"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana",
+                  "slug": "skill-arcana",
                   "name": "Skill: Arcana",
-                  "url": "/api/2014/proficiencies/skill-arcana"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics",
+                  "slug": "skill-athletics",
                   "name": "Skill: Athletics",
-                  "url": "/api/2014/proficiencies/skill-athletics"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception",
+                  "slug": "skill-deception",
                   "name": "Skill: Deception",
-                  "url": "/api/2014/proficiencies/skill-deception"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history",
+                  "slug": "skill-history",
                   "name": "Skill: History",
-                  "url": "/api/2014/proficiencies/skill-history"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight",
+                  "slug": "skill-insight",
                   "name": "Skill: Insight",
-                  "url": "/api/2014/proficiencies/skill-insight"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation",
+                  "slug": "skill-intimidation",
                   "name": "Skill: Intimidation",
-                  "url": "/api/2014/proficiencies/skill-intimidation"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation",
+                  "slug": "skill-investigation",
                   "name": "Skill: Investigation",
-                  "url": "/api/2014/proficiencies/skill-investigation"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine",
+                  "slug": "skill-medicine",
                   "name": "Skill: Medicine",
-                  "url": "/api/2014/proficiencies/skill-medicine"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature",
+                  "slug": "skill-nature",
                   "name": "Skill: Nature",
-                  "url": "/api/2014/proficiencies/skill-nature"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception",
+                  "slug": "skill-perception",
                   "name": "Skill: Perception",
-                  "url": "/api/2014/proficiencies/skill-perception"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-performance",
+                  "slug": "skill-performance",
                   "name": "Skill: Performance",
-                  "url": "/api/2014/proficiencies/skill-performance"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion",
+                  "slug": "skill-persuasion",
                   "name": "Skill: Persuasion",
-                  "url": "/api/2014/proficiencies/skill-persuasion"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion",
+                  "slug": "skill-religion",
                   "name": "Skill: Religion",
-                  "url": "/api/2014/proficiencies/skill-religion"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-sleight-of-hand",
+                  "slug": "skill-sleight-of-hand",
                   "name": "Skill: Sleight of Hand",
-                  "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth",
+                  "slug": "skill-stealth",
                   "name": "Skill: Stealth",
-                  "url": "/api/2014/proficiencies/skill-stealth"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival",
+                  "slug": "skill-survival",
                   "name": "Skill: Survival",
-                  "url": "/api/2014/proficiencies/skill-survival"
+                  "kind": "proficiencies"
                 }
               }
             ]
@@ -856,81 +819,81 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "bagpipes",
+                  "slug": "bagpipes",
                   "name": "Bagpipes",
-                  "url": "/api/2014/proficiencies/bagpipes"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "drum",
+                  "slug": "drum",
                   "name": "Drum",
-                  "url": "/api/2014/proficiencies/drum"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "dulcimer",
+                  "slug": "dulcimer",
                   "name": "Dulcimer",
-                  "url": "/api/2014/proficiencies/dulcimer"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "flute",
+                  "slug": "flute",
                   "name": "Flute",
-                  "url": "/api/2014/proficiencies/flute"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "lute",
+                  "slug": "lute",
                   "name": "Lute",
-                  "url": "/api/2014/proficiencies/lute"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "lyre",
+                  "slug": "lyre",
                   "name": "Lyre",
-                  "url": "/api/2014/proficiencies/lyre"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "horn",
+                  "slug": "horn",
                   "name": "Horn",
-                  "url": "/api/2014/proficiencies/horn"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "pan-flute",
+                  "slug": "pan-flute",
                   "name": "Pan flute",
-                  "url": "/api/2014/proficiencies/pan-flute"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "shawm",
+                  "slug": "shawm",
                   "name": "Shawm",
-                  "url": "/api/2014/proficiencies/shawm"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "viol",
+                  "slug": "viol",
                   "name": "Viol",
-                  "url": "/api/2014/proficiencies/viol"
+                  "kind": "proficiencies"
                 }
               }
             ]
@@ -940,17 +903,15 @@
     },
     "subclasses": [
       {
-        "index": "lore",
-        "name": "Lore",
-        "url": "/api/2014/subclasses/lore"
+        "slug": "lore",
+        "name": "Lore"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       },
       "info": [
         {
@@ -997,11 +958,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/bard/spells",
-    "url": "/api/2014/classes/bard"
+    "spell_list_declared": true
   },
   {
-    "index": "cleric",
+    "slug": "cleric",
     "name": "Cleric",
     "hit_die": 8,
     "proficiency_choices": [
@@ -1015,41 +975,41 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-medicine",
+                "slug": "skill-medicine",
                 "name": "Skill: Medicine",
-                "url": "/api/2014/proficiencies/skill-medicine"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-persuasion",
+                "slug": "skill-persuasion",
                 "name": "Skill: Persuasion",
-                "url": "/api/2014/proficiencies/skill-persuasion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -1058,54 +1018,45 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "medium-armor",
-        "name": "Medium Armor",
-        "url": "/api/2014/proficiencies/medium-armor"
+        "slug": "medium-armor",
+        "name": "Medium Armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "saving-throw-wis",
-        "name": "Saving Throw: WIS",
-        "url": "/api/2014/proficiencies/saving-throw-wis"
+        "slug": "saving-throw-wis",
+        "name": "Saving Throw: WIS"
       },
       {
-        "index": "saving-throw-cha",
-        "name": "Saving Throw: CHA",
-        "url": "/api/2014/proficiencies/saving-throw-cha"
+        "slug": "saving-throw-cha",
+        "name": "Saving Throw: CHA"
       }
     ],
     "saving_throws": [
       {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "shield",
-          "name": "Shield",
-          "url": "/api/2014/equipment/shield"
+          "slug": "shield",
+          "name": "Shield"
         },
         "quantity": 1
       }
@@ -1121,27 +1072,26 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "mace",
-                "name": "Mace",
-                "url": "/api/2014/equipment/mace"
+                "slug": "mace",
+                "name": "Mace"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "warhammer",
-                "name": "Warhammer",
-                "url": "/api/2014/equipment/warhammer"
+                "slug": "warhammer",
+                "name": "Warhammer"
               },
               "prerequisites": [
                 {
                   "type": "proficiency",
                   "proficiency": {
-                    "index": "warhammers",
-                    "name": "Warhammers",
-                    "url": "/api/2014/proficiencies/warhammers"
+                    "slug": "warhammers",
+                    "name": "Warhammers"
                   }
                 }
               ]
@@ -1159,36 +1109,35 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "scale-mail",
-                "name": "Scale Mail",
-                "url": "/api/2014/equipment/scale-mail"
+                "slug": "scale-mail",
+                "name": "Scale Mail"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "leather-armor",
-                "name": "Leather Armor",
-                "url": "/api/2014/equipment/leather-armor"
+                "slug": "leather-armor",
+                "name": "Leather Armor"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "chain-mail",
-                "name": "Chain Mail",
-                "url": "/api/2014/equipment/chain-mail"
+                "slug": "chain-mail",
+                "name": "Chain Mail"
               },
               "prerequisites": [
                 {
                   "type": "proficiency",
                   "proficiency": {
-                    "index": "chain-mail",
-                    "name": "Chain Mail",
-                    "url": "/api/2014/proficiencies/chain-mail"
+                    "slug": "chain-mail",
+                    "name": "Chain Mail"
                   }
                 }
               ]
@@ -1209,19 +1158,19 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-light",
-                    "name": "Crossbow, light",
-                    "url": "/api/2014/equipment/crossbow-light"
+                    "slug": "crossbow-light",
+                    "name": "Crossbow, light"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-bolt",
-                    "name": "Crossbow bolt",
-                    "url": "/api/2014/equipment/crossbow-bolt"
+                    "slug": "crossbow-bolt",
+                    "name": "Crossbow bolt"
                   }
                 }
               ]
@@ -1235,9 +1184,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -1255,19 +1203,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "priests-pack",
-                "name": "Priest's Pack",
-                "url": "/api/2014/equipment/priests-pack"
+                "slug": "priests-pack",
+                "name": "Priest's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
@@ -1280,56 +1228,48 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "holy-symbols",
-            "name": "Holy Symbols",
-            "url": "/api/2014/equipment-categories/holy-symbols"
+            "slug": "holy-symbols",
+            "name": "Holy Symbols"
           }
         }
       }
     ],
-    "class_levels": "/api/2014/classes/cleric/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "wis",
-            "name": "WIS",
-            "url": "/api/2014/ability-scores/wis"
+            "slug": "wis",
+            "name": "WIS"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "medium-armor",
-          "name": "Medium Armor",
-          "url": "/api/2014/proficiencies/medium-armor"
+          "slug": "medium-armor",
+          "name": "Medium Armor"
         },
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "life",
-        "name": "Life",
-        "url": "/api/2014/subclasses/life"
+        "slug": "life",
+        "name": "Life"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       "info": [
         {
@@ -1369,11 +1309,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/cleric/spells",
-    "url": "/api/2014/classes/cleric"
+    "spell_list_declared": true
   },
   {
-    "index": "druid",
+    "slug": "druid",
     "name": "Druid",
     "hit_die": 8,
     "proficiency_choices": [
@@ -1387,65 +1326,65 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-arcana",
+                "slug": "skill-arcana",
                 "name": "Skill: Arcana",
-                "url": "/api/2014/proficiencies/skill-arcana"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-animal-handling",
+                "slug": "skill-animal-handling",
                 "name": "Skill: Animal Handling",
-                "url": "/api/2014/proficiencies/skill-animal-handling"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-medicine",
+                "slug": "skill-medicine",
                 "name": "Skill: Medicine",
-                "url": "/api/2014/proficiencies/skill-medicine"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-nature",
+                "slug": "skill-nature",
                 "name": "Skill: Nature",
-                "url": "/api/2014/proficiencies/skill-nature"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-survival",
+                "slug": "skill-survival",
                 "name": "Skill: Survival",
-                "url": "/api/2014/proficiencies/skill-survival"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -1454,112 +1393,92 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "medium-armor",
-        "name": "Medium Armor",
-        "url": "/api/2014/proficiencies/medium-armor"
+        "slug": "medium-armor",
+        "name": "Medium Armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "clubs",
-        "name": "Clubs",
-        "url": "/api/2014/proficiencies/clubs"
+        "slug": "clubs",
+        "name": "Clubs"
       },
       {
-        "index": "daggers",
-        "name": "Daggers",
-        "url": "/api/2014/proficiencies/daggers"
+        "slug": "daggers",
+        "name": "Daggers"
       },
       {
-        "index": "javelins",
-        "name": "Javelins",
-        "url": "/api/2014/proficiencies/javelins"
+        "slug": "javelins",
+        "name": "Javelins"
       },
       {
-        "index": "maces",
-        "name": "Maces",
-        "url": "/api/2014/proficiencies/maces"
+        "slug": "maces",
+        "name": "Maces"
       },
       {
-        "index": "quarterstaffs",
-        "name": "Quarterstaffs",
-        "url": "/api/2014/proficiencies/quarterstaffs"
+        "slug": "quarterstaffs",
+        "name": "Quarterstaffs"
       },
       {
-        "index": "sickles",
-        "name": "Sickles",
-        "url": "/api/2014/proficiencies/sickles"
+        "slug": "sickles",
+        "name": "Sickles"
       },
       {
-        "index": "spears",
-        "name": "Spears",
-        "url": "/api/2014/proficiencies/spears"
+        "slug": "spears",
+        "name": "Spears"
       },
       {
-        "index": "darts",
-        "name": "Darts",
-        "url": "/api/2014/proficiencies/darts"
+        "slug": "darts",
+        "name": "Darts"
       },
       {
-        "index": "slings",
-        "name": "Slings",
-        "url": "/api/2014/proficiencies/slings"
+        "slug": "slings",
+        "name": "Slings"
       },
       {
-        "index": "scimitars",
-        "name": "Scimitars",
-        "url": "/api/2014/proficiencies/scimitars"
+        "slug": "scimitars",
+        "name": "Scimitars"
       },
       {
-        "index": "herbalism-kit",
-        "name": "Herbalism Kit",
-        "url": "/api/2014/proficiencies/herbalism-kit"
+        "slug": "herbalism-kit",
+        "name": "Herbalism Kit"
       },
       {
-        "index": "saving-throw-int",
-        "name": "Saving Throw: INT",
-        "url": "/api/2014/proficiencies/saving-throw-int"
+        "slug": "saving-throw-int",
+        "name": "Saving Throw: INT"
       },
       {
-        "index": "saving-throw-wis",
-        "name": "Saving Throw: WIS",
-        "url": "/api/2014/proficiencies/saving-throw-wis"
+        "slug": "saving-throw-wis",
+        "name": "Saving Throw: WIS"
       }
     ],
     "saving_throws": [
       {
-        "index": "int",
-        "name": "INT",
-        "url": "/api/2014/ability-scores/int"
+        "slug": "int",
+        "name": "INT"
       },
       {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "leather-armor",
-          "name": "Leather Armor",
-          "url": "/api/2014/equipment/leather-armor"
+          "slug": "leather-armor",
+          "name": "Leather Armor"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "explorers-pack",
-          "name": "Explorer's Pack",
-          "url": "/api/2014/equipment/explorers-pack"
+          "slug": "explorers-pack",
+          "name": "Explorer's Pack"
         },
         "quantity": 1
       }
@@ -1575,10 +1494,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "shield",
-                "name": "Shield",
-                "url": "/api/2014/equipment/shield"
+                "slug": "shield",
+                "name": "Shield"
               }
             },
             {
@@ -1590,9 +1509,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -1610,10 +1528,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "scimitar",
-                "name": "Scimitar",
-                "url": "/api/2014/equipment/scimitar"
+                "slug": "scimitar",
+                "name": "Scimitar"
               }
             },
             {
@@ -1625,9 +1543,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-melee-weapons",
-                    "name": "Simple Melee Weapons",
-                    "url": "/api/2014/equipment-categories/simple-melee-weapons"
+                    "slug": "simple-melee-weapons",
+                    "name": "Simple Melee Weapons"
                   }
                 }
               }
@@ -1642,56 +1559,48 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "druidic-foci",
-            "name": "Druidic Foci",
-            "url": "/api/2014/equipment-categories/druidic-foci"
+            "slug": "druidic-foci",
+            "name": "Druidic Foci"
           }
         }
       }
     ],
-    "class_levels": "/api/2014/classes/druid/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "wis",
-            "name": "WIS",
-            "url": "/api/2014/ability-scores/wis"
+            "slug": "wis",
+            "name": "WIS"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "medium-armor",
-          "name": "Medium Armor",
-          "url": "/api/2014/proficiencies/medium-armor"
+          "slug": "medium-armor",
+          "name": "Medium Armor"
         },
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "land",
-        "name": "Land",
-        "url": "/api/2014/subclasses/land"
+        "slug": "land",
+        "name": "Land"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       "info": [
         {
@@ -1731,11 +1640,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/druid/spells",
-    "url": "/api/2014/classes/druid"
+    "spell_list_declared": true
   },
   {
-    "index": "fighter",
+    "slug": "fighter",
     "name": "Fighter",
     "hit_die": 10,
     "proficiency_choices": [
@@ -1749,65 +1657,65 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-acrobatics",
+                "slug": "skill-acrobatics",
                 "name": "Skill: Acrobatics",
-                "url": "/api/2014/proficiencies/skill-acrobatics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-animal-handling",
+                "slug": "skill-animal-handling",
                 "name": "Skill: Animal Handling",
-                "url": "/api/2014/proficiencies/skill-animal-handling"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-survival",
+                "slug": "skill-survival",
                 "name": "Skill: Survival",
-                "url": "/api/2014/proficiencies/skill-survival"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -1816,46 +1724,38 @@
     ],
     "proficiencies": [
       {
-        "index": "all-armor",
-        "name": "All armor",
-        "url": "/api/2014/proficiencies/all-armor"
+        "slug": "all-armor",
+        "name": "All armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "martial-weapons",
-        "name": "Martial Weapons",
-        "url": "/api/2014/proficiencies/martial-weapons"
+        "slug": "martial-weapons",
+        "name": "Martial Weapons"
       },
       {
-        "index": "saving-throw-str",
-        "name": "Saving Throw: STR",
-        "url": "/api/2014/proficiencies/saving-throw-str"
+        "slug": "saving-throw-str",
+        "name": "Saving Throw: STR"
       },
       {
-        "index": "saving-throw-con",
-        "name": "Saving Throw: CON",
-        "url": "/api/2014/proficiencies/saving-throw-con"
+        "slug": "saving-throw-con",
+        "name": "Saving Throw: CON"
       }
     ],
     "saving_throws": [
       {
-        "index": "str",
-        "name": "STR",
-        "url": "/api/2014/ability-scores/str"
+        "slug": "str",
+        "name": "STR"
       },
       {
-        "index": "con",
-        "name": "CON",
-        "url": "/api/2014/ability-scores/con"
+        "slug": "con",
+        "name": "CON"
       }
     ],
     "starting_equipment": [],
@@ -1870,10 +1770,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "chain-mail",
-                "name": "Chain Mail",
-                "url": "/api/2014/equipment/chain-mail"
+                "slug": "chain-mail",
+                "name": "Chain Mail"
               }
             },
             {
@@ -1882,28 +1782,28 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "leather-armor",
-                    "name": "Leather Armor",
-                    "url": "/api/2014/equipment/leather-armor"
+                    "slug": "leather-armor",
+                    "name": "Leather Armor"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "longbow",
-                    "name": "Longbow",
-                    "url": "/api/2014/equipment/longbow"
+                    "slug": "longbow",
+                    "name": "Longbow"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "arrow",
-                    "name": "Arrow",
-                    "url": "/api/2014/equipment/arrow"
+                    "slug": "arrow",
+                    "name": "Arrow"
                   }
                 }
               ]
@@ -1930,9 +1830,8 @@
                     "from": {
                       "option_set_type": "equipment_category",
                       "equipment_category": {
-                        "index": "martial-weapons",
-                        "name": "Martial Weapons",
-                        "url": "/api/2014/equipment-categories/martial-weapons"
+                        "slug": "martial-weapons",
+                        "name": "Martial Weapons"
                       }
                     }
                   }
@@ -1940,10 +1839,10 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "shield",
-                    "name": "Shield",
-                    "url": "/api/2014/equipment/shield"
+                    "slug": "shield",
+                    "name": "Shield"
                   }
                 }
               ]
@@ -1957,9 +1856,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "martial-weapons",
-                    "name": "Martial Weapons",
-                    "url": "/api/2014/equipment-categories/martial-weapons"
+                    "slug": "martial-weapons",
+                    "name": "Martial Weapons"
                   }
                 }
               }
@@ -1980,19 +1878,19 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-light",
-                    "name": "Crossbow, light",
-                    "url": "/api/2014/equipment/crossbow-light"
+                    "slug": "crossbow-light",
+                    "name": "Crossbow, light"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-bolt",
-                    "name": "Crossbow bolt",
-                    "url": "/api/2014/equipment/crossbow-bolt"
+                    "slug": "crossbow-bolt",
+                    "name": "Crossbow bolt"
                   }
                 }
               ]
@@ -2000,10 +1898,10 @@
             {
               "option_type": "counted_reference",
               "count": 2,
+              "of_kind": "equipment",
               "of": {
-                "index": "handaxe",
-                "name": "Handaxe",
-                "url": "/api/2014/equipment/handaxe"
+                "slug": "handaxe",
+                "name": "Handaxe"
               }
             }
           ]
@@ -2019,26 +1917,25 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/fighter/levels",
     "multi_classing": {
       "prerequisite_options": {
         "type": "ability-scores",
@@ -2049,18 +1946,16 @@
             {
               "option_type": "score_prerequisite",
               "ability_score": {
-                "index": "str",
-                "name": "STR",
-                "url": "/api/2014/ability-scores/str"
+                "slug": "str",
+                "name": "STR"
               },
               "minimum_score": 13
             },
             {
               "option_type": "score_prerequisite",
               "ability_score": {
-                "index": "dex",
-                "name": "DEX",
-                "url": "/api/2014/ability-scores/dex"
+                "slug": "dex",
+                "name": "DEX"
               },
               "minimum_score": 13
             }
@@ -2069,43 +1964,36 @@
       },
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "medium-armor",
-          "name": "Medium Armor",
-          "url": "/api/2014/proficiencies/medium-armor"
+          "slug": "medium-armor",
+          "name": "Medium Armor"
         },
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         },
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         },
         {
-          "index": "martial-weapons",
-          "name": "Martial Weapons",
-          "url": "/api/2014/proficiencies/martial-weapons"
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "champion",
-        "name": "Champion",
-        "url": "/api/2014/subclasses/champion"
+        "slug": "champion",
+        "name": "Champion"
       }
-    ],
-    "url": "/api/2014/classes/fighter"
+    ]
   },
   {
-    "index": "monk",
+    "slug": "monk",
     "name": "Monk",
     "hit_die": 8,
     "proficiency_choices": [
@@ -2119,49 +2007,49 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-acrobatics",
+                "slug": "skill-acrobatics",
                 "name": "Skill: Acrobatics",
-                "url": "/api/2014/proficiencies/skill-acrobatics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-stealth",
+                "slug": "skill-stealth",
                 "name": "Skill: Stealth",
-                "url": "/api/2014/proficiencies/skill-stealth"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -2186,153 +2074,153 @@
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "alchemists-supplies",
+                        "slug": "alchemists-supplies",
                         "name": "Alchemist's Supplies",
-                        "url": "/api/2014/proficiencies/alchemists-supplies"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "brewers-supplies",
+                        "slug": "brewers-supplies",
                         "name": "Brewer's Supplies",
-                        "url": "/api/2014/proficiencies/brewers-supplies"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "calligraphers-supplies",
+                        "slug": "calligraphers-supplies",
                         "name": "Calligrapher's Supplies",
-                        "url": "/api/2014/proficiencies/calligraphers-supplies"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "carpenters-tools",
+                        "slug": "carpenters-tools",
                         "name": "Carpenter's Tools",
-                        "url": "/api/2014/proficiencies/carpenters-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "cartographers-tools",
+                        "slug": "cartographers-tools",
                         "name": "Cartographer's Tools",
-                        "url": "/api/2014/proficiencies/cartographers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "cobblers-tools",
+                        "slug": "cobblers-tools",
                         "name": "Cobbler's Tools",
-                        "url": "/api/2014/proficiencies/cobblers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "cooks-utensils",
+                        "slug": "cooks-utensils",
                         "name": "Cook's utensils",
-                        "url": "/api/2014/proficiencies/cooks-utensils"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "glassblowers-tools",
+                        "slug": "glassblowers-tools",
                         "name": "Glassblower's Tools",
-                        "url": "/api/2014/proficiencies/glassblowers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "jewelers-tools",
+                        "slug": "jewelers-tools",
                         "name": "Jeweler's Tools",
-                        "url": "/api/2014/proficiencies/jewelers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "leatherworkers-tools",
+                        "slug": "leatherworkers-tools",
                         "name": "Leatherworker's Tools",
-                        "url": "/api/2014/proficiencies/leatherworkers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "masons-tools",
+                        "slug": "masons-tools",
                         "name": "Mason's Tools",
-                        "url": "/api/2014/proficiencies/masons-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "painters-supplies",
+                        "slug": "painters-supplies",
                         "name": "Painter's Supplies",
-                        "url": "/api/2014/proficiencies/painters-supplies"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "potters-tools",
+                        "slug": "potters-tools",
                         "name": "Potter's Tools",
-                        "url": "/api/2014/proficiencies/potters-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "smiths-tools",
+                        "slug": "smiths-tools",
                         "name": "Smith's Tools",
-                        "url": "/api/2014/proficiencies/smiths-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "tinkers-tools",
+                        "slug": "tinkers-tools",
                         "name": "Tinker's Tools",
-                        "url": "/api/2014/proficiencies/tinkers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "weavers-tools",
+                        "slug": "weavers-tools",
                         "name": "Weaver's Tools",
-                        "url": "/api/2014/proficiencies/weavers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "woodcarvers-tools",
+                        "slug": "woodcarvers-tools",
                         "name": "Woodcarver's Tools",
-                        "url": "/api/2014/proficiencies/woodcarvers-tools"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "disguise-kit",
+                        "slug": "disguise-kit",
                         "name": "Disguise Kit",
-                        "url": "/api/2014/proficiencies/disguise-kit"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "forgery-kit",
+                        "slug": "forgery-kit",
                         "name": "Forgery Kit",
-                        "url": "/api/2014/proficiencies/forgery-kit"
+                        "kind": "proficiencies"
                       }
                     }
                   ]
@@ -2351,81 +2239,81 @@
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "bagpipes",
+                        "slug": "bagpipes",
                         "name": "Bagpipes",
-                        "url": "/api/2014/proficiencies/bagpipes"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "drum",
+                        "slug": "drum",
                         "name": "Drum",
-                        "url": "/api/2014/proficiencies/drum"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "dulcimer",
+                        "slug": "dulcimer",
                         "name": "Dulcimer",
-                        "url": "/api/2014/proficiencies/dulcimer"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "flute",
+                        "slug": "flute",
                         "name": "Flute",
-                        "url": "/api/2014/proficiencies/flute"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "lute",
+                        "slug": "lute",
                         "name": "Lute",
-                        "url": "/api/2014/proficiencies/lute"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "lyre",
+                        "slug": "lyre",
                         "name": "Lyre",
-                        "url": "/api/2014/proficiencies/lyre"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "horn",
+                        "slug": "horn",
                         "name": "Horn",
-                        "url": "/api/2014/proficiencies/horn"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "pan-flute",
+                        "slug": "pan-flute",
                         "name": "Pan flute",
-                        "url": "/api/2014/proficiencies/pan-flute"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "shawm",
+                        "slug": "shawm",
                         "name": "Shawm",
-                        "url": "/api/2014/proficiencies/shawm"
+                        "kind": "proficiencies"
                       }
                     },
                     {
                       "option_type": "reference",
                       "item": {
-                        "index": "viol",
+                        "slug": "viol",
                         "name": "Viol",
-                        "url": "/api/2014/proficiencies/viol"
+                        "kind": "proficiencies"
                       }
                     }
                   ]
@@ -2438,44 +2326,37 @@
     ],
     "proficiencies": [
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "shortswords",
-        "name": "Shortswords",
-        "url": "/api/2014/proficiencies/shortswords"
+        "slug": "shortswords",
+        "name": "Shortswords"
       },
       {
-        "index": "saving-throw-dex",
-        "name": "Saving Throw: DEX",
-        "url": "/api/2014/proficiencies/saving-throw-dex"
+        "slug": "saving-throw-dex",
+        "name": "Saving Throw: DEX"
       },
       {
-        "index": "saving-throw-str",
-        "name": "Saving Throw: STR",
-        "url": "/api/2014/proficiencies/saving-throw-str"
+        "slug": "saving-throw-str",
+        "name": "Saving Throw: STR"
       }
     ],
     "saving_throws": [
       {
-        "index": "str",
-        "name": "STR",
-        "url": "/api/2014/ability-scores/str"
+        "slug": "str",
+        "name": "STR"
       },
       {
-        "index": "dex",
-        "name": "DEX",
-        "url": "/api/2014/ability-scores/dex"
+        "slug": "dex",
+        "name": "DEX"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "dart",
-          "name": "Dart",
-          "url": "/api/2014/equipment/dart"
+          "slug": "dart",
+          "name": "Dart"
         },
         "quantity": 10
       }
@@ -2491,10 +2372,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "shortsword",
-                "name": "Shortsword",
-                "url": "/api/2014/equipment/shortsword"
+                "slug": "shortsword",
+                "name": "Shortsword"
               }
             },
             {
@@ -2506,9 +2387,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -2526,69 +2406,62 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/monk/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "dex",
-            "name": "DEX",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DEX"
           },
           "minimum_score": 13
         },
         {
           "ability_score": {
-            "index": "wis",
-            "name": "WIS",
-            "url": "/api/2014/ability-scores/wis"
+            "slug": "wis",
+            "name": "WIS"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         },
         {
-          "index": "shortswords",
-          "name": "Shortswords",
-          "url": "/api/2014/proficiencies/shortswords"
+          "slug": "shortswords",
+          "name": "Shortswords"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "open-hand",
-        "name": "Open Hand",
-        "url": "/api/2014/subclasses/open-hand"
+        "slug": "open-hand",
+        "name": "Open Hand"
       }
-    ],
-    "url": "/api/2014/classes/monk"
+    ]
   },
   {
-    "index": "paladin",
+    "slug": "paladin",
     "name": "Paladin",
     "hit_die": 10,
     "proficiency_choices": [
@@ -2602,49 +2475,49 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-medicine",
+                "slug": "skill-medicine",
                 "name": "Skill: Medicine",
-                "url": "/api/2014/proficiencies/skill-medicine"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-persuasion",
+                "slug": "skill-persuasion",
                 "name": "Skill: Persuasion",
-                "url": "/api/2014/proficiencies/skill-persuasion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -2653,54 +2526,45 @@
     ],
     "proficiencies": [
       {
-        "index": "all-armor",
-        "name": "All armor",
-        "url": "/api/2014/proficiencies/all-armor"
+        "slug": "all-armor",
+        "name": "All armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "martial-weapons",
-        "name": "Martial Weapons",
-        "url": "/api/2014/proficiencies/martial-weapons"
+        "slug": "martial-weapons",
+        "name": "Martial Weapons"
       },
       {
-        "index": "saving-throw-wis",
-        "name": "Saving Throw: WIS",
-        "url": "/api/2014/proficiencies/saving-throw-wis"
+        "slug": "saving-throw-wis",
+        "name": "Saving Throw: WIS"
       },
       {
-        "index": "saving-throw-cha",
-        "name": "Saving Throw: CHA",
-        "url": "/api/2014/proficiencies/saving-throw-cha"
+        "slug": "saving-throw-cha",
+        "name": "Saving Throw: CHA"
       }
     ],
     "saving_throws": [
       {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "chain-mail",
-          "name": "Chain Mail",
-          "url": "/api/2014/equipment/chain-mail"
+          "slug": "chain-mail",
+          "name": "Chain Mail"
         },
         "quantity": 1
       }
@@ -2726,8 +2590,7 @@
                       "option_set_type": "equipment_category",
                       "equipment_category": {
                         "name": "Martial Weapons",
-                        "index": "martial-weapons",
-                        "url": "/api/2014/equipment-categories/martial-weapons"
+                        "slug": "martial-weapons"
                       }
                     }
                   }
@@ -2735,10 +2598,10 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "shield",
-                    "name": "Shield",
-                    "url": "/api/2014/equipment/shield"
+                    "slug": "shield",
+                    "name": "Shield"
                   }
                 }
               ]
@@ -2752,9 +2615,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "martial-weapons",
-                    "name": "Martial Weapons",
-                    "url": "/api/2014/equipment-categories/martial-weapons"
+                    "slug": "martial-weapons",
+                    "name": "Martial Weapons"
                   }
                 }
               }
@@ -2772,10 +2634,10 @@
             {
               "option_type": "counted_reference",
               "count": 5,
+              "of_kind": "equipment",
               "of": {
-                "index": "javelin",
-                "name": "Javelin",
-                "url": "/api/2014/equipment/javelin"
+                "slug": "javelin",
+                "name": "Javelin"
               }
             },
             {
@@ -2787,9 +2649,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -2807,19 +2668,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "priests-pack",
-                "name": "Priest's Pack",
-                "url": "/api/2014/equipment/priests-pack"
+                "slug": "priests-pack",
+                "name": "Priest's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
@@ -2832,74 +2693,63 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "holy-symbols",
-            "name": "Holy Symbols",
-            "url": "/api/2014/equipment-categories/holy-symbols"
+            "slug": "holy-symbols",
+            "name": "Holy Symbols"
           }
         }
       }
     ],
-    "class_levels": "/api/2014/classes/paladin/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "str",
-            "name": "STR",
-            "url": "/api/2014/ability-scores/str"
+            "slug": "str",
+            "name": "STR"
           },
           "minimum_score": 13
         },
         {
           "ability_score": {
-            "index": "cha",
-            "name": "CHA",
-            "url": "/api/2014/ability-scores/cha"
+            "slug": "cha",
+            "name": "CHA"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "medium-armor",
-          "name": "Medium Armor",
-          "url": "/api/2014/proficiencies/medium-armor"
+          "slug": "medium-armor",
+          "name": "Medium Armor"
         },
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         },
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         },
         {
-          "index": "martial-weapons",
-          "name": "Martial Weapons",
-          "url": "/api/2014/proficiencies/martial-weapons"
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "devotion",
-        "name": "Devotion",
-        "url": "/api/2014/subclasses/devotion"
+        "slug": "devotion",
+        "name": "Devotion"
       }
     ],
     "spellcasting": {
       "level": 2,
       "spellcasting_ability": {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       },
       "info": [
         {
@@ -2927,11 +2777,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/paladin/spells",
-    "url": "/api/2014/classes/paladin"
+    "spell_list_declared": true
   },
   {
-    "index": "ranger",
+    "slug": "ranger",
     "name": "Ranger",
     "hit_die": 10,
     "proficiency_choices": [
@@ -2945,65 +2794,65 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-animal-handling",
+                "slug": "skill-animal-handling",
                 "name": "Skill: Animal Handling",
-                "url": "/api/2014/proficiencies/skill-animal-handling"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-investigation",
+                "slug": "skill-investigation",
                 "name": "Skill: Investigation",
-                "url": "/api/2014/proficiencies/skill-investigation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-nature",
+                "slug": "skill-nature",
                 "name": "Skill: Nature",
-                "url": "/api/2014/proficiencies/skill-nature"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-stealth",
+                "slug": "skill-stealth",
                 "name": "Skill: Stealth",
-                "url": "/api/2014/proficiencies/skill-stealth"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-survival",
+                "slug": "skill-survival",
                 "name": "Skill: Survival",
-                "url": "/api/2014/proficiencies/skill-survival"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -3012,67 +2861,56 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "medium-armor",
-        "name": "Medium Armor",
-        "url": "/api/2014/proficiencies/medium-armor"
+        "slug": "medium-armor",
+        "name": "Medium Armor"
       },
       {
-        "index": "shields",
-        "name": "Shields",
-        "url": "/api/2014/proficiencies/shields"
+        "slug": "shields",
+        "name": "Shields"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "martial-weapons",
-        "name": "Martial Weapons",
-        "url": "/api/2014/proficiencies/martial-weapons"
+        "slug": "martial-weapons",
+        "name": "Martial Weapons"
       },
       {
-        "index": "saving-throw-dex",
-        "name": "Saving Throw: DEX",
-        "url": "/api/2014/proficiencies/saving-throw-dex"
+        "slug": "saving-throw-dex",
+        "name": "Saving Throw: DEX"
       },
       {
-        "index": "saving-throw-str",
-        "name": "Saving Throw: STR",
-        "url": "/api/2014/proficiencies/saving-throw-str"
+        "slug": "saving-throw-str",
+        "name": "Saving Throw: STR"
       }
     ],
     "saving_throws": [
       {
-        "index": "str",
-        "name": "STR",
-        "url": "/api/2014/ability-scores/str"
+        "slug": "str",
+        "name": "STR"
       },
       {
-        "index": "dex",
-        "name": "DEX",
-        "url": "/api/2014/ability-scores/dex"
+        "slug": "dex",
+        "name": "DEX"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "longbow",
-          "name": "Longbow",
-          "url": "/api/2014/equipment/longbow"
+          "slug": "longbow",
+          "name": "Longbow"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "arrow",
-          "name": "Arrow",
-          "url": "/api/2014/equipment/arrow"
+          "slug": "arrow",
+          "name": "Arrow"
         },
         "quantity": 20
       }
@@ -3088,19 +2926,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "scale-mail",
-                "name": "Scale Mail",
-                "url": "/api/2014/equipment/scale-mail"
+                "slug": "scale-mail",
+                "name": "Scale Mail"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "leather-armor",
-                "name": "Leather Armor",
-                "url": "/api/2014/equipment/leather-armor"
+                "slug": "leather-armor",
+                "name": "Leather Armor"
               }
             }
           ]
@@ -3116,10 +2954,10 @@
             {
               "option_type": "counted_reference",
               "count": 2,
+              "of_kind": "equipment",
               "of": {
-                "index": "shortsword",
-                "name": "Shortsword",
-                "url": "/api/2014/equipment/shortsword"
+                "slug": "shortsword",
+                "name": "Shortsword"
               }
             },
             {
@@ -3131,9 +2969,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-melee-weapons",
-                    "name": "Simple Melee Weapons",
-                    "url": "/api/2014/equipment-categories/simple-melee-weapons"
+                    "slug": "simple-melee-weapons",
+                    "name": "Simple Melee Weapons"
                   }
                 }
               }
@@ -3151,70 +2988,62 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/ranger/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "dex",
-            "name": "DEX",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DEX"
           },
           "minimum_score": 13
         },
         {
           "ability_score": {
-            "index": "wis",
-            "name": "WIS",
-            "url": "/api/2014/ability-scores/wis"
+            "slug": "wis",
+            "name": "WIS"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "medium-armor",
-          "name": "Medium Armor",
-          "url": "/api/2014/proficiencies/medium-armor"
+          "slug": "medium-armor",
+          "name": "Medium Armor"
         },
         {
-          "index": "shields",
-          "name": "Shields",
-          "url": "/api/2014/proficiencies/shields"
+          "slug": "shields",
+          "name": "Shields"
         },
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         },
         {
-          "index": "martial-weapons",
-          "name": "Martial Weapons",
-          "url": "/api/2014/proficiencies/martial-weapons"
+          "slug": "martial-weapons",
+          "name": "Martial Weapons"
         }
       ],
       "proficiency_choices": [
@@ -3227,65 +3056,65 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling",
+                  "slug": "skill-animal-handling",
                   "name": "Skill: Animal Handling",
-                  "url": "/api/2014/proficiencies/skill-animal-handling"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics",
+                  "slug": "skill-athletics",
                   "name": "Skill: Athletics",
-                  "url": "/api/2014/proficiencies/skill-athletics"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight",
+                  "slug": "skill-insight",
                   "name": "Skill: Insight",
-                  "url": "/api/2014/proficiencies/skill-insight"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation",
+                  "slug": "skill-investigation",
                   "name": "Skill: Investigation",
-                  "url": "/api/2014/proficiencies/skill-investigation"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature",
+                  "slug": "skill-nature",
                   "name": "Skill: Nature",
-                  "url": "/api/2014/proficiencies/skill-nature"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception",
+                  "slug": "skill-perception",
                   "name": "Skill: Perception",
-                  "url": "/api/2014/proficiencies/skill-perception"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth",
+                  "slug": "skill-stealth",
                   "name": "Skill: Stealth",
-                  "url": "/api/2014/proficiencies/skill-stealth"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival",
+                  "slug": "skill-survival",
                   "name": "Skill: Survival",
-                  "url": "/api/2014/proficiencies/skill-survival"
+                  "kind": "proficiencies"
                 }
               }
             ]
@@ -3295,17 +3124,15 @@
     },
     "subclasses": [
       {
-        "index": "hunter",
-        "name": "Hunter",
-        "url": "/api/2014/subclasses/hunter"
+        "slug": "hunter",
+        "name": "Hunter"
       }
     ],
     "spellcasting": {
       "level": 2,
       "spellcasting_ability": {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       "info": [
         {
@@ -3333,11 +3160,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/ranger/spells",
-    "url": "/api/2014/classes/ranger"
+    "spell_list_declared": true
   },
   {
-    "index": "rogue",
+    "slug": "rogue",
     "name": "Rogue",
     "hit_die": 8,
     "proficiency_choices": [
@@ -3351,89 +3177,89 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-acrobatics",
+                "slug": "skill-acrobatics",
                 "name": "Skill: Acrobatics",
-                "url": "/api/2014/proficiencies/skill-acrobatics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-athletics",
+                "slug": "skill-athletics",
                 "name": "Skill: Athletics",
-                "url": "/api/2014/proficiencies/skill-athletics"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-deception",
+                "slug": "skill-deception",
                 "name": "Skill: Deception",
-                "url": "/api/2014/proficiencies/skill-deception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-investigation",
+                "slug": "skill-investigation",
                 "name": "Skill: Investigation",
-                "url": "/api/2014/proficiencies/skill-investigation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-perception",
+                "slug": "skill-perception",
                 "name": "Skill: Perception",
-                "url": "/api/2014/proficiencies/skill-perception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-performance",
+                "slug": "skill-performance",
                 "name": "Skill: Performance",
-                "url": "/api/2014/proficiencies/skill-performance"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-persuasion",
+                "slug": "skill-persuasion",
                 "name": "Skill: Persuasion",
-                "url": "/api/2014/proficiencies/skill-persuasion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-sleight-of-hand",
+                "slug": "skill-sleight-of-hand",
                 "name": "Skill: Sleight of Hand",
-                "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-stealth",
+                "slug": "skill-stealth",
                 "name": "Skill: Stealth",
-                "url": "/api/2014/proficiencies/skill-stealth"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -3442,85 +3268,71 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "longswords",
-        "name": "Longswords",
-        "url": "/api/2014/proficiencies/longswords"
+        "slug": "longswords",
+        "name": "Longswords"
       },
       {
-        "index": "rapiers",
-        "name": "Rapiers",
-        "url": "/api/2014/proficiencies/rapiers"
+        "slug": "rapiers",
+        "name": "Rapiers"
       },
       {
-        "index": "shortswords",
-        "name": "Shortswords",
-        "url": "/api/2014/proficiencies/shortswords"
+        "slug": "shortswords",
+        "name": "Shortswords"
       },
       {
-        "index": "hand-crossbows",
-        "name": "Hand crossbows",
-        "url": "/api/2014/proficiencies/hand-crossbows"
+        "slug": "hand-crossbows",
+        "name": "Hand crossbows"
       },
       {
-        "index": "thieves-tools",
-        "name": "Thieves' Tools",
-        "url": "/api/2014/proficiencies/thieves-tools"
+        "slug": "thieves-tools",
+        "name": "Thieves' Tools"
       },
       {
-        "index": "saving-throw-dex",
-        "name": "Saving Throw: DEX",
-        "url": "/api/2014/proficiencies/saving-throw-dex"
+        "slug": "saving-throw-dex",
+        "name": "Saving Throw: DEX"
       },
       {
-        "index": "saving-throw-int",
-        "name": "Saving Throw: INT",
-        "url": "/api/2014/proficiencies/saving-throw-int"
+        "slug": "saving-throw-int",
+        "name": "Saving Throw: INT"
       }
     ],
     "saving_throws": [
       {
-        "index": "dex",
-        "name": "DEX",
-        "url": "/api/2014/ability-scores/dex"
+        "slug": "dex",
+        "name": "DEX"
       },
       {
-        "index": "int",
-        "name": "INT",
-        "url": "/api/2014/ability-scores/int"
+        "slug": "int",
+        "name": "INT"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "leather-armor",
-          "name": "Leather Armor",
-          "url": "/api/2014/equipment/leather-armor"
+          "slug": "leather-armor",
+          "name": "Leather Armor"
         },
         "quantity": 1
       },
       {
         "equipment": {
-          "index": "dagger",
-          "name": "Dagger",
-          "url": "/api/2014/equipment/dagger"
+          "slug": "dagger",
+          "name": "Dagger"
         },
         "quantity": 2
       },
       {
         "equipment": {
-          "index": "thieves-tools",
-          "name": "Thieves' Tools",
-          "url": "/api/2014/equipment/thieves-tools"
+          "slug": "thieves-tools",
+          "name": "Thieves' Tools"
         },
         "quantity": 1
       }
@@ -3536,19 +3348,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "rapier",
-                "name": "Rapier",
-                "url": "/api/2014/equipment/rapier"
+                "slug": "rapier",
+                "name": "Rapier"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "shortsword",
-                "name": "Shortsword",
-                "url": "/api/2014/equipment/shortsword"
+                "slug": "shortsword",
+                "name": "Shortsword"
               }
             }
           ]
@@ -3567,19 +3379,19 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "shortbow",
-                    "name": "Shortbow",
-                    "url": "/api/2014/equipment/shortbow"
+                    "slug": "shortbow",
+                    "name": "Shortbow"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "arrow",
-                    "name": "Arrow",
-                    "url": "/api/2014/equipment/arrow"
+                    "slug": "arrow",
+                    "name": "Arrow"
                   }
                 }
               ]
@@ -3587,10 +3399,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "shortsword",
-                "name": "Shortsword",
-                "url": "/api/2014/equipment/shortsword"
+                "slug": "shortsword",
+                "name": "Shortsword"
               }
             }
           ]
@@ -3606,56 +3418,52 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "burglars-pack",
-                "name": "Burglar's Pack",
-                "url": "/api/2014/equipment/burglars-pack"
+                "slug": "burglars-pack",
+                "name": "Burglar's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/rogue/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "dex",
-            "name": "DEX",
-            "url": "/api/2014/ability-scores/dex"
+            "slug": "dex",
+            "name": "DEX"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "thieves-tools",
-          "name": "Thieves' Tools",
-          "url": "/api/2014/proficiencies/thieves-tools"
+          "slug": "thieves-tools",
+          "name": "Thieves' Tools"
         }
       ],
       "proficiency_choices": [
@@ -3668,89 +3476,89 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics",
+                  "slug": "skill-acrobatics",
                   "name": "Skill: Acrobatics",
-                  "url": "/api/2014/proficiencies/skill-acrobatics"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics",
+                  "slug": "skill-athletics",
                   "name": "Skill: Athletics",
-                  "url": "/api/2014/proficiencies/skill-athletics"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception",
+                  "slug": "skill-deception",
                   "name": "Skill: Deception",
-                  "url": "/api/2014/proficiencies/skill-deception"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight",
+                  "slug": "skill-insight",
                   "name": "Skill: Insight",
-                  "url": "/api/2014/proficiencies/skill-insight"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation",
+                  "slug": "skill-intimidation",
                   "name": "Skill: Intimidation",
-                  "url": "/api/2014/proficiencies/skill-intimidation"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation",
+                  "slug": "skill-investigation",
                   "name": "Skill: Investigation",
-                  "url": "/api/2014/proficiencies/skill-investigation"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception",
+                  "slug": "skill-perception",
                   "name": "Skill: Perception",
-                  "url": "/api/2014/proficiencies/skill-perception"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-performance",
+                  "slug": "skill-performance",
                   "name": "Skill: Performance",
-                  "url": "/api/2014/proficiencies/skill-performance"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion",
+                  "slug": "skill-persuasion",
                   "name": "Skill: Persuasion",
-                  "url": "/api/2014/proficiencies/skill-persuasion"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-sleight-of-hand",
+                  "slug": "skill-sleight-of-hand",
                   "name": "Skill: Sleight of Hand",
-                  "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+                  "kind": "proficiencies"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth",
+                  "slug": "skill-stealth",
                   "name": "Skill: Stealth",
-                  "url": "/api/2014/proficiencies/skill-stealth"
+                  "kind": "proficiencies"
                 }
               }
             ]
@@ -3760,15 +3568,13 @@
     },
     "subclasses": [
       {
-        "index": "thief",
-        "name": "Thief",
-        "url": "/api/2014/subclasses/thief"
+        "slug": "thief",
+        "name": "Thief"
       }
-    ],
-    "url": "/api/2014/classes/rogue"
+    ]
   },
   {
-    "index": "sorcerer",
+    "slug": "sorcerer",
     "name": "Sorcerer",
     "hit_die": 6,
     "proficiency_choices": [
@@ -3782,49 +3588,49 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-arcana",
+                "slug": "skill-arcana",
                 "name": "Skill: Arcana",
-                "url": "/api/2014/proficiencies/skill-arcana"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-deception",
+                "slug": "skill-deception",
                 "name": "Skill: Deception",
-                "url": "/api/2014/proficiencies/skill-deception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-persuasion",
+                "slug": "skill-persuasion",
                 "name": "Skill: Persuasion",
-                "url": "/api/2014/proficiencies/skill-persuasion"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -3833,59 +3639,49 @@
     ],
     "proficiencies": [
       {
-        "index": "daggers",
-        "name": "Daggers",
-        "url": "/api/2014/proficiencies/daggers"
+        "slug": "daggers",
+        "name": "Daggers"
       },
       {
-        "index": "darts",
-        "name": "Darts",
-        "url": "/api/2014/proficiencies/darts"
+        "slug": "darts",
+        "name": "Darts"
       },
       {
-        "index": "slings",
-        "name": "Slings",
-        "url": "/api/2014/proficiencies/slings"
+        "slug": "slings",
+        "name": "Slings"
       },
       {
-        "index": "quarterstaffs",
-        "name": "Quarterstaffs",
-        "url": "/api/2014/proficiencies/quarterstaffs"
+        "slug": "quarterstaffs",
+        "name": "Quarterstaffs"
       },
       {
-        "index": "crossbows-light",
-        "name": "Crossbows, light",
-        "url": "/api/2014/proficiencies/crossbows-light"
+        "slug": "crossbows-light",
+        "name": "Crossbows, light"
       },
       {
-        "index": "saving-throw-con",
-        "name": "Saving Throw: CON",
-        "url": "/api/2014/proficiencies/saving-throw-con"
+        "slug": "saving-throw-con",
+        "name": "Saving Throw: CON"
       },
       {
-        "index": "saving-throw-cha",
-        "name": "Saving Throw: CHA",
-        "url": "/api/2014/proficiencies/saving-throw-cha"
+        "slug": "saving-throw-cha",
+        "name": "Saving Throw: CHA"
       }
     ],
     "saving_throws": [
       {
-        "index": "con",
-        "name": "CON",
-        "url": "/api/2014/ability-scores/con"
+        "slug": "con",
+        "name": "CON"
       },
       {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "dagger",
-          "name": "Dagger",
-          "url": "/api/2014/equipment/dagger"
+          "slug": "dagger",
+          "name": "Dagger"
         },
         "quantity": 2
       }
@@ -3904,19 +3700,19 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-light",
-                    "name": "Crossbow, light",
-                    "url": "/api/2014/equipment/crossbow-light"
+                    "slug": "crossbow-light",
+                    "name": "Crossbow, light"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-bolt",
-                    "name": "Crossbow bolt",
-                    "url": "/api/2014/equipment/crossbow-bolt"
+                    "slug": "crossbow-bolt",
+                    "name": "Crossbow bolt"
                   }
                 }
               ]
@@ -3930,9 +3726,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -3950,10 +3745,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "component-pouch",
-                "name": "Component pouch",
-                "url": "/api/2014/equipment/component-pouch"
+                "slug": "component-pouch",
+                "name": "Component pouch"
               }
             },
             {
@@ -3965,9 +3760,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "arcane-foci",
-                    "name": "Arcane Foci",
-                    "url": "/api/2014/equipment-categories/arcane-foci"
+                    "slug": "arcane-foci",
+                    "name": "Arcane Foci"
                   }
                 }
               }
@@ -3985,33 +3779,31 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/sorcerer/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "cha",
-            "name": "CHA",
-            "url": "/api/2014/ability-scores/cha"
+            "slug": "cha",
+            "name": "CHA"
           },
           "minimum_score": 13
         }
@@ -4020,17 +3812,15 @@
     },
     "subclasses": [
       {
-        "index": "draconic",
-        "name": "Draconic",
-        "url": "/api/2014/subclasses/draconic"
+        "slug": "draconic",
+        "name": "Draconic"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       },
       "info": [
         {
@@ -4070,11 +3860,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/sorcerer/spells",
-    "url": "/api/2014/classes/sorcerer"
+    "spell_list_declared": true
   },
   {
-    "index": "warlock",
+    "slug": "warlock",
     "name": "Warlock",
     "hit_die": 8,
     "proficiency_choices": [
@@ -4088,57 +3877,57 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-arcana",
+                "slug": "skill-arcana",
                 "name": "Skill: Arcana",
-                "url": "/api/2014/proficiencies/skill-arcana"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-deception",
+                "slug": "skill-deception",
                 "name": "Skill: Deception",
-                "url": "/api/2014/proficiencies/skill-deception"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-intimidation",
+                "slug": "skill-intimidation",
                 "name": "Skill: Intimidation",
-                "url": "/api/2014/proficiencies/skill-intimidation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-investigation",
+                "slug": "skill-investigation",
                 "name": "Skill: Investigation",
-                "url": "/api/2014/proficiencies/skill-investigation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-nature",
+                "slug": "skill-nature",
                 "name": "Skill: Nature",
-                "url": "/api/2014/proficiencies/skill-nature"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -4147,52 +3936,44 @@
     ],
     "proficiencies": [
       {
-        "index": "light-armor",
-        "name": "Light Armor",
-        "url": "/api/2014/proficiencies/light-armor"
+        "slug": "light-armor",
+        "name": "Light Armor"
       },
       {
-        "index": "simple-weapons",
-        "name": "Simple Weapons",
-        "url": "/api/2014/proficiencies/simple-weapons"
+        "slug": "simple-weapons",
+        "name": "Simple Weapons"
       },
       {
-        "index": "saving-throw-wis",
-        "name": "Saving Throw: WIS",
-        "url": "/api/2014/proficiencies/saving-throw-wis"
+        "slug": "saving-throw-wis",
+        "name": "Saving Throw: WIS"
       },
       {
-        "index": "saving-throw-cha",
-        "name": "Saving Throw: CHA",
-        "url": "/api/2014/proficiencies/saving-throw-cha"
+        "slug": "saving-throw-cha",
+        "name": "Saving Throw: CHA"
       }
     ],
     "saving_throws": [
       {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       },
       {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "dagger",
-          "name": "Dagger",
-          "url": "/api/2014/equipment/dagger"
+          "slug": "dagger",
+          "name": "Dagger"
         },
         "quantity": 2
       },
       {
         "equipment": {
-          "index": "leather-armor",
-          "name": "Leather Armor",
-          "url": "/api/2014/equipment/leather-armor"
+          "slug": "leather-armor",
+          "name": "Leather Armor"
         },
         "quantity": 1
       }
@@ -4211,19 +3992,19 @@
                 {
                   "option_type": "counted_reference",
                   "count": 1,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-light",
-                    "name": "Crossbow, light",
-                    "url": "/api/2014/equipment/crossbow-light"
+                    "slug": "crossbow-light",
+                    "name": "Crossbow, light"
                   }
                 },
                 {
                   "option_type": "counted_reference",
                   "count": 20,
+                  "of_kind": "equipment",
                   "of": {
-                    "index": "crossbow-bolt",
-                    "name": "Crossbow bolt",
-                    "url": "/api/2014/equipment/crossbow-bolt"
+                    "slug": "crossbow-bolt",
+                    "name": "Crossbow bolt"
                   }
                 }
               ]
@@ -4237,9 +4018,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "simple-weapons",
-                    "name": "Simple Weapons",
-                    "url": "/api/2014/equipment-categories/simple-weapons"
+                    "slug": "simple-weapons",
+                    "name": "Simple Weapons"
                   }
                 }
               }
@@ -4257,10 +4037,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "component-pouch",
-                "name": "Component pouch",
-                "url": "/api/2014/equipment/component-pouch"
+                "slug": "component-pouch",
+                "name": "Component pouch"
               }
             },
             {
@@ -4272,9 +4052,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "arcane-foci",
-                    "name": "Arcane Foci",
-                    "url": "/api/2014/equipment-categories/arcane-foci"
+                    "slug": "arcane-foci",
+                    "name": "Arcane Foci"
                   }
                 }
               }
@@ -4292,19 +4071,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "scholars-pack",
-                "name": "Scholar's Pack",
-                "url": "/api/2014/equipment/scholars-pack"
+                "slug": "scholars-pack",
+                "name": "Scholar's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dungeoneers-pack",
-                "name": "Dungeoneer's Pack",
-                "url": "/api/2014/equipment/dungeoneers-pack"
+                "slug": "dungeoneers-pack",
+                "name": "Dungeoneer's Pack"
               }
             }
           ]
@@ -4317,51 +4096,44 @@
         "from": {
           "option_set_type": "equipment_category",
           "equipment_category": {
-            "index": "simple-weapons",
-            "name": "Simple Weapons",
-            "url": "/api/2014/equipment-categories/simple-weapons"
+            "slug": "simple-weapons",
+            "name": "Simple Weapons"
           }
         }
       }
     ],
-    "class_levels": "/api/2014/classes/warlock/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "cha",
-            "name": "CHA",
-            "url": "/api/2014/ability-scores/cha"
+            "slug": "cha",
+            "name": "CHA"
           },
           "minimum_score": 13
         }
       ],
       "proficiencies": [
         {
-          "index": "light-armor",
-          "name": "Light Armor",
-          "url": "/api/2014/proficiencies/light-armor"
+          "slug": "light-armor",
+          "name": "Light Armor"
         },
         {
-          "index": "simple-weapons",
-          "name": "Simple Weapons",
-          "url": "/api/2014/proficiencies/simple-weapons"
+          "slug": "simple-weapons",
+          "name": "Simple Weapons"
         }
       ]
     },
     "subclasses": [
       {
-        "index": "fiend",
-        "name": "Fiend",
-        "url": "/api/2014/subclasses/fiend"
+        "slug": "fiend",
+        "name": "Fiend"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "cha",
-        "name": "CHA",
-        "url": "/api/2014/ability-scores/cha"
+        "slug": "cha",
+        "name": "CHA"
       },
       "info": [
         {
@@ -4402,11 +4174,10 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/warlock/spells",
-    "url": "/api/2014/classes/warlock"
+    "spell_list_declared": true
   },
   {
-    "index": "wizard",
+    "slug": "wizard",
     "name": "Wizard",
     "hit_die": 6,
     "proficiency_choices": [
@@ -4420,49 +4191,49 @@
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-arcana",
+                "slug": "skill-arcana",
                 "name": "Skill: Arcana",
-                "url": "/api/2014/proficiencies/skill-arcana"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-history",
+                "slug": "skill-history",
                 "name": "Skill: History",
-                "url": "/api/2014/proficiencies/skill-history"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-insight",
+                "slug": "skill-insight",
                 "name": "Skill: Insight",
-                "url": "/api/2014/proficiencies/skill-insight"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-investigation",
+                "slug": "skill-investigation",
                 "name": "Skill: Investigation",
-                "url": "/api/2014/proficiencies/skill-investigation"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-medicine",
+                "slug": "skill-medicine",
                 "name": "Skill: Medicine",
-                "url": "/api/2014/proficiencies/skill-medicine"
+                "kind": "proficiencies"
               }
             },
             {
               "option_type": "reference",
               "item": {
-                "index": "skill-religion",
+                "slug": "skill-religion",
                 "name": "Skill: Religion",
-                "url": "/api/2014/proficiencies/skill-religion"
+                "kind": "proficiencies"
               }
             }
           ]
@@ -4471,59 +4242,49 @@
     ],
     "proficiencies": [
       {
-        "index": "daggers",
-        "name": "Daggers",
-        "url": "/api/2014/proficiencies/daggers"
+        "slug": "daggers",
+        "name": "Daggers"
       },
       {
-        "index": "darts",
-        "name": "Darts",
-        "url": "/api/2014/proficiencies/darts"
+        "slug": "darts",
+        "name": "Darts"
       },
       {
-        "index": "slings",
-        "name": "Slings",
-        "url": "/api/2014/proficiencies/slings"
+        "slug": "slings",
+        "name": "Slings"
       },
       {
-        "index": "quarterstaffs",
-        "name": "Quarterstaffs",
-        "url": "/api/2014/proficiencies/quarterstaffs"
+        "slug": "quarterstaffs",
+        "name": "Quarterstaffs"
       },
       {
-        "index": "crossbows-light",
-        "name": "Crossbows, light",
-        "url": "/api/2014/proficiencies/crossbows-light"
+        "slug": "crossbows-light",
+        "name": "Crossbows, light"
       },
       {
-        "index": "saving-throw-int",
-        "name": "Saving Throw: INT",
-        "url": "/api/2014/proficiencies/saving-throw-int"
+        "slug": "saving-throw-int",
+        "name": "Saving Throw: INT"
       },
       {
-        "index": "saving-throw-wis",
-        "name": "Saving Throw: WIS",
-        "url": "/api/2014/proficiencies/saving-throw-wis"
+        "slug": "saving-throw-wis",
+        "name": "Saving Throw: WIS"
       }
     ],
     "saving_throws": [
       {
-        "index": "int",
-        "name": "INT",
-        "url": "/api/2014/ability-scores/int"
+        "slug": "int",
+        "name": "INT"
       },
       {
-        "index": "wis",
-        "name": "WIS",
-        "url": "/api/2014/ability-scores/wis"
+        "slug": "wis",
+        "name": "WIS"
       }
     ],
     "starting_equipment": [
       {
         "equipment": {
-          "index": "spellbook",
-          "name": "Spellbook",
-          "url": "/api/2014/equipment/spellbook"
+          "slug": "spellbook",
+          "name": "Spellbook"
         },
         "quantity": 1
       }
@@ -4539,19 +4300,19 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "quarterstaff",
-                "name": "Quarterstaff",
-                "url": "/api/2014/equipment/quarterstaff"
+                "slug": "quarterstaff",
+                "name": "Quarterstaff"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "dagger",
-                "name": "Dagger",
-                "url": "/api/2014/equipment/dagger"
+                "slug": "dagger",
+                "name": "Dagger"
               }
             }
           ]
@@ -4567,10 +4328,10 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "component-pouch",
-                "name": "Component pouch",
-                "url": "/api/2014/equipment/component-pouch"
+                "slug": "component-pouch",
+                "name": "Component pouch"
               }
             },
             {
@@ -4582,9 +4343,8 @@
                 "from": {
                   "option_set_type": "equipment_category",
                   "equipment_category": {
-                    "index": "arcane-foci",
-                    "name": "Arcane Foci",
-                    "url": "/api/2014/equipment-categories/arcane-foci"
+                    "slug": "arcane-foci",
+                    "name": "Arcane Foci"
                   }
                 }
               }
@@ -4602,33 +4362,31 @@
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "scholars-pack",
-                "name": "Scholar's Pack",
-                "url": "/api/2014/equipment/scholars-pack"
+                "slug": "scholars-pack",
+                "name": "Scholar's Pack"
               }
             },
             {
               "option_type": "counted_reference",
               "count": 1,
+              "of_kind": "equipment",
               "of": {
-                "index": "explorers-pack",
-                "name": "Explorer's Pack",
-                "url": "/api/2014/equipment/explorers-pack"
+                "slug": "explorers-pack",
+                "name": "Explorer's Pack"
               }
             }
           ]
         }
       }
     ],
-    "class_levels": "/api/2014/classes/wizard/levels",
     "multi_classing": {
       "prerequisites": [
         {
           "ability_score": {
-            "index": "int",
-            "name": "INT",
-            "url": "/api/2014/ability-scores/int"
+            "slug": "int",
+            "name": "INT"
           },
           "minimum_score": 13
         }
@@ -4637,17 +4395,15 @@
     },
     "subclasses": [
       {
-        "index": "evocation",
-        "name": "Evocation",
-        "url": "/api/2014/subclasses/evocation"
+        "slug": "evocation",
+        "name": "Evocation"
       }
     ],
     "spellcasting": {
       "level": 1,
       "spellcasting_ability": {
-        "index": "int",
-        "name": "INT",
-        "url": "/api/2014/ability-scores/int"
+        "slug": "int",
+        "name": "INT"
       },
       "info": [
         {
@@ -4693,7 +4449,6 @@
         }
       ]
     },
-    "spells": "/api/2014/classes/wizard/spells",
-    "url": "/api/2014/classes/wizard"
+    "spell_list_declared": true
   }
 ]

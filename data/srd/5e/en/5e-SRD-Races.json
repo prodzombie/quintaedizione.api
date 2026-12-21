@@ -1,14 +1,13 @@
 [
   {
-    "index": "dwarf",
+    "slug": "dwarf",
     "name": "Dwarf",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "con",
-          "name": "CON",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "CON"
         },
         "bonus": 2
       }
@@ -19,63 +18,53 @@
     "size_description": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "dwarvish",
-        "name": "Dwarvish",
-        "url": "/api/2014/languages/dwarvish"
+        "slug": "dwarvish",
+        "name": "Dwarvish"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "dwarven-resilience",
-        "name": "Dwarven Resilience",
-        "url": "/api/2014/traits/dwarven-resilience"
+        "slug": "dwarven-resilience",
+        "name": "Dwarven Resilience"
       },
       {
-        "index": "stonecunning",
-        "name": "Stonecunning",
-        "url": "/api/2014/traits/stonecunning"
+        "slug": "stonecunning",
+        "name": "Stonecunning"
       },
       {
-        "index": "dwarven-combat-training",
-        "name": "Dwarven Combat Training",
-        "url": "/api/2014/traits/dwarven-combat-training"
+        "slug": "dwarven-combat-training",
+        "name": "Dwarven Combat Training"
       },
       {
-        "index": "tool-proficiency",
-        "name": "Tool Proficiency",
-        "url": "/api/2014/traits/tool-proficiency"
+        "slug": "tool-proficiency",
+        "name": "Tool Proficiency"
       }
     ],
     "subraces": [
       {
-        "index": "hill-dwarf",
-        "name": "Hill Dwarf",
-        "url": "/api/2014/subraces/hill-dwarf"
+        "slug": "hill-dwarf",
+        "name": "Hill Dwarf"
       }
-    ],
-    "url": "/api/2014/races/dwarf"
+    ]
   },
   {
-    "index": "elf",
+    "slug": "elf",
     "name": "Elf",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DEX",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DEX"
         },
         "bonus": 2
       }
@@ -86,58 +75,49 @@
     "size_description": "Elves range from under 5 to over 6 feet tall and have slender builds. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "elvish",
-        "name": "Elvish",
-        "url": "/api/2014/languages/elvish"
+        "slug": "elvish",
+        "name": "Elvish"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Elvish. Elvish is fluid, with subtle intonations and intricate grammar. Elven literature is rich and varied, and their songs and poems are famous among other races. Many bards learn their language so they can add Elvish ballads to their repertoires.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "fey-ancestry",
-        "name": "Fey Ancestry",
-        "url": "/api/2014/traits/fey-ancestry"
+        "slug": "fey-ancestry",
+        "name": "Fey Ancestry"
       },
       {
-        "index": "trance",
-        "name": "Trance",
-        "url": "/api/2014/traits/trance"
+        "slug": "trance",
+        "name": "Trance"
       },
       {
-        "index": "keen-senses",
-        "name": "Keen Senses",
-        "url": "/api/2014/traits/keen-senses"
+        "slug": "keen-senses",
+        "name": "Keen Senses"
       }
     ],
     "subraces": [
       {
-        "index": "high-elf",
-        "name": "High Elf",
-        "url": "/api/2014/subraces/high-elf"
+        "slug": "high-elf",
+        "name": "High Elf"
       }
-    ],
-    "url": "/api/2014/races/elf"
+    ]
   },
   {
-    "index": "halfling",
+    "slug": "halfling",
     "name": "Halfling",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DEX",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DEX"
         },
         "bonus": 2
       }
@@ -148,93 +128,80 @@
     "size_description": "Halflings average about 3 feet tall and weigh about 40 pounds. Your size is Small.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "halfling",
-        "name": "Halfling",
-        "url": "/api/2014/languages/halfling"
+        "slug": "halfling",
+        "name": "Halfling"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Halfling. The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling.",
     "traits": [
       {
-        "index": "brave",
-        "name": "Brave",
-        "url": "/api/2014/traits/brave"
+        "slug": "brave",
+        "name": "Brave"
       },
       {
-        "index": "halfling-nimbleness",
-        "name": "Halfling Nimbleness",
-        "url": "/api/2014/traits/halfling-nimbleness"
+        "slug": "halfling-nimbleness",
+        "name": "Halfling Nimbleness"
       },
       {
-        "index": "lucky",
-        "name": "Lucky",
-        "url": "/api/2014/traits/lucky"
+        "slug": "lucky",
+        "name": "Lucky"
       }
     ],
     "subraces": [
       {
-        "index": "lightfoot-halfling",
-        "name": "Lightfoot Halfling",
-        "url": "/api/2014/subraces/lightfoot-halfling"
+        "slug": "lightfoot-halfling",
+        "name": "Lightfoot Halfling"
       }
-    ],
-    "url": "/api/2014/races/halfling"
+    ]
   },
   {
-    "index": "human",
+    "slug": "human",
     "name": "Human",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "STR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "STR"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "dex",
-          "name": "DEX",
-          "url": "/api/2014/ability-scores/dex"
+          "slug": "dex",
+          "name": "DEX"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "con",
-          "name": "CON",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "CON"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "wis",
-          "name": "WIS",
-          "url": "/api/2014/ability-scores/wis"
+          "slug": "wis",
+          "name": "WIS"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CHA",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CHA"
         },
         "bonus": 1
       }
@@ -245,9 +212,8 @@
     "size_description": "Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       }
     ],
     "language_options": {
@@ -259,121 +225,121 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "dwarvish",
+              "slug": "dwarvish",
               "name": "Dwarvish",
-              "url": "/api/2014/languages/dwarvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "elvish",
+              "slug": "elvish",
               "name": "Elvish",
-              "url": "/api/2014/languages/elvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "giant",
+              "slug": "giant",
               "name": "Giant",
-              "url": "/api/2014/languages/giant"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "gnomish",
+              "slug": "gnomish",
               "name": "Gnomish",
-              "url": "/api/2014/languages/gnomish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "goblin",
+              "slug": "goblin",
               "name": "Goblin",
-              "url": "/api/2014/languages/goblin"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "halfling",
+              "slug": "halfling",
               "name": "Halfling",
-              "url": "/api/2014/languages/halfling"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "orc",
+              "slug": "orc",
               "name": "Orc",
-              "url": "/api/2014/languages/orc"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "abyssal",
+              "slug": "abyssal",
               "name": "Abyssal",
-              "url": "/api/2014/languages/abyssal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "celestial",
+              "slug": "celestial",
               "name": "Celestial",
-              "url": "/api/2014/languages/celestial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "draconic",
+              "slug": "draconic",
               "name": "Draconic",
-              "url": "/api/2014/languages/draconic"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "deep-speech",
+              "slug": "deep-speech",
               "name": "Deep Speech",
-              "url": "/api/2014/languages/deep-speech"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "infernal",
+              "slug": "infernal",
               "name": "Infernal",
-              "url": "/api/2014/languages/infernal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "primordial",
+              "slug": "primordial",
               "name": "Primordial",
-              "url": "/api/2014/languages/primordial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "sylvan",
+              "slug": "sylvan",
               "name": "Sylvan",
-              "url": "/api/2014/languages/sylvan"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "undercommon",
+              "slug": "undercommon",
               "name": "Undercommon",
-              "url": "/api/2014/languages/undercommon"
+              "kind": "languages"
             }
           }
         ]
@@ -381,27 +347,24 @@
     },
     "language_desc": "You can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on.",
     "traits": [],
-    "subraces": [],
-    "url": "/api/2014/races/human"
+    "subraces": []
   },
   {
-    "index": "dragonborn",
+    "slug": "dragonborn",
     "name": "Dragonborn",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "STR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "STR"
         },
         "bonus": 2
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CHA",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CHA"
         },
         "bonus": 1
       }
@@ -412,47 +375,40 @@
     "size_description": "Dragonborn are taller and heavier than humans, standing well over 6 feet tall and averaging almost 250 pounds. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "draconic",
-        "name": "Draconic",
-        "url": "/api/2014/languages/draconic"
+        "slug": "draconic",
+        "name": "Draconic"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Draconic. Draconic is thought to be one of the oldest languages and is often used in the study of magic. The language sounds harsh to most other creatures and includes numerous hard consonants and sibilants.",
     "traits": [
       {
-        "index": "draconic-ancestry",
-        "name": "Draconic Ancestry",
-        "url": "/api/2014/traits/draconic-ancestry"
+        "slug": "draconic-ancestry",
+        "name": "Draconic Ancestry"
       },
       {
-        "index": "breath-weapon",
-        "name": "Breath Weapon",
-        "url": "/api/2014/traits/breath-weapon"
+        "slug": "breath-weapon",
+        "name": "Breath Weapon"
       },
       {
-        "index": "damage-resistance",
-        "name": "Damage Resistance",
-        "url": "/api/2014/traits/damage-resistance"
+        "slug": "damage-resistance",
+        "name": "Damage Resistance"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/dragonborn"
+    "subraces": []
   },
   {
-    "index": "gnome",
+    "slug": "gnome",
     "name": "Gnome",
     "speed": 25,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 2
       }
@@ -463,48 +419,41 @@
     "size_description": "Gnomes are between 3 and 4 feet tall and average about 40 pounds. Your size is Small.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "gnomish",
-        "name": "Gnomish",
-        "url": "/api/2014/languages/gnomish"
+        "slug": "gnomish",
+        "name": "Gnomish"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Gnomish. The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "gnome-cunning",
-        "name": "Gnome Cunning",
-        "url": "/api/2014/traits/gnome-cunning"
+        "slug": "gnome-cunning",
+        "name": "Gnome Cunning"
       }
     ],
     "subraces": [
       {
-        "index": "rock-gnome",
-        "name": "Rock Gnome",
-        "url": "/api/2014/subraces/rock-gnome"
+        "slug": "rock-gnome",
+        "name": "Rock Gnome"
       }
-    ],
-    "url": "/api/2014/races/gnome"
+    ]
   },
   {
-    "index": "half-elf",
+    "slug": "half-elf",
     "name": "Half-Elf",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CHA",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CHA"
         },
         "bonus": 2
       }
@@ -518,45 +467,40 @@
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "str",
-              "name": "STR",
-              "url": "/api/2014/ability-scores/str"
+              "slug": "str",
+              "name": "STR"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "dex",
-              "name": "DEX",
-              "url": "/api/2014/ability-scores/dex"
+              "slug": "dex",
+              "name": "DEX"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "con",
-              "name": "CON",
-              "url": "/api/2014/ability-scores/con"
+              "slug": "con",
+              "name": "CON"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "int",
-              "name": "INT",
-              "url": "/api/2014/ability-scores/int"
+              "slug": "int",
+              "name": "INT"
             },
             "bonus": 1
           },
           {
             "option_type": "ability_bonus",
             "ability_score": {
-              "index": "wis",
-              "name": "WIS",
-              "url": "/api/2014/ability-scores/wis"
+              "slug": "wis",
+              "name": "WIS"
             },
             "bonus": 1
           }
@@ -569,14 +513,12 @@
     "size_description": "Half-elves are about the same size as humans, ranging from 5 to 6 feet tall. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "elvish",
-        "name": "Elvish",
-        "url": "/api/2014/languages/elvish"
+        "slug": "elvish",
+        "name": "Elvish"
       }
     ],
     "language_options": {
@@ -588,113 +530,113 @@
           {
             "option_type": "reference",
             "item": {
-              "index": "dwarvish",
+              "slug": "dwarvish",
               "name": "Dwarvish",
-              "url": "/api/2014/languages/dwarvish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "giant",
+              "slug": "giant",
               "name": "Giant",
-              "url": "/api/2014/languages/giant"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "gnomish",
+              "slug": "gnomish",
               "name": "Gnomish",
-              "url": "/api/2014/languages/gnomish"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "goblin",
+              "slug": "goblin",
               "name": "Goblin",
-              "url": "/api/2014/languages/goblin"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "halfling",
+              "slug": "halfling",
               "name": "Halfling",
-              "url": "/api/2014/languages/halfling"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "orc",
+              "slug": "orc",
               "name": "Orc",
-              "url": "/api/2014/languages/orc"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "abyssal",
+              "slug": "abyssal",
               "name": "Abyssal",
-              "url": "/api/2014/languages/abyssal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "celestial",
+              "slug": "celestial",
               "name": "Celestial",
-              "url": "/api/2014/languages/celestial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "draconic",
+              "slug": "draconic",
               "name": "Draconic",
-              "url": "/api/2014/languages/draconic"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "deep-speech",
+              "slug": "deep-speech",
               "name": "Deep Speech",
-              "url": "/api/2014/languages/deep-speech"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "infernal",
+              "slug": "infernal",
               "name": "Infernal",
-              "url": "/api/2014/languages/infernal"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "primordial",
+              "slug": "primordial",
               "name": "Primordial",
-              "url": "/api/2014/languages/primordial"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "sylvan",
+              "slug": "sylvan",
               "name": "Sylvan",
-              "url": "/api/2014/languages/sylvan"
+              "kind": "languages"
             }
           },
           {
             "option_type": "reference",
             "item": {
-              "index": "undercommon",
+              "slug": "undercommon",
               "name": "Undercommon",
-              "url": "/api/2014/languages/undercommon"
+              "kind": "languages"
             }
           }
         ]
@@ -703,42 +645,36 @@
     "language_desc": "You can speak, read, and write Common, Elvish, and one extra language of your choice.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "fey-ancestry",
-        "name": "Fey Ancestry",
-        "url": "/api/2014/traits/fey-ancestry"
+        "slug": "fey-ancestry",
+        "name": "Fey Ancestry"
       },
       {
-        "index": "skill-versatility",
-        "name": "Skill Versatility",
-        "url": "/api/2014/traits/skill-versatility"
+        "slug": "skill-versatility",
+        "name": "Skill Versatility"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/half-elf"
+    "subraces": []
   },
   {
-    "index": "half-orc",
+    "slug": "half-orc",
     "name": "Half-Orc",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "str",
-          "name": "STR",
-          "url": "/api/2014/ability-scores/str"
+          "slug": "str",
+          "name": "STR"
         },
         "bonus": 2
       },
       {
         "ability_score": {
-          "index": "con",
-          "name": "CON",
-          "url": "/api/2014/ability-scores/con"
+          "slug": "con",
+          "name": "CON"
         },
         "bonus": 1
       }
@@ -749,60 +685,51 @@
     "size_description": "Half-orcs are somewhat larger and bulkier than humans, and they range from 5 to well over 6 feet tall. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "orc",
-        "name": "Orc",
-        "url": "/api/2014/languages/orc"
+        "slug": "orc",
+        "name": "Orc"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Orc. Orc is a harsh, grating language with hard consonants. It has no script of its own but is written in the Dwarvish script.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "savage-attacks",
-        "name": "Savage Attacks",
-        "url": "/api/2014/traits/savage-attacks"
+        "slug": "savage-attacks",
+        "name": "Savage Attacks"
       },
       {
-        "index": "relentless-endurance",
-        "name": "Relentless Endurance",
-        "url": "/api/2014/traits/relentless-endurance"
+        "slug": "relentless-endurance",
+        "name": "Relentless Endurance"
       },
       {
-        "index": "menacing",
-        "name": "Menacing",
-        "url": "/api/2014/traits/menacing"
+        "slug": "menacing",
+        "name": "Menacing"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/half-orc"
+    "subraces": []
   },
   {
-    "index": "tiefling",
+    "slug": "tiefling",
     "name": "Tiefling",
     "speed": 30,
     "ability_bonuses": [
       {
         "ability_score": {
-          "index": "int",
-          "name": "INT",
-          "url": "/api/2014/ability-scores/int"
+          "slug": "int",
+          "name": "INT"
         },
         "bonus": 1
       },
       {
         "ability_score": {
-          "index": "cha",
-          "name": "CHA",
-          "url": "/api/2014/ability-scores/cha"
+          "slug": "cha",
+          "name": "CHA"
         },
         "bonus": 2
       }
@@ -813,35 +740,29 @@
     "size_description": "Tieflings are about the same size and build as humans. Your size is Medium.",
     "languages": [
       {
-        "index": "common",
-        "name": "Common",
-        "url": "/api/2014/languages/common"
+        "slug": "common",
+        "name": "Common"
       },
       {
-        "index": "infernal",
-        "name": "Infernal",
-        "url": "/api/2014/languages/infernal"
+        "slug": "infernal",
+        "name": "Infernal"
       }
     ],
     "language_desc": "You can speak, read, and write Common and Infernal.",
     "traits": [
       {
-        "index": "darkvision",
-        "name": "Darkvision",
-        "url": "/api/2014/traits/darkvision"
+        "slug": "darkvision",
+        "name": "Darkvision"
       },
       {
-        "index": "hellish-resistance",
-        "name": "Hellish Resistance",
-        "url": "/api/2014/traits/hellish-resistance"
+        "slug": "hellish-resistance",
+        "name": "Hellish Resistance"
       },
       {
-        "index": "infernal-legacy",
-        "name": "Infernal Legacy",
-        "url": "/api/2014/traits/infernal-legacy"
+        "slug": "infernal-legacy",
+        "name": "Infernal Legacy"
       }
     ],
-    "subraces": [],
-    "url": "/api/2014/races/tiefling"
+    "subraces": []
   }
 ]

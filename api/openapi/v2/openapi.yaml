@@ -1,0 +1,6601 @@
+{
+  "components": {
+    "schemas": {
+      "AbilityCheck": {
+        "properties": {
+          "ability": {
+            "type": "string"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/DC"
+          },
+          "proficiency": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "Action": {
+        "properties": {
+          "activation": {
+            "$ref": "#/components/schemas/Activation"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/Grant"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "sequence": {
+            "items": {
+              "$ref": "#/components/schemas/ActionUse"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ActionUse": {
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "count_formula": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "note": {
+            "type": "string"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "Activation": {
+        "properties": {
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/Cost"
+            },
+            "type": "array"
+          },
+          "economy": {
+            "type": "string"
+          },
+          "ritual": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "time": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Area": {
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "type": "array"
+          },
+          "dimensions": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "measurement": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "string"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "statistics": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ArmorClass": {
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Attack": {
+        "properties": {
+          "ability": {
+            "type": "string"
+          },
+          "bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "long_range": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "range": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "reach": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "type": {
+            "type": "string"
+          },
+          "weapon": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "BatchGetItem": {
+        "properties": {
+          "missing": {
+            "type": "boolean"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/CatalogResource"
+          }
+        },
+        "type": "object"
+      },
+      "BatchGetRequest": {
+        "properties": {
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "BatchGetResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchGetItem"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Cast": {
+        "properties": {
+          "ability": {
+            "type": "string"
+          },
+          "attack_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "save_dc": {
+            "$ref": "#/components/schemas/DC"
+          },
+          "slot_by_cost": {
+            "items": {
+              "$ref": "#/components/schemas/SlotCost"
+            },
+            "type": "array"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "CatalogRelation": {
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "CatalogResource": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "ability_score"
+                ]
+              },
+              {
+                "required": [
+                  "skill"
+                ]
+              },
+              {
+                "required": [
+                  "alignment"
+                ]
+              },
+              {
+                "required": [
+                  "race"
+                ]
+              },
+              {
+                "required": [
+                  "species"
+                ]
+              },
+              {
+                "required": [
+                  "background"
+                ]
+              },
+              {
+                "required": [
+                  "class"
+                ]
+              },
+              {
+                "required": [
+                  "subclass"
+                ]
+              },
+              {
+                "required": [
+                  "condition"
+                ]
+              },
+              {
+                "required": [
+                  "damage_type"
+                ]
+              },
+              {
+                "required": [
+                  "equipment_category"
+                ]
+              },
+              {
+                "required": [
+                  "equipment"
+                ]
+              },
+              {
+                "required": [
+                  "feat"
+                ]
+              },
+              {
+                "required": [
+                  "language"
+                ]
+              },
+              {
+                "required": [
+                  "magic_item"
+                ]
+              },
+              {
+                "required": [
+                  "monster"
+                ]
+              },
+              {
+                "required": [
+                  "poison"
+                ]
+              },
+              {
+                "required": [
+                  "proficiency"
+                ]
+              },
+              {
+                "required": [
+                  "rule"
+                ]
+              },
+              {
+                "required": [
+                  "spell"
+                ]
+              },
+              {
+                "required": [
+                  "feature"
+                ]
+              },
+              {
+                "required": [
+                  "level"
+                ]
+              },
+              {
+                "required": [
+                  "magic_school"
+                ]
+              },
+              {
+                "required": [
+                  "subrace"
+                ]
+              },
+              {
+                "required": [
+                  "subspecies"
+                ]
+              },
+              {
+                "required": [
+                  "trait"
+                ]
+              },
+              {
+                "required": [
+                  "weapon_mastery_property"
+                ]
+              },
+              {
+                "required": [
+                  "weapon_property"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ability_score"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skill"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "alignment"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "race"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "species"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "background"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "class"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "subclass"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "condition"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "damage_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "equipment_category"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "equipment"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "feat"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "language"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "magic_item"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "monster"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "poison"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "proficiency"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "rule"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "spell"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "feature"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "level"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "magic_school"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "subrace"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "subspecies"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "trait"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "weapon_mastery_property"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "weapon_property"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/abilities.v1.AbilityScore"
+          },
+          "alignment": {
+            "$ref": "#/components/schemas/alignments.v1.Alignment"
+          },
+          "background": {
+            "$ref": "#/components/schemas/backgrounds.v1.Background"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialBlock"
+            },
+            "type": "array"
+          },
+          "class": {
+            "$ref": "#/components/schemas/classes.v1.Class"
+          },
+          "condition": {
+            "$ref": "#/components/schemas/conditions.v1.Condition"
+          },
+          "content_language": {
+            "type": "string"
+          },
+          "damage_type": {
+            "$ref": "#/components/schemas/damagetypes.v1.DamageType"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "equipment": {
+            "$ref": "#/components/schemas/equipment.v1.Equipment"
+          },
+          "equipment_category": {
+            "$ref": "#/components/schemas/equipment.v1.EquipmentCategory"
+          },
+          "feat": {
+            "$ref": "#/components/schemas/feats.v1.Feat"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "language": {
+            "$ref": "#/components/schemas/languages.v1.Language"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LevelDetail"
+          },
+          "magic_item": {
+            "$ref": "#/components/schemas/magicitems.v1.MagicItem"
+          },
+          "magic_school": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "mechanics": {
+            "$ref": "#/components/schemas/Mechanics"
+          },
+          "monster": {
+            "$ref": "#/components/schemas/monsters.v1.Monster"
+          },
+          "name": {
+            "type": "string"
+          },
+          "poison": {
+            "$ref": "#/components/schemas/poisons.v1.Poison"
+          },
+          "proficiency": {
+            "$ref": "#/components/schemas/proficiencies.v1.Proficiency"
+          },
+          "race": {
+            "$ref": "#/components/schemas/ancestry.v1.Race"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/rules.v1.Rule"
+          },
+          "skill": {
+            "$ref": "#/components/schemas/abilities.v1.Skill"
+          },
+          "source_revision": {
+            "type": "string"
+          },
+          "species": {
+            "$ref": "#/components/schemas/ancestry.v1.Species"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/spells.v1.Spell"
+          },
+          "subclass": {
+            "$ref": "#/components/schemas/classes.v1.Subclass"
+          },
+          "subrace": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "subspecies": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "trait": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "weapon_mastery_property": {
+            "$ref": "#/components/schemas/Definition"
+          },
+          "weapon_property": {
+            "$ref": "#/components/schemas/Definition"
+          }
+        },
+        "type": "object"
+      },
+      "Check": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "save"
+                ]
+              },
+              {
+                "required": [
+                  "attack"
+                ]
+              },
+              {
+                "required": [
+                  "ability"
+                ]
+              },
+              {
+                "required": [
+                  "random"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "save"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "attack"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ability"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "random"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "ability": {
+            "$ref": "#/components/schemas/AbilityCheck"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "attack": {
+            "$ref": "#/components/schemas/Attack"
+          },
+          "random": {
+            "$ref": "#/components/schemas/RandomCheck"
+          },
+          "save": {
+            "$ref": "#/components/schemas/Save"
+          }
+        },
+        "type": "object"
+      },
+      "Choice": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "type": "array"
+          },
+          "repeatable": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "ConditionEffect": {
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "remove": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Cost": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "resource": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DC": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "fixed"
+                ]
+              },
+              {
+                "required": [
+                  "casting"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "fixed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "casting"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "casting": {
+            "type": "boolean"
+          },
+          "fixed": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Damage": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "type": {
+            "type": "string"
+          },
+          "type_source": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Defense": {
+        "properties": {
+          "equipment": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Definition": {
+        "properties": {
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Dice": {
+        "properties": {
+          "bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "statistic_bonus": {
+            "type": "string"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/DiceTerm"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "DiceTerm": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sides": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Duration": {
+        "properties": {
+          "concentration": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "time": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "up_to": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "EditorialBlock": {
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "heading_segments": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialSegment"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialSegment"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "EditorialSegment": {
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Effect": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "damage"
+                ]
+              },
+              {
+                "required": [
+                  "healing"
+                ]
+              },
+              {
+                "required": [
+                  "condition"
+                ]
+              },
+              {
+                "required": [
+                  "movement"
+                ]
+              },
+              {
+                "required": [
+                  "modifier"
+                ]
+              },
+              {
+                "required": [
+                  "end"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "damage"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "healing"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "condition"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "movement"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "modifier"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "end"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "condition": {
+            "$ref": "#/components/schemas/ConditionEffect"
+          },
+          "damage": {
+            "$ref": "#/components/schemas/Damage"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/Duration"
+          },
+          "duration_roll": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "end": {
+            "type": "string"
+          },
+          "healing": {
+            "$ref": "#/components/schemas/Healing"
+          },
+          "modifier": {
+            "$ref": "#/components/schemas/Modifier"
+          },
+          "movement": {
+            "$ref": "#/components/schemas/Movement"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "success": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EquipmentStats": {
+        "properties": {
+          "armor_class": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "damage": {
+            "$ref": "#/components/schemas/Damage"
+          },
+          "dex_bonus": {
+            "type": "boolean"
+          },
+          "long_range": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "mastery": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "max_dex_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "range": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "two_handed_damage": {
+            "$ref": "#/components/schemas/Damage"
+          },
+          "weight": {
+            "$ref": "#/components/schemas/Measure"
+          }
+        },
+        "type": "object"
+      },
+      "Error": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Event": {
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "check": {
+            "$ref": "#/components/schemas/Check"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/Effect"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/Limit"
+          },
+          "note": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "success": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "when": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FilterCount": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Filters": {
+        "properties": {
+          "ability": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "casting_time": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "category": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "challenge_rating": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "class": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "concentration": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "damage_type": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "feat": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "half_on_save": {
+            "type": "boolean"
+          },
+          "language_type": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "max_cr": {
+            "format": "double",
+            "type": "number"
+          },
+          "min_cr": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "parent": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rare": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "rarity": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requires_attunement": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "ritual": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array"
+          },
+          "saving_throw": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "saving_throw_ability": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "school": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "size": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "GetCatalogInfoRequest": {
+        "properties": {},
+        "type": "object"
+      },
+      "GetCatalogInfoResponse": {
+        "properties": {
+          "contract_version": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/KindInfo"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetProgressionRequest": {
+        "properties": {
+          "from_level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "to_level": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "GetProgressionResponse": {
+        "properties": {
+          "definitions": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogResource"
+            },
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogResource"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetRequest": {
+        "properties": {
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "GetResponse": {
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/CatalogResource"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Grant": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "cast"
+                ]
+              },
+              {
+                "required": [
+                  "reference"
+                ]
+              },
+              {
+                "required": [
+                  "action_id"
+                ]
+              },
+              {
+                "required": [
+                  "modifier"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "cast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reference"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "action_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "modifier"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "activation": {
+            "$ref": "#/components/schemas/Activation"
+          },
+          "cast": {
+            "$ref": "#/components/schemas/Cast"
+          },
+          "modifier": {
+            "$ref": "#/components/schemas/Modifier"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
+          }
+        },
+        "type": "object"
+      },
+      "Healing": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "temporary": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "KindInfo": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "LevelDetail": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/Series"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "subclass": {
+            "$ref": "#/components/schemas/Reference"
+          }
+        },
+        "type": "object"
+      },
+      "Limit": {
+        "properties": {
+          "per": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "times": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListRelatedRequest": {
+        "properties": {
+          "direction": {
+            "type": "string"
+          },
+          "page_size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "page_token": {
+            "type": "string"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "relations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ListRelatedResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogRelation"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ListRequest": {
+        "properties": {
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "page_size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "page_token": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponse": {
+        "properties": {
+          "filter_counts": {
+            "items": {
+              "$ref": "#/components/schemas/FilterCount"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "total_count": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListSearchDocumentsRequest": {
+        "properties": {
+          "page_size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "page_token": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ListSearchDocumentsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/search.v1.SearchDocument"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "MagicItemSummary": {
+        "properties": {
+          "rarity": {
+            "type": "string"
+          },
+          "requires_attunement": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Measure": {
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "quantity": {
+            "format": "double",
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Mechanics": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array"
+          },
+          "activations": {
+            "items": {
+              "$ref": "#/components/schemas/Activation"
+            },
+            "type": "array"
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "type": "array"
+          },
+          "attunement": {
+            "type": "boolean"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/Duration"
+          },
+          "equipment": {
+            "$ref": "#/components/schemas/EquipmentStats"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/Grant"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "modifiers": {
+            "items": {
+              "$ref": "#/components/schemas/Modifier"
+            },
+            "type": "array"
+          },
+          "monster": {
+            "$ref": "#/components/schemas/MonsterStats"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "range": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "range_kind": {
+            "type": "string"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "type": "array"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/Series"
+            },
+            "type": "array"
+          },
+          "slot_creation_costs": {
+            "items": {
+              "$ref": "#/components/schemas/SlotCost"
+            },
+            "type": "array"
+          },
+          "statistics": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Modifier": {
+        "properties": {
+          "duration": {
+            "$ref": "#/components/schemas/Duration"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
+          },
+          "stacking": {
+            "type": "string"
+          },
+          "statistic": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Value"
+          }
+        },
+        "type": "object"
+      },
+      "MonsterStats": {
+        "properties": {
+          "abilities": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "armor_class": {
+            "items": {
+              "$ref": "#/components/schemas/Defense"
+            },
+            "type": "array"
+          },
+          "challenge_rating": {
+            "format": "double",
+            "type": "number"
+          },
+          "condition_immunities": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "hit_points": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "hit_roll": {
+            "$ref": "#/components/schemas/Dice"
+          },
+          "immunities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "proficiencies": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "proficiency_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "resistances": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "senses": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "speeds": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "vulnerabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "xp": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "MonsterSummary": {
+        "properties": {
+          "armor_classes": {
+            "items": {
+              "$ref": "#/components/schemas/ArmorClass"
+            },
+            "type": "array"
+          },
+          "challenge_rating": {
+            "format": "double",
+            "type": "number"
+          },
+          "hit_points": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Movement": {
+        "properties": {
+          "distance": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "mode": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Progression": {
+        "properties": {
+          "axis": {
+            "type": "string"
+          },
+          "exact": {
+            "type": "boolean"
+          },
+          "thresholds": {
+            "items": {
+              "$ref": "#/components/schemas/Threshold"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "RandomCheck": {
+        "properties": {
+          "matching_results": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "roll": {
+            "$ref": "#/components/schemas/Dice"
+          }
+        },
+        "type": "object"
+      },
+      "Recovery": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "minimum_roll": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "when": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Reference": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Requirement": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "all"
+                ]
+              },
+              {
+                "required": [
+                  "any"
+                ]
+              },
+              {
+                "required": [
+                  "possession"
+                ]
+              },
+              {
+                "required": [
+                  "statistic"
+                ]
+              },
+              {
+                "required": [
+                  "condition"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "all"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "any"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "possession"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "statistic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "condition"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "all": {
+            "$ref": "#/components/schemas/RequirementGroup"
+          },
+          "any": {
+            "$ref": "#/components/schemas/RequirementGroup"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "possession": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "statistic": {
+            "$ref": "#/components/schemas/StatisticRequirement"
+          }
+        },
+        "type": "object"
+      },
+      "RequirementGroup": {
+        "properties": {
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Resource": {
+        "properties": {
+          "capacity": {
+            "$ref": "#/components/schemas/Value"
+          },
+          "depletion": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "recovery": {
+            "items": {
+              "$ref": "#/components/schemas/Recovery"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Save": {
+        "properties": {
+          "ability": {
+            "type": "string"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/DC"
+          }
+        },
+        "type": "object"
+      },
+      "SearchRequest": {
+        "properties": {
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SearchResult": {
+        "properties": {
+          "class_slug": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "excerpt_after": {
+            "type": "string"
+          },
+          "excerpt_before": {
+            "type": "string"
+          },
+          "excerpt_match": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "section": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Selection": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionUse"
+            },
+            "type": "array"
+          },
+          "all_of_kind": {
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "choice": {
+            "$ref": "#/components/schemas/Choice"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/Effect"
+            },
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/Grant"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "type": "array"
+          },
+          "money": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
+          }
+        },
+        "type": "object"
+      },
+      "Series": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "progression": {
+            "$ref": "#/components/schemas/Progression"
+          }
+        },
+        "type": "object"
+      },
+      "SlotCost": {
+        "properties": {
+          "cost": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SpellSummary": {
+        "properties": {
+          "casting_time": {
+            "type": "string"
+          },
+          "concentration": {
+            "type": "boolean"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "ritual": {
+            "type": "boolean"
+          },
+          "school": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StatValue": {
+        "properties": {
+          "statistic": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Value"
+          }
+        },
+        "type": "object"
+      },
+      "StatisticRequirement": {
+        "properties": {
+          "comparison": {
+            "type": "string"
+          },
+          "statistic": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Value"
+          }
+        },
+        "type": "object"
+      },
+      "Summary": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "spell"
+                ]
+              },
+              {
+                "required": [
+                  "monster"
+                ]
+              },
+              {
+                "required": [
+                  "magic_item"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "spell"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "monster"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "magic_item"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "magic_item": {
+            "$ref": "#/components/schemas/MagicItemSummary"
+          },
+          "monster": {
+            "$ref": "#/components/schemas/MonsterSummary"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/SpellSummary"
+          }
+        },
+        "type": "object"
+      },
+      "Threshold": {
+        "properties": {
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Value"
+          }
+        },
+        "type": "object"
+      },
+      "Value": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "fixed"
+                ]
+              },
+              {
+                "required": [
+                  "dice"
+                ]
+              },
+              {
+                "required": [
+                  "measure"
+                ]
+              },
+              {
+                "required": [
+                  "unlimited"
+                ]
+              },
+              {
+                "required": [
+                  "statistic"
+                ]
+              },
+              {
+                "required": [
+                  "progression"
+                ]
+              },
+              {
+                "required": [
+                  "flag"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "fixed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "dice"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "measure"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unlimited"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "statistic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "progression"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "flag"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "dice": {
+            "$ref": "#/components/schemas/Dice"
+          },
+          "fixed": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "flag": {
+            "type": "boolean"
+          },
+          "measure": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "progression": {
+            "$ref": "#/components/schemas/Progression"
+          },
+          "statistic": {
+            "type": "string"
+          },
+          "unlimited": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "abilities.v1.AbilityScore": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "abilities.v1.Skill": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "alignments.v1.Alignment": {
+        "properties": {
+          "abbreviation": {
+            "type": "string"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.AbilityBonus": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "bonus": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Bonuses": {
+        "properties": {
+          "granted": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.AbilityBonus"
+            },
+            "type": "array"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ancestry.v1.Choice"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Characteristics": {
+        "properties": {
+          "age": {
+            "type": "string"
+          },
+          "alignment": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "size_description": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Choice": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/ancestry.v1.OptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Languages": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "granted": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ancestry.v1.Choice"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Option": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "item": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "option_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.OptionSet": {
+        "properties": {
+          "option_set_type": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.Option"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Race": {
+        "properties": {
+          "ability_bonuses": {
+            "$ref": "#/components/schemas/ancestry.v1.Bonuses"
+          },
+          "characteristics": {
+            "$ref": "#/components/schemas/ancestry.v1.Characteristics"
+          },
+          "languages": {
+            "$ref": "#/components/schemas/ancestry.v1.Languages"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "speed": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "subraces": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.Subrace"
+            },
+            "type": "array"
+          },
+          "traits": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Size": {
+        "properties": {
+          "fixed": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ancestry.v1.Choice"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Species": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "$ref": "#/components/schemas/ancestry.v1.Size"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "speed": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "subspecies": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.Subspecies"
+            },
+            "type": "array"
+          },
+          "traits": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Subrace": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ancestry.v1.SubraceDetail"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.SubraceDetail": {
+        "properties": {
+          "ability_bonuses": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.AbilityBonus"
+            },
+            "type": "array"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "race": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "racial_traits": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Subspecies": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ancestry.v1.SubspeciesDetail"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.SubspeciesDetail": {
+        "properties": {
+          "damage_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "species": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "traits": {
+            "items": {
+              "$ref": "#/components/schemas/ancestry.v1.Trait"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ancestry.v1.Trait": {
+        "properties": {
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "trait": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Background": {
+        "properties": {
+          "benefits": {
+            "$ref": "#/components/schemas/backgrounds.v1.Benefits"
+          },
+          "characteristics": {
+            "$ref": "#/components/schemas/backgrounds.v1.Characteristics"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "starting_equipment": {
+            "$ref": "#/components/schemas/backgrounds.v1.StartingEquipment"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Benefits": {
+        "properties": {
+          "ability_scores": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "feat": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/backgrounds.v1.Feature"
+          },
+          "language_options": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          },
+          "proficiencies": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "proficiency_choices": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Choice"
+            },
+            "type": "array"
+          },
+          "starting_proficiencies": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Characteristics": {
+        "properties": {
+          "bonds": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          },
+          "flaws": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          },
+          "ideals": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          },
+          "personality_traits": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Choice": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/backgrounds.v1.OptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Feature": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Item": {
+        "properties": {
+          "equipment": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.Option": {
+        "properties": {
+          "alignments": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "choice": {
+            "$ref": "#/components/schemas/backgrounds.v1.Choice"
+          },
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "item": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Option"
+            },
+            "type": "array"
+          },
+          "of": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "of_kind": {
+            "type": "string"
+          },
+          "option_type": {
+            "type": "string"
+          },
+          "string": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.OptionSet": {
+        "properties": {
+          "equipment_category": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "option_set_type": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Option"
+            },
+            "type": "array"
+          },
+          "resource_list_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backgrounds.v1.StartingEquipment": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Item"
+            },
+            "type": "array"
+          },
+          "money": {
+            "$ref": "#/components/schemas/catalog.v1.Money"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Choice"
+            },
+            "type": "array"
+          },
+          "starting_options": {
+            "items": {
+              "$ref": "#/components/schemas/backgrounds.v1.Choice"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "catalog.v1.Money": {
+        "properties": {
+          "quantity": {
+            "pattern": "^-?[0-9]+$",
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "catalog.v1.Reference": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "catalog.v1.TypedReference": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Choice": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/classes.v1.OptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Class": {
+        "properties": {
+          "hit_die": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "primary_ability": {
+            "$ref": "#/components/schemas/classes.v1.PrimaryAbility"
+          },
+          "progression": {
+            "$ref": "#/components/schemas/classes.v1.ClassProgression"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "spellcasting": {
+            "$ref": "#/components/schemas/classes.v1.Spellcasting"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.ClassEvent": {
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.EventChoice"
+            },
+            "type": "array"
+          },
+          "eligibility": {
+            "$ref": "#/components/schemas/classes.v1.Eligibility"
+          },
+          "grants": {
+            "$ref": "#/components/schemas/classes.v1.Grants"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "proficiency_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "spellcasting": {
+            "$ref": "#/components/schemas/classes.v1.LevelSpellcasting"
+          },
+          "subclass_slug": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.ClassProgression": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.ClassEvent"
+            },
+            "type": "array"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.FeatureDefinition"
+            },
+            "type": "array"
+          },
+          "subclass_references": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "subclasses": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SubclassEntry"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Eligibility": {
+        "properties": {
+          "prerequisite_options": {
+            "$ref": "#/components/schemas/classes.v1.Choice"
+          },
+          "prerequisites": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.Prerequisite"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.EventChoice": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "eligible_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pool": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/classes.v1.Choice"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.FeatureDefinition": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/classes.v1.FeatureResource"
+          },
+          "scales": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.FeatureScale"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.FeatureResource": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "recovery": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.Recovery"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.FeatureScale": {
+        "properties": {
+          "class_level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "damage_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "maximum_uses": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "unlimited": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Grants": {
+        "properties": {
+          "equipment": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.StartingItem"
+            },
+            "type": "array"
+          },
+          "feature_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "proficiencies": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "saving_throws": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "skill_proficiencies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Level": {
+        "properties": {
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.FeatureDefinition"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.LevelSpellcasting": {
+        "properties": {
+          "cantrips_known": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "prepared_spells": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "slots": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "spells_known": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Option": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "choice": {
+            "$ref": "#/components/schemas/classes.v1.Choice"
+          },
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "item": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.Option"
+            },
+            "type": "array"
+          },
+          "minimum_score": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "of": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "option_type": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.OptionPrerequisite"
+            },
+            "type": "array"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.OptionPrerequisite": {
+        "properties": {
+          "proficiency": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.OptionSet": {
+        "properties": {
+          "equipment_category": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "option_set_type": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.Option"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Prerequisite": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "minimum_score": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.PrimaryAbility": {
+        "properties": {
+          "ability_score_options": {
+            "$ref": "#/components/schemas/classes.v1.Choice"
+          },
+          "ability_scores": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Recovery": {
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "rest": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SpellPrerequisite": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Spellcasting": {
+        "properties": {
+          "info": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SpellcastingInfo"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "spellcasting_ability": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "spells": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SpellcastingInfo": {
+        "properties": {
+          "desc": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.StartingItem": {
+        "properties": {
+          "equipment": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.Subclass": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SubclassFeature"
+            },
+            "type": "array"
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "progression": {
+            "$ref": "#/components/schemas/classes.v1.SubclassProgression"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "spells": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SubclassSpell"
+            },
+            "type": "array"
+          },
+          "subclass_levels": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SubclassEntry": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "desc": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SubclassFeature"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "spells": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SubclassSpell"
+            },
+            "type": "array"
+          },
+          "subclass_flavor": {
+            "type": "string"
+          },
+          "subclass_levels": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SubclassFeature": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SubclassProgression": {
+        "properties": {
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.Level"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "classes.v1.SubclassSpell": {
+        "properties": {
+          "prerequisites": {
+            "items": {
+              "$ref": "#/components/schemas/classes.v1.SpellPrerequisite"
+            },
+            "type": "array"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "conditions.v1.Condition": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "damagetypes.v1.DamageType": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Armor": {
+        "properties": {
+          "armor_category": {
+            "type": "string"
+          },
+          "armor_class": {
+            "$ref": "#/components/schemas/equipment.v1.ArmorClass"
+          },
+          "doff_time": {
+            "type": "string"
+          },
+          "don_time": {
+            "type": "string"
+          },
+          "stealth_disadvantage": {
+            "type": "boolean"
+          },
+          "str_minimum": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.ArmorClass": {
+        "properties": {
+          "base": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "dex_bonus": {
+            "type": "boolean"
+          },
+          "max_bonus": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Container": {
+        "properties": {
+          "contents": {
+            "items": {
+              "$ref": "#/components/schemas/equipment.v1.Content"
+            },
+            "type": "array"
+          },
+          "storage": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Content": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Damage": {
+        "properties": {
+          "damage_dice": {
+            "type": "string"
+          },
+          "damage_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Difficulty": {
+        "properties": {
+          "dc_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "dc_value": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success_type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Equipment": {
+        "properties": {
+          "armor": {
+            "$ref": "#/components/schemas/equipment.v1.Armor"
+          },
+          "container": {
+            "$ref": "#/components/schemas/equipment.v1.Container"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/catalog.v1.Money"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "equipment_categories": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "equipment_category": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "gear_category": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "image": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "special": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tool": {
+            "$ref": "#/components/schemas/equipment.v1.Tool"
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/equipment.v1.Vehicle"
+          },
+          "weapon": {
+            "$ref": "#/components/schemas/equipment.v1.Weapon"
+          },
+          "weight": {
+            "format": "double",
+            "type": "number"
+          },
+          "weight_unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.EquipmentCategory": {
+        "properties": {
+          "equipment": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.TypedReference"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Range": {
+        "properties": {
+          "long": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "normal": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Speed": {
+        "properties": {
+          "quantity": {
+            "format": "double",
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Tool": {
+        "properties": {
+          "ability": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "craft": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "tool_category": {
+            "type": "string"
+          },
+          "utilize": {
+            "items": {
+              "$ref": "#/components/schemas/equipment.v1.Use"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Use": {
+        "properties": {
+          "dc": {
+            "$ref": "#/components/schemas/equipment.v1.Difficulty"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Vehicle": {
+        "properties": {
+          "capacity": {
+            "type": "string"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/equipment.v1.Speed"
+          },
+          "vehicle_category": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "equipment.v1.Weapon": {
+        "properties": {
+          "ammunition": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "category_range": {
+            "type": "string"
+          },
+          "damage": {
+            "$ref": "#/components/schemas/equipment.v1.Damage"
+          },
+          "mastery": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "range": {
+            "$ref": "#/components/schemas/equipment.v1.Range"
+          },
+          "throw_range": {
+            "$ref": "#/components/schemas/equipment.v1.Range"
+          },
+          "two_handed_damage": {
+            "$ref": "#/components/schemas/equipment.v1.Damage"
+          },
+          "weapon_category": {
+            "type": "string"
+          },
+          "weapon_range": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.Feat": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "$ref": "#/components/schemas/feats.v1.Prerequisites"
+          },
+          "repeatable": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.Option": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "minimum_score": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "option_type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.OptionSet": {
+        "properties": {
+          "option_set_type": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/feats.v1.Option"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.Options": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/feats.v1.OptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.Prerequisites": {
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/feats.v1.Options"
+          },
+          "required": {
+            "items": {
+              "$ref": "#/components/schemas/feats.v1.Requirement"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "feats.v1.Requirement": {
+        "properties": {
+          "ability_score": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "feature_named": {
+            "type": "string"
+          },
+          "minimum_level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "minimum_score": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "languages.v1.Language": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "is_rare": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typical_speakers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "magicitems.v1.Attunement": {
+        "properties": {
+          "required": {
+            "type": "boolean"
+          },
+          "restriction": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "magicitems.v1.MagicItem": {
+        "properties": {
+          "attunement": {
+            "$ref": "#/components/schemas/magicitems.v1.Attunement"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "equipment_category": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "image": {
+            "type": "string"
+          },
+          "limited_to": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rarity": {
+            "$ref": "#/components/schemas/magicitems.v1.Rarity"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "variants": {
+            "$ref": "#/components/schemas/magicitems.v1.Variants"
+          }
+        },
+        "type": "object"
+      },
+      "magicitems.v1.Rarity": {
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "magicitems.v1.Variants": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "is_variant": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.ArmorClass": {
+        "properties": {
+          "armor": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "condition": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "spell": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.Monster": {
+        "properties": {
+          "ability_scores": {
+            "$ref": "#/components/schemas/monsters.v1.Monster.AbilityScores"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAction"
+            },
+            "type": "array"
+          },
+          "alignment": {
+            "type": "string"
+          },
+          "armor_class": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.ArmorClass"
+            },
+            "type": "array"
+          },
+          "bonus_actions": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAction"
+            },
+            "type": "array"
+          },
+          "challenge_rating": {
+            "format": "double",
+            "type": "number"
+          },
+          "condition_immunities": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "damage_immunities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "damage_resistances": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "damage_vulnerabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "forms": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "gear": {
+            "type": "string"
+          },
+          "hit_points": {
+            "$ref": "#/components/schemas/monsters.v1.Monster.HitPoints"
+          },
+          "image": {
+            "type": "string"
+          },
+          "languages": {
+            "type": "string"
+          },
+          "legendary_actions": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAction"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "proficiencies": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterProficiency"
+            },
+            "type": "array"
+          },
+          "proficiency_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "reactions": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAction"
+            },
+            "type": "array"
+          },
+          "senses": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterSenses"
+          },
+          "size": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "special_abilities": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAction"
+            },
+            "type": "array"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterSpeed"
+          },
+          "subtype": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "xp": {
+            "pattern": "^-?[0-9]+$",
+            "type": "string"
+          },
+          "xp_in_lair": {
+            "pattern": "^-?[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.Monster.AbilityScores": {
+        "properties": {
+          "charisma": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "constitution": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "dexterity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "intelligence": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "strength": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "wisdom": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.Monster.HitPoints": {
+        "properties": {
+          "dice": {
+            "type": "string"
+          },
+          "roll": {
+            "type": "string"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterAction": {
+        "properties": {
+          "action_options": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterActionOptions"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterActionCount"
+            },
+            "type": "array"
+          },
+          "attack_bonus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "attacks": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterAttack"
+            },
+            "type": "array"
+          },
+          "damage": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterDamage"
+            },
+            "type": "array"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterDC"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "multiattack_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterActionOptions"
+          },
+          "spellcasting": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterSpellcasting"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterUsage"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterActionCount": {
+        "properties": {
+          "action_name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterActionOption": {
+        "properties": {
+          "action_name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "string"
+          },
+          "damage": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterDamage"
+            },
+            "type": "array"
+          },
+          "damage_dice": {
+            "type": "string"
+          },
+          "damage_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterDC"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterActionOption"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "option_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterActionOptions": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "from": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterOptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterAttack": {
+        "properties": {
+          "damage": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterDamage"
+            },
+            "type": "array"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterDC"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterDC": {
+        "properties": {
+          "dc_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "dc_value": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success_type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterDamage": {
+        "properties": {
+          "choose": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "damage_dice": {
+            "type": "string"
+          },
+          "damage_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "dc": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterDC"
+          },
+          "from": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterOptionSet"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterOptionSet": {
+        "properties": {
+          "option_set_type": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterActionOption"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterProficiency": {
+        "properties": {
+          "proficiency": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "value": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterSenses": {
+        "properties": {
+          "blindsight": {
+            "type": "string"
+          },
+          "darkvision": {
+            "type": "string"
+          },
+          "passive_perception": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "tremorsense": {
+            "type": "string"
+          },
+          "truesight": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterSpeed": {
+        "properties": {
+          "burrow": {
+            "type": "string"
+          },
+          "climb": {
+            "type": "string"
+          },
+          "fly": {
+            "type": "string"
+          },
+          "hover": {
+            "type": "boolean"
+          },
+          "swim": {
+            "type": "string"
+          },
+          "walk": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterSpellcasting": {
+        "properties": {
+          "ability": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "components_required": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "dc": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "modifier": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "school": {
+            "type": "string"
+          },
+          "slots": {
+            "additionalProperties": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "spells": {
+            "items": {
+              "$ref": "#/components/schemas/monsters.v1.MonsterSpellcastingSpell"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterSpellcastingSpell": {
+        "properties": {
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/monsters.v1.MonsterUsage"
+          }
+        },
+        "type": "object"
+      },
+      "monsters.v1.MonsterUsage": {
+        "properties": {
+          "dice": {
+            "type": "string"
+          },
+          "min_value": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "rest_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "times": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "times_in_lair": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "poisons.v1.Poison": {
+        "properties": {
+          "cost": {
+            "pattern": "^-?[0-9]+$",
+            "type": "string"
+          },
+          "cost_unit": {
+            "type": "string"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "proficiencies.v1.Grantors": {
+        "properties": {
+          "backgrounds": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "races": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "proficiencies.v1.Proficiency": {
+        "properties": {
+          "granted_by": {
+            "$ref": "#/components/schemas/proficiencies.v1.Grantors"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/catalog.v1.TypedReference"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "rules.v1.Navigation": {
+        "properties": {
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "rules.v1.Rule": {
+        "properties": {
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "navigation": {
+            "$ref": "#/components/schemas/rules.v1.Navigation"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "search.v1.QuickFact": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "search.v1.SearchDocument": {
+        "properties": {
+          "class_slug": {
+            "type": "string"
+          },
+          "english_name": {
+            "type": "string"
+          },
+          "monster_armor_class": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "monster_challenge_rating": {
+            "format": "double",
+            "type": "number"
+          },
+          "monster_hit_points": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quick_facts": {
+            "items": {
+              "$ref": "#/components/schemas/search.v1.QuickFact"
+            },
+            "type": "array"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/search.v1.SearchSection"
+            },
+            "type": "array"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "spell_casting_time": {
+            "type": "string"
+          },
+          "spell_level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "spell_range": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "search.v1.SearchSection": {
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "section_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Area": {
+        "properties": {
+          "measurement": {
+            "$ref": "#/components/schemas/spells.v1.Measurement"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Casting": {
+        "properties": {
+          "components": {
+            "$ref": "#/components/schemas/spells.v1.Components"
+          },
+          "ritual": {
+            "type": "boolean"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Components": {
+        "properties": {
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "material": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Damage": {
+        "properties": {
+          "damage_at_character_level": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "damage_at_slot_level": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "damage_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Duration": {
+        "properties": {
+          "concentration": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Effects": {
+        "properties": {
+          "additional_saving_throws": {
+            "items": {
+              "$ref": "#/components/schemas/spells.v1.Save"
+            },
+            "type": "array"
+          },
+          "attack_type": {
+            "type": "string"
+          },
+          "damage": {
+            "items": {
+              "$ref": "#/components/schemas/spells.v1.Damage"
+            },
+            "type": "array"
+          },
+          "heal_at_slot_level": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "saving_throw": {
+            "$ref": "#/components/schemas/spells.v1.Save"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Measurement": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Save": {
+        "properties": {
+          "dc_success": {
+            "type": "string"
+          },
+          "dc_type": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "description": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Spell": {
+        "properties": {
+          "casting": {
+            "$ref": "#/components/schemas/spells.v1.Casting"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "description": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/spells.v1.Duration"
+          },
+          "effects": {
+            "$ref": "#/components/schemas/spells.v1.Effects"
+          },
+          "higher_level": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "school": {
+            "$ref": "#/components/schemas/catalog.v1.Reference"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "subclasses": {
+            "items": {
+              "$ref": "#/components/schemas/catalog.v1.Reference"
+            },
+            "type": "array"
+          },
+          "targeting": {
+            "$ref": "#/components/schemas/spells.v1.Targeting"
+          }
+        },
+        "type": "object"
+      },
+      "spells.v1.Targeting": {
+        "properties": {
+          "area_of_effect": {
+            "$ref": "#/components/schemas/spells.v1.Area"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "ApiKey": {
+        "in": "header",
+        "name": "X-API-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "Quinta Edizione Catalog API",
+    "version": "2.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/catalog/{kind}": {
+      "get": {
+        "operationId": "list",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "school",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "class",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ritual",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "concentration",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rarity",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "requires_attunement",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "challenge_rating",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ability",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "parent",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "language_type",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "casting_time",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "saving_throw_ability",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "saving_throw",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "damage_type",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "half_on_save",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_cr",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_cr",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "feat",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rare",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog/{kind}/{slug}": {
+      "get": {
+        "operationId": "get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog/{kind}/{slug}/progression": {
+      "get": {
+        "operationId": "getProgression",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from_level",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to_level",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetProgressionResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog/{kind}/{slug}/related": {
+      "get": {
+        "operationId": "listRelated",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "relation",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListRelatedResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:batchGet": {
+      "post": {
+        "operationId": "batchGet",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchGetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchGetResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:info": {
+      "get": {
+        "operationId": "getCatalogInfo",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCatalogInfoResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:list": {
+      "post": {
+        "operationId": "listByRequest",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:progression": {
+      "post": {
+        "operationId": "progressionByRequest",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetProgressionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetProgressionResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:related": {
+      "post": {
+        "operationId": "relatedByRequest",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListRelatedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListRelatedResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:search": {
+      "get": {
+        "operationId": "search",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/catalog:searchDocuments": {
+      "get": {
+        "operationId": "listSearchDocuments",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSearchDocumentsResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field or cursor"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource absent"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog revision expired"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Catalog unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/v2"
+    }
+  ]
+}

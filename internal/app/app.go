@@ -14,6 +14,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	openapiv1 "github.com/prodzombie/quintaedizione.api/api/openapi/v1"
+	openapiv2 "github.com/prodzombie/quintaedizione.api/api/openapi/v2"
+	"github.com/prodzombie/quintaedizione.api/internal/catalogv2"
 	"github.com/prodzombie/quintaedizione.api/internal/classes/inbound"
 	"github.com/prodzombie/quintaedizione.api/internal/config"
 	"github.com/prodzombie/quintaedizione.api/internal/health"
@@ -24,9 +26,10 @@ import (
 )
 
 type App struct {
-	client *mongo.Client
-	deps   *Dependencies
-	router chi.Router
+	client    *mongo.Client
+	deps      *Dependencies
+	router    chi.Router
+	catalogV2 *catalogv2.Service
 }
 
 func New(cfg *config.Config, logger *slog.Logger) (*App, error) {
@@ -48,6 +51,7 @@ func newApp(client *mongo.Client, cfg *config.Config, logger *slog.Logger) *App 
 	deps := newDependencies(client, cfg, logger)
 
 	app := &App{deps: deps, client: client}
+	app.catalogV2 = catalogv2.New(cfg.Database.Edition, catalogv2.MongoLoader(client.Database(cfg.Database.Name), cfg.Database.Edition), app.catalogV2Detail)
 	app.setupRoutes()
 
 	return app
@@ -85,6 +89,7 @@ func (a *App) setupRoutes() {
 	r.Get("/health", healthHandler.ServeHTTP)
 	r.Get("/health/live", healthHandler.Liveness)
 	r.Get("/swagger", openapiv1.ServeOpenAPI)
+	r.Get("/swagger/v2", openapiv2.ServeOpenAPI)
 
 	// Protected API routes
 	r.Route("/v1", func(r chi.Router) {
@@ -97,6 +102,11 @@ func (a *App) setupRoutes() {
 		r.With(platformhttp.CatalogLanguage).Mount("/search", searchin.NewHTTPHandler(a.deps.SearchService).Routes())
 	})
 
+	r.Route("/v2", func(r chi.Router) {
+		r.Use(custommw.APIKey(a.deps.Config.APIKey))
+		r.Use(platformhttp.CatalogLanguage)
+		a.catalogV2.MountHTTP(r)
+	})
 	a.router = r
 }
 

@@ -152,7 +152,7 @@ func TestImportCanBeRerun(t *testing.T) {
 					t.Fatal(err)
 				}
 				var records []struct {
-					Slug string `json:"index"`
+					Slug string `json:"slug"`
 					Name string `json:"name"`
 				}
 				if err := json.Unmarshal(content, &records); err != nil {
@@ -211,28 +211,6 @@ func TestImportCanBeRerun(t *testing.T) {
 					t.Fatalf("%s changed identity or metadata on an identical rerun", filename)
 				}
 			}
-		}
-	}
-}
-
-func TestBackgroundImportRetainsEquipmentDestinations(t *testing.T) {
-	for _, test := range []struct{ url, want string }{
-		{"/api/2024/equipment-categories/holy-symbols", "equipment-categories"},
-		{"/api/2024/equipment/robe", "equipment"},
-		{"/api/2024/other/robe", ""},
-		{"", ""},
-	} {
-		item := bson.D{{Key: "option_type", Value: "counted_reference"}, {Key: "of", Value: bson.D{{Key: "url", Value: test.url}}}}
-		data := normalizeSourceData(bson.A{item}, "backgrounds").(bson.A)[0].(bson.D)
-		got := bson.M{}
-		for _, field := range data {
-			got[field.Key] = field.Value
-		}
-		if kind, _ := got["of_kind"].(string); kind != test.want || (test.want == "" && got["of_kind"] != nil) {
-			t.Errorf("%s imported as %#v", test.url, data)
-		}
-		if len(got["of"].(bson.D)) != 0 {
-			t.Errorf("URL exposed: %v", got)
 		}
 	}
 }

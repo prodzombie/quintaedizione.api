@@ -9,9 +9,9 @@ import (
 )
 
 type catalogEntry struct {
-	Index string
-	Name  string
-	Desc  string
+	Slug string
+	Name string
+	Desc string
 }
 
 func catalogRules(t *testing.T, edition, language string) map[string]catalogEntry {
@@ -26,10 +26,10 @@ func catalogRules(t *testing.T, edition, language string) map[string]catalogEntr
 	}
 	result := make(map[string]catalogEntry)
 	for _, entry := range entries {
-		if entry.Index == "" || result[entry.Index].Name != "" || entry.Name == "" {
-			t.Fatalf("invalid or duplicate rule %q", entry.Index)
+		if entry.Slug == "" || result[entry.Slug].Name != "" || entry.Name == "" {
+			t.Fatalf("invalid or duplicate rule %q", entry.Slug)
 		}
-		result[entry.Index] = entry
+		result[entry.Slug] = entry
 	}
 	return result
 }
@@ -163,7 +163,7 @@ func catalogItems(t *testing.T, edition, language, resource string) map[string]m
 	}
 	items := make(map[string]map[string]any)
 	for _, row := range rows {
-		key := row["index"].(string)
+		key := row["slug"].(string)
 		if key == "" || items[key] != nil || row["name"] == "" {
 			t.Fatalf("invalid or duplicate item %q", key)
 		}
@@ -185,7 +185,7 @@ func TestMountsVehiclesAndExpenses(t *testing.T) {
 			members := map[string]bool{}
 			refs, _ := categories[group]["equipment"].([]any)
 			for _, ref := range refs {
-				members[ref.(map[string]any)["index"].(string)] = true
+				members[ref.(map[string]any)["slug"].(string)] = true
 			}
 			for _, id := range strings.Fields(ids) {
 				item := equipment[id]
@@ -241,19 +241,19 @@ func Test2014MagicItemSupplements(t *testing.T) {
 }
 
 func TestRuleCrossReferences(t *testing.T) {
-	link := regexp.MustCompile(`\]\(/api/2024/(rules|conditions)/([a-z0-9-]+)\)`)
+	link := regexp.MustCompile(`\]\((rules|conditions):([a-z0-9-]+)\)`)
 	for _, lang := range []string{"it", "en"} {
 		rules := catalogRules(t, "5.5e", lang)
 		conditions := catalogItems(t, "5.5e", lang, "Conditions")
 		for _, rule := range rules {
 			for _, m := range link.FindAllStringSubmatch(rule.Desc, -1) {
-				if m[1] == "rules" && (rules[m[2]].Name == "" || rule.Index == m[2]) || m[1] == "conditions" && conditions[m[2]] == nil {
-					t.Errorf("broken cross-reference in %s/%s to %s", lang, rule.Index, m[2])
+				if m[1] == "rules" && (rules[m[2]].Name == "" || rule.Slug == m[2]) || m[1] == "conditions" && conditions[m[2]] == nil {
+					t.Errorf("broken cross-reference in %s/%s to %s", lang, rule.Slug, m[2])
 				}
 			}
 		}
-		if !strings.Contains(rules["glossary-concentration"].Desc, "(/api/2024/conditions/incapacitated)") ||
-			!strings.Contains(rules["glossary-ability-check"].Desc, "(/api/2024/rules/d20-tests)") {
+		if !strings.Contains(rules["glossary-concentration"].Desc, "(conditions:incapacitated)") ||
+			!strings.Contains(rules["glossary-ability-check"].Desc, "(rules:d20-tests)") {
 			t.Errorf("%s glossary is missing references to conditions or chapters", lang)
 		}
 	}

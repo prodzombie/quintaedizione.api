@@ -1165,6 +1165,7 @@ components:
         gear_category: {$ref: "#/components/schemas/SRDReference"}
         description: {type: array, items: {type: string}}
         weight: {type: number}
+        weight_unit: {type: string}
         quantity: {type: integer, format: int32}
         image: {type: string}
         notes: {type: array, items: {type: string}}
@@ -1770,6 +1771,7 @@ components:
         slug: {type: string}
         name: {type: string}
         note: {type: string}
+        kind: {type: string}
     SubclassDetail:
       type: object
       required: [slug, name]

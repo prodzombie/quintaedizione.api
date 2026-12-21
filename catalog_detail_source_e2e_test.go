@@ -4,7 +4,7 @@ package e2e_test
 
 import (
 	"fmt"
-	"path"
+	"strings"
 )
 
 var sourcePaths = map[string]map[string]string{
@@ -111,10 +111,11 @@ var sourcePaths = map[string]map[string]string{
 		"size_options": "size.options",
 	},
 	"Proficiencies": {
-		"reference":   "subject.reference",
-		"classes":     "granted_by.classes",
-		"races":       "granted_by.races",
-		"backgrounds": "granted_by.backgrounds",
+		"reference":    "subject.reference",
+		"subject_kind": "subject.kind",
+		"classes":      "granted_by.classes",
+		"races":        "granted_by.races",
+		"backgrounds":  "granted_by.backgrounds",
 	},
 	"Rules": {
 		"parent":   "navigation.parent",
@@ -124,15 +125,17 @@ var sourcePaths = map[string]map[string]string{
 
 func checkSourceDetail(resource string, source, public map[string]any) error {
 	for key, value := range source {
-		if key == "url" || key == "class_levels" || key == "from_pdf" {
+		if key == "from_pdf" || key == "spell_list_declared" {
 			continue
 		}
 		path := sourcePaths[resource][key]
 		if path == "" {
 			path = key
 		}
-		if key == "index" {
-			path = "slug"
+		if key == "image_asset" {
+			path = "image"
+			kind, name, _ := strings.Cut(value.(string), ":")
+			value = "/api/images/" + kind + "/" + name + ".png"
 		}
 		if key == "desc" {
 			path = "description"
@@ -171,8 +174,8 @@ func categoryTargets(source []any) []any {
 	for _, entry := range source {
 		ref := entry.(map[string]any)
 		targets = append(targets, map[string]any{
-			"kind":      path.Base(path.Dir(ref["url"].(string))),
-			"reference": ref,
+			"kind":      ref["kind"],
+			"reference": map[string]any{"slug": ref["slug"], "name": ref["name"]},
 		})
 	}
 	return targets

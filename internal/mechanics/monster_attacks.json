@@ -1,0 +1,2330 @@
+{
+  "5e": {
+    "aboleth": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "acolyte": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "club"}
+    },
+    "adult-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "adult-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "air-elemental": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ancient-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "ancient-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 20}
+    },
+    "androsphinx": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "animated-armor": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ankheg": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ape": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 25, "longRange": 50}
+    },
+    "archmage": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "assassin": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "crossbow-light"}
+    },
+    "awakened-shrub": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "awakened-tree": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "axe-beak": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "azer": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "warhammer"}
+    },
+    "baboon": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "badger": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "balor": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "longsword"},
+      "actions-3": {"type": "melee", "reach": 30, "weapon": "whip"}
+    },
+    "bandit": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "crossbow-light"}
+    },
+    "bandit-captain": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-3": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "barbed-devil": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 150}
+    },
+    "basilisk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bearded-devil": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10, "weapon": "glaive"}
+    },
+    "behir": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "berserker": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greataxe"}
+    },
+    "black-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "black-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "black-pudding": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "blink-dog": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "blood-hawk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "blue-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "boar": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bone-devil": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "brass-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bronze-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "brown-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "bugbear": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "morningstar"},
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "bulette": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "camel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "cat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "centaur": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "pike"},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "chain-devil": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "chimera": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 5}
+    },
+    "chuul": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "clay-golem": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "cloaker": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "cloud-giant": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "morningstar"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "cockatrice": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "commoner": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "club"}
+    },
+    "constrictor-snake": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "copper-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "couatl": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "crab": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "crocodile": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "cult-fanatic": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "cultist": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "scimitar"}
+    },
+    "darkmantle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "death-dog": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "deep-gnome-svirfneblin": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "war-pick"},
+      "actions-2": {"type": "ranged", "range": 30, "longRange": 120}
+    },
+    "deer": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "deva": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "mace"}
+    },
+    "dire-wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "djinni": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"}
+    },
+    "doppelganger": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "draft-horse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "dragon-turtle": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 15}
+    },
+    "dretch": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "drider": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "drow": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-2": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "crossbow-hand"}
+    },
+    "druid": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "quarterstaff"}
+    },
+    "dryad": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "club"}
+    },
+    "duergar": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "war-pick"},
+      "actions-3": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "dust-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "eagle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "earth-elemental": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "efreeti": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "elephant": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "elk": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "erinyes": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "ettercap": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 30, "longRange": 60}
+    },
+    "ettin": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "battleaxe"},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "morningstar"}
+    },
+    "fire-elemental": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "fire-giant": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "flesh-golem": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "flying-snake": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "flying-sword": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "longsword"}
+    },
+    "frost-giant": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "greataxe"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "gargoyle": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "gelatinous-cube": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ghast": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ghost": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ghoul": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "giant-ape": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 50, "longRange": 100}
+    },
+    "giant-badger": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "giant-bat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-boar": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-centipede": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-constrictor-snake": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "giant-crab": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-crocodile": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "giant-eagle": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "giant-elk": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "giant-fire-beetle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-frog": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-goat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-hyena": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-lizard": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-octopus": {
+      "actions-1": {"type": "melee", "reach": 15}
+    },
+    "giant-owl": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-poisonous-snake": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "giant-rat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-rat-diseased": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-scorpion": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "giant-sea-horse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-shark": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-spider": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "ranged", "range": 30, "longRange": 60}
+    },
+    "giant-toad": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-vulture": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "giant-wasp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-weasel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-wolf-spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "gibbering-mouther": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "glabrezu": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "gladiator": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "gnoll": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "goat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "goblin": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "gold-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "gorgon": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "gray-ooze": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "green-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "green-hag": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "grick": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "griffon": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "grimlock": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "guard": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "guardian-naga": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "ranged", "range": 15, "longRange": 30}
+    },
+    "gynosphinx": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "half-red-dragon-veteran": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-4": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "crossbow-heavy"}
+    },
+    "harpy": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "club"}
+    },
+    "hawk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hell-hound": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hezrou": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "hill-giant": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "greatclub"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "hippogriff": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "hobgoblin": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-2": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "homunculus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "horned-devil": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "ranged", "range": 150}
+    },
+    "hunter-shark": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hydra": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "hyena": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ice-devil": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 10}
+    },
+    "ice-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "imp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "invisible-stalker": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "iron-golem": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "jackal": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "killer-whale": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "knight": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "crossbow-heavy"}
+    },
+    "kobold": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "dagger"},
+      "actions-2": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "sling"}
+    },
+    "kraken": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 30},
+      "legendary_actions-1": {"notAttack": true},
+      "legendary_actions-2": {"notAttack": true}
+    },
+    "lamia": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "dagger"},
+      "actions-4": {"type": "melee", "reach": 5}
+    },
+    "lemure": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "lich": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "lion": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "lizard": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "lizardfolk": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"},
+      "actions-5": {"type": "melee", "reach": 5}
+    },
+    "mage": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "magma-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "magmin": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "mammoth": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "manticore": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 100, "longRange": 200}
+    },
+    "marilith": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "mastiff": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "medusa": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "merfolk": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "merrow": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60}
+    },
+    "mimic": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "minotaur": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greataxe"},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "minotaur-skeleton": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greataxe"},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "mule": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "mummy": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "mummy-lord": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "nalfeshnee": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "night-hag": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "nightmare": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "noble": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "rapier"}
+    },
+    "ochre-jelly": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "octopus": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"notAttack": true}
+    },
+    "ogre": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greatclub"},
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "ogre-zombie": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "morningstar"}
+    },
+    "oni": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10, "weapon": "glaive"}
+    },
+    "orc": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greataxe"},
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "otyugh": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "owl": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "owlbear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "panther": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "pegasus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "phase-spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "pit-fiend": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 10, "weapon": "mace"},
+      "actions-5": {"type": "melee", "reach": 10}
+    },
+    "planetar": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"}
+    },
+    "plesiosaurus": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "poisonous-snake": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "polar-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "pony": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "priest": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "mace"}
+    },
+    "pseudodragon": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "purple-worm": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "quasit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "quipper": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "rakshasa": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "rat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "raven": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "red-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "reef-shark": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "remorhaz": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "rhinoceros": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "riding-horse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "roc": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "roper": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 50}
+    },
+    "rug-of-smothering": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "rust-monster": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "saber-toothed-tiger": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "sahuagin": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "salamander": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "satyr": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "scorpion": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "scout": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "sea-hag": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "shadow": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "shambling-mound": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "shield-guardian": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "silver-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "skeleton": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "solar": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600}
+    },
+    "specter": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "spirit-naga": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "sprite": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-2": {"type": "ranged", "range": 40, "longRange": 160, "weapon": "shortbow"}
+    },
+    "spy": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "crossbow-hand"}
+    },
+    "steam-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "stirge": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "stone-giant": {
+      "actions-2": {"type": "melee", "reach": 15, "weapon": "greatclub"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "stone-golem": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "storm-giant": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "succubus-incubus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-bats": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-beetles": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-centipedes": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-insects": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-poisonous-snakes": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-quippers": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-rats": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-ravens": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-spiders": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "swarm-of-wasps": {
+      "actions-1": {"type": "melee", "reach": 0}
+    },
+    "tarrasque": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 15},
+      "actions-4": {"type": "melee", "reach": 10},
+      "actions-5": {"type": "melee", "reach": 20}
+    },
+    "thug": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "mace"},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "crossbow-heavy"}
+    },
+    "tiger": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "treant": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 180}
+    },
+    "tribal-warrior": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "triceratops": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "troll": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "tyrannosaurus-rex": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "unicorn": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "vampire-vampire": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "legendary_actions-1": {"notAttack": true},
+      "legendary_actions-2": {"notAttack": true},
+      "legendary_actions-3": {"notAttack": true}
+    },
+    "vampire-bat": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "legendary_actions-1": {"notAttack": true},
+      "legendary_actions-2": {"notAttack": true},
+      "legendary_actions-3": {"notAttack": true}
+    },
+    "vampire-mist": {
+      "legendary_actions-1": {"notAttack": true},
+      "legendary_actions-2": {"notAttack": true},
+      "legendary_actions-3": {"notAttack": true}
+    },
+    "vampire-spawn": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "veteran": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-4": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "crossbow-heavy"}
+    },
+    "violet-fungus": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "vrock": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "vulture": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "warhorse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "warhorse-skeleton": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "water-elemental": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "weasel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "werebear-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "werebear-human": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greataxe"}
+    },
+    "werebear-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 5, "weapon": "greataxe"}
+    },
+    "wereboar-boar": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wereboar-human": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "maul"}
+    },
+    "wereboar-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "maul"},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "wererat-human": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "crossbow-hand"}
+    },
+    "wererat-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-4": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "crossbow-hand"}
+    },
+    "wererat-rat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "weretiger-human": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "weretiger-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-5": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "weretiger-tiger": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "werewolf-human": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "werewolf-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "werewolf-wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "white-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wight": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "will-o-wisp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "winter-wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "worg": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wraith": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wyvern": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 10}
+    },
+    "xorn": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "young-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "zombie": {
+      "actions-1": {"type": "melee", "reach": 5}
+    }
+  },
+  "5.5e": {
+    "aboleth": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "air-elemental": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "animated-armor": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "animated-flying-sword": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "animated-rug-of-smothering": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ankheg": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "assassin": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "light-crossbow"}
+    },
+    "awakened-shrub": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "awakened-tree": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "axe-beak": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "azer-sentinel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "balor": {
+      "actions-2": {"type": "melee", "reach": 30},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "bandit": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "light-crossbow"}
+    },
+    "bandit-captain": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-3": {"type": "ranged", "range": 30, "longRange": 90, "weapon": "pistol"}
+    },
+    "barbed-devil": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "ranged", "range": 150}
+    },
+    "basilisk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bearded-devil": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "behir": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "berserker": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greataxe"}
+    },
+    "black-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-black-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "black-pudding": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "blink-dog": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "blue-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-blue-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "bone-devil": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "brass-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "young-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-brass-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "bronze-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-bronze-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "bugbear-stalker": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 10, "range": 30, "longRange": 120, "weapon": "javelin"},
+      "actions-3": {"type": "melee", "reach": 10, "weapon": "morningstar"}
+    },
+    "bugbear-warrior": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "melee_or_ranged", "reach": 10, "range": 20, "longRange": 60, "weapon": "light-hammer"}
+    },
+    "bulette": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "centaur-trooper": {
+      "actions-2": {"type": "melee", "reach": 10, "weapon": "pike"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "chain-devil": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "chimera": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee", "reach": 5}
+    },
+    "chuul": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "clay-golem": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "cloaker": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "cloud-giant": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 240}
+    },
+    "cockatrice": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "commoner": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "club"}
+    },
+    "copper-dragon-wyrmling": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "young-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-copper-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "couatl": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-crawling-claws": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "cultist": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "cultist-fanatic": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "darkmantle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "death-dog": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "deva": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "djinni": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "doppelganger": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "dragon-turtle": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 15}
+    },
+    "dretch": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "drider": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "druid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 90}
+    },
+    "dryad": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "earth-elemental": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "efreeti": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "erinyes": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ettercap": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "ettin": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "battleaxe"},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "morningstar"}
+    },
+    "fire-elemental": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "fire-giant": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "flesh-golem": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "frost-giant": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600}
+    },
+    "violet-fungus": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "gargoyle": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "gelatinous-cube": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ghast": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ghost": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ghoul": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "gibbering-mouther": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "glabrezu": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "gladiator": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "gnoll-warrior": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "ranged", "range": 150, "longRange": 600}
+    },
+    "goblin-minion": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "goblin-warrior": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "goblin-boss": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "scimitar"},
+      "actions-3": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "gold-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-gold-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "gorgon": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "gray-ooze": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "green-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-green-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "green-hag": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "grick": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "griffon": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "grimlock": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "guardian-naga": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "guard": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "guard-captain": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"},
+      "actions-3": {"type": "melee", "reach": 5, "weapon": "longsword"}
+    },
+    "half-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "harpy": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hell-hound": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "hezrou": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "hill-giant": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "hippogriff": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "hobgoblin-warrior": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "longsword"},
+      "actions-2": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "hobgoblin-captain": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "homunculus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "horned-devil": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 150}
+    },
+    "hydra": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ice-devil": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "imp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "incubus": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "invisible-stalker": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "iron-golem": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "knight": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "heavy-crossbow"}
+    },
+    "kobold-warrior": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "kraken": {
+      "actions-2": {"type": "melee", "reach": 30}
+    },
+    "lamia": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "lemure": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "lich": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 120},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "mage": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 120}
+    },
+    "archmage": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 150}
+    },
+    "magmin": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "manticore": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 200}
+    },
+    "marilith": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "medusa": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 150}
+    },
+    "dust-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ice-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "magma-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "steam-mephit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "merfolk-skirmisher": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60}
+    },
+    "merrow": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60}
+    },
+    "mimic": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "minotaur-of-baphomet": {
+      "actions-1": {"type": "melee", "reach": 10},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "mummy": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "mummy-lord": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "nalfeshnee": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "night-hag": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "nightmare": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "noble": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "rapier"}
+    },
+    "ochre-jelly": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ogre": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "greatclub"},
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "oni": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "otyugh": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "owlbear": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "pegasus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "phase-spider": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "pirate": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "dagger"}
+    },
+    "pirate-captain": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "rapier"},
+      "actions-3": {"type": "ranged", "range": 30, "longRange": 90, "weapon": "pistol"}
+    },
+    "pit-fiend": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10},
+      "actions-4": {"type": "melee", "reach": 10}
+    },
+    "planetar": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "priest-acolyte": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "mace"},
+      "actions-2": {"type": "ranged", "range": 60}
+    },
+    "priest": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "mace"},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "pseudodragon": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "purple-worm": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "quasit": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "rakshasa": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "red-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-red-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "remorhaz": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "roc": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "roper": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 60}
+    },
+    "rust-monster": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "sahuagin-warrior": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "salamander": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60}
+    },
+    "satyr": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "scout": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "sea-hag": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "shadow": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "shambling-mound": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "shield-guardian": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "silver-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-silver-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "skeleton": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-2": {"type": "ranged", "range": 80, "longRange": 320, "weapon": "shortbow"}
+    },
+    "warhorse-skeleton": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "minotaur-skeleton": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "solar": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 10, "range": 120}
+    },
+    "specter": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "sphinx-of-wonder": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "sphinx-of-lore": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "sphinx-of-valor": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "spirit-naga": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 60}
+    },
+    "sprite": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "ranged", "range": 40, "longRange": 160}
+    },
+    "spy": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "shortsword"},
+      "actions-2": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "hand-crossbow"}
+    },
+    "stirge": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "stone-giant": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "ranged", "range": 60, "longRange": 240}
+    },
+    "stone-golem": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 120}
+    },
+    "storm-giant": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "ranged", "range": 500}
+    },
+    "succubus": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "tarrasque": {
+      "actions-2": {"type": "melee", "reach": 15},
+      "actions-3": {"type": "melee", "reach": 15},
+      "actions-4": {"type": "melee", "reach": 30}
+    },
+    "tough": {
+      "actions-1": {"type": "melee", "reach": 5, "weapon": "mace"},
+      "actions-2": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "heavy-crossbow"}
+    },
+    "tough-boss": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "warhammer"},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "heavy-crossbow"}
+    },
+    "treant": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 180}
+    },
+    "troll": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "troll-limb": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "unicorn": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "vampire-familiar": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60}
+    },
+    "vampire-spawn": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "vampire-vampire": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "vrock": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "warrior-infantry": {
+      "actions-1": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "spear"}
+    },
+    "warrior-veteran": {
+      "actions-2": {"type": "melee", "reach": 5, "weapon": "greatsword"},
+      "actions-3": {"type": "ranged", "range": 100, "longRange": 400, "weapon": "heavy-crossbow"}
+    },
+    "water-elemental": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "werebear-human": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "handaxe"}
+    },
+    "werebear-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee_or_ranged", "reach": 5, "range": 20, "longRange": 60, "weapon": "handaxe"},
+      "actions-4": {"type": "melee", "reach": 5}
+    },
+    "werebear-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "wereboar-human": {
+      "actions-2": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"}
+    },
+    "wereboar-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee_or_ranged", "reach": 5, "range": 30, "longRange": 120, "weapon": "javelin"},
+      "actions-4": {"type": "melee", "reach": 5}
+    },
+    "wereboar-boar": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "wererat-human": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "hand-crossbow"}
+    },
+    "wererat-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 30, "longRange": 120, "weapon": "hand-crossbow"}
+    },
+    "wererat-rat": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "weretiger-human": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "weretiger-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "weretiger-tiger": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "werewolf-human": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "werewolf-hybrid": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5},
+      "actions-4": {"type": "ranged", "range": 150, "longRange": 600, "weapon": "longbow"}
+    },
+    "werewolf-wolf": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "white-dragon-wyrmling": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "young-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "adult-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ancient-white-dragon": {
+      "actions-2": {"type": "melee", "reach": 15}
+    },
+    "wight": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 150, "longRange": 600}
+    },
+    "will-o-wisp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "winter-wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "worg": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wraith": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wyvern": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "xorn": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "zombie": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "ogre-zombie": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "allosaurus": {
+      "actions-1": {"type": "melee", "reach": 5},
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "ankylosaurus": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "ape": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "ranged", "range": 25, "longRange": 50}
+    },
+    "archelon": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "baboon": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "badger": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "bat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "black-bear": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "blood-hawk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "boar": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "brown-bear": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "camel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "cat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "constrictor-snake": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "crab": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "crocodile": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "deer": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "dire-wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "draft-horse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "eagle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "elephant": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "elk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "flying-snake": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "frog": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-ape": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "giant-badger": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-bat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-boar": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-centipede": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-constrictor-snake": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "giant-crab": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-crocodile": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 10}
+    },
+    "giant-eagle": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "giant-elk": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "giant-fire-beetle": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-frog": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-goat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-hyena": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-lizard": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-octopus": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "giant-owl": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-rat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-scorpion": {
+      "actions-2": {"type": "melee", "reach": 5},
+      "actions-3": {"type": "melee", "reach": 5}
+    },
+    "giant-seahorse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-shark": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "giant-spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-toad": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-venomous-snake": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "giant-vulture": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-wasp": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-weasel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "giant-wolf-spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "goat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hawk": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hippopotamus": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "hunter-shark": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "hyena": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "jackal": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "killer-whale": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "lion": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "lizard": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "mammoth": {
+      "actions-2": {"type": "melee", "reach": 10}
+    },
+    "mastiff": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "mule": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "owl": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "panther": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "piranha": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "plesiosaurus": {
+      "actions-1": {"type": "melee", "reach": 10}
+    },
+    "polar-bear": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "pony": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "pteranodon": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "rat": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "raven": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "reef-shark": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "rhinoceros": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "riding-horse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "saber-toothed-tiger": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "scorpion": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "spider": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-bats": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-insects": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-piranhas": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-rats": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-ravens": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "swarm-of-venomous-snakes": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "tiger": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "triceratops": {
+      "actions-2": {"type": "melee", "reach": 5}
+    },
+    "tyrannosaurus-rex": {
+      "actions-2": {"type": "melee", "reach": 10},
+      "actions-3": {"type": "melee", "reach": 15}
+    },
+    "venomous-snake": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "vulture": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "warhorse": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "weasel": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "wolf": {
+      "actions-1": {"type": "melee", "reach": 5}
+    },
+    "octopus": {
+      "actions-1": {"type": "melee", "reach": 5}
+    }
+  }
+}
