@@ -43,11 +43,7 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 	}
 	m.Requirements = append(m.Requirements, requirements(o["prerequisites"])...)
 	for _, raw := range objects(o["prerequisite_options"]) {
-		options := objects(obj(raw["from"])["options"])
-		var alternatives []*v2.Requirement
-		for _, option := range options {
-			alternatives = append(alternatives, requirements(option)...)
-		}
+		alternatives := requirements(obj(raw["from"])["options"])
 		if integer(raw["choose"]) == 1 && len(alternatives) > 0 {
 			m.Requirements = append(m.Requirements, &v2.Requirement{Rule: &v2.Requirement_Any{Any: &v2.RequirementGroup{Requirements: alternatives}}})
 		}
@@ -148,8 +144,8 @@ func requirements(v any) []*v2.Requirement {
 	for _, p := range objects(v) {
 		switch str(p["type"]) {
 		case "level", "feature", "spell":
-			if slug(p) != "" {
-				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: ref(str(p["type"])+"s", p)}})
+			if r := ref(str(p["type"])+"s", p); r != nil {
+				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: r}})
 			}
 		}
 		switch str(p["feature_named"]) {
@@ -164,11 +160,8 @@ func requirements(v any) []*v2.Requirement {
 			}
 		}
 		for _, key := range []string{"spell", "feature"} {
-			if p[key] != nil {
-				r := ref(key+"s", p[key])
-				if r != nil {
-					out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: r}})
-				}
+			if r := ref(key+"s", p[key]); r != nil {
+				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Possession{Possession: r}})
 			}
 		}
 		if str(p["type"]) == "level" {

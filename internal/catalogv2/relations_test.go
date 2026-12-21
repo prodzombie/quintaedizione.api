@@ -44,3 +44,13 @@ func TestSpellAvailabilityRelations(t *testing.T) {
 		}
 	}
 }
+
+func TestAlternativeFeatPrerequisites(t *testing.T) {
+	rows := sourceRecords(t, "5.5e", "feats", "Feats", "grappler")
+	rows = append(rows, sourceRecords(t, "5.5e", "ability-scores", "Ability-Scores", "str", "dex")...)
+	s := New("5.5e", func(context.Context) ([]Record, error) { return rows, nil }, nil)
+	related, err := s.ListRelated(t.Context(), &pb.ListRelatedRequest{Reference: &pb.Reference{Kind: "feats", Slug: "grappler"}, Relations: []string{"requires"}})
+	if err != nil || len(related.GetItems()) != 2 {
+		t.Fatalf("Grappler prerequisites = %v, %v", related, err)
+	}
+}

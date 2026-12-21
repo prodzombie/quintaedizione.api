@@ -30,10 +30,10 @@ func relationsFor(p *snapshot, r Record) []*pb.CatalogRelation {
 		}
 		relation := "references"
 		switch {
-		case strings.Contains(path, "choice") || strings.Contains(path, "option"):
-			relation = "can-choose"
 		case strings.Contains(path, "prerequisite"):
 			relation = "requires"
+		case strings.Contains(path, "choice") || strings.Contains(path, "option"):
+			relation = "can-choose"
 		case strings.Contains(path, "starting_") || strings.HasPrefix(path, "features") || strings.HasPrefix(path, "traits"):
 			relation = "grants"
 		case strings.HasPrefix(path, "class") || strings.HasPrefix(path, "race") || strings.HasPrefix(path, "species") || strings.HasPrefix(path, "subclass"):
