@@ -23,6 +23,15 @@ func catalogRecords(t *testing.T, edition, language, kind string) []object {
 	return records
 }
 
+func recordsBySlug(t *testing.T, edition, locale, kind string) map[string]object {
+	t.Helper()
+	catalog := make(map[string]object)
+	for _, row := range catalogRecords(t, edition, locale, kind) {
+		catalog[slug(row)] = row
+	}
+	return catalog
+}
+
 func TestSubclassSpecificAdvancement(t *testing.T) {
 	for _, language := range []string{"en", "it"} {
 		count := 0

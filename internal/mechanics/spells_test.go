@@ -1,36 +1,17 @@
 package mechanics
 
 import (
-	"encoding/json"
-	"os"
 	"testing"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
-
-func spellCatalog(t *testing.T, edition, locale string) map[string]object {
-	t.Helper()
-	data, err := os.ReadFile("../../data/srd/" + edition + "/" + locale + "/5e-SRD-Spells.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var rows []object
-	if err := json.Unmarshal(data, &rows); err != nil {
-		t.Fatal(err)
-	}
-	catalog := make(map[string]object, len(rows))
-	for _, row := range rows {
-		catalog[slug(row)] = row
-	}
-	return catalog
-}
 
 func TestSpellSemanticOutcomes(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		t.Run(edition, func(t *testing.T) {
 			for _, locale := range []string{"en", "it"} {
 				t.Run(locale, func(t *testing.T) {
-					catalog := spellCatalog(t, edition, locale)
+					catalog := recordsBySlug(t, edition, locale, "Spells")
 					spell := func(name string) *v2.Mechanics {
 						t.Helper()
 						row := catalog[name]
@@ -77,7 +58,7 @@ func TestSpellSemanticOutcomes(t *testing.T) {
 
 func TestSpellSupplementsResolveInBothLanguages(t *testing.T) {
 	for edition, kinds := range supplements {
-		en, it := spellCatalog(t, edition, "en"), spellCatalog(t, edition, "it")
+		en, it := recordsBySlug(t, edition, "en", "Spells"), recordsBySlug(t, edition, "it", "Spells")
 		for name := range kinds["spells"] {
 			if en[name] == nil || it[name] == nil {
 				t.Errorf("%s %s missing from source catalog", edition, name)
@@ -90,7 +71,7 @@ func TestSpellCastingAndDurationAlternatives(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, locale := range []string{"en", "it"} {
 			t.Run(edition+"/"+locale, func(t *testing.T) {
-				catalog := spellCatalog(t, edition, locale)
+				catalog := recordsBySlug(t, edition, locale, "Spells")
 				growth := Project(edition, "spells", catalog["plant-growth"]).GetActivations()
 				if len(growth) != 2 || growth[0].GetEconomy() != "action" || growth[1].GetEconomy() != "long_cast" || growth[1].GetTime().GetQuantity() != 8 || growth[1].GetTime().GetUnit() != "hour" {
 					t.Errorf("plant growth activations = %v", growth)
@@ -111,7 +92,7 @@ func TestSpellCastingAndDurationAlternatives(t *testing.T) {
 
 func TestSleepSelectsCreaturesByHitPointPool(t *testing.T) {
 	for _, locale := range []string{"en", "it"} {
-		row := spellCatalog(t, "5e", locale)["sleep"]
+		row := recordsBySlug(t, "5e", locale, "Spells")["sleep"]
 		if row["damage"] != nil {
 			t.Errorf("%s sleep source contains a damage roll", locale)
 		}
@@ -136,7 +117,7 @@ func TestSpellRepeatedDamageAndEditionSpecificEffects(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, locale := range []string{"en", "it"} {
 			t.Run(edition+"/"+locale, func(t *testing.T) {
-				catalog := spellCatalog(t, edition, locale)
+				catalog := recordsBySlug(t, edition, locale, "Spells")
 				missile := Project(edition, "spells", catalog["magic-missile"])
 				amount := missile.GetEvents()[0].GetEffects()[0].GetDamage().GetAmount()
 				if n, ok := amount.Number(map[string]int32{"slot_level": 2}, nil); !ok || n != 14 {

@@ -1,26 +1,11 @@
 package mechanics
 
 import (
-	"encoding/json"
-	"os"
 	"strings"
 	"testing"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 )
-
-func monsterInventory(t *testing.T, edition, locale string) []object {
-	t.Helper()
-	raw, err := os.ReadFile("../../data/srd/" + edition + "/" + locale + "/5e-SRD-Monsters.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var monsters []object
-	if err := json.Unmarshal(raw, &monsters); err != nil {
-		t.Fatal(err)
-	}
-	return monsters
-}
 
 func monsterAction(m *v2.Mechanics, id string) *v2.Action {
 	for _, a := range m.Actions {
@@ -35,7 +20,7 @@ func TestMonsterAttackInventory(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, locale := range []string{"en", "it"} {
 			t.Run(edition+"/"+locale, func(t *testing.T) {
-				for _, source := range monsterInventory(t, edition, locale) {
+				for _, source := range catalogRecords(t, edition, locale, "Monsters") {
 					mechanics := Project(edition, "monsters", source)
 					for _, a := range objects(source["actions"]) {
 						if ptr(a["attack_bonus"]) == nil {
@@ -71,15 +56,11 @@ func TestMonsterAttackExamples(t *testing.T) {
 		{"5.5e", "aboleth", "actions-2", "melee", "", 15, 0, 0},
 		{"5e", "goblin", "actions-2", "ranged", "shortbow", 0, 80, 320},
 	} {
-		for _, source := range monsterInventory(t, tc.edition, "it") {
-			if slug(source) != tc.slug {
-				continue
-			}
-			act := monsterAction(Project(tc.edition, "monsters", source), tc.id)
-			a := act.GetEvents()[0].GetCheck().GetAttack()
-			if a.GetType() != tc.typ || a.GetWeapon().GetSlug() != tc.weapon || a.GetReach().GetQuantity() != tc.reach || a.GetRange().GetQuantity() != tc.normal || a.GetLongRange().GetQuantity() != tc.long {
-				t.Fatalf("%s %s: %v", tc.edition, tc.slug, a)
-			}
+		source := recordsBySlug(t, tc.edition, "it", "Monsters")[tc.slug]
+		act := monsterAction(Project(tc.edition, "monsters", source), tc.id)
+		a := act.GetEvents()[0].GetCheck().GetAttack()
+		if a.GetType() != tc.typ || a.GetWeapon().GetSlug() != tc.weapon || a.GetReach().GetQuantity() != tc.reach || a.GetRange().GetQuantity() != tc.normal || a.GetLongRange().GetQuantity() != tc.long {
+			t.Fatalf("%s %s: %v", tc.edition, tc.slug, a)
 		}
 	}
 }
@@ -87,11 +68,8 @@ func TestMonsterAttackExamples(t *testing.T) {
 func TestMonsterDamageDefenseInventory(t *testing.T) {
 	simple := map[string]bool{"acid": true, "bludgeoning": true, "cold": true, "fire": true, "force": true, "lightning": true, "necrotic": true, "piercing": true, "poison": true, "psychic": true, "radiant": true, "slashing": true, "thunder": true}
 	for _, edition := range []string{"5e", "5.5e"} {
-		english := map[string]object{}
-		for _, source := range monsterInventory(t, edition, "en") {
-			english[slug(source)] = source
-		}
-		for _, source := range monsterInventory(t, edition, "it") {
+		english := recordsBySlug(t, edition, "en", "Monsters")
+		for _, source := range catalogRecords(t, edition, "it", "Monsters") {
 			stats := Project(edition, "monsters", source).GetMonster()
 			for _, group := range []struct {
 				key    string
@@ -128,29 +106,25 @@ func TestMonsterSaveAndEscapeEffects(t *testing.T) {
 			{"5.5e", "constrictor-snake", "actions-2", "grappled", "failure", 12, 12},
 			{"5e", "kraken", "actions-3", "grappled", "hit", 0, 18},
 		} {
-			for _, source := range monsterInventory(t, tc.edition, loc) {
-				if slug(source) != tc.slug {
-					continue
+			source := recordsBySlug(t, tc.edition, loc, "Monsters")[tc.slug]
+			act := monsterAction(Project(tc.edition, "monsters", source), tc.action)
+			var condition bool
+			var saveDC, escapeDC int32
+			for _, event := range act.GetEvents() {
+				if save := event.GetCheck().GetSave(); save != nil {
+					saveDC = save.GetDc().GetFixed()
 				}
-				act := monsterAction(Project(tc.edition, "monsters", source), tc.action)
-				var condition bool
-				var saveDC, escapeDC int32
-				for _, event := range act.GetEvents() {
-					if save := event.GetCheck().GetSave(); save != nil {
-						saveDC = save.GetDc().GetFixed()
-					}
-					if event.When == "escape_attempt" {
-						escapeDC = event.GetCheck().GetAbility().GetDc().GetFixed()
-					}
-					for _, effect := range event.Effects {
-						if effect.GetCondition().GetCondition() == tc.condition && effect.Outcome == tc.outcome {
-							condition = true
-						}
+				if event.When == "escape_attempt" {
+					escapeDC = event.GetCheck().GetAbility().GetDc().GetFixed()
+				}
+				for _, effect := range event.Effects {
+					if effect.GetCondition().GetCondition() == tc.condition && effect.Outcome == tc.outcome {
+						condition = true
 					}
 				}
-				if !condition || saveDC != tc.saveDC || escapeDC != tc.escapeDC {
-					t.Fatalf("%s %s %s: %v", tc.edition, tc.slug, loc, act)
-				}
+			}
+			if !condition || saveDC != tc.saveDC || escapeDC != tc.escapeDC {
+				t.Fatalf("%s %s %s: %v", tc.edition, tc.slug, loc, act)
 			}
 		}
 	}
@@ -159,7 +133,7 @@ func TestMonsterSaveAndEscapeEffects(t *testing.T) {
 func TestMonsterLegendaryActionCosts(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, loc := range []string{"en", "it"} {
-			for _, source := range monsterInventory(t, edition, loc) {
+			for _, source := range catalogRecords(t, edition, loc, "Monsters") {
 				if len(objects(source["legendary_actions"])) == 0 {
 					continue
 				}
@@ -213,7 +187,7 @@ func TestMonsterLegendaryActionCosts(t *testing.T) {
 func TestMonsterActionCounts(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		for _, loc := range []string{"en", "it"} {
-			for _, source := range monsterInventory(t, edition, loc) {
+			for _, source := range catalogRecords(t, edition, loc, "Monsters") {
 				m := Project(edition, "monsters", source)
 				for _, action := range m.Actions {
 					uses := append([]*v2.ActionUse{}, action.Sequence...)
@@ -249,7 +223,7 @@ func TestMonsterActionCounts(t *testing.T) {
 func TestMonsterBreathOptions(t *testing.T) {
 	for _, loc := range []string{"en", "it"} {
 		count := 0
-		for _, source := range monsterInventory(t, "5e", loc) {
+		for _, source := range catalogRecords(t, "5e", loc, "Monsters") {
 			m := Project("5e", "monsters", source)
 			for _, raw := range objects(source["actions"]) {
 				options := obj(raw["options"])
