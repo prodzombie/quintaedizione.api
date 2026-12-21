@@ -2,20 +2,9 @@ package mechanics
 
 import (
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
-	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/reflect/protoreflect"
 	"testing"
 )
-
-func TestItemPowerContract(t *testing.T) {
-	var m v2.Mechanics
-	err := protojson.Unmarshal([]byte(`{"base_equipment":{"kind":"equipment","slug":"plate-armor"},"actions":[{"id":"shell","events":[{"effects":[{"rule":{"kind":"protect","subject":"wearer","paragraphs":[3]},"duration":{"ends_when":["unequipped"]}}]}]}],"choices":[{"timing":"creation","options":[{"id":"cold"}]}]}`), &m)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if m.BaseEquipment.Slug != "plate-armor" || m.Actions[0].Events[0].Effects[0].GetRule().Kind != "protect" || m.Choices[0].Timing != "creation" {
-		t.Fatal(&m)
-	}
-}
 
 func TestSpellRulePreservesSave(t *testing.T) {
 	m := &v2.Mechanics{Events: []*v2.Event{{Id: "save-1", Note: "Quando entra", Partial: true}}}
@@ -66,6 +55,69 @@ func TestOptionalSpellModes(t *testing.T) {
 		c := Project(tc.ed, "spells", object{"slug": tc.slug}).Choices[0]
 		if !c.UpTo || c.Count != int32(len(c.Options)) {
 			t.Error(tc, c)
+		}
+	}
+}
+
+func TestCatalogPowerCoverage(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		for _, lang := range []string{"en", "it"} {
+			for kind, file := range map[string]string{"spells": "Spells", "magic-items": "Magic-Items"} {
+				for _, row := range catalogRecords(t, ed, lang, file) {
+					key := ed + "/" + lang + "/" + slug(row)
+					m := Project(ed, kind, row)
+					if len(m.Actions) > 0 && len(m.Activations) > 0 {
+						t.Errorf("%s has duplicate activations", key)
+					}
+					resources := map[string]bool{}
+					for _, r := range m.Resources {
+						resources[r.Id] = true
+					}
+					covered := false
+					var check func(protoreflect.Message)
+					check = func(msg protoreflect.Message) {
+						switch v := msg.Interface().(type) {
+						case *v2.Resource:
+							return
+						case *v2.Choice:
+							if v.Id == "base_equipment" {
+								return
+							}
+						case *v2.Cost:
+							if !resources[v.Resource] {
+								t.Errorf("%s unknown cost %s", key, v.Resource)
+							}
+						case *v2.Grant:
+							covered = covered || v.Grant != nil
+						case *v2.Effect:
+							covered = covered || v.Effect != nil
+						case *v2.Modifier:
+							covered = true
+						case *v2.Rule:
+							if v.Kind == "" {
+								t.Errorf("%s empty rule", key)
+							}
+						}
+						msg.Range(func(f protoreflect.FieldDescriptor, val protoreflect.Value) bool {
+							if f.Message() != nil {
+								if f.IsList() {
+									l := val.List()
+									for i := 0; i < l.Len(); i++ {
+										check(l.Get(i).Message())
+									}
+								} else {
+									check(val.Message())
+								}
+							}
+							return true
+						})
+					}
+					check(m.ProtoReflect())
+					if !covered {
+						t.Errorf("%s lacks a structured outcome", key)
+					}
+				}
+			}
 		}
 	}
 }

@@ -1,30 +1,9 @@
 package mechanics
 
 import (
-	"encoding/json"
 	"fmt"
-	"os"
 	"testing"
 )
-
-func TestEveryMagicItemHasAnOutcome(t *testing.T) {
-	for _, edition := range []string{"5e", "5.5e"} {
-		data, err := os.ReadFile("../../data/srd/" + edition + "/en/5e-SRD-Magic-Items.json")
-		if err != nil {
-			t.Fatal(err)
-		}
-		var items []map[string]any
-		if err := json.Unmarshal(data, &items); err != nil {
-			t.Fatal(err)
-		}
-		for _, item := range items {
-			m := Project(edition, "magic-items", item)
-			if len(m.Grants)+len(m.Events)+len(m.Actions)+len(m.Choices)+len(m.Modifiers) == 0 {
-				t.Errorf("%s %s has no outcome", edition, item["slug"])
-			}
-		}
-	}
-}
 
 func TestBottleOutcomesByEdition(t *testing.T) {
 	for _, tc := range []struct {
@@ -79,17 +58,6 @@ func TestDeckOfIllusionsDraws(t *testing.T) {
 		}
 		if result != 100 || draw.Options[0].Effects[0].GetRule().References[0].Slug != "adult-red-dragon" {
 			t.Errorf("percentile draw = %v", draw)
-		}
-	}
-}
-
-func TestItemActivationCosts(t *testing.T) {
-	for _, edition := range []string{"5e", "5.5e"} {
-		for _, item := range catalogRecords(t, edition, "en", "Magic-Items") {
-			m := Project(edition, "magic-items", item)
-			if len(m.Actions) > 0 && len(m.Activations) > 0 {
-				t.Errorf("%s %s has both action and item activations", edition, slug(item))
-			}
 		}
 	}
 }
