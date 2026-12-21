@@ -310,7 +310,7 @@ func activations(s string, ritual bool) []*v2.Activation {
 	a := &v2.Activation{Text: s}
 	low := strings.TrimPrefix(strings.ToLower(s), "1 ")
 	switch {
-	case strings.HasPrefix(low, "action (overgrowth)"), strings.HasPrefix(low, "azione (groviglio)"), low == "azione o 8 ore":
+	case strings.HasPrefix(low, "action (overgrowth)"), strings.HasPrefix(low, "azione (groviglio)"), low == "azione o 8 ore", low == "action or 8 hours":
 		return []*v2.Activation{{Economy: "action", Text: s}, {Economy: "long_cast", Time: measure(8, "hour", "time"), Text: s}}
 	case strings.HasPrefix(low, "bonus action"), strings.HasPrefix(low, "azione bonus"):
 		a.Economy = "bonus_action"

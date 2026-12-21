@@ -101,3 +101,26 @@ func TestSpellSupplementsAreLocaleIndependent(t *testing.T) {
 		}
 	}
 }
+
+func TestSpellCastingAndDurationAlternatives(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, locale := range []string{"en", "it"} {
+			t.Run(edition+"/"+locale, func(t *testing.T) {
+				catalog := spellCatalog(t, edition, locale)
+				growth := Project(edition, "spells", catalog["plant-growth"]).GetActivations()
+				if len(growth) != 2 || growth[0].GetEconomy() != "action" || growth[1].GetEconomy() != "long_cast" || growth[1].GetTime().GetQuantity() != 8 || growth[1].GetTime().GetUnit() != "hour" {
+					t.Errorf("plant growth activations = %v", growth)
+				}
+				weird := Project(edition, "spells", catalog["weird"]).GetDuration()
+				if weird.GetTime().GetQuantity() != 1 || weird.GetTime().GetUnit() != "minute" || !weird.GetUpTo() || !weird.GetConcentration() {
+					t.Errorf("weird duration = %v", weird)
+				}
+				for _, name := range []string{"glyph-of-warding", "symbol"} {
+					if d := Project(edition, "spells", catalog[name]).GetDuration(); d.GetKind() != "until_dispelled_or_triggered" {
+						t.Errorf("%s duration = %v", name, d)
+					}
+				}
+			})
+		}
+	}
+}

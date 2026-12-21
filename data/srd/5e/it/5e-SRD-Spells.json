@@ -15455,7 +15455,7 @@
       "S"
     ],
     "ritual": false,
-    "duration": "Concentrazione, fino a un minuto",
+    "duration": "Concentrazione, fino a 1 minuto",
     "concentration": true,
     "casting_time": "1 azione",
     "level": 9,
