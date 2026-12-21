@@ -255,6 +255,7 @@ message Choice {
   optional bool repeatable = 4;
   string timing = 5;
   Dice roll = 6;
+  bool up_to = 7;
 }
 message ActionUse {
   string action_id = 1;

@@ -2905,6 +2905,7 @@ type Choice struct {
 	Repeatable    *bool                  `protobuf:"varint,4,opt,name=repeatable,proto3,oneof" json:"repeatable,omitempty"`
 	Timing        string                 `protobuf:"bytes,5,opt,name=timing,proto3" json:"timing,omitempty"`
 	Roll          *Dice                  `protobuf:"bytes,6,opt,name=roll,proto3" json:"roll,omitempty"`
+	UpTo          bool                   `protobuf:"varint,7,opt,name=up_to,json=upTo,proto3" json:"up_to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2979,6 +2980,13 @@ func (x *Choice) GetRoll() *Dice {
 		return x.Roll
 	}
 	return nil
+}
+
+func (x *Choice) GetUpTo() bool {
+	if x != nil {
+		return x.UpTo
+	}
+	return false
 }
 
 type ActionUse struct {
@@ -3998,7 +4006,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x04name\x18\v \x01(\tR\x04name\x12)\n" +
 	"\x06events\x18\f \x03(\v2\x11.catalog.v2.EventR\x06events\x12\x0e\n" +
 	"\x02id\x18\r \x01(\tR\x02id\x12\x18\n" +
-	"\aresults\x18\x0e \x03(\x05R\aresults\"\xd1\x01\n" +
+	"\aresults\x18\x0e \x03(\x05R\aresults\"\xe6\x01\n" +
 	"\x06Choice\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\x12/\n" +
 	"\aoptions\x18\x02 \x03(\v2\x15.catalog.v2.SelectionR\aoptions\x12\x0e\n" +
@@ -4007,7 +4015,8 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"repeatable\x18\x04 \x01(\bH\x00R\n" +
 	"repeatable\x88\x01\x01\x12\x16\n" +
 	"\x06timing\x18\x05 \x01(\tR\x06timing\x12$\n" +
-	"\x04roll\x18\x06 \x01(\v2\x10.catalog.v2.DiceR\x04rollB\r\n" +
+	"\x04roll\x18\x06 \x01(\v2\x10.catalog.v2.DiceR\x04roll\x12\x13\n" +
+	"\x05up_to\x18\a \x01(\bR\x04upToB\r\n" +
 	"\v_repeatable\"\xb7\x01\n" +
 	"\tActionUse\x12\x1b\n" +
 	"\taction_id\x18\x01 \x01(\tR\bactionId\x12\x14\n" +

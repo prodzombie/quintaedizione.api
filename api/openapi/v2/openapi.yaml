@@ -787,6 +787,9 @@
           },
           "timing": {
             "type": "string"
+          },
+          "up_to": {
+            "type": "boolean"
           }
         },
         "type": "object"

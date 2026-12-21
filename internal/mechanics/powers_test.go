@@ -60,3 +60,12 @@ func TestArmorPowers(t *testing.T) {
 		}
 	}
 }
+
+func TestOptionalSpellModes(t *testing.T) {
+	for _, tc := range []struct{ ed, slug string }{{"5e", "arcanists-magic-aura"}, {"5e", "private-sanctum"}, {"5.5e", "private-sanctum"}} {
+		c := Project(tc.ed, "spells", object{"slug": tc.slug}).Choices[0]
+		if !c.UpTo || c.Count != int32(len(c.Options)) {
+			t.Error(tc, c)
+		}
+	}
+}
