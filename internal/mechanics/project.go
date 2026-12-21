@@ -138,7 +138,8 @@ func sequence(axis string, o object, exact bool) *v2.Value {
 func damage(o object) *v2.Damage {
 	d := &v2.Damage{Type: refSlug(o["damage_type"]), Amount: value(o["damage_dice"])}
 	if d.Amount == nil {
-		d.Amount = sequence("slot_level", obj(o["damage_at_slot_level"]), true)
+		slots := obj(o["damage_at_slot_level"])
+		d.Amount = sequence("slot_level", slots, slots["9"] != nil || slots["0"] != nil)
 	}
 	if d.Amount == nil {
 		d.Amount = sequence("character_level", obj(o["damage_at_character_level"]), false)
