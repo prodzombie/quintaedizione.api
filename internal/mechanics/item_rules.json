@@ -870,16 +870,18 @@
                     }
                   }
                 ]
-              }
+              },
+              "outcome": "failure"
             }
           ],
           "check": {
             "save": {
-              "ability": "charisma",
+              "ability": "cha",
               "dc": {
                 "fixed": 15
               }
-            }
+            },
+            "actor": "target"
           }
         }
       ]
@@ -1763,18 +1765,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "outcome": "failure",
+              "success": "half"
             }
           ],
           "success": "half",
           "area": "blast",
           "check": {
             "save": {
-              "ability": "dexterity",
+              "ability": "dex",
               "dc": {
                 "fixed": 15
               }
-            }
+            },
+            "actor": "target"
           }
         }
       ],
@@ -3931,21 +3936,24 @@
                                 ]
                               }
                             }
-                          }
+                          },
+                          "outcome": "failure"
                         },
                         {
                           "condition": {
                             "condition": "prone"
-                          }
+                          },
+                          "outcome": "failure"
                         }
                       ],
                       "check": {
                         "save": {
-                          "ability": "strength",
+                          "ability": "str",
                           "dc": {
                             "fixed": 13
                           }
-                        }
+                        },
+                        "actor": "target"
                       }
                     }
                   ]
@@ -5227,17 +5235,20 @@
                                 ]
                               }
                             }
-                          }
+                          },
+                          "outcome": "failure",
+                          "success": "half"
                         }
                       ],
                       "success": "half",
                       "check": {
                         "save": {
-                          "ability": "constitution",
+                          "ability": "con",
                           "dc": {
                             "fixed": 13
                           }
-                        }
+                        },
+                        "actor": "target"
                       }
                     }
                   ]
@@ -7127,17 +7138,20 @@
                         ]
                       }
                     }
-                  }
+                  },
+                  "outcome": "failure",
+                  "success": "half"
                 }
               ],
               "success": "half",
               "check": {
                 "save": {
-                  "ability": "dexterity",
+                  "ability": "dex",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -7807,16 +7821,18 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "wisdom",
+                  "ability": "wis",
                   "dc": {
                     "fixed": 17
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -8483,16 +8499,18 @@
                 {
                   "condition": {
                     "condition": "exhaustion"
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "constitution",
+                  "ability": "con",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -8534,16 +8552,18 @@
                 {
                   "condition": {
                     "condition": "stunned"
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "wisdom",
+                  "ability": "wis",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -8971,7 +8991,8 @@
                 {
                   "condition": {
                     "condition": "restrained"
-                  }
+                  },
+                  "outcome": "failure"
                 },
                 {
                   "rule": {
@@ -8991,16 +9012,18 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "dexterity",
+                  "ability": "dex",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -9320,16 +9343,18 @@
                     ]
                   }
                 }
-              }
+              },
+              "outcome": "failure"
             }
           ],
           "check": {
             "save": {
-              "ability": "dexterity",
+              "ability": "dex",
               "dc": {
                 "fixed": 13
               }
-            }
+            },
+            "actor": "target"
           }
         },
         {
@@ -9687,18 +9712,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "outcome": "failure",
+              "success": "half"
             }
           ],
           "success": "half",
           "area": "blast",
           "check": {
             "save": {
-              "ability": "dexterity",
+              "ability": "dex",
               "dc": {
                 "fixed": 15
               }
-            }
+            },
+            "actor": "target"
           }
         }
       ],
@@ -10971,21 +10999,24 @@
                                 ]
                               }
                             }
-                          }
+                          },
+                          "outcome": "failure"
                         },
                         {
                           "condition": {
                             "condition": "prone"
-                          }
+                          },
+                          "outcome": "failure"
                         }
                       ],
                       "check": {
                         "save": {
-                          "ability": "strength",
+                          "ability": "str",
                           "dc": {
                             "fixed": 13
                           }
-                        }
+                        },
+                        "actor": "target"
                       }
                     }
                   ]
@@ -11741,17 +11772,20 @@
                                 ]
                               }
                             }
-                          }
+                          },
+                          "outcome": "failure",
+                          "success": "half"
                         }
                       ],
                       "success": "half",
                       "check": {
                         "save": {
-                          "ability": "constitution",
+                          "ability": "con",
                           "dc": {
                             "fixed": 13
                           }
-                        }
+                        },
+                        "actor": "target"
                       }
                     }
                   ]
@@ -13257,16 +13291,18 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "wisdom",
+                  "ability": "wis",
                   "dc": {
                     "fixed": 17
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -14536,16 +14572,18 @@
                 {
                   "condition": {
                     "condition": "exhaustion"
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "constitution",
+                  "ability": "con",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -14587,16 +14625,18 @@
                 {
                   "condition": {
                     "condition": "stunned"
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "wisdom",
+                  "ability": "wis",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -15024,7 +15064,8 @@
                 {
                   "condition": {
                     "condition": "restrained"
-                  }
+                  },
+                  "outcome": "failure"
                 },
                 {
                   "rule": {
@@ -15044,16 +15085,18 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "outcome": "failure"
                 }
               ],
               "check": {
                 "save": {
-                  "ability": "dexterity",
+                  "ability": "dex",
                   "dc": {
                     "fixed": 15
                   }
-                }
+                },
+                "actor": "target"
               }
             }
           ]
@@ -15133,16 +15176,18 @@
                     ]
                   }
                 }
-              }
+              },
+              "outcome": "failure"
             }
           ],
           "check": {
             "save": {
-              "ability": "dexterity",
+              "ability": "dex",
               "dc": {
                 "fixed": 19
               }
-            }
+            },
+            "actor": "target"
           }
         },
         {

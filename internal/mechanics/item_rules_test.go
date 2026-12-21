@@ -119,3 +119,13 @@ func TestItemPowers(t *testing.T) {
 		}
 	}
 }
+
+func TestItemSavingThrows(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		dust := Project(edition, "magic-items", map[string]any{"slug": "dust-of-dryness"})
+		save := dust.Actions[0].Choices[0].Options[1].Events[0]
+		if save.Check.GetSave().Ability != "con" || save.Check.GetSave().Dc.GetFixed() != 13 || save.Effects[0].Outcome != "failure" || save.Effects[0].Success != "half" {
+			t.Errorf("%s water elemental save = %v", edition, save)
+		}
+	}
+}
