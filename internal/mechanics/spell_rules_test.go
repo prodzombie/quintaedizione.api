@@ -28,3 +28,19 @@ func TestWishStressIsCasterDamageFromLaterSpells(t *testing.T) {
 		}
 	}
 }
+
+func TestSpellOptionsHaveDistinctIDs(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		for slug, row := range recordsBySlug(t, ed, "en", "Spells") {
+			for _, choice := range Project(ed, "spells", row).Choices {
+				seen := map[string]bool{}
+				for _, option := range choice.Options {
+					if option.Id != "" && seen[option.Id] {
+						t.Errorf("%s %s %s repeats option %q", ed, slug, choice.Id, option.Id)
+					}
+					seen[option.Id] = true
+				}
+			}
+		}
+	}
+}
