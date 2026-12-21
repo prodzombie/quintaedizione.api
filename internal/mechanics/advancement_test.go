@@ -54,3 +54,31 @@ func TestSubclassSpecificAdvancement(t *testing.T) {
 		}
 	}
 }
+
+func TestInvocationLevelPrerequisites(t *testing.T) {
+	for _, language := range []string{"en", "it"} {
+		count := 0
+		for _, record := range catalogRecords(t, "5e", language, "Features") {
+			for _, p := range objects(record["prerequisites"]) {
+				if str(p["type"]) != "level" {
+					continue
+				}
+				count++
+				m := Project("5e", "features", record)
+				found := false
+				for _, req := range m.Requirements {
+					s := req.GetStatistic()
+					if s.GetStatistic() == "class_level" && s.GetComparison() == "at_least" && s.GetValue().GetFixed() == integer(p["level"]) {
+						found = true
+					}
+				}
+				if !found {
+					t.Fatalf("%s %s: missing invocation requirement: %v", language, slug(record), m.Requirements)
+				}
+			}
+		}
+		if count != 16 {
+			t.Fatalf("%s invocation level requirements checked = %d", language, count)
+		}
+	}
+}

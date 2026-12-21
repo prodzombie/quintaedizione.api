@@ -96,6 +96,11 @@ func requirements(v any) []*v2.Requirement {
 				}
 			}
 		}
+		if str(p["type"]) == "level" {
+			if n := value(p["level"]); n != nil {
+				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: "class_level", Comparison: "at_least", Value: n}}})
+			}
+		}
 		if n := value(p["minimum_level"]); n != nil {
 			out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: "character_level", Comparison: "at_least", Value: n}}})
 		}
