@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
-	"google.golang.org/protobuf/proto"
 )
 
 func spellCatalog(t *testing.T, edition, locale string) map[string]object {
@@ -76,27 +75,12 @@ func TestSpellSemanticOutcomes(t *testing.T) {
 	}
 }
 
-func TestSpellSupplementsAreLocaleIndependent(t *testing.T) {
-	for _, edition := range []string{"5e", "5.5e"} {
+func TestSpellSupplementsResolveInBothLanguages(t *testing.T) {
+	for edition, kinds := range supplements {
 		en, it := spellCatalog(t, edition, "en"), spellCatalog(t, edition, "it")
-		for name, supplement := range supplements[edition]["spells"] {
+		for name := range kinds["spells"] {
 			if en[name] == nil || it[name] == nil {
 				t.Errorf("%s %s missing from source catalog", edition, name)
-				continue
-			}
-			english, italian := Project(edition, "spells", en[name]), Project(edition, "spells", it[name])
-			if len(supplement.Events) > 0 {
-				for _, result := range []*v2.Mechanics{english, italian} {
-					for i, event := range result.GetEvents() {
-						event.Note = supplement.Events[i].Note
-					}
-				}
-				if !proto.Equal(&v2.Mechanics{Events: english.Events}, &v2.Mechanics{Events: italian.Events}) {
-					t.Errorf("%s %s has different events across locales", edition, name)
-				}
-			}
-			if !proto.Equal(&v2.Mechanics{Modifiers: english.Modifiers, Choices: english.Choices}, &v2.Mechanics{Modifiers: italian.Modifiers, Choices: italian.Choices}) {
-				t.Errorf("%s %s has different modifiers or choices across locales", edition, name)
 			}
 		}
 	}

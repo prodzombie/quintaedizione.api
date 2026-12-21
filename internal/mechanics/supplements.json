@@ -452,8 +452,7 @@
                           "count": 6,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -713,8 +712,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -1850,8 +1848,7 @@
                         "count": 1,
                         "sides": 20
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -1963,8 +1960,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -2091,8 +2087,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -2100,8 +2095,7 @@
               },
               {
                 "condition": {
-                  "condition": "poisoned",
-                  "remove": false
+                  "condition": "poisoned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -2964,8 +2958,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "invisible",
-                  "remove": false
+                  "condition": "invisible"
                 },
                 "duration_roll": {
                   "dice": {
@@ -2974,8 +2967,7 @@
                         "count": 2,
                         "sides": 4
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 },
                 "duration": {
@@ -3039,8 +3031,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "incapacitated",
-                  "remove": false
+                  "condition": "incapacitated"
                 },
                 "outcome": "failure"
               }
@@ -3494,8 +3485,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -3543,8 +3533,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -3629,8 +3618,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "blinded",
-                  "remove": false
+                  "condition": "blinded"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -3685,8 +3673,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "blinded",
-                  "remove": false
+                  "condition": "blinded"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -3757,8 +3744,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -3862,7 +3848,6 @@
                     "sides": 10
                   }
                 ],
-                "bonus": 0,
                 "statistic_bonus": "dexterity_modifier"
               }
             },
@@ -3988,8 +3973,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "stunned",
-                  "remove": false
+                  "condition": "stunned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -4079,8 +4063,7 @@
                     "count": 4,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -4093,8 +4076,7 @@
                     "count": 3,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -4107,8 +4089,7 @@
                     "count": 1,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -4121,8 +4102,7 @@
                     "count": 2,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -4338,8 +4318,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -4407,8 +4386,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -4462,8 +4440,7 @@
                           "count": 5,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -4472,8 +4449,7 @@
               },
               {
                 "condition": {
-                  "condition": "deafened",
-                  "remove": false
+                  "condition": "deafened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -4513,8 +4489,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -4536,8 +4511,7 @@
                       "count": 1,
                       "sides": 20
                     }
-                  ],
-                  "bonus": 0
+                  ]
                 },
                 "matching_results": [
                   1,
@@ -4927,8 +4901,7 @@
                 "healing": {
                   "amount": {
                     "fixed": 15
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -4989,8 +4962,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "restrained",
-                  "remove": false
+                  "condition": "restrained"
                 },
                 "outcome": "hit"
               }
@@ -5068,8 +5040,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -5104,8 +5075,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -5238,8 +5208,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -5322,8 +5291,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -5362,8 +5330,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -5679,8 +5646,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -6245,8 +6211,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "charmed",
-                  "remove": false
+                  "condition": "charmed"
                 },
                 "duration": {
                   "kind": "timed",
@@ -6281,8 +6246,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -6321,8 +6285,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -6393,8 +6356,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -6635,8 +6597,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -7184,8 +7145,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -7233,8 +7193,7 @@
                           ],
                           "bonus": 2
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -7254,8 +7213,7 @@
                           ],
                           "bonus": 4
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -7275,8 +7233,7 @@
                           ],
                           "bonus": 8
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -7296,8 +7253,7 @@
                           ],
                           "bonus": 20
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -7347,8 +7303,7 @@
                       ],
                       "bonus": 2
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -7397,8 +7352,7 @@
                       ],
                       "bonus": 4
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -7447,8 +7401,7 @@
                       ],
                       "bonus": 8
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -7497,8 +7450,7 @@
                       ],
                       "bonus": 20
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -7567,8 +7519,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             },
             "target": "self",
@@ -7592,8 +7543,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             },
             "target": "self",
@@ -7730,8 +7680,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 }
@@ -7746,8 +7695,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "poisoned",
-                  "remove": false
+                  "condition": "poisoned"
                 },
                 "outcome": "failure"
               }
@@ -7778,8 +7726,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 }
@@ -8643,8 +8590,7 @@
                       ],
                       "bonus": 2
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               },
               {
@@ -8680,8 +8626,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -9968,8 +9913,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -10058,8 +10002,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "invisible",
-                  "remove": false
+                  "condition": "invisible"
                 }
               }
             ],
@@ -10141,11 +10084,9 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -10473,8 +10414,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -10599,8 +10539,7 @@
                           "count": 4,
                           "sides": 12
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10634,8 +10573,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10669,8 +10607,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10704,8 +10641,7 @@
                           "count": 2,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10739,8 +10675,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10859,8 +10794,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -10917,8 +10851,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -10967,8 +10900,7 @@
                           "count": 4,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -11017,8 +10949,7 @@
                           "count": 6,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -11166,8 +11097,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -11206,8 +11136,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -11581,8 +11510,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -11607,8 +11535,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "paralyzed",
-                  "remove": false
+                  "condition": "paralyzed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -11663,8 +11590,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -11758,8 +11684,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "charmed",
-                  "remove": false
+                  "condition": "charmed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -12400,8 +12325,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -12575,8 +12499,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -12749,8 +12672,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -12947,8 +12869,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -13105,8 +13026,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -13420,8 +13340,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -13516,8 +13435,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -13588,8 +13506,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -13613,8 +13530,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -13638,8 +13554,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -13688,8 +13603,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -14342,8 +14256,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -14750,8 +14663,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -14767,8 +14679,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "stunned",
-                  "remove": false
+                  "condition": "stunned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -14802,8 +14713,7 @@
                           "count": 9,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -14838,8 +14748,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -14848,8 +14757,7 @@
               },
               {
                 "condition": {
-                  "condition": "deafened",
-                  "remove": false
+                  "condition": "deafened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -14929,8 +14837,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -14965,8 +14872,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -15206,8 +15112,7 @@
                           "count": 1,
                           "sides": 8
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -15236,8 +15141,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -15274,8 +15178,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -15318,8 +15221,7 @@
                           "count": 1,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 }
@@ -15738,8 +15640,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -15796,8 +15697,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -15874,8 +15774,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -15981,8 +15880,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16064,8 +15962,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16210,8 +16107,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16320,8 +16216,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16351,8 +16246,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -16472,8 +16366,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16527,8 +16420,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16571,8 +16463,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "paralyzed",
-                  "remove": false
+                  "condition": "paralyzed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -16665,8 +16556,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16729,8 +16619,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -16863,8 +16752,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -16951,8 +16839,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -17271,8 +17158,7 @@
                     "count": 1,
                     "sides": 8
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -17393,8 +17279,7 @@
                     "count": 1,
                     "sides": 12
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -17890,8 +17775,7 @@
                                   "count": 10,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -17904,8 +17788,7 @@
                                   "count": 12,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -17918,8 +17801,7 @@
                                   "count": 14,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -17932,8 +17814,7 @@
                                   "count": 16,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -17986,8 +17867,7 @@
                                   "count": 5,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18000,8 +17880,7 @@
                                   "count": 6,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18014,8 +17893,7 @@
                                   "count": 7,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18028,8 +17906,7 @@
                                   "count": 8,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -18083,8 +17960,7 @@
                                   "count": 12,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18097,8 +17973,7 @@
                                   "count": 13,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18111,8 +17986,7 @@
                                   "count": 14,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -18200,8 +18074,7 @@
                                   "count": 4,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18214,8 +18087,7 @@
                                   "count": 5,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18228,8 +18100,7 @@
                                   "count": 6,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18242,8 +18113,7 @@
                                   "count": 7,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18256,8 +18126,7 @@
                                   "count": 8,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -18270,8 +18139,7 @@
                                   "count": 9,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -18324,8 +18192,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -18791,8 +18658,7 @@
                           "count": 5,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -18859,8 +18725,7 @@
                           "count": 4,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -18909,8 +18774,7 @@
                           "count": 10,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19151,8 +19015,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19186,8 +19049,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19221,8 +19083,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19256,8 +19117,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19291,8 +19151,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19408,8 +19267,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19443,8 +19301,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19478,8 +19335,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19513,8 +19369,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -19548,8 +19403,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -28470,8 +28324,7 @@
                         "count": 1,
                         "sides": 4
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -28812,8 +28665,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -28900,8 +28752,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -28985,8 +28836,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -29498,8 +29348,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -29574,8 +29423,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -29806,8 +29654,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -29855,8 +29702,7 @@
                         "count": 1,
                         "sides": 4
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -29907,8 +29753,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -30010,8 +29855,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -30065,8 +29909,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -30190,8 +30033,7 @@
                     "count": 4,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -30204,8 +30046,7 @@
                     "count": 3,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -30218,8 +30059,7 @@
                     "count": 1,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -30232,8 +30072,7 @@
                     "count": 2,
                     "sides": 10
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -30362,8 +30201,7 @@
                     "count": 1,
                     "sides": 3
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           },
@@ -30691,8 +30529,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -30811,8 +30648,7 @@
                           "count": 4,
                           "sides": 12
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -30846,8 +30682,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -30881,8 +30716,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -30916,8 +30750,7 @@
                           "count": 2,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -30951,8 +30784,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -31048,8 +30880,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -31221,8 +31052,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -31370,8 +31200,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -31544,8 +31373,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -31717,8 +31545,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -31914,8 +31741,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -32263,8 +32089,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -32893,8 +32718,7 @@
                         "count": 1,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -32912,8 +32736,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -33204,8 +33027,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -33361,8 +33183,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -33467,8 +33288,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -33579,8 +33399,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -33661,8 +33480,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -34207,8 +34025,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "charmed",
-                  "remove": false
+                  "condition": "charmed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -34598,8 +34415,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -34607,8 +34423,7 @@
               },
               {
                 "condition": {
-                  "condition": "poisoned",
-                  "remove": false
+                  "condition": "poisoned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -34737,8 +34552,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -34946,8 +34760,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -34972,8 +34785,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "paralyzed",
-                  "remove": false
+                  "condition": "paralyzed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -35028,8 +34840,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -35158,8 +34969,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -35230,8 +35040,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35255,8 +35064,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35280,8 +35088,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35458,8 +35265,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35475,8 +35281,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "stunned",
-                  "remove": false
+                  "condition": "stunned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -35510,8 +35315,7 @@
                           "count": 9,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35546,8 +35350,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35556,8 +35359,7 @@
               },
               {
                 "condition": {
-                  "condition": "deafened",
-                  "remove": false
+                  "condition": "deafened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -35655,8 +35457,7 @@
                           "count": 1,
                           "sides": 8
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -35768,8 +35569,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "stunned",
-                  "remove": false
+                  "condition": "stunned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -36333,8 +36133,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -36444,8 +36243,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -36513,8 +36311,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -36820,8 +36617,7 @@
                     "count": 2,
                     "sides": 8
                   }
-                ],
-                "bonus": 0
+                ]
               }
             },
             "target": "self",
@@ -37464,8 +37260,7 @@
                           ],
                           "bonus": 2
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -37485,8 +37280,7 @@
                           ],
                           "bonus": 4
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -37506,8 +37300,7 @@
                           ],
                           "bonus": 8
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -37527,8 +37320,7 @@
                           ],
                           "bonus": 20
                         }
-                      },
-                      "temporary": false
+                      }
                     }
                   }
                 ],
@@ -37553,11 +37345,9 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -37625,8 +37415,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             },
             "target": "self",
@@ -37650,8 +37439,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             },
             "target": "self",
@@ -37714,8 +37502,7 @@
                       ],
                       "bonus": 2
                     }
-                  },
-                  "temporary": false
+                  }
                 }
               }
             ],
@@ -37880,8 +37667,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 }
@@ -37896,8 +37682,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "poisoned",
-                  "remove": false
+                  "condition": "poisoned"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -38345,8 +38130,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -38389,8 +38173,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "paralyzed",
-                  "remove": false
+                  "condition": "paralyzed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -38477,8 +38260,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -38540,8 +38322,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38584,8 +38365,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38637,8 +38417,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38677,8 +38456,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -38748,8 +38526,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38813,8 +38590,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38853,8 +38629,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "frightened",
-                  "remove": false
+                  "condition": "frightened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -38924,8 +38699,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38963,8 +38737,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -38999,8 +38772,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39145,8 +38917,7 @@
                           "count": 1,
                           "sides": 20
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     },
                     "matching_results": [
                       1
@@ -39418,8 +39189,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "blinded",
-                  "remove": false
+                  "condition": "blinded"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -39474,8 +39244,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "blinded",
-                  "remove": false
+                  "condition": "blinded"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -39545,8 +39314,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -39603,8 +39371,7 @@
                           "count": 2,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39653,8 +39420,7 @@
                           "count": 4,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39703,8 +39469,7 @@
                           "count": 6,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39892,8 +39657,7 @@
                           "count": 8,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39928,8 +39692,7 @@
                           "count": 9,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -39964,8 +39727,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40000,8 +39762,7 @@
                           "count": 11,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40036,8 +39797,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40156,8 +39916,7 @@
                           "count": 4,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40380,8 +40139,7 @@
                           "count": 5,
                           "sides": 4
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40442,8 +40200,7 @@
                           "count": 5,
                           "sides": 8
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40452,8 +40209,7 @@
               },
               {
                 "condition": {
-                  "condition": "deafened",
-                  "remove": false
+                  "condition": "deafened"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -40493,8 +40249,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40516,8 +40271,7 @@
                       "count": 1,
                       "sides": 20
                     }
-                  ],
-                  "bonus": 0
+                  ]
                 },
                 "matching_results": [
                   1,
@@ -40571,8 +40325,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "invisible",
-                  "remove": false
+                  "condition": "invisible"
                 },
                 "duration_roll": {
                   "dice": {
@@ -40581,8 +40334,7 @@
                         "count": 2,
                         "sides": 4
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 },
                 "duration": {
@@ -40642,8 +40394,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "incapacitated",
-                  "remove": false
+                  "condition": "incapacitated"
                 },
                 "outcome": "failure"
               }
@@ -40704,8 +40455,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40738,8 +40488,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -40764,8 +40513,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "invisible",
-                  "remove": false
+                  "condition": "invisible"
                 }
               }
             ],
@@ -40978,8 +40726,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -41006,8 +40753,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "invisible",
-                  "remove": false
+                  "condition": "invisible"
                 },
                 "duration": {
                   "kind": "timed",
@@ -41562,8 +41308,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "charmed",
-                  "remove": false
+                  "condition": "charmed"
                 },
                 "outcome": "failure",
                 "duration": {
@@ -41669,8 +41414,7 @@
                         "count": 1,
                         "sides": 3
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               }
@@ -41758,8 +41502,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "restrained",
-                  "remove": false
+                  "condition": "restrained"
                 },
                 "outcome": "hit"
               }
@@ -42275,7 +42018,6 @@
                     "sides": 10
                   }
                 ],
-                "bonus": 0,
                 "statistic_bonus": "dexterity_modifier"
               }
             },
@@ -42345,8 +42087,7 @@
                     "count": 1,
                     "sides": 12
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -42384,8 +42125,7 @@
                     "count": 1,
                     "sides": 8
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -42407,8 +42147,7 @@
                           "count": 6,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -42524,8 +42263,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -42611,8 +42349,7 @@
                           "count": 2,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -42703,8 +42440,7 @@
                     "count": 1,
                     "sides": 4
                   }
-                ],
-                "bonus": 0
+                ]
               }
             }
           }
@@ -42932,8 +42668,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "charmed",
-                  "remove": false
+                  "condition": "charmed"
                 },
                 "duration": {
                   "kind": "timed",
@@ -43439,8 +43174,7 @@
                           "count": 1,
                           "sides": 8
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -43456,8 +43190,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "prone",
-                  "remove": false
+                  "condition": "prone"
                 },
                 "outcome": "failure"
               }
@@ -43481,8 +43214,7 @@
             "effects": [
               {
                 "condition": {
-                  "condition": "prone",
-                  "remove": false
+                  "condition": "prone"
                 },
                 "outcome": "failure"
               }
@@ -43882,8 +43614,7 @@
                                   "count": 10,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -43896,8 +43627,7 @@
                                   "count": 12,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -43910,8 +43640,7 @@
                                   "count": 14,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -43924,8 +43653,7 @@
                                   "count": 16,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -43978,8 +43706,7 @@
                                   "count": 5,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -43992,8 +43719,7 @@
                                   "count": 6,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44006,8 +43732,7 @@
                                   "count": 7,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44020,8 +43745,7 @@
                                   "count": 8,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -44075,8 +43799,7 @@
                                   "count": 12,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44089,8 +43812,7 @@
                                   "count": 13,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44103,8 +43825,7 @@
                                   "count": 14,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -44169,8 +43890,7 @@
                                   "count": 4,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44183,8 +43903,7 @@
                                   "count": 5,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44197,8 +43916,7 @@
                                   "count": 6,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44211,8 +43929,7 @@
                                   "count": 7,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44225,8 +43942,7 @@
                                   "count": 8,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44239,8 +43955,7 @@
                                   "count": 9,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -44285,8 +44000,7 @@
                                   "count": 4,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44299,8 +44013,7 @@
                                   "count": 5,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44313,8 +44026,7 @@
                                   "count": 6,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44327,8 +44039,7 @@
                                   "count": 7,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44341,8 +44052,7 @@
                                   "count": 8,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -44355,8 +44065,7 @@
                                   "count": 9,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -44409,8 +44118,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -44852,8 +44560,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -44897,8 +44604,7 @@
                           "count": 10,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -44938,8 +44644,7 @@
                           "count": 5,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -44985,8 +44690,7 @@
                           "count": 1,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45026,8 +44730,7 @@
                                   "count": 2,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45040,8 +44743,7 @@
                                   "count": 3,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45054,8 +44756,7 @@
                                   "count": 4,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45068,8 +44769,7 @@
                                   "count": 5,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45082,8 +44782,7 @@
                                   "count": 6,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45096,8 +44795,7 @@
                                   "count": 7,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45110,8 +44808,7 @@
                                   "count": 8,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45124,8 +44821,7 @@
                                   "count": 9,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45138,8 +44834,7 @@
                                   "count": 10,
                                   "sides": 6
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -45181,8 +44876,7 @@
                           "count": 11,
                           "sides": 8
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45258,8 +44952,7 @@
                           "count": 6,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45300,8 +44993,7 @@
                                   "count": 5,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45314,8 +45006,7 @@
                                   "count": 4,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45328,8 +45019,7 @@
                                   "count": 3,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45342,8 +45032,7 @@
                                   "count": 2,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         },
@@ -45356,8 +45045,7 @@
                                   "count": 1,
                                   "sides": 10
                                 }
-                              ],
-                              "bonus": 0
+                              ]
                             }
                           }
                         }
@@ -45404,8 +45092,7 @@
                           "count": 10,
                           "sides": 10
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45614,8 +45301,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45649,8 +45335,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45684,8 +45369,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45719,8 +45403,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45754,8 +45437,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45871,8 +45553,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45906,8 +45587,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45941,8 +45621,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -45976,8 +45655,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -46011,8 +45689,7 @@
                           "count": 12,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57007,8 +56684,7 @@
                           "count": 1,
                           "sides": 12
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57058,8 +56734,7 @@
                           "count": 10,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57097,8 +56772,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57136,8 +56810,7 @@
                           "count": 7,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57175,8 +56848,7 @@
                           "count": 3,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57210,8 +56882,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57476,8 +57147,7 @@
                           "count": 9,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57515,8 +57185,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57556,8 +57225,7 @@
                           "count": 1,
                           "sides": 6
                         }
-                      ],
-                      "bonus": 0
+                      ]
                     }
                   }
                 },
@@ -57646,8 +57314,7 @@
                         "count": 4,
                         "sides": 6
                       }
-                    ],
-                    "bonus": 0
+                    ]
                   }
                 }
               },
