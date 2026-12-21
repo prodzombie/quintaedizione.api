@@ -781,6 +781,12 @@
           },
           "repeatable": {
             "type": "boolean"
+          },
+          "roll": {
+            "$ref": "#/components/schemas/Dice"
+          },
+          "timing": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -952,6 +958,12 @@
           "concentration": {
             "type": "boolean"
           },
+          "ends_when": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "kind": {
             "type": "string"
           },
@@ -1036,6 +1048,11 @@
                 ]
               },
               {
+                "required": [
+                  "rule"
+                ]
+              },
+              {
                 "not": {
                   "anyOf": [
                     {
@@ -1066,6 +1083,11 @@
                     {
                       "required": [
                         "end"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "rule"
                       ]
                     }
                   ]
@@ -1101,6 +1123,9 @@
           },
           "outcome": {
             "type": "string"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/Rule"
           },
           "success": {
             "type": "string"
@@ -1767,6 +1792,9 @@
           "attunement": {
             "type": "boolean"
           },
+          "base_equipment": {
+            "$ref": "#/components/schemas/Reference"
+          },
           "choices": {
             "items": {
               "$ref": "#/components/schemas/Choice"
@@ -2160,6 +2188,36 @@
         },
         "type": "object"
       },
+      "Rule": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "parameters": {
+            "items": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "array"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "Save": {
         "properties": {
           "ability": {
@@ -2263,6 +2321,9 @@
             },
             "type": "array"
           },
+          "id": {
+            "type": "string"
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/Selection"
@@ -2280,6 +2341,13 @@
           },
           "requirement": {
             "$ref": "#/components/schemas/Requirement"
+          },
+          "results": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
           }
         },
         "type": "object"

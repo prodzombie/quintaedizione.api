@@ -70,6 +70,7 @@ message Duration {
   bool concentration = 2;
   bool up_to = 3;
   string kind = 4;
+  repeated string ends_when = 5;
 }
 message Activation {
   string economy = 1;
@@ -155,6 +156,13 @@ message Modifier {
   string stacking = 6;
   string target = 7;
 }
+message Rule {
+  string kind = 1;
+  string subject = 2;
+  repeated Reference references = 3;
+  repeated StatValue parameters = 4;
+  repeated int32 paragraphs = 5;
+}
 message Effect {
   oneof effect {
     Damage damage = 1;
@@ -163,6 +171,7 @@ message Effect {
     Movement movement = 4;
     Modifier modifier = 5;
     string end = 6;
+    Rule rule = 11;
   }
   string outcome = 7;
   string success = 8;
@@ -236,12 +245,16 @@ message Selection {
   Measure money = 10;
   string name = 11;
   repeated Event events = 12;
+  string id = 13;
+  repeated int32 results = 14;
 }
 message Choice {
   int32 count = 1;
   repeated Selection options = 2;
   string id = 3;
   optional bool repeatable = 4;
+  string timing = 5;
+  Dice roll = 6;
 }
 message ActionUse {
   string action_id = 1;
@@ -321,4 +334,5 @@ message Mechanics {
   repeated StatValue statistics = 18;
   string range_kind = 19;
   repeated SlotCost slot_creation_costs = 20;
+  Reference base_equipment = 21;
 }
