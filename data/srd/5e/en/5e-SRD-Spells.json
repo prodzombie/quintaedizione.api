@@ -5962,11 +5962,7 @@
           "name": "Fire"
         },
         "damage_at_slot_level": {
-          "5": "4d6",
-          "6": "4d6 OR 5d6",
-          "7": "4d6 OR 6d6",
-          "8": "4d6 OR 7d6",
-          "9": "4d6 OR 8d6"
+          "5": "4d6"
         }
       },
       {
@@ -5975,11 +5971,7 @@
           "name": "Radiant"
         },
         "damage_at_slot_level": {
-          "5": "4d6",
-          "6": "4d6 OR 5d6",
-          "7": "4d6 OR 6d6",
-          "8": "4d6 OR 7d6",
-          "9": "4d6 OR 8d6"
+          "5": "4d6"
         }
       }
     ],

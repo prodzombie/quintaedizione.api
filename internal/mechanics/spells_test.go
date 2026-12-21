@@ -154,3 +154,21 @@ func TestHigherSlotDamage(t *testing.T) {
 		}
 	}
 }
+
+func TestFlameStrikeUpcast(t *testing.T) {
+	m := Project("5e", "spells", recordsBySlug(t, "5e", "it", "Spells")["flame-strike"])
+	effects := m.Events[0].Effects
+	if len(effects) != 3 || len(m.Choices) != 1 || m.Choices[0].Count != 1 {
+		t.Fatal(m)
+	}
+	for level, want := range map[int32]float64{5: 28, 6: 31.5, 9: 42} {
+		var total float64
+		for _, effect := range effects {
+			amount, _ := effect.GetDamage().Amount.Number(map[string]int32{"slot_level": level}, nil)
+			total += amount
+		}
+		if total != want {
+			t.Errorf("slot %d total = %v, want %v", level, total, want)
+		}
+	}
+}
