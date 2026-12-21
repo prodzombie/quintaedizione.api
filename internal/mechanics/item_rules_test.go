@@ -89,9 +89,13 @@ func TestItemPowers(t *testing.T) {
 	}
 }
 
-func TestItemSavingThrows(t *testing.T) {
+func TestDustOfDryness(t *testing.T) {
 	for _, edition := range []string{"5e", "5.5e"} {
 		dust := Project(edition, "magic-items", map[string]any{"slug": "dust-of-dryness"})
+		costs := dust.Actions[0].Activation.Costs
+		if len(costs) != 1 || costs[0].Resource != "pinches" || costs[0].Amount.GetFixed() != 1 {
+			t.Errorf("%s costs = %v", edition, costs)
+		}
 		save := dust.Actions[0].Choices[0].Options[1].Events[0]
 		if save.Check.GetSave().Ability != "con" || save.Check.GetSave().Dc.GetFixed() != 13 || save.Effects[0].Outcome != "failure" || save.Effects[0].Success != "half" {
 			t.Errorf("%s water elemental save = %v", edition, save)
@@ -196,16 +200,6 @@ func TestExtradimensionalGates(t *testing.T) {
 			if found != (edition == "5.5e" || slug != "mirror-of-life-trapping") {
 				t.Errorf("%s %s gate present = %t", edition, slug, found)
 			}
-		}
-	}
-}
-
-func TestDustOfDrynessCost(t *testing.T) {
-	for _, edition := range []string{"5e", "5.5e"} {
-		m := Project(edition, "magic-items", map[string]any{"slug": "dust-of-dryness"})
-		costs := m.Actions[0].Activation.Costs
-		if len(costs) != 1 || costs[0].Resource != "pinches" || costs[0].Amount.GetFixed() != 1 {
-			t.Errorf("%s costs = %v", edition, costs)
 		}
 	}
 }

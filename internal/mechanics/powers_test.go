@@ -1,9 +1,10 @@
 package mechanics
 
 import (
+	"testing"
+
 	v2 "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
 	"google.golang.org/protobuf/reflect/protoreflect"
-	"testing"
 )
 
 func TestSpellRulePreservesSave(t *testing.T) {
@@ -82,6 +83,10 @@ func TestCatalogPowerCoverage(t *testing.T) {
 						case *v2.Choice:
 							if v.Id == "base_equipment" {
 								return
+							}
+						case *v2.Event:
+							if kind == "spells" && v.Check != nil && len(v.Effects) == 0 {
+								t.Errorf("%s %s has no consequence", key, v.Id)
 							}
 						case *v2.Cost:
 							if _, ok := resources[v.Resource]; !ok {
