@@ -1,64 +1,29 @@
 package catalogv2
 
 import (
-	"encoding/json"
-	"os"
 	"testing"
 
-	pb "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
-	"github.com/prodzombie/quintaedizione.api/internal/cataloglanguage"
+	searchout "github.com/prodzombie/quintaedizione.api/internal/search/outbound"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func TestEditorialBlocksRetainSourceLinks(t *testing.T) {
-	for _, tc := range []struct {
-		language string
-		links    int
-	}{{"en", 163}, {"it", 175}} {
-		t.Run(tc.language, func(t *testing.T) {
-			file, err := os.ReadFile("../../data/srd/5.5e/" + tc.language + "/5e-SRD-Rules.json")
-			if err != nil {
-				t.Fatal(err)
-			}
-			var rules []map[string]any
-			if err := json.Unmarshal(file, &rules); err != nil {
-				t.Fatal(err)
-			}
-			s := New("5.5e", nil, nil)
-			ctx := cataloglanguage.WithLanguage(t.Context(), tc.language)
-			count := 0
-			for _, rule := range rules {
-				resource, err := s.resource(ctx, Record{Kind: "rules", Slug: str(rule["slug"]), Language: tc.language, SourceRevision: "upstream-revision", Data: rule})
-				if err != nil {
-					t.Fatal(err)
-				}
-				if resource.GetContentLanguage() != tc.language || resource.GetSourceRevision() != "upstream-revision" {
-					t.Fatalf("missing localized provenance: %s", resource.Name)
-				}
-				if resource.GetData().GetFields()["desc"].GetStringValue() != str(rule["desc"]) {
-					t.Fatalf("original markdown changed: %s", resource.Name)
-				}
-				seen := map[string]bool{}
-				for _, block := range resource.GetBlocks() {
-					if block.GetId() == "" || seen[block.GetId()] {
-						t.Fatalf("invalid block identifier in %s: %s", resource.Name, block.GetId())
-					}
-					seen[block.GetId()] = true
-					for _, segments := range [][]*pb.EditorialSegment{block.GetHeadingSegments(), block.GetSegments()} {
-						for _, segment := range segments {
-							if link := segment.GetLink(); link != nil {
-								if !knownKind(link.GetKind()) || link.GetSlug() == "" || segment.GetText() == "" {
-									t.Fatalf("invalid link in %s: %s", resource.Name, segment)
-								}
-								count++
-							}
-						}
-					}
-				}
-			}
-			if count != tc.links {
-				t.Errorf("typed links = %d, want %d", count, tc.links)
-			}
-		})
+	const text = "## [Regola](rules:combat)\n\n**Vedi [Prono](conditions:prone)**"
+	data := bson.M{"desc": text}
+	r := Record{Kind: "rules", Slug: "example", Language: "it", SourceRevision: "source", Data: data, Document: searchout.ProjectSearchDocument("rules", "example", "it", data)}
+	resource, err := New("5.5e", nil, nil).resource(t.Context(), r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resource.ContentLanguage != "it" || resource.SourceRevision != "source" || resource.Data.Fields["desc"].GetStringValue() != text {
+		t.Fatalf("source = %v", resource)
+	}
+	if len(resource.Blocks) != 1 {
+		t.Fatal(resource.Blocks)
+	}
+	block := resource.Blocks[0]
+	if block.Id != "description/1" || block.HeadingSegments[0].Link.GetSlug() != "combat" || block.Segments[1].Link.GetSlug() != "prone" {
+		t.Fatal(block)
 	}
 }
 

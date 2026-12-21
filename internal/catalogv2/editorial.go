@@ -4,7 +4,6 @@ import (
 	"regexp"
 
 	pb "github.com/prodzombie/quintaedizione.api/api/proto/catalog/v2"
-	searchout "github.com/prodzombie/quintaedizione.api/internal/search/outbound"
 )
 
 var editorialLinkPattern = regexp.MustCompile(`\[([^\[\]\n]+)\]\(([a-z-]+):([^#)]+)(?:#([^)]*))?\)`)
@@ -37,12 +36,8 @@ func editorialSegments(markdown string) []*pb.EditorialSegment {
 }
 
 func editorialBlocks(record Record) []*pb.EditorialBlock {
-	document := record.Document
-	if document == nil {
-		document = searchout.ProjectSearchDocument(record.Kind, record.Slug, record.Language, record.Data)
-	}
 	var blocks []*pb.EditorialBlock
-	for _, section := range document.GetSections() {
+	for _, section := range record.Document.GetSections() {
 		blocks = append(blocks, &pb.EditorialBlock{
 			Id:              section.SectionId,
 			Heading:         section.Heading,
