@@ -21,7 +21,7 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 			m.Grants = append(m.Grants, g)
 		}
 	}
-	for _, key := range []string{"proficiency_choices", "language_options", "ability_bonus_options", "starting_equipment_options", "equipment_options", "size_options", "prerequisite_options"} {
+	for _, key := range []string{"proficiency_choices", "language_options", "ability_bonus_options", "starting_equipment_options", "equipment_options", "size_options"} {
 		for i, raw := range objects(o[key]) {
 			m.Choices = append(m.Choices, choice(fmt.Sprintf("%s-%d", key, i+1), raw))
 		}
@@ -42,6 +42,16 @@ func projectGrants(m *v2.Mechanics, kind string, o object) {
 		}
 	}
 	m.Requirements = append(m.Requirements, requirements(o["prerequisites"])...)
+	for _, raw := range objects(o["prerequisite_options"]) {
+		options := objects(obj(raw["from"])["options"])
+		var alternatives []*v2.Requirement
+		for _, option := range options {
+			alternatives = append(alternatives, requirements(option)...)
+		}
+		if integer(raw["choose"]) == 1 && len(alternatives) > 0 {
+			m.Requirements = append(m.Requirements, &v2.Requirement{Rule: &v2.Requirement_Any{Any: &v2.RequirementGroup{Requirements: alternatives}}})
+		}
+	}
 	if n := ptr(o["hit_die"]); n != nil {
 		m.Statistics = append(m.Statistics, stat("hit_die", die(1, *n, 0)))
 	}
@@ -77,16 +87,19 @@ func requirementCondition(s string) *v2.Requirement {
 }
 func abilityBonus(o object) *v2.Modifier {
 	r := refSlug(o["ability_score"])
-	if r == "" {
+	v := value(o["bonus"])
+	if r == "" || v == nil {
 		return nil
 	}
-	return &v2.Modifier{Statistic: r, Operation: "add", Value: value(o["bonus"]), Target: "self"}
+	return &v2.Modifier{Statistic: r, Operation: "add", Value: v, Target: "self"}
 }
 func requirements(v any) []*v2.Requirement {
 	var out []*v2.Requirement
 	for _, p := range objects(v) {
 		if a := refSlug(p["ability_score"]); a != "" {
-			out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: a, Comparison: "at_least", Value: value(p["minimum_score"])}}})
+			if n := value(p["minimum_score"]); n != nil {
+				out = append(out, &v2.Requirement{Rule: &v2.Requirement_Statistic{Statistic: &v2.StatisticRequirement{Statistic: a, Comparison: "at_least", Value: n}}})
+			}
 		}
 		for _, key := range []string{"spell", "feature"} {
 			if p[key] != nil {
