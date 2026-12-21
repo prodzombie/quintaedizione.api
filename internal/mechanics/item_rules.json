@@ -10406,6 +10406,56 @@
           ]
         }
       ]
+    },
+    "dwarven-thrower": {
+      "events": [
+        {
+          "id": "extra-damage-non-giant",
+          "when": "ranged_hit",
+          "target": "target_non_giant",
+          "effects": [
+            {
+              "damage": {
+                "type_source": "weapon",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 8
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
+            }
+          ]
+        },
+        {
+          "id": "extra-damage-giant",
+          "when": "ranged_hit",
+          "target": "target_giant",
+          "effects": [
+            {
+              "damage": {
+                "type_source": "weapon",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 2,
+                        "sides": 8
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
+            }
+          ]
+        }
+      ]
     }
   },
   "5.5e": {
@@ -16869,6 +16919,56 @@
                 ],
                 "paragraphs": [9]
               }
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven-thrower": {
+      "events": [
+        {
+          "id": "extra-damage-non-giant",
+          "when": "ranged_hit",
+          "target": "target_non_giant",
+          "effects": [
+            {
+              "damage": {
+                "type": "force",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 1,
+                        "sides": 8
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
+            }
+          ]
+        },
+        {
+          "id": "extra-damage-giant",
+          "when": "ranged_hit",
+          "target": "target_giant",
+          "effects": [
+            {
+              "damage": {
+                "type": "force",
+                "amount": {
+                  "dice": {
+                    "terms": [
+                      {
+                        "count": 2,
+                        "sides": 8
+                      }
+                    ]
+                  }
+                }
+              },
+              "outcome": "hit"
             }
           ]
         }

@@ -230,3 +230,24 @@ func TestSlayerWeapons(t *testing.T) {
 		}
 	}
 }
+
+func TestDwarvenThrowerDamage(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		m := Project(edition, "magic-items", map[string]any{"slug": "dwarven-thrower"})
+		if len(m.Events) != 2 {
+			t.Errorf("%s ranged hits = %v", edition, m.Events)
+			continue
+		}
+		for i, target := range []string{"target_non_giant", "target_giant"} {
+			hit := m.Events[i]
+			damage := hit.Effects[0].GetDamage()
+			term := damage.Amount.GetDice().Terms[0]
+			if hit.When != "ranged_hit" || hit.Target != target || term.Count != int32(i+1) || term.Sides != 8 {
+				t.Errorf("%s hit = %v", edition, hit)
+			}
+			if edition == "5e" && damage.TypeSource != "weapon" || edition == "5.5e" && damage.Type != "force" {
+				t.Errorf("%s damage = %v", edition, damage)
+			}
+		}
+	}
+}
