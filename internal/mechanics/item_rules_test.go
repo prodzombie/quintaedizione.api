@@ -274,3 +274,18 @@ func TestDefensiveItemReactions(t *testing.T) {
 		}
 	}
 }
+
+func TestScimitarOfSpeedBonusAttack(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		m := Project(edition, "magic-items", map[string]any{"slug": "scimitar-of-speed"})
+		if len(m.Actions) != 1 {
+			t.Errorf("%s actions = %v", edition, m.Actions)
+			continue
+		}
+		a := m.Actions[0]
+		rule := a.Events[0].Effects[0].GetRule()
+		if a.Activation.Economy != "bonus_action" || a.Activation.Trigger != "own_turn" || rule.Kind != "attack" || rule.Subject != "weapon" || rule.Parameters[0].Statistic != "attacks" || rule.Parameters[0].Value.GetFixed() != 1 {
+			t.Errorf("%s attack = %v", edition, a)
+		}
+	}
+}

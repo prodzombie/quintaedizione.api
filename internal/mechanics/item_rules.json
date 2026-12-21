@@ -1920,6 +1920,39 @@
           ]
         }
       ]
+    },
+    "scimitar-of-speed": {
+      "actions": [
+        {
+          "id": "attack-weapon",
+          "activation": {
+            "economy": "bonus_action",
+            "trigger": "own_turn"
+          },
+          "events": [
+            {
+              "target": "target",
+              "when": "use",
+              "effects": [
+                {
+                  "rule": {
+                    "kind": "attack",
+                    "subject": "weapon",
+                    "parameters": [
+                      {
+                        "statistic": "attacks",
+                        "value": {
+                          "fixed": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   "5e": {
