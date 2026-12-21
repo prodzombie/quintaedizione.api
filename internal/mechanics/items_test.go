@@ -56,3 +56,12 @@ func TestWeaponDamageType(t *testing.T) {
 		}
 	}
 }
+
+func TestWebWandSave(t *testing.T) {
+	for ed, dc := range map[string]int32{"5e": 15, "5.5e": 13} {
+		m := Project(ed, "magic-items", object{"slug": "wand-of-web"})
+		if got := m.Grants[0].GetCast().SaveDc.GetFixed(); got != dc {
+			t.Errorf("%s Web DC %d, want %d", ed, got, dc)
+		}
+	}
+}
