@@ -129,3 +129,24 @@ func TestMeldIntoStoneExpulsion(t *testing.T) {
 		}
 	}
 }
+
+func TestEldritchBlastBeams(t *testing.T) {
+	for _, ed := range []string{"5e", "5.5e"} {
+		for _, locale := range []string{"en", "it"} {
+			m := Project(ed, "spells", recordsBySlug(t, ed, locale, "Spells")["eldritch-blast"])
+			if len(m.Statistics) != 1 || m.Statistics[0].Statistic != "beams" || len(m.Events) != 1 || m.Events[0].When != "each_beam" || m.Events[0].GetCheck().GetAttack().GetType() != "ranged" {
+				t.Errorf("%s %s expected separate attack per beam", ed, locale)
+				continue
+			}
+			for level, want := range map[int32]float64{1: 1, 4: 1, 5: 2, 10: 2, 11: 3, 16: 3, 17: 4, 20: 4} {
+				axes := map[string]int32{"character_level": level}
+				n, ok := m.Statistics[0].Value.Number(axes, nil)
+				hit := m.Events[0].Effects[0]
+				damage, valid := hit.GetDamage().GetAmount().Number(axes, nil)
+				if !ok || n != want || !valid || damage != 5.5 || hit.Outcome != "hit" || hit.GetDamage().GetType() != "force" {
+					t.Errorf("%s %s level %d beams %v damage %v", ed, locale, level, n, damage)
+				}
+			}
+		}
+	}
+}
