@@ -32,6 +32,9 @@ message CatalogResource {
   string name = 2;
   google.protobuf.Struct data = 3;
   Mechanics mechanics = 4;
+  repeated EditorialBlock blocks = 5;
+  string content_language = 6;
+  string source_revision = 7;
   oneof detail {
     abilities.v1.AbilityScore ability_score = 10;
     abilities.v1.Skill skill = 11;
@@ -62,6 +65,17 @@ message CatalogResource {
     Definition weapon_mastery_property = 36;
     Definition weapon_property = 37;
   }
+}
+message EditorialBlock {
+  string id = 1;
+  string heading = 2;
+  repeated EditorialSegment segments = 3;
+  repeated EditorialSegment heading_segments = 4;
+}
+message EditorialSegment {
+  string text = 1;
+  Reference link = 2;
+  string section = 3;
 }
 message Definition {
   string slug = 1;

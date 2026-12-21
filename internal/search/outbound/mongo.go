@@ -268,6 +268,8 @@ func visibleSections(data any) []search.Section {
 
 func appendNestedSections(value any, path string, sections *[]search.Section) {
 	switch node := value.(type) {
+	case map[string]any:
+		appendNestedSections(bson.M(node), path, sections)
 	case bson.A:
 		for i, child := range node {
 			appendNestedSections(child, fmt.Sprintf("%s/%d", path, i), sections)
@@ -477,6 +479,8 @@ func challengeRatingPointer(value any) *float64 {
 
 func documentField(value any, name string) any {
 	switch document := value.(type) {
+	case map[string]any:
+		return document[name]
 	case bson.M:
 		return document[name]
 	case bson.D:

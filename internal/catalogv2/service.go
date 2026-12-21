@@ -26,6 +26,7 @@ var Kinds = []string{"ability-scores", "alignments", "backgrounds", "classes", "
 type Record struct {
 	Kind, Slug, Language string
 	Edition              string
+	SourceRevision       string
 	Data                 map[string]any `json:"-"`
 	Resource             *pb.CatalogResource
 	Document             *searchpb.SearchDocument
@@ -193,7 +194,7 @@ func (s *Service) resource(ctx context.Context, r Record) (*pb.CatalogResource, 
 	if err != nil {
 		return nil, status.Error(codes.Internal, "invalid source data")
 	}
-	result := &pb.CatalogResource{Reference: reference(r), Name: recordName(r), Data: data, Mechanics: mechanics.Project(s.edition, r.Kind, r.Data)}
+	result := &pb.CatalogResource{Reference: reference(r), Name: recordName(r), Data: data, Mechanics: mechanics.Project(s.edition, r.Kind, r.Data), ContentLanguage: r.Language, SourceRevision: r.SourceRevision, Blocks: editorialBlocks(r)}
 	projectDefinition(result, r)
 	if s.detail != nil {
 		if err := s.detail(ctx, result); err != nil {

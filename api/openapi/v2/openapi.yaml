@@ -586,11 +586,20 @@
           "background": {
             "$ref": "#/components/schemas/backgrounds.v1.Background"
           },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialBlock"
+            },
+            "type": "array"
+          },
           "class": {
             "$ref": "#/components/schemas/classes.v1.Class"
           },
           "condition": {
             "$ref": "#/components/schemas/conditions.v1.Condition"
+          },
+          "content_language": {
+            "type": "string"
           },
           "damage_type": {
             "$ref": "#/components/schemas/damagetypes.v1.DamageType"
@@ -649,6 +658,9 @@
           },
           "skill": {
             "$ref": "#/components/schemas/abilities.v1.Skill"
+          },
+          "source_revision": {
+            "type": "string"
           },
           "species": {
             "$ref": "#/components/schemas/ancestry.v1.Species"
@@ -942,6 +954,43 @@
           },
           "up_to": {
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "EditorialBlock": {
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "heading_segments": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialSegment"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialSegment"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "EditorialSegment": {
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
           }
         },
         "type": "object"

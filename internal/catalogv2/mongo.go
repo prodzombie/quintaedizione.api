@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	platformmongo "github.com/prodzombie/quintaedizione.api/internal/platform/mongo"
 	searchout "github.com/prodzombie/quintaedizione.api/internal/search/outbound"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -18,17 +19,16 @@ func MongoLoader(db *mongo.Database, edition string) Loader {
 			if err != nil {
 				return nil, fmt.Errorf("read %s: %w", kind, err)
 			}
-			var records []bson.M
+			var records []platformmongo.Envelope[bson.M]
 			if err = cursor.All(ctx, &records); err != nil {
 				return nil, fmt.Errorf("decode %s: %w", kind, err)
 			}
 			for _, record := range records {
-				slug, _ := record["slug"].(string)
-				lang, _ := record["language"].(string)
+				slug, lang := record.Slug, record.Language
 				if slug == "" || (lang != "en" && lang != "it") {
 					return nil, fmt.Errorf("invalid identity in %s", kind)
 				}
-				raw, err := bson.MarshalExtJSON(record["data"], false, false)
+				raw, err := bson.MarshalExtJSON(record.Data, false, false)
 				if err != nil {
 					return nil, err
 				}
@@ -39,7 +39,7 @@ func MongoLoader(db *mongo.Database, edition string) Loader {
 				if data["image_asset"] != nil {
 					delete(data, "image")
 				}
-				rows = append(rows, Record{Kind: kind, Slug: slug, Language: lang, Data: data, Document: searchout.ProjectSearchDocument(kind, slug, lang, record["data"])})
+				rows = append(rows, Record{Kind: kind, Slug: slug, Language: lang, SourceRevision: record.Metadata.SourceRevision, Data: data, Document: searchout.ProjectSearchDocument(kind, slug, lang, record.Data)})
 			}
 		}
 		return rows, nil

@@ -40,11 +40,14 @@ const (
 )
 
 type CatalogResource struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Reference *Reference             `protobuf:"bytes,1,opt,name=reference,proto3" json:"reference,omitempty"`
-	Name      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Data      *structpb.Struct       `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`
-	Mechanics *Mechanics             `protobuf:"bytes,4,opt,name=mechanics,proto3" json:"mechanics,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Reference       *Reference             `protobuf:"bytes,1,opt,name=reference,proto3" json:"reference,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Data            *structpb.Struct       `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`
+	Mechanics       *Mechanics             `protobuf:"bytes,4,opt,name=mechanics,proto3" json:"mechanics,omitempty"`
+	Blocks          []*EditorialBlock      `protobuf:"bytes,5,rep,name=blocks,proto3" json:"blocks,omitempty"`
+	ContentLanguage string                 `protobuf:"bytes,6,opt,name=content_language,json=contentLanguage,proto3" json:"content_language,omitempty"`
+	SourceRevision  string                 `protobuf:"bytes,7,opt,name=source_revision,json=sourceRevision,proto3" json:"source_revision,omitempty"`
 	// Types that are valid to be assigned to Detail:
 	//
 	//	*CatalogResource_AbilityScore
@@ -136,6 +139,27 @@ func (x *CatalogResource) GetMechanics() *Mechanics {
 		return x.Mechanics
 	}
 	return nil
+}
+
+func (x *CatalogResource) GetBlocks() []*EditorialBlock {
+	if x != nil {
+		return x.Blocks
+	}
+	return nil
+}
+
+func (x *CatalogResource) GetContentLanguage() string {
+	if x != nil {
+		return x.ContentLanguage
+	}
+	return ""
+}
+
+func (x *CatalogResource) GetSourceRevision() string {
+	if x != nil {
+		return x.SourceRevision
+	}
+	return ""
 }
 
 func (x *CatalogResource) GetDetail() isCatalogResource_Detail {
@@ -569,6 +593,134 @@ func (*CatalogResource_WeaponMasteryProperty) isCatalogResource_Detail() {}
 
 func (*CatalogResource_WeaponProperty) isCatalogResource_Detail() {}
 
+type EditorialBlock struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Heading         string                 `protobuf:"bytes,2,opt,name=heading,proto3" json:"heading,omitempty"`
+	Segments        []*EditorialSegment    `protobuf:"bytes,3,rep,name=segments,proto3" json:"segments,omitempty"`
+	HeadingSegments []*EditorialSegment    `protobuf:"bytes,4,rep,name=heading_segments,json=headingSegments,proto3" json:"heading_segments,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *EditorialBlock) Reset() {
+	*x = EditorialBlock{}
+	mi := &file_catalog_v2_catalog_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditorialBlock) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditorialBlock) ProtoMessage() {}
+
+func (x *EditorialBlock) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_v2_catalog_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditorialBlock.ProtoReflect.Descriptor instead.
+func (*EditorialBlock) Descriptor() ([]byte, []int) {
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *EditorialBlock) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditorialBlock) GetHeading() string {
+	if x != nil {
+		return x.Heading
+	}
+	return ""
+}
+
+func (x *EditorialBlock) GetSegments() []*EditorialSegment {
+	if x != nil {
+		return x.Segments
+	}
+	return nil
+}
+
+func (x *EditorialBlock) GetHeadingSegments() []*EditorialSegment {
+	if x != nil {
+		return x.HeadingSegments
+	}
+	return nil
+}
+
+type EditorialSegment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Link          *Reference             `protobuf:"bytes,2,opt,name=link,proto3" json:"link,omitempty"`
+	Section       string                 `protobuf:"bytes,3,opt,name=section,proto3" json:"section,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditorialSegment) Reset() {
+	*x = EditorialSegment{}
+	mi := &file_catalog_v2_catalog_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditorialSegment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditorialSegment) ProtoMessage() {}
+
+func (x *EditorialSegment) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_v2_catalog_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditorialSegment.ProtoReflect.Descriptor instead.
+func (*EditorialSegment) Descriptor() ([]byte, []int) {
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *EditorialSegment) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *EditorialSegment) GetLink() *Reference {
+	if x != nil {
+		return x.Link
+	}
+	return nil
+}
+
+func (x *EditorialSegment) GetSection() string {
+	if x != nil {
+		return x.Section
+	}
+	return ""
+}
+
 type Definition struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Slug          string                 `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
@@ -582,7 +734,7 @@ type Definition struct {
 
 func (x *Definition) Reset() {
 	*x = Definition{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[1]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -594,7 +746,7 @@ func (x *Definition) String() string {
 func (*Definition) ProtoMessage() {}
 
 func (x *Definition) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[1]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -607,7 +759,7 @@ func (x *Definition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Definition.ProtoReflect.Descriptor instead.
 func (*Definition) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{1}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *Definition) GetSlug() string {
@@ -660,7 +812,7 @@ type LevelDetail struct {
 
 func (x *LevelDetail) Reset() {
 	*x = LevelDetail{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[2]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -672,7 +824,7 @@ func (x *LevelDetail) String() string {
 func (*LevelDetail) ProtoMessage() {}
 
 func (x *LevelDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[2]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -685,7 +837,7 @@ func (x *LevelDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LevelDetail.ProtoReflect.Descriptor instead.
 func (*LevelDetail) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{2}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *LevelDetail) GetSlug() string {
@@ -746,7 +898,7 @@ type GetRequest struct {
 
 func (x *GetRequest) Reset() {
 	*x = GetRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[3]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -758,7 +910,7 @@ func (x *GetRequest) String() string {
 func (*GetRequest) ProtoMessage() {}
 
 func (x *GetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[3]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -771,7 +923,7 @@ func (x *GetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRequest.ProtoReflect.Descriptor instead.
 func (*GetRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{3}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetRequest) GetReference() *Reference {
@@ -791,7 +943,7 @@ type GetResponse struct {
 
 func (x *GetResponse) Reset() {
 	*x = GetResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[4]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -803,7 +955,7 @@ func (x *GetResponse) String() string {
 func (*GetResponse) ProtoMessage() {}
 
 func (x *GetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[4]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -816,7 +968,7 @@ func (x *GetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResponse.ProtoReflect.Descriptor instead.
 func (*GetResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{4}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetResponse) GetResource() *CatalogResource {
@@ -842,7 +994,7 @@ type BatchGetRequest struct {
 
 func (x *BatchGetRequest) Reset() {
 	*x = BatchGetRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[5]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +1006,7 @@ func (x *BatchGetRequest) String() string {
 func (*BatchGetRequest) ProtoMessage() {}
 
 func (x *BatchGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[5]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +1019,7 @@ func (x *BatchGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{5}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BatchGetRequest) GetReferences() []*Reference {
@@ -888,7 +1040,7 @@ type BatchGetItem struct {
 
 func (x *BatchGetItem) Reset() {
 	*x = BatchGetItem{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[6]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -900,7 +1052,7 @@ func (x *BatchGetItem) String() string {
 func (*BatchGetItem) ProtoMessage() {}
 
 func (x *BatchGetItem) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[6]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -913,7 +1065,7 @@ func (x *BatchGetItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetItem.ProtoReflect.Descriptor instead.
 func (*BatchGetItem) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{6}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *BatchGetItem) GetReference() *Reference {
@@ -947,7 +1099,7 @@ type BatchGetResponse struct {
 
 func (x *BatchGetResponse) Reset() {
 	*x = BatchGetResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[7]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -959,7 +1111,7 @@ func (x *BatchGetResponse) String() string {
 func (*BatchGetResponse) ProtoMessage() {}
 
 func (x *BatchGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[7]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -972,7 +1124,7 @@ func (x *BatchGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{7}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchGetResponse) GetItems() []*BatchGetItem {
@@ -1022,7 +1174,7 @@ type Filters struct {
 
 func (x *Filters) Reset() {
 	*x = Filters{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[8]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1034,7 +1186,7 @@ func (x *Filters) String() string {
 func (*Filters) ProtoMessage() {}
 
 func (x *Filters) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[8]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1199,7 @@ func (x *Filters) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Filters.ProtoReflect.Descriptor instead.
 func (*Filters) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{8}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Filters) GetName() []string {
@@ -1238,7 +1390,7 @@ type ListRequest struct {
 
 func (x *ListRequest) Reset() {
 	*x = ListRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[9]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1250,7 +1402,7 @@ func (x *ListRequest) String() string {
 func (*ListRequest) ProtoMessage() {}
 
 func (x *ListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[9]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1263,7 +1415,7 @@ func (x *ListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
 func (*ListRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{9}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListRequest) GetKind() string {
@@ -1312,7 +1464,7 @@ type ArmorClass struct {
 
 func (x *ArmorClass) Reset() {
 	*x = ArmorClass{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[10]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1324,7 +1476,7 @@ func (x *ArmorClass) String() string {
 func (*ArmorClass) ProtoMessage() {}
 
 func (x *ArmorClass) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[10]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1337,7 +1489,7 @@ func (x *ArmorClass) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArmorClass.ProtoReflect.Descriptor instead.
 func (*ArmorClass) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{10}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ArmorClass) GetValue() int32 {
@@ -1374,7 +1526,7 @@ type SpellSummary struct {
 
 func (x *SpellSummary) Reset() {
 	*x = SpellSummary{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[11]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1386,7 +1538,7 @@ func (x *SpellSummary) String() string {
 func (*SpellSummary) ProtoMessage() {}
 
 func (x *SpellSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[11]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1399,7 +1551,7 @@ func (x *SpellSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpellSummary.ProtoReflect.Descriptor instead.
 func (*SpellSummary) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{11}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SpellSummary) GetLevel() int32 {
@@ -1450,7 +1602,7 @@ type MonsterSummary struct {
 
 func (x *MonsterSummary) Reset() {
 	*x = MonsterSummary{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[12]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1462,7 +1614,7 @@ func (x *MonsterSummary) String() string {
 func (*MonsterSummary) ProtoMessage() {}
 
 func (x *MonsterSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[12]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1475,7 +1627,7 @@ func (x *MonsterSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonsterSummary.ProtoReflect.Descriptor instead.
 func (*MonsterSummary) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{12}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MonsterSummary) GetChallengeRating() float64 {
@@ -1523,7 +1675,7 @@ type MagicItemSummary struct {
 
 func (x *MagicItemSummary) Reset() {
 	*x = MagicItemSummary{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[13]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1535,7 +1687,7 @@ func (x *MagicItemSummary) String() string {
 func (*MagicItemSummary) ProtoMessage() {}
 
 func (x *MagicItemSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[13]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1548,7 +1700,7 @@ func (x *MagicItemSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MagicItemSummary.ProtoReflect.Descriptor instead.
 func (*MagicItemSummary) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{13}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *MagicItemSummary) GetRarity() string {
@@ -1581,7 +1733,7 @@ type Summary struct {
 
 func (x *Summary) Reset() {
 	*x = Summary{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[14]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1593,7 +1745,7 @@ func (x *Summary) String() string {
 func (*Summary) ProtoMessage() {}
 
 func (x *Summary) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[14]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1606,7 +1758,7 @@ func (x *Summary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Summary.ProtoReflect.Descriptor instead.
 func (*Summary) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{14}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Summary) GetReference() *Reference {
@@ -1690,7 +1842,7 @@ type FilterCount struct {
 
 func (x *FilterCount) Reset() {
 	*x = FilterCount{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[15]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1702,7 +1854,7 @@ func (x *FilterCount) String() string {
 func (*FilterCount) ProtoMessage() {}
 
 func (x *FilterCount) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[15]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1715,7 +1867,7 @@ func (x *FilterCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FilterCount.ProtoReflect.Descriptor instead.
 func (*FilterCount) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{15}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *FilterCount) GetField() string {
@@ -1752,7 +1904,7 @@ type ListResponse struct {
 
 func (x *ListResponse) Reset() {
 	*x = ListResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[16]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1764,7 +1916,7 @@ func (x *ListResponse) String() string {
 func (*ListResponse) ProtoMessage() {}
 
 func (x *ListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[16]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1777,7 +1929,7 @@ func (x *ListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResponse.ProtoReflect.Descriptor instead.
 func (*ListResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{16}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListResponse) GetItems() []*Summary {
@@ -1830,7 +1982,7 @@ type CatalogRelation struct {
 
 func (x *CatalogRelation) Reset() {
 	*x = CatalogRelation{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[17]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1842,7 +1994,7 @@ func (x *CatalogRelation) String() string {
 func (*CatalogRelation) ProtoMessage() {}
 
 func (x *CatalogRelation) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[17]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1855,7 +2007,7 @@ func (x *CatalogRelation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogRelation.ProtoReflect.Descriptor instead.
 func (*CatalogRelation) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{17}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CatalogRelation) GetSource() *Reference {
@@ -1920,7 +2072,7 @@ type ListRelatedRequest struct {
 
 func (x *ListRelatedRequest) Reset() {
 	*x = ListRelatedRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[18]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1932,7 +2084,7 @@ func (x *ListRelatedRequest) String() string {
 func (*ListRelatedRequest) ProtoMessage() {}
 
 func (x *ListRelatedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[18]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1945,7 +2097,7 @@ func (x *ListRelatedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRelatedRequest.ProtoReflect.Descriptor instead.
 func (*ListRelatedRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{18}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListRelatedRequest) GetReference() *Reference {
@@ -1994,7 +2146,7 @@ type ListRelatedResponse struct {
 
 func (x *ListRelatedResponse) Reset() {
 	*x = ListRelatedResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[19]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2006,7 +2158,7 @@ func (x *ListRelatedResponse) String() string {
 func (*ListRelatedResponse) ProtoMessage() {}
 
 func (x *ListRelatedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[19]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2019,7 +2171,7 @@ func (x *ListRelatedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRelatedResponse.ProtoReflect.Descriptor instead.
 func (*ListRelatedResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{19}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListRelatedResponse) GetItems() []*CatalogRelation {
@@ -2054,7 +2206,7 @@ type GetProgressionRequest struct {
 
 func (x *GetProgressionRequest) Reset() {
 	*x = GetProgressionRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[20]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2066,7 +2218,7 @@ func (x *GetProgressionRequest) String() string {
 func (*GetProgressionRequest) ProtoMessage() {}
 
 func (x *GetProgressionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[20]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2079,7 +2231,7 @@ func (x *GetProgressionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProgressionRequest.ProtoReflect.Descriptor instead.
 func (*GetProgressionRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{20}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetProgressionRequest) GetReference() *Reference {
@@ -2114,7 +2266,7 @@ type GetProgressionResponse struct {
 
 func (x *GetProgressionResponse) Reset() {
 	*x = GetProgressionResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[21]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2126,7 +2278,7 @@ func (x *GetProgressionResponse) String() string {
 func (*GetProgressionResponse) ProtoMessage() {}
 
 func (x *GetProgressionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[21]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2139,7 +2291,7 @@ func (x *GetProgressionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProgressionResponse.ProtoReflect.Descriptor instead.
 func (*GetProgressionResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{21}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetProgressionResponse) GetEvents() []*CatalogResource {
@@ -2171,7 +2323,7 @@ type GetCatalogInfoRequest struct {
 
 func (x *GetCatalogInfoRequest) Reset() {
 	*x = GetCatalogInfoRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[22]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2183,7 +2335,7 @@ func (x *GetCatalogInfoRequest) String() string {
 func (*GetCatalogInfoRequest) ProtoMessage() {}
 
 func (x *GetCatalogInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[22]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2196,7 +2348,7 @@ func (x *GetCatalogInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCatalogInfoRequest.ProtoReflect.Descriptor instead.
 func (*GetCatalogInfoRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{22}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{24}
 }
 
 type KindInfo struct {
@@ -2209,7 +2361,7 @@ type KindInfo struct {
 
 func (x *KindInfo) Reset() {
 	*x = KindInfo{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[23]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2221,7 +2373,7 @@ func (x *KindInfo) String() string {
 func (*KindInfo) ProtoMessage() {}
 
 func (x *KindInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[23]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2234,7 +2386,7 @@ func (x *KindInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KindInfo.ProtoReflect.Descriptor instead.
 func (*KindInfo) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{23}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *KindInfo) GetKind() string {
@@ -2264,7 +2416,7 @@ type GetCatalogInfoResponse struct {
 
 func (x *GetCatalogInfoResponse) Reset() {
 	*x = GetCatalogInfoResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[24]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2276,7 +2428,7 @@ func (x *GetCatalogInfoResponse) String() string {
 func (*GetCatalogInfoResponse) ProtoMessage() {}
 
 func (x *GetCatalogInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[24]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2289,7 +2441,7 @@ func (x *GetCatalogInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCatalogInfoResponse.ProtoReflect.Descriptor instead.
 func (*GetCatalogInfoResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{24}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetCatalogInfoResponse) GetEdition() string {
@@ -2337,7 +2489,7 @@ type SearchRequest struct {
 
 func (x *SearchRequest) Reset() {
 	*x = SearchRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[25]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2349,7 +2501,7 @@ func (x *SearchRequest) String() string {
 func (*SearchRequest) ProtoMessage() {}
 
 func (x *SearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[25]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2362,7 +2514,7 @@ func (x *SearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchRequest.ProtoReflect.Descriptor instead.
 func (*SearchRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{25}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SearchRequest) GetQuery() string {
@@ -2395,7 +2547,7 @@ type SearchResult struct {
 
 func (x *SearchResult) Reset() {
 	*x = SearchResult{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[26]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2407,7 +2559,7 @@ func (x *SearchResult) String() string {
 func (*SearchResult) ProtoMessage() {}
 
 func (x *SearchResult) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[26]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2420,7 +2572,7 @@ func (x *SearchResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchResult.ProtoReflect.Descriptor instead.
 func (*SearchResult) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{26}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SearchResult) GetReference() *Reference {
@@ -2489,7 +2641,7 @@ type SearchResponse struct {
 
 func (x *SearchResponse) Reset() {
 	*x = SearchResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[27]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2501,7 +2653,7 @@ func (x *SearchResponse) String() string {
 func (*SearchResponse) ProtoMessage() {}
 
 func (x *SearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[27]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2514,7 +2666,7 @@ func (x *SearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchResponse.ProtoReflect.Descriptor instead.
 func (*SearchResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{27}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SearchResponse) GetItems() []*SearchResult {
@@ -2541,7 +2693,7 @@ type ListSearchDocumentsRequest struct {
 
 func (x *ListSearchDocumentsRequest) Reset() {
 	*x = ListSearchDocumentsRequest{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[28]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2553,7 +2705,7 @@ func (x *ListSearchDocumentsRequest) String() string {
 func (*ListSearchDocumentsRequest) ProtoMessage() {}
 
 func (x *ListSearchDocumentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[28]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2566,7 +2718,7 @@ func (x *ListSearchDocumentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSearchDocumentsRequest.ProtoReflect.Descriptor instead.
 func (*ListSearchDocumentsRequest) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{28}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListSearchDocumentsRequest) GetPageSize() int32 {
@@ -2594,7 +2746,7 @@ type ListSearchDocumentsResponse struct {
 
 func (x *ListSearchDocumentsResponse) Reset() {
 	*x = ListSearchDocumentsResponse{}
-	mi := &file_catalog_v2_catalog_proto_msgTypes[29]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2606,7 +2758,7 @@ func (x *ListSearchDocumentsResponse) String() string {
 func (*ListSearchDocumentsResponse) ProtoMessage() {}
 
 func (x *ListSearchDocumentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_catalog_v2_catalog_proto_msgTypes[29]
+	mi := &file_catalog_v2_catalog_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2619,7 +2771,7 @@ func (x *ListSearchDocumentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSearchDocumentsResponse.ProtoReflect.Descriptor instead.
 func (*ListSearchDocumentsResponse) Descriptor() ([]byte, []int) {
-	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{29}
+	return file_catalog_v2_catalog_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListSearchDocumentsResponse) GetItems() []*v116.SearchDocument {
@@ -2648,12 +2800,15 @@ var File_catalog_v2_catalog_proto protoreflect.FileDescriptor
 const file_catalog_v2_catalog_proto_rawDesc = "" +
 	"\n" +
 	"\x18catalog/v2/catalog.proto\x12\n" +
-	"catalog.v2\x1a abilities/v1/ability_score.proto\x1a\x18abilities/v1/skill.proto\x1a\x1dalignments/v1/alignment.proto\x1a\x16ancestry/v1/race.proto\x1a\x19ancestry/v1/species.proto\x1a\x1fbackgrounds/v1/background.proto\x1a\x1acatalog/v2/mechanics.proto\x1a\x16classes/v1/class.proto\x1a\x19classes/v1/subclass.proto\x1a\x1dconditions/v1/condition.proto\x1a damagetypes/v1/damage_type.proto\x1a\x1cequipment/v1/equipment.proto\x1a%equipment/v1/equipment_category.proto\x1a\x13feats/v1/feat.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1blanguages/v1/language.proto\x1a\x1emagicitems/v1/magic_item.proto\x1a\x19monsters/v1/monster.proto\x1a\x17poisons/v1/poison.proto\x1a\"proficiencies/v1/proficiency.proto\x1a\x13rules/v1/rule.proto\x1a\x16search/v1/search.proto\x1a\x15spells/v1/spell.proto\"\xcb\r\n" +
+	"catalog.v2\x1a abilities/v1/ability_score.proto\x1a\x18abilities/v1/skill.proto\x1a\x1dalignments/v1/alignment.proto\x1a\x16ancestry/v1/race.proto\x1a\x19ancestry/v1/species.proto\x1a\x1fbackgrounds/v1/background.proto\x1a\x1acatalog/v2/mechanics.proto\x1a\x16classes/v1/class.proto\x1a\x19classes/v1/subclass.proto\x1a\x1dconditions/v1/condition.proto\x1a damagetypes/v1/damage_type.proto\x1a\x1cequipment/v1/equipment.proto\x1a%equipment/v1/equipment_category.proto\x1a\x13feats/v1/feat.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1blanguages/v1/language.proto\x1a\x1emagicitems/v1/magic_item.proto\x1a\x19monsters/v1/monster.proto\x1a\x17poisons/v1/poison.proto\x1a\"proficiencies/v1/proficiency.proto\x1a\x13rules/v1/rule.proto\x1a\x16search/v1/search.proto\x1a\x15spells/v1/spell.proto\"\xd3\x0e\n" +
 	"\x0fCatalogResource\x123\n" +
 	"\treference\x18\x01 \x01(\v2\x15.catalog.v2.ReferenceR\treference\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12+\n" +
 	"\x04data\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x04data\x123\n" +
-	"\tmechanics\x18\x04 \x01(\v2\x15.catalog.v2.MechanicsR\tmechanics\x12A\n" +
+	"\tmechanics\x18\x04 \x01(\v2\x15.catalog.v2.MechanicsR\tmechanics\x122\n" +
+	"\x06blocks\x18\x05 \x03(\v2\x1a.catalog.v2.EditorialBlockR\x06blocks\x12)\n" +
+	"\x10content_language\x18\x06 \x01(\tR\x0fcontentLanguage\x12'\n" +
+	"\x0fsource_revision\x18\a \x01(\tR\x0esourceRevision\x12A\n" +
 	"\rability_score\x18\n" +
 	" \x01(\v2\x1a.abilities.v1.AbilityScoreH\x00R\fabilityScore\x12+\n" +
 	"\x05skill\x18\v \x01(\v2\x13.abilities.v1.SkillH\x00R\x05skill\x128\n" +
@@ -2689,7 +2844,16 @@ const file_catalog_v2_catalog_proto_rawDesc = "" +
 	"\x05trait\x18# \x01(\v2\x16.catalog.v2.DefinitionH\x00R\x05trait\x12P\n" +
 	"\x17weapon_mastery_property\x18$ \x01(\v2\x16.catalog.v2.DefinitionH\x00R\x15weaponMasteryProperty\x12A\n" +
 	"\x0fweapon_property\x18% \x01(\v2\x16.catalog.v2.DefinitionH\x00R\x0eweaponPropertyB\b\n" +
-	"\x06detail\"\xb0\x01\n" +
+	"\x06detail\"\xbd\x01\n" +
+	"\x0eEditorialBlock\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
+	"\aheading\x18\x02 \x01(\tR\aheading\x128\n" +
+	"\bsegments\x18\x03 \x03(\v2\x1c.catalog.v2.EditorialSegmentR\bsegments\x12G\n" +
+	"\x10heading_segments\x18\x04 \x03(\v2\x1c.catalog.v2.EditorialSegmentR\x0fheadingSegments\"k\n" +
+	"\x10EditorialSegment\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x12)\n" +
+	"\x04link\x18\x02 \x01(\v2\x15.catalog.v2.ReferenceR\x04link\x12\x18\n" +
+	"\asection\x18\x03 \x01(\tR\asection\"\xb0\x01\n" +
 	"\n" +
 	"Definition\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x12\n" +
@@ -2898,147 +3062,153 @@ func file_catalog_v2_catalog_proto_rawDescGZIP() []byte {
 	return file_catalog_v2_catalog_proto_rawDescData
 }
 
-var file_catalog_v2_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_catalog_v2_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_catalog_v2_catalog_proto_goTypes = []any{
 	(*CatalogResource)(nil),             // 0: catalog.v2.CatalogResource
-	(*Definition)(nil),                  // 1: catalog.v2.Definition
-	(*LevelDetail)(nil),                 // 2: catalog.v2.LevelDetail
-	(*GetRequest)(nil),                  // 3: catalog.v2.GetRequest
-	(*GetResponse)(nil),                 // 4: catalog.v2.GetResponse
-	(*BatchGetRequest)(nil),             // 5: catalog.v2.BatchGetRequest
-	(*BatchGetItem)(nil),                // 6: catalog.v2.BatchGetItem
-	(*BatchGetResponse)(nil),            // 7: catalog.v2.BatchGetResponse
-	(*Filters)(nil),                     // 8: catalog.v2.Filters
-	(*ListRequest)(nil),                 // 9: catalog.v2.ListRequest
-	(*ArmorClass)(nil),                  // 10: catalog.v2.ArmorClass
-	(*SpellSummary)(nil),                // 11: catalog.v2.SpellSummary
-	(*MonsterSummary)(nil),              // 12: catalog.v2.MonsterSummary
-	(*MagicItemSummary)(nil),            // 13: catalog.v2.MagicItemSummary
-	(*Summary)(nil),                     // 14: catalog.v2.Summary
-	(*FilterCount)(nil),                 // 15: catalog.v2.FilterCount
-	(*ListResponse)(nil),                // 16: catalog.v2.ListResponse
-	(*CatalogRelation)(nil),             // 17: catalog.v2.CatalogRelation
-	(*ListRelatedRequest)(nil),          // 18: catalog.v2.ListRelatedRequest
-	(*ListRelatedResponse)(nil),         // 19: catalog.v2.ListRelatedResponse
-	(*GetProgressionRequest)(nil),       // 20: catalog.v2.GetProgressionRequest
-	(*GetProgressionResponse)(nil),      // 21: catalog.v2.GetProgressionResponse
-	(*GetCatalogInfoRequest)(nil),       // 22: catalog.v2.GetCatalogInfoRequest
-	(*KindInfo)(nil),                    // 23: catalog.v2.KindInfo
-	(*GetCatalogInfoResponse)(nil),      // 24: catalog.v2.GetCatalogInfoResponse
-	(*SearchRequest)(nil),               // 25: catalog.v2.SearchRequest
-	(*SearchResult)(nil),                // 26: catalog.v2.SearchResult
-	(*SearchResponse)(nil),              // 27: catalog.v2.SearchResponse
-	(*ListSearchDocumentsRequest)(nil),  // 28: catalog.v2.ListSearchDocumentsRequest
-	(*ListSearchDocumentsResponse)(nil), // 29: catalog.v2.ListSearchDocumentsResponse
-	(*Reference)(nil),                   // 30: catalog.v2.Reference
-	(*structpb.Struct)(nil),             // 31: google.protobuf.Struct
-	(*Mechanics)(nil),                   // 32: catalog.v2.Mechanics
-	(*v1.AbilityScore)(nil),             // 33: abilities.v1.AbilityScore
-	(*v1.Skill)(nil),                    // 34: abilities.v1.Skill
-	(*v11.Alignment)(nil),               // 35: alignments.v1.Alignment
-	(*v12.Race)(nil),                    // 36: ancestry.v1.Race
-	(*v12.Species)(nil),                 // 37: ancestry.v1.Species
-	(*v13.Background)(nil),              // 38: backgrounds.v1.Background
-	(*v14.Class)(nil),                   // 39: classes.v1.Class
-	(*v14.Subclass)(nil),                // 40: classes.v1.Subclass
-	(*v15.Condition)(nil),               // 41: conditions.v1.Condition
-	(*v16.DamageType)(nil),              // 42: damagetypes.v1.DamageType
-	(*v17.EquipmentCategory)(nil),       // 43: equipment.v1.EquipmentCategory
-	(*v17.Equipment)(nil),               // 44: equipment.v1.Equipment
-	(*v18.Feat)(nil),                    // 45: feats.v1.Feat
-	(*v19.Language)(nil),                // 46: languages.v1.Language
-	(*v110.MagicItem)(nil),              // 47: magicitems.v1.MagicItem
-	(*v111.Monster)(nil),                // 48: monsters.v1.Monster
-	(*v112.Poison)(nil),                 // 49: poisons.v1.Poison
-	(*v113.Proficiency)(nil),            // 50: proficiencies.v1.Proficiency
-	(*v114.Rule)(nil),                   // 51: rules.v1.Rule
-	(*v115.Spell)(nil),                  // 52: spells.v1.Spell
-	(*Series)(nil),                      // 53: catalog.v2.Series
-	(*v116.SearchDocument)(nil),         // 54: search.v1.SearchDocument
+	(*EditorialBlock)(nil),              // 1: catalog.v2.EditorialBlock
+	(*EditorialSegment)(nil),            // 2: catalog.v2.EditorialSegment
+	(*Definition)(nil),                  // 3: catalog.v2.Definition
+	(*LevelDetail)(nil),                 // 4: catalog.v2.LevelDetail
+	(*GetRequest)(nil),                  // 5: catalog.v2.GetRequest
+	(*GetResponse)(nil),                 // 6: catalog.v2.GetResponse
+	(*BatchGetRequest)(nil),             // 7: catalog.v2.BatchGetRequest
+	(*BatchGetItem)(nil),                // 8: catalog.v2.BatchGetItem
+	(*BatchGetResponse)(nil),            // 9: catalog.v2.BatchGetResponse
+	(*Filters)(nil),                     // 10: catalog.v2.Filters
+	(*ListRequest)(nil),                 // 11: catalog.v2.ListRequest
+	(*ArmorClass)(nil),                  // 12: catalog.v2.ArmorClass
+	(*SpellSummary)(nil),                // 13: catalog.v2.SpellSummary
+	(*MonsterSummary)(nil),              // 14: catalog.v2.MonsterSummary
+	(*MagicItemSummary)(nil),            // 15: catalog.v2.MagicItemSummary
+	(*Summary)(nil),                     // 16: catalog.v2.Summary
+	(*FilterCount)(nil),                 // 17: catalog.v2.FilterCount
+	(*ListResponse)(nil),                // 18: catalog.v2.ListResponse
+	(*CatalogRelation)(nil),             // 19: catalog.v2.CatalogRelation
+	(*ListRelatedRequest)(nil),          // 20: catalog.v2.ListRelatedRequest
+	(*ListRelatedResponse)(nil),         // 21: catalog.v2.ListRelatedResponse
+	(*GetProgressionRequest)(nil),       // 22: catalog.v2.GetProgressionRequest
+	(*GetProgressionResponse)(nil),      // 23: catalog.v2.GetProgressionResponse
+	(*GetCatalogInfoRequest)(nil),       // 24: catalog.v2.GetCatalogInfoRequest
+	(*KindInfo)(nil),                    // 25: catalog.v2.KindInfo
+	(*GetCatalogInfoResponse)(nil),      // 26: catalog.v2.GetCatalogInfoResponse
+	(*SearchRequest)(nil),               // 27: catalog.v2.SearchRequest
+	(*SearchResult)(nil),                // 28: catalog.v2.SearchResult
+	(*SearchResponse)(nil),              // 29: catalog.v2.SearchResponse
+	(*ListSearchDocumentsRequest)(nil),  // 30: catalog.v2.ListSearchDocumentsRequest
+	(*ListSearchDocumentsResponse)(nil), // 31: catalog.v2.ListSearchDocumentsResponse
+	(*Reference)(nil),                   // 32: catalog.v2.Reference
+	(*structpb.Struct)(nil),             // 33: google.protobuf.Struct
+	(*Mechanics)(nil),                   // 34: catalog.v2.Mechanics
+	(*v1.AbilityScore)(nil),             // 35: abilities.v1.AbilityScore
+	(*v1.Skill)(nil),                    // 36: abilities.v1.Skill
+	(*v11.Alignment)(nil),               // 37: alignments.v1.Alignment
+	(*v12.Race)(nil),                    // 38: ancestry.v1.Race
+	(*v12.Species)(nil),                 // 39: ancestry.v1.Species
+	(*v13.Background)(nil),              // 40: backgrounds.v1.Background
+	(*v14.Class)(nil),                   // 41: classes.v1.Class
+	(*v14.Subclass)(nil),                // 42: classes.v1.Subclass
+	(*v15.Condition)(nil),               // 43: conditions.v1.Condition
+	(*v16.DamageType)(nil),              // 44: damagetypes.v1.DamageType
+	(*v17.EquipmentCategory)(nil),       // 45: equipment.v1.EquipmentCategory
+	(*v17.Equipment)(nil),               // 46: equipment.v1.Equipment
+	(*v18.Feat)(nil),                    // 47: feats.v1.Feat
+	(*v19.Language)(nil),                // 48: languages.v1.Language
+	(*v110.MagicItem)(nil),              // 49: magicitems.v1.MagicItem
+	(*v111.Monster)(nil),                // 50: monsters.v1.Monster
+	(*v112.Poison)(nil),                 // 51: poisons.v1.Poison
+	(*v113.Proficiency)(nil),            // 52: proficiencies.v1.Proficiency
+	(*v114.Rule)(nil),                   // 53: rules.v1.Rule
+	(*v115.Spell)(nil),                  // 54: spells.v1.Spell
+	(*Series)(nil),                      // 55: catalog.v2.Series
+	(*v116.SearchDocument)(nil),         // 56: search.v1.SearchDocument
 }
 var file_catalog_v2_catalog_proto_depIdxs = []int32{
-	30, // 0: catalog.v2.CatalogResource.reference:type_name -> catalog.v2.Reference
-	31, // 1: catalog.v2.CatalogResource.data:type_name -> google.protobuf.Struct
-	32, // 2: catalog.v2.CatalogResource.mechanics:type_name -> catalog.v2.Mechanics
-	33, // 3: catalog.v2.CatalogResource.ability_score:type_name -> abilities.v1.AbilityScore
-	34, // 4: catalog.v2.CatalogResource.skill:type_name -> abilities.v1.Skill
-	35, // 5: catalog.v2.CatalogResource.alignment:type_name -> alignments.v1.Alignment
-	36, // 6: catalog.v2.CatalogResource.race:type_name -> ancestry.v1.Race
-	37, // 7: catalog.v2.CatalogResource.species:type_name -> ancestry.v1.Species
-	38, // 8: catalog.v2.CatalogResource.background:type_name -> backgrounds.v1.Background
-	39, // 9: catalog.v2.CatalogResource.class:type_name -> classes.v1.Class
-	40, // 10: catalog.v2.CatalogResource.subclass:type_name -> classes.v1.Subclass
-	41, // 11: catalog.v2.CatalogResource.condition:type_name -> conditions.v1.Condition
-	42, // 12: catalog.v2.CatalogResource.damage_type:type_name -> damagetypes.v1.DamageType
-	43, // 13: catalog.v2.CatalogResource.equipment_category:type_name -> equipment.v1.EquipmentCategory
-	44, // 14: catalog.v2.CatalogResource.equipment:type_name -> equipment.v1.Equipment
-	45, // 15: catalog.v2.CatalogResource.feat:type_name -> feats.v1.Feat
-	46, // 16: catalog.v2.CatalogResource.language:type_name -> languages.v1.Language
-	47, // 17: catalog.v2.CatalogResource.magic_item:type_name -> magicitems.v1.MagicItem
-	48, // 18: catalog.v2.CatalogResource.monster:type_name -> monsters.v1.Monster
-	49, // 19: catalog.v2.CatalogResource.poison:type_name -> poisons.v1.Poison
-	50, // 20: catalog.v2.CatalogResource.proficiency:type_name -> proficiencies.v1.Proficiency
-	51, // 21: catalog.v2.CatalogResource.rule:type_name -> rules.v1.Rule
-	52, // 22: catalog.v2.CatalogResource.spell:type_name -> spells.v1.Spell
-	1,  // 23: catalog.v2.CatalogResource.feature:type_name -> catalog.v2.Definition
-	2,  // 24: catalog.v2.CatalogResource.level:type_name -> catalog.v2.LevelDetail
-	1,  // 25: catalog.v2.CatalogResource.magic_school:type_name -> catalog.v2.Definition
-	1,  // 26: catalog.v2.CatalogResource.subrace:type_name -> catalog.v2.Definition
-	1,  // 27: catalog.v2.CatalogResource.subspecies:type_name -> catalog.v2.Definition
-	1,  // 28: catalog.v2.CatalogResource.trait:type_name -> catalog.v2.Definition
-	1,  // 29: catalog.v2.CatalogResource.weapon_mastery_property:type_name -> catalog.v2.Definition
-	1,  // 30: catalog.v2.CatalogResource.weapon_property:type_name -> catalog.v2.Definition
-	30, // 31: catalog.v2.Definition.references:type_name -> catalog.v2.Reference
-	30, // 32: catalog.v2.LevelDetail.class:type_name -> catalog.v2.Reference
-	30, // 33: catalog.v2.LevelDetail.subclass:type_name -> catalog.v2.Reference
-	30, // 34: catalog.v2.LevelDetail.features:type_name -> catalog.v2.Reference
-	53, // 35: catalog.v2.LevelDetail.series:type_name -> catalog.v2.Series
-	30, // 36: catalog.v2.GetRequest.reference:type_name -> catalog.v2.Reference
-	0,  // 37: catalog.v2.GetResponse.resource:type_name -> catalog.v2.CatalogResource
-	30, // 38: catalog.v2.BatchGetRequest.references:type_name -> catalog.v2.Reference
-	30, // 39: catalog.v2.BatchGetItem.reference:type_name -> catalog.v2.Reference
-	0,  // 40: catalog.v2.BatchGetItem.resource:type_name -> catalog.v2.CatalogResource
-	6,  // 41: catalog.v2.BatchGetResponse.items:type_name -> catalog.v2.BatchGetItem
-	8,  // 42: catalog.v2.ListRequest.filters:type_name -> catalog.v2.Filters
-	10, // 43: catalog.v2.MonsterSummary.armor_classes:type_name -> catalog.v2.ArmorClass
-	30, // 44: catalog.v2.Summary.reference:type_name -> catalog.v2.Reference
-	11, // 45: catalog.v2.Summary.spell:type_name -> catalog.v2.SpellSummary
-	12, // 46: catalog.v2.Summary.monster:type_name -> catalog.v2.MonsterSummary
-	13, // 47: catalog.v2.Summary.magic_item:type_name -> catalog.v2.MagicItemSummary
-	14, // 48: catalog.v2.ListResponse.items:type_name -> catalog.v2.Summary
-	15, // 49: catalog.v2.ListResponse.filter_counts:type_name -> catalog.v2.FilterCount
-	30, // 50: catalog.v2.CatalogRelation.source:type_name -> catalog.v2.Reference
-	30, // 51: catalog.v2.CatalogRelation.target:type_name -> catalog.v2.Reference
-	30, // 52: catalog.v2.ListRelatedRequest.reference:type_name -> catalog.v2.Reference
-	17, // 53: catalog.v2.ListRelatedResponse.items:type_name -> catalog.v2.CatalogRelation
-	30, // 54: catalog.v2.GetProgressionRequest.reference:type_name -> catalog.v2.Reference
-	0,  // 55: catalog.v2.GetProgressionResponse.events:type_name -> catalog.v2.CatalogResource
-	0,  // 56: catalog.v2.GetProgressionResponse.definitions:type_name -> catalog.v2.CatalogResource
-	23, // 57: catalog.v2.GetCatalogInfoResponse.resources:type_name -> catalog.v2.KindInfo
-	30, // 58: catalog.v2.SearchResult.reference:type_name -> catalog.v2.Reference
-	26, // 59: catalog.v2.SearchResponse.items:type_name -> catalog.v2.SearchResult
-	54, // 60: catalog.v2.ListSearchDocumentsResponse.items:type_name -> search.v1.SearchDocument
-	3,  // 61: catalog.v2.CatalogService.Get:input_type -> catalog.v2.GetRequest
-	9,  // 62: catalog.v2.CatalogService.List:input_type -> catalog.v2.ListRequest
-	5,  // 63: catalog.v2.CatalogService.BatchGet:input_type -> catalog.v2.BatchGetRequest
-	18, // 64: catalog.v2.CatalogService.ListRelated:input_type -> catalog.v2.ListRelatedRequest
-	20, // 65: catalog.v2.CatalogService.GetProgression:input_type -> catalog.v2.GetProgressionRequest
-	22, // 66: catalog.v2.CatalogService.GetCatalogInfo:input_type -> catalog.v2.GetCatalogInfoRequest
-	25, // 67: catalog.v2.CatalogService.Search:input_type -> catalog.v2.SearchRequest
-	28, // 68: catalog.v2.CatalogService.ListSearchDocuments:input_type -> catalog.v2.ListSearchDocumentsRequest
-	4,  // 69: catalog.v2.CatalogService.Get:output_type -> catalog.v2.GetResponse
-	16, // 70: catalog.v2.CatalogService.List:output_type -> catalog.v2.ListResponse
-	7,  // 71: catalog.v2.CatalogService.BatchGet:output_type -> catalog.v2.BatchGetResponse
-	19, // 72: catalog.v2.CatalogService.ListRelated:output_type -> catalog.v2.ListRelatedResponse
-	21, // 73: catalog.v2.CatalogService.GetProgression:output_type -> catalog.v2.GetProgressionResponse
-	24, // 74: catalog.v2.CatalogService.GetCatalogInfo:output_type -> catalog.v2.GetCatalogInfoResponse
-	27, // 75: catalog.v2.CatalogService.Search:output_type -> catalog.v2.SearchResponse
-	29, // 76: catalog.v2.CatalogService.ListSearchDocuments:output_type -> catalog.v2.ListSearchDocumentsResponse
-	69, // [69:77] is the sub-list for method output_type
-	61, // [61:69] is the sub-list for method input_type
-	61, // [61:61] is the sub-list for extension type_name
-	61, // [61:61] is the sub-list for extension extendee
-	0,  // [0:61] is the sub-list for field type_name
+	32, // 0: catalog.v2.CatalogResource.reference:type_name -> catalog.v2.Reference
+	33, // 1: catalog.v2.CatalogResource.data:type_name -> google.protobuf.Struct
+	34, // 2: catalog.v2.CatalogResource.mechanics:type_name -> catalog.v2.Mechanics
+	1,  // 3: catalog.v2.CatalogResource.blocks:type_name -> catalog.v2.EditorialBlock
+	35, // 4: catalog.v2.CatalogResource.ability_score:type_name -> abilities.v1.AbilityScore
+	36, // 5: catalog.v2.CatalogResource.skill:type_name -> abilities.v1.Skill
+	37, // 6: catalog.v2.CatalogResource.alignment:type_name -> alignments.v1.Alignment
+	38, // 7: catalog.v2.CatalogResource.race:type_name -> ancestry.v1.Race
+	39, // 8: catalog.v2.CatalogResource.species:type_name -> ancestry.v1.Species
+	40, // 9: catalog.v2.CatalogResource.background:type_name -> backgrounds.v1.Background
+	41, // 10: catalog.v2.CatalogResource.class:type_name -> classes.v1.Class
+	42, // 11: catalog.v2.CatalogResource.subclass:type_name -> classes.v1.Subclass
+	43, // 12: catalog.v2.CatalogResource.condition:type_name -> conditions.v1.Condition
+	44, // 13: catalog.v2.CatalogResource.damage_type:type_name -> damagetypes.v1.DamageType
+	45, // 14: catalog.v2.CatalogResource.equipment_category:type_name -> equipment.v1.EquipmentCategory
+	46, // 15: catalog.v2.CatalogResource.equipment:type_name -> equipment.v1.Equipment
+	47, // 16: catalog.v2.CatalogResource.feat:type_name -> feats.v1.Feat
+	48, // 17: catalog.v2.CatalogResource.language:type_name -> languages.v1.Language
+	49, // 18: catalog.v2.CatalogResource.magic_item:type_name -> magicitems.v1.MagicItem
+	50, // 19: catalog.v2.CatalogResource.monster:type_name -> monsters.v1.Monster
+	51, // 20: catalog.v2.CatalogResource.poison:type_name -> poisons.v1.Poison
+	52, // 21: catalog.v2.CatalogResource.proficiency:type_name -> proficiencies.v1.Proficiency
+	53, // 22: catalog.v2.CatalogResource.rule:type_name -> rules.v1.Rule
+	54, // 23: catalog.v2.CatalogResource.spell:type_name -> spells.v1.Spell
+	3,  // 24: catalog.v2.CatalogResource.feature:type_name -> catalog.v2.Definition
+	4,  // 25: catalog.v2.CatalogResource.level:type_name -> catalog.v2.LevelDetail
+	3,  // 26: catalog.v2.CatalogResource.magic_school:type_name -> catalog.v2.Definition
+	3,  // 27: catalog.v2.CatalogResource.subrace:type_name -> catalog.v2.Definition
+	3,  // 28: catalog.v2.CatalogResource.subspecies:type_name -> catalog.v2.Definition
+	3,  // 29: catalog.v2.CatalogResource.trait:type_name -> catalog.v2.Definition
+	3,  // 30: catalog.v2.CatalogResource.weapon_mastery_property:type_name -> catalog.v2.Definition
+	3,  // 31: catalog.v2.CatalogResource.weapon_property:type_name -> catalog.v2.Definition
+	2,  // 32: catalog.v2.EditorialBlock.segments:type_name -> catalog.v2.EditorialSegment
+	2,  // 33: catalog.v2.EditorialBlock.heading_segments:type_name -> catalog.v2.EditorialSegment
+	32, // 34: catalog.v2.EditorialSegment.link:type_name -> catalog.v2.Reference
+	32, // 35: catalog.v2.Definition.references:type_name -> catalog.v2.Reference
+	32, // 36: catalog.v2.LevelDetail.class:type_name -> catalog.v2.Reference
+	32, // 37: catalog.v2.LevelDetail.subclass:type_name -> catalog.v2.Reference
+	32, // 38: catalog.v2.LevelDetail.features:type_name -> catalog.v2.Reference
+	55, // 39: catalog.v2.LevelDetail.series:type_name -> catalog.v2.Series
+	32, // 40: catalog.v2.GetRequest.reference:type_name -> catalog.v2.Reference
+	0,  // 41: catalog.v2.GetResponse.resource:type_name -> catalog.v2.CatalogResource
+	32, // 42: catalog.v2.BatchGetRequest.references:type_name -> catalog.v2.Reference
+	32, // 43: catalog.v2.BatchGetItem.reference:type_name -> catalog.v2.Reference
+	0,  // 44: catalog.v2.BatchGetItem.resource:type_name -> catalog.v2.CatalogResource
+	8,  // 45: catalog.v2.BatchGetResponse.items:type_name -> catalog.v2.BatchGetItem
+	10, // 46: catalog.v2.ListRequest.filters:type_name -> catalog.v2.Filters
+	12, // 47: catalog.v2.MonsterSummary.armor_classes:type_name -> catalog.v2.ArmorClass
+	32, // 48: catalog.v2.Summary.reference:type_name -> catalog.v2.Reference
+	13, // 49: catalog.v2.Summary.spell:type_name -> catalog.v2.SpellSummary
+	14, // 50: catalog.v2.Summary.monster:type_name -> catalog.v2.MonsterSummary
+	15, // 51: catalog.v2.Summary.magic_item:type_name -> catalog.v2.MagicItemSummary
+	16, // 52: catalog.v2.ListResponse.items:type_name -> catalog.v2.Summary
+	17, // 53: catalog.v2.ListResponse.filter_counts:type_name -> catalog.v2.FilterCount
+	32, // 54: catalog.v2.CatalogRelation.source:type_name -> catalog.v2.Reference
+	32, // 55: catalog.v2.CatalogRelation.target:type_name -> catalog.v2.Reference
+	32, // 56: catalog.v2.ListRelatedRequest.reference:type_name -> catalog.v2.Reference
+	19, // 57: catalog.v2.ListRelatedResponse.items:type_name -> catalog.v2.CatalogRelation
+	32, // 58: catalog.v2.GetProgressionRequest.reference:type_name -> catalog.v2.Reference
+	0,  // 59: catalog.v2.GetProgressionResponse.events:type_name -> catalog.v2.CatalogResource
+	0,  // 60: catalog.v2.GetProgressionResponse.definitions:type_name -> catalog.v2.CatalogResource
+	25, // 61: catalog.v2.GetCatalogInfoResponse.resources:type_name -> catalog.v2.KindInfo
+	32, // 62: catalog.v2.SearchResult.reference:type_name -> catalog.v2.Reference
+	28, // 63: catalog.v2.SearchResponse.items:type_name -> catalog.v2.SearchResult
+	56, // 64: catalog.v2.ListSearchDocumentsResponse.items:type_name -> search.v1.SearchDocument
+	5,  // 65: catalog.v2.CatalogService.Get:input_type -> catalog.v2.GetRequest
+	11, // 66: catalog.v2.CatalogService.List:input_type -> catalog.v2.ListRequest
+	7,  // 67: catalog.v2.CatalogService.BatchGet:input_type -> catalog.v2.BatchGetRequest
+	20, // 68: catalog.v2.CatalogService.ListRelated:input_type -> catalog.v2.ListRelatedRequest
+	22, // 69: catalog.v2.CatalogService.GetProgression:input_type -> catalog.v2.GetProgressionRequest
+	24, // 70: catalog.v2.CatalogService.GetCatalogInfo:input_type -> catalog.v2.GetCatalogInfoRequest
+	27, // 71: catalog.v2.CatalogService.Search:input_type -> catalog.v2.SearchRequest
+	30, // 72: catalog.v2.CatalogService.ListSearchDocuments:input_type -> catalog.v2.ListSearchDocumentsRequest
+	6,  // 73: catalog.v2.CatalogService.Get:output_type -> catalog.v2.GetResponse
+	18, // 74: catalog.v2.CatalogService.List:output_type -> catalog.v2.ListResponse
+	9,  // 75: catalog.v2.CatalogService.BatchGet:output_type -> catalog.v2.BatchGetResponse
+	21, // 76: catalog.v2.CatalogService.ListRelated:output_type -> catalog.v2.ListRelatedResponse
+	23, // 77: catalog.v2.CatalogService.GetProgression:output_type -> catalog.v2.GetProgressionResponse
+	26, // 78: catalog.v2.CatalogService.GetCatalogInfo:output_type -> catalog.v2.GetCatalogInfoResponse
+	29, // 79: catalog.v2.CatalogService.Search:output_type -> catalog.v2.SearchResponse
+	31, // 80: catalog.v2.CatalogService.ListSearchDocuments:output_type -> catalog.v2.ListSearchDocumentsResponse
+	73, // [73:81] is the sub-list for method output_type
+	65, // [65:73] is the sub-list for method input_type
+	65, // [65:65] is the sub-list for extension type_name
+	65, // [65:65] is the sub-list for extension extendee
+	0,  // [0:65] is the sub-list for field type_name
 }
 
 func init() { file_catalog_v2_catalog_proto_init() }
@@ -3077,25 +3247,25 @@ func file_catalog_v2_catalog_proto_init() {
 		(*CatalogResource_WeaponMasteryProperty)(nil),
 		(*CatalogResource_WeaponProperty)(nil),
 	}
-	file_catalog_v2_catalog_proto_msgTypes[1].OneofWrappers = []any{}
-	file_catalog_v2_catalog_proto_msgTypes[8].OneofWrappers = []any{}
+	file_catalog_v2_catalog_proto_msgTypes[3].OneofWrappers = []any{}
 	file_catalog_v2_catalog_proto_msgTypes[10].OneofWrappers = []any{}
-	file_catalog_v2_catalog_proto_msgTypes[11].OneofWrappers = []any{}
 	file_catalog_v2_catalog_proto_msgTypes[12].OneofWrappers = []any{}
 	file_catalog_v2_catalog_proto_msgTypes[13].OneofWrappers = []any{}
-	file_catalog_v2_catalog_proto_msgTypes[14].OneofWrappers = []any{
+	file_catalog_v2_catalog_proto_msgTypes[14].OneofWrappers = []any{}
+	file_catalog_v2_catalog_proto_msgTypes[15].OneofWrappers = []any{}
+	file_catalog_v2_catalog_proto_msgTypes[16].OneofWrappers = []any{
 		(*Summary_Spell)(nil),
 		(*Summary_Monster)(nil),
 		(*Summary_MagicItem)(nil),
 	}
-	file_catalog_v2_catalog_proto_msgTypes[17].OneofWrappers = []any{}
+	file_catalog_v2_catalog_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_v2_catalog_proto_rawDesc), len(file_catalog_v2_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
