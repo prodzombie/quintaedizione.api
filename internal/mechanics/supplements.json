@@ -136,12 +136,7 @@
             "unit": "minute",
             "dimension": "time"
           }
-        },
-        "activations": [
-          {
-            "economy": "bonus_action"
-          }
-        ]
+        }
       },
       "apparatus-of-the-crab": {
         "attunement": false
@@ -554,19 +549,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 20,
           "unit": "ft",
@@ -586,19 +568,6 @@
                 "when": "dawn",
                 "amount": {
                   "fixed": 3
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
                 }
               }
             ]
@@ -628,19 +597,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 20,
           "unit": "ft",
@@ -660,19 +616,6 @@
                 "when": "dawn",
                 "amount": {
                   "fixed": 3
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
                 }
               }
             ]
@@ -1402,19 +1345,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 120,
           "unit": "ft",
@@ -1877,72 +1807,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "face_1"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "face_2"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "face_3"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 4
-                }
-              }
-            ],
-            "trigger": "face_4"
-          },
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 5
-                }
-              }
-            ],
-            "trigger": "face_5"
-          },
-          {
-            "economy": "action",
-            "trigger": "face_6_deactivate"
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -2146,11 +2010,6 @@
       },
       "dancing-sword": {
         "attunement": true,
-        "activations": [
-          {
-            "economy": "bonus_action"
-          }
-        ],
         "range": {
           "quantity": 30,
           "unit": "ft",
@@ -5030,19 +4889,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -5068,19 +4914,6 @@
             "recovery": [
               {
                 "when": "7_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -5136,19 +4969,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -5197,19 +5017,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -5251,19 +5058,6 @@
             "recovery": [
               {
                 "when": "7_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -6596,19 +6390,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "restore_slot",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "statistics": [
           {
             "statistic": "maximum_recovered_slot_level",
@@ -6850,44 +6631,6 @@
               }
             ]
           }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
-          },
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
-          },
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
-          }
         ]
       },
       "plate-armor-of-etherealness": {
@@ -6901,19 +6644,6 @@
             "recovery": [
               {
                 "when": "dawn",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "etherealness",
                 "amount": {
                   "fixed": 1
                 }
@@ -6987,19 +6717,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -7060,19 +6777,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -7142,19 +6846,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "duration": {
@@ -7615,19 +7306,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -8110,19 +7788,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -9233,19 +8898,6 @@
             "recovery": [
               {
                 "when": "24_hours_after_departure",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "summon",
                 "amount": {
                   "fixed": 1
                 }
@@ -11625,19 +11277,6 @@
               }
             ]
           }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
         ]
       },
       "robe-of-stars": {
@@ -11785,12 +11424,6 @@
             "capacity": {
               "fixed": 50
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "reaction",
-            "trigger": "single_target_non_area_spell"
           }
         ],
         "statistics": [
@@ -12244,19 +11877,6 @@
             "recovery": [
               {
                 "when": "10_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -16420,19 +16040,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 60,
           "unit": "ft",
@@ -17148,19 +16755,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 30,
           "unit": "ft",
@@ -17655,19 +17249,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -34193,19 +33774,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 60,
           "unit": "ft",
@@ -34239,19 +33807,6 @@
                       }
                     ]
                   }
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
                 }
               }
             ]
@@ -34616,19 +34171,6 @@
                       }
                     ]
                   }
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
                 }
               }
             ]
@@ -35752,19 +35294,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "restore_slot",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "statistics": [
           {
             "statistic": "maximum_recovered_slot_level",
@@ -35999,19 +35528,6 @@
             "recovery": [
               {
                 "when": "24_hours_after_departure",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "summon",
                 "amount": {
                   "fixed": 1
                 }
@@ -36469,19 +35985,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "summon",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -36501,19 +36004,6 @@
             "recovery": [
               {
                 "when": "dawn",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "summon",
                 "amount": {
                   "fixed": 1
                 }
@@ -36547,19 +36037,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "summon",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -36586,19 +36063,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "summon",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -36615,19 +36079,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "utilize",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "duration": {
@@ -36925,19 +36376,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "range": {
           "quantity": 20,
           "unit": "ft",
@@ -36954,19 +36392,6 @@
             "recovery": [
               {
                 "when": "7_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -36998,19 +36423,6 @@
             "recovery": [
               {
                 "when": "7_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -37057,19 +36469,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -37109,19 +36508,6 @@
             ]
           }
         ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -37154,19 +36540,6 @@
             "recovery": [
               {
                 "when": "7_days",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
                 "amount": {
                   "fixed": 1
                 }
@@ -37281,19 +36654,6 @@
               }
             ]
           }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
         ]
       },
       "plate-armor-of-etherealness": {
@@ -37306,19 +36666,6 @@
             "recovery": [
               {
                 "when": "dawn",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "etherealness",
                 "amount": {
                   "fixed": 1
                 }
@@ -37349,44 +36696,6 @@
                 }
               }
             ]
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
-          },
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 2
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
-          },
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "charges",
-                "amount": {
-                  "fixed": 3
-                }
-              }
-            ],
-            "trigger": "playing_pipes"
           }
         ]
       },
@@ -37466,12 +36775,6 @@
             "capacity": {
               "fixed": 50
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "reaction",
-            "trigger": "single_target_non_area_spell"
           }
         ],
         "statistics": [
@@ -37902,19 +37205,9 @@
             "unit": "minute",
             "dimension": "time"
           }
-        },
-        "activations": [
-          {
-            "economy": "bonus_action"
-          }
-        ]
+        }
       },
       "dancing-sword": {
-        "activations": [
-          {
-            "economy": "bonus_action"
-          }
-        ],
         "range": {
           "quantity": 30,
           "unit": "ft",
@@ -38030,19 +37323,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "magic_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -38316,19 +37596,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -38345,19 +37612,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -38385,19 +37639,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -38416,19 +37657,6 @@
             }
           }
         ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
-          }
-        ],
         "duration": {
           "kind": "timed",
           "time": {
@@ -38445,19 +37673,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ],
         "statistics": [
@@ -38553,19 +37768,6 @@
             "capacity": {
               "fixed": 1
             }
-          }
-        ],
-        "activations": [
-          {
-            "economy": "bonus_action",
-            "costs": [
-              {
-                "resource": "uses",
-                "amount": {
-                  "fixed": 1
-                }
-              }
-            ]
           }
         ]
       },

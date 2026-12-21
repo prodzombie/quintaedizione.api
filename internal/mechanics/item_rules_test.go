@@ -81,3 +81,14 @@ func TestDeckOfIllusionsDraws(t *testing.T) {
 		}
 	}
 }
+
+func TestItemActivationCosts(t *testing.T) {
+	for _, edition := range []string{"5e", "5.5e"} {
+		for _, item := range catalogRecords(t, edition, "en", "Magic-Items") {
+			m := Project(edition, "magic-items", item)
+			if len(m.Actions) > 0 && len(m.Activations) > 0 {
+				t.Errorf("%s %s has both action and item activations", edition, slug(item))
+			}
+		}
+	}
+}
