@@ -135,13 +135,27 @@ func choice(id string, o object) *v2.Choice {
 	if all := str(source["all_of_kind"]); all != "" {
 		c.Options = append(c.Options, &v2.Selection{AllOfKind: all})
 	}
-	for _, raw := range objects(source["options"]) {
-		c.Options = append(c.Options, selection(raw))
+	for _, raw := range arr(source["options"]) {
+		if o := obj(raw); o != nil {
+			c.Options = append(c.Options, selection(o))
+		} else if s := str(raw); s != "" {
+			c.Options = append(c.Options, &v2.Selection{Note: s})
+		}
 	}
 	return c
 }
 func selection(o object) *v2.Selection {
 	s := &v2.Selection{Note: str(o["desc"])}
+	if str(o["option_type"]) == "size" {
+		switch str(o["size"]) {
+		case "Small", "Piccola":
+			s.Note = "small"
+		case "Medium", "Media":
+			s.Note = "medium"
+		default:
+			s.Note = str(o["size"])
+		}
+	}
 	if q := obj(o["choice"]); q != nil {
 		s.Choice = choice("nested", q)
 	}

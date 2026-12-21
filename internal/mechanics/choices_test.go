@@ -66,3 +66,70 @@ func TestNamedFeatureRequirements(t *testing.T) {
 		}
 	}
 }
+
+func TestSpeciesSizeOptions(t *testing.T) {
+	for _, language := range []string{"en", "it"} {
+		count := 0
+		for _, record := range catalogRecords(t, "5.5e", language, "Species") {
+			if record["size_options"] == nil {
+				continue
+			}
+			count++
+			m := Project("5.5e", "species", record)
+			found := false
+			for _, c := range m.Choices {
+				if c.Id != "size_options-1" {
+					continue
+				}
+				found = true
+				if c.Count != 1 || len(c.Options) != 2 || c.Options[0].Note != "small" || c.Options[1].Note != "medium" {
+					t.Fatalf("%s %s: invalid size choice: %v", language, slug(record), c)
+				}
+			}
+			if !found {
+				t.Fatalf("%s %s: no size choice", language, slug(record))
+			}
+		}
+		if count != 2 {
+			t.Fatalf("%s size choices checked = %d", language, count)
+		}
+	}
+}
+
+func TestRangerCategoryChoices(t *testing.T) {
+	for _, language := range []string{"en", "it"} {
+		count := 0
+		for _, record := range catalogRecords(t, "5e", language, "Features") {
+			for key, raw := range obj(record["feature_specific"]) {
+				o := obj(raw)
+				if str(o["type"]) != "string" {
+					continue
+				}
+				count++
+				wanted := arr(obj(o["from"])["options"])
+				m := Project("5e", "features", record)
+				found := false
+				for _, c := range m.Choices {
+					if c.Id != key+"-1" {
+						continue
+					}
+					found = true
+					if c.Count != 1 || len(c.Options) != len(wanted) {
+						t.Fatalf("%s %s: incomplete options: %v", language, slug(record), c)
+					}
+					for i, option := range wanted {
+						if c.Options[i].Note != str(option) {
+							t.Fatalf("%s %s: missing option %v", language, slug(record), option)
+						}
+					}
+				}
+				if !found {
+					t.Fatalf("%s %s: no category choice", language, slug(record))
+				}
+			}
+		}
+		if count != 6 {
+			t.Fatalf("%s ranger choices checked = %d", language, count)
+		}
+	}
+}
