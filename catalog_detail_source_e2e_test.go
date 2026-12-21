@@ -111,10 +111,11 @@ var sourcePaths = map[string]map[string]string{
 		"size_options": "size.options",
 	},
 	"Proficiencies": {
-		"reference":   "subject.reference",
-		"classes":     "granted_by.classes",
-		"races":       "granted_by.races",
-		"backgrounds": "granted_by.backgrounds",
+		"reference":    "subject.reference",
+		"subject_kind": "subject.kind",
+		"classes":      "granted_by.classes",
+		"races":        "granted_by.races",
+		"backgrounds":  "granted_by.backgrounds",
 	},
 	"Rules": {
 		"parent":   "navigation.parent",
@@ -130,9 +131,6 @@ func checkSourceDetail(resource string, source, public map[string]any) error {
 		path := sourcePaths[resource][key]
 		if path == "" {
 			path = key
-		}
-		if key == "subject_kind" {
-			path = "subject.kind"
 		}
 		if key == "image_asset" {
 			path = "image"
