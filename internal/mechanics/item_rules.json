@@ -1666,6 +1666,20 @@
       ]
     },
     "boots-of-speed": {
+      "modifiers": [
+        {
+          "statistic": "opportunity_attacks",
+          "operation": "disadvantage",
+          "value": {
+            "flag": true
+          },
+          "target": "attacker",
+          "stacking": "same_source_once",
+          "requirement": {
+            "condition": "active"
+          }
+        }
+      ],
       "resources": [
         {
           "id": "minutes",
