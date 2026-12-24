@@ -938,6 +938,7 @@ components:
       type: object
       required: [name]
       properties:
+        id: {type: string}
         name: {type: string}
         description: {type: array, items: {type: string}}
         multiattack_type: {type: string}
@@ -953,6 +954,8 @@ components:
     MonsterActionCount:
       type: object
       properties:
+        action_id: {type: string}
+        spell_slug: {type: string}
         action_name: {type: string}
         count: {type: string}
         type: {type: string}
@@ -971,6 +974,8 @@ components:
     MonsterActionOption:
       type: object
       properties:
+        action_id: {type: string}
+        spell_slug: {type: string}
         option_type: {type: string}
         description: {type: array, items: {type: string}}
         action_name: {type: string}

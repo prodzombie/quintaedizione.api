@@ -89,6 +89,7 @@ type Reference struct {
 }
 
 type Action struct {
+	ID              string           `bson:"id,omitempty" json:"id,omitempty"`
 	Name            string           `bson:"name" json:"name"`
 	Description     Paragraphs       `bson:"description" json:"description"`
 	MultiattackType string           `bson:"multiattack_type,omitempty" json:"multiattack_type,omitempty"`
@@ -104,6 +105,8 @@ type Action struct {
 }
 
 type ActionCount struct {
+	ActionID   string `bson:"action_id,omitempty" json:"action_id,omitempty"`
+	SpellSlug  string `bson:"spell_slug,omitempty" json:"spell_slug,omitempty"`
 	ActionName string `bson:"action_name" json:"action_name"`
 	Count      string `bson:"count" json:"count"`
 	Type       string `bson:"type" json:"type"`
@@ -122,6 +125,8 @@ type OptionSet struct {
 }
 
 type ActionOption struct {
+	ActionID    string           `bson:"action_id,omitempty" json:"action_id,omitempty"`
+	SpellSlug   string           `bson:"spell_slug,omitempty" json:"spell_slug,omitempty"`
 	OptionType  string           `bson:"option_type" json:"option_type"`
 	Description Paragraphs       `bson:"description,omitempty" json:"description,omitempty"`
 	ActionName  string           `bson:"action_name,omitempty" json:"action_name,omitempty"`

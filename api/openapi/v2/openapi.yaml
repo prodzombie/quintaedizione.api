@@ -4628,6 +4628,9 @@
             },
             "type": "array"
           },
+          "id": {
+            "type": "string"
+          },
           "multiattack_type": {
             "type": "string"
           },
@@ -4648,10 +4651,16 @@
       },
       "monsters.v1.MonsterActionCount": {
         "properties": {
+          "action_id": {
+            "type": "string"
+          },
           "action_name": {
             "type": "string"
           },
           "count": {
+            "type": "string"
+          },
+          "spell_slug": {
             "type": "string"
           },
           "type": {
@@ -4662,6 +4671,9 @@
       },
       "monsters.v1.MonsterActionOption": {
         "properties": {
+          "action_id": {
+            "type": "string"
+          },
           "action_name": {
             "type": "string"
           },
@@ -4702,6 +4714,9 @@
             "type": "string"
           },
           "option_type": {
+            "type": "string"
+          },
+          "spell_slug": {
             "type": "string"
           },
           "type": {
