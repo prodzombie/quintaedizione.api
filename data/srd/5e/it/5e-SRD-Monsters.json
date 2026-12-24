@@ -39289,7 +39289,7 @@
           },
           {
             "action_name": "Spada corta",
-            "count": "2",
+            "count": "1",
             "type": "melee",
             "action_id": "actions-3"
           }
@@ -41816,7 +41816,7 @@
       {
         "name": "Multiattacco (solo in forma umanoide o ibrida)",
         "multiattack_type": "actions",
-        "desc": "Il lupo mannaro effettua due attacchi: uno con il morso e uno con gli artigli o la lancia.",
+        "desc": "In forma umanoide, il lupo mannaro effettua due attacchi con la lancia.",
         "actions": [
           {
             "action_name": "Lancia (solo in forma umanoide)",
@@ -41938,7 +41938,7 @@
       {
         "name": "Multiattacco (solo in forma umanoide o ibrida)",
         "multiattack_type": "actions",
-        "desc": "Il lupo mannaro effettua due attacchi: uno con il morso e uno con gli artigli o la lancia.",
+        "desc": "In forma ibrida, il lupo mannaro effettua un attacco con il morso e uno con gli artigli.",
         "actions": [
           {
             "action_name": "Morso (solo in forma di lupo o ibrida)",

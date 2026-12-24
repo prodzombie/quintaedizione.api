@@ -608,6 +608,7 @@ type MonsterAction struct {
 	Dc              *MonsterDC             `protobuf:"bytes,10,opt,name=dc,proto3" json:"dc,omitempty"`
 	Usage           *MonsterUsage          `protobuf:"bytes,11,opt,name=usage,proto3" json:"usage,omitempty"`
 	Spellcasting    *MonsterSpellcasting   `protobuf:"bytes,12,opt,name=spellcasting,proto3" json:"spellcasting,omitempty"`
+	Id              string                 `protobuf:"bytes,14,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -726,11 +727,20 @@ func (x *MonsterAction) GetSpellcasting() *MonsterSpellcasting {
 	return nil
 }
 
+func (x *MonsterAction) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
 type MonsterActionCount struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ActionName    string                 `protobuf:"bytes,1,opt,name=action_name,json=actionName,proto3" json:"action_name,omitempty"`
 	Count         string                 `protobuf:"bytes,2,opt,name=count,proto3" json:"count,omitempty"`
 	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	ActionId      string                 `protobuf:"bytes,4,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	SpellSlug     string                 `protobuf:"bytes,5,opt,name=spell_slug,json=spellSlug,proto3" json:"spell_slug,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -782,6 +792,20 @@ func (x *MonsterActionCount) GetCount() string {
 func (x *MonsterActionCount) GetType() string {
 	if x != nil {
 		return x.Type
+	}
+	return ""
+}
+
+func (x *MonsterActionCount) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *MonsterActionCount) GetSpellSlug() string {
+	if x != nil {
+		return x.SpellSlug
 	}
 	return ""
 }
@@ -920,6 +944,8 @@ type MonsterActionOption struct {
 	DamageDice    *string                `protobuf:"bytes,10,opt,name=damage_dice,json=damageDice,proto3,oneof" json:"damage_dice,omitempty"`
 	DamageType    *v1.Reference          `protobuf:"bytes,11,opt,name=damage_type,json=damageType,proto3" json:"damage_type,omitempty"`
 	Notes         *string                `protobuf:"bytes,12,opt,name=notes,proto3,oneof" json:"notes,omitempty"`
+	ActionId      string                 `protobuf:"bytes,14,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	SpellSlug     string                 `protobuf:"bytes,15,opt,name=spell_slug,json=spellSlug,proto3" json:"spell_slug,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1034,6 +1060,20 @@ func (x *MonsterActionOption) GetDamageType() *v1.Reference {
 func (x *MonsterActionOption) GetNotes() string {
 	if x != nil && x.Notes != nil {
 		return *x.Notes
+	}
+	return ""
+}
+
+func (x *MonsterActionOption) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *MonsterActionOption) GetSpellSlug() string {
+	if x != nil {
+		return x.SpellSlug
 	}
 	return ""
 }
@@ -1730,7 +1770,7 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x12passive_perception\x18\x05 \x01(\x05R\x11passivePerception\"c\n" +
 	"\x12MonsterProficiency\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\x05R\x05value\x127\n" +
-	"\vproficiency\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\vproficiency\"\xfa\x04\n" +
+	"\vproficiency\x18\x02 \x01(\v2\x15.catalog.v1.ReferenceR\vproficiency\"\x8a\x05\n" +
 	"\rMonsterAction\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\r \x03(\tR\vdescription\x12)\n" +
@@ -1744,13 +1784,17 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x02dc\x18\n" +
 	" \x01(\v2\x16.monsters.v1.MonsterDCR\x02dc\x12/\n" +
 	"\x05usage\x18\v \x01(\v2\x19.monsters.v1.MonsterUsageR\x05usage\x12D\n" +
-	"\fspellcasting\x18\f \x01(\v2 .monsters.v1.MonsterSpellcastingR\fspellcastingB\x0f\n" +
-	"\r_attack_bonusJ\x04\b\x02\x10\x03\"_\n" +
+	"\fspellcasting\x18\f \x01(\v2 .monsters.v1.MonsterSpellcastingR\fspellcasting\x12\x0e\n" +
+	"\x02id\x18\x0e \x01(\tR\x02idB\x0f\n" +
+	"\r_attack_bonusJ\x04\b\x02\x10\x03\"\x9b\x01\n" +
 	"\x12MonsterActionCount\x12\x1f\n" +
 	"\vaction_name\x18\x01 \x01(\tR\n" +
 	"actionName\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\tR\x05count\x12\x12\n" +
-	"\x04type\x18\x03 \x01(\tR\x04type\"\x9d\x01\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\x12\x1b\n" +
+	"\taction_id\x18\x04 \x01(\tR\bactionId\x12\x1d\n" +
+	"\n" +
+	"spell_slug\x18\x05 \x01(\tR\tspellSlug\"\x9d\x01\n" +
 	"\x14MonsterActionOptions\x12 \n" +
 	"\vdescription\x18\x05 \x03(\tR\vdescription\x12\x16\n" +
 	"\x06choose\x18\x02 \x01(\x05R\x06choose\x12\x12\n" +
@@ -1758,7 +1802,7 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"\x04from\x18\x04 \x01(\v2\x1d.monsters.v1.MonsterOptionSetR\x04fromJ\x04\b\x01\x10\x02\"v\n" +
 	"\x10MonsterOptionSet\x12&\n" +
 	"\x0foption_set_type\x18\x01 \x01(\tR\roptionSetType\x12:\n" +
-	"\aoptions\x18\x02 \x03(\v2 .monsters.v1.MonsterActionOptionR\aoptions\"\xa4\x04\n" +
+	"\aoptions\x18\x02 \x03(\v2 .monsters.v1.MonsterActionOptionR\aoptions\"\xe0\x04\n" +
 	"\x13MonsterActionOption\x12\x1f\n" +
 	"\voption_type\x18\x01 \x01(\tR\n" +
 	"optionType\x12$\n" +
@@ -1776,7 +1820,10 @@ const file_monsters_v1_monster_proto_rawDesc = "" +
 	"damageDice\x88\x01\x01\x126\n" +
 	"\vdamage_type\x18\v \x01(\v2\x15.catalog.v1.ReferenceR\n" +
 	"damageType\x12\x19\n" +
-	"\x05notes\x18\f \x01(\tH\x05R\x05notes\x88\x01\x01B\x0e\n" +
+	"\x05notes\x18\f \x01(\tH\x05R\x05notes\x88\x01\x01\x12\x1b\n" +
+	"\taction_id\x18\x0e \x01(\tR\bactionId\x12\x1d\n" +
+	"\n" +
+	"spell_slug\x18\x0f \x01(\tR\tspellSlugB\x0e\n" +
 	"\f_action_nameB\b\n" +
 	"\x06_countB\a\n" +
 	"\x05_typeB\a\n" +

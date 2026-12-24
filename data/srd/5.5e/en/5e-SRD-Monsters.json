@@ -11111,11 +11111,42 @@
                 "action_id": "actions-3"
               },
               {
-                "option_type": "action",
-                "action_name": "Charm Monster",
-                "count": "1",
-                "type": "special",
-                "spell_slug": "charm-monster"
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "action",
+                    "action_name": "Vine Lash",
+                    "count": "1",
+                    "type": "melee",
+                    "action_id": "actions-2"
+                  },
+                  {
+                    "option_type": "action",
+                    "action_name": "Charm Monster",
+                    "count": "1",
+                    "type": "special",
+                    "spell_slug": "charm-monster"
+                  }
+                ]
+              },
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "action",
+                    "action_name": "Thorn Burst",
+                    "count": "1",
+                    "type": "ranged",
+                    "action_id": "actions-3"
+                  },
+                  {
+                    "option_type": "action",
+                    "action_name": "Charm Monster",
+                    "count": "1",
+                    "type": "special",
+                    "spell_slug": "charm-monster"
+                  }
+                ]
               }
             ]
           }
@@ -35641,10 +35672,9 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The werebear makes two attacks, using Handaxe or Rend in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The werebear makes two attacks with its Handaxe.",
         "multiattack_type": "action_options",
         "action_options": {
-          "desc": "Any combination",
           "choose": 2,
           "type": "action",
           "from": {
@@ -35902,7 +35932,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The werebear makes two attacks, using Handaxe or Rend in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The werebear makes two attacks with Rend. It can replace one attack with a Bite attack.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -36035,10 +36065,9 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The wereboar makes two attacks, using Javelin or Tusk in any combination. It can replace one attack with a Gore attack.",
+        "desc": "The wereboar makes two attacks with its Javelin.",
         "multiattack_type": "action_options",
         "action_options": {
-          "desc": "Any combination",
           "choose": 2,
           "type": "action",
           "from": {
@@ -36300,7 +36329,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The wereboar makes two attacks, using Javelin or Tusk in any combination. It can replace one attack with a Gore attack.",
+        "desc": "The wereboar makes two attacks with Tusk. It can replace one attack with a Gore attack.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -36442,7 +36471,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The wererat makes two attacks, using Scratch or Hand Crossbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The wererat makes two attacks, using Scratch or Hand Crossbow in any combination.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -36740,7 +36769,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The wererat makes two attacks, using Scratch or Hand Crossbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The wererat makes two attacks with Scratch. It can replace one attack with a Bite attack.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -36881,7 +36910,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The weretiger makes two attacks, using Scratch or Longbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The weretiger makes two attacks, using Scratch or Longbow in any combination.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -37182,7 +37211,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The weretiger makes two attacks, using Scratch or Longbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The weretiger makes two attacks with Scratch. It can replace one attack with a Bite attack.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -37335,7 +37364,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The werewolf makes two attacks, using Scratch or Longbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The werewolf makes two attacks, using Scratch or Longbow in any combination.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",
@@ -37645,7 +37674,7 @@
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The werewolf makes two attacks, using Scratch or Longbow in any combination. It can replace one attack with a Bite attack.",
+        "desc": "The werewolf makes two attacks with Scratch. It can replace one attack with a Bite attack.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Any combination",

@@ -91,13 +91,19 @@ func TestGetMonsterTypedStatBlock(t *testing.T) {
 	emptyComponents := []string{}
 	xpInLair := int64(1000)
 	actions := []monsters.Action{{
-		Name: "Multiattack", Description: monsters.Paragraphs{"The monster attacks."},
-		Actions:       []monsters.ActionCount{{ActionName: "Tentacle", Count: "2", Type: "melee"}},
-		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: &monsters.OptionSet{OptionSetType: "options_array", Options: []monsters.ActionOption{{OptionType: "action", ActionName: "Bite", Count: "1", Type: "melee"}}}},
-		AttackBonus:   &attackBonus,
-		Damage:        []monsters.Damage{{DamageDice: "2d6+5", DamageType: &monsters.Reference{Slug: "bludgeoning", Name: "Bludgeoning"}}},
-		DC:            &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: &dcValue, SuccessType: "none"},
-		Spellcasting:  &monsters.Spellcasting{Modifier: &zeroModifier, ComponentsRequired: &emptyComponents},
+		ID: "actions-1", Name: "Multiattack", Description: monsters.Paragraphs{"The monster attacks."},
+		Actions: []monsters.ActionCount{{ActionID: "actions-2", ActionName: "Tentacle", Count: "2", Type: "melee"}},
+		ActionOptions: &monsters.ActionOptions{Choose: 1, Type: "action", From: &monsters.OptionSet{
+			OptionSetType: "options_array",
+			Options: []monsters.ActionOption{
+				{OptionType: "action", ActionID: "actions-3", ActionName: "Bite", Count: "1", Type: "melee"},
+				{OptionType: "action", ActionName: "Fear", SpellSlug: "fear", Count: "1", Type: "special"},
+			},
+		}},
+		AttackBonus:  &attackBonus,
+		Damage:       []monsters.Damage{{DamageDice: "2d6+5", DamageType: &monsters.Reference{Slug: "bludgeoning", Name: "Bludgeoning"}}},
+		DC:           &monsters.DifficultyClass{DCType: &monsters.Reference{Slug: "str", Name: "STR"}, DCValue: &dcValue, SuccessType: "none"},
+		Spellcasting: &monsters.Spellcasting{Modifier: &zeroModifier, ComponentsRequired: &emptyComponents},
 	}}
 	handler := NewGRPCHandler(detailFunc(func(context.Context, string) (*monsters.Monster, error) {
 		return &monsters.Monster{
@@ -114,8 +120,17 @@ func TestGetMonsterTypedStatBlock(t *testing.T) {
 	if got.GetSpeed().GetWalk() != "10 ft." || got.GetSpeed().GetSwim() != "40 ft." || got.GetXpInLair() != 1000 {
 		t.Fatalf("movement/reward = %v, want walk/swim speeds and lair XP", got)
 	}
-	if len(got.GetActions()) != 1 || got.GetActions()[0].GetActionOptions().GetFrom().GetOptions()[0].GetActionName() != "Bite" || got.GetActions()[0].GetDamage()[0].GetDamageType().GetSlug() != "bludgeoning" || got.GetActions()[0].GetDc().GetDcValue() != 14 {
-		t.Fatalf("typed actions = %v, want nested options, damage and DC", got.GetActions())
+	if len(got.GetActions()) != 1 {
+		t.Fatalf("expected one multiattack, got %v", got.GetActions())
+	}
+	multi := got.Actions[0]
+	options := multi.GetActionOptions().GetFrom().GetOptions()
+	if multi.Id != "actions-1" || len(multi.Actions) != 1 || multi.Actions[0].ActionId != "actions-2" ||
+		len(options) != 2 || options[0].GetActionName() != "Bite" || options[0].ActionId != "actions-3" || options[1].SpellSlug != "fear" {
+		t.Fatalf("multiattack references lost: %v", multi)
+	}
+	if len(multi.Damage) != 1 || multi.Damage[0].GetDamageType().GetSlug() != "bludgeoning" || multi.GetDc().GetDcValue() != 14 {
+		t.Fatalf("typed damage and DC lost: %v", multi)
 	}
 	if got.GetActions()[0].GetSpellcasting().Modifier == nil || got.GetActions()[0].GetSpellcasting().GetModifier() != 0 {
 		t.Fatalf("spellcasting modifier = %v, want present zero", got.GetActions()[0].GetSpellcasting())

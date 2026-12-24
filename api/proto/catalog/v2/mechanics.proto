@@ -54,6 +54,7 @@ message Requirement {
     Reference possession = 3;
     StatisticRequirement statistic = 4;
     string condition = 5;
+    ActionRequirement action = 6;
   }
 }
 message RequirementGroup {
@@ -260,6 +261,7 @@ message Choice {
   Dice roll = 6;
   bool up_to = 7;
   repeated Cost costs = 8;
+  Requirement requirement = 9;
 }
 message ActionUse {
   string action_id = 1;
@@ -267,6 +269,8 @@ message ActionUse {
   Reference spell = 3;
   string note = 4;
   Value count_formula = 5;
+  bool optional = 6;
+  Requirement requirement = 7;
 }
 message Action {
   string id = 1;
@@ -340,4 +344,11 @@ message Mechanics {
   string range_kind = 19;
   repeated SlotCost slot_creation_costs = 20;
   Reference base_equipment = 21;
+}
+
+message ActionRequirement {
+  string action_id = 1;
+  string state = 2;
+  int32 count = 3;
+  bool same_target = 4;
 }

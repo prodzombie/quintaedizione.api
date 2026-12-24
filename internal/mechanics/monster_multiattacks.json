@@ -1,0 +1,41 @@
+{
+  "5e": {
+    "adult-black-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-blue-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-brass-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-bronze-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-copper-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-gold-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-green-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-red-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-silver-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "adult-white-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-black-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-blue-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-brass-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-bronze-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-copper-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-gold-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-green-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-red-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-silver-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "ancient-white-dragon": {"actions-1": {"optional": ["actions-5"]}},
+    "chuul": {"actions-1": {"options": {"1": {"condition": "grappling"}}}},
+    "gibbering-mouther": {"actions-1": {"requires": {"actions-3": {"action": {"action_id": "actions-3", "state": "available"}}}}},
+    "grick": {"actions-1": {"optional": ["actions-3"], "requires": {"actions-3": {"action": {"action_id": "actions-2", "state": "hit_in_sequence", "count": 1, "same_target": true}}}}},
+    "half-red-dragon-veteran": {"actions-1": {"optional": ["actions-3"], "requires": {"actions-3": {"condition": "weapon_drawn.shortsword"}}}},
+    "mummy": {"actions-1": {"optional": ["actions-3"]}},
+    "mummy-lord": {"actions-1": {"optional": ["actions-3"]}},
+    "nalfeshnee": {"actions-1": {"requires": {"actions-4": {"action": {"action_id": "actions-4", "state": "available"}}}}},
+    "shambling-mound": {"actions-1": {"requires": {"actions-3": {"all": {"requirements": [{"action": {"action_id": "actions-2", "state": "hit_in_sequence", "count": 2, "same_target": true}}, {"condition": "target_size_at_most_medium"}]}}}}},
+    "tarrasque": {"actions-1": {"optional": ["actions-6"], "options": {"1": {"condition": "target_grappled_by_self"}}}},
+    "veteran": {"actions-1": {"optional": ["actions-3"], "requires": {"actions-3": {"condition": "weapon_drawn.shortsword"}}}},
+    "wyvern": {"actions-1": {"options": {"1": {"condition": "flying"}, "2": {"condition": "flying"}}}}
+  },
+  "5.5e": {
+    "aboleth": {"actions-1": {"choice": {"any": {"requirements": [{"action": {"action_id": "actions-3", "state": "available"}}, {"action": {"action_id": "actions-4", "state": "available"}}]}}}},
+    "clay-golem": {"actions-1": {"options": {"1": {"action": {"action_id": "bonus_actions-1", "state": "used_this_turn"}}}}},
+    "doppelganger": {"actions-1": {"requires": {"actions-4": {"action": {"action_id": "actions-4", "state": "available"}}}}},
+    "erinyes": {"actions-1": {"optional": ["actions-3"], "requires": {"actions-3": {"condition": "has_magic_rope"}}}}
+  }
+}
