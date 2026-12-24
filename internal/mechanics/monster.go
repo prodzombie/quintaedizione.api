@@ -116,8 +116,55 @@ func loadMonsterBreaths() map[string]map[string]map[string]map[int]*v2.Event {
 	return facts
 }
 
+type actionRequirement struct {
+	rule *v2.Requirement
+}
+
+func (r *actionRequirement) UnmarshalJSON(raw []byte) error {
+	r.rule = &v2.Requirement{}
+	return protojson.Unmarshal(raw, r.rule)
+}
+
+type multiattackFact struct {
+	Optional []string
+	Requires map[string]actionRequirement
+	Choice   actionRequirement
+	Options  map[int]actionRequirement
+}
+
+//go:embed monster_multiattacks.json
+var rawMultiattacks []byte
+
+var multiattacks = loadMultiattacks()
+
+func loadMultiattacks() map[string]map[string]map[string]multiattackFact {
+	var facts map[string]map[string]map[string]multiattackFact
+	if err := json.Unmarshal(rawMultiattacks, &facts); err != nil {
+		panic(err)
+	}
+	return facts
+}
+
+func (f multiattackFact) use(a object) *v2.ActionUse {
+	use := &v2.ActionUse{ActionId: str(a["action_id"]), Spell: ref("spells", a["spell_slug"]), Note: str(a["desc"])}
+	use.Optional = slices.Contains(f.Optional, use.ActionId)
+	use.Requirement = proto.CloneOf(f.Requires[use.ActionId].rule)
+	count := value(a["count"])
+	switch strings.ToLower(str(a["count"])) {
+	case "number of heads", "numero di teste":
+		count = statistic("number_of_heads")
+	}
+	if _, ok := count.GetValue().(*v2.Value_Fixed); ok {
+		use.Count = count.GetFixed()
+	} else {
+		use.CountFormula = count
+	}
+	return use
+}
+
 func projectMonster(m *v2.Mechanics, edition string, o object) {
 	attacks := monsterAttacks[edition][slug(o)]
+	multi := multiattacks[edition][slug(o)]
 	conditions := monsterConditions[edition][slug(o)]
 	legendary := monsterLegendary[edition][slug(o)]
 	breaths := monsterBreaths[edition][slug(o)]
@@ -176,20 +223,6 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 			s.ConditionImmunities = append(s.ConditionImmunities, ri)
 		}
 	}
-	actionRef := func(a object) *v2.ActionUse {
-		use := &v2.ActionUse{ActionId: str(a["action_id"]), Spell: ref("spells", a["spell_slug"]), Note: str(a["desc"])}
-		count := value(a["count"])
-		switch strings.ToLower(str(a["count"])) {
-		case "number of heads", "numero di teste":
-			count = statistic("number_of_heads")
-		}
-		if _, ok := count.GetValue().(*v2.Value_Fixed); ok {
-			use.Count = count.GetFixed()
-		} else {
-			use.CountFormula = count
-		}
-		return use
-	}
 
 	for _, group := range actionGroups {
 		for _, a := range objects(o[group.key]) {
@@ -220,18 +253,19 @@ func projectMonster(m *v2.Mechanics, edition string, o object) {
 				addActionEvents(&act.Events, nested, monsterAttackFact{}, false)
 			}
 			addMonsterConditions(act, conditionFact)
+			fact := multi[id]
 			for _, use := range objects(a["actions"]) {
-				act.Sequence = append(act.Sequence, actionRef(use))
+				act.Sequence = append(act.Sequence, fact.use(use))
 			}
 			if choice := obj(a["action_options"]); choice != nil {
-				c := &v2.Choice{Id: "action_options", Count: integer(choice["choose"])}
-				for _, op := range objects(obj(choice["from"])["options"]) {
-					s := &v2.Selection{}
+				c := &v2.Choice{Id: "action_options", Count: integer(choice["choose"]), Requirement: proto.CloneOf(fact.Choice.rule)}
+				for i, op := range objects(obj(choice["from"])["options"]) {
+					s := &v2.Selection{Requirement: proto.CloneOf(fact.Options[i].rule)}
 					for _, item := range objects(op["items"]) {
-						s.Actions = append(s.Actions, actionRef(item))
+						s.Actions = append(s.Actions, fact.use(item))
 					}
 					if op["action_name"] != nil {
-						s.Actions = append(s.Actions, actionRef(op))
+						s.Actions = append(s.Actions, fact.use(op))
 					}
 					c.Options = append(c.Options, s)
 				}

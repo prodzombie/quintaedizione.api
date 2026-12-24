@@ -580,6 +580,7 @@ type Requirement struct {
 	//	*Requirement_Possession
 	//	*Requirement_Statistic
 	//	*Requirement_Condition
+	//	*Requirement_Action
 	Rule          isRequirement_Rule `protobuf_oneof:"rule"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -667,6 +668,15 @@ func (x *Requirement) GetCondition() string {
 	return ""
 }
 
+func (x *Requirement) GetAction() *ActionRequirement {
+	if x != nil {
+		if x, ok := x.Rule.(*Requirement_Action); ok {
+			return x.Action
+		}
+	}
+	return nil
+}
+
 type isRequirement_Rule interface {
 	isRequirement_Rule()
 }
@@ -691,6 +701,10 @@ type Requirement_Condition struct {
 	Condition string `protobuf:"bytes,5,opt,name=condition,proto3,oneof"`
 }
 
+type Requirement_Action struct {
+	Action *ActionRequirement `protobuf:"bytes,6,opt,name=action,proto3,oneof"`
+}
+
 func (*Requirement_All) isRequirement_Rule() {}
 
 func (*Requirement_Any) isRequirement_Rule() {}
@@ -700,6 +714,8 @@ func (*Requirement_Possession) isRequirement_Rule() {}
 func (*Requirement_Statistic) isRequirement_Rule() {}
 
 func (*Requirement_Condition) isRequirement_Rule() {}
+
+func (*Requirement_Action) isRequirement_Rule() {}
 
 type RequirementGroup struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2931,6 +2947,7 @@ type Choice struct {
 	Roll          *Dice                  `protobuf:"bytes,6,opt,name=roll,proto3" json:"roll,omitempty"`
 	UpTo          bool                   `protobuf:"varint,7,opt,name=up_to,json=upTo,proto3" json:"up_to,omitempty"`
 	Costs         []*Cost                `protobuf:"bytes,8,rep,name=costs,proto3" json:"costs,omitempty"`
+	Requirement   *Requirement           `protobuf:"bytes,9,opt,name=requirement,proto3" json:"requirement,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3021,6 +3038,13 @@ func (x *Choice) GetCosts() []*Cost {
 	return nil
 }
 
+func (x *Choice) GetRequirement() *Requirement {
+	if x != nil {
+		return x.Requirement
+	}
+	return nil
+}
+
 type ActionUse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
@@ -3028,6 +3052,8 @@ type ActionUse struct {
 	Spell         *Reference             `protobuf:"bytes,3,opt,name=spell,proto3" json:"spell,omitempty"`
 	Note          string                 `protobuf:"bytes,4,opt,name=note,proto3" json:"note,omitempty"`
 	CountFormula  *Value                 `protobuf:"bytes,5,opt,name=count_formula,json=countFormula,proto3" json:"count_formula,omitempty"`
+	Optional      bool                   `protobuf:"varint,6,opt,name=optional,proto3" json:"optional,omitempty"`
+	Requirement   *Requirement           `protobuf:"bytes,7,opt,name=requirement,proto3" json:"requirement,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3093,6 +3119,20 @@ func (x *ActionUse) GetNote() string {
 func (x *ActionUse) GetCountFormula() *Value {
 	if x != nil {
 		return x.CountFormula
+	}
+	return nil
+}
+
+func (x *ActionUse) GetOptional() bool {
+	if x != nil {
+		return x.Optional
+	}
+	return false
+}
+
+func (x *ActionUse) GetRequirement() *Requirement {
+	if x != nil {
+		return x.Requirement
 	}
 	return nil
 }
@@ -3801,6 +3841,74 @@ func (x *Mechanics) GetBaseEquipment() *Reference {
 	return nil
 }
 
+type ActionRequirement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Count         int32                  `protobuf:"varint,3,opt,name=count,proto3" json:"count,omitempty"`
+	SameTarget    bool                   `protobuf:"varint,4,opt,name=same_target,json=sameTarget,proto3" json:"same_target,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActionRequirement) Reset() {
+	*x = ActionRequirement{}
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActionRequirement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActionRequirement) ProtoMessage() {}
+
+func (x *ActionRequirement) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_v2_mechanics_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActionRequirement.ProtoReflect.Descriptor instead.
+func (*ActionRequirement) Descriptor() ([]byte, []int) {
+	return file_catalog_v2_mechanics_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ActionRequirement) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *ActionRequirement) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ActionRequirement) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ActionRequirement) GetSameTarget() bool {
+	if x != nil {
+		return x.SameTarget
+	}
+	return false
+}
+
 var File_catalog_v2_mechanics_proto protoreflect.FileDescriptor
 
 const file_catalog_v2_mechanics_proto_rawDesc = "" +
@@ -3841,7 +3949,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x05exact\x18\x03 \x01(\bR\x05exact\"S\n" +
 	"\x06Series\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
-	"\vprogression\x18\x02 \x01(\v2\x17.catalog.v2.ProgressionR\vprogression\"\x94\x02\n" +
+	"\vprogression\x18\x02 \x01(\v2\x17.catalog.v2.ProgressionR\vprogression\"\xcd\x02\n" +
 	"\vRequirement\x120\n" +
 	"\x03all\x18\x01 \x01(\v2\x1c.catalog.v2.RequirementGroupH\x00R\x03all\x120\n" +
 	"\x03any\x18\x02 \x01(\v2\x1c.catalog.v2.RequirementGroupH\x00R\x03any\x127\n" +
@@ -3849,7 +3957,8 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"possession\x18\x03 \x01(\v2\x15.catalog.v2.ReferenceH\x00R\n" +
 	"possession\x12@\n" +
 	"\tstatistic\x18\x04 \x01(\v2 .catalog.v2.StatisticRequirementH\x00R\tstatistic\x12\x1e\n" +
-	"\tcondition\x18\x05 \x01(\tH\x00R\tconditionB\x06\n" +
+	"\tcondition\x18\x05 \x01(\tH\x00R\tcondition\x127\n" +
+	"\x06action\x18\x06 \x01(\v2\x1d.catalog.v2.ActionRequirementH\x00R\x06actionB\x06\n" +
 	"\x04rule\"O\n" +
 	"\x10RequirementGroup\x12;\n" +
 	"\frequirements\x18\x01 \x03(\v2\x17.catalog.v2.RequirementR\frequirements\"}\n" +
@@ -4041,7 +4150,7 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x04name\x18\v \x01(\tR\x04name\x12)\n" +
 	"\x06events\x18\f \x03(\v2\x11.catalog.v2.EventR\x06events\x12\x0e\n" +
 	"\x02id\x18\r \x01(\tR\x02id\x12\x18\n" +
-	"\aresults\x18\x0e \x03(\x05R\aresults\"\x8e\x02\n" +
+	"\aresults\x18\x0e \x03(\x05R\aresults\"\xc9\x02\n" +
 	"\x06Choice\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\x12/\n" +
 	"\aoptions\x18\x02 \x03(\v2\x15.catalog.v2.SelectionR\aoptions\x12\x0e\n" +
@@ -4052,14 +4161,17 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x06timing\x18\x05 \x01(\tR\x06timing\x12$\n" +
 	"\x04roll\x18\x06 \x01(\v2\x10.catalog.v2.DiceR\x04roll\x12\x13\n" +
 	"\x05up_to\x18\a \x01(\bR\x04upTo\x12&\n" +
-	"\x05costs\x18\b \x03(\v2\x10.catalog.v2.CostR\x05costsB\r\n" +
-	"\v_repeatable\"\xb7\x01\n" +
+	"\x05costs\x18\b \x03(\v2\x10.catalog.v2.CostR\x05costs\x129\n" +
+	"\vrequirement\x18\t \x01(\v2\x17.catalog.v2.RequirementR\vrequirementB\r\n" +
+	"\v_repeatable\"\x8e\x02\n" +
 	"\tActionUse\x12\x1b\n" +
 	"\taction_id\x18\x01 \x01(\tR\bactionId\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\x12+\n" +
 	"\x05spell\x18\x03 \x01(\v2\x15.catalog.v2.ReferenceR\x05spell\x12\x12\n" +
 	"\x04note\x18\x04 \x01(\tR\x04note\x126\n" +
-	"\rcount_formula\x18\x05 \x01(\v2\x11.catalog.v2.ValueR\fcountFormula\"\xb5\x02\n" +
+	"\rcount_formula\x18\x05 \x01(\v2\x11.catalog.v2.ValueR\fcountFormula\x12\x1a\n" +
+	"\boptional\x18\x06 \x01(\bR\boptional\x129\n" +
+	"\vrequirement\x18\a \x01(\v2\x17.catalog.v2.RequirementR\vrequirement\"\xb5\x02\n" +
 	"\x06Action\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x126\n" +
@@ -4154,7 +4266,13 @@ const file_catalog_v2_mechanics_proto_rawDesc = "" +
 	"\x13slot_creation_costs\x18\x14 \x03(\v2\x14.catalog.v2.SlotCostR\x11slotCreationCosts\x12<\n" +
 	"\x0ebase_equipment\x18\x15 \x01(\v2\x15.catalog.v2.ReferenceR\rbaseEquipmentB\r\n" +
 	"\v_attunementB\b\n" +
-	"\x06_levelBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/catalog/v2;catalogv2b\x06proto3"
+	"\x06_level\"}\n" +
+	"\x11ActionRequirement\x12\x1b\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x14\n" +
+	"\x05count\x18\x03 \x01(\x05R\x05count\x12\x1f\n" +
+	"\vsame_target\x18\x04 \x01(\bR\n" +
+	"sameTargetBIZGgithub.com/prodzombie/quintaedizione.api/api/proto/catalog/v2;catalogv2b\x06proto3"
 
 var (
 	file_catalog_v2_mechanics_proto_rawDescOnce sync.Once
@@ -4168,7 +4286,7 @@ func file_catalog_v2_mechanics_proto_rawDescGZIP() []byte {
 	return file_catalog_v2_mechanics_proto_rawDescData
 }
 
-var file_catalog_v2_mechanics_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_catalog_v2_mechanics_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
 var file_catalog_v2_mechanics_proto_goTypes = []any{
 	(*Reference)(nil),            // 0: catalog.v2.Reference
 	(*DiceTerm)(nil),             // 1: catalog.v2.DiceTerm
@@ -4214,6 +4332,7 @@ var file_catalog_v2_mechanics_proto_goTypes = []any{
 	(*MonsterStats)(nil),         // 41: catalog.v2.MonsterStats
 	(*EquipmentStats)(nil),       // 42: catalog.v2.EquipmentStats
 	(*Mechanics)(nil),            // 43: catalog.v2.Mechanics
+	(*ActionRequirement)(nil),    // 44: catalog.v2.ActionRequirement
 }
 var file_catalog_v2_mechanics_proto_depIdxs = []int32{
 	1,   // 0: catalog.v2.Dice.terms:type_name -> catalog.v2.DiceTerm
@@ -4227,120 +4346,123 @@ var file_catalog_v2_mechanics_proto_depIdxs = []int32{
 	9,   // 8: catalog.v2.Requirement.any:type_name -> catalog.v2.RequirementGroup
 	0,   // 9: catalog.v2.Requirement.possession:type_name -> catalog.v2.Reference
 	10,  // 10: catalog.v2.Requirement.statistic:type_name -> catalog.v2.StatisticRequirement
-	8,   // 11: catalog.v2.RequirementGroup.requirements:type_name -> catalog.v2.Requirement
-	4,   // 12: catalog.v2.StatisticRequirement.value:type_name -> catalog.v2.Value
-	3,   // 13: catalog.v2.Duration.time:type_name -> catalog.v2.Measure
-	3,   // 14: catalog.v2.Activation.time:type_name -> catalog.v2.Measure
-	13,  // 15: catalog.v2.Activation.costs:type_name -> catalog.v2.Cost
-	4,   // 16: catalog.v2.Cost.amount:type_name -> catalog.v2.Value
-	14,  // 17: catalog.v2.Save.dc:type_name -> catalog.v2.DC
-	3,   // 18: catalog.v2.Attack.reach:type_name -> catalog.v2.Measure
-	3,   // 19: catalog.v2.Attack.range:type_name -> catalog.v2.Measure
-	3,   // 20: catalog.v2.Attack.long_range:type_name -> catalog.v2.Measure
-	0,   // 21: catalog.v2.Attack.weapon:type_name -> catalog.v2.Reference
-	0,   // 22: catalog.v2.AbilityCheck.proficiency:type_name -> catalog.v2.Reference
-	14,  // 23: catalog.v2.AbilityCheck.dc:type_name -> catalog.v2.DC
-	15,  // 24: catalog.v2.Check.save:type_name -> catalog.v2.Save
-	16,  // 25: catalog.v2.Check.attack:type_name -> catalog.v2.Attack
-	17,  // 26: catalog.v2.Check.ability:type_name -> catalog.v2.AbilityCheck
-	19,  // 27: catalog.v2.Check.random:type_name -> catalog.v2.RandomCheck
-	2,   // 28: catalog.v2.RandomCheck.roll:type_name -> catalog.v2.Dice
-	3,   // 29: catalog.v2.Area.size:type_name -> catalog.v2.Measure
-	20,  // 30: catalog.v2.Area.alternatives:type_name -> catalog.v2.Area
-	40,  // 31: catalog.v2.Area.dimensions:type_name -> catalog.v2.StatValue
-	40,  // 32: catalog.v2.Area.statistics:type_name -> catalog.v2.StatValue
-	4,   // 33: catalog.v2.Damage.amount:type_name -> catalog.v2.Value
-	4,   // 34: catalog.v2.Healing.amount:type_name -> catalog.v2.Value
-	4,   // 35: catalog.v2.Movement.distance:type_name -> catalog.v2.Value
-	4,   // 36: catalog.v2.Modifier.value:type_name -> catalog.v2.Value
-	8,   // 37: catalog.v2.Modifier.requirement:type_name -> catalog.v2.Requirement
-	11,  // 38: catalog.v2.Modifier.duration:type_name -> catalog.v2.Duration
-	0,   // 39: catalog.v2.Rule.references:type_name -> catalog.v2.Reference
-	40,  // 40: catalog.v2.Rule.parameters:type_name -> catalog.v2.StatValue
-	21,  // 41: catalog.v2.Effect.damage:type_name -> catalog.v2.Damage
-	22,  // 42: catalog.v2.Effect.healing:type_name -> catalog.v2.Healing
-	23,  // 43: catalog.v2.Effect.condition:type_name -> catalog.v2.ConditionEffect
-	24,  // 44: catalog.v2.Effect.movement:type_name -> catalog.v2.Movement
-	25,  // 45: catalog.v2.Effect.modifier:type_name -> catalog.v2.Modifier
-	26,  // 46: catalog.v2.Effect.rule:type_name -> catalog.v2.Rule
-	11,  // 47: catalog.v2.Effect.duration:type_name -> catalog.v2.Duration
-	4,   // 48: catalog.v2.Effect.duration_roll:type_name -> catalog.v2.Value
-	18,  // 49: catalog.v2.Event.check:type_name -> catalog.v2.Check
-	27,  // 50: catalog.v2.Event.effects:type_name -> catalog.v2.Effect
-	28,  // 51: catalog.v2.Event.limit:type_name -> catalog.v2.Limit
-	13,  // 52: catalog.v2.Event.costs:type_name -> catalog.v2.Cost
-	4,   // 53: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
-	4,   // 54: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
-	30,  // 55: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
-	29,  // 56: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
-	0,   // 57: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
-	14,  // 58: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
-	32,  // 59: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
-	33,  // 60: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
-	0,   // 61: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
-	25,  // 62: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
-	8,   // 63: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
-	12,  // 64: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
-	34,  // 65: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
-	37,  // 66: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
-	35,  // 67: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
-	0,   // 68: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
-	27,  // 69: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
-	8,   // 70: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
-	36,  // 71: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
-	3,   // 72: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
-	29,  // 73: catalog.v2.Selection.events:type_name -> catalog.v2.Event
-	35,  // 74: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
-	2,   // 75: catalog.v2.Choice.roll:type_name -> catalog.v2.Dice
-	13,  // 76: catalog.v2.Choice.costs:type_name -> catalog.v2.Cost
-	0,   // 77: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
-	4,   // 78: catalog.v2.ActionUse.count_formula:type_name -> catalog.v2.Value
-	12,  // 79: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
-	29,  // 80: catalog.v2.Action.events:type_name -> catalog.v2.Event
-	37,  // 81: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
-	36,  // 82: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
-	34,  // 83: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
-	0,   // 84: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
-	0,   // 85: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
-	8,   // 86: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
-	4,   // 87: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
-	39,  // 88: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
-	2,   // 89: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
-	40,  // 90: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
-	40,  // 91: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
-	40,  // 92: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
-	40,  // 93: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
-	0,   // 94: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
-	3,   // 95: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
-	3,   // 96: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
-	3,   // 97: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
-	3,   // 98: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
-	21,  // 99: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
-	21,  // 100: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
-	0,   // 101: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
-	0,   // 102: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
-	12,  // 103: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
-	11,  // 104: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
-	29,  // 105: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
-	20,  // 106: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
-	31,  // 107: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
-	34,  // 108: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
-	25,  // 109: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
-	36,  // 110: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
-	8,   // 111: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
-	7,   // 112: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
-	38,  // 113: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
-	41,  // 114: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
-	42,  // 115: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
-	3,   // 116: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
-	40,  // 117: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
-	32,  // 118: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
-	0,   // 119: catalog.v2.Mechanics.base_equipment:type_name -> catalog.v2.Reference
-	120, // [120:120] is the sub-list for method output_type
-	120, // [120:120] is the sub-list for method input_type
-	120, // [120:120] is the sub-list for extension type_name
-	120, // [120:120] is the sub-list for extension extendee
-	0,   // [0:120] is the sub-list for field type_name
+	44,  // 11: catalog.v2.Requirement.action:type_name -> catalog.v2.ActionRequirement
+	8,   // 12: catalog.v2.RequirementGroup.requirements:type_name -> catalog.v2.Requirement
+	4,   // 13: catalog.v2.StatisticRequirement.value:type_name -> catalog.v2.Value
+	3,   // 14: catalog.v2.Duration.time:type_name -> catalog.v2.Measure
+	3,   // 15: catalog.v2.Activation.time:type_name -> catalog.v2.Measure
+	13,  // 16: catalog.v2.Activation.costs:type_name -> catalog.v2.Cost
+	4,   // 17: catalog.v2.Cost.amount:type_name -> catalog.v2.Value
+	14,  // 18: catalog.v2.Save.dc:type_name -> catalog.v2.DC
+	3,   // 19: catalog.v2.Attack.reach:type_name -> catalog.v2.Measure
+	3,   // 20: catalog.v2.Attack.range:type_name -> catalog.v2.Measure
+	3,   // 21: catalog.v2.Attack.long_range:type_name -> catalog.v2.Measure
+	0,   // 22: catalog.v2.Attack.weapon:type_name -> catalog.v2.Reference
+	0,   // 23: catalog.v2.AbilityCheck.proficiency:type_name -> catalog.v2.Reference
+	14,  // 24: catalog.v2.AbilityCheck.dc:type_name -> catalog.v2.DC
+	15,  // 25: catalog.v2.Check.save:type_name -> catalog.v2.Save
+	16,  // 26: catalog.v2.Check.attack:type_name -> catalog.v2.Attack
+	17,  // 27: catalog.v2.Check.ability:type_name -> catalog.v2.AbilityCheck
+	19,  // 28: catalog.v2.Check.random:type_name -> catalog.v2.RandomCheck
+	2,   // 29: catalog.v2.RandomCheck.roll:type_name -> catalog.v2.Dice
+	3,   // 30: catalog.v2.Area.size:type_name -> catalog.v2.Measure
+	20,  // 31: catalog.v2.Area.alternatives:type_name -> catalog.v2.Area
+	40,  // 32: catalog.v2.Area.dimensions:type_name -> catalog.v2.StatValue
+	40,  // 33: catalog.v2.Area.statistics:type_name -> catalog.v2.StatValue
+	4,   // 34: catalog.v2.Damage.amount:type_name -> catalog.v2.Value
+	4,   // 35: catalog.v2.Healing.amount:type_name -> catalog.v2.Value
+	4,   // 36: catalog.v2.Movement.distance:type_name -> catalog.v2.Value
+	4,   // 37: catalog.v2.Modifier.value:type_name -> catalog.v2.Value
+	8,   // 38: catalog.v2.Modifier.requirement:type_name -> catalog.v2.Requirement
+	11,  // 39: catalog.v2.Modifier.duration:type_name -> catalog.v2.Duration
+	0,   // 40: catalog.v2.Rule.references:type_name -> catalog.v2.Reference
+	40,  // 41: catalog.v2.Rule.parameters:type_name -> catalog.v2.StatValue
+	21,  // 42: catalog.v2.Effect.damage:type_name -> catalog.v2.Damage
+	22,  // 43: catalog.v2.Effect.healing:type_name -> catalog.v2.Healing
+	23,  // 44: catalog.v2.Effect.condition:type_name -> catalog.v2.ConditionEffect
+	24,  // 45: catalog.v2.Effect.movement:type_name -> catalog.v2.Movement
+	25,  // 46: catalog.v2.Effect.modifier:type_name -> catalog.v2.Modifier
+	26,  // 47: catalog.v2.Effect.rule:type_name -> catalog.v2.Rule
+	11,  // 48: catalog.v2.Effect.duration:type_name -> catalog.v2.Duration
+	4,   // 49: catalog.v2.Effect.duration_roll:type_name -> catalog.v2.Value
+	18,  // 50: catalog.v2.Event.check:type_name -> catalog.v2.Check
+	27,  // 51: catalog.v2.Event.effects:type_name -> catalog.v2.Effect
+	28,  // 52: catalog.v2.Event.limit:type_name -> catalog.v2.Limit
+	13,  // 53: catalog.v2.Event.costs:type_name -> catalog.v2.Cost
+	4,   // 54: catalog.v2.Recovery.amount:type_name -> catalog.v2.Value
+	4,   // 55: catalog.v2.Resource.capacity:type_name -> catalog.v2.Value
+	30,  // 56: catalog.v2.Resource.recovery:type_name -> catalog.v2.Recovery
+	29,  // 57: catalog.v2.Resource.depletion:type_name -> catalog.v2.Event
+	0,   // 58: catalog.v2.Cast.spell:type_name -> catalog.v2.Reference
+	14,  // 59: catalog.v2.Cast.save_dc:type_name -> catalog.v2.DC
+	32,  // 60: catalog.v2.Cast.slot_by_cost:type_name -> catalog.v2.SlotCost
+	33,  // 61: catalog.v2.Grant.cast:type_name -> catalog.v2.Cast
+	0,   // 62: catalog.v2.Grant.reference:type_name -> catalog.v2.Reference
+	25,  // 63: catalog.v2.Grant.modifier:type_name -> catalog.v2.Modifier
+	8,   // 64: catalog.v2.Grant.requirement:type_name -> catalog.v2.Requirement
+	12,  // 65: catalog.v2.Grant.activation:type_name -> catalog.v2.Activation
+	34,  // 66: catalog.v2.Selection.grants:type_name -> catalog.v2.Grant
+	37,  // 67: catalog.v2.Selection.actions:type_name -> catalog.v2.ActionUse
+	35,  // 68: catalog.v2.Selection.items:type_name -> catalog.v2.Selection
+	0,   // 69: catalog.v2.Selection.category:type_name -> catalog.v2.Reference
+	27,  // 70: catalog.v2.Selection.effects:type_name -> catalog.v2.Effect
+	8,   // 71: catalog.v2.Selection.requirement:type_name -> catalog.v2.Requirement
+	36,  // 72: catalog.v2.Selection.choice:type_name -> catalog.v2.Choice
+	3,   // 73: catalog.v2.Selection.money:type_name -> catalog.v2.Measure
+	29,  // 74: catalog.v2.Selection.events:type_name -> catalog.v2.Event
+	35,  // 75: catalog.v2.Choice.options:type_name -> catalog.v2.Selection
+	2,   // 76: catalog.v2.Choice.roll:type_name -> catalog.v2.Dice
+	13,  // 77: catalog.v2.Choice.costs:type_name -> catalog.v2.Cost
+	8,   // 78: catalog.v2.Choice.requirement:type_name -> catalog.v2.Requirement
+	0,   // 79: catalog.v2.ActionUse.spell:type_name -> catalog.v2.Reference
+	4,   // 80: catalog.v2.ActionUse.count_formula:type_name -> catalog.v2.Value
+	8,   // 81: catalog.v2.ActionUse.requirement:type_name -> catalog.v2.Requirement
+	12,  // 82: catalog.v2.Action.activation:type_name -> catalog.v2.Activation
+	29,  // 83: catalog.v2.Action.events:type_name -> catalog.v2.Event
+	37,  // 84: catalog.v2.Action.sequence:type_name -> catalog.v2.ActionUse
+	36,  // 85: catalog.v2.Action.choices:type_name -> catalog.v2.Choice
+	34,  // 86: catalog.v2.Action.grants:type_name -> catalog.v2.Grant
+	0,   // 87: catalog.v2.Defense.equipment:type_name -> catalog.v2.Reference
+	0,   // 88: catalog.v2.Defense.spell:type_name -> catalog.v2.Reference
+	8,   // 89: catalog.v2.Defense.requirement:type_name -> catalog.v2.Requirement
+	4,   // 90: catalog.v2.StatValue.value:type_name -> catalog.v2.Value
+	39,  // 91: catalog.v2.MonsterStats.armor_class:type_name -> catalog.v2.Defense
+	2,   // 92: catalog.v2.MonsterStats.hit_roll:type_name -> catalog.v2.Dice
+	40,  // 93: catalog.v2.MonsterStats.abilities:type_name -> catalog.v2.StatValue
+	40,  // 94: catalog.v2.MonsterStats.speeds:type_name -> catalog.v2.StatValue
+	40,  // 95: catalog.v2.MonsterStats.senses:type_name -> catalog.v2.StatValue
+	40,  // 96: catalog.v2.MonsterStats.proficiencies:type_name -> catalog.v2.StatValue
+	0,   // 97: catalog.v2.MonsterStats.condition_immunities:type_name -> catalog.v2.Reference
+	3,   // 98: catalog.v2.EquipmentStats.cost:type_name -> catalog.v2.Measure
+	3,   // 99: catalog.v2.EquipmentStats.weight:type_name -> catalog.v2.Measure
+	3,   // 100: catalog.v2.EquipmentStats.range:type_name -> catalog.v2.Measure
+	3,   // 101: catalog.v2.EquipmentStats.long_range:type_name -> catalog.v2.Measure
+	21,  // 102: catalog.v2.EquipmentStats.damage:type_name -> catalog.v2.Damage
+	21,  // 103: catalog.v2.EquipmentStats.two_handed_damage:type_name -> catalog.v2.Damage
+	0,   // 104: catalog.v2.EquipmentStats.properties:type_name -> catalog.v2.Reference
+	0,   // 105: catalog.v2.EquipmentStats.mastery:type_name -> catalog.v2.Reference
+	12,  // 106: catalog.v2.Mechanics.activations:type_name -> catalog.v2.Activation
+	11,  // 107: catalog.v2.Mechanics.duration:type_name -> catalog.v2.Duration
+	29,  // 108: catalog.v2.Mechanics.events:type_name -> catalog.v2.Event
+	20,  // 109: catalog.v2.Mechanics.areas:type_name -> catalog.v2.Area
+	31,  // 110: catalog.v2.Mechanics.resources:type_name -> catalog.v2.Resource
+	34,  // 111: catalog.v2.Mechanics.grants:type_name -> catalog.v2.Grant
+	25,  // 112: catalog.v2.Mechanics.modifiers:type_name -> catalog.v2.Modifier
+	36,  // 113: catalog.v2.Mechanics.choices:type_name -> catalog.v2.Choice
+	8,   // 114: catalog.v2.Mechanics.requirements:type_name -> catalog.v2.Requirement
+	7,   // 115: catalog.v2.Mechanics.series:type_name -> catalog.v2.Series
+	38,  // 116: catalog.v2.Mechanics.actions:type_name -> catalog.v2.Action
+	41,  // 117: catalog.v2.Mechanics.monster:type_name -> catalog.v2.MonsterStats
+	42,  // 118: catalog.v2.Mechanics.equipment:type_name -> catalog.v2.EquipmentStats
+	3,   // 119: catalog.v2.Mechanics.range:type_name -> catalog.v2.Measure
+	40,  // 120: catalog.v2.Mechanics.statistics:type_name -> catalog.v2.StatValue
+	32,  // 121: catalog.v2.Mechanics.slot_creation_costs:type_name -> catalog.v2.SlotCost
+	0,   // 122: catalog.v2.Mechanics.base_equipment:type_name -> catalog.v2.Reference
+	123, // [123:123] is the sub-list for method output_type
+	123, // [123:123] is the sub-list for method input_type
+	123, // [123:123] is the sub-list for extension type_name
+	123, // [123:123] is the sub-list for extension extendee
+	0,   // [0:123] is the sub-list for field type_name
 }
 
 func init() { file_catalog_v2_mechanics_proto_init() }
@@ -4363,6 +4485,7 @@ func file_catalog_v2_mechanics_proto_init() {
 		(*Requirement_Possession)(nil),
 		(*Requirement_Statistic)(nil),
 		(*Requirement_Condition)(nil),
+		(*Requirement_Action)(nil),
 	}
 	file_catalog_v2_mechanics_proto_msgTypes[14].OneofWrappers = []any{
 		(*DC_Fixed)(nil),
@@ -4402,7 +4525,7 @@ func file_catalog_v2_mechanics_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_v2_mechanics_proto_rawDesc), len(file_catalog_v2_mechanics_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   44,
+			NumMessages:   45,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

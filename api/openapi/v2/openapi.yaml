@@ -56,6 +56,24 @@
         },
         "type": "object"
       },
+      "ActionRequirement": {
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "same_target": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ActionUse": {
         "properties": {
           "action_id": {
@@ -70,6 +88,12 @@
           },
           "note": {
             "type": "string"
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
           },
           "spell": {
             "$ref": "#/components/schemas/Reference"
@@ -787,6 +811,9 @@
           },
           "repeatable": {
             "type": "boolean"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
           },
           "roll": {
             "$ref": "#/components/schemas/Dice"
@@ -2123,6 +2150,11 @@
                 ]
               },
               {
+                "required": [
+                  "action"
+                ]
+              },
+              {
                 "not": {
                   "anyOf": [
                     {
@@ -2149,6 +2181,11 @@
                       "required": [
                         "condition"
                       ]
+                    },
+                    {
+                      "required": [
+                        "action"
+                      ]
                     }
                   ]
                 }
@@ -2157,6 +2194,9 @@
           }
         ],
         "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ActionRequirement"
+          },
           "all": {
             "$ref": "#/components/schemas/RequirementGroup"
           },
