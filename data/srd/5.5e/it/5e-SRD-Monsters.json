@@ -11111,11 +11111,42 @@
                 "action_id": "actions-3"
               },
               {
-                "option_type": "action",
-                "action_name": "Charme sui mostri",
-                "count": "1",
-                "type": "special",
-                "spell_slug": "charm-monster"
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "action",
+                    "action_name": "Sferzata di rampicante",
+                    "count": "1",
+                    "type": "melee",
+                    "action_id": "actions-2"
+                  },
+                  {
+                    "option_type": "action",
+                    "action_name": "Charme sui mostri",
+                    "count": "1",
+                    "type": "special",
+                    "spell_slug": "charm-monster"
+                  }
+                ]
+              },
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "action",
+                    "action_name": "Esplosione di spine",
+                    "count": "1",
+                    "type": "ranged",
+                    "action_id": "actions-3"
+                  },
+                  {
+                    "option_type": "action",
+                    "action_name": "Charme sui mostri",
+                    "count": "1",
+                    "type": "special",
+                    "spell_slug": "charm-monster"
+                  }
+                ]
               }
             ]
           }
@@ -35641,10 +35672,9 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "L'orso mannaro effettua due attacchi, usando Ascia o Squarcio in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "L'orso mannaro effettua due attacchi con Ascia.",
         "multiattack_type": "action_options",
         "action_options": {
-          "desc": "Qualsiasi combinazione",
           "choose": 2,
           "type": "action",
           "from": {
@@ -35902,7 +35932,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "L'orso mannaro effettua due attacchi, usando Ascia o Squarcio in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "L'orso mannaro effettua due attacchi con Squarcio. Può sostituirne uno con Morso.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -36035,10 +36065,9 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il cinghiale mannaro effettua due attacchi, usando Giavellotto o Zanne in qualsiasi combinazione. Può sostituire un attacco con un attacco Trafiggere.",
+        "desc": "Il cinghiale mannaro effettua due attacchi con Giavellotto.",
         "multiattack_type": "action_options",
         "action_options": {
-          "desc": "Qualsiasi combinazione",
           "choose": 2,
           "type": "action",
           "from": {
@@ -36300,7 +36329,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il cinghiale mannaro effettua due attacchi, usando Giavellotto o Zanne in qualsiasi combinazione. Può sostituire un attacco con un attacco Trafiggere.",
+        "desc": "Il cinghiale mannaro effettua due attacchi con Zanne. Può sostituirne uno con Trafiggere.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -36442,7 +36471,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il topo mannaro effettua due attacchi, usando Graffio o Balestra a mano in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "Il topo mannaro effettua due attacchi, usando Graffio o Balestra a mano in qualsiasi combinazione.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -36740,7 +36769,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il topo mannaro effettua due attacchi, usando Graffio o Balestra a mano in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "Il topo mannaro effettua due attacchi con Graffio. Può sostituirne uno con Morso.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -36881,7 +36910,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "La tigre mannara effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "La tigre mannara effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -37182,7 +37211,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "La tigre mannara effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "La tigre mannara effettua due attacchi con Graffio. Può sostituirne uno con Morso.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -37335,7 +37364,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il lupo mannaro effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "Il lupo mannaro effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
@@ -37645,7 +37674,7 @@
     "actions": [
       {
         "name": "Multiattacco",
-        "desc": "Il lupo mannaro effettua due attacchi, usando Graffio o Arco lungo in qualsiasi combinazione. Può sostituire un attacco con un attacco Morso.",
+        "desc": "Il lupo mannaro effettua due attacchi con Graffio. Può sostituirne uno con Morso.",
         "multiattack_type": "action_options",
         "action_options": {
           "desc": "Qualsiasi combinazione",
